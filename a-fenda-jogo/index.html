@@ -1,0 +1,402 @@
+<title>A Fenda: o jogo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: jogo de ação noturno, tenso
+   IDEA a Parte 5 da série: agentes cercam o Chede na cidade e ele abre a fenda
+   PICTURE a cidade 3D em terceira pessoa, tela cheia
+   COLOUR noite azul-anil, roxo da fenda #7B4DFF, laranja da camiseta do Chede
+   TYPE Bebas Neue + Nunito Sans
+   LAYOUT jogo ocupa tudo; placar em chips no topo; joystick e botões nas bordas de baixo no celular */
+:root{color-scheme:dark;--night:#0d1126;--ink:#f3eefc;--soft:#b8b2d6;--roxo:#7b4dff;--roxo2:#a98bff;--lar:#f07c28}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+body{background:var(--night);color:var(--ink);font:16px/1.4 "Nunito Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;pointer-events:none}
+.chip{background:#0d1126cc;border:1px solid #ffffff22;border-radius:12px;padding:6px 12px}
+.chip span{display:block;font-size:12px;color:var(--soft);font-weight:800}
+.chip b{font:400 24px/1 "Bebas Neue",sans-serif;letter-spacing:.03em}
+.bar{width:110px;height:10px;border-radius:6px;background:#ffffff1a;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--roxo),var(--roxo2));border-radius:6px}
+.obj{margin-left:auto;text-align:right;max-width:46%}
+.obj b{font-size:20px}
+#seta{position:fixed;top:calc(env(safe-area-inset-top,0px) + 74px);left:50%;width:34px;height:34px;margin-left:-17px;pointer-events:none;filter:drop-shadow(0 0 6px #7b4dff)}
+#fala{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);transform:translateX(-50%);background:#000c;padding:8px 16px;border-radius:8px;font-weight:800;font-size:18px;white-space:nowrap;pointer-events:none}
+#dano{position:fixed;inset:0;background:radial-gradient(transparent 50%,#ff1e3c88);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov{position:fixed;inset:0;display:grid;place-items:end start;padding-left:max(4vw,16px)!important;background:linear-gradient(#0d112600,#0d1126dd 70%);padding:16px}
+.card{width:min(440px,100%);background:#11163099;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #ffffff22;border-radius:18px;padding:22px 24px;align-self:end;margin-bottom:max(6vh,20px)}
+.card h2{font:400 clamp(44px,8vw,64px)/.95 "Bebas Neue",sans-serif;margin:0 0 8px;letter-spacing:.02em}
+.card p{margin:6px 0;color:var(--soft)}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.card li b{color:var(--ink)}
+#go{margin-top:16px;font:400 26px "Bebas Neue",sans-serif;letter-spacing:.04em;background:var(--roxo);color:#fff;border:0;border-radius:12px;padding:12px 28px;cursor:pointer;box-shadow:0 0 24px #7b4dff88}
+#go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.touch{display:none}
+body.tc .touch{display:block}
+body.tc .keys{display:none}
+body:not(.tc) .tct{display:none}
+#stick{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid #ffffff44;background:#ffffff10;pointer-events:none;transform:translate(-50%,-50%)}
+#knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#ffffff55}
+.btns{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;gap:12px;align-items:flex-end}
+.btns button{width:78px;height:78px;border-radius:50%;border:2px solid #ffffff44;font:400 20px "Bebas Neue",sans-serif;color:#fff;background:#ffffff1a;letter-spacing:.03em}
+#bf{width:96px;height:96px;background:#7b4dff55;border-color:var(--roxo2);font-size:24px}
+.btns button.on{background:var(--roxo);box-shadow:0 0 22px var(--roxo)}
+.hint{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);color:#ffffff66;font-weight:800;font-size:13px;pointer-events:none}
+@media(max-width:600px){.chip{padding:5px 9px}.chip b{font-size:20px}.bar{width:80px}.obj{max-width:100%;margin-left:0;text-align:left}}
+</style>
+
+<canvas id="c"></canvas>
+<div id="dano"></div>
+<div class="hud">
+  <div class="chip"><span>Ecos</span><b id="ecos">0/5</b></div>
+  <div class="chip"><span>Vidas</span><b id="vidas" style="color:#ff5c7a">♥♥♥</b></div>
+  <div class="chip"><span>Fenda</span><div class="bar"><i id="en"></i></div></div>
+  <div class="chip"><span>Na fenda</span><b id="caps">0</b></div>
+  <div class="chip obj"><span>Objetivo</span><b id="obj">Ache os ecos roxos</b></div>
+</div>
+<svg id="seta" viewBox="0 0 34 34" hidden><path d="M17 2 L30 30 L17 23 L4 30 Z" fill="#a98bff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+<div id="fala" hidden></div>
+
+<div class="touch"><div id="stick" hidden><div id="knob"></div></div>
+  <div class="btns"><button id="bj">Pular</button><button id="bf">Fenda</button></div>
+  <div class="hint">Esquerda: andar · direita: girar a câmera</div>
+</div>
+
+<div class="ov" id="ov">
+  <div class="card">
+    <h2 id="ot">A Fenda</h2>
+    <p id="op">Seis carros pretos. Doze agentes que falam juntos, uma mente só. O Chede está cercado no meio da cidade. Ache os 5 ecos da fenda antes que eles te peguem.</p>
+    <ul id="ol">
+      <li>A fenda abre no chão <b>na frente do Chede</b> e só fica aberta <b>enquanto ele olha</b> para ela. Agente que pisar nela cai.</li>
+      <li>De tempos em tempos os agentes param juntos. É a sua chance.</li>
+      <li class="keys"><b>WASD</b> andar · <b>arraste o mouse</b> girar · <b>Espaço</b> pular · <b>segure F</b> ou o botão direito: fenda</li>
+      <li class="tct">Arraste à esquerda para andar e à direita para girar. Segure <b>Fenda</b>.</li>
+    </ul>
+    <button id="go">Jogar</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('tc');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerpAng=(a,b,t)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*t};
+
+// ---------- motor ----------
+const cv=$('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const fill=new THREE.PointLight(0xffd2a8,.9,9);const SKY=0x121834;
+scene.background=new THREE.Color(SKY);scene.fog=new THREE.Fog(SKY,20,72);
+const cam=new THREE.PerspectiveCamera(60,1,.1,200);
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?72:60;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+
+scene.add(new THREE.HemisphereLight(0x8a9cff,0x2a2030,.8));
+const moon=new THREE.DirectionalLight(0xc8d2ff,.65);
+moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);
+Object.assign(moon.shadow.camera,{left:-28,right:28,top:28,bottom:-28,far:90});
+scene.add(moon,moon.target,fill);
+
+const mats={};
+const mat=c=>mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:c,roughness:.75}));
+const glowMat=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
+function radialTex(inner,outer){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,inner);g.addColorStop(1,outer);x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+const halo=radialTex('rgba(255,255,255,1)','rgba(255,255,255,0)');
+const box=(w,h,d,c,x,y,z,parent)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='number'?mat(c):c);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+
+// ---------- cidade ----------
+const obs=[];
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(160,160),mat(0x2a2f40));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const roadM=mat(0x1b1c25);
+for(const r of [[10,124,0,0],[124,10,0,0]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(r[0],r[1]),roadM);m.rotation.x=-Math.PI/2;m.position.set(r[2],.01,r[3]);m.receiveShadow=true;scene.add(m)}
+const dashM=new THREE.MeshBasicMaterial({color:0xc9a640});
+for(let i=-58;i<=58;i+=6){if(Math.abs(i)<7)continue;
+  const a=new THREE.Mesh(new THREE.PlaneGeometry(.25,2.4),dashM);a.rotation.x=-Math.PI/2;a.position.set(0,.02,i);scene.add(a);
+  const b=a.clone();b.rotation.z=Math.PI/2;b.position.set(i,.02,0);scene.add(b)}
+const walkM=mat(0x454a5e);
+for(const s of [-6,6]){box(2,.14,124,walkM,s,.07,0,scene).castShadow=false;box(124,.14,2,walkM,0,.07,s,scene).castShadow=false}
+
+function winTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#232738';x.fillRect(0,0,64,64);
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=rnd()<.33?(rnd()<.5?'#ffd27a':'#ffe7b0'):'#141726';x.fillRect(3+i*16,4+j*16,9,10)}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t}
+const texs=[winTex(),winTex(),winTex()];
+const blocks=[13,29,45];
+for(const sx of [-1,1])for(const sz of [-1,1])for(const bx of blocks)for(const bz of blocks){
+  if(rnd()<.2)continue;
+  const w=8+rnd()*2,d=8+rnd()*2,h=6+rnd()*18,x=sx*bx,z=sz*bz;
+  const t=texs[Math.floor(rnd()*3)].clone();t.needsUpdate=true;t.repeat.set(Math.round(w/3),Math.round(h/3));
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.55,roughness:.9}));
+  m.position.set(x,h/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);
+  box(w+.3,.4,d+.3,0x1a1d2b,x,h+.2,z,scene);
+  obs.push({x,z,w:w/2,d:d/2});
+}
+// postes com luz amarela
+const poolM=new THREE.MeshBasicMaterial({map:halo,color:0xffb86b,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false});
+function poste(x,z,ang){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ang;scene.add(g);
+  box(.15,5,.15,0x2b2e3a,0,2.5,0,g);box(.1,.1,1.4,0x2b2e3a,0,4.95,.65,g);
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.18,10,8),new THREE.MeshBasicMaterial({color:0xffe2a8}));b.position.set(0,4.85,1.3);g.add(b);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,color:0xffc77a,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(2.4,2.4,1);s.position.copy(b.position);g.add(s);
+  const p=new THREE.Mesh(new THREE.CircleGeometry(3,24),poolM);p.rotation.x=-Math.PI/2;p.position.set(0,.03,1.3);g.add(p);
+  obs.push({x,z,w:.15,d:.15})}
+for(let i=-48;i<=48;i+=16){poste(6.4*(i%32?1:-1),i+8,i%32?-Math.PI/2:Math.PI/2);poste(i+8,6.4*(i%32?-1:1),i%32?0:Math.PI)}
+
+// seis carros pretos
+const carM=new THREE.MeshStandardMaterial({color:0x0b0c10,metalness:.7,roughness:.3});
+const glassM=new THREE.MeshStandardMaterial({color:0x1b2440,metalness:.9,roughness:.1});
+function carro(x,z,rot){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+  box(1.9,.7,4.4,carM,0,.65,0,g);box(1.7,.6,2.3,glassM,0,1.25,-.2,g);box(1.72,.08,2.1,carM,0,1.58,-.2,g);
+  for(const wx of [-.95,.95])for(const wz of [-1.4,1.4]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.25,14),mat(0x111111));w.rotation.z=Math.PI/2;w.position.set(wx,.36,wz);g.add(w)}
+  for(const hx of [-.65,.65]){box(.38,.14,.05,new THREE.MeshBasicMaterial({color:0xfff3d0}),hx,.75,2.21,g);box(.38,.12,.05,new THREE.MeshBasicMaterial({color:0xff2030}),hx,.78,-2.21,g)}
+  const s=Math.abs(Math.sin(rot))>.5;obs.push({x,z,w:s?2.3:1.05,d:s?1.05:2.3})}
+[[2.5,13,0],[-2.5,-13,0],[13,-2.5,Math.PI/2],[-13,2.5,Math.PI/2],[2.6,-28,.2],[28,2.5,Math.PI/2]].forEach(c=>carro(...c));
+
+// ---------- personagens ----------
+function humano(o){
+  const g=new THREE.Group();
+  const piv=(x,y,z)=>{const p=new THREE.Group();p.position.set(x,y,z);g.add(p);return p};
+  const legL=piv(-.12,.9,0),legR=piv(.12,.9,0);
+  for(const L of [legL,legR]){box(.17,.62,.19,o.leg,0,-.42,0,L);box(.2,.12,.32,o.shoe,0,-.82,.05,L)}
+  box(.48,.32,.3,o.shorts,0,.98,0,g);
+  box(.52,.56,.3,o.shirt,0,1.37,0,g);
+  const armL=piv(-.34,1.6,0),armR=piv(.34,1.6,0);
+  for(const A of [armL,armR]){box(.17,.24,.2,o.sleeve,0,-.1,0,A);box(.13,.42,.14,o.arm,0,-.4,0,A)}
+  box(.14,.12,.14,o.skin,0,1.7,0,g);
+  const head=new THREE.Group();head.position.set(0,1.9,0);g.add(head);
+  const hm=new THREE.Mesh(new THREE.SphereGeometry(.22,18,14),mat(o.skin));hm.castShadow=true;head.add(hm);
+  return {g,legL,legR,armL,armR,head};
+}
+function chede(){
+  const h=humano({leg:0x8f5b3e,skin:0x8f5b3e,arm:0x8f5b3e,shoe:0xf2ede6,shorts:0x2a2830,shirt:0xf07c28,sleeve:0xf07c28});
+  box(.13,.12,.02,0xc9601a,-.13,1.47,.16,h.g);
+  for(const x of [-.08,.08]){box(.06,.07,.03,0xffffff,x,.03,.2,h.head);box(.03,.045,.03,0x111111,x,.025,.215,h.head)}
+  box(.1,.025,.02,0x5a3322,0,-.09,.21,h.head);
+  const hairM=mat(0x2c2936);
+  for(let i=0;i<26;i++){const th=rnd()*6.28,ph=rnd()*1.35,r=.1+rnd()*.05;
+    const x=Math.sin(ph)*Math.cos(th)*.24,y=Math.cos(ph)*.22+.07,z=Math.sin(ph)*Math.sin(th)*.24-.03;
+    if(z>.12&&y<.18)continue;
+    const s=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),hairM);s.position.set(x,y,z);s.castShadow=true;h.head.add(s)}
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(.11,12,8),new THREE.MeshBasicMaterial({color:0xb79bff}));orb.position.set(0,-.66,0);h.armR.add(orb);
+  const os=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,color:0x7b4dff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));os.scale.set(1,1,1);orb.add(os);
+  h.orb=orb;orb.visible=false;return h;
+}
+function agente(){
+  const h=humano({leg:0x15161c,skin:0xd8b49a,arm:0x15161c,shoe:0x070708,shorts:0x15161c,shirt:0x15161c,sleeve:0x15161c});
+  box(.14,.42,.02,0xf2f2f2,0,1.42,.152,h.g);box(.05,.36,.02,0x0a0a0e,0,1.4,.163,h.g);
+  box(.36,.07,.05,0x050505,0,.03,.2,h.head);
+  const c=new THREE.Mesh(new THREE.SphereGeometry(.23,14,8,0,6.29,0,1.3),mat(0x1d1a18));c.position.y=.02;h.head.add(c);
+  return h;
+}
+function gato(){
+  const g=new THREE.Group(),k=0x121216;
+  box(.2,.2,.5,k,0,.32,0,g);box(.22,.2,.2,k,0,.48,.3,g);
+  for(const x of [-.07,.07]){const e=new THREE.Mesh(new THREE.ConeGeometry(.045,.1,4),mat(k));e.position.set(x,.62,.3);g.add(e);box(.04,.03,.02,new THREE.MeshBasicMaterial({color:0xb8ff5a}),x,.5,.41,g)}
+  const col=new THREE.Mesh(new THREE.TorusGeometry(.11,.025,6,16),mat(0x33cc55));col.position.set(0,.4,.22);g.add(col);
+  for(const x of [-.06,.06])for(const z of [-.18,.18])box(.05,.24,.05,k,x,.12,z,g);
+  const t=box(.04,.04,.4,k,0,.5,-.38,g);t.rotation.x=.9;
+  return g;
+}
+
+// fenda roxa
+const fenda=new THREE.Group();fenda.position.y=.04;scene.add(fenda);
+const swirl=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'#000');g.addColorStop(.6,'#12002b');g.addColorStop(1,'#5a2bd6');x.fillStyle=g;x.fillRect(0,0,256,256);
+  x.strokeStyle='rgba(169,139,255,.55)';x.lineWidth=3;for(let a=0;a<6;a++){x.beginPath();for(let r=8;r<128;r+=3){const t=a+r*.05;x.lineTo(128+Math.cos(t)*r,128+Math.sin(t)*r)}x.stroke()}
+  return new THREE.CanvasTexture(c)})();
+const core=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({map:swirl}));core.rotation.x=-Math.PI/2;fenda.add(core);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.94,1.18,64),glowMat(0xa98bff,.95));ring.rotation.x=-Math.PI/2;ring.position.y=.01;fenda.add(ring);
+const aura=new THREE.Mesh(new THREE.RingGeometry(1.1,1.9,64),glowMat(0x7b4dff,.22));aura.rotation.x=-Math.PI/2;fenda.add(aura);
+const fLight=new THREE.PointLight(0x8a5cff,0,12);fLight.position.y=1.2;fenda.add(fLight);
+const fParts=[];for(let i=0;i<26;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(.07,.07,.07),new THREE.MeshBasicMaterial({color:0xc4adff}));p.userData.t=rnd();fenda.add(p);fParts.push(p)}
+fenda.visible=false;
+
+// ecos, saída
+const ECO_POS=[[21,21],[-21,37],[-37,-13],[13,-37],[45,21]];
+const ecoGeo=new THREE.OctahedronGeometry(.38);
+const ecoMat=new THREE.MeshStandardMaterial({color:0xa98bff,emissive:0x7b4dff,emissiveIntensity:1.6});
+const EXIT=new THREE.Vector3(0,0,-55);
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(2,2,40,32,1,true),glowMat(0x7b4dff,.18));beam.position.set(EXIT.x,20,EXIT.z);scene.add(beam);
+const sil=humano({leg:0x050508,skin:0x050508,arm:0x050508,shoe:0x050508,shorts:0x050508,shirt:0x050508,sleeve:0x050508});
+sil.g.position.set(0,0,-57.5);scene.add(sil.g);
+
+// ---------- estado ----------
+const P={pos:new THREE.Vector3(),vy:0,face:Math.PI,ground:true,kx:0,kz:0,walk:0};
+const me=chede();scene.add(me.g);
+let S,yaw=0,pitch=.38,agents=[],ecos=[],cat=null;
+function clearWorld(){for(const a of agents)scene.remove(a.h.g);for(const e of ecos)scene.remove(e.m,e.s);if(cat)scene.remove(cat.g);agents=[];ecos=[];cat=null}
+function addAgent(x,z){const h=agente();h.g.position.set(x,0,z);scene.add(h.g);agents.push({h,st:'chase',vy:0,side:0,sideT:0,walk:rnd()*6})}
+function reset(){
+  clearWorld();
+  S={mode:'ready',t:0,lives:3,energy:1,open:false,fs:0,caps:0,inv:0,mind:0,nextSpawn:14,got:0,falaT:0,sync:false,cycles:0};
+  P.pos.set(0,0,4);P.vy=0;P.face=Math.PI;P.kx=P.kz=0;yaw=0;
+  [[6,-9],[-6.5,-10],[7.5,10],[-6,12]].forEach(p=>addAgent(...p));
+  ECO_POS.forEach(([x,z])=>{const m=new THREE.Mesh(ecoGeo,ecoMat);m.position.set(x,1.2,z);
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,color:0x7b4dff,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(3,3,1);s.position.copy(m.position);scene.add(m,s);ecos.push({m,s,got:false})});
+  beam.visible=false;sil.g.visible=false;
+  $('obj').textContent='Ache os ecos roxos';
+}
+
+function fala(t,dur){$('fala').textContent=t;$('fala').hidden=false;S.falaT=dur||2.2}
+function showOv(t,p,btn,list){$('ot').textContent=t;$('op').textContent=p;$('go').textContent=btn;$('ol').hidden=!list;$('ov').hidden=false}
+function start(){if(S.mode==='over'||S.mode==='win')reset();S.mode='play';$('ov').hidden=true;fala('"Não tem pra onde correr."',2.6)}
+$('go').addEventListener('click',start);
+
+// ---------- controles ----------
+const keys={};let jx=0,jy=0,fHeld=false,jumpQ=false;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(k===' '){jumpQ=true;e.preventDefault()}if(k==='f')fHeld=true;if(k==='enter'&&S.mode!=='play')start()});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k==='f')fHeld=false});
+let stickId=null,camId=null,sx0=0,sy0=0,lx=0,ly=0;
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{
+  if(e.button===2){fHeld=true;return}
+  if(e.pointerType==='touch'&&e.clientX<innerWidth*.45&&stickId===null){stickId=e.pointerId;sx0=e.clientX;sy0=e.clientY;const s=$('stick');s.style.left=sx0+'px';s.style.top=sy0+'px';s.hidden=false}
+  else if(camId===null){camId=e.pointerId;lx=e.clientX;ly=e.clientY}
+});
+addEventListener('pointermove',e=>{
+  if(e.pointerId===stickId){let dx=e.clientX-sx0,dy=e.clientY-sy0;const l=Math.hypot(dx,dy),m=50;if(l>m){dx*=m/l;dy*=m/l}jx=dx/m;jy=-dy/m;$('knob').style.transform=`translate(${dx}px,${dy}px)`}
+  else if(e.pointerId===camId){const k=e.pointerType==='touch'?.008:.005;yaw-=(e.clientX-lx)*k;pitch=clamp(pitch+(e.clientY-ly)*k,.08,1.1);lx=e.clientX;ly=e.clientY}
+});
+const up=e=>{if(e.button===2)fHeld=false;if(e.pointerId===stickId){stickId=null;jx=jy=0;$('stick').hidden=true;$('knob').style.transform=''}if(e.pointerId===camId)camId=null};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const hold=(id,on,off)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');on()});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>{b.classList.remove('on');off&&off()}))};
+hold('bj',()=>{jumpQ=true});hold('bf',()=>{fHeld=true},()=>{fHeld=false});
+
+// ---------- física ----------
+function push(p,r){for(const o of obs){const cx=clamp(p.x,o.x-o.w,o.x+o.w),cz=clamp(p.z,o.z-o.d,o.z+o.d);let dx=p.x-cx,dz=p.z-cz;const d2=dx*dx+dz*dz;
+  if(d2<r*r){if(d2<1e-6){const ex=o.w-Math.abs(p.x-o.x),ez=o.d-Math.abs(p.z-o.z);if(ex<ez)p.x+=Math.sign(p.x-o.x||1)*(ex+r);else p.z+=Math.sign(p.z-o.z||1)*(ez+r);continue}
+    const d=Math.sqrt(d2);p.x+=dx/d*(r-d);p.z+=dz/d*(r-d)}}
+  p.x=clamp(p.x,-57,57);p.z=clamp(p.z,-58,57)}
+function anim(h,amt,t){const s=Math.sin(t)*.8*amt;h.legL.rotation.x=s;h.legR.rotation.x=-s;h.armL.rotation.x=-s*.9;h.armR.rotation.x=s*.9}
+function inFenda(x,z,pad){if(S.fs<.5)return false;const dx=x-fenda.position.x,dz=z-fenda.position.z,a=-fenda.rotation.y;const lx=dx*Math.cos(a)-dz*Math.sin(a),lz=dx*Math.sin(a)+dz*Math.cos(a);const sx=2.5*S.fs+pad,sz=1.5*S.fs+pad;return (lx/sx)**2+(lz/sz)**2<1}
+
+function hurt(from){if(S.inv>0)return;S.lives--;S.inv=1.8;const dx=P.pos.x-from.x,dz=P.pos.z-from.z,l=Math.hypot(dx,dz)||1;P.kx=dx/l*14;P.kz=dz/l*14;P.vy=5;P.ground=false;
+  $('dano').style.opacity=1;setTimeout(()=>$('dano').style.opacity=0,250);
+  if(S.lives<=0){S.mode='over';showOv('Pegaram o Chede','Os agentes fecharam o cerco. Você jogou '+S.caps+' agente'+(S.caps===1?'':'s')+' na fenda e achou '+S.got+' de 5 ecos.','Tentar de novo',false)}}
+
+function update(dt){
+  S.t+=dt;
+  if(S.falaT>0){S.falaT-=dt;if(S.falaT<=0)$('fala').hidden=true}
+  const t=performance.now()/1000;
+  for(const e of ecos){e.m.rotation.y+=dt*2;e.m.position.y=1.2+Math.sin(t*2+e.m.position.x)*.2;e.s.position.y=e.m.position.y}
+  if(S.mode!=='play')return;
+  S.inv-=dt;
+  // jogador
+  let ix=jx,iy=jy;if(keys.w||keys.arrowup)iy+=1;if(keys.s||keys.arrowdown)iy-=1;if(keys.a||keys.arrowleft)ix-=1;if(keys.d||keys.arrowright)ix+=1;
+  const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il}
+  const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
+  const dx=fx*iy+rx*ix,dz=fz*iy+rz*ix,mv=Math.hypot(dx,dz);
+  const sp=S.open?4.2:7.2;
+  P.pos.x+=(dx*sp+P.kx)*dt;P.pos.z+=(dz*sp+P.kz)*dt;P.kx*=Math.pow(.02,dt);P.kz*=Math.pow(.02,dt);
+  if(mv>.1)P.face=lerpAng(P.face,Math.atan2(dx,dz),Math.min(1,dt*(S.open?4:12)));
+  if(jumpQ&&P.ground){P.vy=7.5;P.ground=false}jumpQ=false;
+  if(!P.ground){P.vy-=22*dt;P.pos.y+=P.vy*dt;if(P.pos.y<=0){P.pos.y=0;P.vy=0;P.ground=true}}
+  push(P.pos,.42);
+  P.walk+=dt*mv*13;
+  me.g.position.copy(P.pos);me.g.rotation.y=P.face;anim(me,P.ground?mv:.3,P.walk);
+  me.g.visible=S.inv>0?Math.floor(S.t*14)%2===0:true;
+
+  // fenda: só aberta enquanto ele olha
+  const want=fHeld&&S.energy>(S.open?0:.15);
+  S.open=want;
+  if(S.open){S.energy=Math.max(0,S.energy-dt*.3);if(S.energy<=0)S.open=false}else S.energy=Math.min(1,S.energy+dt*.1);
+  S.fs+=((S.open?1:0)-S.fs)*Math.min(1,dt*(S.open?6:10));
+  fenda.visible=S.fs>.02;
+  if(fenda.visible){fenda.position.x=P.pos.x+Math.sin(P.face)*4.2;fenda.position.z=P.pos.z+Math.cos(P.face)*4.2;fenda.rotation.y=P.face+Math.PI/2;
+    fenda.scale.set(2.5*S.fs,1,1.5*S.fs);core.rotation.z+=dt*2;ring.material.opacity=.7+Math.sin(t*12)*.25;fLight.intensity=3*S.fs;
+    for(const p of fParts){p.userData.t=(p.userData.t+dt*.7)%1;const a=p.userData.t*40+p.id;p.position.set(Math.cos(a)*.8*p.userData.t,p.userData.t*3/S.fs*.4,Math.sin(a)*.8*p.userData.t);p.scale.setScalar(1/Math.max(.3,S.fs*2))}}
+  me.orb.visible=S.open;
+  if(S.open){me.armR.rotation.x=-1.3}
+
+  // agentes: uma mente só
+  S.mind+=dt;const cyc=S.mind%5.5,frozen=cyc>4.8;
+  if(frozen&&!S.sync){S.sync=true;S.cycles++;if(S.cycles%3===0)fala(S.cycles%2?'"Não tem pra onde correr."':'"A gente te acha, Chede."')}
+  if(!frozen)S.sync=false;
+  const asp=4.3+Math.min(1.6,S.t/70);
+  for(const a of agents){const g=a.h.g;
+    if(a.st==='fall'){a.vy-=18*dt;g.position.y+=a.vy*dt;g.rotation.x+=dt*3;g.scale.multiplyScalar(1-dt*.4);if(g.position.y<-6){a.st='gone';scene.remove(g)}continue}
+    if(a.st==='gone')continue;
+    let tx=P.pos.x-g.position.x,tz=P.pos.z-g.position.z;const d=Math.hypot(tx,tz)||1;tx/=d;tz/=d;
+    g.rotation.y=lerpAng(g.rotation.y,Math.atan2(tx,tz),Math.min(1,dt*8));
+    if(frozen){anim(a.h,0,0);a.h.head.rotation.y=Math.sin(S.mind*30)*.03}
+    else{
+      const ox=g.position.x,oz=g.position.z;let vx=tx,vz=tz;
+      if(a.sideT>0){a.sideT-=dt;vx+=-tz*a.side*1.4;vz+=tx*a.side*1.4;const l=Math.hypot(vx,vz);vx/=l;vz/=l}
+      g.position.x+=vx*asp*dt;g.position.z+=vz*asp*dt;
+      for(const b of agents){if(b===a||b.st!=='chase')continue;const ex=g.position.x-b.h.g.position.x,ez=g.position.z-b.h.g.position.z,e2=ex*ex+ez*ez;if(e2<.64&&e2>0){const e=Math.sqrt(e2);g.position.x+=ex/e*(.8-e)*.5;g.position.z+=ez/e*(.8-e)*.5}}
+      push(g.position,.4);
+      const moved=Math.hypot(g.position.x-ox,g.position.z-oz);
+      if(moved<asp*dt*.35&&a.sideT<=0){a.side=rnd()<.5?-1:1;a.sideT=1.2}
+      a.walk+=dt*11;anim(a.h,1,a.walk);
+    }
+    if(inFenda(g.position.x,g.position.z,0)){a.st='fall';a.vy=-1;S.caps++;S.energy=Math.min(1,S.energy+.08);continue}
+    if(d<.95&&P.pos.y<1.2)hurt(g.position);
+  }
+  agents=agents.filter(a=>a.st!=='gone');
+  S.nextSpawn-=dt;const alive=agents.filter(a=>a.st==='chase').length;
+  if(S.nextSpawn<=0||alive<2){S.nextSpawn=Math.max(6,13-S.t/30);if(alive<12){
+    const sp=[[0,48],[0,-48],[48,0],[-48,0],[21,48],[-21,-48],[48,-21],[-48,21],[37,5],[-37,-5]].filter(p=>Math.hypot(p[0]-P.pos.x,p[1]-P.pos.z)>24);
+    const p=sp[Math.floor(rnd()*sp.length)];if(p)addAgent(p[0],p[1])}}
+
+  // ecos
+  for(const e of ecos){if(!e.got&&Math.hypot(e.m.position.x-P.pos.x,e.m.position.z-P.pos.z)<1.4&&P.pos.y<2.4){e.got=true;scene.remove(e.m,e.s);S.got++;S.energy=Math.min(1,S.energy+.4);
+    if(S.got===5){fala('Um gato preto de coleira verde saiu da fenda…',3);cat={g:gato(),wait:0};cat.g.position.set(P.pos.x+1.5,0,P.pos.z+1.5);scene.add(cat.g);beam.visible=true;sil.g.visible=true;$('obj').textContent='Siga o gato até a estrada'}
+    else fala('Eco '+S.got+' de 5',1.4)}}
+  // gato
+  if(cat){const g=cat.g,dp=Math.hypot(g.position.x-P.pos.x,g.position.z-P.pos.z);
+    let tx,tz;
+    if(Math.abs(g.position.x)>3.5){tx=-Math.sign(g.position.x);tz=0}else{tx=-g.position.x*.3;tz=-1}
+    const l=Math.hypot(tx,tz);tx/=l;tz/=l;
+    if(dp<8&&g.position.z>EXIT.z+3){g.position.x+=tx*6.5*dt;g.position.z+=tz*6.5*dt;g.rotation.y=Math.atan2(tx,tz);g.position.y=Math.abs(Math.sin(t*18))*.08}
+    else{g.rotation.y=lerpAng(g.rotation.y,Math.atan2(P.pos.x-g.position.x,P.pos.z-g.position.z),dt*4);g.position.y=0}
+    push(g.position,.3);
+    if(Math.hypot(P.pos.x-EXIT.x,P.pos.z-EXIT.z)<3){S.mode='win';fala('',0.01);
+      showOv('Alguém estava esperando','Você seguiu o gato até a estrada. Uma silhueta espera os dois no escuro. '+S.caps+' agente'+(S.caps===1?'':'s')+' caíram na fenda. Continua na Parte 6.','Jogar de novo',false)}}
+}
+
+// ---------- câmera, HUD ----------
+const camT=new THREE.Vector3();
+function camera(dt){
+  camT.lerp(new THREE.Vector3(P.pos.x,P.pos.y*.5+1.4,P.pos.z),Math.min(1,dt*10));
+  const dist=S.mode==='play'?6.2:7.5;
+  if(S.mode!=='play')yaw+=dt*.05;
+  cam.position.set(camT.x+Math.sin(yaw)*Math.cos(pitch)*dist,camT.y+Math.sin(pitch)*dist,camT.z+Math.cos(yaw)*Math.cos(pitch)*dist);
+  const off=S.mode==='play'||innerWidth<700?0:3.2;
+  cam.lookAt(camT.x-Math.cos(yaw)*off,camT.y+.3,camT.z+Math.sin(yaw)*off);
+  moon.position.set(P.pos.x-15,35,P.pos.z+12);fill.position.set(cam.position.x,P.pos.y+2.6,cam.position.z);moon.target.position.copy(P.pos);
+}
+let shown={};
+function hud(){
+  const v='♥'.repeat(Math.max(0,S.lives))+'♡'.repeat(3-Math.max(0,S.lives));
+  if(shown.v!==v)$('vidas').textContent=shown.v=v;
+  const ec=S.got+'/5';if(shown.ec!==ec)$('ecos').textContent=shown.ec=ec;
+  if(shown.c!==S.caps)$('caps').textContent=shown.c=S.caps;
+  $('en').style.width=(S.energy*100).toFixed(1)+'%';
+  // seta para o alvo
+  let tg=null,best=1e9;
+  if(S.got<5){for(const e of ecos)if(!e.got){const d=Math.hypot(e.m.position.x-P.pos.x,e.m.position.z-P.pos.z);if(d<best){best=d;tg=e.m.position}}}
+  else tg=EXIT;
+  const seta=$('seta');seta.hidden=!(tg&&S.mode==='play');
+  if(tg){const a=Math.atan2(tg.x-P.pos.x,tg.z-P.pos.z),camA=Math.atan2(-Math.sin(yaw),-Math.cos(yaw));seta.style.transform='rotate('+(-(a-camA))+'rad)'}
+}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  update(dt);camera(dt);hud();R.render(scene,cam);requestAnimationFrame(loop)}
+reset();
+// cena posada: Chede de frente com a fenda aberta e os agentes em volta
+S.fs=1;fenda.visible=true;
+P.face=Math.PI;me.g.position.copy(P.pos);me.g.rotation.y=P.face;me.orb.visible=true;me.armR.rotation.x=-1.3;
+fenda.position.set(P.pos.x,.04,P.pos.z-4.2);fenda.rotation.y=P.face+Math.PI/2;fenda.scale.set(2.5,1,1.5);fLight.intensity=3;
+for(const a of agents)a.h.g.rotation.y=Math.atan2(P.pos.x-a.h.g.position.x,P.pos.z-a.h.g.position.z);
+yaw=.5;camT.set(P.pos.x,1.4,P.pos.z);
+requestAnimationFrame(loop);
+}
+</script>
