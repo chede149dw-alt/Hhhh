@@ -935,16 +935,28 @@
       fos(ctx, api, cam, [{ f: () => (rf = api.personagem3d(cam, fera(r, { expressao: 'raiva' }), 0, 12.6, 2.6, { luz: LUZ_FOGO })), cor: QUENTE }], { depois: () => correntesFera(ctx, api, cam, rf, { tam: 18 }) });
     },
     // 12) a bilheteria: o dinheiro do aluguel
+    // a entrada da arena: o visor do jogo aparece na frente do Davi e ele paga com o dinheiro do aluguel
     aluguel(ctx, u, d, api) {
-      const cam = camFos(api, { x: 3, y: 1.6, z: 7, yaw: -0.4, cy: 950, f: 1000, mov: false });
-      fos(ctx, api, cam, [], { desfoque: 12, forca: 0 });
-      ctx.save(); ctx.fillStyle = '#6A4026'; ctx.strokeStyle = '#2A1810'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(110, 520, 860, 300, 24); ctx.fill(); ctx.stroke(); ctx.restore();
-      api.texto('LUTA CONTRA O', 540, 610, 58, { cor: '#FFE2A0' }); api.texto('HOMEM-FERA', 540, 690, 76, { cor: '#FFE2A0' }); api.texto('R$ 100', 540, 780, 64, { cor: '#FF8A7A' });
-      const paga = api.fase(2.6, 3.0), v = mix(607.78, 507.78, paga);
+      const cam = camFos(api, { x: 1.3, y: 1.5, z: 6.6, yaw: -0.12, cy: 960, f: 1150, mov: { orbita: 0.03, empurra: 0.05, sobe: 0, dist: 3 } });
+      const toca = api.fase(2.45, 2.7), olhaFera = u > 1.2 && u < 2.3;
+      let rd; fos(ctx, api, cam, [
+        { f: () => api.personagem3d(cam, fera(MOV().respira(api.t, 'frente')), 1.5, 13.2, 2.6, { luz: LUZ_FOGO }), cor: QUENTE },
+        { f: () => (rd = api.personagem3d(cam, { ...DAVIA, pose: { braco_d: mix(10, -78, toca) + (u > 2.7 ? 60 * api.fase(2.75, 3.1) : 0), antebraco_d: mix(-10, -30, toca), mao_d: -10, braco_e: -8, antebraco_e: 12, cabeca: olhaFera ? 0 : 4 }, expressao: expr('preocupado', { olhar: olhaFera ? [0, -0.006] : [0.012, 0.004] }), voz: 'davi', semGesto: true }, 0.2, 9.4, 1.76, { olhaPara: olhaFera ? [1.5, 13] : [2.2, 8.4], luz: LUZ_FOGO })), cor: QUENTE },
+      ], { folgaFoco: 1.5 });
+      // visor do jogo flutuando ao lado dele
+      const ap = api.fase(0.1, 0.45, 'volta'), x0 = 750, y0 = 1080, pago = u > 2.6;
+      if (ap > 0) zoomEm(ctx, x0, y0, ap, () => {
+        ctx.save(); const g = ctx.createLinearGradient(0, y0 - 230, 0, y0 + 230); g.addColorStop(0, 'rgba(30,60,120,0.92)'); g.addColorStop(1, 'rgba(14,24,60,0.92)');
+        ctx.shadowColor = 'rgba(110,190,255,0.7)'; ctx.shadowBlur = 30; ctx.fillStyle = g; ctx.strokeStyle = '#8AD8FF'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(x0 - 280, y0 - 230, 560, 460, 34); ctx.fill(); ctx.stroke(); ctx.restore();
+        api.texto('ENTRAR NA LUTA', x0, y0 - 160, 40, { cor: '#BFE8FF' }); api.texto('HOMEM-FERA', x0, y0 - 95, 64, { cor: '#FFFFFF' }); api.texto('R$ 100', x0, y0 - 10, 84, { cor: '#FFD27A' });
+        const aperta = toca > 0 && toca < 1 ? 0.9 : 1;
+        zoomEm(ctx, x0, y0 + 130, aperta, () => { ctx.save(); ctx.fillStyle = pago ? '#2FA84F' : '#3BC060'; ctx.shadowColor = 'rgba(80,255,140,0.6)'; ctx.shadowBlur = pago ? 0 : 20; ctx.beginPath(); ctx.roundRect(x0 - 180, y0 + 75, 360, 110, 55); ctx.fill(); ctx.restore(); api.texto(pago ? 'PAGO ✓' : 'PAGAR', x0, y0 + 132, 58); });
+        if (toca > 0) { const r = 60 + 200 * toca; ctx.save(); ctx.strokeStyle = `rgba(160,255,190,${1 - toca})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x0, y0 + 130, r, 0, TAU); ctx.stroke(); ctx.restore(); }
+      });
+      api.rosto(x0, y0, 240);
+      const paga = api.fase(2.6, 3.1), v = mix(607.78, 507.78, paga);
       Combate.aluguel(ctx, v / 1200, reaisTxt(v), { dias: '27 DIAS', y: 150 });
-      if (paga > 0 && paga < 1) { ctx.save(); ctx.globalAlpha = 1 - paga; api.texto('- R$ 100,00', 760, 330 + paga * 60, 64, { cor: '#FF5A4A' }); ctx.restore(); }
-      const kb = api.fase(1.8, 2.1, 'volta'); zoomEm(ctx, 540, 1000, kb * (paga > 0 && paga < 0.3 ? 0.92 : 1), () => { ctx.save(); ctx.fillStyle = '#2FA84F'; ctx.beginPath(); ctx.roundRect(340, 940, 400, 120, 60); ctx.fill(); ctx.restore(); api.texto('PAGAR', 540, 1002, 64); });
-      close(api, { ...DAVIA, pose: { cabeca: -4 }, expressao: expr('preocupado', { olhar: [0, -0.012] }), voz: 'davi' }, 560, 1660, 520, { luz: LUZ_FOGO }); api.rosto(540, 670, 200); api.rosto(540, 1000, 70);
+      if (paga > 0 && paga < 1) { ctx.save(); ctx.globalAlpha = 1 - paga * 0.6; api.texto('- R$ 100,00', 760, 340 + paga * 50, 64, { cor: '#FF5A4A' }); ctx.restore(); }
     },
     // 13) o portão sobe e o anunciador chama o Davi
     desafiante(ctx, u, d, api) {
@@ -956,9 +968,9 @@
         const k = api.fase(1.2, 1.6, 'volta'); api.rosto(540, 1500, 110); visor(ctx, 540, 1500, 900, 170, '#FF8A7A', k); if (k > 0) { api.texto('DAVI · NV 13', 540, 1470, 56); api.texto('RECOMPENSA R$ 1.000', 540, 1535, 46, { cor: '#FF8A7A' }); }
       } else {
         const C = V().FOS.camarote, cam = camFos(api, { x: -0.1, y: C.y + 1.7, z: C.z - 3.6, cy: 1200, f: 1000, mov: { orbita: 0.04, empurra: 0.08, sobe: 0, dist: 4 } });
-        const palma = Math.sin(api.t * 9) > 0 ? 1 : 0;
+        const bate = 0.5 + 0.5 * Math.sin(api.t * 5.5), palma = bate;
         fos(ctx, api, cam, [
-          { f: () => api.personagem3d(cam, { ...LIDER5, pose: { braco_d: palma ? -40 : -20, antebraco_d: palma ? -110 : -80, braco_e: palma ? 40 : 20, antebraco_e: palma ? 110 : 80 }, expressao: 'feliz' }, C.x + 0.8, C.z - 0.6, 1.82, { y: C.y, rumo: 0, luz: LUZ_FOGO }), cor: QUENTE },
+          { f: () => api.personagem3d(cam, { ...LIDER5, opcoes: { ...LIDER5.opcoes, semCorrente: true }, pose: { braco_d: 22, antebraco_d: mix(-60, -132, palma), mao_d: -20, braco_e: -22, antebraco_e: mix(60, 132, palma), mao_e: 20, cabeca: 4 }, expressao: 'feliz', semGesto: true }, C.x + 0.8, C.z - 0.6, 1.82, { y: C.y, rumo: 0, luz: LUZ_FOGO }), cor: QUENTE },
           { f: () => api.personagem3d(cam, { ...ANUN, opcoes: { brilho: 0.7 + 0.3 * Math.sin(api.t * 20) }, pose: 'acenando', expressao: 'feliz', voz: 'anunciador' }, C.x - 1.0, C.z - 0.4, 1.86, { y: C.y, rumo: 0.4, luz: LUZ_FOGO }), cor: QUENTE },
         ], { cena: { publico: 1 }, luzes: [{ x: C.x, y: C.y + 2.2, z: C.z - 1.6, cor: '#FFB060', forca: 1.6, raio: 9 }] });
       }
@@ -1021,7 +1033,7 @@
         ], { folgaFoco: 1 });
       } else {
         const C = V().FOS.camarote, cam = camFos(api, { x: 0.3, y: C.y + 1.7, z: C.z - 3.6, cy: 1200, f: 1000, mov: false });
-        fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...LIDER5, pose: 'parado', expressao: 'raiva' }, C.x + 0.5, C.z - 0.6, 1.82, { y: C.y, rumo: 0, luz: LUZ_FOGO }), cor: QUENTE }], { cena: { jaulas: api.fase(2.9, 3.9), publico: 0.3 } });
+        fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...LIDER5, opcoes: { ...LIDER5.opcoes, semCorrente: true }, pose: { braco_d: 14, antebraco_d: -10, braco_e: -14, antebraco_e: 10, cabeca: 6 }, expressao: 'raiva', semGesto: true }, C.x + 0.5, C.z - 0.6, 1.82, { y: C.y, rumo: 0, luz: LUZ_FOGO }), cor: QUENTE }], { cena: { jaulas: api.fase(2.9, 3.9), publico: 0.3 } });
       }
     },
     // 20) chuvisco → o quarto de verdade: a mãe na porta com o capacete e a nota
