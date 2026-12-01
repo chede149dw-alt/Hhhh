@@ -831,45 +831,69 @@
     },
     // 2) o Davi sozinho no cânion de manhã, com o pedaço de corrente
     sozinho(ctx, u, d, api) {
-      const cam = camDia(api, { x: 0.6, y: 1.4, z: 2.4, cy: 1000, f: 1100, mov: { orbita: 0.06, empurra: 0.05, sobe: 0, dist: 3 } });
-      let rd; dia(ctx, api, cam, [{ f: () => (rd = api.personagem3d(cam, { ...DAVIA, pose: 'agachado', expressao: expr('preocupado', { olhar: [0, 0.012] }), voz: 'davi' }, 0.2, 5.2, 1.76, { rumo: -0.3, luz: LUZ_DIA })) }], { forca: 0.3 });
-      if (rd && rd.pontoMundo) { const m = rd.pontoMundo('mao_d', [0, 0.2]); corrente(ctx, [m.x - 30, m.y], [m.x + 70, m.y + 90], api.t, 1, 10); }
+      const cam = camDia(api, { x: 0.25, y: 1.3, z: 3.0, cy: 1020, f: 1150, mov: { orbita: 0.05, empurra: 0.05, sobe: 0, dist: 2.6 } });
+      let rd; dia(ctx, api, cam, [{ f: () => (rd = api.personagem3d(cam, { ...DAVIA, pose: { ...window.POSES_PADRAO.agachado.angulos, cabeca: 4, braco_d: -20, antebraco_d: -70, braco_e: -10, antebraco_e: -60 }, expressao: expr('preocupado', { olhar: [0, 0.012] }), voz: 'davi', semGesto: true }, 0.3, 5.2, 1.76, { olhaPara: [-4, 5.0], luz: LUZ_DIA, parado: false })) }], { forca: 0.3 });
+      if (rd && rd.pontoMundo) { const a = rd.pontoMundo('mao_d', [0, 0.25]), b = rd.pontoMundo('mao_e', [0, 0.25]); corrente(ctx, [a.x, a.y], [b.x, b.y + 30], api.t, 1, 11); }
       const k = api.fase(0.2, 0.6, 'volta'); api.rosto(540, 1460, 120); visor(ctx, 540, 1460, 860, 170, '#FF5A4A', k); if (k > 0) { api.texto('TÉO', 540, 1420, 50, { cor: '#FF8A7A' }); api.texto('LOCALIZAÇÃO DESCONHECIDA', 540, 1490, 44); }
       relogio(ctx, 540, 330, '22:41:' + String(7 - Math.floor(u) % 60).padStart(2, '0'), api.fase(0.8, 1.2), 60);
     },
     // 3) a cidade de Valdor: rua cheia, o Davi andando
     cidade(ctx, u, d, api) {
-      const cam = camCid(api, { x: 0.2, y: 1.6, z: -1, cy: 900, f: 1050, mov: { orbita: 0.04, empurra: 0.1, sobe: 0, dist: 8 } });
-      const zD = 3.6 + u * 0.8;
+      // câmera atrás do Davi, acompanhando a caminhada (passo de verdade, de costas)
+      const zD = 3.4 + u * 1.25;
+      const cam = camCid(api, { x: 0.6, y: 1.7, z: zD - 3.4, cy: 930, f: 1100, mov: false });
       cid(ctx, api, cam, [
-        { f: () => api.personagem3d(cam, { ...PUB(4), pose: 'andando' }, -1.8, 9 - u * 0.6, 1.78, { rumo: 0 }) },
-        { f: () => api.personagem3d(cam, { ...PUB(6), pose: 'parado' }, 2.3, 12, 1.78, { rumo: -1.2 }) },
-        { f: () => api.personagem3d(cam, { ...PUB(5), pose: 'andando' }, 1.0, 16 + u * 0.5, 1.78, { rumo: Math.PI }) },
-        { f: () => api.personagem3d(cam, { ...DAVIA, pose: 'andando' }, 0.3, zD, 1.76, { rumo: Math.PI, luz: LUZ_DIA }) },
+        { f: () => api.personagem3d(cam, { ...PUB(4) }, -1.7, 11 - u * 1.0, 1.78, { rumo: 0, caminhar: api.t + 0.3 }) },
+        { f: () => api.personagem3d(cam, { ...PUB(6), pose: 'parado' }, 2.4, 13, 1.78, { rumo: -1.3 }) },
+        { f: () => api.personagem3d(cam, { ...PUB(5) }, 1.1, 15 + u * 1.1, 1.78, { rumo: Math.PI, caminhar: api.t + 0.7 }) },
+        { f: () => api.personagem3d(cam, { ...DAVIA }, 0.3, zD, 1.76, { rumo: Math.PI, caminhar: api.t, luz: LUZ_DIA }) },
       ], { forca: 0.3 });
     },
     // 4) cartazes em todas as paredes (a câmera passa pela parede)
+    // câmera passando rente à parede: cartaz atrás de cartaz (os de verdade, colados no 3D); o Davi para e olha
     cartazes(ctx, u, d, api) {
-      const cam = camCid(api, { x: -1.6 + u * 0.15, y: 1.6, z: 5 + u * 1.4, yaw: 0.85, cy: 900, f: 900, mov: false });
-      cid(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...PUB(7), pose: 'parado' }, -3.0, 9.5, 1.78, { rumo: -1.4 }) }], { forca: 0.4 });
-      const k = api.fase(1.2, 1.6, 'volta'); if (k > 0) cartazFera(ctx, api, 540, 1050, 0.9 * k, -0.05);
+      // seguindo o Davi rente à parede da esquerda: cartaz atrás de cartaz; no fim ele para e vira para um
+      const zD = 26.5 + Math.min(u, 1.7) * 1.1, anda = u < 1.7;
+      const cam = camCid(api, { x: -1.0, y: 1.65, z: zD - 3.2, yaw: -0.32, cy: 930, f: 1050, mov: false });
+      cid(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...DAVIA, pose: anda ? undefined : { cabeca: -4 }, expressao: expr('preocupado', { olhar: [-0.012, 0] }), semGesto: true }, -2.7, zD, 1.76, anda ? { rumo: Math.PI, caminhar: api.t, luz: LUZ_DIA } : { olhaPara: [-4.4, zD + 0.3], luz: LUZ_DIA }) }], { forca: 0.4, folgaFoco: 6 });
     },
     // 5) "O Fosso? Onde fica isso?" — ele arranca o cartaz da parede
+    // "O Fosso? Onde fica isso?" — ele arranca o cartaz da parede e fica olhando para ele
+    // "O Fosso? Onde fica isso?" — ele arranca o cartaz da parede e fica olhando para ele
     onde(ctx, u, d, api) {
-      const cam = camCid(api, { x: -2.2, y: 1.6, z: 9, yaw: 0.9, cy: 900, f: 900, mov: false });
-      cid(ctx, api, cam, [], { desfoque: 10, forca: 0 });
-      const rasga = 0;
-      const sobe = api.fase(0.2, 0.6, 'volta');
-      cartazFera(ctx, api, 560, 860 + (1 - sobe) * 200, 1.05, 0.04 - 0.08 * api.fase(0.2, 0.7), { rasga });
-      close(api, { ...DAVIA, pose: { braco_d: -30, antebraco_d: -100, cabeca: -6 }, expressao: expr('preocupado', { olhar: [0.01, -0.01] }), voz: 'davi' }, 250, 1640, 620, { luz: LUZ_DIA });
+      const X0 = -4.36, Zp = 32.4, Yp = 1.62;
+      if (u < 1.3) {
+        const cam = camCid(api, { x: -1.7, y: 1.6, z: Zp - 2.6, yaw: -0.55, cy: 930, f: 1200, mov: false });
+        const alc = api.fase(0.05, 0.45), puxa = api.fase(0.62, 0.9);
+        const pose = { tronco: -5 * alc, cabeca: -4, braco_d: mix(10, -128, alc) + 85 * puxa, antebraco_d: mix(-10, -36, alc) - 50 * puxa, mao_d: -10, braco_e: mix(8, 30, puxa), antebraco_e: mix(-10, -80, puxa) };
+        let rd; cid(ctx, api, cam, [{ f: () => (rd = api.personagem3d(cam, { ...DAVIA, pose, expressao: expr('determinado', { olhar: [-0.01, -0.01] }), semGesto: true }, -3.6, Zp - 0.35, 1.76, { olhaPara: [X0, Zp], luz: LUZ_DIA, parado: true })) }], { forca: 0.3, folgaFoco: 3,
+          depois: () => {
+            const q = cam.p(X0 + 0.04, Yp, Zp), sz = 0.00175 * q.s;
+            if (puxa <= 0 || !rd || !rd.pontoMundo) { ctx.save(); ctx.translate(q.x, q.y); ctx.transform(0.55, 0.14, 0, 1, 0, 0); cartazFera(ctx, api, 0, 0, sz, 0); ctx.restore(); }
+            else { const m = rd.pontoMundo('mao_d', [0, 0.25]); const x = mix(q.x, m.x + 20, puxa), y = mix(q.y, m.y + 60, puxa); ctx.save(); ctx.translate(x, y); ctx.rotate(0.12 * Math.sin(api.t * 8) * (1 - puxa)); ctx.transform(mix(0.55, 0.9, puxa), mix(0.14, 0, puxa), 0, 1, 0, 0); cartazFera(ctx, api, 0, 0, sz, 0); ctx.restore(); }
+          } });
+      } else {
+        // por cima do ombro: o cartaz nas mãos dele, a cabeça dele de costas
+        const cam = camCid(api, { x: -2.2, y: 1.6, z: Zp - 1, yaw: 0.9, cy: 900, f: 900, mov: false });
+        cid(ctx, api, cam, [], { desfoque: 10, forca: 0 });
+        const tre = Math.sin(api.t * 6) * 0.01;
+        cartazFera(ctx, api, 600, 800, 1.1, -0.05 + tre);
+        close(api, { ...DAVIA, vista: 'costas', pose: { cabeca: 8 }, semGesto: true }, 230, 1560, 420, { luz: LUZ_DIA, parado: true });
+      }
     },
     // 6) letra pequena + o Davi com a orelha nas pedras do beco
+    // letra pequena + o Davi deita a orelha nas pedras do beco
+    // letra pequena do cartaz → close no chão: o Davi deitado de lado, a orelha encostada nas pedras do beco
     ouve(ctx, u, d, api) {
-      const B = V().CID.beco, cam = camCid(api, { x: 3.4, y: 1.1, z: 29.8, yaw: 1.5, cy: 1080, f: 1150, mov: { orbita: 0.03, empurra: 0.06, sobe: 0, dist: 3 } });
-      let rd; cid(ctx, api, cam, [{ f: () => (rd = api.personagem3d(cam, { ...DAVIA, pose: { ...window.POSES_PADRAO.agachado.angulos, tronco: 40, cabeca: 34, braco_d: -30, antebraco_d: -40, braco_e: 20, antebraco_e: 40 }, expressao: expr('neutro', { palpebra: 0.7 }) }, 6.4, 30.4, 1.76, { rumo: -1.2, luz: LUZ_DIA })) }], { forca: 0.3 });
-      // ondinhas do som subindo do chão
-      if (rd && rd.pontoMundo && u > 0.9) { const c = rd.pontoMundo('cabeca', [0, 0]); for (let i = 0; i < 3; i++) { const f = ((api.t * 1.2 + i / 3) % 1); ctx.save(); ctx.strokeStyle = `rgba(255,230,140,${0.8 * (1 - f)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(c.x - 40, c.y + 90, 60 + f * 180, 18 + f * 50, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); ctx.restore(); } }
-      const k = 1 - api.fase(0.9, 1.1); if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#EDDDB0'; ctx.fillRect(0, 700, W, 420); ctx.restore(); if (k > 0.5) { api.texto('ENTRADA:', 540, 860, 70, { cor: '#5A3A2A' }); api.texto('SÓ QUEM OUVE ENCONTRA.', 540, 960, 64, { cor: '#5A3A2A' }); } }
+      const cam = camCid(api, { x: 5.2, y: 0.32, z: 30.0, yaw: 1.57, cy: 1180, f: 1100, mov: { orbita: 0.02, empurra: 0.04, sobe: 0, dist: 2 } });
+      cid(ctx, api, cam, [], { desfoque: 3, forca: 0 });
+      const encosta = api.fase(0.9, 1.35), y0 = mix(1240, 1470, encosta);
+      ctx.save(); ctx.translate(-700, y0); ctx.rotate(Math.PI / 2 - 0.08 * (1 - encosta));
+      window.desenharItem(ctx, { ...DAVIA, vista: 'frente', pose: { braco_d: 6, antebraco_d: -6, braco_e: -6, antebraco_e: 6, cabeca: 0 }, expressao: expr('neutro', { palpebra: mix(0.2, 0.85, encosta), olhar: [0, 0] }) }, 0, 0, 1550);
+      ctx.restore();
+      // o som subindo pelas pedras até a orelha
+      if (u > 1.35) for (let i = 0; i < 4; i++) { const f = ((api.t * 1.1 + i / 4) % 1); ctx.save(); ctx.strokeStyle = `rgba(255,220,130,${0.85 * (1 - f)})`; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(760, 1610, 60 + f * 360, 16 + f * 70, 0, Math.PI * 1.02, Math.PI * 1.98); ctx.stroke(); ctx.restore(); }
+      const k = 1 - api.fase(0.7, 0.95); if (k > 0) { ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.5 * k})`; ctx.fillRect(0, 0, W, H); ctx.restore(); cartazFera(ctx, api, 540, 120 + 2200 * (1 - k), 2.6, 0); }
     },
     // 7) raio-X: no ar as partículas estão espalhadas, na pedra estão coladas
     pedra(ctx, u, d, api) {
@@ -887,12 +911,13 @@
       selo(ctx, api, 540, 1590, '15 VEZES MAIS RÁPIDO', api.fase(2.8, 3.2, 'volta'), AMARELO, 66);
     },
     // 9) a tampa do bueiro e a escada escura
+    // a tampa de ferro desliza e aparece o poço com a escada; o Davi começa a descer
     bueiro(ctx, u, d, api) {
-      const Bu = V().CID.bueiro, cam = camCid(api, { x: 3.6, y: 1.7, z: 30.4, yaw: 1.45, cy: 1100, f: 1050, mov: { orbita: 0.04, empurra: 0.08, sobe: 0, dist: 3 } });
-      const abre = api.fase(0.2, 0.9);
-      let rd; cid(ctx, api, cam, [{ f: () => (rd = api.personagem3d(cam, { ...DAVIA, pose: { ...window.POSES_PADRAO.agachado.angulos, braco_d: -60, antebraco_d: -30, braco_e: 60, antebraco_e: 30 }, expressao: 'determinado' }, Bu.x - 0.9, Bu.z - 0.2, 1.76, { olhaPara: [Bu.x, Bu.z], luz: LUZ_DIA })) }], { forca: 0.3,
-        depois: () => { const q = cam.p(Bu.x, 0.03, Bu.z), q2 = cam.p(Bu.x + 0.55, 0.03, Bu.z); const rx = Math.abs(q2.x - q.x); ctx.save(); ctx.fillStyle = '#050304'; ctx.beginPath(); ctx.ellipse(q.x, q.y, rx * abre, rx * 0.35 * abre, 0, 0, TAU); ctx.fill(); ctx.restore(); } });
-      const k = api.fase(1.3, 1.6, 'volta'); selo(ctx, api, 540, 1520, 'PRA BAIXO', k, AMARELO, 60);
+      const Bu = V().CID.bueiro, cam = camCid(api, { x: 5.6, y: 2.5, z: 30.2, yaw: 1.55, cy: 520, f: 950, mov: { orbita: 0.03, empurra: 0.05, sobe: 0, dist: 3 } });
+      const abre = api.fase(0.15, 1.0), desce = api.fase(1.35, 2.2);
+      const pose = desce > 0 ? { braco_d: -150, antebraco_d: -20, braco_e: 150, antebraco_e: 20, coxa_d: -30, canela_d: 50, cabeca: -10 } : { ...window.POSES_PADRAO.agachado.angulos, braco_d: -60 - 20 * abre, antebraco_d: -30, braco_e: -40, antebraco_e: -20 };
+      cid(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...DAVIA, pose, expressao: 'determinado', semGesto: true }, Bu.x + (desce > 0 ? 0.05 : 0.1), Bu.z + (desce > 0 ? 0.0 : -0.85), 1.76, { olhaPara: desce > 0 ? [Bu.x - 3, Bu.z] : [Bu.x, Bu.z], y: -1.9 * desce * desce, luz: LUZ_DIA, parado: true }) }], { forca: 0.3, cena: { bueiro: abre }, folgaFoco: 2 });
+      const k = api.fase(1.2, 1.5, 'volta'); api.rosto(540, 1600, 90); selo(ctx, api, 540, 1600, 'PRA BAIXO', k, AMARELO, 60);
     },
     // 10) o Fosso: arena lotada, contador da fila
     fosso(ctx, u, d, api) {
@@ -930,7 +955,7 @@
         fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...DAVIA, pose: 'andando', expressao: 'determinado' }, 0.1, zD, 1.76, { rumo: Math.PI, luz: LUZ_FOGO }), cor: QUENTE }], { cena: { portao: sobe, publico: 1 } });
         const k = api.fase(1.2, 1.6, 'volta'); api.rosto(540, 1500, 110); visor(ctx, 540, 1500, 900, 170, '#FF8A7A', k); if (k > 0) { api.texto('DAVI · NV 13', 540, 1470, 56); api.texto('RECOMPENSA R$ 1.000', 540, 1535, 46, { cor: '#FF8A7A' }); }
       } else {
-        const C = V().FOS.camarote, cam = camFos(api, { x: -0.1, y: C.y + 1.3, z: C.z - 4.6, cy: 900, f: 1000, mov: { orbita: 0.04, empurra: 0.08, sobe: 0, dist: 4 } });
+        const C = V().FOS.camarote, cam = camFos(api, { x: -0.1, y: C.y + 1.7, z: C.z - 3.6, cy: 1200, f: 1000, mov: { orbita: 0.04, empurra: 0.08, sobe: 0, dist: 4 } });
         const palma = Math.sin(api.t * 9) > 0 ? 1 : 0;
         fos(ctx, api, cam, [
           { f: () => api.personagem3d(cam, { ...LIDER5, pose: { braco_d: palma ? -40 : -20, antebraco_d: palma ? -110 : -80, braco_e: palma ? 40 : 20, antebraco_e: palma ? 110 : 80 }, expressao: 'feliz' }, C.x + 0.8, C.z - 0.6, 1.82, { y: C.y, rumo: 0, luz: LUZ_FOGO }), cor: QUENTE },
@@ -952,7 +977,7 @@
     },
     // 15) "Téo, sou eu!"
     soueu(ctx, u, d, api) {
-      const cam = camFos(api, { x: LUTAX + 2.3, y: 1.55, z: 9.6, yaw: -0.72, cy: 940, f: 1100, mov: { orbita: 0.03, empurra: 0.06, sobe: 0, dist: 2.5 } });
+      const cam = camFos(api, { x: 4.6, y: 1.55, z: 12.5, yaw: -1.5, cy: 950, f: 1050, mov: { orbita: 0.03, empurra: 0.06, sobe: 0, dist: 2.5 } });
       const r = MOV().respira(api.t, 'frente');
       fos(ctx, api, cam, [
         { f: () => api.personagem3d(cam, fera(r), -0.4, 13.6, 2.6, { luz: LUZ_FOGO }), cor: QUENTE },
@@ -995,7 +1020,7 @@
           { f: () => api.personagem3d(cam, { ...DAVIA, pose: 'parado', expressao: 'espanto' }, LUTAX, 11.6, 1.76, { olhaPara: [-0.2, 12.8], luz: LUZ_FOGO }), cor: QUENTE },
         ], { folgaFoco: 1 });
       } else {
-        const C = V().FOS.camarote, cam = camFos(api, { x: 0.3, y: C.y + 0.6, z: C.z - 5.4, cy: 960, f: 1100, mov: false });
+        const C = V().FOS.camarote, cam = camFos(api, { x: 0.3, y: C.y + 1.7, z: C.z - 3.6, cy: 1200, f: 1000, mov: false });
         fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...LIDER5, pose: 'parado', expressao: 'raiva' }, C.x + 0.5, C.z - 0.6, 1.82, { y: C.y, rumo: 0, luz: LUZ_FOGO }), cor: QUENTE }], { cena: { jaulas: api.fase(2.9, 3.9), publico: 0.3 } });
       }
     },

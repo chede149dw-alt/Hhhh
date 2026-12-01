@@ -954,7 +954,9 @@
     const lote = (geo, mat, L, sombra = true) => { if (!L.length) return null; const m = new T.InstancedMesh(geo, mat, L.length); L.forEach((it, i) => { o3.position.set(it[0], it[1], -it[2]); o3.rotation.set(it[6] || 0, it[7] || 0, it[8] || 0, 'YXZ'); o3.scale.set(it[3], it[4], it[5]); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); m.setColorAt(i, it[9] !== undefined ? new T.Color(it[9]) : branco); }); m.castShadow = sombra; m.receiveShadow = true; cena.add(m); return m; };
     const { FX, rua } = CID, B = CID.beco;
     // chão: lajes de pedra em tudo, paralelepípedo na rua, meio-fio e calçadas
-    { const t = textura(texPedra('#B8AC98', '60,50,40', 616, true), [60, 140]); const m = new T.Mesh(new T.PlaneGeometry(120, 280).rotateX(-Math.PI / 2), lambert({ map: t })); m.position.set(0, -0.02, -100); m.receiveShadow = true; cena.add(m); }
+    // chão com um furo redondo no bueiro (a forma fica em (x, Z); depois deita no chão)
+    const comFuro = (x0, x1, z0, z1) => { const sh = new T.Shape(); sh.moveTo(x0, z0); sh.lineTo(x1, z0); sh.lineTo(x1, z1); sh.lineTo(x0, z1); sh.closePath(); const h = new T.Path(); h.absarc(CID.bueiro.x, CID.bueiro.z, 0.5, 0, Math.PI * 2, true); sh.holes.push(h); return new T.ShapeGeometry(sh, 48).rotateX(-Math.PI / 2); };
+    { const t = textura(texPedra('#B8AC98', '60,50,40', 616, true), [0.5, 0.5]); const m = new T.Mesh(comFuro(-60, 60, -40, 240), lambert({ map: t })); m.position.y = -0.02; m.receiveShadow = true; cena.add(m); }
     { const t = textura(texCalcada(), [rua * 2 / 1.0, 180 / 1.0]); const m = new T.Mesh(new T.PlaneGeometry(rua * 2, 180).rotateX(-Math.PI / 2), lambert({ map: t, color: 0xfff6ea })); m.position.set(0, 0.0, -70); m.receiveShadow = true; cena.add(m); }
     { const t = textura(texPedra('#CEC2AE', '70,60,50', 626, true), [1, 90]); for (const s of [-1, 1]) { const m = new T.Mesh(new T.BoxGeometry(FX - rua, 0.14, 180), lambert({ map: t })); m.position.set(s * (rua + FX) / 2, 0.07, -70); m.receiveShadow = true; cena.add(m); const mf = new T.Mesh(new T.BoxGeometry(0.16, 0.16, 180), lambert({ color: 0x9a907e })); mf.position.set(s * (rua + 0.08), 0.08, -70); mf.receiveShadow = true; cena.add(mf); } }
     // casas
@@ -1047,7 +1049,7 @@
       lote(tri, lambert({ side: T.DoubleSide }), L, false); lote(caixa, lambert({}), fios, false); }
     // beco à direita: chão de lajes escuras, parede do fundo, caixotes, varal e a tampa de bueiro de ferro
     { const fundo = lote(caixa, lambert({ map: reb }), [[B.fundo + 0.5, 4.5, (B.z0 + B.z1) / 2, 1, 9, B.z1 - B.z0 + 0.4, 0, 0, 0, '#D8CCB4']]);
-      const t = textura(texPedra('#A49A88', '30,26,22', 656, true), [(B.fundo - FX) / 0.9, (B.z1 - B.z0) / 0.9]); const ch = new T.Mesh(new T.PlaneGeometry(B.fundo - FX, B.z1 - B.z0).rotateX(-Math.PI / 2), lambert({ map: t })); ch.position.set((FX + B.fundo) / 2, 0.005, -(B.z0 + B.z1) / 2); ch.receiveShadow = true; cena.add(ch);
+      const t = textura(texPedra('#A49A88', '30,26,22', 656, true), [(B.fundo - FX) / 0.9, (B.z1 - B.z0) / 0.9]); t.repeat.set(1 / 0.9, 1 / 0.9); const ch = new T.Mesh(comFuro(FX, B.fundo, B.z0, B.z1), lambert({ map: t })); ch.position.y = 0.005; ch.receiveShadow = true; cena.add(ch);
       lote(caixa, lambert({ map: madeira }), [[B.fundo - 0.6, 0.35, B.z0 + 0.5, 0.7, 0.7, 0.7, 0, 0.2, 0, '#A07A50'], [B.fundo - 0.7, 1.0, B.z0 + 0.5, 0.55, 0.55, 0.55, 0, 0.5, 0, '#B08A60'], [B.fundo - 1.6, 0.3, B.z1 - 0.45, 0.6, 0.6, 0.6, 0, 0.1, 0, '#A07A50']]);
       for (const [x, y, zz, nz] of [[FX + 1.2, 1.5, B.z0 + 0.04, 1], [FX + 3.0, 1.7, B.z0 + 0.04, 1], [FX + 2.0, 1.6, B.z1 - 0.04, -1], [FX + 5.2, 1.5, B.z1 - 0.04, -1]]) cartazes[Math.floor(r() * 3)].push([x, y, zz, 0.8, 1.12, 1, 0, nz > 0 ? Math.PI : 0, (r() - 0.5) * 0.16]);
       for (const [zz, y, tl] of [[B.z0 + 0.9, 1.6, 0.08], [B.z0 + 2.0, 1.9, -0.1], [B.z1 - 0.8, 1.45, 0.05]]) cartazes[Math.floor(r() * 3)].push([B.fundo - 0.02, y, zz, 0.8, 1.12, 1, 0, -Math.PI / 2, tl]);
@@ -1058,7 +1060,17 @@
       // tampa de bueiro de ferro (grade de furos)
       const tb = tela(256, 256, (g, w) => { const c = w / 2; g.fillStyle = '#3A3A40'; g.beginPath(); g.arc(c, c, c - 2, 0, 7); g.fill(); g.strokeStyle = '#1E1E24'; g.lineWidth = 10; g.beginPath(); g.arc(c, c, c - 10, 0, 7); g.stroke();
         g.fillStyle = '#18181C'; for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { if (x * x + y * y > 18) continue; g.beginPath(); g.roundRect(c + x * 24 - 7, c + y * 24 - 7, 14, 14, 3); g.fill(); } g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.arc(c - 30, c - 30, 60, 0, 7); g.fill(); });
-      const tm = new T.Mesh(new T.CylinderGeometry(0.55, 0.58, 0.05, 32), [lambert({ color: 0x2a2a30 }), new T.MeshPhongMaterial({ map: textura(tb), specular: 0x666670, shininess: 40 }), lambert({ color: 0x2a2a30 })]); tm.position.set(CID.bueiro.x, 0.025, -CID.bueiro.z); tm.receiveShadow = true; cena.add(tm);
+      const tm = new T.Mesh(new T.CylinderGeometry(0.55, 0.58, 0.05, 32), [lambert({ color: 0x2a2a30 }), new T.MeshPhongMaterial({ map: textura(tb), specular: 0x666670, shininess: 40 }), lambert({ color: 0x2a2a30 })]); tm.position.set(CID.bueiro.x, 0.025, -CID.bueiro.z); tm.receiveShadow = true; tm.castShadow = true; cena.add(tm); CID.tampa = tm;
+      // o poço embaixo da tampa: parede de pedra, aro de ferro, escada de ferro descendo e um brilho quente lá no fundo (o Fosso)
+      { const bx = CID.bueiro.x, bz = CID.bueiro.z, prof = 3.2;
+        const parede = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, prof, 32, 1, true), lambert({ map: textura(texPedra('#6A6058', '20,16,12', 676, true), [4, 3]), side: T.BackSide })); parede.position.set(bx, -prof / 2, -bz); parede.receiveShadow = true; cena.add(parede);
+        const escuro = new T.Mesh(new T.CylinderGeometry(0.499, 0.499, prof * 0.7, 32, 1, true), new T.MeshBasicMaterial({ color: 0x000000, side: T.BackSide, transparent: true, opacity: 0.85 })); escuro.position.set(bx, -prof * 0.65, -bz); cena.add(escuro);
+        const fundo = new T.Mesh(new T.CircleGeometry(0.5, 32).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0x3a1a08 })); fundo.position.set(bx, -prof, -bz); cena.add(fundo);
+        const aro = new T.Mesh(new T.TorusGeometry(0.52, 0.045, 10, 48), lambert({ color: 0x34343c })); aro.rotation.x = Math.PI / 2; aro.position.set(bx, 0.012, -bz); cena.add(aro);
+        const fer = lambert({ color: 0x5a3a24 }), L = [];
+        for (const dz of [-0.16, 0.16]) { const r = new T.Mesh(new T.CylinderGeometry(0.018, 0.018, prof, 6), fer); r.position.set(bx + 0.44, -prof / 2 + 0.05, -(bz + dz)); cena.add(r); }
+        for (let y = -0.12; y > -prof; y -= 0.3) { const d = new T.Mesh(new T.CylinderGeometry(0.016, 0.016, 0.34, 6), fer); d.rotation.x = Math.PI / 2; d.position.set(bx + 0.44, y, -bz); cena.add(d); }
+        const br = new T.Sprite(new T.SpriteMaterial({ map: textura(texBrilho('255,150,60')), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.55 })); br.scale.set(1.0, 1.0, 1); br.position.set(bx, -prof + 0.3, -bz); cena.add(br); }
       // cartazes no beco também
     }
     texC.forEach((t, v) => lote(new T.PlaneGeometry(1, 1), lambert({ map: t, transparent: true, alphaTest: 0.4, side: T.DoubleSide }), cartazes[v], true));
@@ -1081,7 +1093,8 @@
       const pts = new T.Points(g, m); pts.frustumCulled = false; cena.add(pts); }
     R = { renderer, canvas, cena, camera, uni, arvores: [], magia: montarMagia(cena, uni), ceuMat, lua, sol, hemi, dir, pontos, chamas, nevoas: [], runasMat: new T.MeshBasicMaterial(), grupoCeu, esc,
       PAL: PAL_CIDADE, nevoaPerto: [40, 24, 16], nevoaLonge: [280, 180, 120], forcaHemi: [1.15, 0.6, 0.3], forcaSol: [3.0, 2.2, 1.8], solEl: 0.95, solX: 0.3,
-      altura: () => 0.0, naTrilha: () => false, raiosSol: false, semRaiosLua: true, figPool: [], contatoPool: [] };
+      altura: () => 0.0, naTrilha: () => false, raiosSol: false, semRaiosLua: true, figPool: [], contatoPool: [],
+      extra: (o) => { const k = o.bueiro || 0, tm = CID.tampa; if (!tm) return; tm.position.set(CID.bueiro.x + 0.1 * k, 0.025 + 0.06 * Math.sin(Math.PI * k), -(CID.bueiro.z + 1.0 * k)); tm.rotation.set(-0.12 * Math.sin(Math.PI * k), 0, 0); } };
   }
 
   // ---------------- MUNDO 5: O Fosso (Parte 6) ----------------
