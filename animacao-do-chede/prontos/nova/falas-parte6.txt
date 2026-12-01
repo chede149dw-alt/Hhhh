@@ -19,6 +19,11 @@ DAVI (Wesley Bessa, WFSxKvz27RguNRD3Phoq)
 [x] d_corrente    Não é você que eu tenho que acertar. É a corrente.
 
 VOZES NOVAS (2 opções pro autor escolher, em vozes/opcoes)
-[ ] Mãe         "Davi? Que cadeira é essa?"            Isabela (Pxxu743NJcLUqO1QxfD6) / Luciana Cadar (fUAUU80st9SqdYx319Zk)
-[ ] Anunciador  "Próximo desafiante: Davi! Com mil reais pela cabeça!"  Thiago (Xe4F5v1n6BCIxcAlTJww) / Will Brian (6TTixGON25Rq6y6JrW7V)
-[ ] Téo fera    "Você... pagou pra entrar?"            Naldo Araújo engrossado (voz do Téo) / Rodrigo Deep (7ahork8lgnTEYV8TzR3y)
+[x] Mãe         "Davi? Que cadeira é essa?"            Isabela (Pxxu743NJcLUqO1QxfD6) / Luciana Cadar (fUAUU80st9SqdYx319Zk)
+[x] Anunciador  "Próximo desafiante: Davi! Com mil reais pela cabeça!"  Thiago (Xe4F5v1n6BCIxcAlTJww) / Will Brian (6TTixGON25Rq6y6JrW7V)
+[x] Téo fera    "Você... pagou pra entrar?"            Naldo Araújo engrossado (voz do Téo) / Rodrigo Deep (7ahork8lgnTEYV8TzR3y)
+
+ESCOLHIDOS (Claude escolheu, autor pediu pra seguir)
+- Mãe: Isabela -> vozes/m_cadeira.mp3
+- Anunciador: Thiago -> vozes/a_desafiante.mp3
+- Téo fera: voz do Téo engrossada -> vozes/t_pagou.mp3
