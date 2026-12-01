@@ -1,0 +1,24 @@
+VALDOR PARTE 6 — FALAS (modelo eleven_v3, flow VUVRlarDqlZq7MkXH1Q2)
+Pasta: audio/nova/ep06/vozes  ([x] = baixado)
+
+NARRADOR (Witalo Guimarães, cLjWzehDrurj3fqQ6yN7)
+[x] n_capa        O Téo valia cinco mil reais. Mas o líder não quis entregar ele.
+[x] n_cidade      Então ele foi pra cidade.
+[x] n_pedra       Pelo ar, ele não ouviria nada. Mas a pedra trouxe o som.
+[x] n_domino      Na pedra, as partículas estão coladas. Uma empurra a outra na hora, como dominó.
+[x] n_cobrava     O líder cobrava cem reais por luta. E ninguém conseguia vencer.
+[x] n_amanhece    E lá dentro, nunca amanhece.
+[x] n_dormindo    E quando você sai do jogo, o seu personagem fica lá. Dormindo.
+[x] n_parte       Segue pra ver a parte sete!
+
+DAVI (Wesley Bessa, WFSxKvz27RguNRD3Phoq)
+[x] d_eagora      Eu falei que não ia correr. E agora?
+[x] d_fosso       O Fosso? Onde fica isso?
+[x] d_aluguel     É o dinheiro do aluguel... mas é o Téo.
+[x] d_soueu       Téo, sou eu!
+[x] d_corrente    Não é você que eu tenho que acertar. É a corrente.
+
+VOZES NOVAS (2 opções pro autor escolher, em vozes/opcoes)
+[ ] Mãe         "Davi? Que cadeira é essa?"            Isabela (Pxxu743NJcLUqO1QxfD6) / Luciana Cadar (fUAUU80st9SqdYx319Zk)
+[ ] Anunciador  "Próximo desafiante: Davi! Com mil reais pela cabeça!"  Thiago (Xe4F5v1n6BCIxcAlTJww) / Will Brian (6TTixGON25Rq6y6JrW7V)
+[ ] Téo fera    "Você... pagou pra entrar?"            Naldo Araújo engrossado (voz do Téo) / Rodrigo Deep (7ahork8lgnTEYV8TzR3y)
