@@ -912,7 +912,7 @@
       g.fillStyle = '#D9C49A'; g.fillRect(70, 180, w - 140, 300); g.strokeStyle = '#3A1E14'; g.lineWidth = 5; g.strokeRect(70, 180, w - 140, 300);
       g.save(); g.beginPath(); g.rect(72, 182, w - 144, 296); g.clip();
       let feito = false;
-      try { if (window.desenharItem && window.criarTeoFera) { window.desenharItem(g, { fabrica: 'criarTeoFera', opcoes: { estagio: 4, roupa: 'B' }, vista: 'frente', pose: 'rugindo', registroPoses: 'TEO_FERA_POSES', expressao: 'raiva' }, w / 2, 1080, 900); feito = true; } } catch (e) { feito = false; }
+      try { if (window.desenharItem && window.criarTeoLobisomem) { window.desenharItem(g, { fabrica: 'criarTeoLobisomem', vista: 'frente', pose: 'rugindo', registroPoses: 'TEO_LOBISOMEM_POSES', expressao: 'rugido' }, w / 2, 900, 720); feito = true; } } catch (e) { feito = false; }
       if (!feito) { g.fillStyle = '#4A2A1A'; g.beginPath(); g.moveTo(w / 2 - 90, 470); g.lineTo(w / 2 - 110, 260); g.lineTo(w / 2 - 60, 310); g.lineTo(w / 2, 240); g.lineTo(w / 2 + 60, 310); g.lineTo(w / 2 + 110, 260); g.lineTo(w / 2 + 90, 470); g.closePath(); g.fill(); g.fillStyle = '#FFD040'; g.beginPath(); g.arc(w / 2 - 34, 350, 10, 0, 7); g.arc(w / 2 + 34, 350, 10, 0, 7); g.fill(); }
       g.restore();
       g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(230,200,150,0.35)'; g.fillRect(70, 180, w - 140, 300); g.globalCompositeOperation = 'source-over';
