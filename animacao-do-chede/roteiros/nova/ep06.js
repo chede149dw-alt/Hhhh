@@ -827,14 +827,14 @@
       const cam = camFos(api, { x: 0, y: 1.9, z: 8.6, f: 1050, cy: 1000, mov: { orbita: 0.05, empurra: 0.06, sobe: 0, dist: 4 } });
       let rf; const r = MOV().respira(api.t, 'frente'); r.pose = { ...window.TEO_LOBISOMEM_POSES.garras.angulos, _cauda: r.pose._cauda, _juba: r.pose._juba };
       fos(ctx, api, cam, [{ f: () => (rf = api.personagem3d(cam, fera(r, { expressao: 'rugido' }), 0, 12.6, 2.6, { luz: LUZ_FOGO })), cor: QUENTE }], { cena: { publico: 1 }, depois: () => correntesFera(ctx, api, cam, rf) });
-      const k = api.fase(0.3, 0.7, 'volta'); selo(ctx, api, 540, 1500, 'R$ 5.000 PELO TÉO', k, '#FF8A7A', 64);
+      const k = api.fase(0.3, 0.7, 'volta'); selo(ctx, api, 540, 1500, 'R$ 5.000 PELO TÉO', k, '#FF8A7A', 64); api.rosto(540, 1500, 110);
     },
     // 2) o Davi sozinho no cânion de manhã, com o pedaço de corrente
     sozinho(ctx, u, d, api) {
       const cam = camDia(api, { x: 0.6, y: 1.4, z: 2.4, cy: 1000, f: 1100, mov: { orbita: 0.06, empurra: 0.05, sobe: 0, dist: 3 } });
       let rd; dia(ctx, api, cam, [{ f: () => (rd = api.personagem3d(cam, { ...DAVIA, pose: 'agachado', expressao: expr('preocupado', { olhar: [0, 0.012] }), voz: 'davi' }, 0.2, 5.2, 1.76, { rumo: -0.3, luz: LUZ_DIA })) }], { forca: 0.3 });
       if (rd && rd.pontoMundo) { const m = rd.pontoMundo('mao_d', [0, 0.2]); corrente(ctx, [m.x - 30, m.y], [m.x + 70, m.y + 90], api.t, 1, 10); }
-      const k = api.fase(0.2, 0.6, 'volta'); visor(ctx, 540, 1460, 860, 170, '#FF5A4A', k); if (k > 0) { api.texto('TÉO', 540, 1420, 50, { cor: '#FF8A7A' }); api.texto('LOCALIZAÇÃO DESCONHECIDA', 540, 1490, 44); }
+      const k = api.fase(0.2, 0.6, 'volta'); api.rosto(540, 1460, 120); visor(ctx, 540, 1460, 860, 170, '#FF5A4A', k); if (k > 0) { api.texto('TÉO', 540, 1420, 50, { cor: '#FF8A7A' }); api.texto('LOCALIZAÇÃO DESCONHECIDA', 540, 1490, 44); }
       relogio(ctx, 540, 330, '22:41:' + String(7 - Math.floor(u) % 60).padStart(2, '0'), api.fase(0.8, 1.2), 60);
     },
     // 3) a cidade de Valdor: rua cheia, o Davi andando
@@ -883,7 +883,7 @@
       fundoCiencia(ctx);
       particulas(ctx, 90, 300, 900, 420, 1, 46, (api.t * 0.9) % 1.3, '#C8A882');
       domino(ctx, 110, 1150, 20, 44, cl((u - 0.8) / 1.8));
-      selo(ctx, api, 540, 1450, 'NA PEDRA, O SOM CORRE', api.fase(2.6, 3.0, 'volta'), AMARELO, 54);
+      api.rosto(540, 1520, 160); selo(ctx, api, 540, 1450, 'NA PEDRA, O SOM CORRE', api.fase(2.6, 3.0, 'volta'), AMARELO, 54);
       selo(ctx, api, 540, 1590, '15 VEZES MAIS RÁPIDO', api.fase(2.8, 3.2, 'volta'), AMARELO, 66);
     },
     // 9) a tampa do bueiro e a escada escura
@@ -899,7 +899,7 @@
       const cam = camFos(api, { x: -4.5, y: 4.6, z: 7.5, yaw: 0.42, cy: 700, f: 850, mov: { orbita: 0.08, empurra: 0.04, sobe: 0, dist: 10 } });
       let rf; const r = MOV().respira(api.t, 'frente');
       fos(ctx, api, cam, [{ f: () => (rf = api.personagem3d(cam, fera(r), 0, 12.6, 2.6, { luz: LUZ_FOGO })), cor: QUENTE }], { cena: { publico: 0.9 }, depois: () => correntesFera(ctx, api, cam, rf, { tam: 8 }) });
-      const k = api.fase(0.4, 0.8, 'volta'); visor(ctx, 540, 1420, 880, 220, AMARELO, k);
+      const k = api.fase(0.4, 0.8, 'volta'); api.rosto(540, 1500, 260); visor(ctx, 540, 1420, 880, 220, AMARELO, k);
       if (k > 0) { const n = Math.round(mix(180, 214, api.fase(0.6, 2.4))); api.texto(`FILA: ${n} LUTADORES`, 540, 1390, 56); api.texto(`R$ ${(n * 100).toLocaleString('pt-BR')}`, 540, 1470, 70, { cor: '#7FE08A' }); }
       selo(ctx, api, 540, 1660, 'MAIS QUE OS 5 MIL', api.fase(2.6, 3.0, 'volta'), '#FF8A7A', 56);
     },
@@ -919,7 +919,7 @@
       Combate.aluguel(ctx, v / 1200, reaisTxt(v), { dias: '27 DIAS', y: 150 });
       if (paga > 0 && paga < 1) { ctx.save(); ctx.globalAlpha = 1 - paga; api.texto('- R$ 100,00', 760, 330 + paga * 60, 64, { cor: '#FF5A4A' }); ctx.restore(); }
       const kb = api.fase(1.8, 2.1, 'volta'); zoomEm(ctx, 540, 1000, kb * (paga > 0 && paga < 0.3 ? 0.92 : 1), () => { ctx.save(); ctx.fillStyle = '#2FA84F'; ctx.beginPath(); ctx.roundRect(340, 940, 400, 120, 60); ctx.fill(); ctx.restore(); api.texto('PAGAR', 540, 1002, 64); });
-      close(api, { ...DAVIA, pose: { cabeca: -4 }, expressao: expr('preocupado', { olhar: [0, -0.012] }), voz: 'davi' }, 560, 1560, 720, { luz: LUZ_FOGO });
+      close(api, { ...DAVIA, pose: { cabeca: -4 }, expressao: expr('preocupado', { olhar: [0, -0.012] }), voz: 'davi' }, 560, 1660, 520, { luz: LUZ_FOGO }); api.rosto(540, 670, 200); api.rosto(540, 1000, 70);
     },
     // 13) o portão sobe e o anunciador chama o Davi
     desafiante(ctx, u, d, api) {
@@ -928,7 +928,7 @@
         const cam = camFos(api, { x: 0.6, y: 1.5, z: 9.6, yaw: Math.PI, cy: 960, f: 1000, mov: { orbita: 0.04, empurra: 0.08, sobe: 0, dist: 4 } });
         const zD = mix(5.6, 7.2, api.fase(0.8, 2.6));
         fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...DAVIA, pose: 'andando', expressao: 'determinado' }, 0.1, zD, 1.76, { rumo: Math.PI, luz: LUZ_FOGO }), cor: QUENTE }], { cena: { portao: sobe, publico: 1 } });
-        const k = api.fase(1.2, 1.6, 'volta'); visor(ctx, 540, 1500, 900, 170, '#FF8A7A', k); if (k > 0) { api.texto('DAVI · NV 13', 540, 1470, 56); api.texto('RECOMPENSA R$ 1.000', 540, 1535, 46, { cor: '#FF8A7A' }); }
+        const k = api.fase(1.2, 1.6, 'volta'); api.rosto(540, 1500, 110); visor(ctx, 540, 1500, 900, 170, '#FF8A7A', k); if (k > 0) { api.texto('DAVI · NV 13', 540, 1470, 56); api.texto('RECOMPENSA R$ 1.000', 540, 1535, 46, { cor: '#FF8A7A' }); }
       } else {
         const C = V().FOS.camarote, cam = camFos(api, { x: -0.1, y: C.y + 1.3, z: C.z - 4.6, cy: 900, f: 1000, mov: { orbita: 0.04, empurra: 0.08, sobe: 0, dist: 4 } });
         const palma = Math.sin(api.t * 9) > 0 ? 1 : 0;
@@ -977,7 +977,7 @@
         { f: () => (rd = api.personagem3d(cam, { ...DAVIE, pose: corta > 0 ? { braco_d: mix(-150, 40, corta), antebraco_d: -20, tronco: mix(-8, 12, corta) } : { braco_d: 40, antebraco_d: -60, braco_e: -60, antebraco_e: 30 }, expressao: 'determinado' }, LUTAX, 12.2, 1.76, { olhaPara: [-1, 12.4], luz: LUZ_FOGO })), cor: QUENTE },
       ], { depois: () => { muralhaGelo(ctx, cam, 0.0, 12.3, 1.6, ice, api.t, 0); if (!quebra) correntesFera(ctx, api, cam, rf, { tam: 12, gelo: api.fase(1.2, 1.5), fumaca: false }); } });
       flash(ctx, u - 2.0);
-      if (quebra) { const k = api.fase(2.05, 2.4, 'volta'); selo(ctx, api, 540, 1500, 'CORRENTE QUEBRADA', k, '#BFE8FF', 64); destrocos(ctx, cam, 0, 1.2, 12.4, (u - 2.0) / 1.2, { cor: '#DDE8F8' }); }
+      if (quebra) { const k = api.fase(2.05, 2.4, 'volta'); api.rosto(540, 1500, 110); selo(ctx, api, 540, 1500, 'CORRENTE QUEBRADA', k, '#BFE8FF', 64); destrocos(ctx, cam, 0, 1.2, 12.4, (u - 2.0) / 1.2, { cor: '#DDE8F8' }); }
     },
     // 18) os olhos piscam: amarelo... castanho
     olhos(ctx, u, d, api) {
@@ -1013,7 +1013,7 @@
       const r = MOV().respira(api.t, 'tq');
       fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, fera(r, { expressao: 'rugido' }), -1.4, 12.2, 2.6, { luz: LUZ_FOGO }), cor: QUENTE }], { cena: { jaulas: 1, publico: 0.2 },
         depois: () => { const q = cam.p(0.4, 0, 12.0), a = 1.76 * q.s; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(-Math.PI / 2); window.desenharItem(ctx, { ...DAVIA, pose: { braco_d: 10, braco_e: -10 }, expressao: expr('neutro', { palpebra: 1 }) }, 0.1 * a, a / 2, a); ctx.restore(); } });
-      const pisca = Math.sin(api.t * 6) > -0.3 ? 1 : 0.3;
+      const pisca = Math.sin(api.t * 6) > -0.3 ? 1 : 0.3; api.rosto(540, 1460, 130);
       visor(ctx, 540, 1460, 760, 200, '#FF5A4A', api.fase(0.2, 0.5) * pisca); if (api.fase(0.2, 0.5) > 0) { api.texto('DESCONECTADO', 540, 1430, 66, { cor: '#FF8A7A' }); api.texto('RECOMPENSA R$ 1.000', 540, 1505, 44); }
       relogio(ctx, 540, 330, '22:17:' + String(44 - Math.floor(u) % 60).padStart(2, '0'), api.fase(1.6, 2.0), 60);
     },
