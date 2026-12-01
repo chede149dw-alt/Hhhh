@@ -54,7 +54,9 @@
       for (const x of lados) pc.linha(P((q) => q.arc(x, -0.13, 0.04, 0, Math.PI * 2)), pc.interno * 1.4, '#E2B44A');
     });
     if (capacete) naMao(def, 'e', 'capacete', (pc) => {
-      // capacete de realidade virtual: casco escuro arredondado, visor azul brilhando, alça
+      // capacete de realidade virtual em 3D (efeitos/capacete-3d.js), segurado pela borda de baixo
+      const im = window.CapaceteVR && window.CapaceteVR.imagem({ yaw: -0.55, pitch: 0.12, rolo: 0.15, luz: 0.6 });
+      if (im) { pc.ctx.save(); pc.ctx.drawImage(im, -0.62, -0.05, 1.24, 1.24); pc.ctx.restore(); return; }
       pc.ctx.save(); pc.ctx.rotate(-0.3);
       pc.linha(P((q) => { q.moveTo(-0.32, 0.25); q.quadraticCurveTo(0, -0.05, 0.32, 0.25); }), pc.interno * 3, '#2A2A32');
       pc.peca(P((q) => q.ellipse(0, 0.42, 0.38, 0.3, 0, 0, Math.PI * 2)), fixo('#3A3C48', '#22232C', '#5A5E70'), { sombra: 0.2 });

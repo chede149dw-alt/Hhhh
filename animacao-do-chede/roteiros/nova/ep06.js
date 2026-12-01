@@ -1004,7 +1004,7 @@
       const real = u > 0.7;
       if (!real) { const cam = camFos(api, { mov: false }); fos(ctx, api, cam, [], { forca: 0 }); chuvisco(ctx, api.fase(0, 0.5), api.t); return; }
       quarto6(ctx, api, { x: 0.3, y: 1.3, z: 0.6, yaw: 0.25 }, { portaAberta: 1, desfoque: 4 });
-      close(api, { ...MAE, opcoes: { capacete: true, nota: true }, pose: { braco_d: 40, antebraco_d: -100, braco_e: -20, antebraco_e: 30, cabeca: 4 }, expressao: 'raiva', voz: 'mae' }, 560, 640, 640, { luz: LUZ_QUARTO });
+      close(api, { ...MAE, opcoes: { capacete: true, nota: true }, pose: { braco_d: 46, antebraco_d: -96, mao_d: -10, braco_e: -52, antebraco_e: 70, mao_e: 10, cabeca: 4 }, expressao: 'raiva', voz: 'mae' }, 540, 560, 250, { luz: LUZ_QUARTO });
       chuvisco(ctx, 1 - api.fase(0.7, 1.1), api.t);
     },
     // 21) de volta ao jogo: o Davi dormindo no meio da arena, DESCONECTADO, as jaulas abertas

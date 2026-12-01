@@ -16,6 +16,7 @@
     "personagens/nova/fosso.js",
     "motor/vendor/three-r160.min.js",
     "cenarios/valdor-3d.js",
+    "efeitos/capacete-3d.js",
     "cenarios/valdor-campo.js",
     "cenarios/valdor-noite.js",
     "efeitos/criaturas.js",
