@@ -48,8 +48,16 @@
       const g = ctx.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(200,170,130,${a})`); g.addColorStop(1, 'rgba(200,170,130,0)'); ctx.fillStyle = g; ctx.fillRect(px - r, py - r, r * 2, r * 2); }
     ctx.restore();
   }
-  function rugido(ctx, x, y, k, R, dir = -Math.PI / 2) {
+  function rugido(ctx, x, y, k, R, dir = null) {
     if (k <= 0 || k >= 1) return;
+    if (dir === null) { // grito de frente para a câmera: anéis saindo da boca
+      ctx.save();
+      for (let j = 0; j < 5; j++) { const kk = k * 1.5 - j * 0.14; if (kk <= 0 || kk >= 1) continue; const r = R * (0.06 + kk * 0.75), a = (1 - kk);
+        ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,200,120,${0.3 * a})`; ctx.lineWidth = R * 0.035 * (1 - kk * 0.7); ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.8, 0, 0, TAU); ctx.stroke();
+        ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = `rgba(255,250,235,${0.55 * a})`; ctx.lineWidth = R * 0.007; ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.8, 0, 0, TAU); ctx.stroke(); }
+      for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU + rnd(i) * 0.3, r0 = R * (0.22 + k * 0.5), r1 = r0 + R * 0.1 * (1 - k); ctx.strokeStyle = `rgba(255,240,210,${0.55 * (1 - k)})`; ctx.lineWidth = R * 0.007; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0 * 0.8); ctx.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1 * 0.8); ctx.stroke(); }
+      ctx.restore(); return;
+    }
     ctx.save(); ctx.lineCap = 'round';
     for (let j = 0; j < 5; j++) { const kk = (k * 1.6 - j * 0.16); if (kk <= 0 || kk >= 1) continue; const r = R * (0.1 + kk * 0.9), a = (1 - kk) * 0.8;
       ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,220,150,${0.35 * a})`; ctx.lineWidth = R * 0.05 * (1 - kk); ctx.beginPath(); ctx.arc(x, y, r, dir - 0.75, dir + 0.75); ctx.stroke();

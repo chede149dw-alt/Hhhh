@@ -450,7 +450,7 @@
   (function () {
     const POS = () => window.TEO_LOBISOMEM_POSES;
     const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), suave = (k) => k * k * (3 - 2 * k), rapido = (k) => 1 - Math.pow(1 - k, 3);
-    const misturar = (a, b, k) => { const o = {}; for (const ch of new Set([...Object.keys(a), ...Object.keys(b)])) { const va = a[ch], vb = b[ch]; if (Array.isArray(va) || Array.isArray(vb)) { const x = va || [0, 0], y = vb || [0, 0]; o[ch] = [x[0] + (y[0] - x[0]) * k, x[1] + (y[1] - x[1]) * k]; } else o[ch] = (va || 0) + ((vb || 0) - (va || 0)) * k; } return o; };
+    const misturar = (a, b, k) => { const o = {}; for (const ch of new Set([...Object.keys(a), ...Object.keys(b)])) { const va = a[ch], vb = b[ch]; if (Array.isArray(va) || Array.isArray(vb)) { const z0 = /^_escala/.test(ch) ? [1, 1] : [0, 0], x = va || z0, y = vb || z0; o[ch] = [x[0] + (y[0] - x[0]) * k, x[1] + (y[1] - x[1]) * k]; } else o[ch] = (va || 0) + ((vb || 0) - (va || 0)) * k; } return o; };
     // chaves: [[k, pose, 'golpe'?], ...] — 'golpe' chega rápido (como um soco) em vez de suave
     const chaves = (lista, k) => { if (k <= lista[0][0]) return { ...lista[0][1] }; for (let i = 0; i < lista.length - 1; i++) { const [k0, p0] = lista[i], [k1, p1, tipo] = lista[i + 1]; if (k <= k1) { const u = (k - k0) / (k1 - k0); return misturar(p0, p1, tipo === 'golpe' ? rapido(u) : suave(u)); } } return { ...lista[lista.length - 1][1] }; };
     const num = (lista, k) => { if (k <= lista[0][0]) return lista[0][1]; for (let i = 0; i < lista.length - 1; i++) { const [k0, v0] = lista[i], [k1, v1, tipo] = lista[i + 1]; if (k <= k1) { const u = (k - k0) / (k1 - k0); return v0 + (v1 - v0) * (tipo === 'golpe' ? rapido(u) : suave(u)); } } return lista[lista.length - 1][1]; };
@@ -504,7 +504,8 @@
         const P = POS().parado.angulos, Rg = POS().rugindo.angulos;
         const inspira = { ...P, cabeca: -14, braco_d: 28, antebraco_d: -30, braco_e: -28, antebraco_e: 30, _escala_tronco: [1.05, 1.06], _desloca: [0, -0.05] };
         const tr = k > 0.42 && k < 0.86 ? Math.sin(t * 60) * 2.2 : 0;
-        const pose = chaves([[0, P], [0.3, inspira], [0.42, { ...Rg, cabeca: 12, _escala_tronco: [1.02, 1.0] }, 'golpe'], [0.86, { ...Rg, cabeca: 14 }], [1, P]], k);
+        const ruge = { ...Rg, cabeca: 10, braco_d: 70, antebraco_d: -30, mao_d: -20, braco_e: -70, antebraco_e: 30, mao_e: 20, _escala_tronco: [1.04, 1.03], _desloca: [0, 0.24] };
+        const pose = chaves([[0, P], [0.3, inspira], [0.42, ruge, 'golpe'], [0.86, { ...ruge, cabeca: 12 }], [1, P]], k);
         pose.cabeca += tr; pose.tronco = (pose.tronco || 0) + tr * 0.4; pose._juba = 14 * Math.sin(t * 25) * (k > 0.42 && k < 0.86 ? 1 : 0);
         return { vista: 'frente', pose: vivo(pose, t, 0.5), expressao: k > 0.36 && k < 0.9 ? 'rugido' : 'raiva', dx: 0, dy: 0, fx: { rugido: k > 0.42 && k < 0.95 ? (k - 0.42) / 0.53 : 0 }, tremor: k > 0.42 && k < 0.86 ? 0.45 : 0 };
       },

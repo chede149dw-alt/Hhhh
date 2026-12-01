@@ -46,7 +46,7 @@ const raiz = process.argv[2], saida = process.argv[3], FPS = 30;
         if (fx.vel) FeraFx.vel(g, q.x, y, fx.vel, alt, -1);
         if (fx.poeira) FeraFx.poeira(g, q.x, q.y, fx.poeira, alt);
         if (fx.onda) FeraFx.onda(g, q.x, q.y, fx.onda, alt);
-        if (fx.rugido) { const b0 = rig.pontoMundo('cabeca', [0, -0.3]); FeraFx.rugido(g, b0.x, b0.y, fx.rugido, alt * 0.9, Math.PI); FeraFx.rugido(g, b0.x, b0.y, fx.rugido, alt * 0.9, 0); }
+        if (fx.rugido) { const b0 = rig.pontoMundo('cabeca', [0, -0.12]); FeraFx.rugido(g, b0.x, b0.y, fx.rugido, alt * 0.9); }
         if (fx.impacto) { const a = r.vista === 'perfil' ? rig.pontoMundo('mao_d', [0, 0.6]) : fx.onda !== undefined ? { x: q.x, y: q.y } : rig.pontoMundo('mao_d', [0, 0.7]); FeraFx.impacto(g, a.x, a.y, fx.impacto, alt); }
         Valdor3D.luz(g, cam, { t, mundo: 'fosso' });
         g.restore();
