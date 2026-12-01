@@ -263,7 +263,7 @@
   // ---------------- montagem do mundo ----------------
   let R = null; const MUNDOS = {};
   // escolhe o mundo do plano: o.mundo ou window.MUNDO_3D ('campo' = padrão, 'canion' = Cânion Vermelho)
-  function usar(o) { const m = (o && o.mundo) || window.MUNDO_3D || 'campo'; if (!MUNDOS[m]) { R = null; if (m === 'canion') montarCanion(); else if (m === 'masmorra') montarMasmorra(); else { montar(); R.figPool = []; R.contatoPool = []; } MUNDOS[m] = R; } R = MUNDOS[m]; }
+  function usar(o) { const m = (o && o.mundo) || window.MUNDO_3D || 'campo'; if (!MUNDOS[m]) { R = null; if (m === 'canion') montarCanion(); else if (m === 'masmorra') montarMasmorra(); else if (m === 'cidade') montarCidade(); else { montar(); R.figPool = []; R.contatoPool = []; } MUNDOS[m] = R; } R = MUNDOS[m]; }
   function montar() {
     const T = THREE, r = rng(2024), arvores = [];
     const canvas = document.createElement('canvas');
@@ -868,6 +868,222 @@
       altura: (x, z) => 0, naTrilha: () => false, raiosSol: true, solEl: 1.25, solX: 0.12, luaX: 0.04, nevoaCor: [0xf0c8a0, 0x96aae6], figPool: [], contatoPool: [], cristais, tochasBorda };
   }
 
+  // ---------------- MUNDO 4: Cidade de Valdor de dia (Parte 6) ----------------
+  // Rua de pedra (paralelepípedo) ao longo de Z, calçadas, casas enxaimel de 2–3 andares com empena virada para a rua,
+  // janelas com floreira e venezianas coloridas, barracas de feira, postes de lampião, bandeirinhas cruzando a rua,
+  // portão de pedra no fundo e castelo no morro (na névoa). Cartazes do homem-fera colados em todo lugar.
+  // Beco à direita (CID.beco) com a tampa de bueiro de ferro (CID.bueiro), por onde o Davi desce para o Fosso.
+  const CID = { FX: 4.4, rua: 3.2, beco: { z0: 28.4, z1: 31.6, fundo: 13 }, bueiro: { x: 8.4, z: 30 } };
+  const PAL_CIDADE = {
+    ceuTopo: ['#5C9CE6', '#5A5EA8', '#141E52'], ceuHz: ['#DCEEF8', '#F2A27A', '#3A4C96'], ceuBaixo: ['#B8D2E4', '#C98A86', '#26326A'],
+    nevoa: ['#CFE0EC', '#C9A0A0', '#24316A'], hemiCeu: ['#E6F2FF', '#F0B8A0', '#5C74C8'], hemiChao: ['#C8B49A', '#5A4A50', '#141A30'],
+    sol: ['#FFF0D2', '#FFB070', '#A8C0FF'],
+  };
+  function texCalcada() {
+    return tela(512, 512, (g, w, h) => {
+      g.fillStyle = '#6A625A'; g.fillRect(0, 0, w, h); const r = rng(606);
+      const lin = 8, hh = h / lin;
+      for (let j = 0; j < lin; j++) { let x = (j % 2) * -28; while (x < w) { const l = 44 + r() * 30, y = j * hh; const v = 150 + r() * 60, tom = `rgb(${v + 14},${v + 4},${v - 8})`;
+        for (const dx of [0, -w, w]) { g.fillStyle = tom; g.beginPath(); g.roundRect(x + 3 + dx, y + 3, l - 6, hh - 6, 12); g.fill(); g.fillStyle = 'rgba(255,250,240,0.18)'; g.beginPath(); g.roundRect(x + 6 + dx, y + 5, l - 14, (hh - 10) * 0.4, 8); g.fill(); g.fillStyle = 'rgba(20,16,12,0.18)'; g.beginPath(); g.roundRect(x + 5 + dx, y + hh * 0.6, l - 10, hh * 0.3, 8); g.fill(); }
+        x += l; } }
+      for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '255,255,255'},${0.04 + r() * 0.06})`; const s = 1 + r() * 3; g.fillRect(r() * w, r() * h, s, s); }
+    });
+  }
+  function texReboco() {
+    return tela(256, 256, (g, w, h) => { g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); const r = rng(616);
+      for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(${r() < 0.6 ? '120,100,80' : '255,255,255'},${0.04 + r() * 0.06})`; g.beginPath(); g.ellipse(r() * w, r() * h, 8 + r() * 40, 5 + r() * 24, r() * 3, 0, 7); g.fill(); }
+      for (let i = 0; i < 1200; i++) { g.fillStyle = `rgba(90,80,70,${0.05 + r() * 0.08})`; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+      g.fillStyle = 'rgba(80,60,40,0.12)'; g.fillRect(0, h - 26, w, 26); });
+  }
+  function texListras(a, b) { return tela(256, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? b : a; g.fillRect(i * 32, 0, 32, h); } g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(0, h - 10, w, 10); }); }
+  // cartaz do homem-fera (variante 0 = inteiro, 1 = rasgado no canto, 2 = mais desbotado)
+  function texCartaz(v) {
+    return tela(512, 720, (g, w, h) => {
+      const r = rng(700 + v);
+      g.fillStyle = v === 2 ? '#E6D8B8' : '#EDDDB0'; g.beginPath(); g.moveTo(8, 6);
+      for (let x = 8; x <= w - 8; x += 24) g.lineTo(x, 4 + r() * 8); for (let y = 6; y <= h - 8; y += 24) g.lineTo(w - 4 - r() * 8, y);
+      if (v === 1) { g.lineTo(w - 10, h - 170); g.lineTo(w - 120, h - 60); g.lineTo(w - 170, h - 8); } else g.lineTo(w - 8, h - 6);
+      for (let x = v === 1 ? w - 180 : w - 8; x >= 8; x -= 24) g.lineTo(x, h - 4 - r() * 8); for (let y = h - 8; y >= 6; y -= 24) g.lineTo(4 + r() * 8, y); g.closePath(); g.fill();
+      g.save(); g.clip();
+      for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(150,110,60,${0.04 + r() * 0.07})`; g.beginPath(); g.ellipse(r() * w, r() * h, 20 + r() * 70, 14 + r() * 40, r() * 3, 0, 7); g.fill(); }
+      g.strokeStyle = '#6A2A1E'; g.lineWidth = 8; g.strokeRect(26, 26, w - 52, h - 52);
+      g.textAlign = 'center'; g.fillStyle = '#3A1E14'; g.font = '900 50px Inter'; g.fillText('VENÇA O', w / 2, 96); g.font = '900 62px Inter'; g.fillText('HOMEM-FERA', w / 2, 158);
+      // retrato da fera: o próprio boneco, se estiver carregado; senão uma silhueta
+      g.fillStyle = '#D9C49A'; g.fillRect(70, 180, w - 140, 300); g.strokeStyle = '#3A1E14'; g.lineWidth = 5; g.strokeRect(70, 180, w - 140, 300);
+      g.save(); g.beginPath(); g.rect(72, 182, w - 144, 296); g.clip();
+      let feito = false;
+      try { if (window.desenharItem && window.criarTeoFera) { window.desenharItem(g, { fabrica: 'criarTeoFera', opcoes: { estagio: 4 }, vista: 'frente', pose: 'rugindo', registroPoses: 'TEO_FERA_POSES', expressao: 'raiva' }, w / 2, 1080, 900); feito = true; } } catch (e) { feito = false; }
+      if (!feito) { g.fillStyle = '#4A2A1A'; g.beginPath(); g.moveTo(w / 2 - 90, 470); g.lineTo(w / 2 - 110, 260); g.lineTo(w / 2 - 60, 310); g.lineTo(w / 2, 240); g.lineTo(w / 2 + 60, 310); g.lineTo(w / 2 + 110, 260); g.lineTo(w / 2 + 90, 470); g.closePath(); g.fill(); g.fillStyle = '#FFD040'; g.beginPath(); g.arc(w / 2 - 34, 350, 10, 0, 7); g.arc(w / 2 + 34, 350, 10, 0, 7); g.fill(); }
+      g.restore();
+      g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(230,200,150,0.35)'; g.fillRect(70, 180, w - 140, 300); g.globalCompositeOperation = 'source-over';
+      g.fillStyle = '#B0281E'; g.font = '900 58px Inter'; g.fillText('LEVE R$ 5.000', w / 2, 552);
+      g.fillStyle = '#3A1E14'; g.font = '800 40px Inter'; g.fillText('LUTA: R$ 100', w / 2, 604);
+      g.font = '900 46px Inter'; g.fillText('O FOSSO', w / 2, 660);
+      g.font = '700 19px Inter'; g.fillStyle = '#5A3A2A'; g.fillText('ENTRADA: SÓ QUEM OUVE ENCONTRA.', w / 2, 690);
+      if (v === 2) { g.fillStyle = 'rgba(240,230,210,0.35)'; g.fillRect(0, 0, w, h); }
+      g.restore();
+    });
+  }
+  function montarCidade() {
+    const T = THREE, r = rng(1606);
+    const canvas = document.createElement('canvas');
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    const esc = 0.75; renderer.setPixelRatio(1); renderer.setSize(Math.round(W * esc), Math.round(H * esc), false);
+    renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    const cena = new T.Scene(); cena.fog = new T.Fog(0xcfe0ec, 40, 260);
+    const camera = new T.PerspectiveCamera(60, W / H, 0.05, 900);
+    const uni = { uTempo: { value: 0 }, uNoite: { value: 0 } };
+    const lambert = (o) => new T.MeshLambertMaterial(o);
+    const ceuMat = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { topo: { value: new T.Color() }, hz: { value: new T.Color() }, baixo: { value: new T.Color() } },
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 topo; uniform vec3 hz; uniform vec3 baixo; varying vec3 vP; void main(){ float y = normalize(vP).y; vec3 c = y > 0.0 ? mix(hz, topo, pow(clamp(y*1.6,0.0,1.0),0.7)) : mix(hz, baixo, clamp(-y*6.0,0.0,1.0)); gl_FragColor = vec4(c,1.0);\n#include <colorspace_fragment>\n}' });
+    const grupoCeu = new T.Group(); cena.add(grupoCeu);
+    const ceu = new T.Mesh(new T.SphereGeometry(800, 32, 16), ceuMat); ceu.frustumCulled = false; ceu.renderOrder = -10; grupoCeu.add(ceu);
+    const lua = new T.Sprite(new T.SpriteMaterial({ map: textura(texLua()), transparent: true, depthWrite: false, fog: false })); lua.scale.set(260, 260, 1); grupoCeu.add(lua);
+    const sol = new T.Sprite(new T.SpriteMaterial({ map: textura(texBrilho('255,240,200')), transparent: true, depthWrite: false, fog: false, blending: T.AdditiveBlending })); sol.scale.set(260, 260, 1); grupoCeu.add(sol);
+    // nuvens chapadas no céu
+    { const tn = textura(texNevoa()); for (let i = 0; i < 14; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: tn, transparent: true, depthWrite: false, fog: false, opacity: 0.75 })); const a = (r() - 0.5) * 2.2, el = 0.12 + r() * 0.3, w = 120 + r() * 160; s.position.set(Math.sin(a) * 600, el * 600, -Math.cos(a) * 600); s.scale.set(w, w * 0.32, 1); grupoCeu.add(s); } }
+    const hemi = new T.HemisphereLight(0xffffff, 0x887766, 1); cena.add(hemi);
+    const dir = new T.DirectionalLight(0xffffff, 1); dir.castShadow = true; dir.shadow.mapSize.set(2048, 2048);
+    Object.assign(dir.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 160 }); dir.shadow.camera.updateProjectionMatrix(); dir.shadow.bias = -0.0008; dir.shadow.normalBias = 0.03;
+    cena.add(dir); cena.add(dir.target);
+    const pontos = []; for (let i = 0; i < 9; i++) { const p = new T.PointLight(0xffa050, 0, 9, 1.6); cena.add(p); pontos.push(p); }
+    const caixa = new T.BoxGeometry(1, 1, 1), branco = new T.Color(1, 1, 1), o3 = new T.Object3D();
+    // [x, y, Z, sx, sy, sz, rx, ry, rz, cor]
+    const lote = (geo, mat, L, sombra = true) => { if (!L.length) return null; const m = new T.InstancedMesh(geo, mat, L.length); L.forEach((it, i) => { o3.position.set(it[0], it[1], -it[2]); o3.rotation.set(it[6] || 0, it[7] || 0, it[8] || 0, 'YXZ'); o3.scale.set(it[3], it[4], it[5]); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); m.setColorAt(i, it[9] !== undefined ? new T.Color(it[9]) : branco); }); m.castShadow = sombra; m.receiveShadow = true; cena.add(m); return m; };
+    const { FX, rua } = CID, B = CID.beco;
+    // chão: lajes de pedra em tudo, paralelepípedo na rua, meio-fio e calçadas
+    { const t = textura(texPedra('#B8AC98', '60,50,40', 616, true), [60, 140]); const m = new T.Mesh(new T.PlaneGeometry(120, 280).rotateX(-Math.PI / 2), lambert({ map: t })); m.position.set(0, -0.02, -100); m.receiveShadow = true; cena.add(m); }
+    { const t = textura(texCalcada(), [rua * 2 / 1.0, 180 / 1.0]); const m = new T.Mesh(new T.PlaneGeometry(rua * 2, 180).rotateX(-Math.PI / 2), lambert({ map: t, color: 0xfff6ea })); m.position.set(0, 0.0, -70); m.receiveShadow = true; cena.add(m); }
+    { const t = textura(texPedra('#CEC2AE', '70,60,50', 626, true), [1, 90]); for (const s of [-1, 1]) { const m = new T.Mesh(new T.BoxGeometry(FX - rua, 0.14, 180), lambert({ map: t })); m.position.set(s * (rua + FX) / 2, 0.07, -70); m.receiveShadow = true; cena.add(m); const mf = new T.Mesh(new T.BoxGeometry(0.16, 0.16, 180), lambert({ color: 0x9a907e })); mf.position.set(s * (rua + 0.08), 0.08, -70); mf.receiveShadow = true; cena.add(mf); } }
+    // casas
+    const paredes = [], base = [], vigas = [], vidros = [], molduras = [], venez = [], floreiras = [], flores = [], portas = [], empenas = [], telhas = [], cumeeiras = [], chamines = [], placas = [];
+    const cartazes = [[], [], []];
+    const REBOCO = ['#F2E6CC', '#EAD8B8', '#F4EEDF', '#E8D2C0', '#DCE4D0', '#F0DCB0', '#E6E0D2'], TELHA = ['#B8502E', '#A0442A', '#C86A3A', '#5A6A86', '#4E5A72', '#8A3A2A'], VENEZ = ['#3E7A55', '#3A5E9A', '#A8362E', '#2E6A70', '#C08A2E'], VIGA = '#4A2E1E';
+    const cartaz = (x, y, Z, lado, tilt, s = 1.3, v = Math.floor(r() * 3)) => cartazes[v].push([x - lado * 0.035, y, Z, 0.62 * s, 0.87 * s, 1, 0, -lado * Math.PI / 2, tilt]);
+    const casa = (lado, Z0, Z1) => {
+      const w = Z1 - Z0, Zc = (Z0 + Z1) / 2, nf = r() < 0.45 ? 3 : 2, fh = 3.0, D = 7, j = 0.28, cor = REBOCO[Math.floor(r() * REBOCO.length)], top = nf * fh;
+      const xf0 = lado * FX, xf = lado * (FX - j), sx = (xx) => xx * -lado; // sx: para fora da parede (rumo à rua)
+      paredes.push([lado * (FX + D / 2), fh / 2, Zc, D, fh, w - 0.04, 0, 0, 0, cor]);
+      base.push([lado * (FX + D / 2) + sx(0.04), 0.35, Zc, D, 0.7, w - 0.02, 0, 0, 0, '#B0A48E']);
+      for (let i = 1; i < nf; i++) paredes.push([lado * (FX - j + (D + j) / 2), fh * (i + 0.5), Zc, D + j, fh, w, 0, 0, 0, cor]);
+      // empena (triângulo) e telhado de duas águas com beiral
+      const a = w / 2, hr = w * 0.48, al = Math.atan(hr / a), L = Math.hypot(a, hr) + 0.5, cx = lado * (FX - j + (D + j) / 2), dd = D + j + 0.8;
+      empenas.push([cx, top, Zc, w, hr, D + j, 0, Math.PI / 2, 0, cor]);
+      const tc = TELHA[Math.floor(r() * TELHA.length)];
+      for (const s of [1, -1]) telhas.push([cx - lado * 0.2, top + hr / 2 + 0.14, Zc + s * a / 2, dd, 0.18, L, s * -al, 0, 0, tc]);
+      cumeeiras.push([cx - lado * 0.2, top + hr + 0.1, Zc, dd, 0.22, 0.3, 0, 0, 0, '#5A3A2A']);
+      if (r() < 0.6) chamines.push([lado * (FX + D * 0.7), top + hr * 0.8, Zc + (r() - 0.5) * w * 0.4, 0.7, hr * 0.9 + 1.2, 0.7, 0, 0, 0, '#9A8070']);
+      // enxaimel na fachada dos andares de cima
+      const xb = xf + sx(0.05);
+      for (let i = 1; i <= nf; i++) vigas.push([xb, fh * i, Zc, 0.1, 0.2, w, 0, 0, 0, VIGA]);
+      for (let i = 1; i < nf; i++) {
+        for (const zz of [Z0 + 0.1, Z1 - 0.1, Zc]) vigas.push([xb, fh * (i + 0.5), zz, 0.1, fh, 0.18, 0, 0, 0, VIGA]);
+        for (const [z0, z1] of [[Z0 + 0.1, Z0 + w * 0.12], [Z1 - w * 0.12, Z1 - 0.1]]) { const dz = z1 - z0, ll = Math.hypot(dz, fh); vigas.push([xb, fh * (i + 0.5), (z0 + z1) / 2, 0.1, ll, 0.15, Math.atan2(dz, fh) * (z0 < Zc ? 1 : -1), 0, 0, VIGA]); }
+      }
+      // empena: poste central + travessa
+      vigas.push([xb, top + hr * 0.42, Zc, 0.1, hr * 0.84, 0.16, 0, 0, 0, VIGA]); vigas.push([xb, top + hr * 0.42, Zc, 0.1, 0.16, a * 1.1, 0, 0, 0, VIGA]);
+      // janelas dos andares de cima (moldura, vidro, cruz, venezianas abertas, floreira com flores)
+      const vc = VENEZ[Math.floor(r() * VENEZ.length)];
+      for (let i = 1; i < nf; i++) for (const k of [0.28, 0.72]) {
+        const zz = Z0 + w * k, yy = fh * i + 1.45, xw = xf + sx(0.02);
+        molduras.push([xw, yy, zz, 0.08, 1.45, 1.05, 0, 0, 0, '#3A2418']); vidros.push([xw + sx(0.03), yy, zz, 0.06, 1.25, 0.85]);
+        molduras.push([xw + sx(0.06), yy, zz, 0.04, 1.25, 0.06, 0, 0, 0, '#3A2418']); molduras.push([xw + sx(0.06), yy + 0.1, zz, 0.04, 0.06, 0.85, 0, 0, 0, '#3A2418']);
+        for (const s of [-1, 1]) venez.push([xw + sx(0.04), yy, zz + s * 0.78, 0.06, 1.35, 0.46, 0, 0, 0, vc]);
+        floreiras.push([xw + sx(0.18), yy - 0.82, zz, 0.32, 0.22, 1.05, 0, 0, 0, '#7A4A2A']);
+        for (let f = 0; f < 6; f++) flores.push([xw + sx(0.18 + (r() - 0.5) * 0.15), yy - 0.62 + r() * 0.12, zz - 0.42 + f * 0.17, 0.16, 0.16, 0.16, 0, 0, 0, ['#E8484A', '#F2C040', '#E86AA8', '#FFFFFF', '#4E9A4A'][Math.floor(r() * 5)]]);
+      }
+      // janela redonda na empena
+      if (r() < 0.6) { vidros.push([xf + sx(0.03), top + hr * 0.42, Zc - a * 0.4, 0.06, 0.6, 0.6]); molduras.push([xf + sx(0.02), top + hr * 0.42, Zc - a * 0.4, 0.06, 0.74, 0.74, 0, 0, 0, '#3A2418']); }
+      // térreo: porta, vitrine e placa pendurada
+      const zp = Z0 + w * (r() < 0.5 ? 0.25 : 0.75), zv = Z0 + w - (zp - Z0), xg = xf0 + sx(0.02);
+      portas.push([xg, 1.15, zp, 0.1, 2.3, 1.15, 0, 0, 0, '#6A4026']); molduras.push([xg - sx(0.01), 1.2, zp, 0.08, 2.5, 1.4, 0, 0, 0, '#3A2418']);
+      molduras.push([xg - sx(0.01), 1.6, zv, 0.08, 1.6, 2.0, 0, 0, 0, '#3A2418']); vidros.push([xg + sx(0.02), 1.6, zv, 0.06, 1.4, 1.8]); molduras.push([xg + sx(0.05), 1.6, zv, 0.04, 1.4, 0.06, 0, 0, 0, '#3A2418']);
+      if (r() < 0.5) { const yy = 2.75, zz = zp + (zp < Zc ? -0.9 : 0.9); molduras.push([xf0 + sx(0.45), yy + 0.35, zz, 0.9, 0.06, 0.06, 0, 0, 0, '#2A2A30']); placas.push([xf0 + sx(0.7), yy, zz, 0.06, 0.55, 0.8, 0, 0, 0, ['#C8A04A', '#8A3A2A', '#3E6A9A', '#4E7A3A'][Math.floor(r() * 4)]]); }
+      // cartazes colados no térreo (1 a 3) e às vezes no andar de cima
+      const nc = 2 + Math.floor(r() * 3);
+      for (let c = 0; c < nc; c++) { let zz = Z0 + 0.5 + r() * (w - 1); if (Math.abs(zz - zp) < 0.9) zz = zp + (zz < zp ? -0.95 : 0.95); if (Math.abs(zz - zv) < 1.35) continue; cartaz(xf0 + sx(0.02), 1.35 + r() * 0.5, Math.max(Z0 + 0.4, Math.min(Z1 - 0.4, zz)), lado, (r() - 0.5) * 0.18); }
+      if (r() < 0.45) cartaz(xf + sx(0.03), fh + 0.75, Zc + (r() - 0.5) * 0.6, lado, (r() - 0.5) * 0.15);
+    };
+    for (const lado of [-1, 1]) { let Z = -14; while (Z < 124) { const w = 4.6 + r() * 2.4; if (lado > 0 && Z + w > B.z0 && Z < B.z1) { if (Z < B.z0 - 1.2) casa(lado, Z, B.z0); Z = B.z1; continue; } casa(lado, Z, Z + w); Z += w; } }
+    const reb = textura(texReboco()), madeira = textura(texMadeira());
+    lote(caixa, lambert({ map: reb }), paredes); lote(caixa, lambert({ map: textura(texPedra('#C8BCA6', '60,50,40', 636, true)) }), base);
+    lote(caixa, lambert({ map: madeira }), vigas); lote(caixa, lambert({}), molduras); lote(caixa, lambert({ map: madeira }), portas);
+    lote(caixa, new T.MeshPhongMaterial({ color: 0x5a7496, emissive: 0x1a2a40, specular: 0xdfefff, shininess: 120 }), vidros, false);
+    lote(caixa, lambert({ map: madeira }), venez); lote(caixa, lambert({}), floreiras); lote(new T.IcosahedronGeometry(0.5, 0), lambert({ flatShading: true }), flores, false);
+    lote(caixa, lambert({}), placas);
+    { const sh = new T.Shape(); sh.moveTo(-0.5, 0); sh.lineTo(0.5, 0); sh.lineTo(0, 1); sh.closePath(); const g = new T.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -0.5); lote(g, lambert({ map: reb }), empenas); }
+    { const t = tela(256, 256, (g, w, h) => { g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 32) { g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(0, y + 26, w, 6); for (let x = ((y / 32) % 2) * 16; x < w; x += 32) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x, y, 3, 30); } } }); const tt = textura(t, [3, 3]); lote(caixa, lambert({ map: tt }), telhas); }
+    lote(caixa, lambert({}), cumeeiras); lote(caixa, lambert({ map: textura(texPedra('#9A8070', '50,40,30', 646, true)) }), chamines);
+    const texC = [0, 1, 2].map((v) => { const t = textura(texCartaz(v)); t.wrapS = t.wrapT = T.ClampToEdgeWrapping; return t; });
+    // postes de lampião (com cartazes colados) e chamas para a noite
+    const ferro = lambert({ color: 0x24242c }), chamas = [], postes = [];
+    { const tChama = textura(texChama()), tBr = textura(texBrilho('255,190,110'));
+      for (let Z = -8, i = 0; Z < 120; Z += 11, i++) { const lado = i % 2 ? 1 : -1, x = lado * (rua + 0.55);
+        postes.push([x, 1.8, Z, 0.14, 3.6, 0.14, 0, 0, 0]); postes.push([x - lado * 0.35, 3.55, Z, 0.7, 0.08, 0.08, 0, 0, 0]); postes.push([x - lado * 0.7, 3.25, Z, 0.36, 0.5, 0.36, 0, 0, 0]);
+        const g = new T.Group(); g.position.set(x - lado * 0.7, 3.2, -Z); const ch = new T.Sprite(new T.SpriteMaterial({ map: tChama, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false })); ch.center.set(0.5, 0.15); g.add(ch);
+        const br = new T.Sprite(new T.SpriteMaterial({ map: tBr, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); br.scale.set(2, 2, 1); g.add(br); cena.add(g); chamas.push({ x: x - lado * 0.7, y: 3.2, z: Z, ch, br, i });
+        if (i % 2 === 0) cartazes[i % 3].push([x - lado * 0.08, 1.6, Z, 0.42, 0.6, 1, 0, -lado * Math.PI / 2, (r() - 0.5) * 0.1]); } }
+    lote(caixa, ferro, postes);
+    // barracas da feira (mesa, mastros, toldo listrado, frutas, caixotes)
+    { const toldos = [texListras('#C8382A', '#F4EEDF'), texListras('#3A5E9A', '#F4EEDF'), texListras('#E0A030', '#F4EEDF')].map((c) => lambert({ map: textura(c, [2, 1]), side: T.DoubleSide, emissive: 0x3a3430 }));
+      const mesas = [], mastros = [], frutas = [], caixotes = [], tlist = [[], [], []];
+      [[-1, 10], [1, 16.5], [-1, 22], [1, 46], [-1, 52]].forEach(([lado, Z], k) => { const x = lado * (rua - 1.15);
+        mesas.push([x, 0.5, Z, 1.2, 1.0, 2.4, 0, 0, 0, '#D8A878']); for (const dz of [-1.1, 1.1]) for (const dx of [-0.55, 0.55]) mastros.push([x + dx, 1.25, Z + dz, 0.08, 2.5, 0.08, 0, 0, 0, '#A07050']);
+        tlist[k % 3].push([x + lado * 0.05, 2.5, Z, 1.8, 0.04, 2.9, 0, 0, lado * 0.32]);
+        for (let f = 0; f < 22; f++) frutas.push([x + (r() - 0.5) * 0.9, 1.06 + r() * 0.08, Z + (r() - 0.5) * 2.1, 0.14, 0.14, 0.14, 0, 0, 0, ['#D8343A', '#F09A2A', '#7AB83A', '#F2D040'][Math.floor(r() * 4)]]);
+        for (let c = 0; c < 3; c++) caixotes.push([x + lado * (0.9 + r() * 0.3), 0.25 + (c === 2 ? 0.5 : 0), Z - 0.6 + (c % 2) * 1.2, 0.55, 0.5, 0.55, 0, r() * 0.4, 0, '#E0B888']); });
+      lote(caixa, lambert({ map: madeira }), mesas); lote(caixa, lambert({}), mastros); lote(new T.IcosahedronGeometry(0.5, 1), lambert({}), frutas); lote(caixa, lambert({ map: madeira }), caixotes);
+      tlist.forEach((L, k) => lote(caixa, toldos[k], L)); }
+    // barris e caixotes encostados nas paredes
+    { const barris = [], cx = []; for (let i = 0; i < 40; i++) { const lado = r() < 0.5 ? -1 : 1, Z = -10 + r() * 120; if (lado > 0 && Z > B.z0 - 1 && Z < B.z1 + 1) continue; const x = lado * (FX - 0.45); if (r() < 0.5) barris.push([x, 0.45 + 0.14, Z, 0.36, 0.9, 0.36, 0, 0, 0, '#C89868']); else cx.push([x, 0.3 + 0.14, Z, 0.6, 0.6, 0.6, 0, r(), 0, '#E0B888']); }
+      lote(new T.CylinderGeometry(0.85, 0.85, 1, 12), lambert({ map: madeira }), barris); lote(caixa, lambert({ map: madeira }), cx); }
+    // bandeirinhas cruzando a rua
+    { const tri = new T.BufferGeometry(); tri.setAttribute('position', new T.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0, -1, 0], 3)); tri.computeVertexNormals();
+      const L = [], fios = [];
+      for (const Z of [6, 26, 44, 64, 86]) { const y0 = 6.0 + r() * 0.8, n = 18; for (let i = 0; i <= n; i++) { const s = i / n, x = -FX + 2 * FX * s, y = y0 - 1.0 * Math.sin(Math.PI * s); if (i < n) { const s2 = (i + 1) / n, x2 = -FX + 2 * FX * s2, y2 = y0 - 1.0 * Math.sin(Math.PI * s2), dx = x2 - x, dy = y2 - y; fios.push([(x + x2) / 2, (y + y2) / 2, Z, Math.hypot(dx, dy), 0.025, 0.025, 0, 0, Math.atan2(dy, dx), '#3A2A20']); }
+          if (i > 0 && i < n) L.push([x, y, Z, 0.32, 0.42, 1, 0, 0, 0, ['#E8484A', '#F2C040', '#3A8AE0', '#4EB86A', '#F4EEDF'][i % 5]]); } }
+      lote(tri, lambert({ side: T.DoubleSide }), L, false); lote(caixa, lambert({}), fios, false); }
+    // beco à direita: chão de lajes escuras, parede do fundo, caixotes, varal e a tampa de bueiro de ferro
+    { const fundo = lote(caixa, lambert({ map: reb }), [[B.fundo + 0.5, 4.5, (B.z0 + B.z1) / 2, 1, 9, B.z1 - B.z0 + 0.4, 0, 0, 0, '#D8CCB4']]);
+      const t = textura(texPedra('#A49A88', '30,26,22', 656, true), [(B.fundo - FX) / 0.9, (B.z1 - B.z0) / 0.9]); const ch = new T.Mesh(new T.PlaneGeometry(B.fundo - FX, B.z1 - B.z0).rotateX(-Math.PI / 2), lambert({ map: t })); ch.position.set((FX + B.fundo) / 2, 0.005, -(B.z0 + B.z1) / 2); ch.receiveShadow = true; cena.add(ch);
+      lote(caixa, lambert({ map: madeira }), [[B.fundo - 0.6, 0.35, B.z0 + 0.5, 0.7, 0.7, 0.7, 0, 0.2, 0, '#A07A50'], [B.fundo - 0.7, 1.0, B.z0 + 0.5, 0.55, 0.55, 0.55, 0, 0.5, 0, '#B08A60'], [B.fundo - 1.6, 0.3, B.z1 - 0.45, 0.6, 0.6, 0.6, 0, 0.1, 0, '#A07A50']]);
+      for (const [x, y, zz, nz] of [[FX + 1.2, 1.5, B.z0 + 0.04, 1], [FX + 3.0, 1.7, B.z0 + 0.04, 1], [FX + 2.0, 1.6, B.z1 - 0.04, -1], [FX + 5.2, 1.5, B.z1 - 0.04, -1]]) cartazes[Math.floor(r() * 3)].push([x, y, zz, 0.8, 1.12, 1, 0, nz > 0 ? Math.PI : 0, (r() - 0.5) * 0.16]);
+      for (const [zz, y, tl] of [[B.z0 + 0.9, 1.6, 0.08], [B.z0 + 2.0, 1.9, -0.1], [B.z1 - 0.8, 1.45, 0.05]]) cartazes[Math.floor(r() * 3)].push([B.fundo - 0.02, y, zz, 0.8, 1.12, 1, 0, -Math.PI / 2, tl]);
+      lote(new T.CylinderGeometry(0.85, 0.85, 1, 12), lambert({ map: madeira }), [[FX + 0.6, 0.45, B.z1 - 0.5, 0.36, 0.9, 0.36, 0, 0, 0, '#C89868'], [FX + 1.3, 0.45, B.z1 - 0.45, 0.36, 0.9, 0.36, 0, 0, 0, '#B88858']]);
+      // varal com panos
+      { const pan = [], fio = []; for (const x of [FX + 2.6, FX + 5.6]) { fio.push([x, 4.9, (B.z0 + B.z1) / 2, 0.02, 0.02, B.z1 - B.z0, 0, 0, 0, '#2A2A2A']); for (let k = 0; k < 3; k++) { const zz = B.z0 + 0.6 + k * 1.0; pan.push([x, 4.9 - 0.45 - r() * 0.2, zz, 0.02, 0.8 + r() * 0.4, 0.75, 0, 0, (r() - 0.5) * 0.08, ['#E8E2D2', '#C8382A', '#3A5E9A', '#F2C040', '#7AB83A'][Math.floor(r() * 5)]]); } } lote(caixa, lambert({ side: T.DoubleSide }), pan); lote(caixa, lambert({}), fio, false); }
+      lote(caixa, lambert({ map: madeira }), [[FX + 3.4, 1.1, B.z0 + 0.03, 1.1, 2.2, 0.08, 0, 0, 0, '#7A4A2A']]);
+      // tampa de bueiro de ferro (grade de furos)
+      const tb = tela(256, 256, (g, w) => { const c = w / 2; g.fillStyle = '#3A3A40'; g.beginPath(); g.arc(c, c, c - 2, 0, 7); g.fill(); g.strokeStyle = '#1E1E24'; g.lineWidth = 10; g.beginPath(); g.arc(c, c, c - 10, 0, 7); g.stroke();
+        g.fillStyle = '#18181C'; for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { if (x * x + y * y > 18) continue; g.beginPath(); g.roundRect(c + x * 24 - 7, c + y * 24 - 7, 14, 14, 3); g.fill(); } g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.arc(c - 30, c - 30, 60, 0, 7); g.fill(); });
+      const tm = new T.Mesh(new T.CylinderGeometry(0.55, 0.58, 0.05, 32), [lambert({ color: 0x2a2a30 }), new T.MeshPhongMaterial({ map: textura(tb), specular: 0x666670, shininess: 40 }), lambert({ color: 0x2a2a30 })]); tm.position.set(CID.bueiro.x, 0.025, -CID.bueiro.z); tm.receiveShadow = true; cena.add(tm);
+      // cartazes no beco também
+    }
+    texC.forEach((t, v) => lote(new T.PlaneGeometry(1, 1), lambert({ map: t, transparent: true, alphaTest: 0.4, side: T.DoubleSide }), cartazes[v], true));
+    // portão de pedra no fim da rua, torres, castelo no morro e morros na névoa
+    { const pedra = lambert({ map: textura(texPedra('#BDB09A', '60,50,40', 666, true), [6, 3]) }), teto = lambert({ color: 0x3e4a66 });
+      for (const s of [-1, 1]) { const m = new T.Mesh(new T.BoxGeometry(14, 9, 2.5), pedra); m.position.set(s * 10, 4.5, -128); m.castShadow = true; cena.add(m); const tw = new T.Mesh(new T.CylinderGeometry(2.4, 2.6, 15, 14), pedra); tw.position.set(s * 4.6, 7.5, -128); cena.add(tw); const cn = new T.Mesh(new T.ConeGeometry(3.0, 5, 14), teto); cn.position.set(s * 4.6, 17.5, -128); cena.add(cn); }
+      const arco = new T.Mesh(new T.BoxGeometry(6.8, 4, 2.5), pedra); arco.position.set(0, 8, -128); cena.add(arco);
+      const band = new T.Mesh(new T.PlaneGeometry(1.4, 3.2), lambert({ color: 0xa8362e, side: T.DoubleSide })); band.position.set(0, 7.6, -126.6); cena.add(band);
+      // castelo no morro (longe)
+      const morro = new T.Mesh(amassar(new T.SphereGeometry(60, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), 3, 0.05), lambert({ color: 0x7a9a6a, flatShading: true })); morro.position.set(10, -22, -300); morro.scale.set(1.4, 0.8, 1); cena.add(morro);
+      const k = new T.Mesh(new T.BoxGeometry(22, 26, 18), pedra); k.position.set(10, 34, -300); cena.add(k);
+      for (const [x, z, hh] of [[-6, -292, 40], [26, -292, 36], [-4, -310, 30], [24, -310, 44], [10, -288, 50]]) { const tw = new T.Mesh(new T.CylinderGeometry(4, 4.4, hh, 12), pedra); tw.position.set(x, 18 + hh / 2, z); cena.add(tw); const cn = new T.Mesh(new T.ConeGeometry(5.4, 12, 12), teto); cn.position.set(x, 18 + hh + 6, z); cena.add(cn); }
+      for (let i = 0; i < 8; i++) { const m = new T.Mesh(amassar(new T.SphereGeometry(40 + r() * 40, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), 4, 0.05), lambert({ color: new T.Color().setHSL(0.28, 0.25, 0.42 + r() * 0.1), flatShading: true })); m.position.set((r() - 0.5) * 500, -14, -(380 + r() * 200)); m.scale.set(1.6, 0.6, 1); cena.add(m); } }
+    // (sem poeira no ar: de dia parecia neve)
+    if (false) { const n = 500, Pp = new Float32Array(n * 3), Fz = new Float32Array(n); for (let i = 0; i < n; i++) { Pp.set([(r() - 0.5) * 8, 0.3 + r() * 7, -(-4 + r() * 60)], i * 3); Fz[i] = r() * 100; }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(Pp, 3)); g.setAttribute('fase', new T.BufferAttribute(Fz, 1));
+      const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: uni,
+        vertexShader: 'attribute float fase; uniform float uTempo; varying float vA; void main(){ vec3 p = position + vec3(sin(uTempo*0.25+fase)*0.5, sin(uTempo*0.4+fase*1.7)*0.25, cos(uTempo*0.2+fase*1.3)*0.5); vA = 0.5 + 0.5*sin(uTempo*1.2 + fase*2.0); vec4 mv = modelViewMatrix * vec4(p,1.0); gl_PointSize = 8.0 * (6.0 / -mv.z); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vec3(1.0,0.92,0.75), a * (0.15 + 0.3*vA)); }' });
+      const pts = new T.Points(g, m); pts.frustumCulled = false; cena.add(pts); }
+    R = { renderer, canvas, cena, camera, uni, arvores: [], magia: montarMagia(cena, uni), ceuMat, lua, sol, hemi, dir, pontos, chamas, nevoas: [], runasMat: new T.MeshBasicMaterial(), grupoCeu, esc,
+      PAL: PAL_CIDADE, nevoaPerto: [40, 24, 16], nevoaLonge: [280, 180, 120], forcaHemi: [1.15, 0.6, 0.3], forcaSol: [3.0, 2.2, 1.8], solEl: 0.95, solX: 0.3,
+      altura: () => 0.0, naTrilha: () => false, raiosSol: false, semRaiosLua: true, figPool: [], contatoPool: [] };
+  }
+
   // ---------------- magia em 3D: círculo no chão (em perspectiva, girando) e faíscas em volta das mãos ----------------
   // magias: [{ tipo: 'circulo', x, z, raio, k, cor } | { tipo: 'orbe', x, y, z, k, cor }]
   function montarMagia(cena, uni) {
@@ -1248,8 +1464,8 @@
   }
 
   window.Valdor3D = {
-    trilhaX, trilhaW, rioZ, RIO, PONTE, altura, canX, canParede, CAN_PONTE, CAN_ALT, CAN_ROCHA, MAS,
-    nevoa: (n = 1, dia = false, mundo) => { const mm = mundo || window.MUNDO_3D, A = (mm === 'canion' ? PAL_CANION : mm === 'masmorra' ? PAL_MASMORRA : PAL).nevoa, h = dia ? 0 : 1 + n, i = Math.min(1, Math.floor(h)), k = h - i; return hex(new THREE.Color(A[i]).lerp(new THREE.Color(A[Math.min(2, i + 1)]), k)); },
+    trilhaX, trilhaW, rioZ, RIO, PONTE, altura, canX, canParede, CAN_PONTE, CAN_ALT, CAN_ROCHA, MAS, CID,
+    nevoa: (n = 1, dia = false, mundo) => { const mm = mundo || window.MUNDO_3D, A = (mm === 'canion' ? PAL_CANION : mm === 'masmorra' ? PAL_MASMORRA : mm === 'cidade' ? PAL_CIDADE : PAL).nevoa, h = dia ? 0 : 1 + n, i = Math.min(1, Math.floor(h)), k = h - i; return hex(new THREE.Color(A[i]).lerp(new THREE.Color(A[Math.min(2, i + 1)]), k)); },
     // ponto da tela (px) na profundidade dz (m) da câmera → mundo { x, y, z }
     paraMundo(cam, sx, sy, dz) { const yaw = cam.yaw || 0, co = Math.cos(yaw), si = Math.sin(yaw), xr = ((sx - (cam.cx || W / 2)) * dz) / cam.f, yr = (((cam.cy || H / 2) - sy) * dz) / cam.f; return { x: cam.x + xr * co + dz * si, y: cam.y + yr, z: cam.z - xr * si + dz * co }; },
     // fundo: renderiza tudo que está além de `perto` metros da câmera
