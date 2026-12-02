@@ -23,3 +23,14 @@ Vídeo vertical de 22 s sobre a origem do Creeper, em motion graphics no estilo 
 ```bash
 npx remotion render CuriosidadeMinecraft out/curiosidade-minecraft.mp4
 ```
+
+## Animação em blocos (3D)
+
+Animação 3D de 8 s no estilo blocado, com personagem e cenário originais (three.js via `@remotion/three`): o Beto caminha, pula, acena e a câmera gira no final.
+
+- Cena, personagem, câmera e textos: `src/blocos/AnimacaoBlocos.tsx`
+- Os tempos de cada ação ficam nos `interpolate(frame, [...])` do personagem e da câmera
+
+```bash
+npx remotion render AnimacaoBlocos out/animacao-blocos.mp4 --gl=angle
+```
