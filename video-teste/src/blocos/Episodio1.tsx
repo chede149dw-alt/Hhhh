@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
-import { Bloom, DepthOfField, EffectComposer, Vignette } from "@react-three/postprocessing";
+import { PosFX, Ceu } from "./posfx";
 import {
   AbsoluteFill,
   Audio,
@@ -179,7 +179,7 @@ const Blocos: React.FC<{ pos: V3[]; material: THREE.Material | THREE.Material[];
     });
     ref.current!.instanceMatrix.needsUpdate = true;
   }, [pos, escala]);
-  return <instancedMesh ref={ref} args={[geo, material as THREE.Material, pos.length]} />;
+  return <instancedMesh ref={ref} args={[geo, material as THREE.Material, pos.length]} castShadow receiveShadow />;
 };
 
 // ======================= Cenário =======================
@@ -313,7 +313,7 @@ type Pose = {
 };
 
 const Caixa: React.FC<{ s: V3; p: V3; m: THREE.Material | THREE.Material[] }> = ({ s, p, m }) => (
-  <mesh position={p} material={m as THREE.Material}>
+  <mesh position={p} material={m as THREE.Material} castShadow receiveShadow>
     <boxGeometry args={s} />
   </mesh>
 );
@@ -419,7 +419,7 @@ const usarSkins = () =>
       beto: (e: Expr): Skin => ({ ...betoBase, cabeca: cabecaB(e) }),
       lumen: (glow: number) => {
         const r = glow > 0.05 ? rostoG : rostoN;
-        (r as THREE.MeshStandardMaterial).emissiveIntensity = glow * 3;
+        (r as THREE.MeshStandardMaterial).emissiveIntensity = glow * 1.6;
         return { ...lumenBase, cabeca: [ladoL, ladoL, ladoL, ladoL, r, ladoL] } as Skin;
       },
     };
@@ -529,7 +529,7 @@ const Fagulhas: React.FC<{ f: number }> = ({ f }) => {
 // Feixe de luz que desce do céu.
 const Feixe: React.FC<{ f: number }> = ({ f }) => {
   const desce = faixa(f, 168, 196, Easing.in(Easing.cubic));
-  const some = 1 - faixa(f, 300, 330);
+  const some = 1 - faixa(f, 266, 284) * 0.85 - faixa(f, 300, 330) * 0.15;
   if (f < 168 || some <= 0) return null;
   const base = lerp(40, 0, desce);
   const altura = 40 - base;
@@ -537,11 +537,11 @@ const Feixe: React.FC<{ f: number }> = ({ f }) => {
     <group position={[0, 0, 3.6]}>
       <mesh position={[0, base + altura / 2, 0]}>
         <cylinderGeometry args={[0.55, 0.55, Math.max(altura, 0.01), 24, 1, true]} />
-        <meshBasicMaterial color="#FFE7B0" transparent opacity={0.55 * some} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#FFE7B0" transparent opacity={0.32 * some} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, base + altura / 2, 0]}>
         <cylinderGeometry args={[0.18, 0.18, Math.max(altura, 0.01), 12, 1, true]} />
-        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.9 * some} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.55 * some} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
       {desce >= 1 && (
         <mesh position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1 + faixa(f, 196, 215, saida) * 1.5}>
@@ -549,7 +549,7 @@ const Feixe: React.FC<{ f: number }> = ({ f }) => {
           <meshBasicMaterial color="#FFE2A0" transparent opacity={0.8 * some} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
         </mesh>
       )}
-      <pointLight position={[0, 1.2, 0]} color="#FFD89A" intensity={desce * 25 * some} distance={9} />
+      <pointLight position={[0, 1.2, 0]} color="#FFD89A" intensity={desce * 10 * some} distance={9} />
     </group>
   );
 };
@@ -565,21 +565,21 @@ const PLANOS: Plano[] = [
   // 1 — plano aberto: Beto deitado na clareira, câmera baixa avançando
   { de: 0, cam: (t) => ({ p: v([4.2, 0.45, 5.4], [2.4, 0.7, 3.2], t), a: [0, 0.35, 0], fov: 50, foco: [0, 0.4, 0] }) },
   // 2 — close no rosto (olha para os lados)
-  { de: 75, cam: (t) => ({ p: v([0.35, 1.12, 1.55], [0.25, 1.1, 1.2], t), a: [0, 1.07, 0], fov: 34, foco: [0, 1.07, 0.25] }) },
+  { de: 75, cam: (t) => ({ p: v([0.45, 1.15, 2.0], [0.3, 1.13, 1.65], t), a: [0, 1.07, 0], fov: 34, foco: [0, 1.07, 0.25] }) },
   // 3 — por trás do Beto olhando para o céu; feixe desce
   { de: 160, cam: (t) => ({ p: v([0.9, 0.55, -2.4], [0.9, 0.75, -2.6], t), a: v([0.2, 9, 8], [0, 1.4, 3.6], faixa(t, 0.25, 0.75)), fov: 52, foco: [0, 1, 3.6] }) },
   // 4a — Lúmen descendo dentro do feixe
   { de: 222, cam: (t) => ({ p: v([3.4, 1.3, 1.4], [2.7, 1.5, 1.9], t), a: [0, 1.6, 3.6], fov: 44, foco: [0, 1.5, 3.6] }) },
   // 4b — close nos olhos brilhando
-  { de: 282, cam: (t) => ({ p: v([0.12, 1.78, 2.35], [0.06, 1.76, 2.75], t), a: [0, 1.74, 3.6], fov: 30, foco: [0, 1.74, 3.35] }) },
+  { de: 282, cam: (t) => ({ p: v([0.2, 1.8, 1.2], [0.12, 1.78, 1.5], t), a: [0, 1.72, 3.6], fov: 38, foco: [0, 1.74, 3.35] }) },
   // 5a — por cima do ombro da Lúmen, ela aponta para o Beto
   { de: 324, cam: (t) => ({ p: v([0.75, 1.95, 5.1], [0.6, 1.9, 4.8], t), a: [0, 1.4, 0], fov: 40, foco: [0, 1.4, 0] }) },
   // 5b — reação do Beto (susto)
-  { de: 362, cam: (t) => ({ p: v([0.15, 1.72, 1.9], [0.1, 1.72, 1.45], t), a: [0, 1.68, 0], fov: 32, foco: [0, 1.7, 0.25] }) },
+  { de: 362, cam: (t) => ({ p: v([0.18, 1.72, 2.2], [0.12, 1.72, 1.8], t), a: [0, 1.68, 0], fov: 32, foco: [0, 1.7, 0.25] }) },
   // 6 — círculo mágico, câmera alta girando
   { de: 402, cam: (t) => { const a = lerp(-0.9, 0.5, t); return { p: [Math.sin(a) * 4.6, lerp(3.6, 2.6, t), Math.cos(a) * 4.6], a: [0, 0.9, 0], fov: 46, foco: [0, 0.9, 0] }; } },
   // 7 — close do Beto diante do painel
-  { de: 489, cam: (t) => ({ p: v([0.4, 1.45, 1.7], [0.25, 1.5, 1.35], t), a: [0, 1.7, 0], fov: 36, foco: [0, 1.7, 0.25] }) },
+  { de: 489, cam: (t) => ({ p: v([0.45, 1.45, 2.1], [0.3, 1.5, 1.75], t), a: [0, 1.95, 0], fov: 36, foco: [0, 1.7, 0.25] }) },
 ];
 
 const planoAtual = (f: number) => {
@@ -652,6 +652,8 @@ const poseLumen = (f: number): { pose: Pose; glow: number } | null => {
 };
 
 // ======================= Cena 3D =======================
+const SOL = new THREE.Vector3(-16, 20, -34);
+
 const Camera: React.FC<{ f: number; p: V3; a: V3; fov: number }> = ({ p, a, fov }) => {
   const { camera } = useThree();
   camera.position.set(...p);
@@ -672,20 +674,36 @@ const Cena: React.FC = () => {
   const c = PLANOS[i].cam(t, f);
   const camPos = soma(c.p, mao(f, i === 8 ? 2 : 1));
   // Profundidade de campo mais forte nos closes
-  const bokeh = [2, 5, 3, 3, 6, 3, 5, 2, 5][i];
+  const bokeh = [4, 10, 5, 6, 13, 6, 10, 4, 10][i];
   // Lúmen só aparece no plano em que deveria ser vista
   const mostraLumen = lumen && i !== 6 && i !== 7;
   return (
     <>
       <Camera f={f} p={camPos} a={c.a} fov={c.fov} />
-      <color attach="background" args={["#E9A867"]} />
-      <fog attach="fog" args={["#E3A066", 6, 30]} />
-      <ambientLight intensity={0.55} color="#FFC79A" />
-      <hemisphereLight args={["#FFD7A8", "#5A3A20", 0.7]} />
-      {/* sol baixo por trás (contraluz alaranjado) */}
-      <directionalLight position={[-6, 8, -14]} intensity={3.2} color="#FFB062" />
-      <directionalLight position={[6, 6, 10]} intensity={0.9} color="#FFE6C8" />
-      <pointLight position={[0, 1.9, 0.9]} color="#7FB8FF" intensity={luzPainel * 6} distance={3} />
+      <fogExp2 attach="fog" args={["#E39A5E", 0.03]} />
+      <Ceu sol={SOL} />
+      <ambientLight intensity={0.35} color="#FFC79A" />
+      <hemisphereLight args={["#FFD7A8", "#4A2E18", 0.9]} />
+      {/* sol baixo por trás (contraluz alaranjado) com sombras suaves */}
+      <directionalLight
+        position={[SOL.x * 0.4, SOL.y * 0.4, SOL.z * 0.4]}
+        intensity={4.2}
+        color="#FFB466"
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-16}
+        shadow-camera-right={16}
+        shadow-camera-top={16}
+        shadow-camera-bottom={-16}
+        shadow-camera-near={1}
+        shadow-camera-far={60}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.03}
+        shadow-radius={4}
+      />
+      {/* luz de preenchimento frontal fraca */}
+      <directionalLight position={[6, 5, 10]} intensity={1.3} color="#FFE2C4" />
+      <pointLight position={[0, 1.9, 0.9]} color="#7FB8FF" intensity={luzPainel * 2.2} distance={3} />
       <Floresta />
       <RaiosDeLuz f={f} />
       <FolhasCaindo f={f} />
@@ -694,13 +712,17 @@ const Cena: React.FC = () => {
       <Boneco pose={beto.pose} skin={skins.beto(beto.e)} />
       {mostraLumen && <Boneco pose={lumen!.pose} skin={skins.lumen(lumen!.glow)} />}
       {mostraLumen && lumen!.glow > 0 && (
-        <pointLight position={[0, 2.2, 3.1]} color="#FFC060" intensity={lumen!.glow * 4} distance={2.5} />
+        <pointLight position={[0, 2.4, 2.6]} color="#FFC060" intensity={0} distance={2.5} />
       )}
-      <EffectComposer multisampling={0}>
-        <DepthOfField target={c.foco} focalLength={0.02} bokehScale={bokeh} height={960} />
-        <Bloom luminanceThreshold={0.75} luminanceSmoothing={0.2} intensity={0.9} mipmapBlur />
-        <Vignette eskil={false} offset={0.25} darkness={0.65} />
-      </EffectComposer>
+      <PosFX
+        quadro={f}
+        foco={Math.hypot(camPos[0] - c.foco[0], camPos[1] - c.foco[1], camPos[2] - c.foco[2])}
+        bokeh={bokeh}
+        sol={SOL}
+        forcaRaios={0.5}
+        brilho={0.55}
+        exposicao={0.82}
+      />
     </>
   );
 };
@@ -763,8 +785,8 @@ const Painel: React.FC = () => {
     ? Array.from({ length: 6 }, (_, k) => simbolos[Math.floor(random(`g${Math.floor(f / 2)}${k}`) * simbolos.length)]).join("")
     : "? ? ?";
   const destaca = f >= 498;
-  const escala = close ? lerp(1.15, 1.22, faixa(f, 489, 615)) : lerp(0.6, 0.7, entra);
-  const topo = close ? 250 : 380;
+  const escala = close ? lerp(1.0, 1.06, faixa(f, 489, 615)) : lerp(0.6, 0.7, entra);
+  const topo = close ? 110 : 150;
   const tremor = glitch ? (random(`tx${f}`) - 0.5) * 14 : 0;
   const linha = (rot: string, val: React.ReactNode, cor = "#FFFFFF") => (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", margin: "22px 0" }}>
@@ -860,7 +882,7 @@ export const Episodio1: React.FC = () => {
   const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <ThreeCanvas width={width} height={height} camera={{ fov: 45, near: 0.05, far: 80 }} gl={{ antialias: false }}>
+      <ThreeCanvas width={width} height={height} camera={{ fov: 45, near: 0.05, far: 80 }} gl={{ antialias: false }} shadows>
         <Cena />
       </ThreeCanvas>
       <Gradacao />
