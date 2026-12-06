@@ -214,7 +214,7 @@
           zoomEm(ctx, xs[i], y, k, () => {
             if (i === 0) Valdor.escudoComum(ctx, xs[i], y, 200);
             if (i === 1) Valdor.anelRaro(ctx, xs[i], y, 220, api.t);
-            if (i === 2) Valdor.adagaEpica(ctx, xs[i], y + 40, 300, api.t, -0.5);
+            if (i === 2) Valdor.adagaEpica(ctx, xs[i], y + 20, 300, api.t, 0);
           });
           Valdor.texto(ctx, rot[i], xs[i], 1340, 46, `rgb(${rgb[i]})`, { peso: 900 });
         }
@@ -232,7 +232,7 @@
           const y = 860 + Math.sin(api.t * 2 + i) * 14;
           if (i === 0) Valdor.escudoComum(ctx, xs[i], y, 200);
           if (i === 1) Valdor.anelRaro(ctx, xs[i], y, 220, api.t);
-          if (i === 2) Valdor.adagaEpica(ctx, xs[i], y + 40, 300, api.t, -0.5, { brilho: 1 + 0.4 * Math.sin(api.t * 6) });
+          if (i === 2) Valdor.adagaEpica(ctx, xs[i], y + 20, 300, api.t, 0, { brilho: 1 + 0.4 * Math.sin(api.t * 6) });
           const k = api.fase(0.15 + i * 0.3, 0.45 + i * 0.3, 'volta') * (i === 2 ? 1 + 0.06 * Math.sin(api.t * 8) : 1);
           Valdor.etiqueta(ctx, xs[i], 1340, preco[i], `rgb(${rgb[i]})`, k, { tam: i === 2 ? 52 : 50 });
         }
@@ -689,7 +689,7 @@
       campo(ctx, api, { x: -0.5 + u * 0.1, y: 1.0, z: 2, yaw: 0.1 }, { desfoque: 18 });
       ctx.fillStyle = 'rgba(20,10,40,0.45)'; ctx.fillRect(0, 0, W, H);
       const s = api.lerp(700, 780, u / d);
-      Valdor.adagaEpica(ctx, 540, 920, s, api.t, -0.7 + Math.sin(api.t * 0.8) * 0.06, { brilho: 1.2 });
+      Valdor.adagaEpica(ctx, 540, 900, s, api.t, Math.sin(api.t * 0.8) * 0.04, { brilho: 1.2 });
       Valdor.etiqueta(ctx, 540, 1430, 'ADAGA ECLIPSE · ÉPICA', '#C9A8FF', api.fase(0.2, 0.5, 'volta'), { tam: 52 });
       const k = api.fase(1.2, 1.5, 'volta') * (1 + 0.05 * Math.sin(api.t * 8));
       Valdor.etiqueta(ctx, 540, 1600, 'R$ 15.000', AMARELO, k, { tam: 96 });

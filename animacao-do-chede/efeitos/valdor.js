@@ -97,21 +97,98 @@
     ctx.restore();
     brilhoRadial(ctx, x, y - s * 0.28, s * 0.35, '62,142,240', 0.5);
   }
-  // Adaga Eclipse (épica): lâmina roxa com runas, cabo escuro, gema; ang = giro (rad)
-  function adagaEpica(ctx, x, y, s, t, ang = -0.6, o = {}) {
-    brilhoRadial(ctx, x, y, s * 0.9, '155,92,255', 0.55 * (o.brilho === undefined ? 1 : o.brilho));
-    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
-    ctx.fillStyle = '#2A2238'; ctx.beginPath(); ctx.roundRect(-s * 0.045, s * 0.12, s * 0.09, s * 0.3, s * 0.03); ctx.fill();
-    ctx.fillStyle = '#C9A24A'; ctx.beginPath(); ctx.roundRect(-s * 0.2, s * 0.08, s * 0.4, s * 0.06, s * 0.03); ctx.fill();
-    ctx.fillStyle = ROXO; ctx.beginPath(); ctx.arc(0, s * 0.11, s * 0.045, 0, TAU); ctx.fill();
-    const g = ctx.createLinearGradient(-s * 0.08, 0, s * 0.08, 0); g.addColorStop(0, '#5B2DB8'); g.addColorStop(0.5, '#C9A8FF'); g.addColorStop(1, '#6E3CD6');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-s * 0.08, s * 0.08); ctx.lineTo(s * 0.08, s * 0.08); ctx.quadraticCurveTo(s * 0.1, -s * 0.3, 0, -s * 0.62); ctx.quadraticCurveTo(-s * 0.1, -s * 0.3, -s * 0.08, s * 0.08); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = `rgba(255,240,255,${0.6 + 0.4 * Math.sin(t * 5)})`;
-    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(0, -s * (0.05 + i * 0.15), s * 0.018, 0, TAU); ctx.fill(); }
+  // Adaga Eclipse (épica) — desenho simétrico e reto (ang = 0 em pé, ponta para cima).
+  //   Lâmina em dois tons com aresta central e runas acesas no sulco, guarda em lua crescente com friso dourado,
+  //   gema-eclipse (disco preto com coroa roxa), cabo enrolado com anéis dourados, pomo em losango, anel de eclipse atrás.
+  //   (x, y) = centro do item inteiro; s ≈ altura total. o: { brilho, halo (0..1, anel atrás), pega: true → (x, y) é o meio do cabo }
+  function adagaEpica(ctx, x, y, s, t, ang = 0, o = {}) {
+    const b = o.brilho === undefined ? 1 : o.brilho, u = s * 0.86, CONT = '#150E24', lw = Math.max(1.5, u * 0.013);
+    const Y0 = 0.08;                                   // desloca para o item ficar centrado em (x, y)
+    const P = (v) => v * u;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.translate(0, o.pega ? -P(0.36 + Y0) : P(Y0));
+    // aura e anel do eclipse atrás da lâmina
+    brilhoRadial(ctx, 0, P(-0.22), P(0.8), '155,92,255', 0.5 * b);
+    const halo = o.halo === undefined ? 1 : o.halo;
+    if (halo > 0) {
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = halo * Math.min(1, b);
+      const R = P(0.3), cy = P(-0.3);
+      const gc = ctx.createRadialGradient(0, cy, R * 0.86, 0, cy, R * 1.45); gc.addColorStop(0, 'rgba(190,140,255,0.55)'); gc.addColorStop(1, 'rgba(120,60,255,0)');
+      ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(0, cy, R * 1.45, 0, TAU); ctx.arc(0, cy, R * 0.86, 0, TAU, true); ctx.fill();
+      ctx.strokeStyle = 'rgba(230,210,255,0.85)'; ctx.lineWidth = P(0.012); ctx.beginPath(); ctx.arc(0, cy, R, 0, TAU); ctx.stroke();
+      const a0 = t * 0.9; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = P(0.022); ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, cy, R, a0, a0 + 0.7); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // ---- lâmina ----
+    const base = P(0.1), ponta = P(-0.7), hw = P(0.068);
+    const lado = (sg) => { ctx.moveTo(0, base); ctx.lineTo(sg * hw, base); ctx.bezierCurveTo(sg * P(0.105), P(-0.12), sg * P(0.085), P(-0.42), 0, ponta); ctx.closePath(); };
+    const contornoLamina = () => { ctx.beginPath(); ctx.moveTo(-hw, base); ctx.bezierCurveTo(-P(0.105), P(-0.12), -P(0.085), P(-0.42), 0, ponta); ctx.bezierCurveTo(P(0.085), P(-0.42), P(0.105), P(-0.12), hw, base); ctx.closePath(); };
+    ctx.save(); ctx.shadowColor = `rgba(170,110,255,${0.8 * Math.min(1, b)})`; ctx.shadowBlur = P(0.12); ctx.fillStyle = '#5A2FC0'; contornoLamina(); ctx.fill(); ctx.restore();
+    let g = ctx.createLinearGradient(0, base, 0, ponta); g.addColorStop(0, '#2C1268'); g.addColorStop(0.6, '#4B23A8'); g.addColorStop(1, '#7A4BE8');
+    ctx.fillStyle = g; ctx.beginPath(); lado(-1); ctx.fill();
+    g = ctx.createLinearGradient(0, base, 0, ponta); g.addColorStop(0, '#8E62F2'); g.addColorStop(0.55, '#C4A6FF'); g.addColorStop(1, '#EFE4FF');
+    ctx.fillStyle = g; ctx.beginPath(); lado(1); ctx.fill();
+    // fio (borda clara) e aresta central
+    ctx.save(); contornoLamina(); ctx.clip();
+    ctx.strokeStyle = 'rgba(245,235,255,0.9)'; ctx.lineWidth = P(0.016);
+    ctx.beginPath(); ctx.moveTo(P(0.066), base); ctx.bezierCurveTo(P(0.1), P(-0.12), P(0.08), P(-0.42), 0, ponta); ctx.stroke();
+    ctx.strokeStyle = 'rgba(200,170,255,0.5)'; ctx.beginPath(); ctx.moveTo(-P(0.066), base); ctx.bezierCurveTo(-P(0.1), P(-0.12), -P(0.08), P(-0.42), 0, ponta); ctx.stroke();
+    // sulco com runas acesas
+    ctx.fillStyle = '#1A0B3E'; ctx.beginPath(); ctx.roundRect(-P(0.017), P(-0.44), P(0.034), P(0.5), P(0.017)); ctx.fill();
+    const pul = 0.55 + 0.45 * Math.sin(t * 5);
+    ctx.save(); ctx.shadowColor = '#D9B8FF'; ctx.shadowBlur = P(0.05); ctx.strokeStyle = `rgba(240,225,255,${0.55 + 0.45 * pul})`; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = P(0.009);
+    const ry = [0.0, -0.11, -0.22, -0.33];
+    ry.forEach((yy, i) => { const c = P(yy), r = P(0.011); ctx.beginPath();
+      if (i === 0) { ctx.arc(0, c, r, 0, TAU); ctx.fill(); }
+      else if (i === 1) { ctx.arc(0, c, r * 1.2, -1.2, 1.2); ctx.stroke(); }                     // lua crescente
+      else if (i === 2) { ctx.moveTo(0, c - r * 1.4); ctx.lineTo(r, c); ctx.lineTo(0, c + r * 1.4); ctx.lineTo(-r, c); ctx.closePath(); ctx.fill(); }
+      else { ctx.arc(0, c, r * 1.2, Math.PI - 1.2, Math.PI + 1.2); ctx.stroke(); } });
     ctx.restore();
-    // brilhinhos
+    // reflexo que corre pela lâmina
+    const fx = ((t * 0.45) % 1.8) - 0.4, gy = P(0.1 - fx * 0.9);
+    const gs = ctx.createLinearGradient(-P(0.1), gy + P(0.08), P(0.1), gy - P(0.08)); gs.addColorStop(0, 'rgba(255,255,255,0)'); gs.addColorStop(0.5, 'rgba(255,255,255,0.55)'); gs.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = gs; ctx.fillRect(-P(0.15), ponta, P(0.3), base - ponta);
+    ctx.restore();
+    ctx.strokeStyle = CONT; ctx.lineWidth = lw; contornoLamina(); ctx.stroke();
+    // ---- cabo ----
+    const c0 = P(0.17), c1 = P(0.43), cw = P(0.04);
+    ctx.fillStyle = '#231A36'; ctx.beginPath(); ctx.roundRect(-cw, c0, cw * 2, c1 - c0, P(0.02)); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(-cw, c0, cw * 2, c1 - c0, P(0.02)); ctx.clip();
+    for (let i = -1; i < 8; i++) { const yy = c0 + i * P(0.04); ctx.fillStyle = '#3B2D57'; ctx.beginPath(); ctx.moveTo(-cw, yy); ctx.lineTo(cw, yy - P(0.03)); ctx.lineTo(cw, yy - P(0.01)); ctx.lineTo(-cw, yy + P(0.02)); ctx.closePath(); ctx.fill(); }
+    const gl = ctx.createLinearGradient(-cw, 0, cw, 0); gl.addColorStop(0, 'rgba(0,0,0,0.35)'); gl.addColorStop(0.45, 'rgba(255,255,255,0.12)'); gl.addColorStop(1, 'rgba(0,0,0,0.45)'); ctx.fillStyle = gl; ctx.fillRect(-cw, c0, cw * 2, c1 - c0);
+    ctx.restore();
+    ctx.strokeStyle = CONT; ctx.lineWidth = lw; ctx.beginPath(); ctx.roundRect(-cw, c0, cw * 2, c1 - c0, P(0.02)); ctx.stroke();
+    // anéis dourados
+    const anel = (yy, w) => { const ga = ctx.createLinearGradient(-w, 0, w, 0); ga.addColorStop(0, '#8A6420'); ga.addColorStop(0.4, '#FFE39A'); ga.addColorStop(1, '#A47A2A');
+      ctx.fillStyle = ga; ctx.beginPath(); ctx.roundRect(-w, yy - P(0.018), w * 2, P(0.036), P(0.018)); ctx.fill(); ctx.strokeStyle = CONT; ctx.lineWidth = lw; ctx.stroke(); };
+    anel(c1, P(0.052));
+    // ---- pomo em losango com gema ----
+    const py = P(0.5);
+    ctx.fillStyle = '#2B2142'; ctx.beginPath(); ctx.moveTo(0, py - P(0.07)); ctx.lineTo(P(0.06), py); ctx.lineTo(0, py + P(0.07)); ctx.lineTo(-P(0.06), py); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#E2B85A'; ctx.lineWidth = P(0.012); ctx.stroke(); ctx.strokeStyle = CONT; ctx.lineWidth = lw * 0.8; ctx.stroke();
+    ctx.save(); ctx.shadowColor = '#B07CFF'; ctx.shadowBlur = P(0.05) * b; ctx.fillStyle = '#B98CFF'; ctx.beginPath(); ctx.arc(0, py, P(0.022), 0, TAU); ctx.fill(); ctx.restore();
+    // ---- guarda em lua crescente ----
+    const gy0 = P(0.12);
+    const crescente = () => { ctx.beginPath(); ctx.moveTo(-P(0.27), gy0 - P(0.1)); ctx.bezierCurveTo(-P(0.2), gy0 + P(0.1), P(0.2), gy0 + P(0.1), P(0.27), gy0 - P(0.1));
+      ctx.bezierCurveTo(P(0.18), gy0 + P(0.01), -P(0.18), gy0 + P(0.01), -P(0.27), gy0 - P(0.1)); ctx.closePath(); };
+    g = ctx.createLinearGradient(0, gy0 - P(0.06), 0, gy0 + P(0.07)); g.addColorStop(0, '#4A3A6E'); g.addColorStop(0.5, '#241A3A'); g.addColorStop(1, '#140E22');
+    ctx.fillStyle = g; crescente(); ctx.fill();
+    ctx.strokeStyle = '#E2B85A'; ctx.lineWidth = P(0.014); crescente(); ctx.stroke();
+    ctx.strokeStyle = CONT; ctx.lineWidth = lw; crescente(); ctx.stroke();
+    for (const sg of [-1, 1]) { ctx.save(); ctx.shadowColor = '#C9A0FF'; ctx.shadowBlur = P(0.04) * b; ctx.fillStyle = '#E6D4FF'; ctx.beginPath(); ctx.arc(sg * P(0.255), gy0 - P(0.095), P(0.014), 0, TAU); ctx.fill(); ctx.restore(); }
+    // gema-eclipse no centro da guarda
+    const ex = 0, ey = gy0 + P(0.035), er = P(0.05);
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    const gco = ctx.createRadialGradient(ex, ey, er * 0.8, ex, ey, er * 2.4); gco.addColorStop(0, `rgba(200,150,255,${0.9 * Math.min(1, b)})`); gco.addColorStop(1, 'rgba(120,60,255,0)');
+    ctx.fillStyle = gco; ctx.beginPath(); ctx.arc(ex, ey, er * 2.4, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#E2B85A'; ctx.beginPath(); ctx.arc(ex, ey, er * 1.22, 0, TAU); ctx.fill(); ctx.strokeStyle = CONT; ctx.lineWidth = lw; ctx.stroke();
+    ctx.fillStyle = '#D8C0FF'; ctx.beginPath(); ctx.arc(ex, ey, er, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#07040E'; ctx.beginPath(); ctx.arc(ex + er * 0.12, ey - er * 0.05, er * 0.86, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(ex - er * 0.45, ey - er * 0.45, er * 0.16, 0, TAU); ctx.fill();
+    ctx.restore();
+    // brilhinhos em volta
     const r = rng(5);
-    for (let i = 0; i < 6; i++) { const a = r() * TAU + t * 0.8, d = s * (0.3 + r() * 0.4), k = (Math.sin(t * 4 + i * 2) + 1) / 2; estrela(ctx, x + Math.cos(a) * d, y + Math.sin(a) * d, s * 0.04 * k, '#F1E6FF'); }
+    for (let i = 0; i < 6; i++) { const a = r() * TAU + t * 0.8, d = s * (0.32 + r() * 0.3), k = (Math.sin(t * 4 + i * 2) + 1) / 2; estrela(ctx, x + Math.cos(a) * d * 0.7, y + Math.sin(a) * d, s * 0.04 * k, '#F1E6FF'); }
   }
   function estrela(ctx, x, y, r, cor) {
     if (r <= 0.3) return;

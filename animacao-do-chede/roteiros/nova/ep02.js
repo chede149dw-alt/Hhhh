@@ -245,7 +245,7 @@
       } else {
         ctx.fillStyle = '#0B0818'; ctx.fillRect(0, 0, W, H);
         Valdor.feixe(ctx, 540, 0, 1500, 600, ROXO, 1);
-        Valdor.adagaEpica(ctx, 540, 900, 520 * (1 + (u - 2.2) * 0.05), api.t, -0.5);
+        Valdor.adagaEpica(ctx, 540, 880, 520 * (1 + (u - 2.2) * 0.05), api.t, 0);
         Valdor.etiqueta(ctx, 540, 1320, 'ADAGA ECLIPSE · R$ 15.000', '#D9C8FF', api.fase(2.4, 2.8, 'volta'), { tam: 58 });
       }
     },
