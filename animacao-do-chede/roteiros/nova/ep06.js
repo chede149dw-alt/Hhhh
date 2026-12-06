@@ -748,8 +748,40 @@
   const PUB = (v) => ({ fabrica: 'criarPublico', opcoes: { variante: v }, registroPoses: 'POSES_PADRAO' });
   const LUZ_FOGO = { lado: 1, forca: 1.0, cor: 'rgb(255,180,100)', sombra: 1.0 }, LUZ_DIA = { lado: 1, forca: 0.85, cor: 'rgb(255,240,205)', sombra: 0.85 };
   const QUENTE = 'rgba(255,140,60,0.1)';
-  const camCid = (api, o) => { window.MUNDO_3D = 'cidade'; return api.camera({ f: 1100, x: 0, y: 1.55, z: 0, cy: 900, nevoa: V().nevoa(0, true, 'cidade'), ...o }); };
-  const camFos = (api, o) => { window.MUNDO_3D = 'fosso'; return api.camera({ f: 1150, x: 0, y: 1.5, z: 6.6, cy: 960, nevoa: V().nevoa(1, false, 'fosso'), ...o }); };
+  // ===== DIREÇÃO v2 (referências): câmera sempre viva, expressão mudando no plano, ombro em primeiro plano =====
+  // movimento da câmera no plano: o enquadramento escrito é o do MEIO; ela gira em volta do assunto, aproxima e sobe/desce.
+  // o.mov = { orbita (rad), empurra (fração da distância; negativo = afasta/revela), sobe (m), dist (m até o assunto) } | false
+  function movCam(api, c, o) {
+    const h = Math.sin((api.dur || 1) * 12.9898) * 43758.5453, sem = (h - Math.floor(h)) * 2 - 1;
+    const m = o.mov === false ? null : { orbita: 0.14 * (sem > 0 ? 1 : -1), empurra: 0.1, sobe: 0.08 * (sem > 0.5 ? -1 : 1), dist: 4, ...(o.mov || {}) };
+    if (m && api.dur) { const r = api.ease.suave(cl(api.u / api.dur)) - 0.5, D = m.dist, y0 = c.yaw || 0, px = c.x + Math.sin(y0) * D, pz = c.z + Math.cos(y0) * D, yaw = y0 + m.orbita * r, Dd = D * (1 - m.empurra * r);
+      c.x = px - Math.sin(yaw) * Dd; c.z = pz - Math.cos(yaw) * Dd; c.yaw = yaw; c.y += m.sobe * r; }
+    return api.camera(c);
+  }
+  const camCid = (api, o) => { window.MUNDO_3D = 'cidade'; return movCam(api, { f: 1100, x: 0, y: 1.55, z: 0, cy: 900, nevoa: V().nevoa(0, true, 'cidade'), ...o }, o); };
+  const camFos = (api, o) => { window.MUNDO_3D = 'fosso'; return movCam(api, { f: 1150, x: 0, y: 1.5, z: 6.6, cy: 960, nevoa: V().nevoa(1, false, 'fosso'), ...o }, o); };
+  // expressão ao longo do plano: chaves [[segundo, 'nome' | {objeto}], ...] com transição suave (sobrancelha, pálpebra, boca, olhar)
+  function exprTempo(u, chaves, base = window.EXPRESSOES_PADRAO) {
+    const obj = (e) => JSON.parse(JSON.stringify(typeof e === 'string' ? base[e] : e));
+    if (u <= chaves[0][0]) return obj(chaves[0][1]);
+    for (let i = 0; i < chaves.length - 1; i++) { const [t0, e0] = chaves[i], [t1, e1] = chaves[i + 1]; if (u > t1) continue;
+      const k0 = cl((u - t0) / Math.min(0.35, t1 - t0)), k = k0 * k0 * (3 - 2 * k0), a = obj(e0), b = obj(e1);
+      const num = (x, y) => (x === undefined ? y : y === undefined ? x : x + (y - x) * k);
+      const out = { ...(k < 0.5 ? a : b) };
+      out.palpebra = num(a.palpebra, b.palpebra); out.pupila = num(a.pupila, b.pupila);
+      if (a.olhar || b.olhar) { const oa = a.olhar || [0, 0], ob = b.olhar || [0, 0]; out.olhar = [num(oa[0], ob[0]), num(oa[1], ob[1])]; }
+      if (a.sobrancelha || b.sobrancelha) { const sa = a.sobrancelha || {}, sb = b.sobrancelha || {}; out.sobrancelha = { ...(k < 0.5 ? sa : sb), y: num(sa.y || 0, sb.y || 0), ang: num(sa.ang || 0, sb.ang || 0) }; }
+      if (a.boca && b.boca && a.boca.tipo === b.boca.tipo) out.boca = { ...b.boca, abertura: num(a.boca.abertura, b.boca.abertura), curva: num(a.boca.curva, b.boca.curva), largura: num(a.boca.largura, b.boca.largura) };
+      return out; }
+    return obj(chaves[chaves.length - 1][1]);
+  }
+  // ombro/cabeça de alguém em primeiro plano, de costas e desfocado (enquadramento por cima do ombro)
+  function ombro(api, item, x, y, Hpx, o = {}) {
+    const C = api.camada(), g = C.getContext('2d'), ctx0 = api.ctx;
+    window.desenharItem(g, { ...item, vista: 'costas', pose: { cabeca: 4, braco_d: -8, braco_e: 8 }, expressao: 'neutro' }, x, y + Hpx * 5.0, Hpx * 5.6);
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(10,6,4,${o.escurece === undefined ? 0.45 : o.escurece})`; g.fillRect(0, 0, W, H);
+    return C;
+  }
   const cid = (ctx, api, cam, ents, o = {}) => noite(ctx, api, cam, ents, { dia: true, bokeh: 3, ...o });
   const fos = (ctx, api, cam, ents, o = {}) => noite(ctx, api, cam, ents, { dia: true, bokeh: 3, forca: 0.25, ...o, cena: { publico: 0.6, ...(o.cena || {}) } });
   const POSTE = () => [V().FOS.poste.x, 1.35, V().FOS.poste.z];
@@ -1059,6 +1091,32 @@
       const pisca = Math.sin(api.t * 6) > -0.3 ? 1 : 0.3; api.rosto(540, 1460, 130);
       visor(ctx, 540, 1460, 760, 200, '#FF5A4A', api.fase(0.2, 0.5) * pisca); if (api.fase(0.2, 0.5) > 0) { api.texto('DESCONECTADO', 540, 1430, 66, { cor: '#FF8A7A' }); api.texto('RECOMPENSA R$ 1.000', 540, 1505, 44); }
       relogio(ctx, 540, 330, '22:17:' + String(44 - Math.floor(u) % 60).padStart(2, '0'), api.fase(1.6, 2.0), 60);
+    },
+    // ===== TESTES DO ESTILO v2 (não entram no vídeo da Parte 6) =====
+    // conversa por cima do ombro da fera: câmera aproximando e girando; o rosto do Davi muda (neutro → espanto → preocupado → decidido)
+    teste_conversa(ctx, u, d, api) {
+      const cam = camFos(api, { x: -0.5, y: 1.7, z: 10.2, yaw: 0.2, cy: 900, f: 1500, mov: { orbita: 0.16, empurra: 0.16, sobe: -0.1, dist: 2.1 } });
+      const ex = exprTempo(u, [[0, 'neutro'], [0.9, 'espanto'], [2.0, 'preocupado'], [3.0, 'determinado']]);
+      fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...DAVIA, pose: { cabeca: -6, braco_d: u > 3 ? -30 : 8, antebraco_d: u > 3 ? -60 : -10 }, expressao: ex, semGesto: true }, 0.4, 12.2, 1.76, { olhaPara: [-0.6, 10.2], luz: LUZ_FOGO }), cor: QUENTE }], { folgaFoco: 0.8 });
+      const C = ombro(api, LOBO6, 60 - 40 * u, 1420, 420, { escurece: 0.6 }); api.desfocar(C, 12);
+    },
+    // câmera baixa subindo na fera enquanto ela ruge (herói/monstro de baixo para cima)
+    teste_fera(ctx, u, d, api) {
+      const cam = camFos(api, { x: 0.2, y: 0.35, z: 10.4, cy: 700, f: 1000, mov: { orbita: -0.14, empurra: 0.2, sobe: 0.45, dist: 2.6 } });
+      const k = cl((u - 0.3) / 2.6), r = MOV().rugido(k, api.t);
+      let rf; fos(ctx, api, cam, [{ f: () => (rf = api.personagem3d(cam, fera(r), 0, 12.8, 2.6, { luz: LUZ_FOGO })), cor: QUENTE }], { depois: () => { if (rf && rf.pontoMundo && r.fx.rugido) { const b = rf.pontoMundo('cabeca', [0, -0.12]); FeraFx.rugido(ctx, b.x, b.y, r.fx.rugido, 900); } } });
+      if (r.tremor) { const [tx, ty] = api.tremor(10 * r.tremor); }
+      Cinema.primeiroPlano(ctx, 'pedras', api.t, { forca: 0.8, desfoque: 12, cor: 'rgba(40,24,14,0.9)' });
+    },
+    // cidade: câmera acompanhando o Davi de lado enquanto ele anda e olha os cartazes; alguém passa na frente da lente
+    teste_cidade(ctx, u, d, api) {
+      const zD = 30.5 + u * 1.1;
+      const cam = camCid(api, { x: -0.3, y: 1.5, z: zD, yaw: -Math.PI / 2, cy: 940, f: 1150, mov: { orbita: 0.1, empurra: 0.08, sobe: 0, dist: 2.6 } });
+      const ex = exprTempo(u, [[0, 'neutro'], [1.0, { ...window.EXPRESSOES_PADRAO.espanto, olhar: [-0.012, 0], olharFixo: true }], [2.3, 'determinado']]);
+      cid(ctx, api, cam, [
+        { f: () => api.personagem3d(cam, { ...DAVIA, expressao: ex, vistaCabeca: u > 0.9 && u < 2.4 ? 'tq' : undefined, cabecaEsquerda: true, semGesto: true }, -2.9, zD, 1.76, { rumo: Math.PI, caminhar: api.t, luz: LUZ_DIA }) },
+        { f: () => api.personagem3d(cam, { ...PUB(5) }, -1.6, zD + 0.2 + (u - 2.2) * 2.5, 1.78, { rumo: Math.PI / 2 + Math.PI, caminhar: api.t + 0.4 }) },
+      ], { forca: 0.3, folgaFoco: 2 });
     },
     // 22) cartela
     parte(ctx, u, d, api) {

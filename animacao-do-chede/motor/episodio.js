@@ -95,6 +95,14 @@
     if (o.voz) {
       const amp = amplitude(o.voz, TL.t);
       if (amp > 0.08) e.boca = { tipo: 'aberta', curva: (e.boca && e.boca.curva) || 0.3, abertura: 0.015 + amp * 0.05, largura: 0.05 + amp * 0.02 };
+      // ênfase (referências): nas sílabas fortes a sobrancelha sobe um pouco
+      if (amp > 0.35) { const sb = e.sobrancelha || { y: 0, ang: 0 }; e.sobrancelha = { ...sb, y: (sb.y || 0) - 0.012 * Math.min(1, (amp - 0.35) / 0.4) }; }
+    }
+    // olhos vivos: pequenas mudanças de direção do olhar de tempos em tempos (só quando o olhar não foi fixado pelo plano)
+    if (!e.olharFixo && o.vivo !== false) {
+      const sem = (o.semente || 0) * 0.37, k = Math.floor((t + sem) / 1.7), r1 = Math.sin(k * 12.9898 + sem) * 43758.5453, r2 = Math.sin(k * 78.233 + sem) * 12543.123;
+      const dx = ((r1 - Math.floor(r1)) - 0.5) * 0.008, dy = ((r2 - Math.floor(r2)) - 0.5) * 0.004, ol = e.olhar || [0, 0];
+      e.olhar = [ol[0] + dx, ol[1] + dy];
     }
     return e;
   }
