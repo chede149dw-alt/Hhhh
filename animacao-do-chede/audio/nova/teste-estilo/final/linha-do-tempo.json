@@ -1,0 +1,82 @@
+{
+  "fps": 30,
+  "total": 10.6,
+  "planos": [
+    {
+      "id": "teste_conversa",
+      "inicio": 0,
+      "fim": 3.8,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": []
+    },
+    {
+      "id": "teste_fera",
+      "inicio": 3.8,
+      "fim": 7.199999999999999,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/rugido.mp3",
+          "em": 0.8,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "teste_cidade",
+      "inicio": 7.199999999999999,
+      "fim": 10.6,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "quente",
+        "contraste": 0.7,
+        "topoBase": 0.45,
+        "quente": 0.35,
+        "luzX": 0.75,
+        "luzY": 0.2
+      },
+      "batidas": [],
+      "sfx": []
+    }
+  ],
+  "falas": [],
+  "legendas": [],
+  "legendaFaixas": [
+    1480,
+    1180,
+    420,
+    760
+  ],
+  "legendaEstilo": {
+    "faixas": [
+      1480,
+      1180,
+      420,
+      760
+    ],
+    "tam": 74,
+    "estreita": 0.84
+  }
+}
