@@ -217,7 +217,8 @@
 
   // LÂMINA RUBRA (item lendário; agora do Davi): espada RETA e simétrica, vermelha, lâmina em dois tons com aresta central,
   // sulco com runas acesas, fio claro, guarda dourada em asas com gema, cabo enrolado e pomo dourado com gema.
-  // (x, y) = cabo; s = comprimento total em px; ang = rotação (0 = lâmina para cima). o: { brilho, semAura, so: 'lamina' | 'cabo' }
+  // (x, y) = cabo; s = comprimento total em px; ang = rotação (0 = lâmina para cima).
+  // o: { brilho, semAura, so: 'lamina' (só a lâmina) | 'cabo' (cabo + guarda + pomo: vai ATRÁS da mão) }
   function laminaRubra(ctx, x, y, s, t, ang = 0, o = {}) {
     const br = o.brilho === undefined ? 1 : o.brilho, P = (v) => v * s, CONT = '#1A0406', lw = Math.max(1.5, s * 0.011);
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -253,17 +254,6 @@
       ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = gs; ctx.fillRect(-P(0.08), tip, P(0.16), b0 - tip);
       ctx.restore();
       ctx.strokeStyle = CONT; ctx.lineWidth = lw; ctx.stroke(lam);
-      // guarda dourada em asas (simétrica)
-      const gy0 = P(-0.165);
-      const guarda = new Path2D(); guarda.moveTo(-P(0.05), gy0 + P(0.022));
-      guarda.quadraticCurveTo(-P(0.12), gy0 + P(0.03), -P(0.17), gy0 - P(0.035)); guarda.quadraticCurveTo(-P(0.11), gy0 - P(0.012), -P(0.05), gy0 - P(0.026));
-      guarda.lineTo(P(0.05), gy0 - P(0.026)); guarda.quadraticCurveTo(P(0.11), gy0 - P(0.012), P(0.17), gy0 - P(0.035)); guarda.quadraticCurveTo(P(0.12), gy0 + P(0.03), P(0.05), gy0 + P(0.022)); guarda.closePath();
-      g = ctx.createLinearGradient(0, gy0 - P(0.03), 0, gy0 + P(0.03)); g.addColorStop(0, '#FFE6A0'); g.addColorStop(0.5, '#D9A84A'); g.addColorStop(1, '#8A5E1C');
-      ctx.fillStyle = g; ctx.fill(guarda); ctx.strokeStyle = CONT; ctx.lineWidth = lw; ctx.stroke(guarda);
-      // gema no centro da guarda
-      ctx.save(); ctx.shadowColor = '#FF3A3A'; ctx.shadowBlur = P(0.03) * br; ctx.fillStyle = '#E3263A'; ctx.beginPath(); ctx.moveTo(0, gy0 - P(0.03)); ctx.lineTo(P(0.022), gy0); ctx.lineTo(0, gy0 + P(0.03)); ctx.lineTo(-P(0.022), gy0); ctx.closePath(); ctx.fill(); ctx.restore();
-      ctx.strokeStyle = CONT; ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.moveTo(0, gy0 - P(0.03)); ctx.lineTo(P(0.022), gy0); ctx.lineTo(0, gy0 + P(0.03)); ctx.lineTo(-P(0.022), gy0); ctx.closePath(); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(-P(0.006), gy0 - P(0.01), P(0.0055), 0, TAU); ctx.fill();
     }
     if (cabo) {
       // cabo enrolado (couro escuro + fita vermelha), anel dourado e pomo com gema
@@ -277,6 +267,17 @@
       ctx.fillStyle = gp; ctx.beginPath(); ctx.arc(0, py, P(0.03), 0, TAU); ctx.fill(); ctx.strokeStyle = CONT; ctx.lineWidth = lw; ctx.stroke();
       ctx.fillStyle = '#E3263A'; ctx.beginPath(); ctx.arc(0, py, P(0.013), 0, TAU); ctx.fill();
       ctx.fillStyle = '#B0822E'; ctx.beginPath(); ctx.roundRect(-P(0.03), c1 - P(0.006), P(0.06), P(0.014), P(0.007)); ctx.fill(); ctx.stroke();
+      // guarda dourada: fica na camada do CABO (atrás da mão de quem segura), para o punho fechar por cima dela
+      const gy0 = P(-0.165);
+      const guarda = new Path2D(); guarda.moveTo(-P(0.05), gy0 + P(0.022));
+      guarda.quadraticCurveTo(-P(0.12), gy0 + P(0.03), -P(0.17), gy0 - P(0.035)); guarda.quadraticCurveTo(-P(0.11), gy0 - P(0.012), -P(0.05), gy0 - P(0.026));
+      guarda.lineTo(P(0.05), gy0 - P(0.026)); guarda.quadraticCurveTo(P(0.11), gy0 - P(0.012), P(0.17), gy0 - P(0.035)); guarda.quadraticCurveTo(P(0.12), gy0 + P(0.03), P(0.05), gy0 + P(0.022)); guarda.closePath();
+      g = ctx.createLinearGradient(0, gy0 - P(0.03), 0, gy0 + P(0.03)); g.addColorStop(0, '#FFE6A0'); g.addColorStop(0.5, '#D9A84A'); g.addColorStop(1, '#8A5E1C');
+      ctx.fillStyle = g; ctx.fill(guarda); ctx.strokeStyle = CONT; ctx.lineWidth = lw; ctx.stroke(guarda);
+      // gema no centro da guarda
+      ctx.save(); ctx.shadowColor = '#FF3A3A'; ctx.shadowBlur = P(0.03) * br; ctx.fillStyle = '#E3263A'; ctx.beginPath(); ctx.moveTo(0, gy0 - P(0.03)); ctx.lineTo(P(0.022), gy0); ctx.lineTo(0, gy0 + P(0.03)); ctx.lineTo(-P(0.022), gy0); ctx.closePath(); ctx.fill(); ctx.restore();
+      ctx.strokeStyle = CONT; ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.moveTo(0, gy0 - P(0.03)); ctx.lineTo(P(0.022), gy0); ctx.lineTo(0, gy0 + P(0.03)); ctx.lineTo(-P(0.022), gy0); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(-P(0.006), gy0 - P(0.01), P(0.0055), 0, TAU); ctx.fill();
     }
     ctx.restore();
   }

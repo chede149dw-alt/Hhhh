@@ -117,7 +117,7 @@
     // cabo: logo abaixo da mão (o punho fecha por cima); lâmina e guarda: na frente de tudo (nunca por dentro da máscara)
     const peca = (nome, z, so) => ({ nome, pai: 'mao_d', pivo: [0, 0.17], z, desenhar: (pc) => {
       const g = pc.ctx, m = g.getTransform(), esc = Math.hypot(m.c, m.d), e = window.ESPADA_MAO || {};
-      const S = T * esc, ang = e.ang || 0, d = 0.06 * S; // meio do cabo dentro do punho
+      const S = T * esc, ang = e.ang || 0, d = 0.085 * S; // meio do cabo dentro do punho
       g.save(); g.setTransform(1, 0, 0, 1, m.e - d * Math.sin(ang), m.f + d * Math.cos(ang));
       Combate.laminaRubra(g, 0, 0, S, e.t || 0, ang, { brilho: e.brilho === undefined ? 1 : e.brilho, semAura: true, so });
       g.restore();

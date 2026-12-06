@@ -84,6 +84,9 @@
     const op = { t: tc, noite: n, dia, perto, luzes, figuras, foco, bokeh: o.bokeh === undefined ? 5 : o.bokeh, magias, fx, borda: o.borda, ...(o.cena || {}) };
     if (o.desfoque) { const F = api.camada(); V().desenhar(F.getContext('2d'), cam, op); api.desfocar(F, o.desfoque); } else V().desenhar(ctx, cam, op);
     if (o.chao && !o.chaoEm) o.chao(res);
+    // efeitos NO CHÃO (rachadura, onda de choque, poeira): camada própria, com a silhueta de cada personagem recortada — ficam sempre por baixo deles
+    if (o.noChao) { const G = api.camada(), g = G.getContext('2d'); o.noChao(g, res); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-out';
+      for (const f of figuras) if (f.sombra !== false) g.drawImage(f.canvas, f.x0, f.y0); g.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(G, 0, 0); ctx.restore(); }
     for (const [L, a] of camadas) { ctx.save(); ctx.globalAlpha = a; ctx.drawImage(L, 0, 0); ctx.restore(); }
     window.SEM_SOMBRA_CHAO = false;
     if (o.depois) o.depois(res);
@@ -417,7 +420,7 @@
     const def = window.criarDaviArcano(o, vista), mao = def.partes.find((q) => q.nome === 'mao_d'); if (!mao) return def;
     const T0 = def.alturaEmH * 0.5;
     const peca = (nome, z, so) => ({ nome, pai: 'mao_d', pivo: [0, 0.17], z, desenhar: (pc) => {
-      const g = pc.ctx, m = g.getTransform(), esc = Math.hypot(m.c, m.d), e = window.ESPADA_MAO || {}, S = T0 * esc, a = e.ang || 0, dd = 0.06 * S;
+      const g = pc.ctx, m = g.getTransform(), esc = Math.hypot(m.c, m.d), e = window.ESPADA_MAO || {}, S = T0 * esc, a = e.ang || 0, dd = 0.085 * S;
       g.save(); g.setTransform(1, 0, 0, 1, m.e - dd * Math.sin(a), m.f + dd * Math.cos(a)); Combate.laminaRubra(g, 0, 0, S, e.t || 0, a, { brilho: e.brilho === undefined ? 1 : e.brilho, semAura: true, so }); g.restore();
     } });
     const zMax = Math.max(...def.partes.map((q) => q.z));
@@ -953,6 +956,8 @@
     window.desenharItem(ctx, { ...DAVIA, pose: { braco_d: 10, braco_e: -10, cabeca: 6 }, expressao: o.expressao || expr('neutro', { palpebra: 1 }) }, 0.1 * a, a / 2, a); ctx.restore();
     return { x: q.x, y: q.y, a };
   }
+  // o Davi deitado como figura da cena (fica atrás/na frente dos outros conforme a distância)
+  const deitado = (ctx, cam, pos, cb) => ({ f: () => { const p = daviDeitado(ctx, cam, { pos }); if (cb) cb(p); return p; }, pos, alt: 1.0, cor: QUENTE });
   // alguém voando para trás depois de um golpe (rotação no ar)
   function voando(ctx, cam, item, X, Y, Z, alt, rot) { const q = cam.p(X, Y, Z); if (q.dz < 0.6) return; const a = alt * q.s; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(rot); window.desenharItem(ctx, item, 0, a / 2, a); ctx.restore(); }
   // número de dano subindo
@@ -988,7 +993,7 @@
       }, () => {
         const cam = camFos(api, { x: 0.3, y: 1.2, z: 7.4, cy: 1010, f: 1050, mov: { orbita: 0.06, empurra: 0.04, sobe: 0, dist: 5 } });
         const r = MOV().respira(api.t, 'frente'); r.pose = { ...window.TEO_LOBISOMEM_POSES.garras.angulos, _cauda: r.pose._cauda, _juba: r.pose._juba };
-        fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, fera(r), FERA_P[0], FERA_P[1], 2.6, { luz: LUZ_FOGO }), cor: QUENTE }], { cena: { publico: 1 }, depois: () => daviDeitado(ctx, cam, { pos: [0.1, 10.6] }) });
+        fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, fera(r), FERA_P[0], FERA_P[1], 2.6, { luz: LUZ_FOGO }), cor: QUENTE }, deitado(ctx, cam, [0.1, 10.6])], { cena: { publico: 1 } });
       });
       tag(ctx, 36, 40, 'VIDA REAL', '#9FD0FF'); tag(ctx, 36, 1000, 'NO JOGO', '#FFB070');
       cronometro(ctx, api, 540, 960, 300, api.fase(0.3, 0.7, 'volta'), 110);
@@ -1064,7 +1069,7 @@
       }
       const cam = camFos(api, { x: -2.2, y: 3.4, z: 6.6, yaw: 0.25, cy: 900, f: 900, mov: { orbita: 0.05, empurra: 0.06, sobe: 0, dist: 6 } });
       const r = MOV().respira(api.t, 'tq'); let pd;
-      fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, fera(r), FERA_P[0] - 1.2, FERA_P[1] + 0.6, 2.6, { luz: LUZ_FOGO }), cor: QUENTE }], { cena: { publico: 1 }, depois: () => { pd = daviDeitado(ctx, cam); } });
+      fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, fera(r), FERA_P[0] - 1.2, FERA_P[1] + 0.6, 2.6, { luz: LUZ_FOGO }), cor: QUENTE }, deitado(ctx, cam, ARENA_D, (p) => { pd = p; })], { cena: { publico: 1 } });
       if (pd) { const pis = Math.sin(api.t * 7) > -0.2 ? 1 : 0.35, k = api.fase(1.8, 2.1, 'volta'); api.rosto(pd.x, pd.y - 260, 140); zoomEm(ctx, pd.x, pd.y - 260, k, () => { visor(ctx, pd.x, pd.y - 260, 620, 130, '#FF5A4A', pis); api.texto('RECOMPENSA R$ 1.000', pd.x, pd.y - 256, 52, { cor: '#FFD27A' }); }); }
     },
     // 9) o público pula da arquibancada e corre para a areia
@@ -1077,7 +1082,7 @@
         const D = [0.4 + (i - 4) * 0.45, 9.4], dd = Math.hypot(D[0] - X1, D[1] - Z1), anda = Math.min(corre * 7.5, Math.max(0, dd - 1.9)), X = X1 + (D[0] - X1) * anda / dd, Z = Z1 + (D[1] - Z1) * anda / dd;
         ents.push({ f: () => api.personagem3d(cam, PUBJ(i % 8, k < 1 ? { braco_d: 150, braco_e: -150, coxa_d: -30, canela_d: 50, coxa_e: 20, canela_e: 30 } : 'parado', 'raiva'), X, Z, 1.72, { y, olhaPara: ARENA_D, luz: LUZ_FOGO, ...(k >= 1 ? { caminhar: api.t * 1.8 + i, velocidade: 2.2 } : {}) }), cor: QUENTE });
       }
-      fos(ctx, api, cam, ents, { cena: { publico: 1 }, depois: () => daviDeitado(ctx, cam, { pos: [0.4, 9.4] }) });
+      ents.push(deitado(ctx, cam, [0.4, 9.4])); fos(ctx, api, cam, ents, { cena: { publico: 1 } });
       selo(ctx, api, 540, 300, 'TODOS ATRÁS DOS R$ 1.000', api.fase(0.6, 0.95, 'volta'), '#FF8A7A', 52);
     },
     // 10) a fera se põe na frente e ruge: a primeira fila cai
@@ -1087,7 +1092,7 @@
       const ents = [{ f: () => (rf = api.personagem3d(cam, fera(r), FERA_P[0], FERA_P[1] - 0.4, 2.6, { luz: LUZ_FOGO })), cor: QUENTE }];
       let rf;
       [[-2.2, 14.8], [0.4, 15.6], [2.4, 14.6]].forEach(([X, Z], i) => ents.push({ f: () => api.personagem3d(cam, PUBJ(i + 2, cai > 0 ? 'agachado' : { braco_d: 30, antebraco_d: -60, braco_e: -30, antebraco_e: 60 }, cai > 0 ? 'medo' : 'raiva'), X * (1 + 0.15 * cai), Z + 1.6 * cai, 1.72, { olhaPara: [0, 10], luz: LUZ_FOGO }), cor: QUENTE }));
-      fos(ctx, api, cam, ents, { depois: () => { daviDeitado(ctx, cam, { pos: [0.4, 10.6] }); if (rf && rf.pontoMundo && r.fx && r.fx.rugido) { const b = rf.pontoMundo('cabeca', [0, 0.2]); FeraFx.rugido(ctx, b.x, b.y, r.fx.rugido, 700); } } });
+      ents.push(deitado(ctx, cam, [0.4, 10.6])); fos(ctx, api, cam, ents, { depois: () => { if (rf && rf.pontoMundo && r.fx && r.fx.rugido) { const b = rf.pontoMundo('cabeca', [0, 0.2]); FeraFx.rugido(ctx, b.x, b.y, r.fx.rugido, 700); } } });
       if (r.tremor) api.tremor(r.tremor * 14);
       [[-2.2, 14.8, 0.95], [0.4, 15.6, 1.05], [2.4, 14.6, 1.15]].forEach(([X, Z, a]) => { const q = cam.p(X * (1 + 0.15 * cai), 1.9, Z + 1.6 * cai); dano(ctx, api, q.x, q.y, '-80', a, a + 0.9, '#FF5A4A', 72); });
     },
@@ -1109,7 +1114,8 @@
       const ents = [{ f: () => api.personagem3d(cam, fera(r), FERA_P[0], FERA_P[1], 2.6, { y: Math.max(0, -r.dy * 0.31), luz: LUZ_FOGO }), cor: QUENTE }];
       for (let i = 0; i < 6; i++) { const a = -1.2 + i * 0.48, R0 = 3.2 - 0.8 * api.fase(0, 0.7) + 2.4 * onda, X = Math.sin(a) * R0, Z = FERA_P[1] + Math.cos(a) * R0 * 0.8;
         ents.push({ f: () => api.personagem3d(cam, PUBJ(i, onda > 0.05 ? 'agachado' : { braco_d: 140, antebraco_d: -20, braco_e: -30, antebraco_e: 60 }, onda > 0.05 ? 'medo' : 'raiva'), X, Z, 1.72, { y: onda > 0 ? 0.6 * Math.sin(Math.PI * cl(onda * 1.6)) : 0, olhaPara: FERA_P, luz: LUZ_FOGO }), cor: QUENTE }); }
-      fos(ctx, api, cam, ents, { depois: () => { const q = cam.p(FERA_P[0], 0, FERA_P[1]); FeraFx.onda(ctx, q.x, q.y, onda, 900); if (r.fx.impacto) FeraFx.impacto(ctx, q.x, q.y - 80, r.fx.impacto, 600); rachadura(ctx, cam, FERA_P[0], FERA_P[1], 3, onda, 4); daviDeitado(ctx, cam, { pos: [0.6, 9.4] }); } });
+      ents.push(deitado(ctx, cam, [0.6, 9.4]));
+      fos(ctx, api, cam, ents, { noChao: (g) => { const q = cam.p(FERA_P[0], 0, FERA_P[1]); rachadura(g, cam, FERA_P[0], FERA_P[1], 3, onda, 4); FeraFx.onda(g, q.x, q.y, onda, 900); if (r.fx.impacto) FeraFx.impacto(g, q.x, q.y - 40, r.fx.impacto, 600); } });
       if (r.tremor) api.tremor(r.tremor * 18); flash(ctx, u - 0.72);
       dano(ctx, api, 540, 620, '-200', 0.8, 2.6, '#FF5A4A', 130);
       const vf = mix(0.5, 0.38, api.fase(1.6, 2.4)); vidaFera(ctx, api, vf, 0.5, api.fase(0.2, 0.5));
@@ -1143,10 +1149,10 @@
         return;
       }
       const cam = camFos(api, { x: 1.2, y: 1.6, z: 8.0, yaw: -0.1, cy: 960, f: 1000, mov: { orbita: 0.06, empurra: 0.06, sobe: 0, dist: 4 } });
-      const r = MOV().respira(api.t, 'frente'); r.pose = { ...r.pose, coxa_d: 30, canela_d: -52, pe_d: 22, coxa_e: -30, canela_e: 52, pe_e: -22, _desloca: [0, 0.8], cabeca: 14 };
+      const r = MOV().respira(api.t, 'frente'); r.pose = { ...window.TEO_LOBISOMEM_POSES.parado.angulos, _cauda: r.pose._cauda, _juba: r.pose._juba, coxa_d: 12, canela_d: -6, coxa_e: -12, canela_e: 6, tronco: 14, cabeca: 20, braco_d: 8, antebraco_d: -12, braco_e: -8, antebraco_e: 12, _desloca: [0, 0.12] };
       const ents = [{ f: () => api.personagem3d(cam, fera(r, { expressao: 'raiva' }), FERA_P[0], FERA_P[1], 2.6, { luz: LUZ_FOGO }), cor: QUENTE }];
       for (let i = 0; i < 7; i++) { const a = -2.4 + i * 0.75, R0 = 2.9, X = FERA_P[0] + Math.sin(a) * R0, Z = FERA_P[1] + Math.cos(a) * R0; if (Z < 10) continue; ents.push({ f: () => api.personagem3d(cam, PUBJ(i, { braco_d: 30 + 20 * Math.sin(api.t * 4 + i), antebraco_d: -70, braco_e: -30, antebraco_e: 60 }, 'raiva'), X, Z, 1.72, { olhaPara: FERA_P, luz: LUZ_FOGO }), cor: QUENTE }); }
-      fos(ctx, api, cam, ents, { depois: () => daviDeitado(ctx, cam, { pos: [-0.6, 10.8] }) });
+      ents.push(deitado(ctx, cam, [-0.6, 10.8])); fos(ctx, api, cam, ents);
       const vf = mix(0.38, 0.12, api.fase(3.6, 7.4)); vidaFera(ctx, api, vf, vf + 0.04, 1);
       [[3.9, 380, 760], [4.9, 700, 820], [5.9, 480, 700], [6.8, 640, 760]].forEach(([a, x, y]) => dano(ctx, api, x, y, '-40', a, a + 0.8, '#FF8A7A', 70));
     },
@@ -1162,8 +1168,8 @@
     conectado(ctx, u, d, api) {
       if (u < 1.5) {
         const cam = camFos(api, { x: -1.4, y: 2.2, z: 8.4, yaw: 0.2, cy: 980, f: 1000, mov: { orbita: 0.04, empurra: 0.05, sobe: 0, dist: 4 } });
-        const r = MOV().respira(api.t, 'frente'); r.pose = { ...r.pose, coxa_d: 30, canela_d: -52, pe_d: 22, coxa_e: -30, canela_e: 52, pe_e: -22, _desloca: [0, 0.8], cabeca: 18 };
-        let pd; fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, fera(r, { expressao: 'raiva' }), FERA_P[0], FERA_P[1], 2.6, { luz: LUZ_FOGO }), cor: QUENTE }], { depois: () => { pd = daviDeitado(ctx, cam, { pos: [-0.6, 10.8] }); } });
+        const r = MOV().respira(api.t, 'frente'); r.pose = { ...window.TEO_LOBISOMEM_POSES.parado.angulos, _cauda: r.pose._cauda, _juba: r.pose._juba, coxa_d: 12, canela_d: -6, coxa_e: -12, canela_e: 6, tronco: 14, cabeca: 24, braco_d: 8, antebraco_d: -12, braco_e: -8, antebraco_e: 12, _desloca: [0, 0.12] };
+        let pd; fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, fera(r, { expressao: 'raiva' }), FERA_P[0], FERA_P[1], 2.6, { luz: LUZ_FOGO }), cor: QUENTE }, deitado(ctx, cam, [-0.6, 10.8], (p) => { pd = p; })]);
         if (pd) { const k = api.fase(0.5, 0.8, 'volta'); api.rosto(pd.x, pd.y - 220, 130); zoomEm(ctx, pd.x, pd.y - 220, k, () => { visor(ctx, pd.x, pd.y - 220, 560, 130, '#7FE08A', 1); api.texto('CONECTADO', pd.x, pd.y - 216, 66, { cor: '#9BF0A8' }); }); }
         vidaFera(ctx, api, 0.12, 0.12, 1);
         return;
@@ -1188,7 +1194,7 @@
       let rd; ents[1].f = ((f0) => () => (rd = f0()))(ents[1].f);
       fos(ctx, api, cam, ents, { folgaFoco: 1.5, depois: () => {
         if (rd && rd.pontoMundo) { const m = rd.pontoMundo('mao_d', [0, 0.1]), ang = -0.9 + 0.1 * Math.sin(api.t * 3), L = rd.escalaPx * LAMINA_K, b = [m.x + Math.sin(ang) * L, m.y - Math.cos(ang) * L];
-          const k = api.fase(0.1, 0.6); MagiaFx.lamina(ctx, [m.x + Math.sin(ang) * L * 0.18, m.y - Math.cos(ang) * L * 0.18], b, api.t, '255,70,50', k); MagiaFx.faiscas(ctx, b[0], b[1], L * 0.5, api.t, '255,120,70', 0.8 * k, { n: 14, ciclo: 0.9 });
+          const k = api.fase(0.1, 0.6); MagiaFx.lamina(ctx, [m.x + Math.sin(ang) * L * 0.36, m.y - Math.cos(ang) * L * 0.36], b, api.t, '255,70,50', k); MagiaFx.faiscas(ctx, b[0], b[1], L * 0.5, api.t, '255,120,70', 0.8 * k, { n: 14, ciclo: 0.9 });
           const p = rd.pontoMundo('quadril', [0, 0]); MagiaFx.aura(ctx, p.x, p.y + rd.escalaPx * 2.4, rd.escalaPx * 4.2, api.t, '255,60,40', 0.5 * k, { larg: 0.35, alt: 1.3 }); } } });
     },
     // 19) a fera: "Cinco minutos, né?"
@@ -1222,7 +1228,7 @@
       const X = C.x + 0.4, Z = mix(C.z - 0.8, 17.2, salto), Y = salto <= 0 ? C.y : salto < 1 ? mix(C.y, 0, salto) + 2.5 * Math.sin(Math.PI * salto) : 0;
       const pose = salto <= 0 ? { braco_d: 14, antebraco_d: -10, braco_e: -14, antebraco_e: 10 } : !caiu ? { braco_d: 140, antebraco_d: -20, braco_e: -140, antebraco_e: 20, coxa_d: -40, canela_d: 60, coxa_e: 20, canela_e: 40, _desloca: [0, 0.3] } : u < 2.2 ? POSE_AGACHA : { braco_d: 20, antebraco_d: -30, braco_e: -20, antebraco_e: 30, cabeca: 4 };
       fos(ctx, api, cam, [{ f: () => api.personagem3d(cam, { ...LIDER7(), pose, expressao: caiu && u > 2.0 ? 'raiva' : 'serio', voz: 'lider', semGesto: true }, X, Z, 1.82, { y: Y, rumo: Math.PI, luz: LUZ_FOGO }), cor: QUENTE }],
-      { cena: { publico: 0.1 }, depois: () => { if (caiu) { const q = cam.p(X, 0, Z); FeraFx.onda(ctx, q.x, q.y, cl((u - 1.2) / 1.2), 600); FeraFx.poeira(ctx, q.x, q.y, cl((u - 1.2) / 1.5), 700); MagiaFx.explosao(ctx, q.x, q.y - 20, 380, cl((u - 1.2) / 0.7), '255,170,90', { achata: 0.35 }); } } });
+      { cena: { publico: 0.1 }, noChao: (g) => { if (caiu) { const q = cam.p(X, 0, Z); FeraFx.onda(g, q.x, q.y, cl((u - 1.2) / 1.2), 600); FeraFx.poeira(g, q.x, q.y, cl((u - 1.2) / 1.5), 700); MagiaFx.explosao(g, q.x, q.y - 20, 380, cl((u - 1.2) / 0.7), '255,170,90', { achata: 0.35 }); } } });
       if (caiu && u < 1.5) api.tremor(14); flash(ctx, u - 1.2);
       if (u > 2.0) placaNivel(ctx, 540, 300, 'LÍDER · NV 41', '#FF5A4A', api.fase(2.0, 2.3, 'volta'));
     },
