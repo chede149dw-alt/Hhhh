@@ -43,15 +43,15 @@
    "id": "capa",
    "duracao": 6.0,
    "fala": {
-    "texto": "O Davi tinha cinco minutos pra convencer a mãe. E o Téo, cinco minutos pra proteger ele.",
+    "texto": "Na vida real, o Davi tinha que convencer a mãe. No jogo, o Téo tinha que proteger ele.",
     "voz": "narrador",
     "voz_final": {
-     "arquivo": "vozes/final/n_capa.wav"
+     "arquivo": "vozes/final/n_capa2.wav"
     }
    },
    "destaque": [
-    "CINCO",
-    "MINUTOS"
+    "MÃE.",
+    "PROTEGER"
    ],
    "sfx": [
     {
@@ -306,19 +306,25 @@
   },
   {
    "id": "rugido",
-   "duracao": 2.6,
+   "duracao": 3.4,
    "semLegenda": true,
    "sfx": [
     {
      "tipo": "arquivo",
+     "arquivo": "ep06/sfx/rosnado-b.mp3",
+     "em": 0.0,
+     "volume": 0.2
+    },
+    {
+     "tipo": "arquivo",
      "arquivo": "sfx/rugido.mp3",
-     "em": 0.1,
+     "em": 1.95,
      "volume": 0.45
     },
     {
      "tipo": "arquivo",
      "arquivo": "sfx/impacto.wav",
-     "em": 1.0,
+     "em": 2.2,
      "volume": 0.3
     }
    ],
@@ -329,7 +335,18 @@
     "quente": 0.15,
     "bloom": 0.7,
     "vinheta": 0.8
-   }
+   },
+   "fala": {
+    "texto": "Ninguém encosta nele!",
+    "voz": "teo",
+    "voz_final": {
+     "arquivo": "vozes/final/t_ninguem.wav"
+    },
+    "atraso": 0.1
+   },
+   "destaque": [
+    "NINGUÉM"
+   ]
   },
   {
    "id": "garra",
@@ -360,7 +377,7 @@
   },
   {
    "id": "pisao",
-   "duracao": 3.2,
+   "duracao": 4.1,
    "semLegenda": true,
    "sfx": [
     {
@@ -380,6 +397,24 @@
      "arquivo": "sfx/impacto.wav",
      "em": 0.72,
      "volume": 0.45
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 2.75,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 3.15,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 3.5,
+     "volume": 0.3
     }
    ],
    "cinema": {
@@ -389,7 +424,19 @@
     "quente": 0.15,
     "bloom": 0.7,
     "vinheta": 0.8
-   }
+   },
+   "fala": {
+    "texto": "Pra cada golpe que a fera dava, ela levava três nas costas.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_golpe.wav"
+    },
+    "atraso": 0.15
+   },
+   "destaque": [
+    "GOLPE",
+    "TRÊS"
+   ]
   },
   {
    "id": "celular",
@@ -495,24 +542,25 @@
   },
   {
    "id": "cinco",
-   "duracao": 2.8,
+   "duracao": 4.9,
    "fala": {
-    "texto": "Cinco minutos.",
+    "texto": "Cinco minutos. Depois você desliga isso.",
     "voz": "mae",
     "voz_final": {
-     "arquivo": "vozes/final/m_cinco.wav"
+     "arquivo": "vozes/final/m_cinco2.wav"
     },
-    "atraso": 0.6
+    "atraso": 0.4
    },
    "destaque": [
     "CINCO",
-    "MINUTOS."
+    "MINUTOS.",
+    "DESLIGA"
    ],
    "sfx": [
     {
      "tipo": "arquivo",
      "arquivo": "sfx/alerta.wav",
-     "em": 1.5,
+     "em": 1.1,
      "volume": 0.2
     }
    ],
@@ -550,7 +598,18 @@
     "quente": 0.15,
     "bloom": 0.7,
     "vinheta": 0.8
-   }
+   },
+   "fala": {
+    "texto": "E o relógio da mãe começou a correr.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_relogio.wav"
+    },
+    "atraso": 0.3
+   },
+   "destaque": [
+    "RELÓGIO"
+   ]
   },
   {
    "id": "demora",
@@ -584,16 +643,17 @@
   },
   {
    "id": "tcinco",
-   "duracao": 2.2,
+   "duracao": 2.4,
    "fala": {
-    "texto": "Cinco minutos, né?",
+    "texto": "Achei que você não ia voltar.",
     "voz": "teo",
     "voz_final": {
-     "arquivo": "vozes/final/t_cinco.wav"
-    }
+     "arquivo": "vozes/final/t_demorou.wav"
+    },
+    "atraso": 0.1
    },
    "destaque": [
-    "CINCO"
+    "VOLTAR."
    ],
    "sfx": [],
    "cinema": {
@@ -607,18 +667,18 @@
   },
   {
    "id": "venceu",
-   "duracao": 6.2,
+   "duracao": 5.0,
    "fala": {
-    "texto": "Ele quebrou a corrente! O desafiante venceu! Cinco mil reais!",
+    "texto": "A fera tá solta! Quem derrubar os dois leva cinco mil!",
     "voz": "anunciador",
     "voz_final": {
-     "arquivo": "vozes/final/a_venceu.wav"
+     "arquivo": "vozes/final/a_solta.wav"
     }
    },
    "destaque": [
-    "VENCEU!",
+    "SOLTA!",
     "CINCO",
-    "MIL"
+    "MIL!"
    ],
    "sfx": [
     {
@@ -630,13 +690,13 @@
     {
      "tipo": "arquivo",
      "arquivo": "sfx/nivel.mp3",
-     "em": 2.8,
+     "em": 2.4,
      "volume": 0.35
     },
     {
      "tipo": "arquivo",
      "arquivo": "sfx/moeda.mp3",
-     "em": 3.0,
+     "em": 2.6,
      "volume": 0.3
     }
    ],
@@ -653,16 +713,16 @@
    "id": "pula",
    "duracao": 4.2,
    "fala": {
-    "texto": "Ninguém sai daqui com o meu dinheiro.",
+    "texto": "Ninguém sai daqui com a minha fera.",
     "voz": "lider",
     "voz_final": {
-     "arquivo": "vozes/final/l_dinheiro.wav"
+     "arquivo": "vozes/final/l_fera.wav"
     },
     "atraso": 0.7
    },
    "destaque": [
-    "MEU",
-    "DINHEIRO."
+    "MINHA",
+    "FERA."
    ],
    "sfx": [
     {
