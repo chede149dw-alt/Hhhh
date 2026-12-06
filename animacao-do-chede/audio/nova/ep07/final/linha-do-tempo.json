@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "total": 80.19999999999999,
+  "total": 83,
   "planos": [
     {
       "id": "capa",
@@ -227,7 +227,7 @@
     {
       "id": "rugido",
       "inicio": 34.4,
-      "fim": 37,
+      "fim": 37.8,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -242,22 +242,28 @@
       "sfx": [
         {
           "tipo": "arquivo",
+          "arquivo": "ep06/sfx/rosnado-b.mp3",
+          "em": 0,
+          "volume": 0.2
+        },
+        {
+          "tipo": "arquivo",
           "arquivo": "sfx/rugido.mp3",
-          "em": 0.1,
+          "em": 1.95,
           "volume": 0.45
         },
         {
           "tipo": "arquivo",
           "arquivo": "sfx/impacto.wav",
-          "em": 1,
+          "em": 2.2,
           "volume": 0.3
         }
       ]
     },
     {
       "id": "garra",
-      "inicio": 37,
-      "fim": 39,
+      "inicio": 37.8,
+      "fim": 39.8,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -286,8 +292,8 @@
     },
     {
       "id": "pisao",
-      "inicio": 39,
-      "fim": 42.2,
+      "inicio": 39.8,
+      "fim": 43.9,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -317,13 +323,31 @@
           "arquivo": "sfx/impacto.wav",
           "em": 0.72,
           "volume": 0.45
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 2.75,
+          "volume": 0.3
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 3.15,
+          "volume": 0.3
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 3.5,
+          "volume": 0.3
         }
       ]
     },
     {
       "id": "celular",
-      "inicio": 42.2,
-      "fim": 44.6,
+      "inicio": 43.9,
+      "fim": 46.3,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -346,8 +370,8 @@
     },
     {
       "id": "quinhentos",
-      "inicio": 44.6,
-      "fim": 46.800000000000004,
+      "inicio": 46.3,
+      "fim": 48.5,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -363,8 +387,8 @@
     },
     {
       "id": "teo",
-      "inicio": 46.800000000000004,
-      "fim": 54.6,
+      "inicio": 48.5,
+      "fim": 56.3,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -405,8 +429,8 @@
     },
     {
       "id": "cinco",
-      "inicio": 54.6,
-      "fim": 57.4,
+      "inicio": 56.3,
+      "fim": 61.199999999999996,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -422,15 +446,15 @@
         {
           "tipo": "arquivo",
           "arquivo": "sfx/alerta.wav",
-          "em": 1.5,
+          "em": 1.1,
           "volume": 0.2
         }
       ]
     },
     {
       "id": "conectado",
-      "inicio": 57.4,
-      "fim": 60.199999999999996,
+      "inicio": 61.199999999999996,
+      "fim": 63.99999999999999,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -459,8 +483,8 @@
     },
     {
       "id": "demora",
-      "inicio": 60.199999999999996,
-      "fim": 61.99999999999999,
+      "inicio": 63.99999999999999,
+      "fim": 65.8,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -483,8 +507,8 @@
     },
     {
       "id": "tcinco",
-      "inicio": 61.99999999999999,
-      "fim": 64.19999999999999,
+      "inicio": 65.8,
+      "fim": 68.2,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -500,8 +524,8 @@
     },
     {
       "id": "venceu",
-      "inicio": 64.19999999999999,
-      "fim": 70.39999999999999,
+      "inicio": 68.2,
+      "fim": 73.2,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -523,21 +547,21 @@
         {
           "tipo": "arquivo",
           "arquivo": "sfx/nivel.mp3",
-          "em": 2.8,
+          "em": 2.4,
           "volume": 0.35
         },
         {
           "tipo": "arquivo",
           "arquivo": "sfx/moeda.mp3",
-          "em": 3,
+          "em": 2.6,
           "volume": 0.3
         }
       ]
     },
     {
       "id": "pula",
-      "inicio": 70.39999999999999,
-      "fim": 74.6,
+      "inicio": 73.2,
+      "fim": 77.4,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -572,8 +596,8 @@
     },
     {
       "id": "adaga",
-      "inicio": 74.6,
-      "fim": 77.6,
+      "inicio": 77.4,
+      "fim": 80.4,
       "semLegenda": false,
       "semCinema": false,
       "cinema": {
@@ -602,8 +626,8 @@
     },
     {
       "id": "parte",
-      "inicio": 77.6,
-      "fim": 80.19999999999999,
+      "inicio": 80.4,
+      "fim": 83,
       "semLegenda": true,
       "semCinema": false,
       "cinema": {
@@ -630,7 +654,7 @@
       "id": "capa",
       "voz": "narrador",
       "inicio": 0.15,
-      "fim": 5.626792,
+      "fim": 5.350021,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/capa.wav"
     },
     {
@@ -683,73 +707,94 @@
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/recompensa.wav"
     },
     {
+      "id": "rugido",
+      "voz": "teo",
+      "inicio": 34.5,
+      "fim": 36.633917,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/rugido.wav"
+    },
+    {
+      "id": "pisao",
+      "voz": "narrador",
+      "inicio": 39.949999999999996,
+      "fim": 43.422104,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/pisao.wav"
+    },
+    {
       "id": "celular",
       "voz": "davi",
-      "inicio": 42.28,
-      "fim": 44.004771,
+      "inicio": 43.98,
+      "fim": 45.704770999999994,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/celular.wav"
     },
     {
       "id": "quinhentos",
       "voz": "mae",
-      "inicio": 44.68,
-      "fim": 46.466854,
+      "inicio": 46.379999999999995,
+      "fim": 48.166853999999994,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/quinhentos.wav"
     },
     {
       "id": "teo",
       "voz": "davi",
-      "inicio": 46.88,
-      "fim": 54.288208000000004,
+      "inicio": 48.58,
+      "fim": 55.988208,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/teo.wav"
     },
     {
       "id": "cinco",
       "voz": "mae",
-      "inicio": 55.2,
-      "fim": 57.084771,
+      "inicio": 56.699999999999996,
+      "fim": 60.867146,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/cinco.wav"
+    },
+    {
+      "id": "conectado",
+      "voz": "narrador",
+      "inicio": 61.49999999999999,
+      "fim": 63.41831299999999,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/conectado.wav"
     },
     {
       "id": "demora",
       "voz": "davi",
-      "inicio": 60.279999999999994,
-      "fim": 61.367332999999995,
+      "inicio": 64.08,
+      "fim": 65.167333,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/demora.wav"
     },
     {
       "id": "tcinco",
       "voz": "teo",
-      "inicio": 62.07999999999999,
-      "fim": 63.77022899999999,
+      "inicio": 65.89999999999999,
+      "fim": 67.931333,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/tcinco.wav"
     },
     {
       "id": "venceu",
       "voz": "anunciador",
-      "inicio": 64.27999999999999,
-      "fim": 70.01783299999998,
+      "inicio": 68.28,
+      "fim": 72.203208,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/venceu.wav"
     },
     {
       "id": "pula",
       "voz": "lider",
-      "inicio": 71.1,
-      "fim": 74.508771,
+      "inicio": 73.9,
+      "fim": 76.93675,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/pula.wav"
     },
     {
       "id": "adaga",
       "voz": "narrador",
-      "inicio": 74.67999999999999,
-      "fim": 76.94937499999999,
+      "inicio": 77.48,
+      "fim": 79.749375,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/adaga.wav"
     },
     {
       "id": "parte",
       "voz": "narrador",
-      "inicio": 77.67999999999999,
-      "fim": 79.67999999999999,
+      "inicio": 80.48,
+      "fim": 82.48,
       "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/parte.wav"
     }
   ],
@@ -1210,468 +1255,695 @@
       ]
     },
     {
-      "inicio": 42.28,
-      "fim": 43.30408278125,
+      "inicio": 34.5,
+      "fim": 36.783916999999995,
+      "palavras": [
+        {
+          "texto": "NINGUÉM",
+          "destaque": true,
+          "inicio": 34.5
+        },
+        {
+          "texto": "ENCOSTA",
+          "destaque": false,
+          "inicio": 35.26821012
+        },
+        {
+          "texto": "NELE!",
+          "destaque": false,
+          "inicio": 36.03642024
+        }
+      ]
+    },
+    {
+      "inicio": 39.949999999999996,
+      "fim": 40.818025999999996,
+      "palavras": [
+        {
+          "texto": "PRA",
+          "destaque": false,
+          "inicio": 39.949999999999996
+        },
+        {
+          "texto": "CADA",
+          "destaque": false,
+          "inicio": 40.19111833333333
+        },
+        {
+          "texto": "GOLPE",
+          "destaque": true,
+          "inicio": 40.480460333333326
+        }
+      ]
+    },
+    {
+      "inicio": 40.818025999999996,
+      "fim": 41.49315733333333,
+      "palavras": [
+        {
+          "texto": "QUE",
+          "destaque": false,
+          "inicio": 40.818025999999996
+        },
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 41.05914433333333
+        },
+        {
+          "texto": "FERA",
+          "destaque": false,
+          "inicio": 41.20381533333333
+        }
+      ]
+    },
+    {
+      "inicio": 41.49315733333333,
+      "fim": 41.830723,
+      "palavras": [
+        {
+          "texto": "DAVA,",
+          "destaque": false,
+          "inicio": 41.49315733333333
+        }
+      ]
+    },
+    {
+      "inicio": 41.830723,
+      "fim": 42.746972666666665,
+      "palavras": [
+        {
+          "texto": "ELA",
+          "destaque": false,
+          "inicio": 41.830723
+        },
+        {
+          "texto": "LEVAVA",
+          "destaque": false,
+          "inicio": 42.07184133333333
+        },
+        {
+          "texto": "TRÊS",
+          "destaque": true,
+          "inicio": 42.45763066666667
+        }
+      ]
+    },
+    {
+      "inicio": 42.746972666666665,
+      "fim": 43.572103999999996,
+      "palavras": [
+        {
+          "texto": "NAS",
+          "destaque": false,
+          "inicio": 42.746972666666665
+        },
+        {
+          "texto": "COSTAS.",
+          "destaque": false,
+          "inicio": 42.988091
+        }
+      ]
+    },
+    {
+      "inicio": 43.98,
+      "fim": 45.00408278124999,
       "palavras": [
         {
           "texto": "ESSE",
           "destaque": false,
-          "inicio": 42.28
+          "inicio": 43.98
         },
         {
           "texto": "JOGO",
           "destaque": false,
-          "inicio": 42.6033945625
+          "inicio": 44.303394562499996
         },
         {
           "texto": "PAGA,",
           "destaque": true,
-          "inicio": 42.926789125
+          "inicio": 44.626789124999995
         }
       ]
     },
     {
-      "inicio": 43.30408278125,
-      "fim": 43.62747734375,
+      "inicio": 45.00408278124999,
+      "fim": 45.32747734374999,
       "palavras": [
         {
           "texto": "MÃE.",
           "destaque": false,
-          "inicio": 43.30408278125
+          "inicio": 45.00408278124999
         }
       ]
     },
     {
-      "inicio": 43.62747734375,
-      "fim": 44.154771000000004,
+      "inicio": 45.32747734374999,
+      "fim": 45.85477099999999,
       "palavras": [
         {
           "texto": "OLHA.",
           "destaque": false,
-          "inicio": 43.62747734375
+          "inicio": 45.32747734374999
         }
       ]
     },
     {
-      "inicio": 44.68,
-      "fim": 46.616854000000004,
+      "inicio": 46.379999999999995,
+      "fim": 48.316854,
       "palavras": [
         {
           "texto": "...QUINHENTOS",
           "destaque": true,
-          "inicio": 44.68
+          "inicio": 46.379999999999995
         },
         {
           "texto": "REAIS?",
           "destaque": false,
-          "inicio": 45.845339565217394
+          "inicio": 47.54533956521739
         }
       ]
     },
     {
-      "inicio": 46.88,
-      "fim": 47.8275614883721,
+      "inicio": 48.58,
+      "fim": 49.52756148837209,
       "palavras": [
         {
           "texto": "E",
           "destaque": false,
-          "inicio": 46.88
+          "inicio": 48.58
         },
         {
           "texto": "O",
           "destaque": false,
-          "inicio": 47.13842586046512
+          "inicio": 48.838425860465115
         },
         {
           "texto": "TÉO",
           "destaque": false,
-          "inicio": 47.396851720930236
+          "inicio": 49.09685172093023
         }
       ]
     },
     {
-      "inicio": 47.8275614883721,
-      "fim": 49.3781166511628,
+      "inicio": 49.52756148837209,
+      "fim": 51.078116651162794,
       "palavras": [
         {
           "texto": "TÁ",
           "destaque": false,
-          "inicio": 47.8275614883721
+          "inicio": 49.52756148837209
         },
         {
           "texto": "LÁ",
           "destaque": false,
-          "inicio": 48.17212930232559
+          "inicio": 49.87212930232558
         },
         {
           "texto": "SOZINHO.",
           "destaque": true,
-          "inicio": 48.516697116279076
+          "inicio": 50.21669711627907
         }
       ]
     },
     {
-      "inicio": 49.3781166511628,
-      "fim": 50.49796204651164,
+      "inicio": 51.078116651162794,
+      "fim": 52.197962046511634,
       "palavras": [
         {
           "texto": "SE",
           "destaque": false,
-          "inicio": 49.3781166511628
+          "inicio": 51.078116651162794
         },
         {
           "texto": "EU",
           "destaque": false,
-          "inicio": 49.72268446511629
+          "inicio": 51.42268446511628
         },
         {
           "texto": "NÃO",
           "destaque": false,
-          "inicio": 50.06725227906978
+          "inicio": 51.76725227906977
         }
       ]
     },
     {
-      "inicio": 50.49796204651164,
-      "fim": 51.27323962790699,
+      "inicio": 52.197962046511634,
+      "fim": 52.973239627906985,
       "palavras": [
         {
           "texto": "VOLTAR,",
           "destaque": false,
-          "inicio": 50.49796204651164
+          "inicio": 52.197962046511634
         }
       ]
     },
     {
-      "inicio": 51.27323962790699,
-      "fim": 52.90993674418606,
+      "inicio": 52.973239627906985,
+      "fim": 54.60993674418606,
       "palavras": [
         {
           "texto": "ELE",
           "destaque": false,
-          "inicio": 51.27323962790699
+          "inicio": 52.973239627906985
         },
         {
           "texto": "PERDE",
           "destaque": false,
-          "inicio": 51.70394939534885
+          "inicio": 53.403949395348846
         },
         {
           "texto": "TUDO.",
           "destaque": true,
-          "inicio": 52.306943069767456
+          "inicio": 54.00694306976745
         }
       ]
     },
     {
-      "inicio": 52.90993674418606,
-      "fim": 54.43820800000002,
+      "inicio": 54.60993674418606,
+      "fim": 56.13820800000001,
       "palavras": [
         {
           "texto": "E",
           "destaque": false,
-          "inicio": 52.90993674418606
+          "inicio": 54.60993674418606
         },
         {
           "texto": "EU",
           "destaque": false,
-          "inicio": 53.16836260465118
+          "inicio": 54.868362604651175
         },
         {
           "texto": "TAMBÉM.",
           "destaque": false,
-          "inicio": 53.51293041860467
+          "inicio": 55.212930418604664
         }
       ]
     },
     {
-      "inicio": 55.2,
-      "fim": 57.234771,
+      "inicio": 56.699999999999996,
+      "fim": 58.20726557446808,
       "palavras": [
         {
           "texto": "CINCO",
           "destaque": true,
-          "inicio": 55.2
+          "inicio": 56.699999999999996
         },
         {
           "texto": "MINUTOS.",
           "destaque": true,
-          "inicio": 55.97608217647059
+          "inicio": 57.32063876595744
         }
       ]
     },
     {
-      "inicio": 60.279999999999994,
-      "fim": 61.517332999999994,
+      "inicio": 58.20726557446808,
+      "fim": 60.246507234042554,
       "palavras": [
         {
-          "texto": "DESCULPA",
+          "texto": "DEPOIS",
           "destaque": false,
-          "inicio": 60.279999999999994
+          "inicio": 58.20726557446808
         },
         {
-          "texto": "A",
+          "texto": "VOCÊ",
           "destaque": false,
-          "inicio": 60.774242272727264
+          "inicio": 58.91656702127659
         },
         {
-          "texto": "DEMORA.",
+          "texto": "DESLIGA",
           "destaque": true,
-          "inicio": 60.92251495454545
+          "inicio": 59.44854310638298
         }
       ]
     },
     {
-      "inicio": 62.07999999999999,
-      "fim": 63.38608604545453,
+      "inicio": 60.246507234042554,
+      "fim": 61.017146,
       "palavras": [
         {
-          "texto": "CINCO",
-          "destaque": true,
-          "inicio": 62.07999999999999
-        },
-        {
-          "texto": "MINUTOS,",
+          "texto": "ISSO.",
           "destaque": false,
-          "inicio": 62.61780013636363
+          "inicio": 60.246507234042554
         }
       ]
     },
     {
-      "inicio": 63.38608604545453,
-      "fim": 63.920228999999985,
-      "palavras": [
-        {
-          "texto": "NÉ?",
-          "destaque": false,
-          "inicio": 63.38608604545453
-        }
-      ]
-    },
-    {
-      "inicio": 64.27999999999999,
-      "fim": 65.63476612499998,
-      "palavras": [
-        {
-          "texto": "ELE",
-          "destaque": false,
-          "inicio": 64.27999999999999
-        },
-        {
-          "texto": "QUEBROU",
-          "destaque": false,
-          "inicio": 64.67846062499999
-        },
-        {
-          "texto": "A",
-          "destaque": false,
-          "inicio": 65.39568974999999
-        }
-      ]
-    },
-    {
-      "inicio": 65.63476612499998,
-      "fim": 66.51137949999999,
-      "palavras": [
-        {
-          "texto": "CORRENTE!",
-          "destaque": false,
-          "inicio": 65.63476612499998
-        }
-      ]
-    },
-    {
-      "inicio": 66.51137949999999,
-      "fim": 68.42399049999999,
-      "palavras": [
-        {
-          "texto": "O",
-          "destaque": false,
-          "inicio": 66.51137949999999
-        },
-        {
-          "texto": "DESAFIANTE",
-          "destaque": false,
-          "inicio": 66.75045587499999
-        },
-        {
-          "texto": "VENCEU!",
-          "destaque": true,
-          "inicio": 67.70676137499999
-        }
-      ]
-    },
-    {
-      "inicio": 68.42399049999999,
-      "fim": 70.16783299999999,
-      "palavras": [
-        {
-          "texto": "CINCO",
-          "destaque": true,
-          "inicio": 68.42399049999999
-        },
-        {
-          "texto": "MIL",
-          "destaque": true,
-          "inicio": 68.98183537499999
-        },
-        {
-          "texto": "REAIS!",
-          "destaque": false,
-          "inicio": 69.38029599999999
-        }
-      ]
-    },
-    {
-      "inicio": 71.1,
-      "fim": 72.6907598,
-      "palavras": [
-        {
-          "texto": "NINGUÉM",
-          "destaque": false,
-          "inicio": 71.1
-        },
-        {
-          "texto": "SAI",
-          "destaque": false,
-          "inicio": 71.7817542
-        },
-        {
-          "texto": "DAQUI",
-          "destaque": false,
-          "inicio": 72.16050653333333
-        }
-      ]
-    },
-    {
-      "inicio": 72.6907598,
-      "fim": 73.67551586666667,
-      "palavras": [
-        {
-          "texto": "COM",
-          "destaque": false,
-          "inicio": 72.6907598
-        },
-        {
-          "texto": "O",
-          "destaque": false,
-          "inicio": 73.06951213333333
-        },
-        {
-          "texto": "MEU",
-          "destaque": true,
-          "inicio": 73.29676353333333
-        }
-      ]
-    },
-    {
-      "inicio": 73.67551586666667,
-      "fim": 74.65877100000002,
-      "palavras": [
-        {
-          "texto": "DINHEIRO.",
-          "destaque": true,
-          "inicio": 73.67551586666667
-        }
-      ]
-    },
-    {
-      "inicio": 74.67999999999999,
-      "fim": 75.27201086956521,
+      "inicio": 61.49999999999999,
+      "fim": 62.139437666666666,
       "palavras": [
         {
           "texto": "E",
           "destaque": false,
-          "inicio": 74.67999999999999
+          "inicio": 61.49999999999999
+        },
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 61.62788753333333
+        },
+        {
+          "texto": "RELÓGIO",
+          "destaque": true,
+          "inicio": 61.755775066666665
+        }
+      ]
+    },
+    {
+      "inicio": 62.139437666666666,
+      "fim": 62.90676286666667,
+      "palavras": [
+        {
+          "texto": "DA",
+          "destaque": false,
+          "inicio": 62.139437666666666
+        },
+        {
+          "texto": "MÃE",
+          "destaque": false,
+          "inicio": 62.30995437777778
+        },
+        {
+          "texto": "COMEÇOU",
+          "destaque": false,
+          "inicio": 62.52310026666667
+        }
+      ]
+    },
+    {
+      "inicio": 62.90676286666667,
+      "fim": 63.568313,
+      "palavras": [
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 62.90676286666667
+        },
+        {
+          "texto": "CORRER.",
+          "destaque": false,
+          "inicio": 63.034650400000004
+        }
+      ]
+    },
+    {
+      "inicio": 64.08,
+      "fim": 65.317333,
+      "palavras": [
+        {
+          "texto": "DESCULPA",
+          "destaque": false,
+          "inicio": 64.08
+        },
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 64.57424227272728
+        },
+        {
+          "texto": "DEMORA.",
+          "destaque": true,
+          "inicio": 64.72251495454546
+        }
+      ]
+    },
+    {
+      "inicio": 65.89999999999999,
+      "fim": 66.91566649999999,
+      "palavras": [
+        {
+          "texto": "ACHEI",
+          "destaque": false,
+          "inicio": 65.89999999999999
+        },
+        {
+          "texto": "QUE",
+          "destaque": false,
+          "inicio": 66.29498141666666
+        },
+        {
+          "texto": "VOCÊ",
+          "destaque": false,
+          "inicio": 66.57711099999999
+        }
+      ]
+    },
+    {
+      "inicio": 66.91566649999999,
+      "fim": 68.08133299999999,
+      "palavras": [
+        {
+          "texto": "NÃO",
+          "destaque": false,
+          "inicio": 66.91566649999999
+        },
+        {
+          "texto": "IA",
+          "destaque": false,
+          "inicio": 67.19779608333332
+        },
+        {
+          "texto": "VOLTAR.",
+          "destaque": true,
+          "inicio": 67.42349974999998
+        }
+      ]
+    },
+    {
+      "inicio": 68.28,
+      "fim": 69.05275309090908,
+      "palavras": [
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 68.28
+        },
+        {
+          "texto": "FERA",
+          "destaque": false,
+          "inicio": 68.45832763636363
+        },
+        {
+          "texto": "TÁ",
+          "destaque": false,
+          "inicio": 68.8149829090909
+        }
+      ]
+    },
+    {
+      "inicio": 69.05275309090908,
+      "fim": 69.52829345454545,
+      "palavras": [
+        {
+          "texto": "SOLTA!",
+          "destaque": true,
+          "inicio": 69.05275309090908
+        }
+      ]
+    },
+    {
+      "inicio": 69.52829345454545,
+      "fim": 70.71714436363635,
+      "palavras": [
+        {
+          "texto": "QUEM",
+          "destaque": false,
+          "inicio": 69.52829345454545
+        },
+        {
+          "texto": "DERRUBAR",
+          "destaque": false,
+          "inicio": 69.88494872727271
+        },
+        {
+          "texto": "OS",
+          "destaque": false,
+          "inicio": 70.47937418181817
+        }
+      ]
+    },
+    {
+      "inicio": 70.71714436363635,
+      "fim": 71.84655272727271,
+      "palavras": [
+        {
+          "texto": "DOIS",
+          "destaque": false,
+          "inicio": 70.71714436363635
+        },
+        {
+          "texto": "LEVA",
+          "destaque": false,
+          "inicio": 71.07379963636362
+        },
+        {
+          "texto": "CINCO",
+          "destaque": true,
+          "inicio": 71.43045490909088
+        }
+      ]
+    },
+    {
+      "inicio": 71.84655272727271,
+      "fim": 72.35320799999998,
+      "palavras": [
+        {
+          "texto": "MIL!",
+          "destaque": true,
+          "inicio": 71.84655272727271
+        }
+      ]
+    },
+    {
+      "inicio": 73.9,
+      "fim": 75.38306395348837,
+      "palavras": [
+        {
+          "texto": "NINGUÉM",
+          "destaque": false,
+          "inicio": 73.9
+        },
+        {
+          "texto": "SAI",
+          "destaque": false,
+          "inicio": 74.5355988372093
+        },
+        {
+          "texto": "DAQUI",
+          "destaque": false,
+          "inicio": 74.88870930232558
+        }
+      ]
+    },
+    {
+      "inicio": 75.38306395348837,
+      "fim": 76.44239534883721,
+      "palavras": [
+        {
+          "texto": "COM",
+          "destaque": false,
+          "inicio": 75.38306395348837
+        },
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 75.73617441860465
+        },
+        {
+          "texto": "MINHA",
+          "destaque": true,
+          "inicio": 75.94804069767441
+        }
+      ]
+    },
+    {
+      "inicio": 76.44239534883721,
+      "fim": 77.08675000000001,
+      "palavras": [
+        {
+          "texto": "FERA.",
+          "destaque": true,
+          "inicio": 76.44239534883721
+        }
+      ]
+    },
+    {
+      "inicio": 77.48,
+      "fim": 78.07201086956522,
+      "palavras": [
+        {
+          "texto": "E",
+          "destaque": false,
+          "inicio": 77.48
         },
         {
           "texto": "NA",
           "destaque": false,
-          "inicio": 74.8280027173913
+          "inicio": 77.62800271739131
         },
         {
           "texto": "MÃO",
           "destaque": false,
-          "inicio": 75.02533967391304
+          "inicio": 77.82533967391305
         }
       ]
     },
     {
-      "inicio": 75.27201086956521,
-      "fim": 76.1106929347826,
+      "inicio": 78.07201086956522,
+      "fim": 78.91069293478262,
       "palavras": [
         {
           "texto": "DELE",
           "destaque": false,
-          "inicio": 75.27201086956521
+          "inicio": 78.07201086956522
         },
         {
           "texto": "ESTAVA",
           "destaque": false,
-          "inicio": 75.56801630434782
+          "inicio": 78.36801630434783
         },
         {
           "texto": "A",
           "destaque": false,
-          "inicio": 75.9626902173913
+          "inicio": 78.76269021739131
         }
       ]
     },
     {
-      "inicio": 76.1106929347826,
-      "fim": 77.09937500000001,
+      "inicio": 78.91069293478262,
+      "fim": 79.89937500000002,
       "palavras": [
         {
           "texto": "ADAGA",
           "destaque": true,
-          "inicio": 76.1106929347826
+          "inicio": 78.91069293478262
         },
         {
           "texto": "ECLIPSE.",
           "destaque": true,
-          "inicio": 76.45603260869565
+          "inicio": 79.25603260869566
         }
       ]
     },
     {
-      "inicio": 77.67999999999999,
-      "fim": 78.67999999999999,
+      "inicio": 80.48,
+      "fim": 81.48,
       "palavras": [
         {
           "texto": "SEGUE",
           "destaque": false,
-          "inicio": 77.67999999999999
+          "inicio": 80.48
         },
         {
           "texto": "PRA",
           "destaque": false,
-          "inicio": 78.09176470588234
+          "inicio": 80.89176470588235
         },
         {
           "texto": "VER",
           "destaque": false,
-          "inicio": 78.38588235294117
+          "inicio": 81.18588235294118
         }
       ]
     },
     {
-      "inicio": 78.67999999999999,
-      "fim": 79.67999999999998,
+      "inicio": 81.48,
+      "fim": 82.47999999999999,
       "palavras": [
         {
           "texto": "A",
           "destaque": false,
-          "inicio": 78.67999999999999
+          "inicio": 81.48
         },
         {
           "texto": "PARTE",
           "destaque": true,
-          "inicio": 78.85647058823528
+          "inicio": 81.6564705882353
         },
         {
           "texto": "OITO!",
           "destaque": true,
-          "inicio": 79.26823529411763
+          "inicio": 82.06823529411764
         }
       ]
     }
