@@ -1,0 +1,1695 @@
+{
+  "fps": 30,
+  "total": 80.19999999999999,
+  "planos": [
+    {
+      "id": "capa",
+      "inicio": 0,
+      "fim": 6,
+      "semLegenda": true,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.5,
+        "quente": 0.05,
+        "vinheta": 0.7
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/alerta.wav",
+          "em": 0.3,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "nota",
+      "inicio": 6,
+      "fim": 9.8,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/arrasta.mp3",
+          "em": 0,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "explicar",
+      "inicio": 9.8,
+      "fim": 12.4,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      },
+      "batidas": [],
+      "sfx": []
+    },
+    {
+      "id": "explica",
+      "inicio": 12.4,
+      "fim": 14,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      },
+      "batidas": [],
+      "sfx": []
+    },
+    {
+      "id": "susto",
+      "inicio": 14,
+      "fim": 17.4,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "frio",
+        "contraste": 0.5,
+        "topoBase": 0.4,
+        "quente": 0
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/visor.mp3",
+          "em": 0.1,
+          "volume": 0.25
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/alerta.wav",
+          "em": 1.35,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "coracao",
+      "inicio": 17.4,
+      "fim": 22.2,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "frio",
+        "contraste": 0.5,
+        "topoBase": 0.4,
+        "quente": 0
+      },
+      "batidas": [
+        0.1,
+        0.94,
+        1.656,
+        2.294,
+        2.874,
+        3.41,
+        3.911,
+        4.383
+      ],
+      "sfx": [
+        {
+          "tipo": "coracao",
+          "bpm": 70,
+          "bpmFim": 140,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "lutafuga",
+      "inicio": 22.2,
+      "fim": 27.799999999999997,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "frio",
+        "contraste": 0.5,
+        "topoBase": 0.4,
+        "quente": 0
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/ping.mp3",
+          "em": 0.2,
+          "volume": 0.25
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/whoosh.mp3",
+          "em": 2.45,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "recompensa",
+      "inicio": 27.799999999999997,
+      "fim": 31.999999999999996,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/moeda.mp3",
+          "em": 1.8,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "invasao",
+      "inicio": 31.999999999999996,
+      "fim": 34.4,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/whoosh.mp3",
+          "em": 0.1,
+          "volume": 0.3
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/arrasta.mp3",
+          "em": 0.6,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "rugido",
+      "inicio": 34.4,
+      "fim": 37,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/rugido.mp3",
+          "em": 0.1,
+          "volume": 0.45
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 1,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "garra",
+      "inicio": 37,
+      "fim": 39,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/corte.mp3",
+          "em": 0.35,
+          "volume": 0.4
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 0.5,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "pisao",
+      "inicio": 39,
+      "fim": 42.2,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "ep06/sfx/rosnado-b.mp3",
+          "em": 0,
+          "volume": 0.3
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/trovao.wav",
+          "em": 0.72,
+          "volume": 0.4
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 0.72,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "celular",
+      "inicio": 42.2,
+      "fim": 44.6,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/moeda.mp3",
+          "em": 0.7,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "quinhentos",
+      "inicio": 44.6,
+      "fim": 46.800000000000004,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      },
+      "batidas": [],
+      "sfx": []
+    },
+    {
+      "id": "teo",
+      "inicio": 46.800000000000004,
+      "fim": 54.6,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 3.9,
+          "volume": 0.25
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 4.9,
+          "volume": 0.25
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 5.9,
+          "volume": 0.25
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 6.8,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "cinco",
+      "inicio": 54.6,
+      "fim": 57.4,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/alerta.wav",
+          "em": 1.5,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "conectado",
+      "inicio": 57.4,
+      "fim": 60.199999999999996,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/visor.mp3",
+          "em": 0.45,
+          "volume": 0.35
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/carga.mp3",
+          "em": 1.6,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "demora",
+      "inicio": 60.199999999999996,
+      "fim": 61.99999999999999,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/carga.mp3",
+          "em": 0,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "tcinco",
+      "inicio": 61.99999999999999,
+      "fim": 64.19999999999999,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": []
+    },
+    {
+      "id": "venceu",
+      "inicio": 64.19999999999999,
+      "fim": 70.39999999999999,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/metal.wav",
+          "em": 0,
+          "volume": 0.4
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/nivel.mp3",
+          "em": 2.8,
+          "volume": 0.35
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/moeda.mp3",
+          "em": 3,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "pula",
+      "inicio": 70.39999999999999,
+      "fim": 74.6,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/whoosh.mp3",
+          "em": 0.3,
+          "volume": 0.3
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/impacto.wav",
+          "em": 1.2,
+          "volume": 0.45
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/trovao.wav",
+          "em": 1.2,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "adaga",
+      "inicio": 74.6,
+      "fim": 77.6,
+      "semLegenda": false,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/transformacao.mp3",
+          "em": 0.1,
+          "volume": 0.3
+        },
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/raio.mp3",
+          "em": 0.6,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "parte",
+      "inicio": 77.6,
+      "fim": 80.19999999999999,
+      "semLegenda": true,
+      "semCinema": false,
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      },
+      "batidas": [],
+      "sfx": [
+        {
+          "tipo": "arquivo",
+          "arquivo": "sfx/whoosh.mp3",
+          "em": 0,
+          "volume": 0.25
+        }
+      ]
+    }
+  ],
+  "falas": [
+    {
+      "id": "capa",
+      "voz": "narrador",
+      "inicio": 0.15,
+      "fim": 5.626792,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/capa.wav"
+    },
+    {
+      "id": "nota",
+      "voz": "mae",
+      "inicio": 6.08,
+      "fim": 9.351313000000001,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/nota.wav"
+    },
+    {
+      "id": "explicar",
+      "voz": "davi",
+      "inicio": 9.88,
+      "fim": 11.898938000000001,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/explicar.wav"
+    },
+    {
+      "id": "explica",
+      "voz": "mae",
+      "inicio": 12.48,
+      "fim": 13.540708,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/explica.wav"
+    },
+    {
+      "id": "susto",
+      "voz": "narrador",
+      "inicio": 14.08,
+      "fim": 16.997271,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/susto.wav"
+    },
+    {
+      "id": "coracao",
+      "voz": "narrador",
+      "inicio": 17.479999999999997,
+      "fim": 21.809270999999995,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/coracao.wav"
+    },
+    {
+      "id": "lutafuga",
+      "voz": "narrador",
+      "inicio": 22.279999999999998,
+      "fim": 27.479999999999997,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/lutafuga.wav"
+    },
+    {
+      "id": "recompensa",
+      "voz": "anunciador",
+      "inicio": 27.879999999999995,
+      "fim": 31.616437999999995,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/recompensa.wav"
+    },
+    {
+      "id": "celular",
+      "voz": "davi",
+      "inicio": 42.28,
+      "fim": 44.004771,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/celular.wav"
+    },
+    {
+      "id": "quinhentos",
+      "voz": "mae",
+      "inicio": 44.68,
+      "fim": 46.466854,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/quinhentos.wav"
+    },
+    {
+      "id": "teo",
+      "voz": "davi",
+      "inicio": 46.88,
+      "fim": 54.288208000000004,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/teo.wav"
+    },
+    {
+      "id": "cinco",
+      "voz": "mae",
+      "inicio": 55.2,
+      "fim": 57.084771,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/cinco.wav"
+    },
+    {
+      "id": "demora",
+      "voz": "davi",
+      "inicio": 60.279999999999994,
+      "fim": 61.367332999999995,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/demora.wav"
+    },
+    {
+      "id": "tcinco",
+      "voz": "teo",
+      "inicio": 62.07999999999999,
+      "fim": 63.77022899999999,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/tcinco.wav"
+    },
+    {
+      "id": "venceu",
+      "voz": "anunciador",
+      "inicio": 64.27999999999999,
+      "fim": 70.01783299999998,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/venceu.wav"
+    },
+    {
+      "id": "pula",
+      "voz": "lider",
+      "inicio": 71.1,
+      "fim": 74.508771,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/pula.wav"
+    },
+    {
+      "id": "adaga",
+      "voz": "narrador",
+      "inicio": 74.67999999999999,
+      "fim": 76.94937499999999,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/adaga.wav"
+    },
+    {
+      "id": "parte",
+      "voz": "narrador",
+      "inicio": 77.67999999999999,
+      "fim": 79.67999999999999,
+      "arquivo": "/home/user/Hhhh/animacao-do-chede/audio/nova/ep07/final/parte.wav"
+    }
+  ],
+  "legendas": [
+    {
+      "inicio": 6.08,
+      "fim": 7.120872318181818,
+      "palavras": [
+        {
+          "texto": "OITO",
+          "destaque": true,
+          "inicio": 6.08
+        },
+        {
+          "texto": "MIL",
+          "destaque": true,
+          "inicio": 6.5260881363636365
+        },
+        {
+          "texto": "E",
+          "destaque": false,
+          "inicio": 6.89782825
+        }
+      ]
+    },
+    {
+      "inicio": 7.120872318181818,
+      "fim": 8.756528818181819,
+      "palavras": [
+        {
+          "texto": "QUATROCENTOS",
+          "destaque": false,
+          "inicio": 7.120872318181818
+        },
+        {
+          "texto": "REAIS,",
+          "destaque": false,
+          "inicio": 8.161744636363636
+        }
+      ]
+    },
+    {
+      "inicio": 8.756528818181819,
+      "fim": 9.501313000000001,
+      "palavras": [
+        {
+          "texto": "DAVI?!",
+          "destaque": false,
+          "inicio": 8.756528818181819
+        }
+      ]
+    },
+    {
+      "inicio": 9.88,
+      "fim": 10.312629571428571,
+      "palavras": [
+        {
+          "texto": "MÃE,",
+          "destaque": false,
+          "inicio": 9.88
+        }
+      ]
+    },
+    {
+      "inicio": 10.312629571428571,
+      "fim": 12.048938,
+      "palavras": [
+        {
+          "texto": "EU",
+          "destaque": false,
+          "inicio": 10.312629571428571
+        },
+        {
+          "texto": "POSSO",
+          "destaque": false,
+          "inicio": 10.601049285714286
+        },
+        {
+          "texto": "EXPLICAR.",
+          "destaque": true,
+          "inicio": 11.105783785714285
+        }
+      ]
+    },
+    {
+      "inicio": 12.48,
+      "fim": 13.690708,
+      "palavras": [
+        {
+          "texto": "ENTÃO",
+          "destaque": false,
+          "inicio": 12.48
+        },
+        {
+          "texto": "EXPLICA.",
+          "destaque": true,
+          "inicio": 12.916762117647059
+        }
+      ]
+    },
+    {
+      "inicio": 14.08,
+      "fim": 14.789606459459458,
+      "palavras": [
+        {
+          "texto": "QUANDO",
+          "destaque": false,
+          "inicio": 14.08
+        },
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 14.395380648648649
+        },
+        {
+          "texto": "GENTE",
+          "destaque": false,
+          "inicio": 14.513648391891891
+        }
+      ]
+    },
+    {
+      "inicio": 14.789606459459458,
+      "fim": 15.499212918918918,
+      "palavras": [
+        {
+          "texto": "LEVA",
+          "destaque": false,
+          "inicio": 14.789606459459458
+        },
+        {
+          "texto": "UM",
+          "destaque": false,
+          "inicio": 15.026141945945945
+        },
+        {
+          "texto": "SUSTO,",
+          "destaque": true,
+          "inicio": 15.183832270270269
+        }
+      ]
+    },
+    {
+      "inicio": 15.499212918918918,
+      "fim": 16.129974216216212,
+      "palavras": [
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 15.499212918918918
+        },
+        {
+          "texto": "CORPO",
+          "destaque": false,
+          "inicio": 15.61748066216216
+        },
+        {
+          "texto": "ACHA",
+          "destaque": false,
+          "inicio": 15.893438729729727
+        }
+      ]
+    },
+    {
+      "inicio": 16.129974216216212,
+      "fim": 16.642467770270265,
+      "palavras": [
+        {
+          "texto": "QUE",
+          "destaque": false,
+          "inicio": 16.129974216216212
+        },
+        {
+          "texto": "TÁ",
+          "destaque": false,
+          "inicio": 16.327087121621616
+        },
+        {
+          "texto": "EM",
+          "destaque": false,
+          "inicio": 16.48477744594594
+        }
+      ]
+    },
+    {
+      "inicio": 16.642467770270265,
+      "fim": 17.147270999999993,
+      "palavras": [
+        {
+          "texto": "PERIGO.",
+          "destaque": true,
+          "inicio": 16.642467770270265
+        }
+      ]
+    },
+    {
+      "inicio": 17.479999999999997,
+      "fim": 18.670549525,
+      "palavras": [
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 17.479999999999997
+        },
+        {
+          "texto": "CORAÇÃO",
+          "destaque": true,
+          "inicio": 17.642347662499997
+        },
+        {
+          "texto": "DISPARA,",
+          "destaque": true,
+          "inicio": 18.129390649999998
+        }
+      ]
+    },
+    {
+      "inicio": 18.670549525,
+      "fim": 19.969330825,
+      "palavras": [
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 18.670549525
+        },
+        {
+          "texto": "RESPIRAÇÃO",
+          "destaque": false,
+          "inicio": 18.8328971875
+        },
+        {
+          "texto": "ACELERA",
+          "destaque": false,
+          "inicio": 19.4822878375
+        }
+      ]
+    },
+    {
+      "inicio": 19.969330825,
+      "fim": 20.8893009125,
+      "palavras": [
+        {
+          "texto": "E",
+          "destaque": false,
+          "inicio": 19.969330825
+        },
+        {
+          "texto": "OS",
+          "destaque": false,
+          "inicio": 20.1316784875
+        },
+        {
+          "texto": "MÚSCULOS",
+          "destaque": false,
+          "inicio": 20.3481420375
+        }
+      ]
+    },
+    {
+      "inicio": 20.8893009125,
+      "fim": 21.959271,
+      "palavras": [
+        {
+          "texto": "FICAM",
+          "destaque": false,
+          "inicio": 20.8893009125
+        },
+        {
+          "texto": "PRONTOS.",
+          "destaque": false,
+          "inicio": 21.268112125000002
+        }
+      ]
+    },
+    {
+      "inicio": 22.279999999999998,
+      "fim": 22.969795918367346,
+      "palavras": [
+        {
+          "texto": "É",
+          "destaque": false,
+          "inicio": 22.279999999999998
+        },
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 22.439183673469387
+        },
+        {
+          "texto": "CORPO",
+          "destaque": false,
+          "inicio": 22.598367346938776
+        }
+      ]
+    },
+    {
+      "inicio": 22.969795918367346,
+      "fim": 24.349387755102036,
+      "palavras": [
+        {
+          "texto": "ESCOLHENDO",
+          "destaque": false,
+          "inicio": 22.969795918367346
+        },
+        {
+          "texto": "ENTRE",
+          "destaque": false,
+          "inicio": 23.606530612244896
+        },
+        {
+          "texto": "LUTAR",
+          "destaque": true,
+          "inicio": 23.977959183673466
+        }
+      ]
+    },
+    {
+      "inicio": 24.349387755102036,
+      "fim": 24.98612244897959,
+      "palavras": [
+        {
+          "texto": "OU",
+          "destaque": false,
+          "inicio": 24.349387755102036
+        },
+        {
+          "texto": "FUGIR.",
+          "destaque": true,
+          "inicio": 24.56163265306122
+        }
+      ]
+    },
+    {
+      "inicio": 24.98612244897959,
+      "fim": 25.941224489795918,
+      "palavras": [
+        {
+          "texto": "MESMO",
+          "destaque": false,
+          "inicio": 24.98612244897959
+        },
+        {
+          "texto": "QUANDO",
+          "destaque": false,
+          "inicio": 25.35755102040816
+        },
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 25.78204081632653
+        }
+      ]
+    },
+    {
+      "inicio": 25.941224489795918,
+      "fim": 26.73714285714286,
+      "palavras": [
+        {
+          "texto": "PERIGO",
+          "destaque": false,
+          "inicio": 25.941224489795918
+        },
+        {
+          "texto": "É",
+          "destaque": false,
+          "inicio": 26.365714285714287
+        },
+        {
+          "texto": "SÓ",
+          "destaque": false,
+          "inicio": 26.524897959183676
+        }
+      ]
+    },
+    {
+      "inicio": 26.73714285714286,
+      "fim": 27.630000000000003,
+      "palavras": [
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 26.73714285714286
+        },
+        {
+          "texto": "SUA",
+          "destaque": false,
+          "inicio": 26.89632653061225
+        },
+        {
+          "texto": "MÃE.",
+          "destaque": true,
+          "inicio": 27.16163265306123
+        }
+      ]
+    },
+    {
+      "inicio": 27.879999999999995,
+      "fim": 29.14772003571428,
+      "palavras": [
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 27.879999999999995
+        },
+        {
+          "texto": "DESAFIANTE",
+          "destaque": false,
+          "inicio": 28.080166321428567
+        },
+        {
+          "texto": "TÁ",
+          "destaque": false,
+          "inicio": 28.880831607142852
+        }
+      ]
+    },
+    {
+      "inicio": 29.14772003571428,
+      "fim": 29.88166321428571,
+      "palavras": [
+        {
+          "texto": "DORMINDO!",
+          "destaque": true,
+          "inicio": 29.14772003571428
+        }
+      ]
+    },
+    {
+      "inicio": 29.88166321428571,
+      "fim": 30.81577271428571,
+      "palavras": [
+        {
+          "texto": "QUEM",
+          "destaque": false,
+          "inicio": 29.88166321428571
+        },
+        {
+          "texto": "PEGAR,",
+          "destaque": false,
+          "inicio": 30.281995857142853
+        }
+      ]
+    },
+    {
+      "inicio": 30.81577271428571,
+      "fim": 31.766437999999997,
+      "palavras": [
+        {
+          "texto": "LEVA",
+          "destaque": false,
+          "inicio": 30.81577271428571
+        },
+        {
+          "texto": "MIL!",
+          "destaque": true,
+          "inicio": 31.216105357142855
+        }
+      ]
+    },
+    {
+      "inicio": 42.28,
+      "fim": 43.30408278125,
+      "palavras": [
+        {
+          "texto": "ESSE",
+          "destaque": false,
+          "inicio": 42.28
+        },
+        {
+          "texto": "JOGO",
+          "destaque": false,
+          "inicio": 42.6033945625
+        },
+        {
+          "texto": "PAGA,",
+          "destaque": true,
+          "inicio": 42.926789125
+        }
+      ]
+    },
+    {
+      "inicio": 43.30408278125,
+      "fim": 43.62747734375,
+      "palavras": [
+        {
+          "texto": "MÃE.",
+          "destaque": false,
+          "inicio": 43.30408278125
+        }
+      ]
+    },
+    {
+      "inicio": 43.62747734375,
+      "fim": 44.154771000000004,
+      "palavras": [
+        {
+          "texto": "OLHA.",
+          "destaque": false,
+          "inicio": 43.62747734375
+        }
+      ]
+    },
+    {
+      "inicio": 44.68,
+      "fim": 46.616854000000004,
+      "palavras": [
+        {
+          "texto": "...QUINHENTOS",
+          "destaque": true,
+          "inicio": 44.68
+        },
+        {
+          "texto": "REAIS?",
+          "destaque": false,
+          "inicio": 45.845339565217394
+        }
+      ]
+    },
+    {
+      "inicio": 46.88,
+      "fim": 47.8275614883721,
+      "palavras": [
+        {
+          "texto": "E",
+          "destaque": false,
+          "inicio": 46.88
+        },
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 47.13842586046512
+        },
+        {
+          "texto": "TÉO",
+          "destaque": false,
+          "inicio": 47.396851720930236
+        }
+      ]
+    },
+    {
+      "inicio": 47.8275614883721,
+      "fim": 49.3781166511628,
+      "palavras": [
+        {
+          "texto": "TÁ",
+          "destaque": false,
+          "inicio": 47.8275614883721
+        },
+        {
+          "texto": "LÁ",
+          "destaque": false,
+          "inicio": 48.17212930232559
+        },
+        {
+          "texto": "SOZINHO.",
+          "destaque": true,
+          "inicio": 48.516697116279076
+        }
+      ]
+    },
+    {
+      "inicio": 49.3781166511628,
+      "fim": 50.49796204651164,
+      "palavras": [
+        {
+          "texto": "SE",
+          "destaque": false,
+          "inicio": 49.3781166511628
+        },
+        {
+          "texto": "EU",
+          "destaque": false,
+          "inicio": 49.72268446511629
+        },
+        {
+          "texto": "NÃO",
+          "destaque": false,
+          "inicio": 50.06725227906978
+        }
+      ]
+    },
+    {
+      "inicio": 50.49796204651164,
+      "fim": 51.27323962790699,
+      "palavras": [
+        {
+          "texto": "VOLTAR,",
+          "destaque": false,
+          "inicio": 50.49796204651164
+        }
+      ]
+    },
+    {
+      "inicio": 51.27323962790699,
+      "fim": 52.90993674418606,
+      "palavras": [
+        {
+          "texto": "ELE",
+          "destaque": false,
+          "inicio": 51.27323962790699
+        },
+        {
+          "texto": "PERDE",
+          "destaque": false,
+          "inicio": 51.70394939534885
+        },
+        {
+          "texto": "TUDO.",
+          "destaque": true,
+          "inicio": 52.306943069767456
+        }
+      ]
+    },
+    {
+      "inicio": 52.90993674418606,
+      "fim": 54.43820800000002,
+      "palavras": [
+        {
+          "texto": "E",
+          "destaque": false,
+          "inicio": 52.90993674418606
+        },
+        {
+          "texto": "EU",
+          "destaque": false,
+          "inicio": 53.16836260465118
+        },
+        {
+          "texto": "TAMBÉM.",
+          "destaque": false,
+          "inicio": 53.51293041860467
+        }
+      ]
+    },
+    {
+      "inicio": 55.2,
+      "fim": 57.234771,
+      "palavras": [
+        {
+          "texto": "CINCO",
+          "destaque": true,
+          "inicio": 55.2
+        },
+        {
+          "texto": "MINUTOS.",
+          "destaque": true,
+          "inicio": 55.97608217647059
+        }
+      ]
+    },
+    {
+      "inicio": 60.279999999999994,
+      "fim": 61.517332999999994,
+      "palavras": [
+        {
+          "texto": "DESCULPA",
+          "destaque": false,
+          "inicio": 60.279999999999994
+        },
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 60.774242272727264
+        },
+        {
+          "texto": "DEMORA.",
+          "destaque": true,
+          "inicio": 60.92251495454545
+        }
+      ]
+    },
+    {
+      "inicio": 62.07999999999999,
+      "fim": 63.38608604545453,
+      "palavras": [
+        {
+          "texto": "CINCO",
+          "destaque": true,
+          "inicio": 62.07999999999999
+        },
+        {
+          "texto": "MINUTOS,",
+          "destaque": false,
+          "inicio": 62.61780013636363
+        }
+      ]
+    },
+    {
+      "inicio": 63.38608604545453,
+      "fim": 63.920228999999985,
+      "palavras": [
+        {
+          "texto": "NÉ?",
+          "destaque": false,
+          "inicio": 63.38608604545453
+        }
+      ]
+    },
+    {
+      "inicio": 64.27999999999999,
+      "fim": 65.63476612499998,
+      "palavras": [
+        {
+          "texto": "ELE",
+          "destaque": false,
+          "inicio": 64.27999999999999
+        },
+        {
+          "texto": "QUEBROU",
+          "destaque": false,
+          "inicio": 64.67846062499999
+        },
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 65.39568974999999
+        }
+      ]
+    },
+    {
+      "inicio": 65.63476612499998,
+      "fim": 66.51137949999999,
+      "palavras": [
+        {
+          "texto": "CORRENTE!",
+          "destaque": false,
+          "inicio": 65.63476612499998
+        }
+      ]
+    },
+    {
+      "inicio": 66.51137949999999,
+      "fim": 68.42399049999999,
+      "palavras": [
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 66.51137949999999
+        },
+        {
+          "texto": "DESAFIANTE",
+          "destaque": false,
+          "inicio": 66.75045587499999
+        },
+        {
+          "texto": "VENCEU!",
+          "destaque": true,
+          "inicio": 67.70676137499999
+        }
+      ]
+    },
+    {
+      "inicio": 68.42399049999999,
+      "fim": 70.16783299999999,
+      "palavras": [
+        {
+          "texto": "CINCO",
+          "destaque": true,
+          "inicio": 68.42399049999999
+        },
+        {
+          "texto": "MIL",
+          "destaque": true,
+          "inicio": 68.98183537499999
+        },
+        {
+          "texto": "REAIS!",
+          "destaque": false,
+          "inicio": 69.38029599999999
+        }
+      ]
+    },
+    {
+      "inicio": 71.1,
+      "fim": 72.6907598,
+      "palavras": [
+        {
+          "texto": "NINGUÉM",
+          "destaque": false,
+          "inicio": 71.1
+        },
+        {
+          "texto": "SAI",
+          "destaque": false,
+          "inicio": 71.7817542
+        },
+        {
+          "texto": "DAQUI",
+          "destaque": false,
+          "inicio": 72.16050653333333
+        }
+      ]
+    },
+    {
+      "inicio": 72.6907598,
+      "fim": 73.67551586666667,
+      "palavras": [
+        {
+          "texto": "COM",
+          "destaque": false,
+          "inicio": 72.6907598
+        },
+        {
+          "texto": "O",
+          "destaque": false,
+          "inicio": 73.06951213333333
+        },
+        {
+          "texto": "MEU",
+          "destaque": true,
+          "inicio": 73.29676353333333
+        }
+      ]
+    },
+    {
+      "inicio": 73.67551586666667,
+      "fim": 74.65877100000002,
+      "palavras": [
+        {
+          "texto": "DINHEIRO.",
+          "destaque": true,
+          "inicio": 73.67551586666667
+        }
+      ]
+    },
+    {
+      "inicio": 74.67999999999999,
+      "fim": 75.27201086956521,
+      "palavras": [
+        {
+          "texto": "E",
+          "destaque": false,
+          "inicio": 74.67999999999999
+        },
+        {
+          "texto": "NA",
+          "destaque": false,
+          "inicio": 74.8280027173913
+        },
+        {
+          "texto": "MÃO",
+          "destaque": false,
+          "inicio": 75.02533967391304
+        }
+      ]
+    },
+    {
+      "inicio": 75.27201086956521,
+      "fim": 76.1106929347826,
+      "palavras": [
+        {
+          "texto": "DELE",
+          "destaque": false,
+          "inicio": 75.27201086956521
+        },
+        {
+          "texto": "ESTAVA",
+          "destaque": false,
+          "inicio": 75.56801630434782
+        },
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 75.9626902173913
+        }
+      ]
+    },
+    {
+      "inicio": 76.1106929347826,
+      "fim": 77.09937500000001,
+      "palavras": [
+        {
+          "texto": "ADAGA",
+          "destaque": true,
+          "inicio": 76.1106929347826
+        },
+        {
+          "texto": "ECLIPSE.",
+          "destaque": true,
+          "inicio": 76.45603260869565
+        }
+      ]
+    },
+    {
+      "inicio": 77.67999999999999,
+      "fim": 78.67999999999999,
+      "palavras": [
+        {
+          "texto": "SEGUE",
+          "destaque": false,
+          "inicio": 77.67999999999999
+        },
+        {
+          "texto": "PRA",
+          "destaque": false,
+          "inicio": 78.09176470588234
+        },
+        {
+          "texto": "VER",
+          "destaque": false,
+          "inicio": 78.38588235294117
+        }
+      ]
+    },
+    {
+      "inicio": 78.67999999999999,
+      "fim": 79.67999999999998,
+      "palavras": [
+        {
+          "texto": "A",
+          "destaque": false,
+          "inicio": 78.67999999999999
+        },
+        {
+          "texto": "PARTE",
+          "destaque": true,
+          "inicio": 78.85647058823528
+        },
+        {
+          "texto": "OITO!",
+          "destaque": true,
+          "inicio": 79.26823529411763
+        }
+      ]
+    }
+  ],
+  "legendaFaixas": [
+    1480,
+    1180,
+    420,
+    760
+  ],
+  "legendaEstilo": {
+    "faixas": [
+      1480,
+      1180,
+      420,
+      760
+    ],
+    "tam": 74,
+    "estreita": 0.84
+  }
+}
