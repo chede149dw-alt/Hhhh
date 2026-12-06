@@ -79,5 +79,21 @@
     ctx.fillStyle = `rgba(255,248,230,${0.85 * k})`; ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU, rr = i % 2 ? r * 0.25 : r * (0.8 + rnd(i) * 0.4); ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill();
     ctx.restore();
   }
-  window.FeraFx = { rastro, onda, rugido, poeira, vel, impacto };
+  // ---- v2: camadas extras (brilho, faíscas, clarão no chão, bolha de distorção) usando MagiaFx quando ele estiver carregado ----
+  const M = () => window.MagiaFx;
+  const rastro2 = (ctx, pts, cor = '255,150,60') => { rastro(ctx, pts, cor); if (!M() || !pts || pts.length < 3) return; const [x, y] = pts[pts.length - 1], [px, py] = pts[pts.length - 2], L = Math.hypot(x - px, y - py);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; M().bola(ctx, x, y, 60 + L * 0.6, cor, 0.55, 1); ctx.restore(); M().faiscas(ctx, x, y, 70, pts.length * 0.13, cor, 0.9, { n: 10, abre: 3.2, ciclo: 0.5 }); };
+  const onda2 = (ctx, x, y, k, R) => { if (k <= 0 || k >= 1) return;
+    if (M()) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(x, y); ctx.scale(1, 0.25); M().bola(ctx, 0, 0, R * (0.6 + 1.2 * k), '255,170,90', 0.7 * (1 - k) ** 1.5, 1.2); ctx.restore(); }
+    onda(ctx, x, y, k, R);
+    if (M()) { M().faiscas(ctx, x, y, R * 0.45, k * 0.9, '255,190,110', 1 - k, { n: 26, abre: 2.4, ciclo: 1 }); if (k < 0.5) M().explosao(ctx, x, y - R * 0.05, R * 0.55, k * 2, '255,200,120', { achata: 0.3 }); } };
+  const rugido2 = (ctx, x, y, k, R, dir = null) => { if (k <= 0 || k >= 1) return;
+    // bolha de ar comprimido (parece distorcer): disco claro com borda forte
+    for (let j = 0; j < 3; j++) { const kk = k * 1.4 - j * 0.2; if (kk <= 0 || kk >= 1) continue; const r = R * (0.1 + kk * 0.95), a = (1 - kk);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(x, y, r * 0.75, x, y, r); g.addColorStop(0, 'rgba(255,230,200,0)'); g.addColorStop(0.85, `rgba(255,230,200,${0.16 * a})`); g.addColorStop(1, 'rgba(255,230,200,0)');
+      ctx.fillStyle = g; ctx.beginPath(); if (dir === null) ctx.ellipse(x, y, r, r * 0.8, 0, 0, TAU); else { ctx.moveTo(x, y); ctx.arc(x, y, r, dir - 0.8, dir + 0.8); ctx.closePath(); } ctx.fill(); ctx.restore(); }
+    rugido(ctx, x, y, k, R, dir);
+    if (M()) M().faiscas(ctx, x, y, R * 0.3, k * 1.2, '255,230,190', (1 - k) * 0.8, { n: 16, abre: dir === null ? 6.28 : 1.6, sobe: 0, ciclo: 1.2 }); };
+  const impacto2 = (ctx, x, y, k, R) => { if (k <= 0) return; impacto(ctx, x, y, k, R); if (M()) M().explosao(ctx, x, y, R * 0.55, Math.min(0.99, 1 - k), '255,190,100'); };
+  window.FeraFx = { rastro: rastro2, onda: onda2, rugido: rugido2, poeira, vel, impacto: impacto2, v1: { rastro, onda, rugido, impacto } };
 })();

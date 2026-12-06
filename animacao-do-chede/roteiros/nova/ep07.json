@@ -1,0 +1,769 @@
+{
+ "serie": "VALDOR",
+ "episodio": 7,
+ "parte": 7,
+ "scripts": [
+  "personagens/nova/cores.js",
+  "personagens/nova/equipamento.js",
+  "personagens/nova/davi/davi.js",
+  "personagens/nova/davi/davi-jogo.js",
+  "personagens/nova/teo/teo.js",
+  "personagens/nova/teo/teo-jogo.js",
+  "personagens/nova/teo/teo-fera.js",
+  "personagens/nova/teo/teo-lobisomem.js",
+  "personagens/nova/ladroes.js",
+  "personagens/nova/cacadores.js",
+  "personagens/nova/fosso.js",
+  "motor/vendor/three-r160.min.js",
+  "cenarios/valdor-3d.js",
+  "efeitos/capacete-3d.js",
+  "cenarios/valdor-campo.js",
+  "cenarios/valdor-noite.js",
+  "efeitos/criaturas.js",
+  "efeitos/valdor.js",
+  "efeitos/noite.js",
+  "efeitos/combate.js",
+  "efeitos/teo-closes.js",
+  "efeitos/magia-fx.js",
+  "efeitos/fera-golpes.js",
+  "cenarios/quarto-3d.js"
+ ],
+ "legenda": {
+  "faixas": [
+   1480,
+   1180,
+   420,
+   760
+  ],
+  "tam": 74,
+  "estreita": 0.84
+ },
+ "planos": [
+  {
+   "id": "capa",
+   "duracao": 6.0,
+   "fala": {
+    "texto": "O Davi tinha cinco minutos pra convencer a mãe. E o Téo, cinco minutos pra proteger ele.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_capa.wav"
+    }
+   },
+   "destaque": [
+    "CINCO",
+    "MINUTOS"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/alerta.wav",
+     "em": 0.3,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.5,
+    "quente": 0.05,
+    "vinheta": 0.7
+   }
+  },
+  {
+   "id": "nota",
+   "duracao": 3.8,
+   "fala": {
+    "texto": "Oito mil e quatrocentos reais, Davi?!",
+    "voz": "mae",
+    "voz_final": {
+     "arquivo": "vozes/final/m_oito.wav"
+    }
+   },
+   "destaque": [
+    "OITO",
+    "MIL"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/arrasta.mp3",
+     "em": 0.0,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.6,
+    "quente": 0,
+    "luzX": 0.85,
+    "luzY": 0.3
+   }
+  },
+  {
+   "id": "explicar",
+   "duracao": 2.6,
+   "fala": {
+    "texto": "Mãe, eu posso explicar.",
+    "voz": "davi",
+    "voz_final": {
+     "arquivo": "vozes/final/d_explicar.wav"
+    }
+   },
+   "destaque": [
+    "EXPLICAR."
+   ],
+   "sfx": [],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.6,
+    "quente": 0,
+    "luzX": 0.85,
+    "luzY": 0.3
+   }
+  },
+  {
+   "id": "explica",
+   "duracao": 1.6,
+   "fala": {
+    "texto": "Então explica.",
+    "voz": "mae",
+    "voz_final": {
+     "arquivo": "vozes/final/m_explica.wav"
+    }
+   },
+   "destaque": [
+    "EXPLICA."
+   ],
+   "sfx": [],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.6,
+    "quente": 0,
+    "luzX": 0.85,
+    "luzY": 0.3
+   }
+  },
+  {
+   "id": "susto",
+   "duracao": 3.4,
+   "fala": {
+    "texto": "Quando a gente leva um susto, o corpo acha que tá em perigo.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_susto.wav"
+    }
+   },
+   "destaque": [
+    "SUSTO,",
+    "PERIGO."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/visor.mp3",
+     "em": 0.1,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/alerta.wav",
+     "em": 1.35,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "frio",
+    "contraste": 0.5,
+    "topoBase": 0.4,
+    "quente": 0
+   }
+  },
+  {
+   "id": "coracao",
+   "duracao": 4.8,
+   "fala": {
+    "texto": "O coração dispara, a respiração acelera e os músculos ficam prontos.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_coracao.wav"
+    }
+   },
+   "destaque": [
+    "CORAÇÃO",
+    "DISPARA,"
+   ],
+   "sfx": [
+    {
+     "tipo": "coracao",
+     "bpm": 70,
+     "bpmFim": 140,
+     "de": 0.1
+    }
+   ],
+   "cinema": {
+    "paleta": "frio",
+    "contraste": 0.5,
+    "topoBase": 0.4,
+    "quente": 0
+   }
+  },
+  {
+   "id": "lutafuga",
+   "duracao": 5.6,
+   "fala": {
+    "texto": "É o corpo escolhendo entre lutar ou fugir. Mesmo quando o perigo é só a sua mãe.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_luta.wav"
+    }
+   },
+   "destaque": [
+    "LUTAR",
+    "FUGIR.",
+    "MÃE."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/ping.mp3",
+     "em": 0.2,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 2.45,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "frio",
+    "contraste": 0.5,
+    "topoBase": 0.4,
+    "quente": 0
+   }
+  },
+  {
+   "id": "recompensa",
+   "duracao": 4.2,
+   "fala": {
+    "texto": "O desafiante tá dormindo! Quem pegar, leva mil!",
+    "voz": "anunciador",
+    "voz_final": {
+     "arquivo": "vozes/final/a_dormindo.wav"
+    }
+   },
+   "destaque": [
+    "DORMINDO!",
+    "MIL!"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/moeda.mp3",
+     "em": 1.8,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "invasao",
+   "duracao": 2.4,
+   "semLegenda": true,
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 0.1,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/arrasta.mp3",
+     "em": 0.6,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "rugido",
+   "duracao": 2.6,
+   "semLegenda": true,
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/rugido.mp3",
+     "em": 0.1,
+     "volume": 0.45
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 1.0,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "garra",
+   "duracao": 2.0,
+   "semLegenda": true,
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/corte.mp3",
+     "em": 0.35,
+     "volume": 0.4
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 0.5,
+     "volume": 0.35
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "pisao",
+   "duracao": 3.2,
+   "semLegenda": true,
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "ep06/sfx/rosnado-b.mp3",
+     "em": 0.0,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/trovao.wav",
+     "em": 0.72,
+     "volume": 0.4
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 0.72,
+     "volume": 0.45
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "celular",
+   "duracao": 2.4,
+   "fala": {
+    "texto": "Esse jogo paga, mãe. Olha.",
+    "voz": "davi",
+    "voz_final": {
+     "arquivo": "vozes/final/d_paga.wav"
+    }
+   },
+   "destaque": [
+    "PAGA,"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/moeda.mp3",
+     "em": 0.7,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.6,
+    "quente": 0,
+    "luzX": 0.85,
+    "luzY": 0.3
+   }
+  },
+  {
+   "id": "quinhentos",
+   "duracao": 2.2,
+   "fala": {
+    "texto": "...Quinhentos reais?",
+    "voz": "mae",
+    "voz_final": {
+     "arquivo": "vozes/final/m_quinhentos.wav"
+    }
+   },
+   "destaque": [
+    "QUINHENTOS"
+   ],
+   "sfx": [],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.6,
+    "quente": 0,
+    "luzX": 0.85,
+    "luzY": 0.3
+   }
+  },
+  {
+   "id": "teo",
+   "duracao": 7.8,
+   "fala": {
+    "texto": "E o Téo tá lá sozinho. Se eu não voltar, ele perde tudo. E eu também.",
+    "voz": "davi",
+    "voz_final": {
+     "arquivo": "vozes/final/d_teo.wav"
+    }
+   },
+   "destaque": [
+    "SOZINHO.",
+    "TUDO."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 3.9,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 4.9,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 5.9,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 6.8,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.6,
+    "quente": 0,
+    "luzX": 0.85,
+    "luzY": 0.3
+   }
+  },
+  {
+   "id": "cinco",
+   "duracao": 2.8,
+   "fala": {
+    "texto": "Cinco minutos.",
+    "voz": "mae",
+    "voz_final": {
+     "arquivo": "vozes/final/m_cinco.wav"
+    },
+    "atraso": 0.6
+   },
+   "destaque": [
+    "CINCO",
+    "MINUTOS."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/alerta.wav",
+     "em": 1.5,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.6,
+    "topoBase": 0.6,
+    "quente": 0,
+    "luzX": 0.85,
+    "luzY": 0.3
+   }
+  },
+  {
+   "id": "conectado",
+   "duracao": 2.8,
+   "semLegenda": true,
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/visor.mp3",
+     "em": 0.45,
+     "volume": 0.35
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/carga.mp3",
+     "em": 1.6,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "demora",
+   "duracao": 1.8,
+   "fala": {
+    "texto": "Desculpa a demora.",
+    "voz": "davi",
+    "voz_final": {
+     "arquivo": "vozes/final/d_demora.wav"
+    }
+   },
+   "destaque": [
+    "DEMORA."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/carga.mp3",
+     "em": 0.0,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "tcinco",
+   "duracao": 2.2,
+   "fala": {
+    "texto": "Cinco minutos, né?",
+    "voz": "teo",
+    "voz_final": {
+     "arquivo": "vozes/final/t_cinco.wav"
+    }
+   },
+   "destaque": [
+    "CINCO"
+   ],
+   "sfx": [],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "venceu",
+   "duracao": 6.2,
+   "fala": {
+    "texto": "Ele quebrou a corrente! O desafiante venceu! Cinco mil reais!",
+    "voz": "anunciador",
+    "voz_final": {
+     "arquivo": "vozes/final/a_venceu.wav"
+    }
+   },
+   "destaque": [
+    "VENCEU!",
+    "CINCO",
+    "MIL"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 0.0,
+     "volume": 0.4
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/nivel.mp3",
+     "em": 2.8,
+     "volume": 0.35
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/moeda.mp3",
+     "em": 3.0,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "pula",
+   "duracao": 4.2,
+   "fala": {
+    "texto": "Ninguém sai daqui com o meu dinheiro.",
+    "voz": "lider",
+    "voz_final": {
+     "arquivo": "vozes/final/l_dinheiro.wav"
+    },
+    "atraso": 0.7
+   },
+   "destaque": [
+    "MEU",
+    "DINHEIRO."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 0.3,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 1.2,
+     "volume": 0.45
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/trovao.wav",
+     "em": 1.2,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "adaga",
+   "duracao": 3.0,
+   "fala": {
+    "texto": "E na mão dele estava a Adaga Eclipse.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_adaga.wav"
+    }
+   },
+   "destaque": [
+    "ADAGA",
+    "ECLIPSE."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/transformacao.mp3",
+     "em": 0.1,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/raio.mp3",
+     "em": 0.6,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "parte",
+   "duracao": 2.6,
+   "fala": {
+    "texto": "Segue pra ver a parte oito!",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_parte.wav"
+    }
+   },
+   "destaque": [
+    "PARTE",
+    "OITO!"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 0.0,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  }
+ ],
+ "trilha": {
+  "arquivo": "ep07/trilha.wav",
+  "volume": 0.4
+ }
+}

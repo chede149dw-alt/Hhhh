@@ -1180,8 +1180,8 @@
       const olhos = []; for (const dx of [-0.13, 0.13]) { const s = new T.Sprite(new T.SpriteMaterial({ map: tOlho, color: new T.Color(`rgb(${cor})`), transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false })); s.scale.set(0.3, 0.2, 1); s.position.set(dx * 1.2, 1.05, 0.03); s.center.set(0.5, 0.5); g.add(s); olhos.push(s); }
       jaulas.push({ porta, olhos, f: r() * 6.28 }); }
     // poste de pedra no meio (onde a fera fica presa) com argola de ferro
-    { const [x, z] = [FOS.poste.x, FOS.poste.z]; const p = new T.Mesh(new T.CylinderGeometry(0.32, 0.4, 1.5, 10), lambert({ map: rocha })); p.position.set(x, 0.75, -z); p.castShadow = true; cena.add(p);
-      const a = new T.Mesh(new T.TorusGeometry(0.22, 0.05, 8, 16), new T.MeshPhongMaterial({ color: 0xb8c2d2, specular: 0xffffff, shininess: 80 })); a.position.set(x, 1.35, -z + 0.34); cena.add(a); }
+    { const [x, z] = [FOS.poste.x, FOS.poste.z]; const p = new T.Mesh(new T.CylinderGeometry(0.32, 0.4, 1.5, 10), lambert({ map: rocha })); p.position.set(x, 0.75, -z); p.castShadow = true; cena.add(p); FOS.posteMesh = [p];
+      const a = new T.Mesh(new T.TorusGeometry(0.22, 0.05, 8, 16), new T.MeshPhongMaterial({ color: 0xb8c2d2, specular: 0xffffff, shininess: 80 })); a.position.set(x, 1.35, -z + 0.34); cena.add(a); FOS.posteMesh.push(a); }
     // camarote do líder: sacada alta com grade dourada, cortinas vermelhas e trono
     { const c = FOS.camarote, g = new T.Group(); g.position.set(c.x, c.y, -c.z); cena.add(g);
       const ouro = new T.MeshPhongMaterial({ color: 0xd6a85c, emissive: 0x3a2408, shininess: 60 });
@@ -1236,6 +1236,7 @@
       for (const p of publico) p.s.position.y = p.y + Math.abs(Math.sin(t * p.v + p.f)) * 0.16 * ag;
       for (const j of jaulas) { j.porta.position.y = 2.0 * jk; const pis = 0.75 + 0.25 * Math.sin(t * 2 + j.f) > 0.55 && Math.sin(t * 0.7 + j.f * 3) > -0.92 ? 1 : 0.1; for (const s of j.olhos) s.material.opacity = pis; }
       if (FOS.portaoGrade) FOS.portaoGrade.position.y = 2.0 * (o.portao || 0);
+      if (FOS.posteMesh) for (const m of FOS.posteMesh) m.visible = !o.semPoste;
     };
     R = { renderer, canvas, cena, camera, uni, arvores: [], magia: montarMagia(cena, uni), ceuMat, lua, sol, hemi, dir, pontos, chamas, nevoas: [], runasMat: new T.MeshBasicMaterial(), grupoCeu, esc,
       PAL: PAL_FOSSO, nevoaPerto: [22, 22, 22], nevoaLonge: [85, 85, 85], forcaHemi: [0.6, 0.6, 0.6], forcaSol: [1.3, 1.3, 1.3], solEl: 2.2, solX: 0.15, sempreAcesa: true,

@@ -65,7 +65,7 @@ for (const p of roteiro.planos) {
   const ini = t;
   let fim;
   if (p.fala) {
-    const iniFala = Math.max(ini + (p.id === 'capa' ? 0.15 : 0.08), fimFalaAnterior + 0.1);
+    const iniFala = Math.max(ini + (p.fala.atraso !== undefined ? p.fala.atraso : p.id === 'capa' ? 0.15 : 0.08), fimFalaAnterior + 0.1);
     const fimFala = iniFala + p.fala.dur;
     falas.push({ id: p.id, voz: p.fala.voz, inicio: iniFala, fim: fimFala, arquivo: p.fala.arquivo, envelope: envelope(p.fala.arquivo) });
     fimFalaAnterior = fimFala;
