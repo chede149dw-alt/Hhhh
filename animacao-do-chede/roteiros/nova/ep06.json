@@ -65,7 +65,15 @@
           "em": 0.4,
           "volume": 0.15
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "sozinho",
@@ -80,7 +88,15 @@
       "destaque": [
         "AGORA?"
       ],
-      "sfx": []
+      "sfx": [],
+      "cinema": {
+        "paleta": "quente",
+        "contraste": 0.7,
+        "topoBase": 0.45,
+        "quente": 0.35,
+        "luzX": 0.5,
+        "luzY": 0.1
+      }
     },
     {
       "id": "cidade",
@@ -102,7 +118,15 @@
           "em": 0.05,
           "volume": 0.15
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "quente",
+        "contraste": 0.7,
+        "topoBase": 0.45,
+        "quente": 0.35,
+        "luzX": 0.75,
+        "luzY": 0.2
+      }
     },
     {
       "id": "cartazes",
@@ -121,7 +145,15 @@
           "em": 1.2,
           "volume": 0.15
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "quente",
+        "contraste": 0.7,
+        "topoBase": 0.45,
+        "quente": 0.35,
+        "luzX": 0.75,
+        "luzY": 0.2
+      }
     },
     {
       "id": "onde",
@@ -143,7 +175,15 @@
           "em": 0.1,
           "volume": 0.25
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "quente",
+        "contraste": 0.7,
+        "topoBase": 0.45,
+        "quente": 0.35,
+        "luzX": 0.75,
+        "luzY": 0.2
+      }
     },
     {
       "id": "ouve",
@@ -156,7 +196,15 @@
           "em": 1.2,
           "volume": 0.12
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "quente",
+        "contraste": 0.7,
+        "topoBase": 0.45,
+        "quente": 0.35,
+        "luzX": 0.75,
+        "luzY": 0.2
+      }
     },
     {
       "id": "pedra",
@@ -171,7 +219,13 @@
       "destaque": [
         "PEDRA"
       ],
-      "sfx": []
+      "sfx": [],
+      "cinema": {
+        "paleta": "frio",
+        "contraste": 0.5,
+        "topoBase": 0.4,
+        "quente": 0
+      }
     },
     {
       "id": "domino",
@@ -193,7 +247,13 @@
           "em": 2.6,
           "volume": 0.15
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "frio",
+        "contraste": 0.5,
+        "topoBase": 0.4,
+        "quente": 0
+      }
     },
     {
       "id": "bueiro",
@@ -206,7 +266,15 @@
           "em": 0.3,
           "volume": 0.3
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "quente",
+        "contraste": 0.7,
+        "topoBase": 0.45,
+        "quente": 0.35,
+        "luzX": 0.75,
+        "luzY": 0.2
+      }
     },
     {
       "id": "fosso",
@@ -229,7 +297,15 @@
           "em": 1.2,
           "volume": 0.2
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "amanhece",
@@ -244,7 +320,15 @@
       "destaque": [
         "NUNCA"
       ],
-      "sfx": []
+      "sfx": [],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "aluguel",
@@ -266,7 +350,15 @@
           "em": 2.7,
           "volume": 0.25
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "desafiante",
@@ -288,7 +380,15 @@
           "em": 0.1,
           "volume": 0.3
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "luta1",
@@ -313,7 +413,15 @@
           "em": 1.0,
           "volume": 0.35
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "soueu",
@@ -329,7 +437,15 @@
         "SOU",
         "EU!"
       ],
-      "sfx": []
+      "sfx": [],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "corrente",
@@ -351,7 +467,15 @@
           "em": 0.3,
           "volume": 0.2
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "gelo",
@@ -382,13 +506,27 @@
           "em": 2.05,
           "volume": 0.4
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "olhos",
       "duracao": 2.0,
       "semLegenda": true,
-      "sfx": []
+      "sfx": [],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.7,
+        "topoBase": 0.6,
+        "quente": 0
+      }
     },
     {
       "id": "pagou",
@@ -403,7 +541,15 @@
       "destaque": [
         "PAGOU"
       ],
-      "sfx": []
+      "sfx": [],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "mae",
@@ -425,7 +571,15 @@
           "em": 0.0,
           "volume": 0.3
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "noite",
+        "contraste": 0.6,
+        "topoBase": 0.6,
+        "quente": 0,
+        "luzX": 0.85,
+        "luzY": 0.3
+      }
     },
     {
       "id": "dormindo",
@@ -447,7 +601,15 @@
           "em": 1.5,
           "volume": 0.25
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     },
     {
       "id": "parte",
@@ -469,7 +631,15 @@
           "em": 0.05,
           "volume": 0.2
         }
-      ]
+      ],
+      "cinema": {
+        "paleta": "fogo",
+        "contraste": 0.8,
+        "topoBase": 0.7,
+        "quente": 0.15,
+        "bloom": 0.7,
+        "vinheta": 0.8
+      }
     }
   ],
   "trilha": {

@@ -746,7 +746,7 @@
   const MAE = { fabrica: 'criarMae', registroPoses: 'POSES_PADRAO' }, ANUN = { fabrica: 'criarAnunciador', registroPoses: 'POSES_PADRAO' };
   const DAVIR = { fabrica: 'criarDavi', registroPoses: 'POSES_PADRAO' };
   const PUB = (v) => ({ fabrica: 'criarPublico', opcoes: { variante: v }, registroPoses: 'POSES_PADRAO' });
-  const LUZ_FOGO = { lado: 1, forca: 0.55, cor: 'rgb(255,170,100)', sombra: 0.8 }, LUZ_DIA = { lado: 1, forca: 0.6, cor: 'rgb(255,236,200)', sombra: 0.7 };
+  const LUZ_FOGO = { lado: 1, forca: 1.0, cor: 'rgb(255,180,100)', sombra: 1.0 }, LUZ_DIA = { lado: 1, forca: 0.85, cor: 'rgb(255,240,205)', sombra: 0.85 };
   const QUENTE = 'rgba(255,140,60,0.1)';
   const camCid = (api, o) => { window.MUNDO_3D = 'cidade'; return api.camera({ f: 1100, x: 0, y: 1.55, z: 0, cy: 900, nevoa: V().nevoa(0, true, 'cidade'), ...o }); };
   const camFos = (api, o) => { window.MUNDO_3D = 'fosso'; return api.camera({ f: 1150, x: 0, y: 1.5, z: 6.6, cy: 960, nevoa: V().nevoa(1, false, 'fosso'), ...o }); };
@@ -828,6 +828,7 @@
       let rf; const r = MOV().respira(api.t, 'frente'); r.pose = { ...window.TEO_LOBISOMEM_POSES.garras.angulos, _cauda: r.pose._cauda, _juba: r.pose._juba };
       fos(ctx, api, cam, [{ f: () => (rf = api.personagem3d(cam, fera(r, { expressao: 'rugido' }), 0, 12.6, 2.6, { luz: LUZ_FOGO })), cor: QUENTE }], { cena: { publico: 1 }, depois: () => correntesFera(ctx, api, cam, rf) });
       const k = api.fase(0.3, 0.7, 'volta'); selo(ctx, api, 540, 1500, 'R$ 5.000 PELO TÉO', k, '#FF8A7A', 64); api.rosto(540, 1500, 110);
+      Cinema.primeiroPlano(ctx, 'pedras', api.t, { forca: 0.7, desfoque: 14, cor: 'rgba(40,24,14,0.9)' });
     },
     // 2) o Davi sozinho no cânion de manhã, com o pedaço de corrente
     sozinho(ctx, u, d, api) {
@@ -848,6 +849,7 @@
         { f: () => api.personagem3d(cam, { ...PUB(5) }, 1.1, 15 + u * 1.1, 1.78, { rumo: Math.PI, caminhar: api.t + 0.7 }) },
         { f: () => api.personagem3d(cam, { ...DAVIA }, 0.3, zD, 1.76, { rumo: Math.PI, caminhar: api.t, luz: LUZ_DIA }) },
       ], { forca: 0.3 });
+
     },
     // 4) cartazes em todas as paredes (a câmera passa pela parede)
     // câmera passando rente à parede: cartaz atrás de cartaz (os de verdade, colados no 3D); o Davi para e olha
@@ -986,6 +988,7 @@
       ], { depois: () => { if (rf && rf.pontoMundo) { const pt = rf.pontoMundo('mao_d', [0, 0.75]); if (r.fx.rastro.length) { H6.d.push([pt.x, pt.y]); if (H6.d.length > 8) H6.d.shift(); FeraFx.rastro(ctx, H6.d); } else H6.d = []; if (r.fx.impacto) FeraFx.impacto(ctx, pt.x, pt.y, r.fx.impacto, 500); } } });
       const kh = api.fase(1.0, 1.15); hudDavi(ctx, api, mix(1, 0.45, kh), 0.05, undefined, { aVida: api.fase(0.9, 1.1), vidaAntes: 1 });
       const kn = api.fase(1.0, 1.3, 'volta'); if (kn > 0) zoomEm(ctx, 720, 760, kn, () => api.texto('-120', 720, 760, 96, { cor: '#FF5A4A' }));
+      Cinema.primeiroPlano(ctx, 'pedras', api.t, { lado: 1, forca: 0.7, desfoque: 14, cor: 'rgba(40,24,14,0.9)' });
     },
     // 15) "Téo, sou eu!"
     soueu(ctx, u, d, api) {
@@ -995,6 +998,7 @@
         { f: () => api.personagem3d(cam, fera(r), -0.4, 13.6, 2.6, { luz: LUZ_FOGO }), cor: QUENTE },
         { f: () => api.personagem3d(cam, { ...DAVIA, pose: { braco_d: -70, antebraco_d: -20, mao_d: -10, cabeca: -6 }, expressao: 'raiva', voz: 'davi' }, LUTAX, 11.6, 1.76, { olhaPara: [-0.4, 13.6], luz: LUZ_FOGO }), cor: QUENTE },
       ], { folgaFoco: 0.5 });
+      Cinema.primeiroPlano(ctx, 'tochas', api.t, { lado: 1 });
     },
     // 16) a prata queima: "Não é você que eu tenho que acertar. É a corrente."
     corrente(ctx, u, d, api) {
@@ -1003,6 +1007,7 @@
       let rf; fos(ctx, api, cam, [{ f: () => (rf = api.personagem3d(cam, fera(r, { expressao: 'rugido' }), 0, 12.6, 2.6, { luz: LUZ_FOGO })), cor: QUENTE }], { depois: () => correntesFera(ctx, api, cam, rf, { tam: 12 }) });
       for (const [i, x, y] of [[0, 380, 700], [1, 700, 820], [2, 520, 600]]) { const kn = api.fase(0.2 + i * 0.35, 0.5 + i * 0.35, 'volta') * (1 - api.fase(1.2 + i * 0.35, 1.4 + i * 0.35)); if (kn > 0) zoomEm(ctx, x, y, kn, () => api.texto('-30', x, y, 76, { cor: '#FF5A4A' })); }
       close(api, { ...DAVIA, pose: { cabeca: 4 }, expressao: expr('determinado', { olhar: [-0.01, 0] }), voz: 'davi' }, 880, 1740, 520, { luz: LUZ_FOGO });
+      Cinema.primeiroPlano(ctx, 'tochas', api.t, { lado: -1 });
     },
     // 17) bote → muralha de gelo → a corrente congela → corte com a Lâmina Rubra
     gelo(ctx, u, d, api) {
@@ -1015,6 +1020,7 @@
       ], { depois: () => { muralhaGelo(ctx, cam, 0.0, 12.3, 1.6, ice, api.t, 0); if (!quebra) correntesFera(ctx, api, cam, rf, { tam: 12, gelo: api.fase(1.2, 1.5), fumaca: false }); } });
       flash(ctx, u - 2.0);
       if (quebra) { const k = api.fase(2.05, 2.4, 'volta'); api.rosto(540, 1500, 110); selo(ctx, api, 540, 1500, 'CORRENTE QUEBRADA', k, '#BFE8FF', 64); destrocos(ctx, cam, 0, 1.2, 12.4, (u - 2.0) / 1.2, { cor: '#DDE8F8' }); }
+      Cinema.primeiroPlano(ctx, 'pedras', api.t, { lado: -1, forca: 0.8, desfoque: 14, cor: 'rgba(40,24,14,0.9)' });
     },
     // 18) os olhos piscam: amarelo... castanho
     olhos(ctx, u, d, api) {
