@@ -1,0 +1,826 @@
+{
+ "serie": "VALDOR",
+ "episodio": 8,
+ "parte": 8,
+ "scripts": [
+  "personagens/nova/cores.js",
+  "personagens/nova/equipamento.js",
+  "personagens/nova/davi/davi.js",
+  "personagens/nova/davi/davi-jogo.js",
+  "personagens/nova/teo/teo.js",
+  "personagens/nova/teo/teo-jogo.js",
+  "personagens/nova/teo/teo-fera.js",
+  "personagens/nova/teo/teo-lobisomem.js",
+  "personagens/nova/jogador-forte.js",
+  "personagens/nova/ladroes.js",
+  "personagens/nova/cacadores.js",
+  "personagens/nova/fosso.js",
+  "motor/vendor/three-r160.min.js",
+  "cenarios/valdor-3d.js",
+  "efeitos/capacete-3d.js",
+  "cenarios/valdor-campo.js",
+  "cenarios/valdor-noite.js",
+  "efeitos/criaturas.js",
+  "efeitos/valdor.js",
+  "efeitos/noite.js",
+  "efeitos/combate.js",
+  "efeitos/teo-closes.js",
+  "efeitos/magia-fx.js",
+  "efeitos/fera-golpes.js",
+  "efeitos/ref-fx.js",
+  "cenarios/quarto-3d.js"
+ ],
+ "legenda": {
+  "faixas": [
+   1480,
+   1180,
+   420,
+   760
+  ],
+  "tam": 74,
+  "estreita": 0.84
+ },
+ "planos": [
+  {
+   "id": "capa",
+   "duracao": 4.6,
+   "fala": {
+    "texto": "O Davi sonhava com essa adaga desde o primeiro dia no jogo.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_capa.wav"
+    }
+   },
+   "destaque": [
+    "SONHAVA",
+    "ADAGA"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/transformacao.mp3",
+     "em": 0.0,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 2.2,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "lembranca",
+   "duracao": 3.0,
+   "fala": {
+    "texto": "Agora ela tava apontada pra ele.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_apontada.wav"
+    }
+   },
+   "destaque": [
+    "APONTADA"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/corte.mp3",
+     "em": 0.1,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "sabe",
+   "duracao": 4.0,
+   "fala": {
+    "texto": "Sabe o que essa adaga faz, garoto?",
+    "voz": "lider",
+    "voz_final": {
+     "arquivo": "vozes/final/l_sabe.wav"
+    }
+   },
+   "destaque": [
+    "ADAGA",
+    "FAZ,"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/raio.mp3",
+     "em": 2.6,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "eclipse",
+   "duracao": 3.8,
+   "fala": {
+    "texto": "Ela apagou todas as luzes da arena.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_luzes.wav"
+    }
+   },
+   "destaque": [
+    "APAGOU",
+    "LUZES"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/transformacao.mp3",
+     "em": 0.0,
+     "volume": 0.35
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 1.0,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 1.8,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/dreno.wav",
+     "em": 0.4,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "cade",
+   "duracao": 2.4,
+   "fala": {
+    "texto": "Cadê ele?!",
+    "voz": "davi",
+    "voz_final": {
+     "arquivo": "vozes/final/d_cade.wav"
+    }
+   },
+   "destaque": [
+    "CADÊ"
+   ],
+   "sfx": [
+    {
+     "tipo": "coracao",
+     "bpm": 120,
+     "de": 0.1
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "aqui",
+   "duracao": 2.4,
+   "fala": {
+    "texto": "Aqui.",
+    "voz": "lider",
+    "voz_final": {
+     "arquivo": "vozes/final/l_aqui.wav"
+    }
+   },
+   "destaque": [
+    "AQUI."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/corte.mp3",
+     "em": 1.05,
+     "volume": 0.45
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 1.15,
+     "volume": 0.4
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "olho",
+   "duracao": 4.4,
+   "fala": {
+    "texto": "No escuro, o olho da gente leva quase meia hora pra se acostumar.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_olho.wav"
+    }
+   },
+   "destaque": [
+    "MEIA",
+    "HORA"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/visor.mp3",
+     "em": 0.1,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/ping.mp3",
+     "em": 2.0,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "neutro",
+    "contraste": 0.4,
+    "topoBase": 0.2,
+    "quente": 0,
+    "vinheta": 0.3
+   }
+  },
+  {
+   "id": "espelho",
+   "duracao": 5.0,
+   "fala": {
+    "texto": "Mas o olho do lobo tem um espelho no fundo, que usa a mesma luz duas vezes.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_espelho.wav"
+    }
+   },
+   "destaque": [
+    "ESPELHO",
+    "DUAS",
+    "VEZES."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/visor.mp3",
+     "em": 0.1,
+     "volume": 0.25
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/ping.mp3",
+     "em": 2.4,
+     "volume": 0.2
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/ping.mp3",
+     "em": 3.3,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "neutro",
+    "contraste": 0.4,
+    "topoBase": 0.2,
+    "quente": 0,
+    "vinheta": 0.3
+   }
+  },
+  {
+   "id": "brilho",
+   "duracao": 2.6,
+   "fala": {
+    "texto": "Por isso ele brilha no escuro.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_brilho.wav"
+    }
+   },
+   "destaque": [
+    "BRILHA"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "ep06/sfx/rosnado-b.mp3",
+     "em": 0.3,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "vendo",
+   "duracao": 2.6,
+   "fala": {
+    "texto": "Eu tô vendo ele.",
+    "voz": "teo",
+    "voz_final": {
+     "arquivo": "vozes/final/t_vendo.wav"
+    }
+   },
+   "destaque": [
+    "VENDO"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/visor.mp3",
+     "em": 0.0,
+     "volume": 0.2
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "esquerda",
+   "duracao": 2.0,
+   "fala": {
+    "texto": "Esquerda!",
+    "voz": "teo",
+    "voz_final": {
+     "arquivo": "vozes/final/t_esquerda.wav"
+    }
+   },
+   "destaque": [
+    "ESQUERDA!"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 0.75,
+     "volume": 0.45
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 0.75,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "atras",
+   "duracao": 2.1,
+   "fala": {
+    "texto": "Atrás de você!",
+    "voz": "teo",
+    "voz_final": {
+     "arquivo": "vozes/final/t_atras.wav"
+    }
+   },
+   "destaque": [
+    "ATRÁS"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 0.7,
+     "volume": 0.35
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 1.0,
+     "volume": 0.4
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "naove",
+   "duracao": 3.3,
+   "fala": {
+    "texto": "Você nem consegue me ver!",
+    "voz": "lider",
+    "voz_final": {
+     "arquivo": "vozes/final/l_naove.wav"
+    }
+   },
+   "destaque": [
+    "VER!"
+   ],
+   "sfx": [],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "preciso",
+   "duracao": 2.2,
+   "fala": {
+    "texto": "Eu não preciso.",
+    "voz": "davi",
+    "voz_final": {
+     "arquivo": "vozes/final/d_preciso.wav"
+    }
+   },
+   "destaque": [
+    "PRECISO."
+   ],
+   "sfx": [],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "montagem",
+   "duracao": 4.2,
+   "fala": {
+    "texto": "E a luta durou quase quatro minutos.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_luta.wav"
+    }
+   },
+   "destaque": [
+    "QUATRO",
+    "MINUTOS."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 0.3,
+     "volume": 0.35
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 1.1,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 1.8,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 2.5,
+     "volume": 0.35
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 3.2,
+     "volume": 0.3
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/alerta.wav",
+     "em": 0.0,
+     "volume": 0.15
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "agora",
+   "duracao": 3.4,
+   "fala": {
+    "texto": "Agora, Téo!",
+    "voz": "davi",
+    "voz_final": {
+     "arquivo": "vozes/final/d_agora.wav"
+    }
+   },
+   "destaque": [
+    "AGORA,"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/rugido.mp3",
+     "em": 0.6,
+     "volume": 0.35
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/corte.mp3",
+     "em": 0.95,
+     "volume": 0.45
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/impacto.wav",
+     "em": 1.0,
+     "volume": 0.45
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 1.2,
+     "volume": 0.3
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "luz",
+   "duracao": 3.0,
+   "fala": {
+    "texto": "Sem a adaga, a luz voltou.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_luz.wav"
+    }
+   },
+   "destaque": [
+    "LUZ",
+    "VOLTOU."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/metal.wav",
+     "em": 0.25,
+     "volume": 0.4
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/transformacao.mp3",
+     "em": 0.3,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "chao",
+   "duracao": 2.6,
+   "fala": {
+    "texto": "A Adaga Eclipse tá no chão!",
+    "voz": "anunciador",
+    "voz_final": {
+     "arquivo": "vozes/final/a_chao.wav"
+    }
+   },
+   "destaque": [
+    "ECLIPSE",
+    "CHÃO!"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/moeda.mp3",
+     "em": 1.5,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "passo",
+   "duracao": 3.0,
+   "fala": {
+    "texto": "Quinze mil reais, a um passo dele.",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_passo.wav"
+    }
+   },
+   "destaque": [
+    "QUINZE",
+    "MIL"
+   ],
+   "sfx": [
+    {
+     "tipo": "coracao",
+     "bpm": 100,
+     "bpmFim": 150,
+     "de": 0.1
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "zero",
+   "duracao": 3.4,
+   "semLegenda": true,
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "ep08/sfx/bipe.wav",
+     "em": 0.0,
+     "volume": 0.5
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "ep08/sfx/bipe.wav",
+     "em": 1.0,
+     "volume": 0.5
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "ep08/sfx/bipe.wav",
+     "em": 2.0,
+     "volume": 0.5
+    },
+    {
+     "tipo": "arquivo",
+     "arquivo": "ep08/sfx/bipe-longo.wav",
+     "em": 3.0,
+     "volume": 0.6
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  },
+  {
+   "id": "mae",
+   "duracao": 3.0,
+   "fala": {
+    "texto": "Davi. Acabou o tempo.",
+    "voz": "mae",
+    "voz_final": {
+     "arquivo": "vozes/final/m_tempo.wav"
+    }
+   },
+   "destaque": [
+    "ACABOU",
+    "TEMPO."
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/desfaz.mp3",
+     "em": 1.6,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "noite",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0,
+    "bloom": 0.8,
+    "vinheta": 0.9
+   }
+  },
+  {
+   "id": "parte",
+   "duracao": 2.8,
+   "fala": {
+    "texto": "Segue pra ver a parte nove!",
+    "voz": "narrador",
+    "voz_final": {
+     "arquivo": "vozes/final/n_parte.wav"
+    }
+   },
+   "destaque": [
+    "NOVE!"
+   ],
+   "sfx": [
+    {
+     "tipo": "arquivo",
+     "arquivo": "sfx/whoosh.mp3",
+     "em": 0.0,
+     "volume": 0.25
+    }
+   ],
+   "cinema": {
+    "paleta": "fogo",
+    "contraste": 0.8,
+    "topoBase": 0.7,
+    "quente": 0.15,
+    "bloom": 0.7,
+    "vinheta": 0.8
+   }
+  }
+ ],
+ "trilha": {
+  "arquivo": "ep08/trilha.wav",
+  "volume": 0.4
+ }
+}

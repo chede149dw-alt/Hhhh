@@ -1527,10 +1527,10 @@
     R.uni.uTempo.value = t; R.uni.uNoite.value = noite;
     R.ceuMat.uniforms.topo.value.copy(pal('ceuTopo', h)); R.ceuMat.uniforms.hz.value.copy(pal('ceuHz', h)); R.ceuMat.uniforms.baixo.value.copy(pal('ceuBaixo', h));
     R.cena.fog.color.copy(pal('nevoa', h)); R.cena.fog.near = num(R.nevoaPerto || nevoaPerto, h); R.cena.fog.far = num(R.nevoaLonge || nevoaLonge, h);
-    R.hemi.color.copy(pal('hemiCeu', h)); R.hemi.groundColor.copy(pal('hemiChao', h)); R.hemi.intensity = num(R.forcaHemi || forcaHemi, h);
+    R.hemi.color.copy(pal('hemiCeu', h)); R.hemi.groundColor.copy(pal('hemiChao', h)); R.hemi.intensity = num(R.forcaHemi || forcaHemi, h) * (1 - 0.9 * (o.escuro || 0));
     // luz principal: sol de dia → lua de noite (troca no pôr do sol)
     const dl = dirLua(h), ds = dirSol(h), k = suave(1.25, 1.6, h), dls = new THREE.Vector3(dl.x * 0.6, Math.max(dl.y, 0.7), dl.z).normalize(), d = ds.clone().lerp(dls, k).normalize();
-    R.dir.color.copy(pal('sol', h)); R.dir.intensity = num(R.forcaSol || forcaSol, h) * (1 - 0.55 * Math.sin(Math.PI * k));
+    R.dir.color.copy(pal('sol', h)); R.dir.intensity = num(R.forcaSol || forcaSol, h) * (1 - 0.55 * Math.sin(Math.PI * k)) * (1 - 0.9 * (o.escuro || 0));
     const fx = cam.x + Math.sin(cam.yaw || 0) * 9, fz = cam.z + Math.cos(cam.yaw || 0) * 9;
     R.dir.target.position.set(fx, 0, -fz); R.dir.position.set(fx + d.x * 60, d.y * 60, -fz + d.z * 60); R.dir.target.updateMatrixWorld();
     // céu, lua, sol, estrelas
@@ -1547,12 +1547,13 @@
     if (R.extra) R.extra(o, t);
     for (const n of R.nevoas) { const x = ((n.x + t * n.v + 30) % 60 + 60) % 60 - 30; n.s.position.x = x; n.s.material.opacity = 0.05 + 0.13 * noite; n.s.material.color.set(noite > 0.5 ? 0x96aae6 : (R.nevoaCor ? R.nevoaCor[0] : 0xf0c8b0)); }
     // tochas: acendem no pôr do sol; as 9 luzes vão para as tochas mais perto do que a câmera vê + luzes extras do plano
-    const acesa = R.sempreAcesa ? 1 : suave(1.15, 1.7, h), extras = [...(o.magias || []).filter((g) => g.k > 0.02).map((g) => ({ x: g.x, y: g.tipo === 'circulo' ? 0.7 : g.y, z: g.z, cor: g.cor || '#4E9CFF', forca: (g.tipo === 'circulo' ? 1.4 : 0.9) * g.k, raio: g.tipo === 'circulo' ? 6 : 3.5 })), ...(o.luzes || []), ...(R.luzesFixas || [])].slice(0, 6);
+    const acesaG = o.acesa !== undefined ? o.acesa : R.sempreAcesa ? 1 : suave(1.15, 1.7, h), acesa = acesaG, extras = [...(o.magias || []).filter((g) => g.k > 0.02).map((g) => ({ x: g.x, y: g.tipo === 'circulo' ? 0.7 : g.y, z: g.z, cor: g.cor || '#4E9CFF', forca: (g.tipo === 'circulo' ? 1.4 : 0.9) * g.k, raio: g.tipo === 'circulo' ? 6 : 3.5 })), ...(o.luzes || []), ...(R.luzesFixas || []).map((l) => ({ ...l, forca: (l.forca === undefined ? 1 : l.forca) * (1 - (o.escuro || 0)) }))].slice(0, 6);
     const lista = R.chamas.map((c) => ({ c, d: Math.hypot(c.x - fx, c.z - fz) })).sort((a, b) => a.d - b.d);
-    for (const { c } of lista) { const fl = 0.85 + 0.15 * Math.sin(t * 13 + c.i * 2) * Math.sin(t * 7.3 + c.i); c.ch.scale.set(0.34 * fl * acesa, 0.62 * (0.9 + 0.2 * Math.sin(t * 11 + c.i)) * acesa, 1); c.br.material.opacity = 0.55 * acesa * fl; c.br.visible = acesa > 0.01; c.ch.visible = acesa > 0.01; c.fl = fl; }
+    // o.apagadas 0..1: as chamas apagam uma a uma (pela ordem do índice), cada uma encolhendo rápido
+    for (const { c } of lista) { const acesa = acesaG * (o.apagadas ? 1 - Math.max(0, Math.min(1, (o.apagadas * (R.chamas.length + 1) - (c.i % 20)) / 1.2)) : 1); c.ac = acesa; const fl = 0.85 + 0.15 * Math.sin(t * 13 + c.i * 2) * Math.sin(t * 7.3 + c.i); c.ch.scale.set(0.34 * fl * acesa, 0.62 * (0.9 + 0.2 * Math.sin(t * 11 + c.i)) * acesa, 1); c.br.material.opacity = 0.55 * acesa * fl; c.br.visible = acesa > 0.01; c.ch.visible = acesa > 0.01; c.fl = fl; }
     let li = 0;
     for (const e of extras) { const p = R.pontos[li++]; p.position.set(e.x, e.y === undefined ? 1.6 : e.y, -e.z); p.color.set(e.cor || '#FFA050'); p.intensity = 5.5 * (e.forca === undefined ? 1 : e.forca); p.distance = e.raio || 9; }
-    for (const { c } of lista) { if (li >= R.pontos.length) break; const p = R.pontos[li++]; p.position.set(c.x, c.y + 0.1, -c.z); p.color.set('#FFB066'); p.intensity = 5 * acesa * c.fl; p.distance = 10; }
+    for (const { c } of lista) { if (li >= R.pontos.length) break; const p = R.pontos[li++]; p.position.set(c.x, c.y + 0.1, -c.z); p.color.set('#FFB066'); p.intensity = 5 * (c.ac === undefined ? acesa : c.ac) * c.fl; p.distance = 10; }
     if (R.cristais) {
       // cristais: halo e brilho próprio acendem com a noite; as luzes que sobraram iluminam a parede em volta dos mais perto
       R.runasMat.emissiveIntensity = 0.55 + 1.9 * noite;

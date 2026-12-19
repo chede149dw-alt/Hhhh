@@ -1,5 +1,9 @@
 # Aprendizados
 
+## REGRA DO AUTOR: roteiro antes das vozes
+- Sempre mandar o ROTEIRO (falas + cenas) para o autor aprovar ANTES de gerar qualquer voz no ElevenLabs.
+  Gerar voz sem aprovação gasta crédito à toa (pedido do autor na Parte 8).
+
 ## Vídeo de teste (previas/teste.mp4)
 - Canvas 2D + Chromium headless (Playwright) + ffmpeg funciona bem: 150 quadros 1080x1920 renderizados em ~10 s, numa aba só.
 - Levar os quadros como PNG (`canvas.toDataURL`) direto para o `ffmpeg -f image2pipe` pelo stdin, sem gravar arquivos intermediários.
