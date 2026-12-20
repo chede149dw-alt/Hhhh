@@ -3,6 +3,7 @@ import { NovaColecao } from "./NovaColecao";
 import { CuriosidadeMinecraft } from "./minecraft/CuriosidadeMinecraft";
 import T from "./minecraft/timing.json";
 import { CenaAbertura, DURACAO } from "./bussola/CenaAbertura";
+import { TesteCabelo, DURACAO_LAB } from "./bussola/TesteCabelo";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -23,5 +24,6 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition id="BussolaAbertura" component={CenaAbertura} durationInFrames={DURACAO} fps={30} width={1080} height={1920} />
+    <Composition id="LabCabelo" component={TesteCabelo} durationInFrames={DURACAO_LAB} fps={30} width={1080} height={1080} />
   </>
 );

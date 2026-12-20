@@ -12,20 +12,20 @@ export const MARGEM_Y = 0.6;
 export const DECK_Y = 1.0;
 export const PIER_FIM = 14.2;
 
-export const SOL = new THREE.Vector3(-0.6, 0.36, -0.72).normalize();
+export const SOL = new THREE.Vector3(-0.7, 0.26, -0.66).normalize();
 export const PALETA = {
-  ceuTopo: new THREE.Color("#6aaebd"),
-  ceuMeio: new THREE.Color("#bfe0d6"),
-  horizonte: new THREE.Color("#ffd9bb"),
-  sol: new THREE.Color("#fff1d6"),
-  nevoa: new THREE.Color("#d9d6bf"),
+  ceuTopo: new THREE.Color("#6f78c8"),
+  ceuMeio: new THREE.Color("#e99ab4"),
+  horizonte: new THREE.Color("#ffbe92"),
+  sol: new THREE.Color("#ffd6a6"),
+  nevoa: new THREE.Color("#e6a9a6"),
 };
 
 // ---------- céu ----------
 const skyVert = `varying vec3 vDir; void main(){ vDir = normalize((modelMatrix*vec4(position,1.0)).xyz - cameraPosition); gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.0);} `;
 const skyFrag = `uniform vec3 top; uniform vec3 mid; uniform vec3 hor; uniform vec3 sunCol; uniform vec3 sunDir; varying vec3 vDir;
 void main(){ vec3 d = normalize(vDir); float h = d.y;
- vec3 c = mix(hor, mid, smoothstep(-0.02, 0.22, h)); c = mix(c, top, smoothstep(0.18, 0.75, h));
+ vec3 c = mix(hor, mid, smoothstep(-0.02, 0.2, h)); c = mix(c, top, smoothstep(0.16, 0.8, h));
  float s = max(dot(d, normalize(sunDir)), 0.0);
  c += sunCol * (pow(s, 6.0)*0.35 + pow(s, 64.0)*0.6) ;
  c = mix(c, hor*1.02, smoothstep(0.0, -0.15, h));
@@ -69,7 +69,7 @@ const Ambiente: React.FC = () => {
     const pm = new THREE.PMREMGenerator(gl);
     const rt = pm.fromScene(s, 0.02);
     scene.environment = rt.texture;
-    scene.environmentIntensity = 0.55;
+    scene.environmentIntensity = 0.6;
     pm.dispose();
   }, [gl, scene]);
   return null;
@@ -96,8 +96,24 @@ const Nuvens: React.FC = () => {
         parts.push(g);
       }
     }
-    const geo = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)));
-    const mat = new THREE.MeshLambertMaterial({ color: "#ffffff", emissive: new THREE.Color("#ffe6d6"), emissiveIntensity: 0.62, fog: false });
+    const geo = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)))!;
+    // cor por vértice: lado do sol pêssego-rosado, sombra lilás, topo claro
+    const nrm = geo.getAttribute("normal");
+    const cols = new Float32Array(nrm.count * 3);
+    const lav = new THREE.Color("#b9a9e2"),
+      rosa = new THREE.Color("#f7b4c6"),
+      pes = new THREE.Color("#ffe0c8"),
+      c = new THREE.Color();
+    const nv = new THREE.Vector3();
+    for (let i = 0; i < nrm.count; i++) {
+      nv.fromBufferAttribute(nrm, i);
+      const sun = Math.max(0, nv.dot(SOL));
+      const up = Math.max(0, nv.y);
+      c.copy(lav).lerp(rosa, Math.min(1, up * 0.9 + sun * 0.5)).lerp(pes, Math.pow(sun, 1.5) * 0.9);
+      cols.set([c.r, c.g, c.b], i * 3);
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+    const mat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false });
     return { geo, mat };
   }, []);
   return <mesh geometry={geo} material={mat} />;
@@ -112,12 +128,12 @@ const Chao: React.FC<{ frame: number }> = ({ frame }) => {
   const water = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#3d7f86",
-        roughness: 0.06,
+        color: "#66a3a3",
+        roughness: 0.08,
         metalness: 0.05,
         normalMap: nrm,
         normalScale: new THREE.Vector2(0.35, 0.35),
-        envMapIntensity: 1.6,
+        envMapIntensity: 1.05,
       }),
     [nrm]
   );
@@ -134,13 +150,13 @@ const Chao: React.FC<{ frame: number }> = ({ frame }) => {
       <mesh position={[0, MARGEM_Y - 1.2, 0]} material={lip} receiveShadow>
         <cylinderGeometry args={[LAGO_R, LAGO_R, 2.4, 128, 1, true]} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} material={water} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} material={water}>
         <circleGeometry args={[LAGO_R, 128]} />
       </mesh>
       {/* fundo escuro do lago (para não ver o vazio por baixo) */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -3, 0]}>
         <circleGeometry args={[LAGO_R, 64]} />
-        <meshBasicMaterial color="#123c44" />
+        <meshBasicMaterial color="#1c3048" />
       </mesh>
     </group>
   );
@@ -172,9 +188,39 @@ const Pier: React.FC = () => {
             <cylinderGeometry args={[0.07, 0.08, 0.9, 6]} />
           </mesh>
         ))}
+      {/* lampiões acesos nos dois lados do píer */}
+      {posts
+        .filter((_, i) => i > 1 && i % 4 < 2)
+        .map(([x, z], i) => (
+          <Lampiao key={`l${i}`} pos={[x * 1.05, DECK_Y, z]} luz={i < 4} />
+        ))}
     </group>
   );
 };
+
+const lampFerro = new THREE.MeshStandardMaterial({ color: "#2b2420", roughness: 0.5, metalness: 0.6 });
+const lampChama = new THREE.MeshStandardMaterial({ color: "#ffcf8a", emissive: new THREE.Color("#ffa046"), emissiveIntensity: 4.5 });
+export const Lampiao: React.FC<{ pos: [number, number, number]; luz?: boolean }> = ({ pos, luz }) => (
+  <group position={pos}>
+    <mesh position={[0, 0.8, 0]} material={lampFerro} castShadow>
+      <cylinderGeometry args={[0.04, 0.05, 1.6, 6]} />
+    </mesh>
+    <mesh position={[0, 1.62, 0]} material={lampFerro}>
+      <coneGeometry args={[0.16, 0.14, 4]} />
+    </mesh>
+    <mesh position={[0, 1.44, 0]} material={lampChama}>
+      <boxGeometry args={[0.15, 0.2, 0.15]} />
+    </mesh>
+    {[-1, 1].map((a) =>
+      [-1, 1].map((b) => (
+        <mesh key={`${a}${b}`} position={[a * 0.085, 1.44, b * 0.085]} material={lampFerro}>
+          <boxGeometry args={[0.025, 0.24, 0.025]} />
+        </mesh>
+      ))
+    )}
+    {luz && <pointLight position={[0, 1.44, 0]} color="#ffa256" intensity={3.5} distance={7} decay={2} />}
+  </group>
+);
 
 // ---------- casas enxaimel ----------
 type Casa = { x: number; z: number; rot: number; w: number; d: number; h: number; floors: number; style: number; roof: number };
@@ -311,10 +357,10 @@ const Arvores: React.FC = () => {
   return (
     <group>
       <mesh geometry={pine} castShadow receiveShadow>
-        <meshStandardMaterial color="#2f6b45" roughness={0.9} flatShading />
+        <meshStandardMaterial color="#3d6847" roughness={0.9} flatShading />
       </mesh>
       <mesh geometry={leaf} castShadow receiveShadow>
-        <meshStandardMaterial color="#5c9a43" roughness={0.9} flatShading />
+        <meshStandardMaterial color="#6f9447" roughness={0.9} flatShading />
       </mesh>
       <mesh geometry={trunk} castShadow>
         <meshStandardMaterial color="#5a3b22" roughness={0.9} />
@@ -337,7 +383,7 @@ const Morros: React.FC = () => {
       {hills.map((h, i) => (
         <mesh key={i} position={[h.x, MARGEM_Y - 2, h.z]} scale={[h.s, h.s * h.h, h.s]}>
           <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color="#6f9f62" roughness={1} />
+          <meshStandardMaterial color="#7f9663" roughness={1} />
         </mesh>
       ))}
     </group>
@@ -531,9 +577,10 @@ const Luzes: React.FC = () => {
   const p = SOL.clone().multiplyScalar(120).add(new THREE.Vector3(0, 0, 18));
   return (
     <>
-      <directionalLight ref={sun} position={p} color="#ffd6ae" intensity={3.1} castShadow />
-      <hemisphereLight args={["#bfe3dc", "#7d8a5a", 1.25]} />
-      <directionalLight position={[40, 30, 60]} color="#8fc3d6" intensity={0.45} />
+      <directionalLight ref={sun} position={p} color="#ffc293" intensity={3.0} castShadow />
+      <hemisphereLight args={["#f2b3c9", "#6b5266", 1.05]} />
+      {/* contraluz lilás do lado oposto ao sol (recorte nas bordas) */}
+      <directionalLight position={[60, 25, 70]} color="#a9a3ee" intensity={0.9} />
     </>
   );
 };

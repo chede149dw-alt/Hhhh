@@ -109,13 +109,13 @@ export function grassTex(repeat: [number, number]) {
     512,
     512,
     (ctx, w, h) => {
-      ctx.fillStyle = "#6aa246";
+      ctx.fillStyle = "#7c9a4a";
       ctx.fillRect(0, 0, w, h);
       const r = rng(5);
       for (let i = 0; i < 2600; i++) {
         const x = r() * w,
           y = r() * h;
-        ctx.strokeStyle = hsl(88 + r() * 22, 45 + r() * 20, 30 + r() * 25);
+        ctx.strokeStyle = hsl(78 + r() * 22, 32 + r() * 18, 30 + r() * 25);
         ctx.lineWidth = 1 + r() * 2;
         ctx.beginPath();
         ctx.moveTo(x, y);

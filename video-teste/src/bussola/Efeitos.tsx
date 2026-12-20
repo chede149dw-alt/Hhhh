@@ -113,3 +113,66 @@ export const Gotas: React.FC<{ t: number; at: [number, number, number] }> = ({ t
     </group>
   );
 };
+
+// Partículas de luz flutuando no ar (poeira dourada / pólen), sempre presentes como na referência.
+let _spr: THREE.Texture | null = null;
+function sprite() {
+  if (_spr) return _spr;
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d")!;
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)");
+  gr.addColorStop(0.25, "rgba(255,240,220,0.8)");
+  gr.addColorStop(1, "rgba(255,200,150,0)");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  _spr = new THREE.CanvasTexture(c);
+  _spr.colorSpace = THREE.SRGBColorSpace;
+  return _spr;
+}
+
+export const Particulas: React.FC<{
+  frame: number;
+  centro: [number, number, number];
+  tam?: [number, number, number];
+  n?: number;
+  tamanho?: number;
+  cor?: string;
+  seed?: number;
+}> = ({ frame, centro, tam = [16, 7, 16], n = 450, tamanho = 0.07, cor = "#ffd3a0", seed = 9 }) => {
+  const { geo, base } = useMemo(() => {
+    const r = rng(seed);
+    const base = Array.from({ length: n }, () => ({ x: r(), y: r(), z: r(), ph: r() * 6.28, sp: 0.15 + r() * 0.35, w: 0.3 + r() * 0.7 }));
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    return { geo, base };
+  }, [n, seed]);
+  const mat = useMemo(
+    () =>
+      new THREE.PointsMaterial({
+        size: tamanho,
+        map: sprite(),
+        color: cor,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true,
+        fog: false,
+      }),
+    [tamanho, cor]
+  );
+  const t = frame / 30;
+  const pos = geo.getAttribute("position") as THREE.BufferAttribute;
+  base.forEach((b, i) => {
+    const y = (b.y + t * b.sp * 0.08) % 1;
+    pos.setXYZ(
+      i,
+      centro[0] + (b.x - 0.5) * tam[0] + Math.sin(t * b.w + b.ph) * 0.25,
+      centro[1] + y * tam[1],
+      centro[2] + (b.z - 0.5) * tam[2] + Math.cos(t * b.w * 0.8 + b.ph) * 0.25
+    );
+  });
+  pos.needsUpdate = true;
+  return <points geometry={geo} material={mat} frustumCulled={false} />;
+};

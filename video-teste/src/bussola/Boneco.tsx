@@ -6,6 +6,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { canvasTex, strawTex } from "./lib/tex";
 import { faceTex, Expr } from "./lib/rosto";
 import { rng } from "./lib/util";
+import { cabeloEspetado, cabeloCoque, cabeloVelho, barba, matCabelo } from "./lib/cabelo";
 
 export const ESCALA = 0.3; // 1 "stud" = 0,3 m  ->  boneco com ~1,6 m
 
@@ -33,7 +34,57 @@ const rbox = (w: number, h: number, d: number, r = 0.08) => {
 // ---------- roupas pintadas ----------
 type Paint = (ctx: CanvasRenderingContext2D, w: number, h: number) => void;
 const mat = (key: string, paint: Paint, rough = 0.85) =>
-  new THREE.MeshStandardMaterial({ map: canvasTex(key, 256, 256, paint), roughness: rough });
+  new THREE.MeshStandardMaterial({ map: canvasTex(key, 512, 512, paint), roughness: rough });
+
+// ---------- detalhes de costura ----------
+function pesponto(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, cor: string, lw = 3) {
+  ctx.save();
+  ctx.strokeStyle = cor;
+  ctx.lineWidth = lw;
+  ctx.setLineDash([lw * 3, lw * 2.2]);
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y1);
+  ctx.stroke();
+  ctx.restore();
+}
+// faixa bordada: base escura com losangos cruzados (como os punhos da referência, mas com motivo próprio)
+function faixaBordada(ctx: CanvasRenderingContext2D, y: number, w: number, hh: number, base: string, linha: string) {
+  ctx.fillStyle = base;
+  ctx.fillRect(0, y, w, hh);
+  ctx.strokeStyle = linha;
+  ctx.lineWidth = Math.max(2, hh * 0.08);
+  const step = hh * 0.9;
+  ctx.beginPath();
+  for (let x = -step; x < w + step; x += step) {
+    ctx.moveTo(x, y + hh * 0.2);
+    ctx.lineTo(x + step / 2, y + hh * 0.8);
+    ctx.lineTo(x + step, y + hh * 0.2);
+  }
+  ctx.stroke();
+  ctx.fillStyle = linha;
+  for (let x = step / 2; x < w; x += step) {
+    ctx.beginPath();
+    ctx.arc(x - step / 2 + step / 2, y + hh * 0.2, hh * 0.07, 0, 7);
+    ctx.fill();
+  }
+  ctx.fillStyle = "rgba(0,0,0,0.25)";
+  ctx.fillRect(0, y, w, hh * 0.1);
+  ctx.fillRect(0, y + hh * 0.9, w, hh * 0.1);
+}
+function rebites(ctx: CanvasRenderingContext2D, y: number, w: number, n: number, r: number) {
+  for (let i = 0; i < n; i++) {
+    const x = ((i + 0.5) / n) * w;
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r);
+    g.addColorStop(0, "#fff2c4");
+    g.addColorStop(0.5, "#d8a945");
+    g.addColorStop(1, "#6e4a18");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 7);
+    ctx.fill();
+  }
+}
 const solid = (c: string, rough = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
 
 function noise(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number, a = 0.06) {
@@ -55,7 +106,7 @@ export type Spec = {
   acessorioTronco?: React.ReactNode;
 };
 
-const skin = "#e7b07a";
+const skin = "#e9b98e";
 
 function tunicFront(base: string, dark: string, belt: string, neck = true): Paint {
   return (ctx, w, h) => {
@@ -139,96 +190,6 @@ const six = (side: THREE.Material, top: THREE.Material, bottom: THREE.Material, 
 ];
 
 // ---------- cabelos ----------
-function spikyHair(seed: number, color: string) {
-  const r = rng(seed);
-  const parts: THREE.BufferGeometry[] = [];
-  const cap = new THREE.BoxGeometry(1.36, 0.42, 1.36);
-  cap.translate(0, 0.56, -0.02);
-  parts.push(cap);
-  const back = new THREE.BoxGeometry(1.36, 0.9, 0.3);
-  back.translate(0, 0.25, -0.56);
-  parts.push(back);
-  for (const sx of [-1, 1]) {
-    const side = new THREE.BoxGeometry(0.22, 0.6, 1.1);
-    side.translate(sx * 0.64, 0.38, -0.08);
-    parts.push(side);
-  }
-  const add = (pos: THREE.Vector3, dir: THREE.Vector3, len: number, rad: number) => {
-    const g = new THREE.ConeGeometry(rad, len, 4, 1);
-    g.translate(0, len / 2, 0);
-    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
-    g.applyQuaternion(q);
-    g.translate(pos.x, pos.y, pos.z);
-    parts.push(g);
-  };
-  // topo e trás: espetos saindo para fora
-  for (let i = 0; i < 26; i++) {
-    const a = r() * Math.PI * 2;
-    const rr = 0.2 + r() * 0.45;
-    const p = new THREE.Vector3(Math.cos(a) * rr, 0.62 + r() * 0.1, Math.sin(a) * rr - 0.08);
-    const d = new THREE.Vector3(p.x * 1.3, 0.9 + r() * 0.4, p.z * 1.3 - 0.35).normalize();
-    add(p, d, 0.45 + r() * 0.35, 0.16 + r() * 0.08);
-  }
-  // franja caindo na testa
-  for (let i = 0; i < 6; i++) {
-    const x = -0.5 + i * 0.2 + (r() - 0.5) * 0.06;
-    add(new THREE.Vector3(x, 0.66, 0.5), new THREE.Vector3((r() - 0.5) * 0.5, -0.55, 0.75), 0.42 + r() * 0.16, 0.13);
-  }
-  // laterais
-  for (const sx of [-1, 1])
-    for (let i = 0; i < 4; i++)
-      add(new THREE.Vector3(sx * 0.66, 0.5 - i * 0.12, 0.2 - i * 0.22), new THREE.Vector3(sx * 0.7, -0.3 - r() * 0.3, -0.2), 0.35 + r() * 0.15, 0.13);
-  const g = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)));
-  g.computeVertexNormals();
-  return <mesh geometry={g} castShadow material={new THREE.MeshStandardMaterial({ color, roughness: 0.7, flatShading: true })} />;
-}
-
-function bunHair(color: string) {
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.75, flatShading: true });
-  return (
-    <group>
-      <mesh position={[0, 0.58, -0.03]} geometry={rbox(1.36, 0.36, 1.36, 0.1)} material={m} castShadow />
-      <mesh position={[0, 0.2, -0.6]} geometry={rbox(1.36, 0.95, 0.24, 0.08)} material={m} castShadow />
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 0.66, 0.3, -0.1]} geometry={rbox(0.16, 0.7, 1.05, 0.06)} material={m} castShadow />
-      ))}
-      <mesh position={[0, 0.95, -0.35]} geometry={rbox(0.55, 0.45, 0.55, 0.15)} material={m} castShadow />
-    </group>
-  );
-}
-
-function hood(cloth: string) {
-  const m = new THREE.MeshStandardMaterial({ color: cloth, roughness: 0.9 });
-  return (
-    <group>
-      <mesh position={[0, 0.66, -0.04]} geometry={rbox(1.5, 0.24, 1.48, 0.1)} material={m} castShadow />
-      <mesh position={[0, 0.0, -0.7]} geometry={rbox(1.5, 1.5, 0.2, 0.08)} material={m} castShadow />
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 0.71, 0.05, -0.08]} geometry={rbox(0.14, 1.36, 1.38, 0.06)} material={m} castShadow />
-      ))}
-      <mesh position={[0, 0.9, -0.3]} rotation={[-0.5, 0, 0]} geometry={rbox(0.9, 0.4, 0.9, 0.1)} material={m} castShadow />
-    </group>
-  );
-}
-
-function beard3d(color: string) {
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.95, flatShading: true });
-  const parts: THREE.BufferGeometry[] = [];
-  const r = rng(3);
-  const block = new THREE.BoxGeometry(1.18, 0.34, 0.3);
-  block.translate(0, -0.62, 0.5);
-  parts.push(block);
-  for (let i = 0; i < 7; i++) {
-    const g = new THREE.ConeGeometry(0.14, 0.45 + r() * 0.3, 4);
-    g.rotateX(Math.PI);
-    g.translate(-0.48 + i * 0.16, -0.95, 0.52 + (r() - 0.5) * 0.06);
-    parts.push(g);
-  }
-  const g = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)));
-  g.computeVertexNormals();
-  return <mesh geometry={g} material={m} castShadow />;
-}
-
 function strawHat() {
   const m = new THREE.MeshStandardMaterial({ map: strawTex(), roughness: 0.9 });
   const band = new THREE.MeshStandardMaterial({ color: "#7a3b2a", roughness: 0.8 });
@@ -247,24 +208,103 @@ function strawHat() {
   );
 }
 
+function teoFrente(base: string, dark: string, belt: string, trim: string): Paint {
+  return (ctx, w, h) => {
+    tunicFront(base, dark, belt)(ctx, w, h);
+    // dobra/sombra de tecido
+    const g = ctx.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, "rgba(0,0,0,0.12)");
+    g.addColorStop(0.5, "rgba(255,255,255,0.04)");
+    g.addColorStop(1, "rgba(0,0,0,0.12)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h * 0.8);
+    // botões da gola
+    for (const yy of [0.32, 0.46, 0.6]) {
+      ctx.fillStyle = "#3a2010";
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * yy, w * 0.018, 0, 7);
+      ctx.fill();
+    }
+    // alça de couro na diagonal (ombro direito da imagem -> quadril esquerdo)
+    ctx.save();
+    ctx.translate(w * 0.5, h * 0.45);
+    ctx.rotate(-0.78);
+    ctx.fillStyle = "#5b3a22";
+    ctx.fillRect(-w * 0.9, -h * 0.055, w * 1.8, h * 0.11);
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(-w * 0.9, -h * 0.055, w * 1.8, h * 0.02);
+    pesponto(ctx, -w * 0.9, -h * 0.035, w * 0.9, -h * 0.035, "#c9a06a", 2);
+    pesponto(ctx, -w * 0.9, h * 0.035, w * 0.9, h * 0.035, "#c9a06a", 2);
+    // fivela
+    ctx.fillStyle = "#d8a945";
+    ctx.fillRect(w * 0.12, -h * 0.07, w * 0.08, h * 0.14);
+    ctx.fillStyle = "#5b3a22";
+    ctx.fillRect(w * 0.14, -h * 0.045, w * 0.04, h * 0.09);
+    ctx.restore();
+    // cinto com rebites
+    rebites(ctx, h * 0.865, w, 9, w * 0.017);
+    // barra bordada
+    faixaBordada(ctx, h * 0.93, w, h * 0.07, dark, trim);
+  };
+}
+function teoLado(base: string, dark: string, belt: string, trim: string): Paint {
+  return (ctx, w, h) => {
+    tunicSide(base, dark, belt)(ctx, w, h);
+    rebites(ctx, h * 0.865, w, 4, w * 0.017);
+    faixaBordada(ctx, h * 0.93, w, h * 0.07, dark, trim);
+  };
+}
+function teoManga(base: string, dark: string, trim: string): Paint {
+  return (ctx, w, h) => {
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, w, h);
+    noise(ctx, w, h, 7);
+    faixaBordada(ctx, h * 0.62, w, h * 0.16, dark, trim);
+    ctx.fillStyle = skin;
+    ctx.fillRect(0, h * 0.8, w, h * 0.2);
+    ctx.fillStyle = "rgba(0,0,0,0.12)";
+    ctx.fillRect(0, h * 0.8, w, h * 0.015);
+  };
+}
+function teoCalca(base: string, boot: string): Paint {
+  return (ctx, w, h) => {
+    pants(base, boot, 0.32)(ctx, w, h);
+    // dobra da bota
+    ctx.fillStyle = "#4a3222";
+    ctx.fillRect(0, h * 0.68, w, h * 0.07);
+    pesponto(ctx, 0, h * 0.715, w, h * 0.715, "#a37c55", 2);
+    // remendo no joelho
+    ctx.fillStyle = "rgba(0,0,0,0.12)";
+    ctx.fillRect(w * 0.28, h * 0.36, w * 0.44, h * 0.16);
+    ctx.strokeStyle = "#8a6a4a";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.strokeRect(w * 0.28, h * 0.36, w * 0.44, h * 0.16);
+    ctx.setLineDash([]);
+  };
+}
+
 // ---------- elenco ----------
 let _cast: Record<string, Spec> | null = null;
 export function elenco(): Record<string, Spec> {
   if (_cast) return _cast;
-  const teoBase = "#b9653a",
-    teoDark = "#7a3415",
+  const teoBase = "#a9482a",
+    teoDark = "#6c2414",
     belt = "#4e3220";
+  const trim = "#e2b45a";
   const teoT = {
-    f: mat("teo-tf", tunicFront(teoBase, teoDark, belt)),
-    s: mat("teo-ts", tunicSide(teoBase, teoDark, belt)),
+    f: mat("teo-tf", teoFrente(teoBase, teoDark, belt, trim)),
+    s: mat("teo-ts", teoLado(teoBase, teoDark, belt, trim)),
   };
+  const teoArm = mat("teo-arm", teoManga(teoBase, teoDark, trim));
+  const teoLeg = mat("teo-leg", teoCalca("#5b4632", "#33241a"));
   const teo: Spec = {
     nome: "Teo",
     pele: skin,
     tronco: six(teoT.s, solid(teoBase), solid(teoDark), teoT.f, teoT.s),
-    braco: six(mat("teo-arm", sleeve(teoBase, teoDark)), solid(teoBase), solid(skin), mat("teo-arm", sleeve(teoBase, teoDark)), mat("teo-arm", sleeve(teoBase, teoDark))),
-    perna: six(mat("teo-leg", pants("#5b4632", "#33241a")), solid("#5b4632"), solid("#2a1d14"), mat("teo-leg", pants("#5b4632", "#33241a")), mat("teo-leg", pants("#5b4632", "#33241a"))),
-    cabelo: () => spikyHair(12, "#5e3119"),
+    braco: six(teoArm, solid(teoBase), solid(skin), teoArm, teoArm),
+    perna: six(teoLeg, solid("#5b4632"), solid("#2a1d14"), teoLeg, teoLeg),
+    cabelo: ((g) => () => <mesh geometry={g} material={matCabelo()} castShadow receiveShadow />)(cabeloEspetado(12, { base: "#4a2414", ponta: "#94512c" })),
   };
 
   const cloak = "#4a4e5a",
@@ -294,12 +334,12 @@ export function elenco(): Record<string, Spec> {
     tronco: six(guardS, solid(cloak), solid(cloak), guardF, guardS),
     braco: six(guardArm, solid(cloak), solid("#dca274"), guardArm, guardArm),
     perna: six(guardLeg, solid(robe), solid("#2c241c"), guardLeg, guardLeg),
-    cabelo: () => (
+    cabelo: ((h, b) => () => (
       <group>
-        {hood(cloak)}
-        {beard3d("#eceae6")}
+        <mesh geometry={h} material={matCabelo()} castShadow receiveShadow />
+        <mesh geometry={b} material={matCabelo()} castShadow receiveShadow />
       </group>
-    ),
+    ))(cabeloVelho(8, { base: "#b9b4ad", ponta: "#f4f1ea" }), barba(4, { base: "#cfcac2", ponta: "#f7f4ee" })),
     acessorioTronco: (
       <group position={[0, 1.15, 0.53]}>
         <mesh>
@@ -351,7 +391,7 @@ export function elenco(): Record<string, Spec> {
     tronco: six(maeS, solid(dress), solid(dress), maeF, maeS),
     braco: six(maeArm, solid(dress), solid(skin), maeArm, maeArm),
     perna: six(maeLeg, solid(dress), solid("#3a2a1e"), maeLeg, maeLeg),
-    cabelo: () => bunHair("#4a2a16"),
+    cabelo: ((g) => () => <mesh geometry={g} material={matCabelo()} castShadow receiveShadow />)(cabeloCoque(5, { base: "#4a2616", ponta: "#86512e" })),
   };
 
   const shirt = "#93ad4f";
@@ -408,12 +448,12 @@ export const Boneco: React.FC<{
             {/* pernas */}
             {[-1, 1].map((s) => (
               <group key={s} position={[s * 0.5 * largura, 2, 0]} rotation={[s < 0 ? p.pernaE ?? 0 : p.pernaD ?? 0, 0, 0]}>
-                <mesh position={[0, -1, 0]} geometry={rbox(0.98 * largura, 2, 1)} material={spec.perna} castShadow receiveShadow />
+                <mesh position={[0, -1, 0]} geometry={rbox(0.98 * largura, 2, 1, 0.05)} material={spec.perna} castShadow receiveShadow />
               </group>
             ))}
             {/* tronco */}
             <group position={[0, 2, 0]} rotation={[p.tronco ?? 0, 0, 0]}>
-              <mesh position={[0, 1, 0]} geometry={rbox(2 * largura, 2, 1)} material={spec.tronco} castShadow receiveShadow />
+              <mesh position={[0, 1, 0]} geometry={rbox(2 * largura, 2, 1, 0.05)} material={spec.tronco} castShadow receiveShadow />
               {spec.acessorioTronco}
               {/* braços: E = lado -x da imagem do boneco */}
               {[-1, 1].map((s) => (
@@ -422,13 +462,13 @@ export const Boneco: React.FC<{
                   position={[s * (1 * largura + 0.5), 1.9, 0]}
                   rotation={[s < 0 ? p.bracoE ?? 0 : p.bracoD ?? 0, 0, (s < 0 ? -(p.bracoEz ?? 0) : p.bracoDz ?? 0) * 1]}
                 >
-                  <mesh position={[0, -0.9, 0]} geometry={rbox(0.98, 2, 0.98)} material={spec.braco} castShadow receiveShadow />
+                  <mesh position={[0, -0.9, 0]} geometry={rbox(0.98, 2, 0.98, 0.05)} material={spec.braco} castShadow receiveShadow />
                   {s > 0 && <group ref={handRef} position={[0, -1.95, 0]} />}
                 </group>
               ))}
               {/* cabeça */}
               <group position={[0, 2.0, 0]} rotation={[p.cabecaX ?? 0, p.cabecaY ?? 0, p.cabecaZ ?? 0]} ref={headRef}>
-                <mesh position={[0, 0.66, 0]} geometry={rbox(1.25, 1.2, 1.25, 0.14)} material={skinMat} castShadow receiveShadow />
+                <mesh position={[0, 0.66, 0]} geometry={rbox(1.25, 1.2, 1.25, 0.11)} material={skinMat} castShadow receiveShadow />
                 <mesh position={[0, 0.66, 0.628]} material={faceMat}>
                   <planeGeometry args={[1.16, 1.12]} />
                 </mesh>

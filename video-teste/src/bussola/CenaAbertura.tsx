@@ -19,7 +19,7 @@ import {
 import { Mundo, DECK_Y, PIER_FIM } from "./Mundo";
 import { Boneco, elenco, Pose, ESCALA } from "./Boneco";
 import { Bussola } from "./Bussola";
-import { Respingo, Aneis, Gotas } from "./Efeitos";
+import { Respingo, Aneis, Gotas, Particulas } from "./Efeitos";
 import { Expr } from "./lib/rosto";
 import { clamp, lerp, smooth, smoother, easeOutBack, V3, mix3 } from "./lib/util";
 
@@ -189,14 +189,14 @@ const Diretor: React.FC<{
     const composer = new EffectComposer(gl, { multisampling: 4, frameBufferType: THREE.HalfFloatType });
     composer.addPass(new RenderPass(scene, cam));
     const dof = new DepthOfFieldEffect(cam, { worldFocusDistance: 10, worldFocusRange: 2, bokehScale: 0, resolutionScale: 0.6 });
-    const bloom = new BloomEffect({ luminanceThreshold: 0.82, luminanceSmoothing: 0.25, intensity: 0.75, radius: 0.62, mipmapBlur: true });
+    const bloom = new BloomEffect({ luminanceThreshold: 0.74, luminanceSmoothing: 0.3, intensity: 0.95, radius: 0.7, mipmapBlur: true });
     composer.addPass(new EffectPass(cam, dof));
     composer.addPass(
       new EffectPass(
         cam,
         bloom,
         new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
-        new HueSaturationEffect({ saturation: -0.04 }),
+        new HueSaturationEffect({ saturation: 0.03 }),
         new BrightnessContrastEffect({ contrast: 0.06, brightness: 0.01 }),
         new VignetteEffect({ darkness: 0.38, offset: 0.32 })
       )
@@ -291,6 +291,8 @@ const Cena: React.FC = () => {
       {frame >= 111 && frame < 140 && <Respingo t={(frame - 119) / 30} at={MERGULHO} />}
       {frame >= 135 && <Aneis t={(frame - 137) / 30} at={TEO_AGUA} n={3} periodo={1.05} />}
       {frame >= 140 && frame < 232 && <Gotas t={(frame - 140) / 30} at={[T.pos[0], T.pos[1] + 1.25, T.pos[2] + 0.05]} />}
+      <Particulas frame={frame} centro={[0, DECK_Y - 1.2, PIER_FIM + 1]} tam={[16, 7, 16]} n={520} tamanho={0.06} />
+      <Particulas frame={frame} centro={[0, 0, 8]} tam={[80, 26, 80]} n={700} tamanho={0.28} seed={21} cor="#ffc79a" />
       <Diretor frame={frame} bussolaRef={bussolaRef} maoRef={maoRef} cabecaTeoRef={cabecaTeoRef} cabecaGuardRef={cabecaGuardRef} />
     </>
   );
