@@ -425,7 +425,16 @@
       g.save(); g.setTransform(1, 0, 0, 1, m.e - dd * Math.sin(a), m.f + dd * Math.cos(a)); Combate.laminaRubra(g, 0, 0, S, e.t || 0, a, { brilho: e.brilho === undefined ? 1 : e.brilho, semAura: true, so }); g.restore();
     } });
     const zMax = Math.max(...def.partes.map((q) => q.z));
-    def.partes.push(peca('espada_cabo', mao.z - 0.004, 'cabo'), peca('espada_lamina', zMax + 1, 'lamina'));
+    // a mão aberta da luva vira só o punho da luva (os dedos abertos não aparecem mais por baixo do punho fechado)
+    const luva = LUVA_DAVI(), ouro = Estilo.tom('ouroBordado');
+    mao.desenhar = (pc) => { pc.peca(new Path2D('M -0.12 -0.04 h 0.24 v 0.2 h -0.24 Z'), luva, { sombra: 0.05 }); pc.peca(new Path2D('M -0.135 -0.07 h 0.27 v 0.1 h -0.27 Z'), ouro, { sombra: 0.05 }); };
+    // mão atrás do tronco (de costas / de lado, braço do fundo): a espada também fica atrás do corpo
+    const tronco = def.partes.find((q) => q.nome === 'tronco'), atras = tronco && mao.z < tronco.z, zL = atras ? mao.z + 0.002 : zMax + 1;
+    const punho = { nome: 'espada_punho', pai: 'mao_d', pivo: [0, 0.17], z: atras ? mao.z + 0.003 : zMax + 2, desenhar: (pc) => {
+      if (pc.modo === 'contorno') return; const g = pc.ctx, m = g.getTransform(), esc = Math.hypot(m.c, m.d), e = window.ESPADA_MAO || {}, a = e.ang || 0, S = T0 * esc, dd = 0.02 * S;
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); punhoArma(g, m.e + dd * Math.sin(a), m.f - dd * Math.cos(a), esc, a, luva, { lado: Math.sign(m.a * m.d - m.b * m.c) || 1 }); g.restore();
+    } };
+    def.partes.push(peca('espada_cabo', mao.z - 0.004, 'cabo'), peca('espada_lamina', zL, 'lamina'), punho);
     return def;
   };
   // cartaz de recompensa (papel velho, retrato do Davi)
@@ -1040,10 +1049,34 @@
   const ESCURO = { escuro: 1, apagadas: 1, publico: 0.2 };
   const LUZ_ROXA = { lado: -1, forca: 0.8, cor: 'rgb(190,140,255)', sombra: 1 }, LUZ_RUBRA8 = { lado: 1, forca: 0.7, cor: 'rgb(255,120,100)', sombra: 1 };
   const SOMBRA = 'rgba(6,4,14,0.55)';                              // tom de silhueta para quem está no escuro
+  // PUNHO FECHADO segurando a arma: desenhado POR CIMA do cabo, alinhado com ele (o cabo some dentro da mão,
+  // só a guarda e o pomo aparecem). (x, y) = meio do cabo na tela; esc = px por unidade da mão; ang = ângulo da arma.
+  // o: { escuro (0..1, mão no escuro), lado (1/-1: lado do polegar), borda }
+  function punhoArma(ctx, x, y, esc, ang, tom, o = {}) {
+    const esc2 = (c, k) => { if (!k) return c; const n = parseInt(c.slice(1), 16), f = (v) => Math.round(v * (1 - 0.72 * k) + 40 * 0.72 * k * (v === (n & 255) ? 1.4 : 0.6)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+    const base = esc2(tom.base, o.escuro), sombra = esc2(tom.sombra, o.escuro), luz = esc2(tom.luz || tom.base, o.escuro), L = o.lado || 1;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(esc * L, esc); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const lw = 0.024, borda = o.borda || 'rgba(22,14,30,0.92)';
+    const corpo = new Path2D(); corpo.roundRect(-0.15, -0.15, 0.3, 0.31, 0.11);
+    ctx.fillStyle = base; ctx.fill(corpo);
+    ctx.save(); ctx.clip(corpo); const g = ctx.createLinearGradient(-0.15, 0, 0.15, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, sombra); ctx.fillStyle = g; ctx.globalAlpha = 0.85; ctx.fillRect(-0.15, -0.16, 0.31, 0.34); ctx.globalAlpha = 1;
+    ctx.fillStyle = luz; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.ellipse(-0.06, -0.02, 0.05, 0.11, 0, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = borda; ctx.lineWidth = lw; ctx.stroke(corpo);
+    // dedos enrolados no cabo (4 gomos) e os nós dos dedos na borda
+    ctx.strokeStyle = 'rgba(22,14,30,0.55)'; ctx.lineWidth = lw * 0.7;
+    for (const yy of [-0.075, 0.0, 0.075]) { ctx.beginPath(); ctx.moveTo(0.01, yy); ctx.quadraticCurveTo(0.09, yy + 0.012, 0.145, yy); ctx.stroke(); }
+    // polegar por cima, perto da guarda
+    const pol = new Path2D(); pol.roundRect(-0.16, -0.165, 0.2, 0.095, 0.047);
+    ctx.fillStyle = base; ctx.fill(pol); ctx.save(); ctx.clip(pol); ctx.fillStyle = sombra; ctx.globalAlpha = 0.5; ctx.fillRect(-0.16, -0.1, 0.2, 0.04); ctx.restore();
+    ctx.strokeStyle = borda; ctx.lineWidth = lw; ctx.stroke(pol);
+    ctx.restore();
+  }
+  const PELE_LIDER = () => Estilo.tom('pele2'), LUVA_DAVI = () => Estilo.tom('azulArdosia');
   // adaga na mão do líder (desenhada por cima do corpo): devolve a ponta e o centro, para luz e golpe
   function adagaMao(ctx, api, rig, ang, o = {}) {
     if (!rig || !rig.pontoMundo) return null; const m = rig.pontoMundo('mao_d', [0, 0.1]), s = rig.escalaPx * (o.tam || 2.1);
     Valdor.adagaEpica(ctx, m.x, m.y, s, api.t, ang, { pega: true, brilho: o.brilho === undefined ? 1 : o.brilho, halo: o.halo === undefined ? 0.6 : o.halo });
+    punhoArma(ctx, m.x, m.y, rig.escalaPx, ang, PELE_LIDER(), { escuro: o.escuro ? 0.75 : 0 });
     return { mao: [m.x, m.y], ponta: [m.x + Math.sin(ang) * s * 0.75, m.y - Math.cos(ang) * s * 0.75], meio: [m.x + Math.sin(ang) * s * 0.4, m.y - Math.cos(ang) * s * 0.4], s };
   }
   // Lâmina Rubra do Davi: ponto da mão e da ponta (a lâmina em si é desenhada pelo rig, via window.ESPADA_MAO)
@@ -1145,7 +1178,7 @@
         const z = 1 + 0.08 * api.fase(0, 2.25);
         zoomEm(ctx, 540, 900, z, () => {
           const rl = close(api, LIDER8({ braco_d: 60, antebraco_d: -110, mao_d: -10, braco_e: -20, antebraco_e: 30, cabeca: 4 }, 'raiva', { semGesto: true }), 520, 640, 300, { luz: LUZ_ROXA });
-          if (rl && rl.pontoMundo) { const m = rl.pontoMundo('mao_d', [0, 0.1]); MagiaFx.aura(ctx, m.x, m.y - 80, 560, api.t, '160,90,255', 1, { larg: 0.3, alt: 1.0 }); Valdor.adagaEpica(ctx, m.x, m.y, 640, api.t, Math.sin(api.t * 0.9) * 0.04, { pega: true, brilho: 0.8 + 0.3 * Math.sin(api.t * 6), halo: 1 }); MagiaFx.faiscas(ctx, m.x, m.y - 330, 260, api.t, '190,140,255', 1, { n: 18, ciclo: 1.4, abre: 6.28, sobe: 0 }); }
+          if (rl && rl.pontoMundo) { const m = rl.pontoMundo('mao_d', [0, 0.1]); MagiaFx.aura(ctx, m.x, m.y - 80, 560, api.t, '160,90,255', 1, { larg: 0.3, alt: 1.0 }); Valdor.adagaEpica(ctx, m.x, m.y, 640, api.t, Math.sin(api.t * 0.9) * 0.04, { pega: true, brilho: 0.8 + 0.3 * Math.sin(api.t * 6), halo: 1 }); punhoArma(ctx, m.x, m.y, rl.escalaPx, Math.sin(api.t * 0.9) * 0.04, PELE_LIDER()); MagiaFx.faiscas(ctx, m.x, m.y - 330, 260, api.t, '190,140,255', 1, { n: 18, ciclo: 1.4, abre: 6.28, sobe: 0 }); }
         });
         MagiaFx.particulas(ctx, 0, 300, W, 1400, api.t, '170,110,255', 0.8, 36);
         const k = api.fase(0.4, 0.8, 'volta'); api.rosto(540, 1500, 120); visor(ctx, 540, 1500, 900, 190, '#B07CFF', k);
@@ -1212,9 +1245,9 @@
     // 5) no escuro: o Davi só enxerga o que a Lâmina Rubra ilumina — "Cadê ele?!"
     cade(ctx, u, d, api) {
       const cam = camFos(api, { x: 0.3, y: 1.3, z: 12.6, yaw: 0, cy: 900, f: 1000, mov: false }); fosFundo(ctx, api, cam, { desfoque: 12, publico: 0, cena: ESCURO });
-      const olha = Math.sin(u * 2.6) * 0.012, ang = -0.35 + 0.25 * Math.sin(u * 2.6);
+      const olha = Math.sin(u * 2.6) * 0.012, ang = -0.32 + 0.1 * Math.sin(u * 2.6);
       espada(api, ang, 1.4);
-      const rd = close(api, DAVI8({ braco_d: 30, antebraco_d: -70, braco_e: -40, antebraco_e: 30, cabeca: -4 + 6 * Math.sin(u * 2.6) }, exprTempo(u, [[0, expr('medo', { olhar: [olha, 0] })], [1.0, expr('preocupado', { olhar: [-olha, 0] })]]), { fala: true }), 540, 820, 330, { luz: LUZ_RUBRA8 });
+      const rd = close(api, DAVI8({ braco_d: 30, antebraco_d: -112, braco_e: -40, antebraco_e: 30, cabeca: -4 + 6 * Math.sin(u * 2.6) }, exprTempo(u, [[0, expr('medo', { olhar: [olha, 0] })], [1.0, expr('preocupado', { olhar: [-olha, 0] })]]), { fala: true }), 540, 820, 330, { luz: LUZ_RUBRA8 });
       const lam = laminaDavi(rd, ang), c = rd && rd.pontoMundo ? rd.pontoMundo('cabeca', [0, -0.4]) : { x: 540, y: 700 };
       RefFx.escuro(ctx, 1, [...(lam ? [{ x: lam.meio[0], y: lam.meio[1], r: 620, a: 0.95, cor: '255,80,60' }] : []), { x: c.x, y: c.y, r: 420, a: 0.72 }]);
       brilhoLamina(ctx, api, lam, 1); suor(ctx, rd, api.t, 0.8);
@@ -1225,13 +1258,13 @@
     aqui(ctx, u, d, api) {
       const cam = camFos(api, { x: 0.3, y: 1.3, z: 12.6, yaw: 0, cy: 900, f: 1000, mov: false }); fosFundo(ctx, api, cam, { desfoque: 12, publico: 0, cena: ESCURO });
       const T = 1.05, golpe = cl((u - 0.55) / 0.8), leva = api.fase(T, T + 0.15) * (1 - api.fase(T + 0.6, T + 1.2));
-      espada(api, -0.3, 1.2);
+      espada(api, -0.32, 1.2);
       // o líder atrás, à esquerda (mais longe = menor), só o brilho da adaga mostra o rosto
       const rl = close(api, LIDER8(u < 0.55 ? { braco_d: 40, antebraco_d: -70, braco_e: -20, antebraco_e: 30, cabeca: 6 } : LIDER_GOLPE(golpe), exprTempo(u, [[0, expr('rindo', { olhar: [0.01, 0] })], [0.6, 'raiva']]), { fala: true, semGesto: true }), mix(300, 420, api.fase(0.5, T)), 640, 230, { luz: LUZ_ROXA });
-      const rd = close(api, DAVI8({ braco_d: 30 + 40 * leva, antebraco_d: -70, braco_e: -40 - 30 * leva, antebraco_e: 30, tronco: 10 * leva, cabeca: -4 + 12 * leva, _desloca: [0.15 * leva, 0] }, u < T ? expr('medo', { olhar: [-0.012, 0] }) : 'medo'), 700, 900, 320, { luz: LUZ_RUBRA8 });
-      const lam = laminaDavi(rd, -0.3), angA = u < 0.55 ? 0.25 : mix(-0.2, 2.6, cl((golpe - 0.4) / 0.25)), a = rl && rl.pontoMundo ? rl.pontoMundo('mao_d', [0, 0.1]) : null;
+      const rd = close(api, DAVI8({ braco_d: 30 + 25 * leva, antebraco_d: -112 + 30 * leva, braco_e: -40 - 30 * leva, antebraco_e: 30, tronco: 10 * leva, cabeca: -4 + 12 * leva, _desloca: [0.15 * leva, 0] }, u < T ? expr('medo', { olhar: [-0.012, 0] }) : 'medo'), 700, 900, 320, { luz: LUZ_RUBRA8 });
+      const lam = laminaDavi(rd, -0.32), angA = u < 0.55 ? 0.25 : mix(-0.2, 2.6, cl((golpe - 0.4) / 0.25)), a = rl && rl.pontoMundo ? rl.pontoMundo('mao_d', [0, 0.1]) : null;
       RefFx.escuro(ctx, 1, [...(a ? [{ x: a.x, y: a.y - 80, r: 330, a: 0.85, cor: '160,100,255' }] : []), ...(lam ? [{ x: lam.meio[0], y: lam.meio[1], r: 520, a: 0.9, cor: '255,80,60' }] : [])]);
-      brilhoLamina(ctx, api, lam, 1); const ad = adagaMao(ctx, api, rl, angA, { tam: 2.2, halo: 0.5 });
+      brilhoLamina(ctx, api, lam, 1); const ad = adagaMao(ctx, api, rl, angA, { tam: 2.2, halo: 0.5, escuro: true });
       // rastro roxo do corte
       const H = window.__h8a || (window.__h8a = { p: [] }); if (ad && golpe > 0.4 && golpe < 0.75) { H.p.push(ad.ponta); if (H.p.length > 8) H.p.shift(); rastroCor(ctx, H.p, '170,110,255', 70); } else if (golpe <= 0.4 || golpe >= 0.85) H.p = [];
       const c = rd && rd.pontoMundo ? rd.pontoMundo('tronco', [0, 0.4]) : { x: 700, y: 1100 };
@@ -1291,10 +1324,10 @@
     // 11) "Esquerda!": o Davi vira e bloqueia no escuro — o choque das lâminas ilumina os dois por um instante
     esquerda(ctx, u, d, api) {
       const cam = camFos(api, { x: -0.2, y: 1.5, z: 9.7, yaw: 0.02, cy: 920, f: 1250, mov: false });
-      const T = 0.75, vira = api.fase(0.3, T, 'entra'), ang = mix(-0.4, -1.5, vira), kc = (u - T) / 0.55, luz = kc > 0 && kc < 1 ? 1 - kc : 0;
+      const T = 0.75, vira = api.fase(0.3, T, 'entra'), ang = mix(-0.4, -1.0, vira), kc = (u - T) / 0.55, luz = kc > 0 && kc < 1 ? 1 - kc : 0;
       espada(api, ang, 1.3);
       const lx = mix(-2.4, -1.05, api.fase(0.35, T)), H = window.__h8e || (window.__h8e = []); let rd, rl;
-      const ents = [{ f: () => (rd = api.personagem3d(cam, DAVI8({ braco_d: mix(30, 95, vira), antebraco_d: mix(-60, -30, vira), braco_e: -40, antebraco_e: 30, cabeca: -4 }, vira > 0.5 ? 'determinado' : 'medo'), DV[0], DV[1], 1.76, { olhaPara: [-3, DV[1]], luz: LUZ_FOGO })), cor: SOMBRA },
+      const ents = [{ f: () => (rd = api.personagem3d(cam, DAVI8({ braco_d: mix(30, 70, vira), antebraco_d: mix(-60, -70, vira), braco_e: -40, antebraco_e: 30, cabeca: -4 }, vira > 0.5 ? 'determinado' : 'medo'), DV[0], DV[1], 1.76, { olhaPara: [-3, DV[1]], luz: LUZ_FOGO })), cor: SOMBRA },
         { f: () => (rl = api.personagem3d(cam, LIDER8(LIDER_GOLPE(cl((u - 0.2) / 0.9)), 'raiva', { semGesto: true }), lx, 11.9, 1.82, { olhaPara: DV, luz: LUZ_FOGO })), cor: SOMBRA }];
       // fantasmas do avanço do líder (técnica da referência)
       if (u > 0.4 && u < T + 0.05) for (let j = 1; j <= 3; j++) { const kj = cl((u - j * 0.05 - 0.35) / (T - 0.35)), xj = mix(-2.4, -1.05, kj * kj * (3 - 2 * kj)); ents.push({ f: () => api.personagem3d(cam, LIDER8(LIDER_GOLPE(cl((u - j * 0.05 - 0.2) / 0.9)), 'raiva', { semGesto: true }), xj, 11.9, 1.82, { olhaPara: DV, luz: LUZ_FOGO }), cor: 'rgba(150,100,255,0.6)', alfa: 0.35 - j * 0.08 }); }
@@ -1302,7 +1335,7 @@
         const lam = laminaDavi(rd, ang);
         const lq = rl && rl.pontoMundo ? rl.pontoMundo('cabeca', [0, 0]) : null;
         RefFx.escuro(ctx, 1, [...(lam ? [{ x: lam.meio[0], y: lam.meio[1], r: 380 + 700 * luz, a: 0.85, cor: '255,80,60' }] : []), ...(lq ? [{ x: lq.x, y: lq.y + 120, r: 300 + 300 * luz, a: 0.35 + 0.5 * luz, cor: '160,100,255' }] : [])], { max: 0.86 });
-        brilhoLamina(ctx, api, lam, 1); const ad = adagaMao(ctx, api, rl, mix(0.2, -1.6, api.fase(0.4, T)), { halo: 0.3 });
+        brilhoLamina(ctx, api, lam, 1); const ad = adagaMao(ctx, api, rl, mix(0.2, -1.6, api.fase(0.4, T)), { halo: 0.3, escuro: true });
         if (lam) choque(ctx, lam.meio[0] - 30, lam.meio[1], kc);
       } });
       if (luz > 0.6) api.tremor(10 * luz);
@@ -1324,7 +1357,7 @@
         const lq = rl && rl.pontoMundo ? rl.pontoMundo('tronco', [0, 0]) : null;
         RefFx.escuro(ctx, 1, [...(lam ? [{ x: lam.meio[0], y: lam.meio[1], r: 420 + 700 * luz, a: 0.85, cor: '255,80,60' }] : []), ...(lq ? [{ x: lq.x, y: lq.y, r: 320 + 300 * luz, a: 0.35 + 0.5 * luz, cor: '160,100,255' }] : [])], { max: 0.86 });
         if (lam && gira > 0.05 && gira < 1) { H.p.push(lam.ponta); if (H.p.length > 9) H.p.shift(); rastroCor(ctx, H.p, '255,80,60', 80); } else if (gira <= 0.05 || u > T + 0.2) H.p = [];
-        brilhoLamina(ctx, api, lam, 1); adagaMao(ctx, api, rl, salto > 0 ? -0.6 : 0.3, { halo: 0.3 });
+        brilhoLamina(ctx, api, lam, 1); adagaMao(ctx, api, rl, salto > 0 ? -0.6 : 0.3, { halo: 0.3, escuro: true });
         if (lam) choque(ctx, lam.ponta[0], lam.ponta[1], kc);
       } });
       if (luz > 0.6) api.tremor(12 * luz);
@@ -1337,7 +1370,7 @@
         const rl = close(api, LIDER8({ braco_d: 70, antebraco_d: -125, mao_d: -20, braco_e: -20, antebraco_e: 30, cabeca: 3 }, exprTempo(u, [[0, 'raiva'], [1.4, expr('rindo', { olhar: [0, 0.004] })]]), { fala: true, semGesto: true }), 540, 720, 300, { luz: LUZ_ROXA });
         const m = rl && rl.pontoMundo ? rl.pontoMundo('mao_d', [0, 0.1]) : { x: 540, y: 1100 };
         RefFx.escuro(ctx, 1, [{ x: m.x, y: m.y - 220, r: 620, a: 0.9, cor: '160,100,255' }]);
-        Valdor.adagaEpica(ctx, m.x, m.y, 560, api.t, -0.15 + Math.sin(api.t * 1.3) * 0.04, { pega: true, brilho: 1.1, halo: 0.7 });
+        Valdor.adagaEpica(ctx, m.x, m.y, 560, api.t, -0.15 + Math.sin(api.t * 1.3) * 0.04, { pega: true, brilho: 1.1, halo: 0.7 }); punhoArma(ctx, m.x, m.y, rl.escalaPx, -0.15 + Math.sin(api.t * 1.3) * 0.04, PELE_LIDER());
       }
       camFx(ctx, api, { zoom: 1 + 0.07 * api.fase(0, d), cy: 800 });
       MagiaFx.particulas(ctx, 0, 400, W, 1200, api.t, '170,110,255', 0.6, 26);
@@ -1349,10 +1382,10 @@
       // a fera ao fundo (pequena, silhueta) — só os olhos aparecem
       const rfera = api.personagem(fera(firme(MOV().respira(api.t, 'frente'))), 820, 1020, 760, { semRosto: true });
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(3,2,8,0.92)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-      espada(api, -0.25, 1.2);
+      espada(api, -0.3, 1.2);
       {
-        const rd = close(api, DAVI8({ braco_d: 30, antebraco_d: -80, braco_e: -40, antebraco_e: 30, cabeca: 2 }, expr('determinado', { palpebra: 1 }), { fala: true }), 460, 860, 330, { luz: LUZ_RUBRA8 });
-        const lam = laminaDavi(rd, -0.25), c = rd && rd.pontoMundo ? rd.pontoMundo('cabeca', [0, -0.4]) : { x: 460, y: 700 };
+        const rd = close(api, DAVI8({ braco_d: 30, antebraco_d: -112, braco_e: -40, antebraco_e: 30, cabeca: 2 }, expr('determinado', { palpebra: 1 }), { fala: true }), 460, 860, 330, { luz: LUZ_RUBRA8 });
+        const lam = laminaDavi(rd, -0.3), c = rd && rd.pontoMundo ? rd.pontoMundo('cabeca', [0, -0.4]) : { x: 460, y: 700 };
         RefFx.escuro(ctx, 1, [...(lam ? [{ x: lam.meio[0], y: lam.meio[1], r: 560, a: 0.9, cor: '255,80,60' }] : []), { x: c.x, y: c.y, r: 300, a: 0.5 }]);
         brilhoLamina(ctx, api, lam, 1);
       }
@@ -1377,7 +1410,7 @@
         const lam = laminaDavi(rd, ang);
         const lq = rl && rl.pontoMundo ? rl.pontoMundo('tronco', [0, 0]) : null;
         RefFx.escuro(ctx, 1, [...(lam ? [{ x: lam.meio[0], y: lam.meio[1], r: 420 + 600 * luz, a: 0.85, cor: '255,80,60' }] : []), ...(lq ? [{ x: lq.x, y: lq.y, r: 340, a: 0.45 + 0.4 * luz, cor: '160,100,255' }] : [])], { max: 0.84 });
-        brilhoLamina(ctx, api, lam, 1); adagaMao(ctx, api, rl, mix(0.3, -1.4, cl(v * 1.5)), { halo: 0.3 }); olhosFera(ctx, rf, 26, 1, api.t);
+        brilhoLamina(ctx, api, lam, 1); adagaMao(ctx, api, rl, mix(0.3, -1.4, cl(v * 1.5)), { halo: 0.3, escuro: true }); olhosFera(ctx, rf, 26, 1, api.t);
         if (lam) choque(ctx, lam.ponta[0], lam.ponta[1], kc);
         RefFx.linhas(ctx, W / 2, H * 0.5, 0.12, { n: 40, cor: '255,255,255', buraco: 520, seed: i * 9 });
       } });
@@ -1405,7 +1438,7 @@
         const fc = rf && rf.pontoMundo ? rf.pontoMundo('tronco', [0, 0]) : null; if (fc) luzes.push({ x: fc.x, y: fc.y, r: 520, a: 0.55, cor: '255,190,110' });
         RefFx.escuro(ctx, 1, luzes, { max: 0.8 });
         // a adaga volta a ser desenhada por cima do escuro
-        if (u < T) adagaMao(ctx, api, rl, 0.4, { halo: 0.5 }); else adagaVoando(ctx, api, cam, kv, {});
+        if (u < T) adagaMao(ctx, api, rl, 0.4, { halo: 0.5, escuro: true }); else adagaVoando(ctx, api, cam, kv, {});
         brilhoLamina(ctx, api, lam, 1); olhosFera(ctx, rf, 30, 1, api.t);
         if (rf && rf.pontoMundo && r.fx && r.fx.rastro && r.fx.rastro.length) { const pt = rf.pontoMundo('mao_d', [0, 0.75]); H8.p.push([pt.x, pt.y]); if (H8.p.length > 8) H8.p.shift(); FeraFx.rastro(ctx, H8.p); } else H8.p = [];
         if (pula > 0.2 && pula < 1 && rf && rf.pontoMundo) { const c = rf.pontoMundo('tronco', [0, 0]); RefFx.linhas(ctx, c.x, c.y, 0.35, { n: 40, cor: '255,200,120', buraco: 380, seed: 4 }); }

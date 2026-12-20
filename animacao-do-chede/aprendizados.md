@@ -4,6 +4,14 @@
 - Sempre mandar o ROTEIRO (falas + cenas) para o autor aprovar ANTES de gerar qualquer voz no ElevenLabs.
   Gerar voz sem aprovação gasta crédito à toa (pedido do autor na Parte 8).
 
+## REGRA DO AUTOR: arma DENTRO da mão
+- A arma nunca pode ficar por cima da mão: o cabo some dentro do punho fechado (dedos e polegar por cima do cabo),
+  só a guarda e o pomo aparecem. Em ep08.js: `punhoArma(...)` (punho alinhado ao cabo, desenhado por último) — a
+  peça `espada_punho` do Davi e a chamada dentro de `adagaMao` do líder. Mão aberta embaixo de arma é proibido.
+- Em close, a mão que segura a arma precisa aparecer no quadro (guarda na frente do peito: braco_d 30,
+  antebraco_d −112, ângulo da espada ≈ −0,3). Espada saindo de baixo do quadro sem mão = movimento estranho.
+- Mão atrás do tronco (de lado/de costas) → a lâmina também vai atrás do corpo.
+
 ## Vídeo de teste (previas/teste.mp4)
 - Canvas 2D + Chromium headless (Playwright) + ffmpeg funciona bem: 150 quadros 1080x1920 renderizados em ~10 s, numa aba só.
 - Levar os quadros como PNG (`canvas.toDataURL`) direto para o `ffmpeg -f image2pipe` pelo stdin, sem gravar arquivos intermediários.
