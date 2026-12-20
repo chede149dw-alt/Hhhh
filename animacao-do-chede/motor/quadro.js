@@ -23,7 +23,7 @@ const scripts = ['motor/cena.js', 'motor/cena3d.js', 'motor/cinema.js', 'motor/p
   page.on('pageerror', (e) => { console.error('Erro na página:', e.message); process.exitCode = 1; });
   await page.goto('file://' + path.join(__dirname, 'palco.html'));
   for (const s of scripts) await page.addScriptTag({ path: s });
-  await page.evaluate(async (tl) => { await document.fonts.load('900 98px Inter'); Episodio.iniciar(tl); }, TL);
+  await page.evaluate(async (tl) => { await document.fonts.load('900 98px Inter'); await document.fonts.load('100px Anton').catch(() => {}); Episodio.iniciar(tl); }, TL);
   const q = Math.floor(dur * +opt('momento', 0.5) * 30);
   const b64 = await page.evaluate((q) => { Episodio.quadro(q); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, q);
   fs.mkdirSync(path.dirname(path.resolve(saida)), { recursive: true });

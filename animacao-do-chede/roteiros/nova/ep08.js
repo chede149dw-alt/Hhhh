@@ -1535,4 +1535,54 @@
     } });
     if (!o.semRelogio) relogio8(ctx, api, id, u);
   }
+
+  // ===== CAPA DO POST (feed / Reels): close grande + faixa de pincel preta com o título (modelo pedido pelo autor) =====
+  // Tudo que importa fica no meio 3:4 (y 240–1680), que é o recorte da grade do perfil.
+  function faixaPincel(ctx, cx, cy, w, h, rot, seed, cor = '#0A090D') {
+    let r = seed; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+    const borda = (y0, sinal) => { const pts = []; const n = 46; for (let i = 0; i <= n; i++) { const f = i / n, x = -w / 2 + f * w, afina = Math.pow(Math.sin(Math.PI * f), 0.18); pts.push([x, sinal * (h / 2) * afina + (rnd() - 0.5) * h * 0.05]); } return pts; };
+    const cima = borda(0, -1), baixo = borda(0, 1).reverse();
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(...cima[0]); for (const q of cima) ctx.lineTo(...q); for (const q of baixo) ctx.lineTo(...q); ctx.closePath(); ctx.fill();
+    // fiapos do pincel nas pontas (cerdas)
+    ctx.strokeStyle = cor; ctx.lineCap = 'round';
+    for (let i = 0; i < 16; i++) { const y = (rnd() - 0.5) * h * 0.7, lado = rnd() < 0.55 ? 1 : -1, x0 = lado * w * 0.44, x1 = lado * (w * 0.5 + rnd() * w * 0.06); ctx.lineWidth = 3 + rnd() * h * 0.05; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y + (rnd() - 0.5) * 10); ctx.stroke(); }
+    // respingos
+    ctx.fillStyle = cor; for (let i = 0; i < 10; i++) { const x = (rnd() - 0.5) * w * 1.05, y = (rnd() < 0.5 ? -1 : 1) * h * (0.55 + rnd() * 0.25); ctx.beginPath(); ctx.arc(x, y, 2 + rnd() * 7, 0, TAU); ctx.fill(); }
+    // textura seca do pincel
+    ctx.globalCompositeOperation = 'source-atop'; ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    for (let i = 0; i < 26; i++) { const y = (rnd() - 0.5) * h * 0.9; ctx.lineWidth = 1 + rnd() * 3; ctx.beginPath(); ctx.moveTo(-w * 0.45, y); ctx.lineTo(w * 0.45, y + (rnd() - 0.5) * 6); ctx.stroke(); }
+    ctx.restore();
+  }
+  function tituloPincel(ctx, txt, cx, cy, tam, rot, cor = '#FFFFFF', o = {}) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.transform(1, 0, -0.16, 1, 0, 0);
+    ctx.font = `${tam}px Anton, Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (o.espaco) ctx.letterSpacing = o.espaco + 'px';
+    ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.lineWidth = tam * 0.06; ctx.strokeText(txt, 0, 0);
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowOffsetY = tam * 0.04; ctx.shadowBlur = tam * 0.05;
+    ctx.fillStyle = cor; ctx.fillText(txt, 0, 0); ctx.restore();
+  }
+  window.PLANOS.capaPost = function (ctx, u, d, api) {
+    // fundo: arena do Fosso desfocada, fogo quente embaixo e roxo do eclipse em cima
+    const cam = camFos(api, { x: 0.3, y: 1.6, z: 12.0, yaw: 0, cy: 860, f: 900, mov: false });
+    fosFundo(ctx, api, cam, { desfoque: 16, publico: 1 });
+    ctx.save(); const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(40,10,70,0.75)'); gr.addColorStop(0.5, 'rgba(20,6,30,0.25)'); gr.addColorStop(1, 'rgba(10,4,12,0.55)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.restore();
+    // a fera no escuro atrás: só os olhos acesos
+    ctx.save(); ctx.globalAlpha = 0.9; Noite.olhos(ctx, [[790, 430], [870, 436]], 34, 1, 0.3); ctx.restore();
+    // a Adaga Eclipse do líder entrando pela direita, apontada pro Davi
+    Valdor.brilhoRadial(ctx, 900, 1080, 520, '155,92,255', 0.8);
+    // o Davi em close, assustado, segurando a Lâmina Rubra
+    espada(api, -0.38, 1.4);
+    const rd = close(api, DAVI8({ braco_d: 30, antebraco_d: -112, braco_e: -40, antebraco_e: 30, cabeca: -6 }, expr('espanto', { olhar: [0.02, 0.004] })), 460, 780, 470, { luz: LUZ_RUBRA8 });
+    const lam = laminaDavi(rd, -0.38); brilhoLamina(ctx, api, lam, 1.2); suor(ctx, rd, 0.4, 1);
+    Valdor.adagaEpica(ctx, 930, 1130, 700, 0.6, -1.2, { brilho: 1.4, halo: 0.9 });
+    MagiaFx.faiscas(ctx, 690, 1000, 300, 0.6, '190,140,255', 1, { n: 22, ciclo: 1.4, abre: 6.28, sobe: 0 });
+    // contorno de luz roxa na borda direita do rosto (luz da adaga) e vinheta
+    ctx.save(); const v = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.25, W / 2, H * 0.48, H * 0.7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,2,8,0.7)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
+    // título: faixa de pincel preta com VALDOR e, embaixo, PARTE 8
+    faixaPincel(ctx, 540, 1370, 1000, 230, -0.06, 7);
+    tituloPincel(ctx, 'VALDOR', 545, 1372, 200, -0.06, '#FFFFFF', { espaco: 6 });
+    faixaPincel(ctx, 560, 1555, 560, 120, -0.06, 19);
+    tituloPincel(ctx, 'PARTE 8', 562, 1556, 104, -0.06, '#FFD23F', { espaco: 4 });
+  };
 })();

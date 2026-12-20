@@ -202,3 +202,9 @@
 - Referências ref-3d-03/04: cenário 3D com sol baixo e sombras longas, fundo bem desfocado (profundidade de campo),
   personagens 2D, rosto mudando no meio do plano (olho virando, boca abrindo), fumaça/poeira volumosa, chuva, raios,
   câmera baixa, closes e tomadas aéreas.
+
+## Capa do post (modelo pedido pelo autor, Parte 8)
+- Close grande do personagem + faixa de pincel preta com o título em letra grossa inclinada (fonte Anton, em `fontes/`,
+  licença OFL) — "VALDOR" em branco e, embaixo, "PARTE X" em amarelo. Plano `capaPost` no fim de ep08.js
+  (`faixaPincel`, `tituloPincel`). Render: `node motor/quadro.js roteiros/nova/ep08.json roteiros/nova/ep08.js capaPost saida.png`.
+- Tudo que importa no meio 3:4 (y 240–1680), que é o recorte da grade do perfil.
