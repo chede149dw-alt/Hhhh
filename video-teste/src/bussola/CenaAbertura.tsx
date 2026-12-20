@@ -115,7 +115,7 @@ function guardiao(f: number): { expr: Expr; pose: Pose } {
 }
 
 // ---------------- câmera ----------------
-type Cam = { pos: V3; look: V3; fov: number; roll: number; foco: THREE.Vector3 | null; bokeh: number };
+type Cam = { pos: V3; look: V3; fov: number; roll: number; foco: THREE.Vector3 | null; bokeh: number; yaw?: number };
 
 function shake(f: number, f0: number, amp: number, dur = 7): V3 {
   const t = f - f0;
@@ -128,12 +128,15 @@ function camera(f: number, refs: { bussola: THREE.Vector3; cabecaTeo: THREE.Vect
   const { i, t } = planoDe(f);
   switch (i) {
     case 0: {
-      const k = smoother(0, 1, t);
-      const ang = lerp(-2.25, -1.72, k);
-      const rad = lerp(34, 8.5, k);
-      const pos: V3 = [Math.cos(ang) * rad, lerp(24, 4.2, k), TEO_PIER[2] + Math.sin(ang) * rad];
-      const look = mix3([0, 0, 22], [0, 2.0, TEO_PIER[2]], smoother(0, 1, Math.min(1, t * 1.1)));
-      return { pos, look, fov: lerp(50, 36, k), roll: lerp(-0.12, 0.03, k), foco: k > 0.7 ? new THREE.Vector3(0, 2, TEO_PIER[2]) : null, bokeh: 2.5 * smooth(0.7, 1, k) };
+      // mergulho em espiral: rápido no começo (desacelera), depois quase parado no Téo
+      const u = clamp(f / 48);
+      const k = 1 - Math.pow(1 - u, 3) * 0.86 - 0.14 * (1 - u); // easeOutCubic
+      const k2 = smoother(48, 75, f);
+      const ang = lerp(-3.4, -1.82, k) + 0.1 * k2;
+      const rad = lerp(46, 10, k) - 1.5 * k2;
+      const pos: V3 = [Math.cos(ang) * rad, lerp(30, 4.6, k) - 0.4 * k2, TEO_PIER[2] + Math.sin(ang) * rad];
+      const look = mix3([0, 0, 20], [0, 2.0, TEO_PIER[2]], smoother(0, 1, Math.min(1, u * 1.15)));
+      return { pos, look, fov: lerp(58, 36, k), roll: lerp(-0.28, 0.03, k), foco: k > 0.7 ? new THREE.Vector3(0, 2, TEO_PIER[2]) : null, bokeh: 2.5 * smooth(0.7, 1, k) };
     }
     case 1: {
       const tt = teo(f);
@@ -166,12 +169,14 @@ function camera(f: number, refs: { bussola: THREE.Vector3; cabecaTeo: THREE.Vect
       const b = refs.bussola;
       const k = smoother(0, 1, t);
       const d = lerp(0.5, 0.41, k);
-      return { pos: [b.x + 0.01, b.y + 0.15 * d, b.z - d], look: [b.x, b.y + 0.012, b.z], fov: 30, roll: 0.035, foco: b.clone(), bokeh: 6 };
+      const chicote = Math.pow(smooth(263, 270, f), 2) * 1.1; // giro rápido para a direita no fim
+      return { pos: [b.x + 0.01, b.y + 0.15 * d, b.z - d], look: [b.x, b.y + 0.012, b.z], fov: 30, roll: 0.035, foco: b.clone(), bokeh: 6, yaw: -chicote };
     }
     default: {
       const g = refs.cabecaGuard;
       const k = smoother(0, 1, t);
-      return { pos: [g.x - 0.25, g.y - 0.15, g.z - lerp(2.1, 1.85, k)], look: [g.x, g.y - 0.1, g.z], fov: 32, roll: 0.03, foco: g.clone(), bokeh: 5 };
+      const chicote = Math.pow(1 - smooth(270, 277, f), 2) * 1.1; // chega do giro vindo da esquerda
+      return { pos: [g.x - 0.25, g.y - 0.15, g.z - lerp(2.1, 1.85, k)], look: [g.x, g.y - 0.1, g.z], fov: 32, roll: 0.03, foco: g.clone(), bokeh: 5, yaw: chicote };
     }
   }
 }
@@ -191,19 +196,35 @@ const Diretor: React.FC<{
     const dof = new DepthOfFieldEffect(cam, { worldFocusDistance: 10, worldFocusRange: 2, bokehScale: 0, resolutionScale: 0.6 });
     const bloom = new BloomEffect({ luminanceThreshold: 0.74, luminanceSmoothing: 0.3, intensity: 0.95, radius: 0.7, mipmapBlur: true });
     composer.addPass(new EffectPass(cam, dof));
-    composer.addPass(
-      new EffectPass(
-        cam,
-        bloom,
-        new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
-        new HueSaturationEffect({ saturation: 0.03 }),
-        new BrightnessContrastEffect({ contrast: 0.06, brightness: 0.01 }),
-        new VignetteEffect({ darkness: 0.38, offset: 0.32 })
-      )
+    const final = new EffectPass(
+      cam,
+      bloom,
+      new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
+      new HueSaturationEffect({ saturation: 0.03 }),
+      new BrightnessContrastEffect({ contrast: 0.06, brightness: 0.01 }),
+      new VignetteEffect({ darkness: 0.38, offset: 0.32 })
     );
-    return { composer, dof };
+    composer.addPass(final);
+    // acumulação para borrão de movimento da câmera (média de sub-quadros)
+    const acc = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
+    const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const quadMat = new THREE.ShaderMaterial({
+      uniforms: { tex: { value: null }, opacity: { value: 1 } },
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+      fragmentShader: "uniform sampler2D tex; uniform float opacity; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tex, vUv).rgb, opacity);\n#include <colorspace_fragment>\n}",
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), quadMat);
+    const quadScene = new THREE.Scene();
+    quadScene.add(quad);
+    return { composer, dof, final, acc, quadCam, quadMat, quadScene };
   }, [gl, scene, cam]);
-  useEffect(() => fx.composer.setSize(size.width, size.height), [fx, size]);
+  useEffect(() => {
+    fx.composer.setSize(size.width, size.height);
+    fx.acc.setSize(size.width * gl.getPixelRatio(), size.height * gl.getPixelRatio());
+  }, [fx, size, gl]);
 
   useFrame(() => {
     scene.updateMatrixWorld(true);
@@ -226,20 +247,59 @@ const Diretor: React.FC<{
       cabecaTeo: v(cabecaTeoRef, [0, 0.72, 0]),
       cabecaGuard: v(cabecaGuardRef, [0, 0.62, 0]),
     };
-    const c = camera(frame, refs);
     const pc = cam as THREE.PerspectiveCamera;
-    pc.position.set(...c.pos);
-    pc.up.set(0, 1, 0);
-    pc.lookAt(new THREE.Vector3(...c.look));
-    pc.rotateZ(c.roll);
-    pc.fov = c.fov;
-    pc.near = 0.05;
-    pc.far = 1200;
-    pc.updateProjectionMatrix();
-    pc.updateMatrixWorld(true);
-    fx.dof.target = c.foco;
-    fx.dof.bokehScale = c.bokeh * (size.height / 1920);
-    fx.composer.render();
+    const aplicar = (c: Cam) => {
+      pc.position.set(...c.pos);
+      pc.up.set(0, 1, 0);
+      pc.lookAt(new THREE.Vector3(...c.look));
+      pc.rotateZ(c.roll);
+      if (c.yaw) pc.rotateY(c.yaw);
+      pc.fov = c.fov;
+      pc.near = 0.05;
+      pc.far = 1200;
+      pc.updateProjectionMatrix();
+      pc.updateMatrixWorld(true);
+      fx.dof.target = c.foco;
+      fx.dof.bokehScale = c.bokeh * (size.height / 1920);
+    };
+    // quanto a imagem se move neste quadro? (posição relativa à distância + giro do olhar)
+    const plano = planoDe(frame).i;
+    const SHUT = 0.75; // obturador em fração de quadro
+    const lo = planoDe(frame - SHUT / 2).i === plano ? -SHUT / 2 : 0;
+    const hi = planoDe(frame + SHUT / 2).i === plano ? SHUT / 2 : 0;
+    const ca = camera(frame + lo, refs),
+      cb = camera(frame + hi, refs);
+    const da = new THREE.Vector3(...ca.look).sub(new THREE.Vector3(...ca.pos));
+    const db = new THREE.Vector3(...cb.look).sub(new THREE.Vector3(...cb.pos));
+    const mov = da.angleTo(db) + Math.abs((ca.yaw ?? 0) - (cb.yaw ?? 0)) + new THREE.Vector3(...ca.pos).distanceTo(new THREE.Vector3(...cb.pos)) / Math.max(0.5, da.length()) + Math.abs(ca.roll - cb.roll);
+    const forca = (globalThis as { __mb?: number }).__mb;
+    const k = forca ?? (mov < 0.006 ? 1 : Math.min(16, Math.max(3, Math.round(mov * 230))));
+    if (k === 1) {
+      aplicar(camera(frame, refs));
+      fx.final.renderToScreen = true;
+      fx.composer.render();
+      return;
+    }
+    fx.final.renderToScreen = false;
+    const autoClear = gl.autoClear;
+    const W = fx.composer.inputBuffer.width,
+      H = fx.composer.inputBuffer.height;
+    if (fx.acc.width !== W || fx.acc.height !== H) fx.acc.setSize(W, H);
+    for (let i = 0; i < k; i++) {
+      aplicar(camera(frame + lo + ((hi - lo) * i) / (k - 1), refs));
+      fx.composer.render();
+      fx.quadMat.uniforms.tex.value = fx.composer.inputBuffer.texture;
+      fx.quadMat.uniforms.opacity.value = 1 / (i + 1);
+      gl.setRenderTarget(fx.acc);
+      gl.autoClear = false;
+      if (i === 0) gl.clear();
+      gl.render(fx.quadScene, fx.quadCam);
+      gl.autoClear = autoClear;
+    }
+    gl.setRenderTarget(null);
+    fx.quadMat.uniforms.tex.value = fx.acc.texture;
+    fx.quadMat.uniforms.opacity.value = 1;
+    gl.render(fx.quadScene, fx.quadCam);
   }, 1);
   return null;
 };

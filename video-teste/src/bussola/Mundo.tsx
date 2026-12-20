@@ -5,6 +5,8 @@ import { useThree } from "@react-three/fiber";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { cobbleTex, grassTex, plankTex, roofTex, stoneBlockTex, timberTex, waterNormalTex, dirtTex } from "./lib/tex";
+import { cabeloMultidao } from "./lib/cabelo";
+import { faceTex, Expr } from "./lib/rosto";
 import { rng } from "./lib/util";
 
 export const LAGO_R = 28;
@@ -488,18 +490,49 @@ export const PESSOAS: Pessoa[] = (() => {
   return out;
 })();
 
+const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+const ROSTOS_MULTIDAO: Expr[] = [
+  { olhos: "feliz", boca: "sorriso", sob: "normal" },
+  { olhos: "normal", boca: "aberta", sob: "alta" },
+  { olhos: "normal", boca: "sorriso", sob: "normal" },
+  { olhos: "bolinha", boca: "o", sob: "alta" },
+];
 const Multidao: React.FC<{ frame: number }> = ({ frame }) => {
   const parts = useMemo(() => {
     const g = (w: number, h: number, d: number) => new RoundedBoxGeometry(w, h, d, 2, 0.06);
     const m = () => new THREE.MeshStandardMaterial({ roughness: 0.8 });
+    const dict = (pairs: [string, THREE.InstancedMesh][]) => {
+      const o: Record<string, THREE.InstancedMesh> = {};
+      for (const [k, val] of pairs) o[k] = val;
+      return o;
+    };
     return {
       legs: new THREE.InstancedMesh(g(1.96, 2, 1), m(), PESSOAS.length),
       torso: new THREE.InstancedMesh(g(2, 2, 1), m(), PESSOAS.length),
       armL: new THREE.InstancedMesh(g(0.98, 2, 0.98), m(), PESSOAS.length),
       armR: new THREE.InstancedMesh(g(0.98, 2, 0.98), m(), PESSOAS.length),
       head: new THREE.InstancedMesh(g(1.25, 1.2, 1.25), m(), PESSOAS.length),
-      hair: new THREE.InstancedMesh(g(1.36, 0.45, 1.36), m(), PESSOAS.length),
-    };
+      ...dict(
+        [0, 1, 2].map((t): [string, THREE.InstancedMesh] => [
+          `hair${t}`,
+          new THREE.InstancedMesh(
+            cabeloMultidao(t, 30 + t),
+            new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide }),
+            PESSOAS.length
+          ),
+        ])
+      ),
+      ...dict(
+        ROSTOS_MULTIDAO.map((e, t): [string, THREE.InstancedMesh] => [
+          `face${t}`,
+          new THREE.InstancedMesh(
+            new THREE.PlaneGeometry(1.16, 1.12),
+            new THREE.MeshStandardMaterial({ map: faceTex(e), transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }),
+            PESSOAS.length
+          ),
+        ])
+      ),
+    } as Record<string, THREE.InstancedMesh>;
   }, []);
   const ref = useRef<THREE.Group>(null);
   useLayoutEffect(() => {
@@ -529,13 +562,23 @@ const Multidao: React.FC<{ frame: number }> = ({ frame }) => {
       put(parts.armL, -1.5, 3.9, 0, up ? -2.6 + wave * 0.4 : 0, 0.9);
       put(parts.armR, 1.5, 3.9, 0, i % 7 === 0 ? -2.8 - wave * 0.4 : 0, 0.9);
       put(parts.head, 0, 4.66, 0);
-      put(parts.hair, 0, 5.22, -0.03);
+      // cabelo: um dos três estilos (os outros ficam escondidos com escala zero)
+      const tipo = [0, 1, 0, 2, 1, 0][i % 6];
+      for (let t = 0; t < 3; t++) {
+        if (t === tipo) put(parts[`hair${t}`], 0, 4.66, 0);
+        else parts[`hair${t}`].setMatrixAt(i, ZERO);
+        parts[`hair${t}`].setColorAt(i, p.hair);
+      }
+      const rosto = (i * 7) % ROSTOS_MULTIDAO.length;
+      for (let t = 0; t < ROSTOS_MULTIDAO.length; t++) {
+        if (t === rosto) put(parts[`face${t}`], 0, 4.66, 0.628);
+        else parts[`face${t}`].setMatrixAt(i, ZERO);
+      }
       parts.legs.setColorAt(i, p.pants);
       parts.torso.setColorAt(i, p.shirt);
       parts.armL.setColorAt(i, p.shirt);
       parts.armR.setColorAt(i, p.shirt);
       parts.head.setColorAt(i, p.skin);
-      parts.hair.setColorAt(i, p.hair);
     });
     Object.values(parts).forEach((im) => {
       im.instanceMatrix.needsUpdate = true;

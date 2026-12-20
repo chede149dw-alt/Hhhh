@@ -242,7 +242,11 @@ def main():
     multidao(sfx, 0.0, s(111), 0.10)
     viva(sfx, s(PULO) - 0.1, 0.22)
     for c in CORTES:
-        whoosh(sfx, s(c), 0.36, 0.22)
+        if c != 270:
+            whoosh(sfx, s(c), 0.36, 0.22)
+    # mergulho aéreo em espiral logo no começo e chicote de câmera bússola -> Guardião
+    whoosh(sfx, 0.35, 0.9, 0.3)
+    whoosh(sfx, s(270), 0.5, 0.42)
     whoosh(sfx, s(PULO) + 0.1, 0.5, 0.25)
     respingo(sfx, s(MERGULHO))
     borbulha(sfx, s(EMERGE) - 0.1)

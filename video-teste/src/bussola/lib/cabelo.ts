@@ -18,7 +18,7 @@ export type Mecha = {
   ponta?: number; // 0..1: quanto a ponta afina (1 = pontuda; 0.4 = arredondada)
 };
 
-const SEG = 10;
+let SEG = 10;
 
 // perfil de largura: nasce em ~55 %, enche até ~35 % do comprimento e afina numa ponta
 const perfil = (t: number) => {
@@ -418,6 +418,19 @@ export function barba(seed: number, est: EstiloCabelo): THREE.BufferGeometry {
       cima: v(0, 0.3, 1),
     });
   return montar(ms, est);
+}
+
+// Versões leves para a multidão (poucas mechas, poucos segmentos, cor cinza para tingir por instância).
+export function cabeloMultidao(tipo: number, seed: number): THREE.BufferGeometry {
+  const old = SEG;
+  SEG = 4;
+  const est = { base: "#9a9a9a", ponta: "#ffffff" };
+  let g: THREE.BufferGeometry;
+  if (tipo === 0) g = cabeloEspetado(seed, est);
+  else if (tipo === 1) g = cabeloCoque(seed, est);
+  else g = cabeloVelho(seed, est);
+  SEG = old;
+  return g;
 }
 
 let _mat: THREE.MeshStandardMaterial | null = null;

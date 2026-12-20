@@ -315,11 +315,36 @@ export function elenco(): Record<string, Spec> {
     noise(ctx, w, h, 5, 0.08);
     ctx.fillStyle = robe;
     ctx.fillRect(w * 0.3, 0, w * 0.4, h);
-    ctx.fillStyle = "#3b3326";
-    ctx.fillRect(w * 0.3, h * 0.72, w * 0.4, h * 0.07);
-    ctx.strokeStyle = "#2d303a";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(w * 0.3, -4, w * 0.4, h + 8);
+    noise(ctx, w, h, 15, 0.05);
+    // pregas da túnica
+    ctx.strokeStyle = "rgba(0,0,0,0.18)";
+    ctx.lineWidth = 3;
+    for (const x of [0.4, 0.5, 0.6]) {
+      ctx.beginPath();
+      ctx.moveTo(w * x, h * 0.78);
+      ctx.lineTo(w * x, h);
+      ctx.stroke();
+    }
+    // cinto de corda com nó
+    ctx.fillStyle = "#8a7550";
+    ctx.fillRect(w * 0.3, h * 0.72, w * 0.4, h * 0.06);
+    ctx.strokeStyle = "#5e4e32";
+    ctx.lineWidth = 3;
+    for (let x = w * 0.3; x < w * 0.7; x += 12) {
+      ctx.beginPath();
+      ctx.moveTo(x, h * 0.72);
+      ctx.lineTo(x + 8, h * 0.78);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#8a7550";
+    ctx.fillRect(w * 0.55, h * 0.78, w * 0.035, h * 0.16);
+    // bordas da capa com debrum costurado
+    ctx.fillStyle = "#2d303a";
+    ctx.fillRect(w * 0.27, 0, w * 0.04, h);
+    ctx.fillRect(w * 0.69, 0, w * 0.04, h);
+    pesponto(ctx, w * 0.29, 0, w * 0.29, h, "#8d93a3", 2);
+    pesponto(ctx, w * 0.71, 0, w * 0.71, h, "#8d93a3", 2);
+    faixaBordada(ctx, h * 0.94, w, h * 0.06, "#2d303a", "#8d93a3");
   });
   const guardS = mat("gd-ts", (ctx, w, h) => {
     ctx.fillStyle = cloak;
@@ -370,6 +395,19 @@ export function elenco(): Record<string, Spec> {
     noise(ctx, w, h, 8);
     ctx.fillStyle = apron;
     ctx.fillRect(w * 0.22, h * 0.32, w * 0.56, h * 0.68);
+    // alças, bolso e babado do avental
+    ctx.fillRect(w * 0.24, 0, w * 0.06, h * 0.33);
+    ctx.fillRect(w * 0.7, 0, w * 0.06, h * 0.33);
+    ctx.strokeStyle = "#cbbd9f";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(w * 0.36, h * 0.6, w * 0.28, h * 0.16);
+    pesponto(ctx, w * 0.24, h * 0.34, w * 0.76, h * 0.34, "#b9a782", 2);
+    ctx.fillStyle = "#f6eedc";
+    for (let x = w * 0.22; x < w * 0.78; x += 16) {
+      ctx.beginPath();
+      ctx.arc(x + 8, h * 0.985, 8, Math.PI, 0);
+      ctx.fill();
+    }
     ctx.fillStyle = skin;
     ctx.beginPath();
     ctx.moveTo(w * 0.38, 0);

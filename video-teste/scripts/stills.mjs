@@ -10,6 +10,6 @@ const browserExecutable = process.env.CHROME || "/opt/pw-browsers/chromium_headl
 const composition = await selectComposition({ serveUrl, id: comp, browserExecutable, chromiumOptions: { gl: "swangle" } });
 for (const f of frames.split(",").map(Number)) {
   const t = Date.now();
-  await renderStill({ composition, serveUrl, frame: f, output: path.join(out, `f${String(f).padStart(3, "0")}.png`), scale: Number(scale), browserExecutable, chromiumOptions: { gl: "swangle" } });
+  await renderStill({ composition, serveUrl, frame: f, output: path.join(out, `f${String(f).padStart(3, "0")}.png`), scale: Number(scale), timeoutInMilliseconds: 300000, browserExecutable, chromiumOptions: { gl: "swangle" } });
   console.log(`quadro ${f}: ${((Date.now() - t) / 1000).toFixed(1)} s`);
 }
