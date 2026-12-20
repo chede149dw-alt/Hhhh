@@ -1,0 +1,2900 @@
+{
+ "n02": {
+  "text": "O meu foi uma bússola. Com um número... Mil. O Guardião leu e ficou branco.",
+  "dur": 6.24,
+  "words": [
+   {
+    "text": "O",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "meu",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.48
+   },
+   {
+    "text": "foi",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.76
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "bússola.",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.6
+   },
+   {
+    "text": "Com",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.16
+   },
+   {
+    "text": "número...",
+    "type": "word",
+    "start": 2.24,
+    "end": 3.36
+   },
+   {
+    "text": "Mil.",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.76
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.12
+   },
+   {
+    "text": "Guardião",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.64
+   },
+   {
+    "text": "leu",
+    "type": "word",
+    "start": 4.72,
+    "end": 4.96
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.2
+   },
+   {
+    "text": "ficou",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.52
+   },
+   {
+    "text": "branco.",
+    "type": "word",
+    "start": 5.6,
+    "end": 6.32
+   }
+  ]
+ },
+ "n03": {
+  "text": "Minha mãe chorou. Eu parei de andar. Por uma semana, o Tião me levou no carrinho de mão pra todo lado. Em volta da vila tem uma parede de névoa. Quem entra, não volta. Foi assim com a minha irmã, a Lia. Faz dois anos. Quando eu tinha medo do escuro, a Lia contava meus passos até a cama. De noite, apareciam luzes dentro da névoa.",
+  "dur": 21.6,
+  "words": [
+   {
+    "text": "Minha",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "mãe",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "chorou.",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.04
+   },
+   {
+    "text": "Eu",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "parei",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.8
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "andar.",
+    "type": "word",
+    "start": 2,
+    "end": 2.6
+   },
+   {
+    "text": "Por",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "semana,",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.84
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 3.88,
+    "end": 3.92
+   },
+   {
+    "text": "Tião",
+    "type": "word",
+    "start": 4,
+    "end": 4.16
+   },
+   {
+    "text": "me",
+    "type": "word",
+    "start": 4.2,
+    "end": 4.24
+   },
+   {
+    "text": "levou",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.56
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 4.64,
+    "end": 4.72
+   },
+   {
+    "text": "carrinho",
+    "type": "word",
+    "start": 4.773,
+    "end": 5.04
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 5.08,
+    "end": 5.12
+   },
+   {
+    "text": "mão",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.36
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 5.44,
+    "end": 5.52
+   },
+   {
+    "text": "todo",
+    "type": "word",
+    "start": 5.68,
+    "end": 5.92
+   },
+   {
+    "text": "lado.",
+    "type": "word",
+    "start": 6,
+    "end": 6.4
+   },
+   {
+    "text": "Em",
+    "type": "word",
+    "start": 6.88,
+    "end": 6.96
+   },
+   {
+    "text": "volta",
+    "type": "word",
+    "start": 7.04,
+    "end": 7.28
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 7.32,
+    "end": 7.36
+   },
+   {
+    "text": "vila",
+    "type": "word",
+    "start": 7.52,
+    "end": 7.76
+   },
+   {
+    "text": "tem",
+    "type": "word",
+    "start": 7.84,
+    "end": 7.92
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 8,
+    "end": 8.16
+   },
+   {
+    "text": "parede",
+    "type": "word",
+    "start": 8.28,
+    "end": 8.48
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 8.56,
+    "end": 8.64
+   },
+   {
+    "text": "névoa.",
+    "type": "word",
+    "start": 8.72,
+    "end": 9.2
+   },
+   {
+    "text": "Quem",
+    "type": "word",
+    "start": 9.44,
+    "end": 9.6
+   },
+   {
+    "text": "entra,",
+    "type": "word",
+    "start": 9.68,
+    "end": 10.24
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 10.28,
+    "end": 10.4
+   },
+   {
+    "text": "volta.",
+    "type": "word",
+    "start": 10.48,
+    "end": 10.96
+   },
+   {
+    "text": "Foi",
+    "type": "word",
+    "start": 11.36,
+    "end": 11.44
+   },
+   {
+    "text": "assim",
+    "type": "word",
+    "start": 11.52,
+    "end": 11.76
+   },
+   {
+    "text": "com",
+    "type": "word",
+    "start": 11.8,
+    "end": 11.84
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 11.88,
+    "end": 11.92
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 11.96,
+    "end": 12.04
+   },
+   {
+    "text": "irmã,",
+    "type": "word",
+    "start": 12.08,
+    "end": 12.56
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 12.6,
+    "end": 12.64
+   },
+   {
+    "text": "Lia.",
+    "type": "word",
+    "start": 12.72,
+    "end": 13.12
+   },
+   {
+    "text": "Faz",
+    "type": "word",
+    "start": 13.36,
+    "end": 13.6
+   },
+   {
+    "text": "dois",
+    "type": "word",
+    "start": 13.68,
+    "end": 13.84
+   },
+   {
+    "text": "anos.",
+    "type": "word",
+    "start": 13.92,
+    "end": 14.4
+   },
+   {
+    "text": "Quando",
+    "type": "word",
+    "start": 14.8,
+    "end": 14.88
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 14.96,
+    "end": 15.04
+   },
+   {
+    "text": "tinha",
+    "type": "word",
+    "start": 15.093,
+    "end": 15.2
+   },
+   {
+    "text": "medo",
+    "type": "word",
+    "start": 15.28,
+    "end": 15.48
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 15.52,
+    "end": 15.6
+   },
+   {
+    "text": "escuro,",
+    "type": "word",
+    "start": 15.72,
+    "end": 16.24
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 16.28,
+    "end": 16.32
+   },
+   {
+    "text": "Lia",
+    "type": "word",
+    "start": 16.36,
+    "end": 16.56
+   },
+   {
+    "text": "contava",
+    "type": "word",
+    "start": 16.68,
+    "end": 16.96
+   },
+   {
+    "text": "meus",
+    "type": "word",
+    "start": 17.04,
+    "end": 17.28
+   },
+   {
+    "text": "passos",
+    "type": "word",
+    "start": 17.4,
+    "end": 17.6
+   },
+   {
+    "text": "até",
+    "type": "word",
+    "start": 17.68,
+    "end": 17.92
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 17.96,
+    "end": 18
+   },
+   {
+    "text": "cama.",
+    "type": "word",
+    "start": 18.08,
+    "end": 18.48
+   },
+   {
+    "text": "De",
+    "type": "word",
+    "start": 18.88,
+    "end": 18.96
+   },
+   {
+    "text": "noite,",
+    "type": "word",
+    "start": 19.04,
+    "end": 19.52
+   },
+   {
+    "text": "apareciam",
+    "type": "word",
+    "start": 19.6,
+    "end": 20.16
+   },
+   {
+    "text": "luzes",
+    "type": "word",
+    "start": 20.2,
+    "end": 20.56
+   },
+   {
+    "text": "dentro",
+    "type": "word",
+    "start": 20.68,
+    "end": 20.88
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 20.92,
+    "end": 20.96
+   },
+   {
+    "text": "névoa.",
+    "type": "word",
+    "start": 21.04,
+    "end": 21.68
+   }
+  ]
+ },
+ "n04": {
+  "text": "dizia o Guardião.",
+  "dur": 1.28,
+  "words": [
+   {
+    "text": "dizia",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 0.44,
+    "end": 0.48
+   },
+   {
+    "text": "Guardião.",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.36
+   }
+  ]
+ },
+ "n05": {
+  "text": "Toda noite que a névoa engrossava, só a janela da torre dele ficava acesa. Um dia, o carrinho virou. Pra não cair, dei um passo pra trás. Olhei a bússola. Mil e um. Dei um passo pra frente. Mil. Nunca foi quantos passos me restavam. Era quantos passos faltavam. E a agulha apontava pra névoa. Naquela noite eu fugi. O Tião veio junto, de chapéu e tudo. No portão, o Guardião.",
+  "dur": 25.52,
+  "words": [
+   {
+    "text": "Toda",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "noite",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.64
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.76
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.84
+   },
+   {
+    "text": "névoa",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.173
+   },
+   {
+    "text": "engrossava,",
+    "type": "word",
+    "start": 1.227,
+    "end": 2.16
+   },
+   {
+    "text": "só",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.44,
+    "end": 2.48
+   },
+   {
+    "text": "janela",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.88
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.04
+   },
+   {
+    "text": "torre",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.36
+   },
+   {
+    "text": "dele",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.68
+   },
+   {
+    "text": "ficava",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.08
+   },
+   {
+    "text": "acesa.",
+    "type": "word",
+    "start": 4.28,
+    "end": 4.8
+   },
+   {
+    "text": "Um",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.12
+   },
+   {
+    "text": "dia,",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.68
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 5.72,
+    "end": 5.76
+   },
+   {
+    "text": "carrinho",
+    "type": "word",
+    "start": 5.84,
+    "end": 6.16
+   },
+   {
+    "text": "virou.",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.56
+   },
+   {
+    "text": "Pra",
+    "type": "word",
+    "start": 6.96,
+    "end": 7.04
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 7.12,
+    "end": 7.2
+   },
+   {
+    "text": "cair,",
+    "type": "word",
+    "start": 7.28,
+    "end": 7.76
+   },
+   {
+    "text": "dei",
+    "type": "word",
+    "start": 7.84,
+    "end": 7.973
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 8.027,
+    "end": 8.08
+   },
+   {
+    "text": "passo",
+    "type": "word",
+    "start": 8.16,
+    "end": 8.28
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 8.32,
+    "end": 8.4
+   },
+   {
+    "text": "trás.",
+    "type": "word",
+    "start": 8.48,
+    "end": 8.96
+   },
+   {
+    "text": "Olhei",
+    "type": "word",
+    "start": 9.2,
+    "end": 9.36
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 9.44,
+    "end": 9.48
+   },
+   {
+    "text": "bússola.",
+    "type": "word",
+    "start": 9.52,
+    "end": 10
+   },
+   {
+    "text": "Mil",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.48
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 10.56,
+    "end": 10.64
+   },
+   {
+    "text": "um.",
+    "type": "word",
+    "start": 10.72,
+    "end": 10.88
+   },
+   {
+    "text": "Dei",
+    "type": "word",
+    "start": 11.28,
+    "end": 11.387
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 11.413,
+    "end": 11.44
+   },
+   {
+    "text": "passo",
+    "type": "word",
+    "start": 11.52,
+    "end": 11.72
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 11.76,
+    "end": 11.84
+   },
+   {
+    "text": "frente.",
+    "type": "word",
+    "start": 11.92,
+    "end": 12.4
+   },
+   {
+    "text": "Mil.",
+    "type": "word",
+    "start": 12.72,
+    "end": 13.04
+   },
+   {
+    "text": "Nunca",
+    "type": "word",
+    "start": 13.6,
+    "end": 13.84
+   },
+   {
+    "text": "foi",
+    "type": "word",
+    "start": 13.92,
+    "end": 14.08
+   },
+   {
+    "text": "quantos",
+    "type": "word",
+    "start": 14.16,
+    "end": 14.48
+   },
+   {
+    "text": "passos",
+    "type": "word",
+    "start": 14.56,
+    "end": 14.8
+   },
+   {
+    "text": "me",
+    "type": "word",
+    "start": 14.84,
+    "end": 14.88
+   },
+   {
+    "text": "restavam.",
+    "type": "word",
+    "start": 14.96,
+    "end": 15.64
+   },
+   {
+    "text": "Era",
+    "type": "word",
+    "start": 15.76,
+    "end": 15.92
+   },
+   {
+    "text": "quantos",
+    "type": "word",
+    "start": 16,
+    "end": 16.4
+   },
+   {
+    "text": "passos",
+    "type": "word",
+    "start": 16.48,
+    "end": 16.8
+   },
+   {
+    "text": "faltavam.",
+    "type": "word",
+    "start": 16.84,
+    "end": 17.52
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 17.84,
+    "end": 17.92
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 17.96,
+    "end": 18
+   },
+   {
+    "text": "agulha",
+    "type": "word",
+    "start": 18.08,
+    "end": 18.4
+   },
+   {
+    "text": "apontava",
+    "type": "word",
+    "start": 18.56,
+    "end": 19.04
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 19.12,
+    "end": 19.2
+   },
+   {
+    "text": "névoa.",
+    "type": "word",
+    "start": 19.28,
+    "end": 19.68
+   },
+   {
+    "text": "Naquela",
+    "type": "word",
+    "start": 20.08,
+    "end": 20.4
+   },
+   {
+    "text": "noite",
+    "type": "word",
+    "start": 20.48,
+    "end": 20.72
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 20.76,
+    "end": 20.8
+   },
+   {
+    "text": "fugi.",
+    "type": "word",
+    "start": 20.88,
+    "end": 21.44
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 21.6,
+    "end": 21.68
+   },
+   {
+    "text": "Tião",
+    "type": "word",
+    "start": 21.76,
+    "end": 21.92
+   },
+   {
+    "text": "veio",
+    "type": "word",
+    "start": 22,
+    "end": 22.16
+   },
+   {
+    "text": "junto,",
+    "type": "word",
+    "start": 22.24,
+    "end": 22.64
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 22.68,
+    "end": 22.72
+   },
+   {
+    "text": "chapéu",
+    "type": "word",
+    "start": 22.8,
+    "end": 23.173
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 23.227,
+    "end": 23.28
+   },
+   {
+    "text": "tudo.",
+    "type": "word",
+    "start": 23.32,
+    "end": 23.68
+   },
+   {
+    "text": "No",
+    "type": "word",
+    "start": 23.92,
+    "end": 24
+   },
+   {
+    "text": "portão,",
+    "type": "word",
+    "start": 24.08,
+    "end": 24.72
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 24.76,
+    "end": 24.8
+   },
+   {
+    "text": "Guardião.",
+    "type": "word",
+    "start": 24.88,
+    "end": 25.6
+   }
+  ]
+ },
+ "n06": {
+  "text": "Mas as botas dele tavam cheias da poeira cinza que só existe dentro da névoa. A gente passou correndo por baixo do braço dele. Lá dentro não dava pra ver a própria mão. Só a bússola brilhava. Oitocentos e setenta e três. Seiscentos e quarenta. Uma luz veio na nossa direção. Depois outra. Depois cem. Gente de capacete de ferro, em fila, carregando pedra brilhante. Os Ocos. Não atacavam. Só trabalhavam, de olho branco. Quinhentos. O Tião reconheceu um.",
+  "dur": 30.48,
+  "words": [
+   {
+    "text": "Mas",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "as",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "botas",
+    "type": "word",
+    "start": 0.44,
+    "end": 0.72
+   },
+   {
+    "text": "dele",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "tavam",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.44
+   },
+   {
+    "text": "cheias",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.84
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "poeira",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "cinza",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.8
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "só",
+    "type": "word",
+    "start": 3,
+    "end": 3.12
+   },
+   {
+    "text": "existe",
+    "type": "word",
+    "start": 3.24,
+    "end": 3.6
+   },
+   {
+    "text": "dentro",
+    "type": "word",
+    "start": 3.68,
+    "end": 3.92
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 4,
+    "end": 4.08
+   },
+   {
+    "text": "névoa.",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.64
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.08
+   },
+   {
+    "text": "gente",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.28
+   },
+   {
+    "text": "passou",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.6
+   },
+   {
+    "text": "correndo",
+    "type": "word",
+    "start": 5.68,
+    "end": 6.16
+   },
+   {
+    "text": "por",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.32
+   },
+   {
+    "text": "baixo",
+    "type": "word",
+    "start": 6.36,
+    "end": 6.56
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 6.64,
+    "end": 6.68
+   },
+   {
+    "text": "braço",
+    "type": "word",
+    "start": 6.72,
+    "end": 6.96
+   },
+   {
+    "text": "dele.",
+    "type": "word",
+    "start": 7.04,
+    "end": 7.36
+   },
+   {
+    "text": "Lá",
+    "type": "word",
+    "start": 7.76,
+    "end": 7.88
+   },
+   {
+    "text": "dentro",
+    "type": "word",
+    "start": 7.92,
+    "end": 8.24
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 8.32,
+    "end": 8.4
+   },
+   {
+    "text": "dava",
+    "type": "word",
+    "start": 8.48,
+    "end": 8.64
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 8.72,
+    "end": 8.8
+   },
+   {
+    "text": "ver",
+    "type": "word",
+    "start": 8.88,
+    "end": 8.96
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 9.04,
+    "end": 9.12
+   },
+   {
+    "text": "própria",
+    "type": "word",
+    "start": 9.16,
+    "end": 9.44
+   },
+   {
+    "text": "mão.",
+    "type": "word",
+    "start": 9.52,
+    "end": 9.84
+   },
+   {
+    "text": "Só",
+    "type": "word",
+    "start": 10.24,
+    "end": 10.36
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 10.4,
+    "end": 10.48
+   },
+   {
+    "text": "bússola",
+    "type": "word",
+    "start": 10.56,
+    "end": 10.96
+   },
+   {
+    "text": "brilhava.",
+    "type": "word",
+    "start": 11,
+    "end": 11.52
+   },
+   {
+    "text": "Oitocentos",
+    "type": "word",
+    "start": 11.92,
+    "end": 12.48
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 12.56,
+    "end": 12.64
+   },
+   {
+    "text": "setenta",
+    "type": "word",
+    "start": 12.72,
+    "end": 12.96
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 13,
+    "end": 13.04
+   },
+   {
+    "text": "três.",
+    "type": "word",
+    "start": 13.12,
+    "end": 13.76
+   },
+   {
+    "text": "Seiscentos",
+    "type": "word",
+    "start": 13.8,
+    "end": 14.24
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 14.28,
+    "end": 14.32
+   },
+   {
+    "text": "quarenta.",
+    "type": "word",
+    "start": 14.4,
+    "end": 14.96
+   },
+   {
+    "text": "Uma",
+    "type": "word",
+    "start": 15.44,
+    "end": 15.6
+   },
+   {
+    "text": "luz",
+    "type": "word",
+    "start": 15.68,
+    "end": 15.92
+   },
+   {
+    "text": "veio",
+    "type": "word",
+    "start": 15.96,
+    "end": 16.08
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 16.16,
+    "end": 16.24
+   },
+   {
+    "text": "nossa",
+    "type": "word",
+    "start": 16.28,
+    "end": 16.48
+   },
+   {
+    "text": "direção.",
+    "type": "word",
+    "start": 16.6,
+    "end": 17.04
+   },
+   {
+    "text": "Depois",
+    "type": "word",
+    "start": 17.28,
+    "end": 17.6
+   },
+   {
+    "text": "outra.",
+    "type": "word",
+    "start": 17.68,
+    "end": 18.12
+   },
+   {
+    "text": "Depois",
+    "type": "word",
+    "start": 18.24,
+    "end": 18.56
+   },
+   {
+    "text": "cem.",
+    "type": "word",
+    "start": 18.64,
+    "end": 19.04
+   },
+   {
+    "text": "Gente",
+    "type": "word",
+    "start": 19.52,
+    "end": 19.76
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 19.8,
+    "end": 19.84
+   },
+   {
+    "text": "capacete",
+    "type": "word",
+    "start": 19.92,
+    "end": 20.4
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 20.44,
+    "end": 20.48
+   },
+   {
+    "text": "ferro,",
+    "type": "word",
+    "start": 20.64,
+    "end": 21.12
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 21.2,
+    "end": 21.28
+   },
+   {
+    "text": "fila,",
+    "type": "word",
+    "start": 21.36,
+    "end": 21.84
+   },
+   {
+    "text": "carregando",
+    "type": "word",
+    "start": 21.92,
+    "end": 22.24
+   },
+   {
+    "text": "pedra",
+    "type": "word",
+    "start": 22.4,
+    "end": 22.64
+   },
+   {
+    "text": "brilhante.",
+    "type": "word",
+    "start": 22.72,
+    "end": 23.36
+   },
+   {
+    "text": "Os",
+    "type": "word",
+    "start": 23.68,
+    "end": 23.84
+   },
+   {
+    "text": "Ocos.",
+    "type": "word",
+    "start": 23.92,
+    "end": 24.4
+   },
+   {
+    "text": "Não",
+    "type": "word",
+    "start": 24.72,
+    "end": 24.8
+   },
+   {
+    "text": "atacavam.",
+    "type": "word",
+    "start": 24.88,
+    "end": 25.52
+   },
+   {
+    "text": "Só",
+    "type": "word",
+    "start": 25.76,
+    "end": 25.88
+   },
+   {
+    "text": "trabalhavam,",
+    "type": "word",
+    "start": 25.92,
+    "end": 26.72
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 26.76,
+    "end": 26.8
+   },
+   {
+    "text": "olho",
+    "type": "word",
+    "start": 26.88,
+    "end": 27.04
+   },
+   {
+    "text": "branco.",
+    "type": "word",
+    "start": 27.12,
+    "end": 27.76
+   },
+   {
+    "text": "Quinhentos.",
+    "type": "word",
+    "start": 28,
+    "end": 28.72
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 29.04,
+    "end": 29.12
+   },
+   {
+    "text": "Tião",
+    "type": "word",
+    "start": 29.2,
+    "end": 29.36
+   },
+   {
+    "text": "reconheceu",
+    "type": "word",
+    "start": 29.44,
+    "end": 30
+   },
+   {
+    "text": "um.",
+    "type": "word",
+    "start": 30.08,
+    "end": 30.56
+   }
+  ]
+ },
+ "n08": {
+  "text": "O Tião pulou nas costas dele. E aí eu ouvi, de dentro do capacete:",
+  "dur": 4.4,
+  "words": [
+   {
+    "text": "O",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "Tião",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "pulou",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.72
+   },
+   {
+    "text": "nas",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "costas",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.28
+   },
+   {
+    "text": "dele.",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.68
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "aí",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 2.36,
+    "end": 2.4
+   },
+   {
+    "text": "ouvi,",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.04
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 3.08,
+    "end": 3.12
+   },
+   {
+    "text": "dentro",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.44
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 3.48,
+    "end": 3.52
+   },
+   {
+    "text": "capacete:",
+    "type": "word",
+    "start": 3.6,
+    "end": 4.48
+   }
+  ]
+ },
+ "n09": {
+  "text": "Era a Lia. Contando meus passos. Igual quando eu tinha medo do escuro.",
+  "dur": 4.56,
+  "words": [
+   {
+    "text": "Era",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.2,
+    "end": 0.24
+   },
+   {
+    "text": "Lia.",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.84
+   },
+   {
+    "text": "Contando",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.44
+   },
+   {
+    "text": "meus",
+    "type": "word",
+    "start": 1.48,
+    "end": 1.68
+   },
+   {
+    "text": "passos.",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.52
+   },
+   {
+    "text": "Igual",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.96
+   },
+   {
+    "text": "quando",
+    "type": "word",
+    "start": 3,
+    "end": 3.12
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "tinha",
+    "type": "word",
+    "start": 3.333,
+    "end": 3.44
+   },
+   {
+    "text": "medo",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.76
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 3.8,
+    "end": 3.84
+   },
+   {
+    "text": "escuro.",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.64
+   }
+  ]
+ },
+ "n10": {
+  "text": "Zero. Ela olhou a alavanca que empurrou por dois anos. E puxou pro outro lado. O fole respirou ao contrário. A névoa inteira voltou pelo cano, pra dentro da torre do Guardião. Pela primeira vez em dez anos, o sol bateu na vila. Os capacetes caíram. Os Ocos piscaram. E viraram gente. O padeiro. A costureira. O pai do Tião. E o Guardião ficou trancado na torre, com a névoa que ele mesmo fez. A bússola marcou mil de novo. Agora, apontando pra casa. E a Lia contou cada um. Em casa, a agulha girou sozinha. Parou num número novo. Um milhão. E apontou pro céu.",
+  "dur": 38.32,
+  "words": [
+   {
+    "text": "Zero.",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "Ela",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.92
+   },
+   {
+    "text": "olhou",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.2
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.32
+   },
+   {
+    "text": "alavanca",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.92
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 1.96,
+    "end": 2
+   },
+   {
+    "text": "empurrou",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.4
+   },
+   {
+    "text": "por",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "dois",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.04
+   },
+   {
+    "text": "anos.",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.68
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 3.84,
+    "end": 3.92
+   },
+   {
+    "text": "puxou",
+    "type": "word",
+    "start": 3.96,
+    "end": 4.24
+   },
+   {
+    "text": "pro",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.4
+   },
+   {
+    "text": "outro",
+    "type": "word",
+    "start": 4.48,
+    "end": 4.64
+   },
+   {
+    "text": "lado.",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.04
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.44
+   },
+   {
+    "text": "fole",
+    "type": "word",
+    "start": 5.52,
+    "end": 5.84
+   },
+   {
+    "text": "respirou",
+    "type": "word",
+    "start": 5.96,
+    "end": 6.32
+   },
+   {
+    "text": "ao",
+    "type": "word",
+    "start": 6.36,
+    "end": 6.4
+   },
+   {
+    "text": "contrário.",
+    "type": "word",
+    "start": 6.48,
+    "end": 7.12
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 7.44,
+    "end": 7.52
+   },
+   {
+    "text": "névoa",
+    "type": "word",
+    "start": 7.6,
+    "end": 7.88
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 7.92,
+    "end": 8.4
+   },
+   {
+    "text": "voltou",
+    "type": "word",
+    "start": 8.52,
+    "end": 8.72
+   },
+   {
+    "text": "pelo",
+    "type": "word",
+    "start": 8.8,
+    "end": 8.96
+   },
+   {
+    "text": "cano,",
+    "type": "word",
+    "start": 9.04,
+    "end": 9.52
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 9.6,
+    "end": 9.68
+   },
+   {
+    "text": "dentro",
+    "type": "word",
+    "start": 9.76,
+    "end": 10.08
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.24
+   },
+   {
+    "text": "torre",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.52
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 10.56,
+    "end": 10.64
+   },
+   {
+    "text": "Guardião.",
+    "type": "word",
+    "start": 10.76,
+    "end": 11.2
+   },
+   {
+    "text": "Pela",
+    "type": "word",
+    "start": 11.6,
+    "end": 11.76
+   },
+   {
+    "text": "primeira",
+    "type": "word",
+    "start": 11.84,
+    "end": 12.24
+   },
+   {
+    "text": "vez",
+    "type": "word",
+    "start": 12.32,
+    "end": 12.56
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 12.64,
+    "end": 12.72
+   },
+   {
+    "text": "dez",
+    "type": "word",
+    "start": 12.88,
+    "end": 13.04
+   },
+   {
+    "text": "anos,",
+    "type": "word",
+    "start": 13.12,
+    "end": 13.6
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 13.64,
+    "end": 13.68
+   },
+   {
+    "text": "sol",
+    "type": "word",
+    "start": 13.84,
+    "end": 14
+   },
+   {
+    "text": "bateu",
+    "type": "word",
+    "start": 14.08,
+    "end": 14.36
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 14.4,
+    "end": 14.48
+   },
+   {
+    "text": "vila.",
+    "type": "word",
+    "start": 14.56,
+    "end": 14.88
+   },
+   {
+    "text": "Os",
+    "type": "word",
+    "start": 15.2,
+    "end": 15.28
+   },
+   {
+    "text": "capacetes",
+    "type": "word",
+    "start": 15.36,
+    "end": 15.92
+   },
+   {
+    "text": "caíram.",
+    "type": "word",
+    "start": 16,
+    "end": 16.56
+   },
+   {
+    "text": "Os",
+    "type": "word",
+    "start": 16.72,
+    "end": 16.88
+   },
+   {
+    "text": "Ocos",
+    "type": "word",
+    "start": 16.96,
+    "end": 17.28
+   },
+   {
+    "text": "piscaram.",
+    "type": "word",
+    "start": 17.32,
+    "end": 18.08
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 18.24,
+    "end": 18.28
+   },
+   {
+    "text": "viraram",
+    "type": "word",
+    "start": 18.32,
+    "end": 18.64
+   },
+   {
+    "text": "gente.",
+    "type": "word",
+    "start": 18.72,
+    "end": 19.2
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 19.52,
+    "end": 19.56
+   },
+   {
+    "text": "padeiro.",
+    "type": "word",
+    "start": 19.6,
+    "end": 20.16
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 20.32,
+    "end": 20.36
+   },
+   {
+    "text": "costureira.",
+    "type": "word",
+    "start": 20.4,
+    "end": 21.12
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 21.2,
+    "end": 21.28
+   },
+   {
+    "text": "pai",
+    "type": "word",
+    "start": 21.36,
+    "end": 21.44
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 21.52,
+    "end": 21.6
+   },
+   {
+    "text": "Tião.",
+    "type": "word",
+    "start": 21.68,
+    "end": 22.08
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 22.4,
+    "end": 22.48
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 22.507,
+    "end": 22.533
+   },
+   {
+    "text": "Guardião",
+    "type": "word",
+    "start": 22.56,
+    "end": 22.96
+   },
+   {
+    "text": "ficou",
+    "type": "word",
+    "start": 23.04,
+    "end": 23.2
+   },
+   {
+    "text": "trancado",
+    "type": "word",
+    "start": 23.28,
+    "end": 23.76
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 23.84,
+    "end": 23.92
+   },
+   {
+    "text": "torre,",
+    "type": "word",
+    "start": 24,
+    "end": 24.4
+   },
+   {
+    "text": "com",
+    "type": "word",
+    "start": 24.48,
+    "end": 24.56
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 24.6,
+    "end": 24.64
+   },
+   {
+    "text": "névoa",
+    "type": "word",
+    "start": 24.76,
+    "end": 25
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 25.04,
+    "end": 25.2
+   },
+   {
+    "text": "ele",
+    "type": "word",
+    "start": 25.32,
+    "end": 25.44
+   },
+   {
+    "text": "mesmo",
+    "type": "word",
+    "start": 25.52,
+    "end": 25.76
+   },
+   {
+    "text": "fez.",
+    "type": "word",
+    "start": 25.84,
+    "end": 26.44
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 26.64,
+    "end": 26.72
+   },
+   {
+    "text": "bússola",
+    "type": "word",
+    "start": 26.76,
+    "end": 27.12
+   },
+   {
+    "text": "marcou",
+    "type": "word",
+    "start": 27.2,
+    "end": 27.44
+   },
+   {
+    "text": "mil",
+    "type": "word",
+    "start": 27.6,
+    "end": 27.76
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 27.84,
+    "end": 27.92
+   },
+   {
+    "text": "novo.",
+    "type": "word",
+    "start": 28,
+    "end": 28.48
+   },
+   {
+    "text": "Agora,",
+    "type": "word",
+    "start": 28.64,
+    "end": 29.12
+   },
+   {
+    "text": "apontando",
+    "type": "word",
+    "start": 29.2,
+    "end": 29.68
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 29.72,
+    "end": 29.76
+   },
+   {
+    "text": "casa.",
+    "type": "word",
+    "start": 29.92,
+    "end": 30.32
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 30.76,
+    "end": 30.8
+   },
+   {
+    "text": "Lia",
+    "type": "word",
+    "start": 30.84,
+    "end": 31.12
+   },
+   {
+    "text": "contou",
+    "type": "word",
+    "start": 31.24,
+    "end": 31.52
+   },
+   {
+    "text": "cada",
+    "type": "word",
+    "start": 31.6,
+    "end": 31.92
+   },
+   {
+    "text": "um.",
+    "type": "word",
+    "start": 32,
+    "end": 32.16
+   },
+   {
+    "text": "Em",
+    "type": "word",
+    "start": 32.56,
+    "end": 32.72
+   },
+   {
+    "text": "casa,",
+    "type": "word",
+    "start": 32.8,
+    "end": 33.28
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 33.32,
+    "end": 33.36
+   },
+   {
+    "text": "agulha",
+    "type": "word",
+    "start": 33.44,
+    "end": 33.68
+   },
+   {
+    "text": "girou",
+    "type": "word",
+    "start": 33.72,
+    "end": 33.92
+   },
+   {
+    "text": "sozinha.",
+    "type": "word",
+    "start": 34,
+    "end": 34.56
+   },
+   {
+    "text": "Parou",
+    "type": "word",
+    "start": 34.8,
+    "end": 35.04
+   },
+   {
+    "text": "num",
+    "type": "word",
+    "start": 35.12,
+    "end": 35.2
+   },
+   {
+    "text": "número",
+    "type": "word",
+    "start": 35.24,
+    "end": 35.52
+   },
+   {
+    "text": "novo.",
+    "type": "word",
+    "start": 35.6,
+    "end": 36.12
+   },
+   {
+    "text": "Um",
+    "type": "word",
+    "start": 36.32,
+    "end": 36.4
+   },
+   {
+    "text": "milhão.",
+    "type": "word",
+    "start": 36.48,
+    "end": 37.04
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 37.2,
+    "end": 37.28
+   },
+   {
+    "text": "apontou",
+    "type": "word",
+    "start": 37.36,
+    "end": 37.68
+   },
+   {
+    "text": "pro",
+    "type": "word",
+    "start": 37.76,
+    "end": 37.84
+   },
+   {
+    "text": "céu.",
+    "type": "word",
+    "start": 37.92,
+    "end": 38.4
+   }
+  ]
+ },
+ "g2a": {
+  "text": "[sussurrando] Não olha.",
+  "dur": 1.36,
+  "words": [
+   {
+    "text": "[sussurrando]",
+    "type": "word",
+    "start": 0,
+    "end": 0.208
+   },
+   {
+    "text": "Não",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "olha.",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.36
+   }
+  ]
+ },
+ "g2b": {
+  "text": "[sussurrando] Elas te puxam.",
+  "dur": 1.84,
+  "words": [
+   {
+    "text": "[sussurrando]",
+    "type": "word",
+    "start": 0,
+    "end": 0.144
+   },
+   {
+    "text": "Elas",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.56
+   },
+   {
+    "text": "te",
+    "type": "word",
+    "start": 0.68,
+    "end": 0.8
+   },
+   {
+    "text": "puxam.",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.84
+   }
+  ]
+ },
+ "g3": {
+  "text": "[ameaçador] Mais um passo e você morre, menino.",
+  "dur": 3.04,
+  "words": [
+   {
+    "text": "[ameaçador]",
+    "type": "word",
+    "start": 0,
+    "end": 0.213
+   },
+   {
+    "text": "Mais",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "passo",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.16
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.24
+   },
+   {
+    "text": "você",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.68
+   },
+   {
+    "text": "morre,",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.24
+   },
+   {
+    "text": "menino.",
+    "type": "word",
+    "start": 2.32,
+    "end": 3.04
+   }
+  ]
+ },
+ "g4": {
+  "text": "[ameaçador, com um sorriso torto] Mais um passo e sua vida acaba. Você viu o número.",
+  "dur": 4.4,
+  "words": [
+   {
+    "text": "[ameaçador,",
+    "type": "word",
+    "start": 0,
+    "end": 0.107
+   },
+   {
+    "text": "com",
+    "type": "word",
+    "start": 0.112,
+    "end": 0.117
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 0.123,
+    "end": 0.128
+   },
+   {
+    "text": "sorriso",
+    "type": "word",
+    "start": 0.133,
+    "end": 0.149
+   },
+   {
+    "text": "torto]",
+    "type": "word",
+    "start": 0.155,
+    "end": 0.352
+   },
+   {
+    "text": "Mais",
+    "type": "word",
+    "start": 0.416,
+    "end": 0.48
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.8
+   },
+   {
+    "text": "passo",
+    "type": "word",
+    "start": 1,
+    "end": 1.253
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 1.307,
+    "end": 1.36
+   },
+   {
+    "text": "sua",
+    "type": "word",
+    "start": 1.4,
+    "end": 1.68
+   },
+   {
+    "text": "vida",
+    "type": "word",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "acaba.",
+    "type": "word",
+    "start": 2.24,
+    "end": 3.08
+   },
+   {
+    "text": "Você",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.44
+   },
+   {
+    "text": "viu",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.68
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 3.72,
+    "end": 3.76
+   },
+   {
+    "text": "número.",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.48
+   }
+  ]
+ },
+ "t1": {
+  "text": "[espantado, cochichando alto] É o padeiro! Sumiu no inverno!",
+  "dur": 2.88,
+  "words": [
+   {
+    "text": "[espantado,",
+    "type": "word",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "cochichando",
+    "type": "word",
+    "start": 0.075,
+    "end": 0.117
+   },
+   {
+    "text": "alto]",
+    "type": "word",
+    "start": 0.128,
+    "end": 0.149
+   },
+   {
+    "text": "É",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.213
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 0.267,
+    "end": 0.32
+   },
+   {
+    "text": "padeiro!",
+    "type": "word",
+    "start": 0.36,
+    "end": 1.16
+   },
+   {
+    "text": "Sumiu",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.76
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 1.8,
+    "end": 1.84
+   },
+   {
+    "text": "inverno!",
+    "type": "word",
+    "start": 1.96,
+    "end": 2.88
+   }
+  ]
+ },
+ "l1": {
+  "text": "[sussurrando, devagar] Dois...",
+  "dur": 1.44,
+  "words": [
+   {
+    "text": "[sussurrando,",
+    "type": "word",
+    "start": 0,
+    "end": 0.208
+   },
+   {
+    "text": "devagar]",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.432
+   },
+   {
+    "text": "Dois...",
+    "type": "word",
+    "start": 0.496,
+    "end": 1.44
+   }
+  ]
+ },
+ "g1": {
+  "text": "[grave, assustado] São os passos que te restam.",
+  "dur": 2.48,
+  "words": [
+   {
+    "text": "São",
+    "start": 0.347,
+    "end": 0.4
+   },
+   {
+    "text": "os",
+    "start": 0.52,
+    "end": 0.64
+   },
+   {
+    "text": "passos",
+    "start": 0.72,
+    "end": 1.2
+   },
+   {
+    "text": "que",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "te",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "restam.",
+    "start": 1.72,
+    "end": 2.48
+   }
+  ]
+ },
+ "n01": {
+  "text": "Na minha vila, quem faz doze anos pula no Lago Sem Fundo e volta com um presente.",
+  "dur": 5.12,
+  "words": [
+   {
+    "text": "Na",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "presente.",
+    "start": 4.4,
+    "end": 5.2
+   }
+  ]
+ },
+ "n07": {
+  "text": "Trezentos e doze ...",
+  "dur": 27.76,
+  "words": [
+   {
+    "text": "Trezentos",
+    "start": 0.0
+   },
+   {
+    "text": "e",
+    "start": 0.56
+   },
+   {
+    "text": "doze.",
+    "start": 0.72
+   },
+   {
+    "text": "Todo",
+    "start": 1.6
+   },
+   {
+    "text": "capacete",
+    "start": 1.84
+   },
+   {
+    "text": "tinha",
+    "start": 2.56
+   },
+   {
+    "text": "a",
+    "start": 2.76
+   },
+   {
+    "text": "chave",
+    "start": 2.88
+   },
+   {
+    "text": "do",
+    "start": 3.2
+   },
+   {
+    "text": "Guardião",
+    "start": 3.28
+   },
+   {
+    "text": "gravada.",
+    "start": 3.8
+   },
+   {
+    "text": "Cem.",
+    "start": 4.88
+   },
+   {
+    "text": "No",
+    "start": 5.68
+   },
+   {
+    "text": "fim",
+    "start": 5.8
+   },
+   {
+    "text": "da",
+    "start": 5.96
+   },
+   {
+    "text": "trilha,",
+    "start": 6.16
+   },
+   {
+    "text": "um",
+    "start": 6.68
+   },
+   {
+    "text": "fole",
+    "start": 6.8
+   },
+   {
+    "text": "gigante,",
+    "start": 7.16
+   },
+   {
+    "text": "do",
+    "start": 7.88
+   },
+   {
+    "text": "tamanho",
+    "start": 8.0
+   },
+   {
+    "text": "de",
+    "start": 8.36
+   },
+   {
+    "text": "um",
+    "start": 8.44
+   },
+   {
+    "text": "morro,",
+    "start": 8.56
+   },
+   {
+    "text": "soprando",
+    "start": 9.08
+   },
+   {
+    "text": "névoa",
+    "start": 9.6
+   },
+   {
+    "text": "por",
+    "start": 10.0
+   },
+   {
+    "text": "um",
+    "start": 10.12
+   },
+   {
+    "text": "cano.",
+    "start": 10.24
+   },
+   {
+    "text": "E",
+    "start": 11.04
+   },
+   {
+    "text": "o",
+    "start": 11.173
+   },
+   {
+    "text": "cano",
+    "start": 11.28
+   },
+   {
+    "text": "ia",
+    "start": 11.68
+   },
+   {
+    "text": "até",
+    "start": 11.92
+   },
+   {
+    "text": "a",
+    "start": 12.053
+   },
+   {
+    "text": "chaminé",
+    "start": 12.16
+   },
+   {
+    "text": "da",
+    "start": 12.56
+   },
+   {
+    "text": "torre",
+    "start": 12.72
+   },
+   {
+    "text": "dele.",
+    "start": 12.96
+   },
+   {
+    "text": "A",
+    "start": 13.76
+   },
+   {
+    "text": "névoa",
+    "start": 13.92
+   },
+   {
+    "text": "não",
+    "start": 14.36
+   },
+   {
+    "text": "protegia",
+    "start": 14.56
+   },
+   {
+    "text": "a",
+    "start": 15.08
+   },
+   {
+    "text": "vila.",
+    "start": 15.2
+   },
+   {
+    "text": "Prendia.",
+    "start": 15.76
+   },
+   {
+    "text": "Quem",
+    "start": 16.72
+   },
+   {
+    "text": "entrava",
+    "start": 16.88
+   },
+   {
+    "text": "não",
+    "start": 17.6
+   },
+   {
+    "text": "se",
+    "start": 17.76
+   },
+   {
+    "text": "perdia.",
+    "start": 18.0
+   },
+   {
+    "text": "Era",
+    "start": 18.64
+   },
+   {
+    "text": "pego.",
+    "start": 18.88
+   },
+   {
+    "text": "Trinta",
+    "start": 19.68
+   },
+   {
+    "text": "e",
+    "start": 19.92
+   },
+   {
+    "text": "sete.",
+    "start": 20.08
+   },
+   {
+    "text": "E",
+    "start": 20.8
+   },
+   {
+    "text": "quem",
+    "start": 20.88
+   },
+   {
+    "text": "empurrava",
+    "start": 21.12
+   },
+   {
+    "text": "a",
+    "start": 21.56
+   },
+   {
+    "text": "alavanca",
+    "start": 21.64
+   },
+   {
+    "text": "maior...",
+    "start": 22.08
+   },
+   {
+    "text": "de",
+    "start": 22.92
+   },
+   {
+    "text": "capacete...",
+    "start": 23.08
+   },
+   {
+    "text": "era",
+    "start": 24.16
+   },
+   {
+    "text": "a",
+    "start": 24.28
+   },
+   {
+    "text": "Lia.",
+    "start": 24.36
+   },
+   {
+    "text": "Três.",
+    "start": 25.12
+   },
+   {
+    "text": "Uma",
+    "start": 26.0
+   },
+   {
+    "text": "mão",
+    "start": 26.24
+   },
+   {
+    "text": "me",
+    "start": 26.48
+   },
+   {
+    "text": "agarrou",
+    "start": 26.68
+   },
+   {
+    "text": "pelo",
+    "start": 27.0
+   },
+   {
+    "text": "ombro.",
+    "start": 27.28
+   }
+  ]
+ }
+}
