@@ -74,7 +74,7 @@ const Comboio: React.FC<{ th: number; fase: number; teoE?: Expr; tiaoE?: Expr; t
     </>
   );
 };
-const dia = (f: number, extra: Partial<React.ComponentProps<typeof Mundo>> = {}) => <Mundo frame={f} preset="dia" festa={false} {...extra} />;
+const dia = (f: number, extra: Partial<React.ComponentProps<typeof Mundo>> = {}) => <Mundo frame={f} preset="dia" festa={false} multidao={false} {...extra} />;
 const noite = (f: number, extra: Partial<React.ComponentProps<typeof Mundo>> = {}) => <Mundo frame={f} preset="noite" festa={false} multidao={false} {...extra} />;
 
 // ---------- portão ----------
@@ -306,6 +306,7 @@ export const PLANOS_1: Plano[] = [
   {
     t0: W("n03", "por") - 0.05,
     nome: "carrinho-1",
+    mb: 4,
     cena: (f) => {
       const th = -2.1 + f * 0.0042;
       return (
@@ -317,9 +318,9 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f) => {
       const th = -2.1 + f * 0.0042;
-      const p = rua(th, -4.3);
+      const p = rua(th + 0.01, -9.5);
       const alvo = rua(th + 0.012);
-      return cam([p[0], 1.35, p[2]], [alvo[0], 1.05, alvo[2]], 34, { foco: [alvo[0], 1.0, alvo[2]], bokeh: 2.2 });
+      return cam([p[0], 1.7, p[2]], [alvo[0], 1.05, alvo[2]], 34, { foco: [alvo[0], 1.0, alvo[2]], bokeh: 1.6 });
     },
   },
   // P12 vindo para a câmera
@@ -368,7 +369,7 @@ export const PLANOS_1: Plano[] = [
     t0: W("n03", "em") - 0.05,
     nome: "parede-aerea",
     mb: 6,
-    cena: (f) => dia(700 + f, { alvoSombra: [0, 0, 0] }),
+    cena: (f) => dia(700 + f, { alvoSombra: [0, 0, 0], nuvens: false }),
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       return cam([lerp(10, -10, k), lerp(14, 150, k), lerp(52, 175, k)], [0, lerp(8, 0, k), lerp(10, -10, k)], lerp(45, 52, k), { roll: lerp(0.04, 0, k) });
@@ -381,7 +382,7 @@ export const PLANOS_1: Plano[] = [
     cena: (f) => dia(780 + f, { alvoSombra: [80, 0, 0] }),
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([lerp(64, 70, k), 1.5, lerp(5, 3.5, k)], [PG[0], lerp(6, 4.5, k), 0], 40, { roll: 0.02 });
+      return cam([lerp(52, 58, k), 1.4, lerp(7, 5, k)], [PG[0], lerp(13, 10, k), 0], 42, { roll: 0.02 });
     },
   },
   // P16 lembrança: a Lia acena no portão
@@ -442,7 +443,7 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f) => {
       const x = 2.4 - f * 0.024;
-      return cam([x - 0.5, 1.0, 3.2], [x - 0.6, 0.85, -0.2], 38, { foco: [x, 0.9, -0.2], bokeh: 3 });
+      return cam([x - 2.7, 1.15, 2.7], [x - 0.15, 0.85, -0.25], 40, { foco: [x, 0.9, -0.2], bokeh: 3 });
     },
   },
   // P19 close da Lia contando
@@ -475,7 +476,7 @@ export const PLANOS_1: Plano[] = [
     cena: (f) => noite(1000 + f, { luzes: 1, alvoSombra: [55, 0, 0] }),
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([lerp(40, 46, k), 2.0, lerp(14, 10, k)], [95, 5, -2], 38, { roll: -0.02 });
+      return cam([lerp(72, 76, k), 3.2, lerp(10, 7, k)], [96, 3.6, -5], 38, { roll: -0.02 });
     },
   },
   // P21 Guardião de lampião, de costas: "Não olha"
@@ -565,8 +566,9 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f) => {
       const p = rua(RUA_VIRA);
-      const out = rua(RUA_VIRA, -5.2);
-      return cam([out[0], 1.2, out[2]], [p[0], 1.1 + Math.max(0, f - 22) * 0.02, p[2]], 40, { foco: [p[0], 1, p[2]], bokeh: 1.5, ...{ pos: add([out[0], 1.2, out[2]], tremida(f, 0.02)) } });
+      const out = rua(RUA_VIRA + 0.06, -10.5);
+      const alvo = add(p, [0, 1.2 + Math.max(0, f - 22) * 0.035, 0]);
+      return cam(add([out[0], 1.6, out[2]], tremida(f, 0.02)), alvo, 38, { foco: [p[0], 1, p[2]], bokeh: 1.2 });
     },
   },
   // P26 cai de pé e dá um passo pra trás (pés, câmera lenta)
@@ -706,7 +708,7 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f) => {
       const x = -6 + f * 0.035;
-      return cam([x + 2.6, 0.5, 35.6], [x, 0.95, 33], 36, { foco: [x, 1, 33], bokeh: 3.5 });
+      return cam([x + 3.0, 0.85, 36.2], [x - 0.2, 1.15, 33], 36, { foco: [x, 1, 33], bokeh: 3.5 });
     },
   },
   // P34 o Tião veio junto (o chapéu enrosca no varal)
@@ -776,7 +778,7 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([PG[0] - 11.6 + k * 0.6, 0.95, 1.6], [PG[0] - 2.5, 1.7, 0], 36, { foco: [PG[0] - 3, 1.6, 0.2], bokeh: 2.2 });
+      return cam([PG[0] - 12.8 + k * 0.6, 1.35, 2.7], [PG[0] - 4.2, 1.45, -0.2], 32, { foco: [PG[0] - 3, 1.6, 0.2], bokeh: 2.2 });
     },
   },
   // P36 "Mais um passo e você morre, menino."

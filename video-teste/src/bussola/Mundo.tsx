@@ -644,8 +644,8 @@ const Luzes: React.FC<{ pal: Pal; alvo: [number, number, number] }> = ({ pal, al
   );
 };
 
-export type MundoProps = { frame: number; preset?: Preset; multidao?: boolean; festa?: boolean; alvoSombra?: [number, number, number] } & ExtrasProps;
-export const Mundo: React.FC<MundoProps> = ({ frame, preset = "aurora", multidao = true, festa = true, alvoSombra = [0, 0, 18], ...extras }) => {
+export type MundoProps = { frame: number; preset?: Preset; multidao?: boolean; festa?: boolean; nuvens?: boolean; alvoSombra?: [number, number, number] } & ExtrasProps;
+export const Mundo: React.FC<MundoProps> = ({ frame, preset = "aurora", multidao = true, festa = true, nuvens = true, alvoSombra = [0, 0, 18], ...extras }) => {
   const pal = PRESETS[preset];
   return (
     <>
@@ -653,7 +653,7 @@ export const Mundo: React.FC<MundoProps> = ({ frame, preset = "aurora", multidao
       <fog attach="fog" args={[pal.fog, pal.fogNear, pal.fogFar]} />
       <Luzes pal={pal} alvo={alvoSombra} />
       <Ceu pal={pal} />
-      <Nuvens pal={pal} />
+      {nuvens && <Nuvens pal={pal} />}
       <Morros />
       <Chao frame={frame} pal={pal} />
       <Pier />

@@ -74,7 +74,7 @@ export const PRESETS: Record<Preset, Pal> = {
     agua: "#4f9db0",
     nuvem: ["#c3cfe8", "#f4f6fb", "#ffffff"],
     estrelas: 0,
-    parede: "#c9ced4",
+    parede: "#b2bcb4",
   },
   noite: {
     top: "#050920",
@@ -97,7 +97,7 @@ export const PRESETS: Record<Preset, Pal> = {
     agua: "#1d3550",
     nuvem: ["#151c3c", "#2c3a6a", "#5e72ad"],
     estrelas: 1,
-    parede: "#55607f",
+    parede: "#6f7c98",
   },
   dourado: {
     top: "#5a82d2",

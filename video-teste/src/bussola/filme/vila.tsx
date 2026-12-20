@@ -58,14 +58,17 @@ void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; vec4 mvPositio
 #include <fog_pars_fragment>
 ${noiseGLSL}
 void main(){
-  vec3 p = vW*vec3(0.05,0.07,0.05) + vec3(seed*3.7 + t*0.05, -t*0.06, seed*1.3 - t*0.03);
+  vec3 p = vW*vec3(0.035,0.06,0.035) + vec3(seed*3.7 + t*0.04, -t*0.05, seed*1.3 - t*0.03);
   float n = fbm(p);
-  float n2 = fbm(p*2.7 + 11.0 + t*0.04);
-  float a = dens * (0.55 + 0.6*smoothstep(0.35, 0.75, n)) ;
-  float topo = alto*(0.65 + 0.5*n2);
-  a *= 1.0 - smoothstep(topo*0.45, topo, vW.y);
+  float n2 = fbm(p*2.3 + 11.0 + t*0.05);
+  float bill = smoothstep(0.3, 0.85, n*0.7 + n2*0.45);
+  float ang = atan(vW.z, vW.x);
+  float topo = alto*(0.55 + 0.7*fbm(vec3(ang*7.0 + seed, t*0.03, seed*2.1)));
+  float a = dens * (0.72 + 0.45*bill);
+  a *= 1.0 - smoothstep(topo*0.72, topo, vW.y);
   a *= smoothstep(-0.5, 1.5, vW.y);
-  vec3 c = cor * (0.82 + 0.32*n + 0.12*n2);
+  float luz = smoothstep(0.0, topo, vW.y);
+  vec3 c = cor * (0.6 + 0.55*bill) * (0.78 + 0.42*luz);
   gl_FragColor = vec4(c, clamp(a, 0.0, 1.0));
   #include <colorspace_fragment>
   #include <fog_fragment>
@@ -90,6 +93,7 @@ const ParedeNevoa: React.FC<{ t: number; dens: number; avanca: number; pal: Pal 
     c.mat.uniforms.t.value = t;
     c.mat.uniforms.dens.value = dens * (c.r > 100 ? 1 : 0.85);
     c.mat.uniforms.cor.value.set(pal.parede);
+    c.mat.uniforms.alto.value = 26 + c.s * 4;
   });
   const rIn = THREE.MathUtils.lerp(91, 62, avanca);
   inner.uniforms.t.value = t;
@@ -139,20 +143,20 @@ const LuzesNevoa: React.FC<{ t: number; k: number }> = ({ t, k }) => {
     return { geo, base };
   }, []);
   const mat = useMemo(
-    () => new THREE.PointsMaterial({ size: 1.6, map: spr(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }),
+    () => new THREE.PointsMaterial({ size: 2.6, map: spr(), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }),
     []
   );
   const P = geo.getAttribute("position") as THREE.BufferAttribute;
   const C = geo.getAttribute("color") as THREE.BufferAttribute;
   base.forEach((b, i) => {
     const on = i / N < k ? 1 : 0;
-    const bl = on * Math.pow(0.5 + 0.5 * Math.sin(t * b.f + b.ph), 3);
+    const bl = on * (0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * b.f + b.ph), 2));
     const a = b.a + Math.sin(t * 0.1 + b.ph) * 0.01;
     P.setXYZ(i, Math.cos(a) * b.d, MARGEM_Y + b.y + Math.sin(t * 0.7 + b.ph) * 0.3, Math.sin(a) * b.d);
     C.setXYZ(i, 0.75 * bl, 0.95 * bl, 1.0 * bl);
   });
   P.needsUpdate = C.needsUpdate = true;
-  return <points geometry={geo} material={mat} frustumCulled={false} renderOrder={1} />;
+  return <points geometry={geo} material={mat} frustumCulled={false} renderOrder={20} />;
 };
 
 // ---------- torre do Guardião ----------
@@ -316,7 +320,7 @@ const Cano: React.FC = () => {
 };
 
 // ---------- portão na beira da névoa ----------
-export const Portao: React.FC<{ aberto: number }> = ({ aberto }) => {
+export const Portao: React.FC<{ aberto: number; lanterna?: number }> = ({ aberto, lanterna = 0 }) => {
   const m = useMemo(
     () => ({
       madeira: new THREE.MeshStandardMaterial({ map: plankTex([1, 3], 26), roughness: 0.85 }),
@@ -324,6 +328,7 @@ export const Portao: React.FC<{ aberto: number }> = ({ aberto }) => {
       pedra: pedra(),
       terra: new THREE.MeshStandardMaterial({ map: dirtTex([2, 12]), roughness: 1 }),
       ferro: new THREE.MeshStandardMaterial({ color: "#2a2624", metalness: 0.6, roughness: 0.5 }),
+      vidro: new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.9, 0.8), toneMapped: false }),
     }),
     []
   );
@@ -364,6 +369,22 @@ export const Portao: React.FC<{ aberto: number }> = ({ aberto }) => {
       </mesh>
       {folha(-1)}
       {folha(1)}
+      {/* lanternas nos postes (de noite) */}
+      {lanterna > 0 &&
+        [-1, 1].map((s) => (
+          <group key={`l${s}`} position={[-0.42, 2.75, s * 1.75]}>
+            <mesh material={m.ferro} position={[0.12, 0.32, 0]}>
+              <boxGeometry args={[0.3, 0.05, 0.05]} />
+            </mesh>
+            <mesh material={m.ferro} position={[0, 0.17, 0]}>
+              <boxGeometry args={[0.26, 0.06, 0.26]} />
+            </mesh>
+            <mesh material={m.vidro}>
+              <boxGeometry args={[0.18, 0.26, 0.18]} />
+            </mesh>
+            <pointLight color="#ffa04a" intensity={lanterna * 6} distance={9} decay={1.6} />
+          </group>
+        ))}
       {/* trilha de terra até o portão (vem da vila, -x) */}
       <mesh position={[-14, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} material={m.terra} receiveShadow>
         <planeGeometry args={[34, 3]} />
@@ -384,12 +405,13 @@ export const Extras: React.FC<ExtrasProps & { frame: number; pal: Pal; preset: P
   torreCinza = 0,
   estouro = -1,
   portaoAberto = 0,
+  preset,
 }) => {
   const t = frame / 30;
   return (
     <>
       <Torre janela={janela} cinza={torreCinza} estouro={estouro} t={t} fumaca={fumacaChamine} pal={pal} />
-      <Portao aberto={portaoAberto} />
+      <Portao aberto={portaoAberto} lanterna={preset === "noite" ? 1 : 0} />
       {cano && <Cano />}
       {nevoa > 0.001 && <ParedeNevoa t={t} dens={nevoa} avanca={nevoaAvanca} pal={pal} />}
       {luzes > 0 && <LuzesNevoa t={t} k={luzes} />}
