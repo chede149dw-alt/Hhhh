@@ -1,6 +1,8 @@
 # Análise do vídeo de referência: "A espada com número"
 
-Material de estudo para produzir um vídeo **no mesmo formato e estilo**. A história, os bonecos, a voz e a marca serão nossos. Não copiar o roteiro, os personagens nem as cenas da referência, e não usar o @ do canal dela.
+Material de estudo para produzir um vídeo **no mesmo formato e estilo**. A história, os bonecos e a voz serão nossos. Não copiar o roteiro, os personagens nem as cenas da referência.
+
+> A marca d'água do Instagram (ícone + @) e a cartela final vêm do download e **não fazem parte do estilo**. O nosso vídeo sai **sem @, sem marca d'água e sem cartela**.
 
 Método: 2 quadros por segundo (308 quadros, em 20 folhas com marcação de tempo), 117 cortes detectados automaticamente, transcrição da narração com Whisper e medição do áudio.
 
@@ -11,14 +13,12 @@ Método: 2 quadros por segundo (308 quadros, em 20 folhas com marcação de temp
 | Item | Referência |
 |---|---|
 | Formato | Vertical 9:16 (arquivo 450x798, 30 fps) |
-| Duração | 2:34 (154 s). História até 2:30, depois 4 s de cartela final |
+| Duração | 2:34 (154 s). A história vai até 2:30 (o resto é a marca d'água do download) |
 | Cortes | ~117, ou seja, **um plano a cada 1,3 s** em média (de 0,5 s a 4 s) |
 | Narração | Português do Brasil, primeira pessoa (o menino, Miguel), contínua do início ao fim |
 | Ritmo da fala | ~478 palavras em 146 s ≈ **3,3 palavras/s**, sem pausas |
 | Legenda | **Nenhuma.** Não há texto na tela, só o número da espada |
 | Áudio | Voz + trilha o tempo todo (volume constante, ~−17 dB, sem silêncio) + efeitos |
-| Marca d'água | Ícone do Instagram + @ pequeno, que muda de canto em canto ao longo do vídeo |
-| Final | Último quadro escurece; logo do Instagram no centro, mudando de cor, com o @ embaixo |
 
 ---
 
@@ -232,7 +232,7 @@ Método: 2 quadros por segundo (308 quadros, em 20 folhas com marcação de temp
 - 2:25 Dentro da torre: a amiga, presa, com sorriso malvado. *"Só a Nina ficou lá dentro."*
 - 2:26.5 Uma mulher no vale grita, assustada. *"Aí alguém no vale chamou o meu nome."*
 - 2:28.5 O herói se vira de olhos arregalados. *"Eu conhecia aquela voz."*
-- 2:30 Tela escurece; cartela com o logo do Instagram e o @ (4 s).
+- 2:30 Fim da história. (Os 4 s seguintes são a marca d'água do Instagram: ignorar.)
 
 ---
 
@@ -251,7 +251,6 @@ Método: 2 quadros por segundo (308 quadros, em 20 folhas com marcação de temp
 - [ ] Duração: a referência tem 2:30. Dá para fazer uma "Parte 1" de 60 a 90 s com gancho.
 - [ ] Elenco: 4 a 6 bonecos com silhueta e cor próprias (herói, aliado ou traidor, mentor, pai ou mãe, figurante que vira "pedra").
 - [ ] Voz: ElevenLabs (está conectado) com uma voz de narrador jovem, ou a voz do próprio usuário.
-- [ ] O @ ou a marca para a cartela final.
 
 ### Etapa 1: roteiro e voz
 - [ ] Roteiro com ~3,3 palavras/s, frases curtas, diálogos ditos pelo narrador.
@@ -278,9 +277,9 @@ Método: 2 quadros por segundo (308 quadros, em 20 folhas com marcação de temp
 
 ### Etapa 4: entrega
 - [ ] Render 1080x1920 (ou 1440x2560), 30 fps, H.264.
-- [ ] Cartela final de 3 a 4 s com a nossa marca.
+- [ ] Sem @, sem marca d'água e sem cartela final: o vídeo termina no gancho.
 - [ ] Revisão quadro a quadro: nada preto, nada congelado, nenhum boneco cortado na borda.
 
 ### O que **não** fazer
 - Não copiar o enredo da espada, os nomes (Miguel, Nina, Bento), o visual dos bonecos ou os planos da referência.
-- Não usar o @ nem o logo do canal de referência.
+- Não colocar @, marca d'água nem cartela final.
