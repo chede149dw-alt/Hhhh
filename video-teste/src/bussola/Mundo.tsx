@@ -8,6 +8,8 @@ import { cobbleTex, grassTex, plankTex, roofTex, stoneBlockTex, timberTex, water
 import { cabeloMultidao } from "./lib/cabelo";
 import { faceTex, Expr } from "./lib/rosto";
 import { rng } from "./lib/util";
+import { PRESETS, Pal, Preset } from "./lib/presets";
+import { Extras, ExtrasProps } from "./filme/vila";
 
 export const LAGO_R = 28;
 export const MARGEM_Y = 0.6;
@@ -25,17 +27,24 @@ export const PALETA = {
 
 // ---------- céu ----------
 const skyVert = `varying vec3 vDir; void main(){ vDir = normalize((modelMatrix*vec4(position,1.0)).xyz - cameraPosition); gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.0);} `;
-const skyFrag = `uniform vec3 top; uniform vec3 mid; uniform vec3 hor; uniform vec3 sunCol; uniform vec3 sunDir; varying vec3 vDir;
+const skyFrag = `uniform vec3 top; uniform vec3 mid; uniform vec3 hor; uniform vec3 sunCol; uniform vec3 sunDir; uniform float estrelas; varying vec3 vDir;
+float h3(vec3 p){ p = fract(p*0.3183099+0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 void main(){ vec3 d = normalize(vDir); float h = d.y;
  vec3 c = mix(hor, mid, smoothstep(-0.02, 0.2, h)); c = mix(c, top, smoothstep(0.16, 0.8, h));
  float s = max(dot(d, normalize(sunDir)), 0.0);
  c += sunCol * (pow(s, 6.0)*0.35 + pow(s, 64.0)*0.6) ;
  c = mix(c, hor*1.02, smoothstep(0.0, -0.15, h));
+ if (estrelas > 0.0) {
+   vec3 q = floor(d*260.0); float st = h3(q);
+   float tw = step(0.9965, st) * smoothstep(0.02, 0.25, h);
+   c += vec3(0.85,0.9,1.0) * tw * estrelas * (0.5 + 0.5*h3(q+3.1));
+   c += sunCol * smoothstep(0.9993, 0.99955, s) * 1.4 * estrelas; // lua
+ }
  gl_FragColor = vec4(c, 1.0);
  #include <colorspace_fragment>
 }`;
 
-export function makeSkyMaterial() {
+export function makeSkyMaterial(pal: Pal = PRESETS.aurora) {
   return new THREE.ShaderMaterial({
     vertexShader: skyVert,
     fragmentShader: skyFrag,
@@ -43,17 +52,18 @@ export function makeSkyMaterial() {
     depthWrite: false,
     fog: false,
     uniforms: {
-      top: { value: PALETA.ceuTopo },
-      mid: { value: PALETA.ceuMeio },
-      hor: { value: PALETA.horizonte },
-      sunCol: { value: PALETA.sol },
-      sunDir: { value: SOL },
+      top: { value: new THREE.Color(pal.top) },
+      mid: { value: new THREE.Color(pal.mid) },
+      hor: { value: new THREE.Color(pal.hor) },
+      sunCol: { value: new THREE.Color(pal.sunCol) },
+      sunDir: { value: pal.sunDir },
+      estrelas: { value: pal.estrelas },
     },
   });
 }
 
-const Ceu: React.FC = () => {
-  const m = useMemo(makeSkyMaterial, []);
+const Ceu: React.FC<{ pal: Pal }> = ({ pal }) => {
+  const m = useMemo(() => makeSkyMaterial(pal), [pal]);
   return (
     <mesh material={m} renderOrder={-10} frustumCulled={false}>
       <sphereGeometry args={[480, 32, 16]} />
@@ -62,23 +72,26 @@ const Ceu: React.FC = () => {
 };
 
 // Ambiente para reflexos (água, metal): o próprio céu num PMREM.
-const Ambiente: React.FC = () => {
+const Ambiente: React.FC<{ pal: Pal }> = ({ pal }) => {
   const { gl, scene } = useThree();
   useLayoutEffect(() => {
     const s = new THREE.Scene();
-    const m = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), makeSkyMaterial());
+    const m = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), makeSkyMaterial(pal));
     s.add(m);
     const pm = new THREE.PMREMGenerator(gl);
     const rt = pm.fromScene(s, 0.02);
     scene.environment = rt.texture;
-    scene.environmentIntensity = 0.6;
+    scene.environmentIntensity = pal.env;
     pm.dispose();
-  }, [gl, scene]);
+    return () => {
+      rt.dispose();
+    };
+  }, [gl, scene, pal]);
   return null;
 };
 
 // ---------- nuvens fofas ----------
-const Nuvens: React.FC = () => {
+const Nuvens: React.FC<{ pal: Pal }> = ({ pal }) => {
   const { geo, mat } = useMemo(() => {
     const r = rng(101);
     const parts: THREE.BufferGeometry[] = [];
@@ -102,14 +115,14 @@ const Nuvens: React.FC = () => {
     // cor por vértice: lado do sol pêssego-rosado, sombra lilás, topo claro
     const nrm = geo.getAttribute("normal");
     const cols = new Float32Array(nrm.count * 3);
-    const lav = new THREE.Color("#b9a9e2"),
-      rosa = new THREE.Color("#f7b4c6"),
-      pes = new THREE.Color("#ffe0c8"),
+    const lav = new THREE.Color(pal.nuvem[0]),
+      rosa = new THREE.Color(pal.nuvem[1]),
+      pes = new THREE.Color(pal.nuvem[2]),
       c = new THREE.Color();
     const nv = new THREE.Vector3();
     for (let i = 0; i < nrm.count; i++) {
       nv.fromBufferAttribute(nrm, i);
-      const sun = Math.max(0, nv.dot(SOL));
+      const sun = Math.max(0, nv.dot(pal.sunDir));
       const up = Math.max(0, nv.y);
       c.copy(lav).lerp(rosa, Math.min(1, up * 0.9 + sun * 0.5)).lerp(pes, Math.pow(sun, 1.5) * 0.9);
       cols.set([c.r, c.g, c.b], i * 3);
@@ -117,12 +130,12 @@ const Nuvens: React.FC = () => {
     geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
     const mat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false });
     return { geo, mat };
-  }, []);
+  }, [pal]);
   return <mesh geometry={geo} material={mat} />;
 };
 
 // ---------- chão, margem, lago ----------
-const Chao: React.FC<{ frame: number }> = ({ frame }) => {
+const Chao: React.FC<{ frame: number; pal: Pal }> = ({ frame, pal }) => {
   const grass = useMemo(() => new THREE.MeshStandardMaterial({ map: grassTex([90, 90]), roughness: 0.95 }), []);
   const shore = useMemo(() => new THREE.MeshStandardMaterial({ map: cobbleTex([60, 3.5]), roughness: 0.9 }), []);
   const lip = useMemo(() => new THREE.MeshStandardMaterial({ map: stoneBlockTex([30, 1]), roughness: 0.9 }), []);
@@ -139,6 +152,7 @@ const Chao: React.FC<{ frame: number }> = ({ frame }) => {
       }),
     [nrm]
   );
+  water.color.set(pal.agua);
   const t = frame / 30;
   nrm.offset.set(t * 0.012, t * 0.008);
   return (
@@ -283,7 +297,7 @@ function roofGeo(w: number, d: number, rh: number) {
   return g;
 }
 
-const Casas: React.FC = () => {
+const Casas: React.FC<{ janela: number }> = ({ janela }) => {
   const mats = useMemo(() => {
     const walls = ESTILOS.map(([k, p, b]) => {
       const t2 = timberTex(`${k}2`, p, b, 2);
@@ -298,16 +312,18 @@ const Casas: React.FC = () => {
       return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
     });
     const chim = new THREE.MeshStandardMaterial({ map: stoneBlockTex([1, 2]), roughness: 0.9 });
-    return { walls, roofs, chim };
+    const geos = CASAS.map((c) => ({ body: new RoundedBoxGeometry(c.w, c.h, c.d, 2, 0.06), roof: roofGeo(c.w, c.d, c.w * 0.55) }));
+    return { walls, roofs, chim, geos };
   }, []);
+  mats.walls.forEach((w) => [2, 3].forEach((k) => (w[k].emissiveIntensity = janela)));
   return (
     <group>
       {CASAS.map((c, i) => {
         const rh = c.w * 0.55;
         return (
           <group key={i} position={[c.x, MARGEM_Y, c.z]} rotation={[0, c.rot, 0]}>
-            <mesh position={[0, c.h / 2, 0]} geometry={new RoundedBoxGeometry(c.w, c.h, c.d, 2, 0.06)} material={mats.walls[c.style][c.floors]} castShadow receiveShadow />
-            <mesh position={[0, c.h, 0]} geometry={roofGeo(c.w, c.d, rh)} material={mats.roofs[c.roof]} castShadow receiveShadow />
+            <mesh position={[0, c.h / 2, 0]} geometry={mats.geos[i].body} material={mats.walls[c.style][c.floors]} castShadow receiveShadow />
+            <mesh position={[0, c.h, 0]} geometry={mats.geos[i].roof} material={mats.roofs[c.roof]} castShadow receiveShadow />
             <mesh position={[c.w * 0.25, c.h + rh * 0.7, -c.d * 0.2]} material={mats.chim} castShadow>
               <boxGeometry args={[0.8, rh * 0.9, 0.8]} />
             </mesh>
@@ -598,11 +614,11 @@ const Multidao: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 // ---------- luzes ----------
-const Luzes: React.FC = () => {
+const Luzes: React.FC<{ pal: Pal; alvo: [number, number, number] }> = ({ pal, alvo }) => {
   const sun = useRef<THREE.DirectionalLight>(null);
   useLayoutEffect(() => {
     const l = sun.current!;
-    l.target.position.set(0, 0, 18);
+    l.target.position.set(...alvo);
     l.target.updateMatrixWorld();
     const c = l.shadow.camera as THREE.OrthographicCamera;
     c.left = -45;
@@ -616,34 +632,39 @@ const Luzes: React.FC = () => {
     l.shadow.bias = -0.0004;
     l.shadow.normalBias = 0.03;
     l.shadow.radius = 3;
-  }, []);
-  const p = SOL.clone().multiplyScalar(120).add(new THREE.Vector3(0, 0, 18));
+  }, [alvo]);
+  const p = pal.sunDir.clone().multiplyScalar(120).add(new THREE.Vector3(...alvo));
   return (
     <>
-      <directionalLight ref={sun} position={p} color="#ffc293" intensity={3.0} castShadow />
-      <hemisphereLight args={["#f2b3c9", "#6b5266", 1.05]} />
-      {/* contraluz lilás do lado oposto ao sol (recorte nas bordas) */}
-      <directionalLight position={[60, 25, 70]} color="#a9a3ee" intensity={0.9} />
+      <directionalLight ref={sun} position={p} color={pal.sunLight} intensity={pal.sunI} castShadow />
+      <hemisphereLight args={[pal.hemiSky, pal.hemiGround, pal.hemiI]} />
+      {/* contraluz do lado oposto ao sol (recorte nas bordas) */}
+      <directionalLight position={[60, 25, 70]} color={pal.rim} intensity={pal.rimI} />
     </>
   );
 };
 
-export const Mundo: React.FC<{ frame: number }> = ({ frame }) => (
-  <>
-    <Ambiente />
-    <fog attach="fog" args={[PALETA.nevoa, 70, 340]} />
-    <Luzes />
-    <Ceu />
-    <Nuvens />
-    <Morros />
-    <Chao frame={frame} />
-    <Pier />
-    <Casas />
-    <Arvores />
-    <Bandeirinhas />
-    <Multidao frame={frame} />
-  </>
-);
+export type MundoProps = { frame: number; preset?: Preset; multidao?: boolean; festa?: boolean; alvoSombra?: [number, number, number] } & ExtrasProps;
+export const Mundo: React.FC<MundoProps> = ({ frame, preset = "aurora", multidao = true, festa = true, alvoSombra = [0, 0, 18], ...extras }) => {
+  const pal = PRESETS[preset];
+  return (
+    <>
+      <Ambiente pal={pal} />
+      <fog attach="fog" args={[pal.fog, pal.fogNear, pal.fogFar]} />
+      <Luzes pal={pal} alvo={alvoSombra} />
+      <Ceu pal={pal} />
+      <Nuvens pal={pal} />
+      <Morros />
+      <Chao frame={frame} pal={pal} />
+      <Pier />
+      <Casas janela={pal.janela} />
+      <Arvores />
+      {festa && <Bandeirinhas />}
+      {multidao && <Multidao frame={frame} />}
+      <Extras frame={frame} pal={pal} preset={preset} {...extras} />
+    </>
+  );
+};
 
 // terra batida na entrada do píer (pequeno detalhe)
 export const _dirt = dirtTex;

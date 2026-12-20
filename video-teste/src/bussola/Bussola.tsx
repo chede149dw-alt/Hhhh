@@ -64,7 +64,12 @@ export function displayTex(text: string, on: number) {
       ctx.stroke();
     }
     if (on > 0) {
-      ctx.font = "bold 150px 'DejaVu Sans', sans-serif";
+      let fs = 150;
+      ctx.font = `bold ${fs}px 'DejaVu Sans', sans-serif`;
+      while (ctx.measureText(text).width > w * 0.88 && fs > 40) {
+        fs -= 6;
+        ctx.font = `bold ${fs}px 'DejaVu Sans', sans-serif`;
+      }
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.shadowColor = `rgba(90,255,255,${on})`;

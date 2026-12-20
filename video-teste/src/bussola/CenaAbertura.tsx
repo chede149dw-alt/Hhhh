@@ -35,13 +35,13 @@ export const planoDe = (f: number) => {
   return { i, f0: CORTES[i], f1: CORTES[i + 1], t: (f - CORTES[i]) / (CORTES[i + 1] - CORTES[i]) };
 };
 
-const TEO_PIER: V3 = [0, DECK_Y, PIER_FIM + 0.55];
-const TEO_AGUA: V3 = [0, 0, 11.4];
-const MERGULHO: V3 = [0, 0, 12.3];
-const GUARD_POS: V3 = [1.05, DECK_Y, PIER_FIM + 2.2];
+export const TEO_PIER: V3 = [0, DECK_Y, PIER_FIM + 0.55];
+export const TEO_AGUA: V3 = [0, 0, 11.4];
+export const MERGULHO: V3 = [0, 0, 12.3];
+export const GUARD_POS: V3 = [1.05, DECK_Y, PIER_FIM + 2.2];
 
 // ---------------- Téo ----------------
-function teo(f: number) {
+export function teo(f: number) {
   const sec = f / 30;
   let pos: V3 = TEO_PIER;
   let pitch = 0;
@@ -102,7 +102,7 @@ function teo(f: number) {
 }
 
 // ---------------- Guardião ----------------
-function guardiao(f: number): { expr: Expr; pose: Pose } {
+export function guardiao(f: number): { expr: Expr; pose: Pose } {
   const pose: Pose = { cabecaY: 0, bracoE: Math.sin(f / 20) * 0.03 };
   const base: Expr = { olhos: "normal", boca: "reta", sob: "normal", barba: "#eceae6", sobCor: "#f2f0ea", sobGrossa: true };
   if (f < 270) return { expr: base, pose };

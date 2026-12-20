@@ -420,6 +420,97 @@ export function barba(seed: number, est: EstiloCabelo): THREE.BufferGeometry {
   return montar(ms, est);
 }
 
+
+// Trança (Lia): liso, repartido no meio, puxado para a nuca e uma trança comprida caindo nas costas.
+export function cabeloTranca(seed: number, est: EstiloCabelo, comTopo = true): THREE.BufferGeometry {
+  const r = rng(seed);
+  const j = (a: number) => (r() - 0.5) * 2 * a;
+  const ms: Mecha[] = [];
+  const Z = v(0, 0, 0);
+  const NUCA = v(0, -0.12, -0.74);
+  if (comTopo) {
+    // duas metades do topo (risca no meio), da testa até a nuca
+    for (const sx of [-1, 1])
+      for (let i = 0; i < 4; i++) {
+        const u = (i + 0.5) / 4; // 0..1 a partir da risca
+        const x0 = sx * (0.04 + u * 0.6);
+        ms.push({
+          raiz: Z, dir: Z, curva: Z, comp: 1,
+          pontos: [v(x0, 0.62, 0.6), v(x0 * 1.25, 0.84, 0.25), v(x0 * 1.2, 0.72, -0.5), v(NUCA.x + sx * 0.08 + j(0.02), NUCA.y + 0.1, NUCA.z)],
+          larg: 0.42,
+          vinco: 0.16,
+          ponta: 0.55,
+          torcao: sx * 0.15,
+          cima: v(x0, 1, 0),
+        });
+      }
+    // laterais por cima da orelha
+    for (const sx of [-1, 1])
+      for (let k = 0; k < 2; k++)
+        ms.push({
+          raiz: Z, dir: Z, curva: Z, comp: 1,
+          pontos: [v(sx * 0.66, 0.5 - k * 0.12, 0.55), v(sx * 0.8, 0.3 - k * 0.1, 0.15), v(sx * 0.76, 0.12 - k * 0.1, -0.45), v(sx * 0.15, NUCA.y + 0.02, NUCA.z)],
+          larg: 0.42,
+          vinco: 0.15,
+          ponta: 0.55,
+          cima: v(sx, 0.2, 0),
+        });
+    // nuca lisa
+    for (let i = 0; i < 4; i++) {
+      const x = -0.45 + i * 0.3;
+      ms.push({
+        raiz: Z, dir: Z, curva: Z, comp: 1,
+        pontos: [v(x * 1.05, 0.5, -0.74), v(x * 1.1, 0.25, -0.8), v(x * 0.8, 0.0, -0.8), v(x * 0.2, NUCA.y, NUCA.z - 0.02)],
+        larg: 0.4,
+        vinco: 0.15,
+        ponta: 0.55,
+        cima: v(x, 0, -1),
+      });
+    }
+    // mechas soltas na frente das orelhas (emolduram o rosto)
+    for (const sx of [-1, 1])
+      ms.push({
+        raiz: Z, dir: Z, curva: Z, comp: 1,
+        pontos: [v(sx * 0.3, 0.64, 0.68), v(sx * 0.6, 0.55, 0.8), v(sx * 0.72, 0.05, 0.75), v(sx * 0.7, -0.35, 0.68)],
+        larg: 0.26,
+        vinco: 0.24,
+        torcao: sx * 0.5,
+        cima: v(sx * 0.3, 0, 1),
+      });
+  }
+  // a trança: gomos alternados, cada um cruzando de um lado para o outro
+  const N = 9;
+  for (let k = 0; k < N; k++) {
+    const sx = k % 2 ? 1 : -1;
+    const y0 = -0.08 - k * 0.2;
+    const zb = -0.74 + k * 0.012;
+    const w = 0.3 - k * 0.012;
+    ms.push({
+      raiz: Z, dir: Z, curva: Z, comp: 1,
+      pontos: [v(sx * 0.13, y0, zb), v(sx * 0.1, y0 - 0.09, zb - 0.12), v(-sx * 0.06, y0 - 0.2, zb - 0.12), v(-sx * 0.12, y0 - 0.3, zb)],
+      larg: w,
+      vinco: 0.42,
+      ponta: 0.45,
+      cima: v(sx * 0.4, 0, -1),
+    });
+  }
+  // pontinha solta depois do laço
+  const yf = -0.08 - N * 0.2;
+  for (let i = 0; i < 3; i++) {
+    const x = (i - 1) * 0.06;
+    ms.push({
+      raiz: Z, dir: Z, curva: Z, comp: 1,
+      pontos: [v(x, yf + 0.02, -0.64), v(x * 1.5, yf - 0.08, -0.68), v(x * 2.5, yf - 0.18, -0.66), v(x * 3, yf - 0.3, -0.6)],
+      larg: 0.16,
+      vinco: 0.3,
+      cima: v(0, 0, -1),
+    });
+  }
+  const extras: THREE.BufferGeometry[] = comTopo ? capacete(0.3, 1.27, 1.0) : [];
+  const g = montar(ms, est, extras);
+  return g;
+}
+
 // Versões leves para a multidão (poucas mechas, poucos segmentos, cor cinza para tingir por instância).
 export function cabeloMultidao(tipo: number, seed: number): THREE.BufferGeometry {
   const old = SEG;

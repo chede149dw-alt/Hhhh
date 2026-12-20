@@ -32,12 +32,12 @@ const rbox = (w: number, h: number, d: number, r = 0.08) => {
 };
 
 // ---------- roupas pintadas ----------
-type Paint = (ctx: CanvasRenderingContext2D, w: number, h: number) => void;
-const mat = (key: string, paint: Paint, rough = 0.85) =>
+export type Paint = (ctx: CanvasRenderingContext2D, w: number, h: number) => void;
+export const mat = (key: string, paint: Paint, rough = 0.85) =>
   new THREE.MeshStandardMaterial({ map: canvasTex(key, 512, 512, paint), roughness: rough });
 
 // ---------- detalhes de costura ----------
-function pesponto(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, cor: string, lw = 3) {
+export function pesponto(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, cor: string, lw = 3) {
   ctx.save();
   ctx.strokeStyle = cor;
   ctx.lineWidth = lw;
@@ -49,7 +49,7 @@ function pesponto(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: num
   ctx.restore();
 }
 // faixa bordada: base escura com losangos cruzados (como os punhos da referência, mas com motivo próprio)
-function faixaBordada(ctx: CanvasRenderingContext2D, y: number, w: number, hh: number, base: string, linha: string) {
+export function faixaBordada(ctx: CanvasRenderingContext2D, y: number, w: number, hh: number, base: string, linha: string) {
   ctx.fillStyle = base;
   ctx.fillRect(0, y, w, hh);
   ctx.strokeStyle = linha;
@@ -85,9 +85,9 @@ function rebites(ctx: CanvasRenderingContext2D, y: number, w: number, n: number,
     ctx.fill();
   }
 }
-const solid = (c: string, rough = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
+export const solid = (c: string, rough = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
 
-function noise(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number, a = 0.06) {
+export function noise(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number, a = 0.06) {
   const r = rng(seed);
   for (let i = 0; i < 700; i++) {
     const v = r() > 0.5 ? 255 : 0;
@@ -108,7 +108,7 @@ export type Spec = {
 
 const skin = "#e9b98e";
 
-function tunicFront(base: string, dark: string, belt: string, neck = true): Paint {
+export function tunicFront(base: string, dark: string, belt: string, neck = true): Paint {
   return (ctx, w, h) => {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
@@ -146,7 +146,7 @@ function tunicFront(base: string, dark: string, belt: string, neck = true): Pain
     ctx.fillRect(0, h * 0.93, w, h * 0.07);
   };
 }
-function tunicSide(base: string, dark: string, belt: string): Paint {
+export function tunicSide(base: string, dark: string, belt: string): Paint {
   return (ctx, w, h) => {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
@@ -157,18 +157,18 @@ function tunicSide(base: string, dark: string, belt: string): Paint {
     ctx.fillRect(0, h * 0.93, w, h * 0.07);
   };
 }
-function sleeve(base: string, dark: string, handFrac = 0.2): Paint {
+export function sleeve(base: string, dark: string, handFrac = 0.2, mao = skin): Paint {
   return (ctx, w, h) => {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
     noise(ctx, w, h, 7);
     ctx.fillStyle = dark;
     ctx.fillRect(0, h * (1 - handFrac) - 22, w, 22);
-    ctx.fillStyle = skin;
+    ctx.fillStyle = mao;
     ctx.fillRect(0, h * (1 - handFrac), w, h * handFrac);
   };
 }
-function pants(base: string, boot: string, bootFrac = 0.3): Paint {
+export function pants(base: string, boot: string, bootFrac = 0.3): Paint {
   return (ctx, w, h) => {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, w, h);
@@ -180,7 +180,7 @@ function pants(base: string, boot: string, bootFrac = 0.3): Paint {
   };
 }
 
-const six = (side: THREE.Material, top: THREE.Material, bottom: THREE.Material, front: THREE.Material, back: THREE.Material) => [
+export const six = (side: THREE.Material, top: THREE.Material, bottom: THREE.Material, front: THREE.Material, back: THREE.Material) => [
   side,
   side,
   top,
@@ -190,7 +190,7 @@ const six = (side: THREE.Material, top: THREE.Material, bottom: THREE.Material, 
 ];
 
 // ---------- cabelos ----------
-function strawHat() {
+export function strawHat() {
   const m = new THREE.MeshStandardMaterial({ map: strawTex(), roughness: 0.9 });
   const band = new THREE.MeshStandardMaterial({ color: "#7a3b2a", roughness: 0.8 });
   return (
@@ -468,8 +468,13 @@ export const Boneco: React.FC<{
   handRef?: React.RefObject<THREE.Group | null>;
   headRef?: React.RefObject<THREE.Group | null>;
   largura?: number; // tronco mais largo (Tião)
-}> = ({ spec, expr, pose = {}, position = [0, 0, 0], rotY = 0, handRef, headRef, largura = 1 }) => {
+  pele?: string; // troca a cor da pele (susto: "ficou branco")
+  naMao?: React.ReactNode; // objeto na mão direita (unidades de stud, origem na ponta do braço)
+  naMaoE?: React.ReactNode;
+  escala?: number;
+}> = ({ spec, expr, pose = {}, position = [0, 0, 0], rotY = 0, handRef, headRef, largura = 1, pele, naMao, naMaoE, escala = 1 }) => {
   const skinMat = useMemo(() => new THREE.MeshStandardMaterial({ color: spec.pele, roughness: 0.6 }), [spec.pele]);
+  skinMat.color.set(pele ?? spec.pele);
   const faceMat = useMemo(
     () => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }),
     []
@@ -480,7 +485,7 @@ export const Boneco: React.FC<{
   const pivotY = 2.6;
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      <group scale={ESCALA}>
+      <group scale={ESCALA * escala}>
         <group position={[0, pivotY, 0]} rotation={[p.pitch ?? 0, 0, 0]}>
           <group position={[0, -pivotY, 0]}>
             {/* pernas */}
@@ -501,7 +506,12 @@ export const Boneco: React.FC<{
                   rotation={[s < 0 ? p.bracoE ?? 0 : p.bracoD ?? 0, 0, (s < 0 ? -(p.bracoEz ?? 0) : p.bracoDz ?? 0) * 1]}
                 >
                   <mesh position={[0, -0.9, 0]} geometry={rbox(0.98, 2, 0.98, 0.05)} material={spec.braco} castShadow receiveShadow />
-                  {s > 0 && <group ref={handRef} position={[0, -1.95, 0]} />}
+                  {s > 0 && (
+                    <group ref={handRef} position={[0, -1.95, 0]}>
+                      {naMao}
+                    </group>
+                  )}
+                  {s < 0 && naMaoE && <group position={[0, -1.95, 0]}>{naMaoE}</group>}
                 </group>
               ))}
               {/* cabeça */}
