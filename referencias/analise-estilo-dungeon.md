@@ -118,3 +118,17 @@ Como o design foi adaptado:
 
 Próximos passos: versão de costas e de 3/4, close de rosto com expressões (bravo, surpreso, sorrindo de lado),
 mãos para fora do bolso, e o primeiro teste animado (respirar + piscar + câmera em zoom lento).
+
+## Achados da 2ª análise (aplicados no motor/)
+
+- **Contorno** não é preto: é a cor de cada peça escurecida (mistura para roxo-escuro ~58%).
+- **Sombra**: uma só, suave, deslocada contra a luz; roupas escuras vão para quase-preto (não para lilás).
+- **Luz de borda** colorida pelo ambiente (roxo da masmorra, laranja do guardião, vermelho da porta), só de um lado.
+- **Boca falando** troca de forma a cada 2–3 quadros; **piscada** = 4 quadros (meio, fechado, fechado, meio).
+- **Reação em 3 tempos** nos closes: olhos sobem → cabeça inclina + meio sorriso → câmera aproxima.
+- **Câmera**: nunca parada (deriva de câmera na mão), depois de cada corte "chega" deslocada e assenta em ~0,45 s; tremida com decaimento em impacto.
+- **Golpe**: meia-lua brilhante (3 camadas: escuro, roxo, núcleo branco) varrendo em ~5 quadros → 2–3 quadros de linhas radiais + clarão → faíscas, lascas com gravidade, barra de vida caindo com número vermelho.
+- **Sombra viva**: silhueta roxo-escura com borda brilhante desfocada; asas de morcego abrindo com "estouro"; olhos claros acendendo.
+- **Cartas de jogo** entram com "pop" (escala com overshoot) e ficam acima da legenda, nunca embaixo dela.
+
+Motor: `motor/` (canvas 2D). `node render.mjs cenas/teste01.json` gera voz de prévia, quadros, efeitos sonoros e trilha (sons.py) e salva em `videos/`.

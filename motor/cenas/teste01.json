@@ -1,0 +1,33 @@
+{
+  "titulo": "Teste de estilo 01: o guardião de pedra",
+  "fps": 30,
+  "voz": { "espeak": "pt-br", "velocidade": 178, "tom": 38 },
+  "planos": [
+    { "id": "gancho", "fala": "Todo mundo achava que ele era o mais fraco.", "destaque": ["FRACO"], "min": 2.4,
+      "sons": [{ "t": 0.0, "som": "grave" }] },
+    { "id": "corredor", "fala": "Nível um. Sozinho. Na masmorra mais funda do reino.", "destaque": ["UM.", "UM", "MASMORRA"], "min": 2.8,
+      "sons": [{ "t": 0.0, "som": "whoosh" }] },
+    { "id": "missao", "fala": "A missão dizia: guardião de pedra.", "destaque": ["MISSÃO", "PEDRA."], "min": 2.3,
+      "sons": [{ "t": 0.05, "som": "pop" }] },
+    { "id": "olho", "fala": "Aí a parede abriu o olho.", "destaque": ["OLHO."], "min": 2.2,
+      "sons": [{ "t": 0.1, "som": "rachadura" }, { "t": 0.95, "som": "estrondo" }] },
+    { "id": "revela", "fala": "Um guardião inteiro, acordando.", "destaque": ["GUARDIÃO"], "min": 2.4,
+      "sons": [{ "t": 0.0, "som": "rugido" }] },
+    { "id": "level", "fala": "Level oitenta.", "destaque": ["OITENTA."], "min": 1.6,
+      "sons": [{ "t": 0.0, "som": "pop" }, { "t": 0.3, "som": "brilho" }] },
+    { "id": "reacao", "fala": "E ele nem piscou.", "destaque": ["PISCOU."], "min": 2.2,
+      "sons": [] },
+    { "id": "sombra", "fala": "A sombra dele abriu as asas.", "destaque": ["SOMBRA", "ASAS."], "min": 2.3,
+      "sons": [{ "t": 0.6, "som": "whoosh" }, { "t": 0.7, "som": "magia" }] },
+    { "id": "ergue", "fala": "E levantou, maior que a parede.", "destaque": ["MAIOR"], "min": 2.4,
+      "sons": [{ "t": 0.0, "som": "magia" }, { "t": 0.2, "som": "grave" }] },
+    { "id": "golpe", "fala": "Um golpe só.", "destaque": ["GOLPE"], "min": 2.0,
+      "sons": [{ "t": 0.12, "som": "whoosh" }, { "t": 0.36, "som": "impacto" }, { "t": 0.9, "som": "dano" }] },
+    { "id": "desmorona", "fala": "O guardião desmoronou.", "destaque": ["DESMORONOU."], "min": 2.2,
+      "sons": [{ "t": 0.0, "som": "estrondo" }] },
+    { "id": "completa", "fala": "Missão completa.", "destaque": ["COMPLETA."], "min": 1.8,
+      "sons": [{ "t": 0.0, "som": "pop" }, { "t": 0.1, "som": "ding" }] },
+    { "id": "final", "fala": "Só que atrás da parede, tinha mais alguém.", "destaque": ["ALGUÉM."], "min": 3.4,
+      "sons": [{ "t": 0.6, "som": "grave" }] }
+  ]
+}
