@@ -2,7 +2,7 @@
 (function () {
   const C = window.Cenarios, P = window.Protagonista, E = window.Estilo, F = window.Efeitos, U = window.UI;
   const K = window.Pedra, G = window.Guilda, N = window.Figurantes;
-  const CAB = -844;
+  const CAB = window.Protagonista.CENTRO_CABECA;
   const pe = (yCabeca, esc) => yCabeca - CAB * esc;
 
   // ---------- luzes ----------
@@ -39,11 +39,11 @@
       camera: (t, a) => ({ x: 540, y: 960, zoom: a.chave([[0, 1.0], [a.d, 1.08]]) }),
       desenhar(ctx, t, a) {
         a.desfocado((x) => { G.salao(x, t, { destaque: 6 }); turmaDeFrente(x, t, a, 'ri', 1560, 0.8, false); }, 5, 0.1);
-        const esc = 2.0, yc = 760;
+        const esc = 2.0, yc = 720;
         P.desenhar(ctx, { x: 540, y: pe(yc, esc), escala: esc, respira: t * 0.35, cabeca: { ...P.EXPRESSOES.tedio, piscar: P.piscar(a.f + 40), olharX: a.chave([[0, 0], [1.2, 0], [1.5, -0.6]]) }, borda: '#ffcf8a', bordaForca: 0.45, bordaDir: [1, -0.6] });
       },
-      luz: () => LUZ_GUILDA([{ x: 540, y: 760, r: 900, cor: '#ffffff', i: 0.6 }]),
-      tela(ctx, t) { U.etiqueta(ctx, 540, 300, 1, '???', 2.0, E.clamp(t * 6, 0, 1)); },
+      luz: () => LUZ_GUILDA([{ x: 540, y: 820, r: 1150, cor: '#ffffff', i: 0.75 }]),
+      tela(ctx, t) { U.etiqueta(ctx, 540, 190, 1, '???', 2.0, E.clamp(t * 6, 0, 1)); },
     },
 
     // 2. plano geral do salão: veteranos de costas olhando o quadro, ele no meio, etiquetas de nível
