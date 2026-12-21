@@ -1,0 +1,130 @@
+{
+ "titulo": "Teste de estilo 3D: o bode e o Brutus",
+ "fps": 30,
+ "voz": {
+  "espeak": "pt-br",
+  "velocidade": 188,
+  "tom": 36
+ },
+ "planos": [
+  {
+   "id": "abertura",
+   "fala": "Ninguém apostava no bode.",
+   "destaque": [
+    "BODE"
+   ],
+   "min": 1.6,
+   "sons": [
+    {
+     "t": 0.0,
+     "som": "grave"
+    }
+   ]
+  },
+  {
+   "id": "brutus",
+   "fala": "O Brutus bate pesado.",
+   "destaque": [
+    "BRUTUS",
+    "PESADO"
+   ],
+   "min": 1.6,
+   "sons": [
+    {
+     "t": 0.08,
+     "som": "pop"
+    },
+    {
+     "t": 0.32,
+     "som": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "esqdir",
+   "fala": "Esquerda, direita.",
+   "destaque": [
+    "ESQUERDA",
+    "DIREITA"
+   ],
+   "min": 1.35,
+   "sons": [
+    {
+     "t": 0.05,
+     "som": "whoosh"
+    },
+    {
+     "t": 0.62,
+     "som": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "raiox",
+   "fala": "Mas todo soco dele começa no ombro.",
+   "destaque": [
+    "OMBRO"
+   ],
+   "min": 2.0,
+   "sons": [
+    {
+     "t": 0.02,
+     "som": "magia"
+    },
+    {
+     "t": 0.9,
+     "som": "brilho"
+    }
+   ]
+  },
+  {
+   "id": "espera",
+   "fala": "O bode só esperou o ombro.",
+   "destaque": [
+    "ESPEROU"
+   ],
+   "min": 1.4,
+   "sons": []
+  },
+  {
+   "id": "golpe",
+   "fala": "Um golpe.",
+   "destaque": [
+    "GOLPE"
+   ],
+   "min": 1.05,
+   "sons": [
+    {
+     "t": 0.02,
+     "som": "whoosh"
+    },
+    {
+     "t": 0.2,
+     "som": "impacto"
+    },
+    {
+     "t": 0.22,
+     "som": "estrondo"
+    }
+   ]
+  },
+  {
+   "id": "fim",
+   "fala": "E acabou.",
+   "destaque": [
+    "ACABOU"
+   ],
+   "min": 1.7,
+   "sons": [
+    {
+     "t": 0.42,
+     "som": "rachadura"
+    },
+    {
+     "t": 0.44,
+     "som": "impacto"
+    }
+   ]
+  }
+ ]
+}

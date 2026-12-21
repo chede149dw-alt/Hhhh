@@ -82,8 +82,10 @@
       ctx.fillRect(bb[0] - 400, bb[1] - 400, bb[2] + 800, bb[3] + 800);
       ctx.globalAlpha = 1;
       ctx.translate(-sd[0] * d, -sd[1] * d);
+      if (E.macio) { const t = ctx.getTransform(); ctx.filter = `blur(${Math.max(0.5, d * E.macio * Math.hypot(t.a, t.b))}px)`; }
       ctx.fillStyle = cor;
       ctx.fill(path);
+      ctx.filter = 'none';
       ctx.restore();
       // degradê suave por cima (claro em cima, escuro embaixo)
       const g = ctx.createLinearGradient(0, bb[1], 0, bb[1] + bb[3]);
