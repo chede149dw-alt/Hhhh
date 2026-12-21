@@ -642,13 +642,21 @@ def main():
     duck = 1 - 0.55 * np.clip(e * 6, 0, 1)
     duck = lp(duck, 4)
     t = t_(N)
-    mix = M * duck * 0.85 + S * 0.75 * (1 - 0.25 * np.clip(e * 6, 0, 1))
+    # efeitos mais baixos (pedido: -~4 dB) e abaixando mais sob a voz
+    mix = M * duck * 0.85 + S * 0.48 * (1 - 0.35 * np.clip(e * 6, 0, 1))
     # corte seco para o preto: música e efeitos param no corte final
     fim = int(corte * SR)
     mix[fim:] *= np.exp(-(t[fim:] - corte) / 0.05)
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.5
-    final = mix + voz * 0.62
+    # voz mais alta: compressão suave (sobe as falas baixas) e ganho maior
+    ev = lp(np.abs(voz), 12)
+    alvo = np.percentile(ev[ev > 0.01], 70)
+    g = np.clip(alvo / (ev + 1e-4), 1.0, 2.2)
+    g = lp(g, 6)
+    voz = voz * g
+    voz = voz / (np.max(np.abs(voz)) + 1e-9)
+    final = mix * 0.42 + voz * 0.82
     final = np.tanh(final * 1.15) / np.tanh(1.15)
     final = final / np.max(np.abs(final)) * 0.93
     # estéreo: efeitos levemente abertos (atraso curto num canal)
@@ -663,6 +671,16 @@ def main():
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((st * 32767).astype(np.int16).tobytes())
+    # volume final no padrão de redes sociais (-14 LUFS, pico -1.5 dBTP), em duas passadas
+    import json, subprocess
+    med = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = json.loads(med[med.rindex("{"):med.rindex("}") + 1])
+    tmp = out.with_suffix(".tmp.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af",
+                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
+                    "-ar", str(SR), "-c:a", "pcm_s16le", str(tmp)], check=True)
+    tmp.replace(out)
     print("gravado", out, f"{TOTAL:.2f}s", "corte", corte)
 
 
