@@ -1194,7 +1194,7 @@ function insertCasa(t0: number): Plano {
     },
     cam: (f, d) => {
       const k = smooth(0.6, 0.95, f / d);
-      return cam(camP, add(A, [-0.3, 0.12, 0]), 36, { foco: mix3(A, [60, 3, 0], k), bokeh: 5 });
+      return cam(camP, add(A, [-0.3, -0.04, 0]), 36, { foco: mix3(A, [60, 3, 0], k), bokeh: 5 });
     },
   };
 }
