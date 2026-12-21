@@ -9,7 +9,7 @@ import { Carrinho, LampiaoMao, ChapeuTiao } from "./personagens";
 import { Fumaca } from "../lib/fumaca";
 import { PORTAO, JANELA_POS, TORRE } from "./vila";
 import {
-  Plano, W, C, fala, andar, ponta, Ator, cabeca, CamF, orbita, tremida, add, visor, agulhaTreme, InsertBussola, LEMBRANCA,
+  INSERT_G, Plano, W, C, fala, andar, ponta, Ator, cabeca, CamF, orbita, tremida, add, visor, agulhaTreme, InsertBussola, LEMBRANCA,
   clamp, lerp, smooth, smoother, mix3, V3, Pose, Expr,
 } from "./kit";
 
@@ -114,6 +114,7 @@ export const PLANOS_1: Plano[] = [
   {
     t0: 2.3,
     nome: "pulo",
+    mb: 1,
     cena: (f) => {
       const fo = 75 + (f * 36) / 34.5;
       return (
@@ -202,6 +203,7 @@ export const PLANOS_1: Plano[] = [
     t0: 7.75,
     nome: "insert-1000",
     mb: 14,
+    grade: INSERT_G,
     cena: (f, d) => {
       const s = 7.75 + s30(f);
       const v = visor(s, W("n02", "mil") - 0.03, "1000");
@@ -213,7 +215,7 @@ export const PLANOS_1: Plano[] = [
           {lago(240 + f)}
           <Elenco0 fo={Math.min(260, 232 + f)} />
           <Aneis t={(240 + f - 137) / 30} at={TEO_AGUA} n={3} periodo={1.05} />
-          <InsertBussola A={A} cam={camP} texto={v.texto} brilho={v.brilho} agulha={agulhaTreme(s)} luz={v.brilho * 1.5} />
+          <InsertBussola A={A} cam={camP} texto={v.texto} brilho={v.brilho} agulha={agulhaTreme(s)} luz={v.brilho * 1.2} />
         </>
       );
     },
@@ -299,14 +301,14 @@ export const PLANOS_1: Plano[] = [
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const alvo: V3 = [0.1, DECK_Y + 0.75, PIER_FIM + 3.6];
-      return cam(orbita(alvo, 0.35 + 0.1 * k, lerp(4.6, 3.9, k), 0.1), alvo, 34, { foco: alvo, bokeh: 3 });
+      return cam([lerp(2.3, 2.1, k), DECK_Y + 0.95, lerp(19.15, 19.05, k)], [0.15, DECK_Y + 1.05, PIER_FIM + 3.6], 42, { foco: alvo, bokeh: 3 });
     },
   },
   // P11 uma semana no carrinho (travelling lateral)
   {
     t0: W("n03", "por") - 0.05,
     nome: "carrinho-1",
-    mb: 4,
+    mb: 1,
     cena: (f) => {
       const th = -2.1 + f * 0.0042;
       return (
@@ -318,9 +320,9 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f) => {
       const th = -2.1 + f * 0.0042;
-      const p = rua(th + 0.01, -9.5);
-      const alvo = rua(th + 0.012);
-      return cam([p[0], 1.7, p[2]], [alvo[0], 1.05, alvo[2]], 34, { foco: [alvo[0], 1.0, alvo[2]], bokeh: 1.6 });
+      const p = rua(th + 0.17, -2.0);
+      const alvo = rua(th - 0.02);
+      return cam([p[0], 1.45, p[2]], [alvo[0], 0.9, alvo[2]], 32, { foco: [alvo[0], 0.9, alvo[2]], bokeh: 1.6 });
     },
   },
   // P12 vindo para a câmera
@@ -338,16 +340,16 @@ export const PLANOS_1: Plano[] = [
       );
     },
     cam: () => {
-      const p = rua(-1.72, 0.2);
-      const alvo = rua(-1.79);
-      return cam([p[0], 0.45, p[2]], [alvo[0], 0.95, alvo[2]], 40, { roll: 0.04, foco: [alvo[0], 0.9, alvo[2]], bokeh: 1.5 });
+      const p = rua(-1.66, 0);
+      const alvo = rua(-1.8, 0);
+      return cam([p[0], 0.45, p[2]], [alvo[0], 1.0, alvo[2]], 40, { roll: 0.04, foco: [alvo[0], 0.9, alvo[2]], bokeh: 1.5 });
     },
   },
   // P13 ladeira abaixo (perseguição com câmera tombada)
   {
     t0: W("n03", "pra"),
     nome: "carrinho-3",
-    mb: 12,
+    mb: 1,
     cena: (f) => {
       const th = -1.6 + f * 0.011;
       return (
@@ -359,9 +361,9 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f) => {
       const th = -1.6 + f * 0.011;
-      const p = rua(th - 0.09, 1.6);
-      const alvo = rua(th + 0.01);
-      return cam([p[0], 2.1, p[2]], [alvo[0], 0.9, alvo[2]], 46, { roll: -0.22 + Math.sin(f * 0.3) * 0.04, foco: [alvo[0], 0.9, alvo[2]], bokeh: 1 });
+      const p = rua(th + 0.16, -1.8);
+      const alvo = rua(th - 0.02);
+      return cam([p[0], 1.3, p[2]], [alvo[0], 0.9, alvo[2]], 40, { roll: -0.15 + Math.sin(f * 0.3) * 0.04, foco: [alvo[0], 0.9, alvo[2]], bokeh: 1 });
     },
   },
   // P14 aérea: a vila cercada pela parede de névoa
@@ -507,7 +509,7 @@ export const PLANOS_1: Plano[] = [
       return (
         <>
           {noite(1140 + f, { luzes: 1, alvoSombra: [80, 0, 0] })}
-          <Ator k="guardiao" p={[80, 0.6, 0.3]} r={-Math.PI / 2 + 0.35} pose={{ bracoD: -1.25, bracoDz: -0.25 }} naMao={<group position={[0, -0.3, 0]} scale={1 / 0.3}><LampiaoMao luz={2.2} tremor={Math.sin(s * 11)} /></group>} e={{ olhos: "semi", boca: fala(s, ["g2b"], "fechadaTriste"), sob: "brava", olharX: 0.3 }} />
+          <Ator k="guardiao" p={[80, 0.6, 0.3]} r={-Math.PI / 2 + 0.35} pose={{ bracoD: -1.25, bracoDz: -0.25 }} naMao={<group position={[0, -0.3, 0]} scale={1 / 0.3}><LampiaoMao luz={0.9} tremor={Math.sin(s * 11)} /></group>} e={{ olhos: "semi", boca: fala(s, ["g2b"], "fechadaTriste"), sob: "brava", olharX: 0.3 }} />
         </>
       );
     },
@@ -536,8 +538,8 @@ export const PLANOS_1: Plano[] = [
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const J: V3 = [JANELA_POS.x, JANELA_POS.y, JANELA_POS.z];
-      const pos = mix3([TORRE.x + 34, 9, TORRE.z + 40], [TORRE.x + 22, 13, TORRE.z + 27], k);
-      return cam(pos, J, lerp(30, 18, k), { foco: J, bokeh: 1.5 });
+      const pos = mix3([TORRE.x + 34, 9, TORRE.z + 40], [TORRE.x + 22, 13, TORRE.z + 27], k * 0.6);
+      return cam(pos, J, lerp(30, 22, k), { foco: J, bokeh: 1.5 });
     },
   },
   // P25 o carrinho bate na pedra e vira
@@ -591,8 +593,8 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f) => {
       const p0 = rua(RUA_VIRA - 0.035);
-      const side = rua(RUA_VIRA - 0.035, -1.7);
-      return cam([side[0], 0.22, side[2]], [p0[0], 0.4, p0[2]], 36, { foco: [p0[0], 0.4, p0[2]], bokeh: 4, roll: 0.05 + f * 0.0004 });
+      const side = rua(RUA_VIRA - 0.08, -6.0);
+      return cam([side[0], 1.2, side[2]], [p0[0], 1.25, p0[2]], 36, { foco: [p0[0], 1.0, p0[2]], bokeh: 3, roll: 0.03 + f * 0.0003 });
     },
   },
   // P27 olhei a bússola
@@ -638,8 +640,9 @@ export const PLANOS_1: Plano[] = [
     cam: (f) => {
       const p0 = rua(RUA_VIRA - 0.04);
       const r = rumo(RUA_VIRA) + Math.PI;
-      const fr = add(p0, [Math.sin(r) * 1.4 + Math.cos(r) * 0.6, 0.2, Math.cos(r) * 1.4 - Math.sin(r) * 0.6]);
-      return cam(fr, [p0[0], 0.75, p0[2]], 34, { foco: [p0[0], 0.7, p0[2]], bokeh: 4, roll: -0.03 + f * 0.0003 });
+      void r;
+      const fr = rua(RUA_VIRA - 0.16, -3.2);
+      return cam([fr[0], 0.8, fr[2]], [p0[0], 1.2, p0[2]], 40, { foco: [p0[0], 0.8, p0[2]], bokeh: 3, roll: -0.03 + f * 0.0003 });
     },
   },
   // P30 INSERT 1000
@@ -672,6 +675,7 @@ export const PLANOS_1: Plano[] = [
   {
     t0: W("n05", "agulha") - 0.25,
     nome: "agulha-nevoa",
+    grade: INSERT_G,
     cena: (f, d) => {
       const s = s30(f);
       const A: V3 = [60.4, 1.12, 2.0];
@@ -681,7 +685,6 @@ export const PLANOS_1: Plano[] = [
         <>
           {dia(1720 + f, { alvoSombra: [70, 0, 0] })}
           <InsertBussola A={A} cam={camP} texto="1000" brilho={0.85} agulha={ag} />
-          <Ator k="teo" p={[60.1, 0.6, 2.25]} r={Math.PI / 2} pose={{ bracoD: -1.3 }} e={{ olhos: "determinado", boca: "reta", sob: "normal" }} />
           {void d}
         </>
       );
@@ -697,6 +700,7 @@ export const PLANOS_1: Plano[] = [
   {
     t0: W("n05", "naquela") - 0.1,
     nome: "fuga-1",
+    mb: 1,
     cena: (f) => {
       const x = -6 + f * 0.035;
       return (
@@ -715,6 +719,7 @@ export const PLANOS_1: Plano[] = [
   {
     t0: W("n05", "tiao") - 0.15,
     nome: "fuga-2",
+    mb: 1,
     cena: (f) => {
       const x = -4.2 + f * 0.035;
       const xt = x - 1.3;
@@ -790,7 +795,7 @@ export const PLANOS_1: Plano[] = [
       return (
         <>
           {noite(1990 + f, { luzes: 0.8, alvoSombra: [84, 0, 0] })}
-          <Ator k="guardiao" p={guardPortao} r={-Math.PI / 2} pose={{ bracoD: -1.2, tronco: 0.12, cabecaX: 0.15 }} naMao={<group position={[0, -0.3, 0]} scale={1 / 0.3}><LampiaoMao luz={2.2} tremor={Math.sin(s * 11)} /></group>} e={{ olhos: "semi", boca: fala(s, ["g3"], "reta"), sob: "brava", raiva: true, olharY: 0.4 }} />
+          <Ator k="guardiao" p={guardPortao} r={-Math.PI / 2} pose={{ bracoD: -1.2, tronco: 0.12, cabecaX: 0.15 }} naMao={<group position={[0, -0.3, 0]} scale={1 / 0.3}><LampiaoMao luz={0.9} tremor={Math.sin(s * 11)} /></group>} e={{ olhos: "semi", boca: fala(s, ["g3"], "reta"), sob: "brava", raiva: true, olharY: 0.4 }} />
         </>
       );
     },
@@ -825,14 +830,14 @@ export const PLANOS_1: Plano[] = [
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const b: V3 = [guardPortao[0], 0.78, guardPortao[2]];
-      return cam([b[0] - lerp(1.3, 0.85, k), lerp(0.3, 0.55, k), b[2] + lerp(0.5, 0.25, k)], [b[0], lerp(0.75, 0.95, k), b[2]], 34, { foco: b, bokeh: 6, roll: 0.03 });
+      return cam([b[0] - lerp(2.4, 2.0, k), lerp(0.32, 0.4, k), b[2] + lerp(0.9, 0.6, k)], [b[0], lerp(0.75, 0.95, k), b[2]], 36, { foco: b, bokeh: 5, roll: 0.03 });
     },
   },
   // P38 câmera lenta: passam por baixo do braço dele, chicote para a névoa
   {
     t0: W("n06", "gente") - 0.08,
     nome: "passa-braco",
-    mb: 14,
+    mb: 3,
     cena: (f, d) => {
       const u = f / d;
       const k = u < 0.75 ? u * 0.55 : 0.41 + (u - 0.75) * 2.4;
@@ -848,8 +853,10 @@ export const PLANOS_1: Plano[] = [
     },
     cam: (f, d) => {
       const u = f / d;
+      const kk = u < 0.75 ? u * 0.55 : 0.41 + (u - 0.75) * 2.4;
+      const xk = lerp(PG[0] - 6.5, PG[0] + 3, Math.min(kk, 0.62));
       const chicote = Math.pow(smooth(d - 8, d, f), 2) * 1.2;
-      return cam([guardPortao[0] - 0.4, 0.55, 4.2], [guardPortao[0] + 0.3, 1.1, 0], 38, { foco: [guardPortao[0], 1.0, 0.4], bokeh: 2.5, yaw: -chicote, roll: lerp(0.02, -0.06, u) });
+      return cam([PG[0] - 1.2, 0.65, -2.5], [xk - 0.3, 1.05, 0.2], 40, { foco: [guardPortao[0], 1.0, 0.4], bokeh: 2.5, yaw: -chicote, roll: lerp(0.02, -0.06, u) });
     },
   },
 ];
@@ -863,6 +870,7 @@ function insertDia(t0: number, valor: string, trava: number, antes: string, fbas
   return {
     t0,
     nome: `insert-${valor}`,
+    grade: INSERT_G,
     cena: (f) => {
       const s = t0 + s30(f);
       const v = visor(s, trava, valor, antes);

@@ -135,7 +135,7 @@ export const InsertBussola: React.FC<{ A: V3; cam: V3; texto: string; brilho: nu
           </group>
         )}
       </group>
-      {luz > 0 && <pointLight position={[0, 0.05, 0.25]} color="#5ff5ff" intensity={luz} distance={3} decay={2} />}
+      {luz > 0 && <pointLight position={[0, 0.25, 0.8]} color="#5ff5ff" intensity={luz * 0.3} distance={3} decay={2} />}
     </group>
   );
 };
@@ -150,6 +150,7 @@ export const BussolaNaMao: React.FC<{ texto?: string; brilho?: number; agulha?: 
 );
 
 export type Grade = { sat?: number; contraste?: number; brilho?: number; vinheta?: number; bloom?: number; preto?: number };
+export const INSERT_G: Grade = { bloom: 0.35, contraste: 0.04 };
 export const LEMBRANCA: Grade = { sat: -0.38, contraste: -0.06, brilho: 0.05, vinheta: 0.7, bloom: 1.7 };
 
 export type Plano = {

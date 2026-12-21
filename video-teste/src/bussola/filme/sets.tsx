@@ -116,7 +116,7 @@ export const Interior: React.FC<{ t: number; modo: "quarto" | "cozinha"; vela?: 
   const W = 8,
     D = 6,
     H = 3.2;
-  const vela1: V3 = modo === "quarto" ? [-0.9, 0.62, -1.9] : [0.6, 0.98, 0.2];
+  const vela1: V3 = modo === "quarto" ? [-0.9, 0.62, -1.9] : [1.45, 0.98, -0.15];
   return (
     <>
       <AmbienteCor cor="#3a2a22" forca={0.4} />
@@ -460,11 +460,11 @@ export const Mina: React.FC<{
   ouro?: number; // 0..1 luz de sol entrando (cura)
 }> = ({ t, ang, alavanca, nevoa = 1, vortice = 0, ouro = 0 }) => {
   const m = useMemo(() => {
-    const rocha = new THREE.MeshStandardMaterial({ color: "#a65a30", roughness: 0.95, flatShading: true });
+    const rocha = new THREE.MeshStandardMaterial({ color: "#8c7262", roughness: 0.95, flatShading: true });
     return {
       rocha,
-      rochaDentro: new THREE.MeshStandardMaterial({ color: "#a65a30", roughness: 0.95, flatShading: true, side: THREE.BackSide }),
-      chao: new THREE.MeshStandardMaterial({ map: dirtTex([30, 30]), color: "#c07a48", roughness: 1 }),
+      rochaDentro: new THREE.MeshStandardMaterial({ color: "#8a705e", roughness: 0.95, flatShading: true, side: THREE.BackSide }),
+      chao: new THREE.MeshStandardMaterial({ map: dirtTex([30, 30]), color: "#a88a6c", roughness: 1 }),
       tabua: new THREE.MeshStandardMaterial({ map: plankTex([1, 1], 26), roughness: 0.85 }),
       ferro: new THREE.MeshStandardMaterial({ color: "#3b3634", metalness: 0.6, roughness: 0.45 }),
       latao: new THREE.MeshStandardMaterial({ color: "#c99a44", metalness: 0.85, roughness: 0.3 }),
@@ -516,6 +516,9 @@ export const Mina: React.FC<{
       const a = r() * Math.PI * 2,
         d = 18 + r() * 24;
       const g = new THREE.DodecahedronGeometry(0.5 + r() * 2.2, 0);
+      const px = Math.cos(a) * d,
+        pz = Math.sin(a) * d;
+      if (px > -10 && px < 18 && pz > 3 && pz < 36) continue; // área da ação (Lia, Téo, cofre)
       g.scale(1, 0.7, 1);
       g.translate(Math.cos(a) * d, 0.3, Math.sin(a) * d);
       ps.push(g);
@@ -526,15 +529,15 @@ export const Mina: React.FC<{
   const laterais: { s: number; z: number }[] = [];
   for (const s of [-1, 1]) for (const k of [0, 1, 2]) laterais.push({ s, z: -3 + k * 4 });
   const ritmo = Math.sin(t * 1.6);
-  const sky = new THREE.Color("#6e4636").lerp(new THREE.Color("#ffc890"), ouro);
-  const fogC = new THREE.Color("#7a5040").lerp(new THREE.Color("#f0c09a"), ouro);
+  const sky = new THREE.Color("#4e4644").lerp(new THREE.Color("#ffc890"), ouro);
+  const fogC = new THREE.Color("#5e5450").lerp(new THREE.Color("#f0c09a"), ouro);
   return (
     <>
-      <AmbienteCor cor="#7a4a30" forca={0.5} />
+      <AmbienteCor cor="#5e5046" forca={0.5} />
       <color attach="background" args={[sky.getStyle()]} />
       <fog attach="fog" args={[fogC.getStyle(), 25 + ouro * 40, 140 + ouro * 100]} />
-      <hemisphereLight args={[ouro > 0 ? "#ffd8a8" : "#ffb07a", "#3a2018", 0.75 + ouro * 0.4]} />
-      <Sol pos={[25, 45, 30]} alvo={[0, 0, 2]} cor={ouro > 0 ? "#ffc77a" : "#ff9a58"} i={1.8 + ouro * 2} tam={28} />
+      <hemisphereLight args={[ouro > 0 ? "#ffd8a8" : "#d8c0a8", "#2e2420", 0.75 + ouro * 0.4]} />
+      <Sol pos={[25, 45, 30]} alvo={[0, 0, 2]} cor={ouro > 0 ? "#ffc77a" : "#ffc090"} i={1.8 + ouro * 2} tam={28} />
       {/* luz azul dos cristais e laranja das tochas */}
       <pointLight position={[COFRE.x, 2.5, COFRE.z]} color="#3ab8ff" intensity={30} distance={14} decay={2} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} material={m.chao} receiveShadow>
@@ -577,15 +580,15 @@ export const Mina: React.FC<{
       <mesh geometry={geo.aneis} material={m.ferro} castShadow />
       {/* alavanca grande, na frente: empurrar para baixo levanta a tábua de cima */}
       <group position={ALAVANCA_GRANDE.toArray()}>
-        <mesh position={[0, 1.9, 0]} material={m.viga} castShadow>
-          <boxGeometry args={[0.7, 3.8, 0.7]} />
+        <mesh position={[0, 1.3, 0]} material={m.viga} castShadow>
+          <boxGeometry args={[0.7, 2.6, 0.7]} />
         </mesh>
-        <group position={[0, 3.7, 0]} rotation={[alavanca, 0, 0]}>
-          <mesh position={[0, 0, -0.6]} material={m.viga} castShadow>
-            <boxGeometry args={[0.45, 0.45, 9.5]} />
+        <group position={[0, 2.5, 0]} rotation={[alavanca, 0, 0]}>
+          <mesh position={[0, 0, -0.8]} material={m.viga} castShadow>
+            <boxGeometry args={[0.45, 0.45, 9.1]} />
           </mesh>
           {/* cabo transversal onde se empurra */}
-          <mesh position={[0, 0, 3.8]} rotation={[0, 0, Math.PI / 2]} material={m.ferro} castShadow>
+          <mesh position={[0, 0, 3.6]} rotation={[0, 0, Math.PI / 2]} material={m.ferro} castShadow>
             <cylinderGeometry args={[0.12, 0.12, 2.6, 8]} />
           </mesh>
         </group>
@@ -658,12 +661,12 @@ export const Mina: React.FC<{
       {vortice > 0 && (
         <Fumaca
           t={t}
-          n={160}
+          n={280}
           seed={73}
           cor="#c4c0bc"
-          opacidade={0.85}
+          opacidade={0.32}
           intensidade={vortice}
-          tamanho={[1.2, 7]}
+          tamanho={[3, 10]}
           modo={{ tipo: "vortice", centro: new THREE.Vector3(0, 6, 4), raio: 30, altura: 16, voltas: 1.6, vida: 2.6, alvo: BICO.clone().add(new THREE.Vector3(0, 0.3, -1.8)) }}
         />
       )}

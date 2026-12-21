@@ -99,7 +99,7 @@ export const Bussola: React.FC<{
       dial: new THREE.MeshStandardMaterial({ map: dialTex(), roughness: 0.6 }),
       red: new THREE.MeshStandardMaterial({ color: "#c8322c", roughness: 0.5 }),
       white: new THREE.MeshStandardMaterial({ color: "#f2efe6", roughness: 0.5 }),
-      glass: new THREE.MeshPhysicalMaterial({ color: "#ffffff", transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0, envMapIntensity: 2 }),
+      glass: new THREE.MeshPhysicalMaterial({ color: "#ffffff", transparent: true, opacity: 0.1, roughness: 0.05, metalness: 0, envMapIntensity: 0.6 }),
     }),
     []
   );
@@ -107,7 +107,7 @@ export const Bussola: React.FC<{
   const t = displayTex(texto, brilho);
   disp.map = t;
   disp.emissiveMap = t;
-  disp.emissiveIntensity = 0.4 + brilho * 2.6;
+  disp.emissiveIntensity = 0.35 + brilho * 1.5;
   disp.needsUpdate = true;
   return (
     // eixo da bússola = +z local (o mostrador olha para +z)

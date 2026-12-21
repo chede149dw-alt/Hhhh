@@ -133,10 +133,10 @@ function spr() {
   return _spr;
 }
 const LuzesNevoa: React.FC<{ t: number; k: number }> = ({ t, k }) => {
-  const N = 90;
+  const N = 240;
   const { geo, base } = useMemo(() => {
     const r = rng(77);
-    const base = Array.from({ length: N }, () => ({ a: r() * Math.PI * 2, d: 93 + r() * 8, y: 1.2 + r() * 3.5, ph: r() * 6.28, f: 0.6 + r() * 1.6 }));
+    const base = Array.from({ length: N }, () => ({ a: r() * Math.PI * 2, d: 93 + r() * 9, y: 1.0 + r() * 5, ph: r() * 6.28, f: 0.6 + r() * 1.6 }));
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
     geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
@@ -153,7 +153,7 @@ const LuzesNevoa: React.FC<{ t: number; k: number }> = ({ t, k }) => {
     const bl = on * (0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * b.f + b.ph), 2));
     const a = b.a + Math.sin(t * 0.1 + b.ph) * 0.01;
     P.setXYZ(i, Math.cos(a) * b.d, MARGEM_Y + b.y + Math.sin(t * 0.7 + b.ph) * 0.3, Math.sin(a) * b.d);
-    C.setXYZ(i, 0.75 * bl, 0.95 * bl, 1.0 * bl);
+    C.setXYZ(i, 1.6 * bl, 2.4 * bl, 2.8 * bl);
   });
   P.needsUpdate = C.needsUpdate = true;
   return <points geometry={geo} material={mat} frustumCulled={false} renderOrder={20} />;

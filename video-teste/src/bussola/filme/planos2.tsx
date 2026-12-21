@@ -7,7 +7,7 @@ import { Povo, gerarPovo, EstadoPovo, PessoaPovo, CapaceteOco, ChapeuTiao, Lampi
 import { Bussola } from "../Bussola";
 import { JANELA_POS, TORRE, TORRE_FRENTE, PORTAO } from "./vila";
 import {
-  Plano, W, C, fala, andar, ponta, Ator, cabeca, CamF, orbita, tremida, add, visor, agulhaTreme, InsertBussola, BussolaNaMao, LEMBRANCA,
+  INSERT_G, Plano, W, C, fala, andar, ponta, Ator, cabeca, CamF, orbita, tremida, add, visor, agulhaTreme, InsertBussola, BussolaNaMao, LEMBRANCA,
   clamp, lerp, smooth, smoother, mix3, V3, Expr, TOTAL, FPS,
 } from "./kit";
 
@@ -52,6 +52,7 @@ function insertEm(t0: number, valor: string, trava: number, antes: string | unde
   return {
     t0,
     nome: `insert-${valor}`,
+    grade: INSERT_G,
     cena: (f, d) => {
       const s = t0 + s30(f);
       const v = visor(s, trava, valor, antes);
@@ -92,14 +93,17 @@ const minaEstado = (cura: number, tCura: number) => (i: number, t: number, p: Pe
       return { x: COFRE.x - 6 + Math.cos(a) * 3, y: 0, z: COFRE.z + 8 + Math.sin(a) * 2.5, rot: Math.PI * 0.9, queda, rosto, bracosCima: rosto === 3 ? 1 : 0 };
     }
     const u = (((t * 0.06 + k / 16) % 1) + 1) % 1;
-    const a: V3 = [-4, 0, 30],
-      b: V3 = [COFRE.x - 1.5, 0, COFRE.z + 2.2];
+    const a: V3 = [12, 0, 32],
+      b: V3 = [COFRE.x + 1.8, 0, COFRE.z + 1.4];
     const pos = mix3(a, b, u);
     return { x: pos[0], y: 0, z: pos[2], rot: Math.atan2(b[0] - a[0], b[2] - a[2]), passo: t * 5.5 + k, carrega: true, queda, rosto };
   }
   const k = i - 28;
   const ang = (k / 18) * Math.PI * 2;
-  return { x: Math.cos(ang) * 17, y: 0, z: 4 + Math.sin(ang) * 13, rot: Math.atan2(-Math.cos(ang), -Math.sin(ang)), carrega: !livre && k % 2 === 0, queda, rosto, bracosCima: livre && rosto === 3 ? 1 : 0, passo: livre ? undefined : t * 2 + k };
+  const zc = -2 + Math.sin(ang) * 12;
+  const xc0 = Math.cos(ang) * 19;
+  const xc = zc > 5 ? Math.sign(xc0 || 1) * Math.max(Math.abs(xc0), 10) : xc0;
+  return { x: xc, y: 0, z: zc, rot: Math.atan2(-xc, -(zc + 2)), carrega: !livre && k % 2 === 0, queda, rosto, bracosCima: livre && rosto === 3 ? 1 : 0, passo: livre ? undefined : t * 2 + k };
 };
 const LIA_ALAV: V3 = [ALAVANCA_GRANDE.x, 0, ALAVANCA_GRANDE.z + 4.4];
 const alavGrande = (t: number, reverso = 0) => lerp(0.12 + 0.1 * Math.sin(t * 1.6), -0.32, reverso);
@@ -245,6 +249,7 @@ export const PLANOS_2: Plano[] = [
   {
     t0: W("n06", "gente", 2) - 0.1,
     nome: "nevoa-fila",
+    mb: 1,
     cena: (f) => {
       const s = s30(f);
       return (
@@ -263,6 +268,7 @@ export const PLANOS_2: Plano[] = [
   {
     t0: W("n06", "os") - 0.12,
     nome: "nevoa-ocos",
+    mb: 1,
     cena: (f) => {
       const s = s30(f);
       return (
@@ -274,7 +280,9 @@ export const PLANOS_2: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([lerp(-1.5, -0.5, k), 0.35, -4.4], [lerp(-0.5, 0.5, k), 1.75, -6], 40, { foco: [0, 1.5, -6], bokeh: 4, roll: 0.08 });
+      void k;
+      const x = -4 + s30(f) * VEL_FILA * 0.8;
+      return cam([x + 1.0, 0.55, -2.0], [x - 1.0, 1.6, -6], 36, { foco: [x - 0.8, 1.5, -6], bokeh: 3, roll: 0.05 });
     },
   },
   // P46 não atacavam: um Oco passa colado na câmera
@@ -300,7 +308,7 @@ export const PLANOS_2: Plano[] = [
         </>
       );
     },
-    cam: () => cam([0.6, 1.3, -0.4], [-0.3, 1.2, -2.6], 36, { foco: [-0.1, 1.2, -1.6], bokeh: 4 }),
+    cam: () => cam([2.8, 1.55, 1.0], [-0.6, 1.1, -2.6], 36, { foco: [-0.2, 1.15, -2.6], bokeh: 3 }),
   },
   // P47 o Téo prende a respiração
   {
@@ -324,7 +332,7 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const h = cabeca(TEO_N);
       const k = smoother(0, 1, f / d);
-      return cam([h[0] + 0.5, h[1] - 0.25, h[2] + lerp(1.7, 1.45, k)], [h[0] - 0.35, h[1] - 0.2, h[2]], 34, { foco: [h[0] - 0.2, h[1] - 0.2, h[2]], bokeh: 5 });
+      return cam([h[0] - 0.55, h[1] - 0.25, h[2] - lerp(1.6, 1.35, k)], [h[0], h[1] - 0.15, h[2]], 34, { foco: [h[0], h[1] - 0.1, h[2]], bokeh: 5 });
     },
   },
   // P48 INSERT 500
@@ -377,6 +385,7 @@ export const PLANOS_2: Plano[] = [
   {
     t0: W("t1", "sumiu") - 0.1,
     nome: "padeiro-oco",
+    mb: 1,
     cena: (f) => {
       const s = s30(f);
       const x = -2.2 + s * 1.05;
@@ -468,11 +477,9 @@ export const PLANOS_2: Plano[] = [
     cena: (f) => <Mundo frame={2500 + f} preset="noite" festa={false} multidao={false} cano fumacaChamine={1} janela={1} nevoaAvanca={0.5} luzes={0.6} alvoSombra={[-60, 0, -66]} />,
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      const ang = Math.atan2(TORRE.z, TORRE.x);
-      const P = (dd: number, y: number, lat: number): V3 => [Math.cos(ang) * dd - Math.sin(ang) * lat, y, Math.sin(ang) * dd + Math.cos(ang) * lat];
-      const pos = mix3(P(100, 4, 12), P(66, 30, 22), k);
-      const look = mix3(P(92, 2, 0), [TORRE.x, 26, TORRE.z], k);
-      return cam(pos, look, 42, { roll: lerp(-0.05, 0.03, k) });
+      const pos = mix3([-22, 11, -14], [-30, 17, -26], k);
+      const look = mix3([-52, 17, -62], [-54, 23, -62], k);
+      return cam(pos, look, 40, { roll: lerp(-0.03, 0.02, k) });
     },
   },
   // P58 os Ocos empurrando as alavancas no ritmo
@@ -493,7 +500,7 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const c: V3 = [COFRE.x, 1.5, COFRE.z];
-      return cam(add(c, [lerp(1.2, 0.4, k), lerp(0.4, 0.2, k), lerp(5.5, 4.2, k)]), c, 36, { foco: [COFRE.x, 1.4, COFRE.z + 1], bokeh: 3 });
+      return cam(add(c, [lerp(-4.6, -3.9, k), lerp(0.6, 0.3, k), lerp(6.6, 5.6, k)]), add(c, [0, 0.4, 0]), 38, { foco: c, bokeh: 2.5 });
     },
   },
   // P60 INSERT 37
@@ -513,7 +520,7 @@ export const PLANOS_2: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([lerp(5.5, 3.6, k), 1.6, LIA_ALAV[2] + lerp(6.5, 4.5, k)], [0, 2.6, ALAVANCA_GRANDE.z + 1], 38, { foco: [LIA_ALAV[0], 1.6, LIA_ALAV[2]], bokeh: 3 });
+      return cam([lerp(3.6, 2.9, k), lerp(1.9, 1.7, k), LIA_ALAV[2] + lerp(3.2, 2.3, k)], [0, 1.75, LIA_ALAV[2] - 1.0], 38, { foco: [LIA_ALAV[0], 1.6, LIA_ALAV[2]], bokeh: 3 });
     },
   },
   // P62 …de capacete… (o lenço azul aparecendo)
@@ -531,8 +538,8 @@ export const PLANOS_2: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      const n: V3 = [LIA_ALAV[0] + 0.1, 1.1, LIA_ALAV[2] - 0.3];
-      return cam([n[0] + lerp(0.9, 0.6, k), n[1] + 0.05, n[2] + lerp(-0.9, -0.65, k)], n, 30, { foco: n, bokeh: 7 });
+      const n: V3 = [0.0, 1.3, LIA_ALAV[2] - 0.25];
+      return cam([lerp(1.55, 1.35, k), 1.35, n[2] + 0.05], n, 32, { foco: n, bokeh: 6 });
     },
   },
   // P63 …era a Lia. (lágrima)
@@ -575,7 +582,8 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const sh: V3 = [TEO_M[0] - 0.35, 1.05, TEO_M[2]];
       const k = smoother(0, 1, f / d);
-      return cam([sh[0] - 1.1, sh[1] + 0.15, sh[2] - lerp(0.8, 0.6, k)], sh, 34, { foco: sh, bokeh: 6, pos: add([sh[0] - 1.1, sh[1] + 0.15, sh[2] - lerp(0.8, 0.6, k)], tremida(f, f > 10 ? 0.01 : 0)) });
+      const P: V3 = [sh[0] - 1.5, sh[1] + 0.5, sh[2] - lerp(1.7, 1.45, k)];
+      return cam(add(P, tremida(f, f > 10 ? 0.01 : 0)), [sh[0] + 0.15, sh[1] + 0.2, sh[2] + 0.3], 36, { foco: sh, bokeh: 5 });
     },
   },
   // P66 "Mais um passo e sua vida acaba. Você viu o número." (sorriso torto)
@@ -595,7 +603,7 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const h = cabeca(GUARD_M);
       const k = smoother(0, 1, f / d);
-      return cam([h[0] - 0.35, h[1] - 0.6, h[2] - lerp(1.6, 1.3, k)], [h[0], h[1] - 0.1, h[2]], 32, { foco: h, bokeh: 6, roll: -0.08 });
+      return cam([h[0] + 0.3, h[1] + 0.15, h[2] - lerp(1.75, 1.5, k)], [h[0], h[1] - 0.02, h[2]], 32, { foco: h, bokeh: 6, roll: -0.05 });
     },
   },
   // P67 o Tião pulou nas costas dele (chapéu voando)
@@ -622,7 +630,7 @@ export const PLANOS_2: Plano[] = [
         </>
       );
     },
-    cam: (f) => cam(add([GUARD_M[0] - 4.2, 1.6, GUARD_M[2] - 2.0], tremida(f, 0.03)), [GUARD_M[0], 1.6, GUARD_M[2] + 0.2], 40, { foco: [GUARD_M[0], 1.5, GUARD_M[2]], bokeh: 2 }),
+    cam: (f) => cam(add([GUARD_M[0] - 4.6, 1.8, GUARD_M[2] - 2.6], tremida(f, 0.03)), [GUARD_M[0] + 0.3, 1.65, GUARD_M[2] + 0.3], 44, { foco: [GUARD_M[0], 1.5, GUARD_M[2]], bokeh: 2 }),
   },
   // P68 de dentro do capacete… (a Lia vira devagar)
   {
@@ -683,7 +691,8 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const mid: V3 = [LIA_ALAV[0] + 0.1, 1.25, LIA_ALAV[2] + 1.2];
-      return cam([mid[0] + lerp(3.6, 3.0, k), 1.15, mid[2] + 0.3], mid, 36, { foco: mid, bokeh: 3 });
+      void mid;
+      return cam([lerp(1.05, 0.95, k), 1.8, LIA_ALAV[2] + lerp(3.2, 3.0, k)], [0, 1.5, LIA_ALAV[2] + 0.4], 36, { foco: [0, 1.6, LIA_ALAV[2] + 0.4], bokeh: 3 });
     },
   },
   // P72 lembrança: igual quando eu tinha medo do escuro
@@ -722,14 +731,14 @@ export const PLANOS_2: Plano[] = [
         </>
       );
     },
-    cam: () => cam([LIA_ALAV[0] + 1.5, 0.22, LIA_ALAV[2] + 1.3], [LIA_ALAV[0] + 0.2, 0.35, LIA_ALAV[2] + 1.7], 36, { foco: [LIA_ALAV[0] + 0.2, 0.3, LIA_ALAV[2] + 1.7], bokeh: 5 }),
+    cam: () => cam([LIA_ALAV[0] + 2.4, 0.8, LIA_ALAV[2] + 4.9], [LIA_ALAV[0] - 0.2, 1.05, LIA_ALAV[2] + 0.4], 34, { foco: [LIA_ALAV[0] + 0.2, 0.4, LIA_ALAV[2] + 1.5], bokeh: 4 }),
   },
   // P74 INSERT 1
   insertEm(C("l2").fim - 0.45, "1", C("l2").fim - 0.4, "2", (f) => mina(s30(f) + 50), [LIA_ALAV[0] - 0.05, 1.0, LIA_ALAV[2] + 1.1], [0.15, 0.3, 1], { luz: 1 }),
   // P75 INSERT 0 (o visor pisca)
   {
     ...insertEm(W("n10", "zero") - 0.08, "0", W("n10", "zero") - 0.02, "1", (f) => mina(s30(f) + 51), [LIA_ALAV[0] - 0.05, 1.0, LIA_ALAV[2] + 1.1], [0.15, 0.3, 1], { luz: 2.5 }),
-    grade: { bloom: 1.6 },
+    grade: { bloom: 0.8, contraste: 0.04 },
   },
   // P76 tira o capacete: ela pisca, olho de verdade
   {
@@ -756,7 +765,7 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const h = cabeca([LIA_ALAV[0], 0, LIA_ALAV[2] + 0.4]);
       const k = smoother(0, 1, f / d);
-      return cam([h[0] - 0.9, h[1] + 0.05, h[2] + lerp(1.6, 1.3, k)], [h[0], h[1] + 0.1, h[2]], 34, { foco: h, bokeh: 5 });
+      return cam([h[0] - 1.45, h[1] + 0.1, h[2] + lerp(2.0, 1.75, k)], [h[0], h[1] + 0.2, h[2]], 34, { foco: h, bokeh: 5 });
     },
   },
   // P77 ela olhou a alavanca que empurrou por dois anos
@@ -775,7 +784,7 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const h = cabeca([LIA_ALAV[0], 0, LIA_ALAV[2] + 0.4]);
       const k = smoother(0, 1, f / d);
-      return cam([h[0] + 1.2, h[1] - 0.2, h[2] + lerp(1.8, 1.4, k)], [h[0] - 0.4, h[1] + 0.3, h[2] - 1.5], 36, { foco: h, bokeh: 4 });
+      return cam([lerp(1.9, 1.7, k), 1.05, h[2] - lerp(1.9, 1.65, k)], [h[0], h[1] + 0.15, h[2]], 36, { foco: h, bokeh: 4 });
     },
   },
   // P78 e puxou pro outro lado (os dois juntos)
@@ -796,7 +805,7 @@ export const PLANOS_2: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([lerp(4.5, 4.0, k), 1.1, LIA_ALAV[2] + lerp(3.5, 3.0, k)], [0.3, 2.2, LIA_ALAV[2] - 1.5], 40, { foco: [0.4, 1.4, LIA_ALAV[2]], bokeh: 3, roll: 0.05 });
+      return cam([lerp(3.6, 3.3, k), 1.0, LIA_ALAV[2] - lerp(3.0, 2.7, k)], [0.4, 1.65, LIA_ALAV[2] - 0.1], 40, { foco: [0.4, 1.4, LIA_ALAV[2]], bokeh: 3, roll: 0.05 });
     },
   },
   // P79 o fole respirou ao contrário
@@ -825,7 +834,8 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const ang = lerp(0.6, -0.4, k);
-      return cam(orbita([0, 3, -4], ang, lerp(22, 17, k), lerp(4, 6, k)), [0, 3, -6], 46, { roll: lerp(-0.1, 0.06, k), pos: add(orbita([0, 3, -4], ang, lerp(22, 17, k), lerp(4, 6, k)), tremida(f, 0.05)) });
+      const P = orbita([0, 3, -4], ang, lerp(42, 36, k), lerp(14, 16, k));
+      return cam(add(P, tremida(f, 0.05)), [0, 5, -8], 46, { roll: lerp(-0.1, 0.06, k) });
     },
   },
   // P81 pra dentro da torre do Guardião (janelas estouram de cinza)
@@ -882,7 +892,7 @@ export const PLANOS_2: Plano[] = [
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const a: V3 = [-12.6, 1.45, -3.6];
-      return cam([a[0] + lerp(1.8, 1.4, k), a[1] + 0.05, a[2] + lerp(0.4, 0.8, k)], [a[0], a[1], a[2] + 0.4], 36, { foco: a, bokeh: 4 });
+      return cam([lerp(-8.2, -8.8, k), 1.6, lerp(-0.4, -0.9, k)], [a[0], a[1], a[2] + 0.6], 38, { foco: a, bokeh: 3 });
     },
   },
   // P85 e viraram gente
@@ -941,8 +951,8 @@ export const PLANOS_2: Plano[] = [
     cena: (f, d) => {
       const u = clamp(f / (d * 0.5));
       const pT: V3 = [lerp(-1.5, 0.15, u), 0, 16 + 0.7 - u * 0.7];
-      const hat = Math.max(0, f - d * 0.45) / 30;
-      const hp = add(cabeca(pT), [-0.2 * hat, 0.1 + hat * 1.0 - 4.9 * hat * hat, -0.3 * hat]);
+      const hat = Math.max(0, f - d * 0.3) / 30;
+      const hp = add(cabeca(pT), [-1.6 * hat, 0.1 + hat * 2.2 - 4.9 * hat * hat, -0.5 * hat]);
       return (
         <>
           {mina(s30(f) + 84, { reverso: 1, nevoa: 0, ouro: 1, semOcos: true })}
@@ -956,7 +966,7 @@ export const PLANOS_2: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([lerp(0.2, 0.5, k), 1.3, 19.2], [0.4, 1.25, 16], 36, { foco: [0.4, 1.3, 16], bokeh: 3 });
+      return cam([lerp(2.4, 2.2, k), 2.35, lerp(17.4, 17.2, k)], [lerp(-0.5, 0.1, k), 1.45, 16.25], 38, { foco: [0.15, 1.45, 16.25], bokeh: 3 });
     },
   },
   // P89 o Guardião trancado na torre, batendo na janela
@@ -967,24 +977,35 @@ export const PLANOS_2: Plano[] = [
       const s = s30(f);
       const bate = Math.max(0, Math.sin(s * 9));
       const ang = Math.atan2(TORRE_FRENTE.x, TORRE_FRENTE.z);
-      const pg: V3 = [JANELA_POS.x - TORRE_FRENTE.x * 0.62, JANELA_POS.y - 1.38, JANELA_POS.z - TORRE_FRENTE.z * 0.62];
+      const fr = TORRE_FRENTE;
+      const G = (d: number, y = 0): V3 => [JANELA_POS.x + fr.x * (0.16 + d), JANELA_POS.y + y, JANELA_POS.z + fr.z * (0.16 + d)];
+      const pg: V3 = G(0.2, -1.6);
       return (
         <>
           <Mundo frame={2900 + f} preset="dourado" festa={false} multidao={false} nevoa={0} torreCinza={1} alvoSombra={[-52, 0, -58]} />
           <Ator k="guardiao" p={pg} r={ang} pose={{ bracoE: -2.0 - bate * 0.3, bracoD: -1.6 - Math.max(0, Math.sin(s * 9 + 1.5)) * 0.3 }} e={{ olhos: "bolinha", boca: "aberta", sob: "brava", raiva: true }} />
-          {/* vidro sujo e névoa lá dentro */}
-          <mesh position={[JANELA_POS.x + TORRE_FRENTE.x * 0.13, JANELA_POS.y, JANELA_POS.z + TORRE_FRENTE.z * 0.13]} rotation={[0, ang, 0]}>
-            <planeGeometry args={[1.15, 1.7]} />
-            <meshStandardMaterial color="#c8ccd4" transparent opacity={0.28} roughness={0.1} />
+          {/* parapeito escondendo as pernas, vidro sujo na frente */}
+          <mesh position={G(0.25, -1.35)} rotation={[0, ang, 0]}>
+            <boxGeometry args={[1.7, 1.0, 0.55]} />
+            <meshStandardMaterial color="#8d8a84" roughness={1} />
           </mesh>
-          <Fumaca2 s={s} />
+          <mesh position={G(0.5)} rotation={[0, ang, 0]}>
+            <planeGeometry args={[1.4, 1.75]} />
+            <meshStandardMaterial color="#c8ccd4" transparent opacity={0.32} roughness={0.1} />
+          </mesh>
+          {[[-0.45, 0.4], [0.5, -0.1], [-0.3, -0.5]].map(([lx, ly], i) => (
+            <mesh key={i} position={add(G(0.32, ly + Math.sin(s * 0.8 + i) * 0.08), [Math.cos(ang) * lx, 0, -Math.sin(ang) * lx])}>
+              <sphereGeometry args={[0.22 + i * 0.04, 10, 8]} />
+              <meshStandardMaterial color="#a8abb2" transparent opacity={0.4} roughness={1} />
+            </mesh>
+          ))}
         </>
       );
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const J: V3 = [JANELA_POS.x, JANELA_POS.y - 0.05, JANELA_POS.z];
-      return cam(add(J, [TORRE_FRENTE.x * lerp(4.2, 3.0, k) + 0.6, lerp(-0.6, -0.3, k), TORRE_FRENTE.z * lerp(4.2, 3.0, k)]), J, 34, { foco: J, bokeh: 3 });
+      return cam(add(J, [TORRE_FRENTE.x * lerp(3.6, 2.8, k) + 0.4, lerp(-0.3, -0.15, k), TORRE_FRENTE.z * lerp(3.6, 2.8, k)]), add(J, [0, 0.1, 0]), 36, { foco: J, bokeh: 3 });
     },
   },
   // P90 a bússola marcou mil de novo, apontando pra casa
@@ -993,6 +1014,7 @@ export const PLANOS_2: Plano[] = [
   {
     t0: W("n10", "lia") - 0.3,
     nome: "volta-casa",
+    mb: 1,
     grade: { bloom: 1.35 },
     cena: (f) => {
       const s = s30(f);
@@ -1015,6 +1037,7 @@ export const PLANOS_2: Plano[] = [
   {
     t0: W("n10", "casa", 2) - 0.3,
     nome: "cozinha-gira",
+    grade: INSERT_G,
     cena: (f) => {
       const s = s30(f);
       return (
@@ -1053,13 +1076,14 @@ export const PLANOS_2: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([0.6, 1.25, lerp(3.2, 2.8, k)], [0.6, 1.05, 0.2], 40, { foco: [0.6, 1.1, 0.2], bokeh: 2 });
+      return cam([lerp(-1.35, -1.2, k), 1.6, lerp(0.75, 0.65, k)], [1.6, 1.3, 0.2], 38, { foco: [1.9, 1.4, 0.2], bokeh: 2 });
     },
   },
   // P94 INSERT 1000000
   {
     t0: W("n10", "milhao") - 0.3,
     nome: "insert-milhao",
+    grade: INSERT_G,
     cena: (f) => {
       const s = W("n10", "milhao") - 0.3 + s30(f);
       const v = visor(s, W("n10", "milhao") - 0.03, "1000000", "1000");
@@ -1069,20 +1093,21 @@ export const PLANOS_2: Plano[] = [
           <group position={[0.35, 1.0, 0.3]} rotation={[-Math.PI / 2, 0, 0.4]}>
             <Bussola texto={v.texto} brilho={v.brilho} agulha={20 + agulhaTreme(s)} />
           </group>
-          <pointLight position={[0.35, 1.2, 0.35]} color="#5ff5ff" intensity={v.brilho * 2} distance={2} decay={2} />
+          <pointLight position={[0.35, 1.6, 0.6]} color="#5ff5ff" intensity={v.brilho * 0.5} distance={2} decay={2} />
         </>
       );
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
       const b: V3 = [0.35 + 0.04, 1.0, 0.3 + 0.07];
-      return cam([b[0], b[1] + lerp(0.36, 0.3, k), b[2] + 0.06], b, 30, { foco: b, bokeh: 7, roll: 0.4 });
+      return cam([b[0], b[1] + lerp(0.5, 0.42, k), b[2] + 0.08], b, 30, { foco: b, bokeh: 7, roll: 0.4 });
     },
   },
   // P95 e apontou pro céu (a agulha se levanta)
   {
     t0: W("n10", "apontou") - 0.2,
     nome: "agulha-ceu",
+    grade: INSERT_G,
     cena: (f, d) => {
       const k = smoother(0, 0.6, f / d);
       return (
@@ -1104,12 +1129,13 @@ export const PLANOS_2: Plano[] = [
   {
     t0: W("n10", "ceu") + 0.08,
     nome: "ceu",
+    mb: 1,
     cena: (f) => {
       const s = s30(f);
       const pisca = Math.pow(Math.max(0, Math.sin(s * 7)), 6);
       return (
         <>
-          <Mundo frame={3100 + f} preset="noite" festa={false} multidao={false} nevoa={0} alvoSombra={[0, 0, 0]} />
+          <Mundo frame={3100 + f} preset="noite" festa={false} multidao={false} nevoa={0} nuvens={false} alvoSombra={[0, 0, 0]} />
           <mesh position={[-20, 150, -120]}>
             <sphereGeometry args={[1.2, 12, 12]} />
             <meshBasicMaterial color={new THREE.Color(3, 3.2, 3.6).multiplyScalar(0.3 + pisca)} toneMapped={false} />
@@ -1119,7 +1145,7 @@ export const PLANOS_2: Plano[] = [
     },
     cam: (f, d) => {
       const k = smoother(0, 1, f / d);
-      return cam([0, 8, 40], [lerp(-5, -15, k), lerp(20, 140, k), lerp(-30, -110, k)], 46);
+      return cam([0, 6, 38], [lerp(-14, -18, k), lerp(95, 140, k), lerp(-90, -110, k)], 50);
     },
   },
   // fim: preto até o final do áudio
@@ -1150,11 +1176,11 @@ const Fumaca2: React.FC<{ s: number }> = ({ s }) => {
 
 function insertCasa(t0: number): Plano {
   const A: V3 = [PORTAO.x + 2.5, 1.1, 0.4];
-  const camP: V3 = [PORTAO.x + 2.95, 1.35, 0.55];
+  const camP: V3 = [PORTAO.x + 3.2, 1.5, 0.6];
   return {
     t0,
     nome: "insert-1000-casa",
-    grade: { bloom: 1.3 },
+    grade: { bloom: 0.5, contraste: 0.04 },
     cena: (f, d) => {
       const s = t0 + s30(f);
       const v = visor(s, W("n10", "mil") - 0.02, "1000", "0");
@@ -1168,7 +1194,7 @@ function insertCasa(t0: number): Plano {
     },
     cam: (f, d) => {
       const k = smooth(0.6, 0.95, f / d);
-      return cam(camP, mix3(A, [40, 3, 0], 0.12), 36, { foco: mix3(A, [60, 3, 0], k), bokeh: 5 });
+      return cam(camP, add(A, [-0.3, 0.12, 0]), 36, { foco: mix3(A, [60, 3, 0], k), bokeh: 5 });
     },
   };
 }
