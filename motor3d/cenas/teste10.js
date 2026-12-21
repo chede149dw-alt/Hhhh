@@ -260,12 +260,12 @@ export function renderFrame(n) {
     const entra = saida(te / 0.18);
     const pos = lerp(gx, gx + 0.55, entra);
     const up = suave(clamp((te - 0.06) / 0.14, 0, 1));
-    atualizarBode(pos, 0, {
+    atualizarBode(pos, 0.2, {
       expr: 'determinado', olharX: 1, olharY: -0.4,
-      pose: { vira: 0.4, inclina: 0.18 * entra, bracoE: { ombro: 0.35, cotovelo: 2.3, mao: 'punho' }, bracoD: { ombro: lerp(0.3, 1.45, up), cotovelo: lerp(2.45, -1.05, up), mao: 'punho' }, pernaE: { quadril: 0.32 * entra, joelho: 0.3 }, pernaD: { quadril: -0.12, joelho: 0.1 } },
+      pose: { vira: 0.4, inclina: 0.18 * entra, bracoE: { ombro: 0.35, cotovelo: 2.3, mao: 'punho' }, bracoD: { ombro: lerp(0.3, 2.15, up), cotovelo: lerp(2.45, -0.75, up), mao: 'punho' }, pernaE: { quadril: 0.32 * entra, joelho: 0.3 }, pernaD: { quadril: -0.12, joelho: 0.1 } },
     });
     const bate = clamp((te - TI) / 0.25, 0, 1);
-    atualizarBrutus(bx + bate * 0.2, 0, { cfg: { expr: bate > 0 || hold ? 'dor' : 'grita', bracos: bate > 0 || hold ? 'voando' : 'guarda', cabInc: hold || bate > 0 ? 0.35 : 0, inclina: 0.25 * saida(bate) + (hold ? 0.12 : 0), pernas: { abre: 0.4, dobra: 0.35 } } });
+    atualizarBrutus(bx + bate * 0.2, -0.15, { cfg: { expr: bate > 0 || hold ? 'dor' : 'grita', bracos: bate > 0 || hold ? 'voando' : 'guarda', cabInc: hold || bate > 0 ? 0.35 : 0, inclina: 0.25 * saida(bate) + (hold ? 0.12 : 0), pernas: { abre: 0.4, dobra: 0.35 } } });
     torcida(t, 'festa');
     if (tl >= TI) tremor = Math.exp(-(tl - TI) * 6);
     render = { ...render, foco: 4.3, flash: tl >= TI ? 0.75 * Math.exp(-(tl - TI) * 14) : 0 };
@@ -279,13 +279,13 @@ export function renderFrame(n) {
     const T2 = 0.8;
     if (tl < T2) {
       // o Brutus voa até a cerca: lascas e poeira
-      camera(t, tl, { pos: [lerp(0.2, 0.6, tl / T2), 0.7, 1.6], olha: [3.2, 0.8, -2.2], fov: 44, rolo: -0.04 });
+      camera(t, tl, { pos: [lerp(-0.9, -0.6, tl / T2), 0.8, 3.5], olha: [2.6, 0.9, -1.8], fov: 40, rolo: -0.04 });
       torcida(t, 'festa');
       const TC = 0.42, f = clamp(tl / TC, 0, 1);
       const x = lerp(bx + 0.2, 4.15, saida(f)), z = lerp(0, -2.7, saida(f)), y = Math.sin(f * Math.PI) * 0.9 * (1 - f * 0.3) + (tl > TC ? 0.0 : 0);
       const caido = tl > TC;
       atualizarBrutus(x, z, { y: caido ? 0.05 : y, blob: 0.8, gira: caido ? -1.2 : -f * 1.4, cfg: { expr: caido ? 'tonto' : 'dor', bracos: 'voando', cabInc: 0.3, pernas: { abre: 0.3, dobra: 0.1 } } });
-      atualizarBode(gx + 0.55, 0, { expr: 'tedio', pose: { vira: 0.4, bracoE: { ombro: 0.35, cotovelo: 2.3, mao: 'punho' }, bracoD: { ombro: 1.45, cotovelo: -1.05, mao: 'punho' } } });
+      atualizarBode(gx + 0.55, 0, { expr: 'tedio', pose: { vira: 0.4, bracoE: { ombro: 0.35, cotovelo: 2.3, mao: 'punho' }, bracoD: { ombro: 2.15, cotovelo: -0.75, mao: 'punho' } } });
       if (tl >= TC) tremor = Math.exp(-(tl - TC) * 7) * 0.8;
       render = { ...render, abertura: 0.003, foco: 4.0 };
       depois.push((c) => {
