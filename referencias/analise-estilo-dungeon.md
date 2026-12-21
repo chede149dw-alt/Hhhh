@@ -132,3 +132,14 @@ mãos para fora do bolso, e o primeiro teste animado (respirar + piscar + câmer
 - **Cartas de jogo** entram com "pop" (escala com overshoot) e ficam acima da legenda, nunca embaixo dela.
 
 Motor: `motor/` (canvas 2D). `node render.mjs cenas/teste01.json` gera voz de prévia, quadros, efeitos sonoros e trilha (sons.py) e salva em `videos/`.
+
+## 3ª análise (comparação lado a lado com o teste 01)
+
+O que faltava e foi feito no teste 02:
+- **Pedra facetada**: rocha em triângulos grandes, cada um com um tom um pouco diferente conforme a luz, linhas finas escuras, pintinhas e trincas; borda laranja nas arestas viradas pra lava (`pedra.js`).
+- **Olho de pedra**: anel de blocos com espessura (face clara, lateral escura), anéis de profundidade, íris laranja com estrias, pupila horizontal arredondada, brilho; pálpebra de pedra que sobe.
+- **Passe de luz**: a cena inteira escurece com a cor ambiente e as fontes (lava, vela, janela) abrem poças de luz coloridas; névoa no horizonte. Nos closes, uma luz branca no personagem pra o pelo continuar branco.
+- **Elenco**: o ref sempre tem grupos de aventureiros com nível em etiqueta (`figurantes.js`); salão da guilda com quadro de missões e quadro trancado (`guilda.js`).
+- **Atuação**: personagem arranca o papel do quadro, pula com o braço erguido; figurantes riem pulando e depois ficam de boca aberta.
+
+Ainda falta: monstro com volume em 3/4 (o ref usa tartaruga/dragão com corpo), planos médios de dois personagens conversando, chão de lava rachado, primeiro plano desfocado (DOF) com objetos.

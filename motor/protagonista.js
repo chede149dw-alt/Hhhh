@@ -479,6 +479,9 @@
     ctx.strokeStyle = 'rgba(8,6,12,.75)'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(lado * 10, 20); ctx.quadraticCurveTo(lado * 20, 60, lado * 12, 96); ctx.stroke();
     ctx.restore();
+    // objeto segurado (papel, espada...) desenhado atrás dos dedos
+    const seg = op.segura?.[lado > 0 ? 'D' : 'E'];
+    if (seg && k.mao !== 'bolso') { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-a2 + (k.giroMao || 0) * lado); seg(ctx, lado); ctx.restore(); }
     // mão
     if (k.mao !== 'bolso') {
       ctx.save();
@@ -494,7 +497,7 @@
   function desenhar(ctx, poseParcial = {}) {
     const P = mesclar(POSE_PADRAO(), poseParcial);
     const cv = P.corpoVira;
-    const op = { borda: P.borda, bordaForca: P.bordaForca, bordaDir: P.bordaDir, luzDir: P.luzDir, orelhas: P.orelhas };
+    const op = { borda: P.borda, bordaForca: P.bordaForca, bordaDir: P.bordaDir, luzDir: P.luzDir, orelhas: P.orelhas, segura: poseParcial.segura };
     ctx.save();
     ctx.translate(P.x, P.y - P.pulo);
     ctx.scale(P.escala, P.escala);

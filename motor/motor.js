@@ -65,6 +65,31 @@
     ctx.translate(-(cam.x ?? 540) - dx, -(cam.y ?? 960) - dy);
   }
 
+  // passe de luz: escurece tudo com a cor ambiente (multiply) e abre poças de luz coloridas nas fontes;
+  // depois soma um brilho suave nas fontes. L = { ambiente, fontes: [{x, y, r, cor, i, brilho}], neblina: [{y, h, cor, a}] } em coordenadas do mundo.
+  M.luz = (ctx, L) => {
+    const W = ctx.canvas.width, H = ctx.canvas.height;
+    if (!M._luz || M._luz.width !== W) { M._luz = document.createElement('canvas'); M._luz.width = W; M._luz.height = H; }
+    const x = M._luz.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over';
+    x.fillStyle = L.ambiente ?? '#6a5a78'; x.fillRect(0, 0, W, H);
+    x.setTransform(ctx.getTransform()); x.globalCompositeOperation = 'lighter';
+    for (const f of L.fontes ?? []) {
+      const g = x.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+      g.addColorStop(0, E.mistura(f.cor, f.cor, 0, f.i ?? 1)); g.addColorStop(0.5, E.mistura(f.cor, f.cor, 0, (f.i ?? 1) * 0.45)); g.addColorStop(1, E.mistura(f.cor, f.cor, 0, 0));
+      x.fillStyle = g; x.fillRect(f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+    }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(M._luz, 0, 0); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const f of L.fontes ?? []) if (f.brilho) E.brilho(ctx, f.x, f.y, f.r * 0.6, f.cor, f.brilho);
+    for (const n of L.neblina ?? []) {
+      const g = ctx.createLinearGradient(0, n.y - n.h, 0, n.y + n.h);
+      g.addColorStop(0, E.mistura(n.cor, n.cor, 0, 0)); g.addColorStop(0.5, E.mistura(n.cor, n.cor, 0, n.a ?? 0.2)); g.addColorStop(1, E.mistura(n.cor, n.cor, 0, 0));
+      ctx.fillStyle = g; ctx.fillRect(-3000, n.y - n.h, 8000, n.h * 2);
+    }
+    ctx.restore();
+  };
+
   M.renderFrame = (q) => {
     const c = document.getElementById('c'), ctx = c.getContext('2d');
     const tg = q / M.fps;
@@ -112,6 +137,8 @@
     ctx.save();
     aplicarCamera(ctx, cam, tg, t, plano);
     def.desenhar(ctx, t, api);
+    if (def.luz) M.luz(ctx, def.luz(t, api));
+    if (def.frente) def.frente(ctx, t, api); // primeiro plano (depois da luz, ex.: pedras desfocadas)
     ctx.restore();
     if (def.tela) api.tela((x) => def.tela(x, t, api));
     // pós

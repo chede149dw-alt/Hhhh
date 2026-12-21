@@ -1,0 +1,26 @@
+{
+  "titulo": "Teste de estilo 02: a missão que ninguém queria",
+  "fps": 30,
+  "voz": { "espeak": "pt-br", "velocidade": 182, "tom": 38 },
+  "planos": [
+    { "id": "gancho", "fala": "Ele era o mais fraco da guilda.", "destaque": ["FRACO"], "min": 2.3, "sons": [{ "t": 0.0, "som": "grave" }] },
+    { "id": "salao", "fala": "Nível um, no meio de veteranos.", "destaque": ["UM,", "VETERANOS."], "min": 2.3, "sons": [{ "t": 0.0, "som": "whoosh" }] },
+    { "id": "arranca", "fala": "E arrancou a missão que ninguém queria.", "destaque": ["ARRANCOU", "NINGUÉM"], "min": 2.6, "sons": [{ "t": 0.95, "som": "rasgo" }] },
+    { "id": "missao", "fala": "Guardião de pedra. Nível desconhecido.", "destaque": ["PEDRA.", "DESCONHECIDO."], "min": 2.4, "sons": [{ "t": 0.05, "som": "pop" }] },
+    { "id": "risada", "fala": "A guilda inteira riu.", "destaque": ["RIU."], "min": 1.9, "sons": [] },
+    { "id": "desce", "fala": "Ele desceu sozinho até o fundo.", "destaque": ["SOZINHO"], "min": 2.3, "sons": [{ "t": 0.0, "som": "whoosh" }] },
+    { "id": "parede", "fala": "Lá embaixo, só tinha uma parede.", "destaque": ["PAREDE."], "min": 2.2, "sons": [] },
+    { "id": "olho", "fala": "Até ela abrir o olho.", "destaque": ["OLHO."], "min": 2.0, "sons": [{ "t": 0.15, "som": "rachadura" }, { "t": 0.9, "som": "estrondo" }] },
+    { "id": "revela", "fala": "Um guardião inteiro, acordando.", "destaque": ["GUARDIÃO"], "min": 2.5, "sons": [{ "t": 0.1, "som": "rugido" }, { "t": 0.0, "som": "estrondo" }] },
+    { "id": "level", "fala": "Nível oitenta.", "destaque": ["OITENTA."], "min": 1.5, "sons": [{ "t": 0.0, "som": "pop" }, { "t": 0.25, "som": "brilho" }] },
+    { "id": "reacao", "fala": "E ele nem piscou.", "destaque": ["PISCOU."], "min": 2.2, "sons": [] },
+    { "id": "sombra", "fala": "A sombra dele abriu as asas.", "destaque": ["SOMBRA", "ASAS."], "min": 2.3, "sons": [{ "t": 0.5, "som": "whoosh" }, { "t": 0.6, "som": "magia" }] },
+    { "id": "ergue", "fala": "E ficou maior que o guardião.", "destaque": ["MAIOR"], "min": 2.3, "sons": [{ "t": 0.0, "som": "magia" }, { "t": 0.15, "som": "grave" }] },
+    { "id": "salto", "fala": "Um golpe.", "destaque": ["GOLPE."], "min": 1.0, "sons": [{ "t": 0.0, "som": "whoosh" }] },
+    { "id": "golpe", "fala": "Só um.", "destaque": ["UM."], "min": 1.6, "sons": [{ "t": 0.1, "som": "whoosh" }, { "t": 0.3, "som": "impacto" }, { "t": 0.75, "som": "dano" }] },
+    { "id": "desmorona", "fala": "O guardião desmoronou.", "destaque": ["DESMORONOU."], "min": 2.2, "sons": [{ "t": 0.0, "som": "estrondo" }] },
+    { "id": "completa", "fala": "Missão completa.", "destaque": ["COMPLETA."], "min": 1.7, "sons": [{ "t": 0.0, "som": "pop" }, { "t": 0.1, "som": "ding" }] },
+    { "id": "silencio", "fala": "Na guilda, ninguém riu mais.", "destaque": ["NINGUÉM"], "min": 2.3, "sons": [] },
+    { "id": "final", "fala": "Só que atrás da parede, tinha mais alguém.", "destaque": ["ALGUÉM."], "min": 3.3, "sons": [{ "t": 0.5, "som": "grave" }] }
+  ]
+}

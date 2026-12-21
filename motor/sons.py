@@ -179,9 +179,22 @@ def grave():
     return norm(eco(np.tanh(1.5 * y), 2.0, 0.3), 0.9)
 
 
-SONS = dict(whoosh=whoosh, impacto=impacto, estrondo=estrondo, pop=pop, brilho=brilho, rachadura=rachadura,
+def rasgo():
+    d = 0.45
+    n = int(d * SR)
+    y = np.zeros(n)
+    for k in range(120):
+        i = int((k / 120) ** 0.8 * 0.38 * SR)
+        m = int(rng.uniform(0.002, 0.008) * SR)
+        if i + m < n:
+            y[i:i + m] += fft_filtro(rng.standard_normal(m), 1500, 9000) * rng.uniform(0.2, 1.0)
+    y += fft_filtro(ruido(d), 2500, 8000) * env(n, 0.01, 0.3) * 0.4
+    return norm(y, 0.6)
+
+
+SONS = dict(rasgo=rasgo, whoosh=whoosh, impacto=impacto, estrondo=estrondo, pop=pop, brilho=brilho, rachadura=rachadura,
             rugido=rugido, magia=magia, dano=dano, ding=ding, grave=grave)
-GANHO = dict(whoosh=0.5, impacto=0.9, estrondo=0.7, pop=0.5, brilho=0.45, rachadura=0.5, rugido=0.55, magia=0.45, dano=0.35, ding=0.45, grave=0.6)
+GANHO = dict(rasgo=0.5, whoosh=0.5, impacto=0.9, estrondo=0.7, pop=0.5, brilho=0.45, rachadura=0.5, rugido=0.55, magia=0.45, dano=0.35, ding=0.45, grave=0.6)
 
 
 # ---------------- trilha ----------------
