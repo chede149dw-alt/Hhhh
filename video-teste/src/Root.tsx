@@ -5,6 +5,9 @@ import T from "./minecraft/timing.json";
 import { CenaAbertura, DURACAO } from "./bussola/CenaAbertura";
 import { TesteCabelo, DURACAO_LAB } from "./bussola/TesteCabelo";
 import { Filme, DURACAO_FILME } from "./bussola/filme/Filme";
+import { LabSombras, DURACAO_LAB2 } from "./sombras/Lab";
+import { LabVila, DURACAO_LABVILA } from "./sombras/LabVila";
+import { Filme2, DURACAO_FILME2 } from "./sombras/Filme2";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -26,6 +29,9 @@ export const RemotionRoot: React.FC = () => (
     />
     <Composition id="BussolaAbertura" component={CenaAbertura} durationInFrames={DURACAO} fps={30} width={1080} height={1920} />
     <Composition id="BussolaFilme" component={Filme} durationInFrames={DURACAO_FILME} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false }} />
+    <Composition id="SombrasFilme" component={Filme2} durationInFrames={DURACAO_FILME2} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false }} />
+    <Composition id="LabVila" component={LabVila} durationInFrames={DURACAO_LABVILA} fps={30} width={1080} height={1920} />
+    <Composition id="LabSombras" component={LabSombras} durationInFrames={DURACAO_LAB2} fps={30} width={1080} height={1920} />
     <Composition id="LabCabelo" component={TesteCabelo} durationInFrames={DURACAO_LAB} fps={30} width={1080} height={1080} />
   </>
 );

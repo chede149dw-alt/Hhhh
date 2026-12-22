@@ -118,7 +118,7 @@ export type EstiloCabelo = {
 };
 
 // casca por baixo das mechas (esconde o couro): topo recuado na frente, nuca e laterais finas
-function capacete(alto = 0.4, larg = 1.34, nucaL = 1.22): THREE.BufferGeometry[] {
+export function capacete(alto = 0.4, larg = 1.34, nucaL = 1.22): THREE.BufferGeometry[] {
   const top = new RoundedBoxGeometry(larg, alto, 1.3, 4, 0.16);
   top.translate(0, 0.67 - alto / 2, -0.06);
   const nuca = new RoundedBoxGeometry(nucaL, 0.9, 0.2, 3, 0.09);
@@ -134,7 +134,7 @@ function corGeo(g: THREE.BufferGeometry, c: THREE.Color) {
   return g;
 }
 
-function montar(mechas: Mecha[], est: EstiloCabelo, extras: THREE.BufferGeometry[] = []) {
+export function montar(mechas: Mecha[], est: EstiloCabelo, extras: THREE.BufferGeometry[] = []) {
   const c0 = new THREE.Color(est.base);
   const c1 = new THREE.Color(est.ponta);
   const parts = mechas.map((m) => lamina(m, c0, c1));
