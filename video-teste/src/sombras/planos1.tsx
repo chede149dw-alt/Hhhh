@@ -410,13 +410,13 @@ function naraPensa(t0: number): Plano {
       return (
         <>
           <Quarto t={ss} />
-          <Ator k="nara" p={NARA_CAMA} pose={sentada({ cabecaY: 0.9, cabecaZ: 0.12 })} e={{ olhos: "normal", boca: "reta", sob: "triste", olharY: -0.3 }} sombra={false} s={ss} />
+          <Ator k="nara" p={NARA_CAMA} pose={sentada({ cabecaY: -0.35, cabecaZ: 0.12, cabecaX: -0.1 })} e={{ olhos: "normal", boca: "reta", sob: "triste", olharY: -0.5, olharX: -0.5 }} sombra={false} s={ss} />
           <SilNara pose={sentada({ cabecaY: 0.5 })} />
           <SilJuca pose={sentada({ cabecaZ: -0.25 })} x={NARA_CAMA[0] + 1.3} op={0.55} />
         </>
       );
     },
-    cam: (f, d) => cam([-0.75, 1.5, lerp(-1.85, -1.9, f / d)], [-1.6, 1.56, -1.15], 46),
+    cam: (f, d) => cam([lerp(-1.05, -1.1, f / d), 1.6, lerp(-0.05, -0.2, f / d)], [-1.6, 1.58, -1.15], 44),
   };
 }
 
