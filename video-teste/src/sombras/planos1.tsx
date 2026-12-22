@@ -109,7 +109,7 @@ function quartoAcena(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([lerp(-0.55, -0.5, f / d), 1.15, lerp(0.3, 0.15, f / d)], [-0.55, 1.12, QUARTO_FUNDO], 58),
+    cam: (f, d) => cam([lerp(-0.4, -0.35, f / d), 1.35, lerp(1.3, 1.1, f / d)], [-0.45, 1.35, QUARTO_FUNDO], 50),
     grade: { bloom: 0.6 },
   };
 }
@@ -151,7 +151,7 @@ function quartoMaoDada(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([-0.5, lerp(1.0, 0.95, f / d), lerp(-0.2, -0.5, f / d)], [-0.5, 0.92, QUARTO_FUNDO], 52),
+    cam: (f, d) => cam([-0.35, 1.15, lerp(0.8, 0.5, f / d)], [-0.35, 1.08, QUARTO_FUNDO], 46),
     grade: { bloom: 0.6 },
   };
 }
