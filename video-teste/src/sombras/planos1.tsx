@@ -475,11 +475,11 @@ function sombraCabecas(t0: number): Plano {
           <Vila frame={ss * 30} preset="noite" alvoSombra={P} tamSombra={10}  />
           <Muro />
           <Ator k="acendedor" p={P} r={lerp(-Math.PI / 2 + Math.PI, 0.3, vira) * 0 + lerp(Math.PI / 2, 0.2, vira)} pose={{ ...anda, bracoE: -0.4 }} e={{ olhos: "determinado", boca: "reta", sob: "brava" }} naMaoE={<LampiaoNaMao t={ss} luz={1.2} />} sombra={false} />
-          <SombraParede k="acendedor" p={[x + 1.7 + viraSombra * 0.3, 0.05, MURO_Z + 0.012]} pose={{ ...anda, bracoE: -0.4 }} escala={1.75} alonga={1.0} op={1} extra={<CabecasExtras t={ss} n={4} />} />
+          <SombraParede k="acendedor" p={[x + 1.7 + viraSombra * 0.3, 0.05, MURO_Z + 0.012]} pose={{ ...anda, bracoE: -0.4 }} escala={1.5} alonga={1.0} op={1} extra={<CabecasExtras t={ss} n={4} />} />
         </>
       );
     },
-    cam: (f, d) => cam([lerp(-7.6, -7.0, f / d), 1.4, MURO_Z + 8.0], [-7.6, 1.7, MURO_Z], 50),
+    cam: (f, d) => cam([lerp(-7.4, -6.8, f / d), 1.7, MURO_Z + 9.0], [-7.4, 2.35, MURO_Z], 54),
   };
 }
 
