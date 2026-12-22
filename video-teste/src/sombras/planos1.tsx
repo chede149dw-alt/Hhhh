@@ -635,8 +635,8 @@ function familia(t0: number): Plano {
     },
     cam: (f, d) => {
       const ss = s(f);
-      const z = lerp(3.2, 2.3, smoother(t0, tJ + 0.4, ss));
-      return cam([MX + 0.1, 0.95, MURO_Z + z], [MX, 0.78, MURO_Z], 40);
+      const z = lerp(4.4, 3.4, smoother(t0, tJ + 0.4, ss));
+      return cam([MX + 0.1, 1.2, MURO_Z + z], [MX, 1.05, MURO_Z], 42);
     },
   };
 }
@@ -689,8 +689,8 @@ function apontaFarol(t0: number): Plano {
     cam: (f, d) => {
       const ss = s(f);
       const pan = smoother(t0 + 0.8, t0 + 1.9, ss);
-      const look = mix3([MX + 1.5, 1.4, MURO_Z], [FAROL.x, FAROL.y + 10, FAROL.z], pan);
-      return cam([MX + 1.0, 1.5, MURO_Z + 4.6], look, lerp(44, 30, pan));
+      const look = mix3([MX + 1.5, 1.4, MURO_Z], [FAROL.x, FAROL.y + 12, FAROL.z], pan);
+      return cam(mix3([MX + 1.0, 1.5, MURO_Z + 4.6], [MX + 4, 16, MURO_Z + 16], pan), look, lerp(44, 28, pan));
     },
   };
 }
