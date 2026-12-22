@@ -336,7 +336,7 @@ function farolRevela(t0: number): Plano {
           <Povo pessoas={POTEIROS} t={ss} estado={poteirosEstado(ss)} />
           <Sugadas t={ss} de={[[-1.2, 1.2, 2.4], [0.4, 1.2, 3.1], [1.6, 1.2, 2.6], [-0.4, 1.2, 3.3]]} alvo={LAMP_IN} cam={[0, 2, 7]} />
           <Ator k="nara" p={[-1.8, 0, 5.6]} r={Math.PI - 0.1} pose={{ cabecaX: -0.2 }} e={{ olhos: "bolinha", boca: "o", sob: "alta" }} />
-          <Ator k="caco" p={[-2.6, 0, 6.0]} r={Math.PI - 0.3} pose={{ cabecaX: -0.2 }} e={{ olhos: "bolinha", boca: "aberta", sob: "alta" }} naMao={<GuardaChuvaNaMao abre={0} />} />
+          <Ator k="caco" p={[-2.6, 0, 6.0]} r={Math.PI - 0.3} pose={{ cabecaX: -0.2 }} e={{ olhos: "bolinha", boca: "aberta", sob: "alta" }} />
         </>
       );
     },
