@@ -262,7 +262,7 @@ export const Cozinha: React.FC<{ t: number; noite?: number; fecha?: number; vela
 };
 
 // ============ SALA DA LÂMPADA (Farol por dentro) ============
-export const LAMP_IN: V3 = [0, 2.6, 0];
+export const LAMP_IN: V3 = [0, 3.0, 0];
 export const MANIVELA: V3 = [2.6, 0, 1.4];
 const vidroLente = new THREE.MeshPhysicalMaterial({ color: "#e6f6ff", transparent: true, opacity: 0.28, roughness: 0.02, metalness: 0, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide });
 const latao = new THREE.MeshStandardMaterial({ color: "#c9a04a", metalness: 0.85, roughness: 0.3 });
@@ -274,10 +274,10 @@ export const SalaLampada: React.FC<{ t: number; lampada?: number; giro?: number;
   const mad = useMemo(madeiraClara, []);
   const anel = useMemo(() => {
     const parts: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 9; i++) {
-      const y = -1.2 + i * 0.3;
-      const r = 1.5 - Math.abs(i - 4) * 0.06;
-      const g = new THREE.TorusGeometry(r, 0.07, 6, 40);
+    for (let i = 0; i < 5; i++) {
+      const y = -1.0 + i * 0.5;
+      const r = 1.12 - Math.abs(i - 2) * 0.05;
+      const g = new THREE.TorusGeometry(r, 0.035, 6, 40);
       g.rotateX(Math.PI / 2);
       g.translate(0, y, 0);
       parts.push(g);
@@ -293,10 +293,10 @@ export const SalaLampada: React.FC<{ t: number; lampada?: number; giro?: number;
   }, []);
   return (
     <group>
-      <AmbienteCor cor="#1a2236" forca={0.3} />
-      <hemisphereLight args={["#9fb8e0", "#20242e", 0.35]} />
+      <AmbienteCor cor="#1a2236" forca={0.45} />
+      <hemisphereLight args={["#9fb8e0", "#3a3530", 0.85]} />
       {/* luz da lâmpada (fria, forte) */}
-      {L > 0.01 && <pointLight position={LAMP_IN} color="#dff2ff" intensity={L * 60} distance={18} decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.003} />}
+      {L > 0.01 && <pointLight position={LAMP_IN} color="#dff2ff" intensity={L * 95} distance={22} decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.003} />}
       {/* chão e paredes (octógono) */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} material={chao} receiveShadow>
         <circleGeometry args={[7.5, 8]} />
@@ -331,28 +331,28 @@ export const SalaLampada: React.FC<{ t: number; lampada?: number; giro?: number;
         <meshStandardMaterial color="#3a3f4c" roughness={0.9} side={THREE.DoubleSide} />
       </mesh>
       {/* pedestal, lâmpada e lente (gira) */}
-      <mesh position={[0, 0.6, 0]} material={ferroEsc} castShadow receiveShadow>
-        <cylinderGeometry args={[0.9, 1.2, 1.2, 12]} />
+      <mesh position={[0, 0.9, 0]} material={ferroEsc} receiveShadow>
+        <cylinderGeometry args={[0.28, 0.6, 1.8, 12]} />
       </mesh>
       <mesh position={LAMP_IN} material={lampadaMat} scale={1 + trinca * 0.1 + Math.sin(t * 30) * 0.02 * L}>
-        <sphereGeometry args={[0.55, 20, 14]} />
+        <sphereGeometry args={[0.42, 20, 14]} />
       </mesh>
       {estouro < 0.5 && (
         <group position={LAMP_IN} rotation={[lenteVira * 0.6, giro, lenteVira * 0.2]}>
           <mesh geometry={anel} material={latao} castShadow />
           <mesh material={vidroLente}>
-            <cylinderGeometry args={[1.42, 1.42, 2.5, 24, 1, true]} />
+            <cylinderGeometry args={[1.08, 1.08, 2.1, 24, 1, true]} />
           </mesh>
           {/* olho da lente (projeta o facho) */}
           {[0, Math.PI].map((a) => (
-            <mesh key={a} rotation={[0, a, 0]} position={[Math.sin(a) * 1.45, 0, Math.cos(a) * 1.45]}>
-              <circleGeometry args={[0.6, 20]} />
+            <mesh key={a} rotation={[0, a, 0]} position={[Math.sin(a) * 1.1, 0, Math.cos(a) * 1.1]}>
+              <circleGeometry args={[0.45, 20]} />
               <meshStandardMaterial color="#ffffff" emissive="#dff4ff" emissiveIntensity={2.5 * L} transparent opacity={0.6} />
             </mesh>
           ))}
           {[0, 1, 2, 3].map((k) => (
-            <mesh key={`b${k}`} rotation={[0, (k * Math.PI) / 2, 0]} position={[0, -1.45, 0]} material={latao}>
-              <boxGeometry args={[3.1, 0.1, 0.12]} />
+            <mesh key={`b${k}`} rotation={[0, (k * Math.PI) / 2, 0]} position={[0, -1.08, 0]} material={latao}>
+              <boxGeometry args={[2.3, 0.07, 0.08]} />
             </mesh>
           ))}
         </group>
@@ -374,14 +374,14 @@ export const SalaLampada: React.FC<{ t: number; lampada?: number; giro?: number;
           <boxGeometry args={[0.5, 1.1, 0.5]} />
         </mesh>
         <group position={[0, 1.2, 0]} rotation={[0, 0, 0]}>
-          <group rotation={[giro * 3, 0, 0]}>
-            <mesh rotation={[0, 0, Math.PI / 2]} material={latao} castShadow>
+          <group rotation={[0, 0, giro * 3]}>
+            <mesh rotation={[Math.PI / 2, 0, 0]} material={latao} castShadow>
               <cylinderGeometry args={[0.55, 0.55, 0.12, 16]} />
             </mesh>
             <mesh position={[0.1, 0.42, 0]} material={ferroEsc} castShadow>
               <boxGeometry args={[0.14, 0.7, 0.08]} />
             </mesh>
-            <mesh position={[0.3, 0.72, 0]} rotation={[0, 0, Math.PI / 2]} material={mad} castShadow>
+            <mesh position={[0.1, 0.72, 0.2]} rotation={[Math.PI / 2, 0, 0]} material={mad} castShadow>
               <cylinderGeometry args={[0.05, 0.05, 0.4, 8]} />
             </mesh>
           </group>
@@ -454,7 +454,7 @@ export const Floresta: React.FC<{ t: number; nevoa?: number }> = ({ nevoa = 1 })
   }, []);
   const m = useMemo(
     () => ({
-      tronco: new THREE.MeshStandardMaterial({ color: "#4a3a30", roughness: 0.95 }),
+      tronco: new THREE.MeshStandardMaterial({ color: "#7a6656", roughness: 0.95 }),
       copa: new THREE.MeshStandardMaterial({ color: "#14261c", roughness: 1, flatShading: true }),
       chao: new THREE.MeshStandardMaterial({ color: "#2a2620", roughness: 1 }),
       trilha: new THREE.MeshStandardMaterial({ color: "#4a3e30", roughness: 1 }),
@@ -464,9 +464,10 @@ export const Floresta: React.FC<{ t: number; nevoa?: number }> = ({ nevoa = 1 })
   return (
     <group>
       <AmbienteCor cor="#0a0e18" forca={0.15} />
-      <color attach="background" args={["#05070d"]} />
-      <fog attach="fog" args={["#070a12", 6, 26 + (1 - nevoa) * 30]} />
-      <hemisphereLight args={["#24304a", "#0a0806", 0.22]} />
+      <color attach="background" args={["#121a30"]} />
+      <fog attach="fog" args={["#16203a", 10, 40 + (1 - nevoa) * 30]} />
+      <hemisphereLight args={["#6a7cb0", "#1a1612", 1.1]} />
+      <Luz pos={[-14, 26, 10]} alvo={[0, 0, -8]} cor="#a8bcff" i={1.8} tam={22} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -30]} material={m.chao} receiveShadow>
         <planeGeometry args={[80, 120]} />
       </mesh>

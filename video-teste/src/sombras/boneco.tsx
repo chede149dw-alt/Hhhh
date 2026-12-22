@@ -58,10 +58,20 @@ export function desbotar(m: THREE.Material, chave: string): THREE.Material {
 }
 
 // silhueta: preto azulado chapado (com leve transparência)
-export const SIL = new THREE.MeshBasicMaterial({ color: "#07070d", transparent: true, opacity: 0.86, depthWrite: false, side: THREE.DoubleSide, fog: false });
+// estêncil: cada pixel de sombra é pintado uma vez só (braço sobre o corpo não escurece de novo)
+const comEstencil = (m: THREE.Material) => {
+  m.stencilWrite = true;
+  m.stencilRef = 1;
+  m.stencilFunc = THREE.NotEqualStencilFunc;
+  m.stencilZPass = THREE.ReplaceStencilOp;
+  m.stencilFail = THREE.KeepStencilOp;
+  m.stencilZFail = THREE.KeepStencilOp;
+  return m;
+};
+export const SIL = comEstencil(new THREE.MeshBasicMaterial({ color: "#07070d", transparent: true, opacity: 0.86, depthWrite: false, side: THREE.DoubleSide, fog: false }));
 export const silMat = (op: number) => {
   const k = Math.round(op * 20);
-  if (!silCache.has(k)) silCache.set(k, new THREE.MeshBasicMaterial({ color: "#07070d", transparent: true, opacity: (k / 20) * 0.88, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  if (!silCache.has(k)) silCache.set(k, comEstencil(new THREE.MeshBasicMaterial({ color: "#07070d", transparent: true, opacity: (k / 20) * 0.88, depthWrite: false, side: THREE.DoubleSide, fog: false })) as THREE.MeshBasicMaterial);
   return silCache.get(k)!;
 };
 const silCache = new Map<number, THREE.MeshBasicMaterial>();

@@ -466,7 +466,7 @@ const Penhasco: React.FC = () => {
   return (
     <group position={[FAROL.x + 8, 0, FAROL.z - 6]}>
       <mesh geometry={geo} castShadow receiveShadow>
-        <meshStandardMaterial color="#7d7468" roughness={1} flatShading />
+        <meshStandardMaterial map={pedraTex("penhasco", [150, 138, 122], [10, 4], 110)} roughness={1} flatShading />
       </mesh>
       <mesh position={[0, FAROL.y + 0.12, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[44, 24]} />
@@ -666,8 +666,9 @@ export type VilaProps = {
   pularCasas?: number[];
   sol?: number;
   nevoa?: [string, number, number];
+  fios?: number;
 };
-export const Vila: React.FC<VilaProps> = ({ frame, preset = "dia", alvoSombra = [0, 0, 0], tamSombra = 26, lampioes, luzes, feixe = 0, feira = false, floresta = true, pularCasas, sol = 1, nevoa }) => {
+export const Vila: React.FC<VilaProps> = ({ frame, preset = "dia", alvoSombra = [0, 0, 0], tamSombra = 26, lampioes, luzes, feixe = 0, feira = false, floresta = true, pularCasas, sol = 1, nevoa, fios = 0 }) => {
   const pal = PRESETS[preset];
   const t = frame / 30;
   const brilho = lampioes ?? (preset === "noite" ? 4 : 1.4);
@@ -686,7 +687,7 @@ export const Vila: React.FC<VilaProps> = ({ frame, preset = "dia", alvoSombra = 
       {floresta && <FlorestaLonge cor={preset === "noite" ? "#24402e" : undefined} />}
       <Penhasco />
       <Farol lampada={preset === "noite" ? 9 : 3} ang={t * 0.9} feixe={feixe} />
-      <Fios />
+      <Fios brilho={fios} />
       {feira && <Barracas />}
     </>
   );

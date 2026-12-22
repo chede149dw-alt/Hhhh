@@ -153,7 +153,36 @@ export const DesenhoCasa: React.FC<{ p: V3; rotY?: number; u: number; fam: numbe
 // ---------- potes de vidro com sombra presa ----------
 const vidro = new THREE.MeshPhysicalMaterial({ color: "#d8eef2", transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0, clearcoat: 1, depthWrite: false });
 const tampa = new THREE.MeshStandardMaterial({ color: "#5a4632", roughness: 0.8 });
-const lacre = new THREE.MeshStandardMaterial({ color: "#9b2222", roughness: 0.5 });
+function lacreTex() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#9b2222";
+  x.beginPath();
+  x.arc(64, 64, 62, 0, 7);
+  x.fill();
+  x.strokeStyle = "#e8c070";
+  x.fillStyle = "#e8c070";
+  x.lineWidth = 6;
+  // lampião: alça, telhadinho, vidro, base
+  x.beginPath();
+  x.arc(64, 30, 9, Math.PI, 0);
+  x.stroke();
+  x.beginPath();
+  x.moveTo(44, 44);
+  x.lineTo(84, 44);
+  x.lineTo(64, 32);
+  x.closePath();
+  x.fill();
+  x.strokeRect(48, 46, 32, 34);
+  x.fillRect(60, 54, 8, 16);
+  x.fillRect(44, 82, 40, 8);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+let _lacre: THREE.MeshStandardMaterial | null = null;
+const lacreMat = () => (_lacre ??= new THREE.MeshStandardMaterial({ map: lacreTex(), roughness: 0.5 }));
 const sombraNoPote = new THREE.MeshBasicMaterial({ color: "#050508", transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthWrite: false });
 // pote ~0,34 m de altura; t = tempo (s) para a sombrinha se debater
 export const Pote: React.FC<{ t: number; seed?: number; selo?: boolean; aberto?: number; luz?: number }> = ({ t, seed = 1, selo = true, aberto = 0, luz = 0 }) => {
@@ -179,17 +208,18 @@ export const Pote: React.FC<{ t: number; seed?: number; selo?: boolean; aberto?:
             <cylinderGeometry args={[0.14, 0.14, 0.05, 16]} />
           </mesh>
           {selo && (
-            <mesh position={[0, 0, 0.142]} material={lacre}>
-              <circleGeometry args={[0.05, 12]} />
+            <mesh position={[0, -0.075, 0.136]} material={lacreMat()}>
+              <circleGeometry args={[0.065, 16]} />
             </mesh>
           )}
         </group>
       )}
-      {aberto < 0.5 && (
-        <mesh position={[bate * 0.02, 0.17 + Math.abs(bate) * 0.01, 0]} rotation={[0, 0, bate * 0.15]} material={m}>
-          <planeGeometry args={[0.13, 0.26]} />
-        </mesh>
-      )}
+      {aberto < 0.5 &&
+        [0, Math.PI / 2].map((ry) => (
+          <mesh key={ry} position={[bate * 0.02, 0.17 + Math.abs(bate) * 0.01, 0]} rotation={[0, ry, bate * 0.15]} material={m}>
+            <planeGeometry args={[0.15, 0.28]} />
+          </mesh>
+        ))}
       {luz > 0 && <pointLight position={[0, 0.2, 0.2]} color="#bfe6ff" intensity={luz} distance={2.5} decay={2} />}
     </group>
   );

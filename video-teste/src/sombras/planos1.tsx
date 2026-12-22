@@ -87,7 +87,7 @@ function quartoDuas(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([lerp(0.3, 0.15, f / d), 1.3, lerp(1.5, 1.3, f / d)], [-1.0, 1.1, -2.0], 56),
+    cam: (f, d) => cam([lerp(0.35, 0.2, f / d), 1.45, lerp(1.4, 1.2, f / d)], [-1.05, 1.35, -1.9], 58),
   };
 }
 function quartoAcena(t0: number): Plano {
@@ -130,7 +130,7 @@ function quartoOlhaLado(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([lerp(-1.0, -1.05, f / d), 1.12, lerp(0.15, 0.05, f / d)], [-1.55, 1.05, -1.2], 44),
+    cam: (f, d) => cam([lerp(-1.05, -1.1, f / d), 1.55, lerp(-0.1, -0.2, f / d)], [-1.6, 1.53, -1.15], 46),
   };
 }
 function quartoMaoDada(t0: number): Plano {
@@ -171,15 +171,16 @@ function acendedorOlha(t0: number): Plano {
       return (
         <>
           <Vila frame={ss * 30} preset="dourado" alvoSombra={[6, 0, 8]} tamSombra={14} />
-          <Ator k="nara" p={NARA_PRACA} r={Math.atan2(0.73, 0.69)} pose={{ cabecaX: 0.3 }} e={{ olhos: "bolinha", sob: "alta", olharY: 0.6 }} />
-          <SombraChao k="juca" p={[NARA_PRACA[0] - 0.55, 0, NARA_PRACA[2] + 0.55]} ang={SOMBRA_DOURADO} comp={5.2} op={0.45} />
+          <Ator k="nara" p={NARA_PRACA} r={Math.atan2(0.73, 0.69)} pose={{ cabecaX: 0.3 }} e={{ olhos: "bolinha", sob: "alta", olharY: 0.6 }} sombra={false} />
+          <SombraChao k="nara" p={NARA_PRACA} ang={SOMBRA_DOURADO} comp={5.2} op={0.5} />
+          <SombraChao k="juca" p={[NARA_PRACA[0] - 0.6, 0, NARA_PRACA[2] + 0.62]} ang={SOMBRA_DOURADO} comp={5.2} op={0.5} />
           <Ator k="acendedor" p={AC_PRACA} r={AC_R} pose={{ tronco: 0.25 * (1 - k * 0.3), cabecaX: 0.45, bracoD: -0.1 }} e={{ olhos: k > 0.5 ? "determinado" : "normal", boca: k > 0.4 ? "reta" : "sorriso", sob: k > 0.5 ? "brava" : "normal" }} naMao={<VaraNaMao acesa={1} />} />
         </>
       );
     },
     cam: (f, d) => {
       const u = f / d;
-      return cam([NARA_PRACA[0] - 1.6 + 0.5, lerp(1.9, 1.75, u), NARA_PRACA[2] - 1.6 - 0.55], [AC_PRACA[0] - 0.6, lerp(0.9, 1.1, u), AC_PRACA[2] - 0.6], 40);
+      return cam([NARA_PRACA[0] - 1.3 + 0.9, lerp(2.6, 2.4, u), NARA_PRACA[2] - 1.2 - 0.9], [AC_PRACA[0] - 1.8, lerp(0.5, 0.75, u), AC_PRACA[2] - 1.8], 42);
     },
   };
 }
@@ -241,7 +242,7 @@ function cacoGuarda(t0: number): Plano {
         <>
           <Vila frame={ss * 30} preset="dia" feira alvoSombra={[x, 0, 2]} tamSombra={12} />
           <Ator k="nara" p={[x, 0, 2.2]} r={Math.PI / 2} pose={andar(fase, 0.45)} e={{ olhos: "baixo", boca: "reta", sob: "triste" }} bob={Math.abs(Math.sin(fase)) * 0.03} />
-          <Ator k="caco" p={[x - 0.45, 0, 1.4]} r={Math.PI / 2} pose={{ ...andar(fase + 1, 0.45), bracoD: -2.5, bracoDz: 0.15 }} e={{ olhos: "determinado", boca: "sorriso", sob: "normal" }} naMao={<GuardaChuvaNaMao abre={1} />} bob={Math.abs(Math.sin(fase + 1)) * 0.03} />
+          <Ator k="caco" p={[x - 0.45, 0, 1.4]} r={Math.PI / 2} pose={{ ...andar(fase + 1, 0.45), bracoD: -2.5, bracoDz: 0.15 }} e={{ olhos: "determinado", boca: "sorriso", sob: "normal" }} naMao={<GuardaChuvaNaMao abre={1} incl={-0.45} />} bob={Math.abs(Math.sin(fase + 1)) * 0.03} />
         </>
       );
     },
@@ -265,15 +266,16 @@ function chifrinho(t0: number): Plano {
       return (
         <>
           <Vila frame={ss * 30} preset="dia" feira alvoSombra={[-8.5, 0, -4.5]} tamSombra={8} />
-          <Ator k="ferreiro" p={V} r={0.6} pose={{ bracoD: -0.6 }} e={{ olhos: "normal", boca: "sorriso" }} />
+          <Ator k="ferreiro" p={V} r={0.6} pose={{ bracoD: -0.6 }} e={{ olhos: "normal", boca: "sorriso" }} sombra={false} />
+          <SombraChao k="ferreiro" p={V} ang={SOMBRA_DIA} comp={1.1} op={0.6} pose={{ bracoD: -0.6 }} />
           <Ator k="nara" p={N} r={-2.4} e={{ olhos: "semi", boca: "reta", sob: "normal" }} />
           <Ator k="caco" p={[N[0] + 0.5, 0, N[2] + 0.4]} r={-2.4} pose={{ bracoD: -2.5 }} e={{ olhos: "normal", boca: "reta" }} naMao={<GuardaChuvaNaMao abre={1} />} />
           {/* a sombrinha escapa da sombra do guarda-chuva e faz chifrinho na sombra do vendedor */}
-          <SombraChao k="juca" p={[V[0] + 0.7 - ch * 0.35, 0, V[2] + 0.75 - ch * 0.15]} ang={SOMBRA_DIA} comp={1.1} op={0.6} pose={{ bracoD: -2.9 * ch, bracoE: -2.9 * ch, bracoDz: -0.35 * ch, bracoEz: -0.35 * ch }} />
+          <SombraChao k="juca" p={[V[0] + 0.55 - ch * 0.25, 0, V[2] + 0.45 - ch * 0.1]} ang={SOMBRA_DIA} comp={1.1} op={0.6} pose={{ bracoD: -2.9 * ch, bracoE: -2.9 * ch, bracoDz: -0.35 * ch, bracoEz: -0.35 * ch }} />
         </>
       );
     },
-    cam: (f, d) => cam([lerp(-7.4, -7.5, f / d), 5.2, lerp(-1.6, -1.8, f / d)], [-8.6, 0.0, -4.3], 48),
+    cam: (f, d) => cam([lerp(-7.0, -7.1, f / d), 4.6, lerp(-2.9, -3.0, f / d)], [-8.4, 0.0, -4.2], 50),
   };
 }
 
@@ -307,7 +309,7 @@ function acendedorPoste(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([L[0] - 1.0, 0.5, L[2] + 2.8], [lerp(P[0] - 0.5, P[0] - 0.3, f / d), 2.1, P[2] - 0.3], 48),
+    cam: (f, d) => cam([L[0] + 0.1, 0.55, L[2] - 1.7], [lerp(P[0] - 0.1, P[0], f / d), 1.95, P[2]], 46),
   };
 }
 const RUA_X0 = 26;
@@ -330,7 +332,7 @@ function apagadoRua(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([RUA_X0 - 2.4, 1.0, lerp(1.0, 0.7, f / d)], [RUA_X0 + 6, 0.7, -0.3], 42),
+    cam: (f, d) => cam([RUA_X0 - 2.0, 1.2, lerp(1.3, 1.0, f / d)], [RUA_X0 + 5, 0.9, 0.0], 56),
   };
 }
 function apagadoClose(t0: number): Plano {
@@ -408,13 +410,13 @@ function naraPensa(t0: number): Plano {
       return (
         <>
           <Quarto t={ss} />
-          <Ator k="nara" p={NARA_CAMA} pose={sentada({ cabecaY: 2.2, cabecaZ: 0.18 })} e={{ olhos: "normal", boca: "reta", sob: "triste", olharY: -0.3 }} sombra={false} s={ss} />
+          <Ator k="nara" p={NARA_CAMA} pose={sentada({ cabecaY: 0.9, cabecaZ: 0.12 })} e={{ olhos: "normal", boca: "reta", sob: "triste", olharY: -0.3 }} sombra={false} s={ss} />
           <SilNara pose={sentada({ cabecaY: 0.5 })} />
           <SilJuca pose={sentada({ cabecaZ: -0.25 })} x={NARA_CAMA[0] + 1.3} op={0.55} />
         </>
       );
     },
-    cam: (f, d) => cam([lerp(0.2, 0.1, f / d), 1.3, lerp(1.4, 1.2, f / d)], [-1.0, 1.1, -1.9], 54),
+    cam: (f, d) => cam([-0.75, 1.5, lerp(-1.85, -1.9, f / d)], [-1.6, 1.56, -1.15], 46),
   };
 }
 
@@ -516,7 +518,7 @@ function carrocaDesce(t0: number): Plano {
     cam: (f, d) => {
       const ss = s(f);
       const z = carroZ(ss);
-      return cam([2.4, ladY(-20) + 0.6, -19.5], [0.3, ladY(z) + 0.9, z], 40, { roll: 0.04 });
+      return cam([1.3, 1.25, NARA_LAD[2] + 0.5], [0.3, ladY(z) + 0.8, z], 24, { roll: 0.03 });
     },
   };
 }

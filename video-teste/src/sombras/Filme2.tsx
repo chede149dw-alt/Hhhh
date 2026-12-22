@@ -35,8 +35,10 @@ export function planoNo(frame: number) {
 const Diretor: React.FC<{ frame: number }> = ({ frame }) => {
   const { gl, scene, camera: cam, size } = useThree();
   const fx = useMemo(() => {
-    const composer = new EffectComposer(gl, { multisampling: 4, frameBufferType: THREE.HalfFloatType });
-    composer.addPass(new RenderPass(scene, cam));
+    const composer = new EffectComposer(gl, { multisampling: 4, frameBufferType: THREE.HalfFloatType, stencilBuffer: true });
+    const rp = new RenderPass(scene, cam);
+    rp.clearPass.setClearFlags(true, true, true);
+    composer.addPass(rp);
     const dof = new DepthOfFieldEffect(cam, { worldFocusDistance: 10, worldFocusRange: 2, bokehScale: 0, resolutionScale: 0.6 });
     const bloom = new BloomEffect({ luminanceThreshold: 0.74, luminanceSmoothing: 0.3, intensity: 0.95, radius: 0.7, mipmapBlur: true });
     const hs = new HueSaturationEffect({ saturation: 0.03 });

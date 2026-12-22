@@ -150,7 +150,7 @@ export const VaraNaMao: React.FC<{ acesa?: number }> = ({ acesa = 1 }) => (
 // vela (metros, base no chão)
 const cera = new THREE.MeshStandardMaterial({ color: "#f3ead6", roughness: 0.6 });
 const chamaQuente = new THREE.MeshStandardMaterial({ color: "#fff0c0", emissive: new THREE.Color("#ffb050"), emissiveIntensity: 6 });
-export const Vela: React.FC<{ t: number; luz?: number; alt?: number }> = ({ t, luz = 1, alt = 0.16 }) => (
+export const Vela: React.FC<{ t: number; luz?: number; alt?: number; sombra?: boolean }> = ({ t, luz = 1, alt = 0.16, sombra = true }) => (
   <group>
     <mesh position={[0, 0.015, 0]} material={ferro}>
       <cylinderGeometry args={[0.07, 0.08, 0.03, 10]} />
@@ -161,6 +161,6 @@ export const Vela: React.FC<{ t: number; luz?: number; alt?: number }> = ({ t, l
     <mesh position={[0, alt + 0.06, 0]} material={chamaQuente} scale={[1, 1.6 + Math.sin(t * 17) * 0.15, 1]}>
       <sphereGeometry args={[0.012, 8, 6]} />
     </mesh>
-    {luz > 0 && <pointLight position={[0, alt + 0.08, 0]} color="#ffb366" intensity={luz * (2.2 + Math.sin(t * 11) * 0.2)} distance={6} decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />}
+    {luz > 0 && <pointLight position={[0, alt + 0.08, 0]} color="#ffb366" intensity={luz * (2.2 + Math.sin(t * 11) * 0.2)} distance={8} decay={2} castShadow={sombra} shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />}
   </group>
 );
