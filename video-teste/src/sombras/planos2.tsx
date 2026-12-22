@@ -213,7 +213,7 @@ function luzesAparecem(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([trilhaX(-3), 1.25, lerp(-0.4, -0.9, f / d)], [trilhaX(-3) + 0.3, 1.2, -20], 44),
+    cam: (f, d) => cam([trilhaX(-3) + 0.1, 2.15, lerp(-0.6, -1.1, f / d)], [trilhaX(-3) + 0.3, 1.0, -22], 46),
     grade: { bloom: 1.4 },
   };
 }
