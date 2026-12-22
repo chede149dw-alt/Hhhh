@@ -370,23 +370,23 @@ export const SalaLampada: React.FC<{ t: number; lampada?: number; giro?: number;
       )}
       {/* manivela (engrenagem ligada à lente) */}
       <group position={MANIVELA}>
-        <mesh position={[0, 0.55, 0]} material={ferroEsc} castShadow>
-          <boxGeometry args={[0.5, 1.1, 0.5]} />
+        <mesh position={[0, 0.32, 0]} material={ferroEsc} castShadow>
+          <boxGeometry args={[0.4, 0.64, 0.4]} />
         </mesh>
-        <group position={[0, 1.2, 0]} rotation={[0, 0, 0]}>
+        <group position={[0, 0.76, 0]} rotation={[0, 0, 0]}>
           <group rotation={[0, 0, giro * 3]}>
             <mesh rotation={[Math.PI / 2, 0, 0]} material={latao} castShadow>
-              <cylinderGeometry args={[0.55, 0.55, 0.12, 16]} />
+              <cylinderGeometry args={[0.32, 0.32, 0.08, 16]} />
             </mesh>
-            <mesh position={[0.1, 0.42, 0]} material={ferroEsc} castShadow>
-              <boxGeometry args={[0.14, 0.7, 0.08]} />
+            <mesh position={[0.05, 0.25, 0.06]} material={ferroEsc} castShadow>
+              <boxGeometry args={[0.08, 0.42, 0.05]} />
             </mesh>
-            <mesh position={[0.1, 0.72, 0.2]} rotation={[Math.PI / 2, 0, 0]} material={mad} castShadow>
-              <cylinderGeometry args={[0.05, 0.05, 0.4, 8]} />
+            <mesh position={[0.05, 0.44, 0.18]} rotation={[Math.PI / 2, 0, 0]} material={mad} castShadow>
+              <cylinderGeometry args={[0.035, 0.035, 0.24, 8]} />
             </mesh>
           </group>
         </group>
-        <mesh position={[-1.3, 1.2, -0.7]} rotation={[0, -0.5, Math.PI / 2]} material={ferroEsc}>
+        <mesh position={[-1.3, 0.76, -0.7]} rotation={[0, -0.5, Math.PI / 2]} material={ferroEsc}>
           <cylinderGeometry args={[0.06, 0.06, 3.0, 6]} />
         </mesh>
       </group>

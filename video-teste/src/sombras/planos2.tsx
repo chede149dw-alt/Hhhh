@@ -428,7 +428,7 @@ function jucaManivela(t0: number): Plano {
     cam: (f, d) => {
       const u = smoother(0, 1, f / d);
       const h = cabeca(JUCA_IN, "juca");
-      return cam([lerp(0.6, 1.3, u), lerp(1.75, h[1] + 0.25, u), lerp(1.9, 1.75, u)], mix3([MANIVELA[0], 1.25, MANIVELA[2]], h, u), lerp(40, 34, u));
+      return cam([lerp(0.9, 1.75, u), lerp(1.5, 1.32, u), lerp(0.75, 1.15, u)], mix3([MANIVELA[0], 0.8, MANIVELA[2]], h, u), lerp(42, 34, u));
     },
     grade: { bloom: 1.0 },
   };
