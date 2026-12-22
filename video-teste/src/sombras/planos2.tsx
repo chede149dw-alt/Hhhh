@@ -520,7 +520,7 @@ function acendedorNinguem(t0: number): Plano {
     },
     cam: (f, d) => {
       const h = cabeca(AC_IN, "acendedor");
-      return cam([h[0] - lerp(1.6, 1.35, f / d), h[1] - 0.3, h[2] - 1.3], [h[0], h[1] - 0.05, h[2]], 46);
+      return cam([h[0] - lerp(2.1, 1.85, f / d), h[1] - 0.25, h[2] - 0.75], [h[0] - 0.1, h[1] - 0.05, h[2] - 0.1], 46);
     },
     grade: { bloom: 1.0 },
   };
