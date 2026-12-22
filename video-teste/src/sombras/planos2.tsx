@@ -586,8 +586,9 @@ function lembrancaRevela(t0: number): Plano {
       return (
         <>
           <Quarto t={ss} noite={1} />
+          <pointLight position={[0.2, 1.6, 0.8]} color="#ffc890" intensity={7} distance={6} decay={2} />
           <Ator k="nara" p={[-1.6, 0.17, -1.15]} escala={0.82} pose={{ pernaE: -1.5, pernaD: -1.5 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal", corado: true }} sombra={false} />
-          <Ator k="juca" p={[-0.75, 0, -1.25]} r={-0.4} pose={{ bracoE: -1.7, bracoD: -1.7, bracoEz: -0.25, bracoDz: -0.25 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal" }} sombra={false} />
+          <Ator k="juca" p={[-0.75, 0, -1.25]} r={0.5} pose={{ bracoE: -1.7, bracoD: -1.7, bracoEz: -0.25, bracoDz: -0.25, cabecaY: -0.4 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal" }} sombra={false} />
           <Passarinho t={ss} p={[-0.6 + Math.sin(ss * 1.3) * 0.3, 1.75, QUARTO_FUNDO + 0.02]} escala={0.62} op={0.9} />
         </>
       );
