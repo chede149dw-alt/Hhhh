@@ -255,27 +255,29 @@ function cacoGuarda(t0: number): Plano {
 }
 function chifrinho(t0: number): Plano {
   const s = S(t0);
-  const V: V3 = [-9.6, 0, -5.6];
-  const N: V3 = [-6.9, 0, -3.3];
+  const V: V3 = [-9.4, 0, MURO_Z + 1.3];
+  const N: V3 = [-7.2, 0, MURO_Z + 2.7];
   return {
     t0,
     nome: "chifrinho",
     cena: (f) => {
       const ss = s(f);
-      const ch = smooth(t0 + 0.3, t0 + 0.6, ss);
+      const ch = smooth(t0 + 0.35, t0 + 0.65, ss);
+      const ri = ss > t0 + 0.9;
       return (
         <>
-          <Vila frame={ss * 30} preset="dia" feira alvoSombra={[-8.5, 0, -4.5]} tamSombra={8} />
-          <Ator k="ferreiro" p={V} r={0.6} pose={{ bracoD: -0.6 }} e={{ olhos: "normal", boca: "sorriso" }} sombra={false} />
-          <SombraChao k="ferreiro" p={V} ang={SOMBRA_DIA} comp={1.1} op={0.6} pose={{ bracoD: -0.6 }} />
-          <Ator k="nara" p={N} r={-2.4} e={{ olhos: "semi", boca: "reta", sob: "normal" }} />
-          <Ator k="caco" p={[N[0] + 0.5, 0, N[2] + 0.4]} r={-2.4} pose={{ bracoD: -2.5 }} e={{ olhos: "normal", boca: "reta" }} naMao={<GuardaChuvaNaMao abre={1} />} />
-          {/* a sombrinha escapa da sombra do guarda-chuva e faz chifrinho na sombra do vendedor */}
-          <SombraChao k="juca" p={[V[0] + 0.55 - ch * 0.25, 0, V[2] + 0.45 - ch * 0.1]} ang={SOMBRA_DIA} comp={1.1} op={0.6} pose={{ bracoD: -2.9 * ch, bracoE: -2.9 * ch, bracoDz: -0.35 * ch, bracoEz: -0.35 * ch }} />
+          <Vila frame={ss * 30} preset="dia" alvoSombra={[-8.5, 0, MURO_Z + 2]} tamSombra={8} />
+          <Muro />
+          <Ator k="ferreiro" p={V} r={0.35} pose={{ bracoD: -0.5 }} e={{ olhos: "normal", boca: "sorriso" }} sombra={false} />
+          <SombraParede k="ferreiro" p={[V[0] + 0.5, 0.05, MURO_Z + 0.012]} pose={{ bracoD: -0.5 }} op={0.75} />
+          {/* a sombrinha escapa e faz chifrinho atrás da cabeça da sombra do vendedor */}
+          <SombraParede k="juca" p={[V[0] + 0.5 + (1 - ch) * 1.2, 0.05 + 0.3 * ch, MURO_Z + 0.014]} pose={{ bracoD: -2.9 * ch, bracoE: -2.9 * ch, bracoDz: -0.3 * ch, bracoEz: -0.3 * ch }} op={0.75} />
+          <Ator k="nara" p={N} r={-0.6} e={{ olhos: ri ? "feliz" : "semi", boca: ri ? "aberta" : "reta", sob: "normal" }} />
+          <Ator k="caco" p={[N[0] + 0.6, 0, N[2] + 0.3]} r={-0.6} pose={{ bracoD: -2.5 }} e={{ olhos: ri ? "feliz" : "normal", boca: ri ? "aberta" : "reta" }} naMao={<GuardaChuvaNaMao abre={1} incl={-0.45} />} />
         </>
       );
     },
-    cam: (f, d) => cam([lerp(-11.4, -11.5, f / d), 2.4, lerp(-2.4, -2.5, f / d)], [-8.8, 0.1, -4.9], 50),
+    cam: (f, d) => cam([lerp(-8.2, -8.0, f / d), 1.45, MURO_Z + lerp(6.4, 6.0, f / d)], [-8.6, 1.3, MURO_Z], 46),
   };
 }
 
