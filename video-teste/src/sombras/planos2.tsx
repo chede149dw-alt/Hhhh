@@ -925,12 +925,12 @@ function abracoFamilia(t0: number): Plano {
           <Vila frame={ss * 30} preset="dourado" alvoSombra={P} tamSombra={8} lampioes={0} />
           <Ator k="mae" p={[P[0], -0.25, P[2] + 0.2]} r={Math.PI} pose={{ pernaE: -0.9, pernaD: 0.3, bracoE: -1.3, bracoD: -1.3, bracoEz: -0.35, bracoDz: -0.35, tronco: 0.2 }} e={{ olhos: "fechado", boca: "sorriso", sob: "triste", lagrima: true }} />
           <Ator k="juca" p={[P[0], 0, P[2] - 0.35]} r={0} pose={{ bracoE: -1.4, bracoD: -1.4, bracoEz: -0.3, bracoDz: -0.3 }} e={{ olhos: "fechado", boca: "sorriso", sob: "normal" }} />
-          <Ator k="nara" p={[P[0] - 0.75 + 0.2 * (1 - junta), 0, P[2] - 0.3 - 0.8 * (1 - junta)]} r={0.6} pose={{ bracoD: -1.3 * junta, bracoDz: -0.3 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal", lagrima: true }} />
-          <Ator k="pai" p={[P[0] + 0.85, 0, P[2] + 0.3 - 0.9 * (1 - junta)]} r={-0.7} pose={{ bracoE: -1.2 * junta, bracoEz: -0.3 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal" }} />
+          <Ator k="nara" p={[P[0] - 0.7, 0, P[2] - 0.45 - 0.8 * (1 - junta)]} r={0.9} pose={{ bracoD: -1.3 * junta, bracoDz: -0.3 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal", lagrima: true }} />
+          <Ator k="pai" p={[P[0] - 0.45, 0, P[2] + 0.95 + 0.6 * (1 - junta)]} r={Math.PI - 0.5} pose={{ bracoE: -1.2 * junta, bracoEz: -0.3 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal" }} />
         </>
       );
     },
-    cam: (f, d) => cam([P[0] + 1.6, 1.5, P[2] - lerp(4.2, 3.8, f / d)], [P[0], 0.85, P[2]], 48),
+    cam: (f, d) => cam([P[0] + lerp(2.6, 2.3, f / d), 1.15, P[2] - 0.15], [P[0] - 0.1, 0.85, P[2]], 48),
   };
 }
 
@@ -1012,7 +1012,7 @@ function contaSombras(t0: number): Plano {
       const prox = Math.min(3, k + 1);
       const u = smoother(tempos[k] - 0.2, (tempos[prox] ?? tempos[k] + 0.6) - 0.2, ss);
       const x = lerp(FAM[k].x, FAM[prox].x, k === 3 ? 0 : u) * 1.55;
-      return cam([x * 0.9, 2.15, -0.1], [x, 1.9, COZ_FUNDO], 50);
+      return cam([x * 0.9, 2.55, -0.55], [x, 2.0, COZ_FUNDO], 46);
     },
     grade: { bloom: 1.0 },
   };
@@ -1064,7 +1064,7 @@ function pergunta(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([0.5, 1.8, lerp(1.4, 0.6, f / d)], [0.5, 1.75, COZ_FUNDO], 52),
+    cam: (f, d) => cam([0.5, 2.3, lerp(1.2, 0.4, f / d)], [0.55, 2.25, COZ_FUNDO], 52),
     grade: { bloom: 0.9, vinheta: 0.7 },
   };
 }
