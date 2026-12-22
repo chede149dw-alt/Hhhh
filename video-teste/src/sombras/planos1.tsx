@@ -256,7 +256,7 @@ function cacoGuarda(t0: number): Plano {
 function chifrinho(t0: number): Plano {
   const s = S(t0);
   const V: V3 = [-9.6, 0, -5.6];
-  const N: V3 = [-8.2, 0, -4.4];
+  const N: V3 = [-6.9, 0, -3.3];
   return {
     t0,
     nome: "chifrinho",
@@ -275,7 +275,7 @@ function chifrinho(t0: number): Plano {
         </>
       );
     },
-    cam: (f, d) => cam([lerp(-7.0, -7.1, f / d), 4.6, lerp(-2.9, -3.0, f / d)], [-8.4, 0.0, -4.2], 50),
+    cam: (f, d) => cam([lerp(-11.4, -11.5, f / d), 2.4, lerp(-2.4, -2.5, f / d)], [-8.8, 0.1, -4.9], 50),
   };
 }
 
