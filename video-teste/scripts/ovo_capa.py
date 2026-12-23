@@ -1,7 +1,7 @@
 """Capa de Reels (1080x1920) do filme "O Ovo Que Não Chocou".
 
 Uso: python3 scripts/ovo_capa.py <quadro.png> <saida.jpg>
-O quadro vem de `node scripts/stills.mjs OvoSemLegenda <dir> 2540 1` (o ovo parado na frente do sorriso do Devorador).
+O quadro vem de `node scripts/stills.mjs OvoSemLegenda <dir> 1900 1` (o sorriso do Devorador).
 Texto dentro da área 3:4 central (y 240–1680), que é o que aparece na grade do perfil.
 """
 import sys
@@ -27,7 +27,7 @@ def main(entrada, saida):
     base.alpha_composite(escuro)
     texto_centro(base, 250, "O OVO QUE", 150, (255, 255, 255), espaco=4, cor_contorno=(8, 20, 60))
     texto_centro(base, 410, "NÃO CHOCOU", 136, (255, 214, 60), contorno=13, espaco=3, cor_contorno=(8, 20, 60))
-    visor(base, 1580, "NA CARA DELE!")
+    visor(base, 1580, "SÓ SOBROU EU!")
     base.convert("RGB").save(saida, quality=95)
     print("capa:", saida)
 
