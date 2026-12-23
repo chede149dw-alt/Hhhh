@@ -5,6 +5,8 @@ import { useFrame } from "@react-three/fiber";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mat, solid, six, noise, pesponto, Paint, Spec } from "../bussola/Boneco";
 import { matCabelo } from "../bussola/lib/cabelo";
+import { Capacete } from "./objetos3";
+import { MascaraPapelao } from "./casa";
 import { cabeloDavi, cabeloBia, cabeloVentania, cabeloCachosCoque, cabeloCurtinho, cabeloSurfista, cabeloVovo } from "./cabelos";
 
 const PELE_D = "#c98a5e";
@@ -372,7 +374,7 @@ const OculosVent: React.FC = () => (
   </group>
 );
 // turbinas nas costas (coordenadas do tronco). O giro vem de TURBINA.ang (definido pelo plano a cada quadro).
-export const TURBINA = { ang: 0, brilho: 1 };
+export const TURBINA = { ang: 0, brilho: 1, vira: 0 };
 const carcaca = new THREE.MeshStandardMaterial({ color: "#2a2438", roughness: 0.35, metalness: 0.6 });
 const anelCiano = new THREE.MeshStandardMaterial({ color: "#7ff6ff", emissive: new THREE.Color("#2fd8f0"), emissiveIntensity: 2.2, roughness: 0.2 });
 const pas = new THREE.MeshStandardMaterial({ color: "#b8bcc8", roughness: 0.3, metalness: 0.7 });
@@ -409,7 +411,7 @@ const Turbinas: React.FC = () => (
       <boxGeometry args={[1.6, 1.2, 0.3]} />
     </mesh>
     {[-1, 1].map((s) => (
-      <group key={s} position={[s * 0.95, 1.55, -1.25]} rotation={[0.15, s * 0.2, 0]}>
+      <group key={s} position={[s * 0.95, 1.55, -1.25]} rotation={[0.15, s * 0.2 + TURBINA.vira * Math.PI, 0]}>
         <Turbina />
       </group>
     ))}
@@ -483,8 +485,31 @@ export function elenco3(): Record<string, Spec> {
     ),
     acessorioTronco: <Mochila />,
   };
-  // Davi sem mochila (em casa)
+  // Davi sem mochila (em casa), de capacete (entrega na chuva), de máscara de papelão (herói)
   const daviCasa: Spec = { ...davi, nome: "daviCasa", acessorioTronco: undefined };
+  const daviCapacete: Spec = {
+    ...davi,
+    nome: "daviCapacete",
+    cabelo: () => (
+      <group>
+        {mesh(dc)}
+        <Capacete />
+      </group>
+    ),
+  };
+  const daviMascara: Spec = {
+    ...davi,
+    nome: "daviMascara",
+    acessorioTronco: undefined,
+    cabelo: () => (
+      <group>
+        {mesh(dc)}
+        <Bone />
+        <MascaraPapelao />
+      </group>
+    ),
+  };
+  const daviMascaraCasa: Spec = { ...daviMascara, nome: "daviMascaraCasa" };
   const bc = cabeloBia(6, { base: "#2e1c12", ponta: "#6a4026" });
   const bia: Spec = {
     nome: "bia",
@@ -572,7 +597,23 @@ export function elenco3(): Record<string, Spec> {
       </group>
     ),
   };
-  _e = { davi, daviCasa, bia, ventania, mae, salva, vovo, sorveteiro, surfista, pescador };
+  const CAB_B = [cabeloCurtinho, cabeloSurfista, cabeloCachosCoque, cabeloBia, cabeloCurtinho, cabeloVovo];
+  const PELES = ["#e7b07a", "#c78456", "#a8693f", "#f0c393", "#8a5a3e", "#d99a68"];
+  const ROUPAS = ["#2fa0d8", "#ff8a3a", "#3fae7a", "#e05a8a", "#f2c12e", "#8a5ad8", "#e8433a", "#4fd0c0"];
+  const CABS: [string, string][] = [["#2a1a10", "#5a3620"], ["#1b1b1b", "#3a3030"], ["#b88a3a", "#f2d88a"], ["#6a3a1f", "#a0602a"], ["#d8d4ce", "#ffffff"], ["#3a2414", "#7a4a2a"]];
+  const banhistas: Record<string, Spec> = {};
+  for (let i = 0; i < 10; i++) {
+    const pele = PELES[i % PELES.length];
+    const cor = ROUPAS[(i * 3) % ROUPAS.length];
+    const cor2 = ROUPAS[(i * 5 + 2) % ROUPAS.length];
+    const g = CAB_B[i % CAB_B.length](30 + i, { base: CABS[i % CABS.length][0], ponta: CABS[i % CABS.length][1] });
+    banhistas[`banhista${i}`] = {
+      nome: `banhista${i}`,
+      ...corpo(`banh${i}`, { frente: regata(cor, pele), lado: regata(cor, pele), manga: mangaPele(cor, pele, 0.06), perna: shortsPerna(cor2, pele, pele), topo: cor, base: cor2, pele }),
+      cabelo: () => mesh(g),
+    };
+  }
+  _e = { ...banhistas, davi, daviCasa, daviCapacete, daviMascara, daviMascaraCasa, bia, ventania, mae, salva, vovo, sorveteiro, surfista, pescador };
   return _e;
 }
 export const ESC3 = (k: string) => (k === "bia" ? 0.8 : k.startsWith("davi") ? 0.94 : 1);

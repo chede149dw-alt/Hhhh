@@ -18,6 +18,7 @@ export type Expr = {
   barba?: string; // cor da barba pintada (Guardião)
   sobCor?: string; // cor da sobrancelha
   sobGrossa?: boolean;
+  pisca?: boolean; // piscadela: o olho direito (na imagem) fecha em arco
 };
 
 const S = 512;
@@ -295,7 +296,7 @@ export function faceTex(e: Expr) {
       R = 326,
       Y = 252;
     eye(ctx, L, Y, e, -1);
-    eye(ctx, R, Y, e, 1);
+    eye(ctx, R, Y, e.pisca ? { ...e, olhos: "feliz" } : e, 1);
     brow(ctx, L, Y, e, -1);
     brow(ctx, R, Y, e, 1);
     if (e.barba) {
