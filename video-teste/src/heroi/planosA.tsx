@@ -725,7 +725,7 @@ const A19: Plano = {
   cam: (f) => {
     const s = sec(A19_T0, f);
     const u = smoother(A19_T0, 43.4, s);
-    return { pos: [lerp(3.4, 3.0, u), 1.15, lerp(8.2, 8.6, u)], look: [lerp(-2.6, -5.0, u), lerp(1.5, 2.4, u), 3.2], fov: 58 };
+    return { pos: [lerp(2.7, 2.4, u), 1.6, lerp(0.1, 0.3, u)], look: [lerp(-6, -9, u), lerp(1.4, 2.4, u), lerp(3.4, 3.0, u)], fov: 50 };
   },
 };
 // quer o carro-forte do banco
@@ -883,7 +883,7 @@ const DAVI24: V3 = [VENT21[0] - 0.1, 0, VENT21[2] + 1.6];
 const camA24 = (s: number): CamF => {
   const h = cabeca(DAVI24, "davi");
   const u = smoother(A24_T0, 53.6, s);
-  return { pos: [h[0] + lerp(2.7, 2.5, u), h[1] + 0.05, h[2] + 0.35], look: [h[0] + 0.1, h[1] - 0.18, h[2] - 0.55], fov: 54, foco: h, bokeh: 1.2 };
+  return { pos: [h[0] + lerp(1.4, 1.25, u), h[1] - 0.02, h[2] - lerp(1.3, 1.15, u)], look: [h[0] - 0.2, h[1] - 0.14, h[2] - 0.2], fov: 50, foco: h, bokeh: 1.0 };
 };
 const A24: Plano = {
   t0: A24_T0,
