@@ -174,7 +174,7 @@ const TENT = (() => {
 const Caveira: React.FC<{ t: number; boca: number; fogo: number }> = ({ t, boca, fogo }) => {
   const M = mats();
   const cr = useMemo(() => esculpe("dv-cranio", [0.98, 1.02, 1.08], CRANIO, 128), []);
-  const gC = tubo(ARCO_C.map((q) => [q[0] * 0.95, q[1] + 0.05, q[2] - 0.05] as V3), () => 0.075, "dv-gengC", 50, 8);
+  const gC = tubo(ARCO_C.map((q) => [q[0] * 1.0, q[1] + 0.07, q[2] - 0.02] as V3), (u) => 0.105 + 0.035 * Math.sin(u * PI) + 0.014 * Math.sin(u * PI * 38), "dv-gengC", 120, 12);
   const gB = tubo(ARCO_B.map((q) => [q[0], q[1] - 0.05, q[2]] as V3), (u) => 0.075 + 0.085 * Math.pow(Math.sin(u * PI), 3), "dv-mand", 60, 10);
   const gBg = tubo(ARCO_B.map((q) => [q[0] * 0.97, q[1] + 0.13, q[2] * 0.98] as V3), () => 0.055, "dv-gengB", 50, 8);
   const ab = 0.06 + boca * 0.55;
@@ -196,12 +196,12 @@ const Caveira: React.FC<{ t: number; boca: number; fogo: number }> = ({ t, boca,
       ))}
       <pointLight position={[0, -0.75, 1.75]} color="#59c4ff" intensity={2.2 * fogo} distance={6} decay={2} />
       {/* maxila: gengiva e dentes irregulares */}
-      <mesh geometry={gC} material={M.gengiva} castShadow />
+      <mesh geometry={gC} material={M.osso} castShadow receiveShadow />
       {DENTES.c.map((d, i) => {
         const p = arco(d.f, -0.5, 0.36);
         return (
           <mesh key={i} position={[p[0] * 1.03, p[1] - d.l * 0.42, p[2] + 0.02]} rotation={[PI, -d.f, d.g]} material={M.dente} castShadow>
-            <coneGeometry args={[0.085, d.l, 7]} />
+            <coneGeometry args={[0.08, d.l, 9]} />
           </mesh>
         );
       })}
@@ -216,7 +216,7 @@ const Caveira: React.FC<{ t: number; boca: number; fogo: number }> = ({ t, boca,
             const p = arco(d.f, -0.92, 0.62, 0.93, 0.12, 0.98);
             return (
               <mesh key={i} position={[p[0], p[1] + 0.12 + d.l * 0.45, p[2]]} rotation={[0, d.f, d.g]} material={M.dente} castShadow>
-                <coneGeometry args={[0.08, d.l, 7]} />
+                <coneGeometry args={[0.075, d.l, 9]} />
               </mesh>
             );
           })}
