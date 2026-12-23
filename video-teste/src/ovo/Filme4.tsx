@@ -161,14 +161,14 @@ const Cena: React.FC<{ capa?: boolean }> = ({ capa }) => {
   );
 };
 
-export const Filme4: React.FC<{ comAudio?: boolean; capa?: boolean }> = ({ comAudio = false, capa = false }) => {
+export const Filme4: React.FC<{ comAudio?: boolean; capa?: boolean; legenda?: boolean }> = ({ comAudio = false, capa = false, legenda = true }) => {
   const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <ThreeCanvas width={width} height={height} shadows flat gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }} camera={{ fov: 40, near: 0.03, far: 1200, position: [0, 5, 0] }}>
         <Cena capa={capa} />
       </ThreeCanvas>
-      {!capa && <Legenda />}
+      {!capa && legenda && <Legenda />}
       {comAudio && <Audio src={staticFile("ovo/filme_audio.wav")} />}
     </AbsoluteFill>
   );
