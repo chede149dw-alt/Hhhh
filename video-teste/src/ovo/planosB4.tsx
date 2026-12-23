@@ -241,7 +241,7 @@ export const Mundo: React.FC<MundoProps> = ({ s, kai, sem = [], extra }) => {
         </>
       )}
       {!sem.includes("morsa") && morsaX < 21 && (
-        <group position={add(MORSA_V, [morsaX, 0, -morsaX * 0.2])} rotation={[0, s > T_FUGIU - 0.1 ? PI / 2 - 0.2 : PI - 0.5, 0]}>
+        <group position={add(MORSA_V, [morsaX, 0, morsaX * 0.15])} rotation={[0, s > T_FUGIU - 0.1 ? PI / 2 - 0.2 : PI - 0.5, 0]}>
           <Morsa olhos={s > 71.0 ? 0 : 0.4} foge={s > T_FUGIU - 0.1 ? s : 0} />
         </group>
       )}
@@ -319,7 +319,7 @@ const HK5 = cabeca(K5, "kai");
 
 // ================= n05: a aurora vermelha =================
 const B01 = plano(52.8, "noite-aurora", (s) => mundo(s), (s) => vai(s, 52.8, 54.0, [5, 13, 24], [3.5, 11, 20], [0, 4, -12], [0, 5, -16], 64, 60, -0.06, -0.02, 0.02));
-const B02 = plano(54.0, "aurora-vermelha", (s) => mundo(s), (s) => vai(s, 54.0, 55.3, [0.9, 0.5, 6.8], [0.8, 0.45, 6.3], [0, 6, -12], [0, 9, -16], 78, 74, 0.1, 0.05, 0.01));
+const B02 = plano(54.0, "aurora-vermelha", (s) => mundo(s), (s) => vai(s, 54.0, 55.3, [2.1, 0.5, 6.8], [2.0, 0.45, 6.3], [0.5, 6, -12], [0.5, 9, -16], 78, 74, 0.1, 0.05, 0.01));
 const B03 = plano(55.3, "lago", (s) => mundo(s), (s) => vai(s, 55.3, 56.3, add(K5, [0.7, 1.55, 1.6]), add(K5, [0.6, 1.5, 1.3]), [0, 0, -30], [0, 0, -32], 62, 58, 0, 0, 0.01));
 const B04 = plano(
   56.3,
@@ -340,7 +340,7 @@ const B10 = plano(65.85, "vila-congela", (s) => mundo(s), (s) => vai(s, 65.85, 6
 const B11 = plano(67.6, "urso-congelado", (s) => mundo(s), (s) => vai(s, 67.6, 69.35, add(URSO_V, [0.9, 0.9, -2.4]), add(URSO_V, [0.6, 0.85, -1.9]), add(URSO_V, [-0.4, 0.9, 0.3]), add(URSO_V, [-0.4, 0.85, 0.3]), 54, 50, 0, 0, 0.004));
 const B12 = plano(69.35, "lobo-congelado", (s) => mundo(s), (s) => vai(s, 69.35, 71.1, add(LOBO_V, [-1.2, 1.2, -2.8]), add(LOBO_V, [-1.0, 1.1, -2.3]), add(LOBO_V, [0, 1.1, -0.3]), add(LOBO_V, [0, 1.15, -0.3]), 56, 52, 0, 0, 0.004));
 const B13 = plano(71.1, "morsa-olha", (s) => mundo(s), (s) => snap(s, 71.1, add(MORSA_V, [0, 1.0, 0]), [0.55, 0.2, -0.9], 3.6, 2.3, 46, 0.006));
-const B14 = plano(72.25, "morsa-foge", (s) => mundo(s), (s) => ({ pos: add([2.2, 1.3, 3.8], mao(s, 0.02)), look: add(MORSA_V, [smooth(T_FUGIU - 0.1, T_FUGIU + 1.4, s) * 22, 0.6, -smooth(T_FUGIU - 0.1, T_FUGIU + 1.4, s) * 4.4]), fov: 62 }), { mb: 1 });
+const B14 = plano(72.25, "morsa-foge", (s) => mundo(s), (s) => ({ pos: add([9, 1.0, 4.0], mao(s, 0.02)), look: add(MORSA_V, [smooth(T_FUGIU - 0.1, T_FUGIU + 1.4, s) * 22, 0.6, smooth(T_FUGIU - 0.1, T_FUGIU + 1.4, s) * 3.3]), fov: 62 }), { mb: 1 });
 
 // ================= n06: só sobrou eu =================
 const B15 = plano(72.9, "so-eu", (s) => mundo(s), (s) => ({ pos: add([Math.sin(s * 0.3) * 1.5, 8, -5.5 + Math.cos(s * 0.3) * 1.5], mao(s, 0.02)), look: add(K5, [0, 0, 0]), fov: 58, roll: s * 0.15 }));
@@ -378,7 +378,7 @@ const B19 = plano(
     }),
   (s) => snap(s, 77.65, add(HK5, [0, -0.25, 0]), [0.3, 0.25, -1], 2.4, 1.5, 46)
 );
-const B20 = plano(78.65, "nada-gigante", (s) => mundo(s), (s) => vai(s, 78.65, 79.7, [1.6, 0.3, 4.6], [1.5, 0.3, 5.1], [0, 6, -14], [0, 7, -16], 78, 80, 0, 0, 0.01));
+const B20 = plano(78.65, "nada-gigante", (s) => mundo(s), (s) => vai(s, 78.65, 79.7, add(K5, [0.8, 0.25, 2.5]), add(K5, [0.7, 0.25, 2.9]), [0, 7, -16], [0, 8, -16], 80, 82, 0, 0, 0.01));
 const B21 = plano(
   79.7,
   "decide",
@@ -426,18 +426,18 @@ const B37 = plano(100.35, "engole", (s) => mundo(s), (s) => vai(s, 100.35, 101.7
 const B38 = plano(101.75, "inteira", (s) => mundo(s), (s) => snap(s, 101.75, add(OVO_AR, [0, -0.05, 0]), [0.3, 0.05, 1], 2.4, 1.4, 42, 0.006));
 const B39 = plano(102.6, "ceu-escuro", (s) => mundo(s), (s) => vai(s, 102.6, 104.15, [-8, 2.5, 8], [-7, 2.8, 7], [0, 8, -20], [0, 10, -20], 70, 66, 0, 0, 0.01));
 const B40 = plano(104.15, "cresce", (s) => mundo(s), (s) => vai(s, 104.15, 105.55, add(OVO_AR, [1.2, -0.5, 5]), add(OVO_AR, [2.0, -1.2, 9]), add(OVO_AR, [0, 0.2, 0]), add(OVO_AR, [0, 0.8, 0]), 50, 54, 0, 0, 0.02));
-const B41 = plano(105.55, "casa", (s) => mundo(s), (s) => vai(s, 105.55, 107.05, [-9, 1.6, -4], [-8.5, 1.8, -5], add(posFenix(105.55), [0, -0.5, 0]), add(posFenix(107.05), [0, -0.5, 0]), 58, 56, 0, 0, 0.01));
-const B42 = plano(107.05, "montanha", (s) => mundo(s), (s) => vai(s, 107.05, 108.65, [3, 1.5, 24], [2.5, 1.3, 27], [0, 12, -14], [0, 16, -18], 72, 76, 0, 0, 0.02));
+const B41 = plano(105.55, "casa", (s) => mundo(s), (s) => vai(s, 105.55, 107.05, [-9.5, 1.5, 5.5], [-9.0, 1.6, 4.8], add(posFenix(105.55), [-3, -2, 0]), add(posFenix(107.05), [-3, -2, 0]), 62, 60, 0, 0, 0.01));
+const B42 = plano(107.05, "montanha", (s) => mundo(s), (s) => vai(s, 107.05, 108.65, [1.5, 1.0, 8.5], [1.2, 0.9, 9.5], [0, 12, -14], [0, 17, -18], 80, 84, 0, 0, 0.02));
 const B43 = plano(108.65, "fenix-heroi", (s) => mundo(s), (s) => vai(s, 108.65, 110.2, add(K5, [1.2, 0.3, 2.2]), add(K5, [1.0, 0.25, 1.8]), add(posFenix(108.65), [0, -4, 0]), add(posFenix(110.2), [0, 0, 0]), 82, 80, -0.1, -0.05, 0.01));
 const B44 = plano(110.2, "asas-luz", (s) => mundo(s), (s) => orb(s, 110.2, 111.95, add(posFenix(110.2), [10, 4, 0]), 0.4, 0.9, 22, 4, 56));
 const B45 = plano(111.95, "bate-asas", (s) => mundo(s), (s) => vai(s, 111.95, 113.9, [10, 6, 14], [9, 5.5, 13], add(posFenix(111.95), [0, 2, -6]), add(posFenix(113.9), [0, 2, -10]), 76, 78, 0, 0.05, 0.02 + 0.25 * smooth(T_BATE + 0.2, T_BATE + 0.5, s) * (1 - smooth(T_BATE + 0.8, T_BATE + 1.6, s))));
 const B46 = plano(113.9, "vira-neve", (s) => mundo(s), (s) => vai(s, 113.9, 115.65, [-6, 6, 2], [-5, 6.5, 0], cabecaGig(113.9, [0, -2, 0]), cabecaGig(113.9, [0, -2.5, 0]), 60, 58, 0, 0, 0.02));
-const B47 = plano(115.65, "descongela", (s) => mundo(s), (s) => vai(s, 115.65, 117.0, add(TITO_V, [0.9, 2.3, 3.4]), add(TITO_V, [0.8, 2.1, 3.0]), add(TITO_V, [0.5, 0.9, -0.3]), add(TITO_V, [0.5, 1.0, -0.3]), 62, 58, 0, 0, 0.01));
+const B47 = plano(115.65, "descongela", (s) => mundo(s), (s) => vai(s, 115.65, 117.0, add(TITO_V, [0, 4.6, 4.2]), add(TITO_V, [0, 4.2, 3.8]), add(TITO_V, [0.4, 0.8, -0.3]), add(TITO_V, [0.4, 0.9, -0.3]), 62, 58, 0, 0, 0.01));
 const B48 = plano(117.0, "feras-livres", (s) => mundo(s), (s) => vai(s, 117.0, 118.45, add(LOBO_V, [-1.6, 0.6, 3.4]), add(LOBO_V, [-1.4, 0.55, 2.8]), add(LOBO_V, [0, 1.5, -0.3]), add(LOBO_V, [0, 1.7, -0.3]), 66, 62, 0.08, 0.04, 0.01));
 
 // ================= n09: o Menino da Fênix =================
 const KH: V3 = [0, 0, 3.6];
-const FEN_H: V3 = [0, 4.6, -1.6];
+const FEN_H: V3 = [0, 5.6, -2.4];
 const Vitoria: React.FC<{ s: number; ajoelha?: number; baixa?: number; kaiE?: Partial<Expr>; kaiP?: Pose; kai?: React.ReactNode }> = ({ s, ajoelha = 0, baixa = 0, kaiE, kaiP, kai }) => (
   <>
     <Luzes pal={PAL_NOITE} alvo={[0, 0, 3]} tam={22} />
@@ -449,18 +449,18 @@ const Vitoria: React.FC<{ s: number; ajoelha?: number; baixa?: number; kaiE?: Pa
     <Neve c={[0, 0, 3]} tam={[30, 14, 30]} t={s} n={800} op={0.8} />
     <Brasas c={[0, 2, -3]} tam={[16, 10, 10]} t={s} n={140} cor="#9ff6ff" />
     <group position={FEN_H} scale={7}>
-      <Fenix t={s} bate={Math.sin(s * 1.6) * 0.3} brilho={1.1} />
+      <Fenix t={s} bate={0.85 + Math.sin(s * 1.6) * 0.25} brilho={1.1} />
     </group>
     {kai ?? <Ator k="kai" p={KH} r={0} pose={{ bracoE: -0.15, bracoD: -0.15, ...kaiP }} e={{ olhos: "determinado", boca: "sorriso", sob: "normal", ...kaiE }} s={s} />}
-    {chefe(s, [-1.6, -0.25 * ajoelha, 6.2], PI + 0.25, { tronco: 0.95 * ajoelha, cabecaX: 0.35 * ajoelha, pernaE: -1.1 * ajoelha, pernaD: 0.35 * ajoelha, bracoE: -0.5, bracoD: -0.9 * ajoelha }, { olhos: ajoelha > 0.5 ? "fechado" : "normal", boca: "sorriso", sob: "normal" })}
+    {chefe(s, [-2.6, -0.25 * ajoelha, 5.8], PI + 0.35, { tronco: 0.95 * ajoelha, cabecaX: 0.35 * ajoelha, pernaE: -1.1 * ajoelha, pernaD: 0.35 * ajoelha, bracoE: -0.5, bracoD: -0.9 * ajoelha }, { olhos: ajoelha > 0.5 ? "fechado" : "normal", boca: "sorriso", sob: "normal" })}
     {/* feras em fila baixando a cabeça */}
-    <group position={[2.4, 0, 7.4]} rotation={[0.25 * baixa, PI - 0.35, 0]}>
+    <group position={[1.4, 0, 7.6]} rotation={[0.25 * baixa, PI - 0.35, 0]}>
       <Lobo uiva={-0.7 * baixa} brilho={1.2} />
     </group>
-    <group position={[-2.6, 0, 7.6]} rotation={[0.3 * baixa, PI + 0.3, 0]}>
+    <group position={[-1.2, 0, 7.4]} rotation={[0.3 * baixa, PI + 0.3, 0]}>
       <Ursinho cabeca={0.6 * baixa} />
     </group>
-    <group position={[3.6, 0, 9.2]} rotation={[0.2 * baixa, PI - 0.5, 0]}>
+    <group position={[0.2, 0, 9.2]} rotation={[0.2 * baixa, PI - 0.1, 0]}>
       <Morsa olhos={0.6 * baixa} />
     </group>
     {[
@@ -478,15 +478,15 @@ const Vitoria: React.FC<{ s: number; ajoelha?: number; baixa?: number; kaiE?: Pa
 );
 const HKH = cabeca(KH, "kai");
 const B49 = plano(118.45, "naquela-noite", (s) => <Vitoria s={s} />, (s) => vai(s, 118.45, 119.55, [-9, 7, 20], [-7, 6, 17], [0, 3, 2], [0, 3, 2], 60, 56, 0.04, 0.02, 0.02));
-const B50 = plano(119.55, "chefe-ajoelha", (s) => <Vitoria s={s} ajoelha={smooth(120.2, 120.9, s)} />, (s) => vai(s, 119.55, 121.2, [-2.4, 1.1, 4.0], [-2.3, 1.0, 4.4], [-1.5, 0.9, 6.3], [-1.5, 0.75, 6.3], 56, 52, 0, 0, 0.004));
-const B51 = plano(121.2, "feras-baixam", (s) => <Vitoria s={s} ajoelha={1} baixa={smooth(121.5, 122.3, s)} />, (s) => vai(s, 121.2, 123.4, [0.2, 1.1, 5.0], [0.0, 1.0, 5.4], [0, 0.6, 8.2], [0, 0.6, 8.4], 70, 66, 0, 0, 0.004));
+const B50 = plano(119.55, "chefe-ajoelha", (s) => <Vitoria s={s} ajoelha={smooth(120.2, 120.9, s)} />, (s) => vai(s, 119.55, 121.2, [-3.6, 1.1, 3.6], [-3.5, 1.0, 4.0], [-2.5, 0.9, 5.9], [-2.5, 0.75, 5.9], 56, 52, 0, 0, 0.004));
+const B51 = plano(121.2, "feras-baixam", (s) => <Vitoria s={s} ajoelha={1} baixa={smooth(121.5, 122.3, s)} />, (s) => vai(s, 121.2, 123.4, [0.3, 1.3, 4.6], [0.2, 1.2, 5.0], [0.1, 0.6, 8.2], [0.1, 0.6, 8.4], 72, 68, 0, 0, 0.004));
 const B52 = plano(123.4, "menino-pedra", (s) => <Vitoria s={s} ajoelha={1} baixa={1} kaiE={{ olhos: "normal", boca: "reta" }} />, (s) => vai(s, 123.4, 124.7, add(HKH, [0.4, -0.5, 2.6]), add(HKH, [0.3, -0.4, 2.0]), add(HKH, [0, -0.2, 0]), add(HKH, [0, -0.15, 0]), 50, 46));
 const B53 = plano(124.7, "menino-fenix", (s) => <Vitoria s={s} ajoelha={1} baixa={1} kaiP={{ bracoD: -2.9, bracoDz: 0.2 }} kaiE={{ olhos: "feliz", boca: "aberta", sob: "alta" }} />, (s) => vai(s, 124.7, 126.4, add(KH, [0.6, 0.25, 3.4]), add(KH, [0.5, 0.2, 2.8]), add(KH, [0, 2.5, -1]), add(KH, [0, 3.2, -2]), 76, 72, -0.06, -0.03, 0.01));
 // cascas e mapa
-const KJ: V3 = [0, -0.35, 3.2];
+const KJ: V3 = [0, -0.41, 3.6];
 const kaiJunta = (s: number, olha = 0) => (
   <>
-    <Ator k="kai" p={KJ} r={0} pose={{ pernaE: -1.5, pernaD: -0.2, tronco: 0.55 - olha * 0.45, cabecaX: 0.45 - olha * 0.5, bracoD: -1.2 - olha * 0.3, bracoE: -1.0 }} e={{ olhos: olha > 0.5 ? "bolinha" : "normal", boca: olha > 0.5 ? "o" : "reta", sob: olha > 0.5 ? "alta" : "normal" }} s={s} />
+    <Ator k="kai" p={KJ} r={0} pose={{ pernaE: -PI / 2, pernaD: -PI / 2, tronco: 0.45 - olha * 0.35, cabecaX: 0.45 - olha * 0.5, bracoD: -1.2 - olha * 0.3, bracoE: -1.0 }} e={{ olhos: olha > 0.5 ? "bolinha" : "normal", boca: olha > 0.5 ? "o" : "reta", sob: olha > 0.5 ? "alta" : "normal" }} s={s} />
     {[
       [0.4, 0.03, 4.0, 0.3],
       [-0.3, 0.03, 4.2, 2.1],
@@ -499,7 +499,7 @@ const kaiJunta = (s: number, olha = 0) => (
     ))}
   </>
 );
-const B54 = plano(126.4, "junta-casca", (s) => <Vitoria s={s} ajoelha={1} baixa={0.4} kai={kaiJunta(s)} />, (s) => vai(s, 126.4, 129.1, add(KJ, [1.9, 1.5, 3.0]), add(KJ, [1.6, 1.35, 2.6]), add(KJ, [0.1, 0.55, 0.6]), add(KJ, [0.1, 0.5, 0.6]), 54, 50, 0, 0, 0.004));
+const B54 = plano(126.4, "junta-casca", (s) => <Vitoria s={s} ajoelha={1} baixa={0.4} kai={kaiJunta(s)} />, (s) => vai(s, 126.4, 129.1, add(KJ, [0.8, 0.95, 2.7]), add(KJ, [0.65, 0.9, 2.35]), add(KJ, [0.05, 0.85, 0.6]), add(KJ, [0.05, 0.8, 0.6]), 54, 50, 0, 0, 0.004));
 const CASCA_P: V3 = add(KJ, [0.12, 1.05, 0.55]);
 const B55 = plano(
   129.1,

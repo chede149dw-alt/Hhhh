@@ -469,7 +469,7 @@ export const Devorador: React.FC<{ t: number; boca?: number; bracoE?: number; br
       </mesh>
       {/* coração de fogo azul */}
       <ChamaAz p={[0, 5.8, 0.7]} s={1.4 * fogo} t={t} i={4} />
-      <pointLight position={[0, 5.8, 2.0]} color="#4fb8ff" intensity={140 * fogo} distance={20} decay={2} />
+      <pointLight position={[0, 5.8, 2.0]} color="#4fb8ff" intensity={70 * fogo} distance={14} decay={2} />
       {braco(-1, bracoE)}
       {braco(1, bracoD)}
       {/* pescoço curto e grosso (cabeça baixa, à frente dos ombros) */}
@@ -521,7 +521,7 @@ export const Devorador: React.FC<{ t: number; boca?: number; bracoE?: number; br
         </mesh>
         <group position={[0, 0.2, -0.02]}>{dentes(true)}</group>
         <group position={[0, 0.1 - boca * 0.32, -0.02]}>{dentes(false)}</group>
-        <pointLight position={[0, 0.5, 1.9]} color="#4fb8ff" intensity={45 * fogo} distance={9} decay={2} />
+        <pointLight position={[0, 0.5, 1.4]} color="#4fb8ff" intensity={10 * fogo} distance={6} decay={2} />
       </group>
       {/* pernas (saem do lago) */}
       {[-1, 1].map((s) => (
