@@ -553,7 +553,10 @@ export const Quarto3: React.FC<{ t: number; noite?: number; lixoMascara?: boolea
       <group position={QUARTO.cama}>
         <mesh position={[0, 0.22, 0]} geometry={rb(1.3, 0.44, 2.2, 0.05)} material={M("#8a6a4a", 0.7)} castShadow receiveShadow />
         <mesh position={[0, 0.5, 0.05]} geometry={rb(1.24, 0.2, 2.06, 0.08)} material={M("#f4f2ec", 0.9)} castShadow receiveShadow />
-        <mesh position={[0, 0.62, 0.3]} geometry={rb(1.28, 0.06, 1.5, 0.03)} material={M("#e8433a", 0.9)} castShadow receiveShadow />
+        <mesh position={[0, 0.76, 0.28]} geometry={rb(1.32, 0.34, 1.55, 0.14)} material={M("#e8433a", 0.9)} castShadow receiveShadow />
+        <mesh position={[0, 0.935, 0.28]} rotation={[-Math.PI / 2, 0, 0]} material={M("#f2c12e", 0.9)}>
+          <ringGeometry args={[0.12, 0.2, 5]} />
+        </mesh>
         <mesh position={[0, 0.66, -0.8]} geometry={rb(0.8, 0.16, 0.38, 0.08)} material={M("#ffffff", 0.9)} castShadow />
         <mesh position={[0, 0.75, -1.08]} geometry={rb(1.3, 0.9, 0.08, 0.03)} material={M("#8a6a4a", 0.7)} castShadow />
       </group>

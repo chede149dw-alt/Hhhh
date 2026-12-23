@@ -349,7 +349,7 @@ const A9: Plano = {
     const s = sec(A9_T0, f);
     const u = smoother(A9_T0, 21.9, s);
     const m = QUARTO.mesa;
-    return { pos: [lerp(0.0, -0.15, u), lerp(1.55, 1.38, u), lerp(-2.1, -2.3, u)], look: [lerp(1.0, 0.9, u), lerp(0.8, 1.18, u), lerp(-2.05, -1.55, u)], fov: 46 };
+    return { pos: [lerp(-1.5, -1.0, u), lerp(1.6, 1.45, u), lerp(0.7, 0.2, u)], look: [lerp(0.95, 0.9, u), lerp(0.85, 0.95, u), lerp(-1.95, -1.8, u)], fov: 48 };
   },
 };
 // joga a bola, prende o ar, guarda a bola na lixeira (cesta!) e solta
@@ -883,7 +883,7 @@ const DAVI24: V3 = [VENT21[0] - 0.1, 0, VENT21[2] + 1.6];
 const camA24 = (s: number): CamF => {
   const h = cabeca(DAVI24, "davi");
   const u = smoother(A24_T0, 53.6, s);
-  return { pos: [h[0] + lerp(0.95, 0.85, u), h[1] + 0.02, h[2] - lerp(1.55, 1.4, u)], look: [h[0] - 0.1, h[1] - 0.15, h[2] - 0.25], fov: 44, foco: h, bokeh: 1.8 };
+  return { pos: [h[0] + lerp(2.7, 2.5, u), h[1] + 0.05, h[2] + 0.2], look: [h[0], h[1] - 0.18, h[2] - 0.8], fov: 52, foco: h, bokeh: 1.2 };
 };
 const A24: Plano = {
   t0: A24_T0,
@@ -919,6 +919,7 @@ const camA25 = (s: number): CamF => {
 const A25: Plano = {
   t0: A25_T0,
   nome: "voa-lixo",
+  mb: 1,
   cena: (f) => {
     const s = sec(A25_T0, f);
     const c = camA25(s);
@@ -993,6 +994,7 @@ const DAVI_SOFA: V3 = [SALA.sofa[0] + 0.3, ySentado(0.52, 0.94), SALA.sofa[2] + 
 const A27: Plano = {
   t0: A27_T0,
   nome: "tv-noticia",
+  mb: 1,
   cena: (f) => {
     const s = sec(A27_T0, f);
     const afunda = smooth(60.5, 63, s);
@@ -1029,18 +1031,18 @@ const A28: Plano = {
             <MascaraPapelao naCabeca={false} />
           </group>
         )}
-        <Ator k="daviCasa" p={[2.3, 0, -1.55 + sai * 1.3]} r={sai > 0.05 ? 0.1 : -2.4} pose={sai > 0.05 ? andar(s * 6, 0.35) : { bracoD: -0.9, cabecaX: 0.4 }} e={{ olhos: "baixo", boca: "fechadaTriste", sob: "triste" }} s={s} />
+        {void sai}
       </>
     );
   },
   cam: (f) => {
     const s = sec(A28_T0, f);
     const u = smoother(A28_T0, 65.2, s);
-    return { pos: [1.15, lerp(0.8, 0.7, u), -0.5], look: [2.1, lerp(0.75, 0.45, u), -1.85], fov: 54 };
+    return { pos: [lerp(1.55, 1.6, u), lerp(1.25, 1.15, u), -0.95], look: [2.0, lerp(0.55, 0.22, u), -2.0], fov: 50 };
   },
 };
 const A29_T0 = 65.2;
-const DAVI_CAMA: V3 = [QUARTO.cama[0] + 0.55, ySentado(0.6, 0.94), QUARTO.cama[2] + 0.4];
+const DAVI_CAMA: V3 = [QUARTO.cama[0] - 0.3, ySentado(0.62, 0.94), QUARTO.cama[2] - 0.82];
 const BIA_PORTA: V3 = [QUARTO.w / 2 - 0.45, 0, -0.9];
 const A29: Plano = {
   t0: A29_T0,
@@ -1052,7 +1054,7 @@ const A29: Plano = {
     return (
       <>
         <Quarto3 t={s} />
-        <Ator k="daviCasa" p={DAVI_CAMA} r={PI / 2} pose={{ ...SENTADO, tronco: 0.35, cabecaX: 0.45 + Math.sin(s * 7) * 0.03, bracoE: -0.7, bracoD: -0.7 }} e={{ olhos: "fechado", boca: "tremida", sob: "triste", lagrima: true }} s={s} />
+        <Ator k="daviCasa" p={DAVI_CAMA} r={0} pose={{ ...SENTADO, tronco: 0.15, cabecaX: 0.4 + Math.sin(s * 7) * 0.03, bracoE: -0.35, bracoD: -0.35 }} e={{ olhos: "fechado", boca: "tremida", sob: "triste", lagrima: true }} s={s} />
         <Ator k="bia" p={[BIA_PORTA[0] + (1 - espia) * 0.5, 0, BIA_PORTA[2]]} r={-PI / 2 + 0.3} pose={{ tronco: -0.12 * espia, cabecaZ: 0.25 * espia, bracoD: -0.4 }} e={{ olhos: "normal", boca: "o", sob: "triste" }} s={s} />
       </>
     );
@@ -1061,16 +1063,16 @@ const A29: Plano = {
     const s = sec(A29_T0, f);
     const u = smoother(A29_T0, 67.45, s);
     const pan = smoother(65.85, 66.5, s);
-    return { pos: [0.4, 1.25, lerp(1.7, 1.6, u)], look: mix3([DAVI_CAMA[0] + 0.05, 0.75, DAVI_CAMA[2]], [BIA_PORTA[0], 1.0, BIA_PORTA[2]], pan), fov: 56 };
+    return { pos: [-0.6, 1.35, lerp(1.4, 1.3, u)], look: mix3([DAVI_CAMA[0] + 0.1, 1.0, DAVI_CAMA[2]], [BIA_PORTA[0], 1.0, BIA_PORTA[2]], pan), fov: 52 };
   },
 };
 // Ela segura a mão dele bem na hora em que ele prende o ar (soluço)
 const A30_T0 = 67.45;
-const BIA_CAMA: V3 = [QUARTO.cama[0] + 0.55, ySentado(0.6, 0.8), QUARTO.cama[2] + 1.05];
+const BIA_CAMA: V3 = [QUARTO.cama[0] + 0.3, ySentado(0.62, 0.8), QUARTO.cama[2] - 0.82];
 const camA30 = (s: number): CamF => {
   const u = smoother(A30_T0, 70.45, s);
-  const m: V3 = [DAVI_CAMA[0] + 0.35, 0.95, (DAVI_CAMA[2] + BIA_CAMA[2]) / 2];
-  return { pos: [m[0] + lerp(1.9, 1.6, u), lerp(1.75, 1.65, u), m[2] + lerp(1.5, 1.25, u)], look: [m[0], lerp(0.85, 1.0, u), m[2]], fov: 42 };
+  const m: V3 = [(DAVI_CAMA[0] + BIA_CAMA[0]) / 2, 0.95, DAVI_CAMA[2]];
+  return { pos: [lerp(0.45, 0.25, u), lerp(1.95, 1.85, u), lerp(0.75, 0.5, u)], look: [m[0], lerp(0.9, 1.0, u), m[2]], fov: 52 };
 };
 const A30: Plano = {
   t0: A30_T0,
@@ -1083,8 +1085,8 @@ const A30: Plano = {
     return (
       <>
         <Quarto3 t={s} />
-        <Ator k="daviCasa" p={DAVI_CAMA} r={PI / 2} pose={{ ...SENTADO, tronco: 0.25, cabecaX: s > T_BPRENDE ? 0.0 : 0.35, bracoE: -0.7, bracoD: -0.6 - segura * 0.2 }} e={{ olhos: s > T_BPRENDE ? "bolinha" : "fechado", boca: s > T_BPRENDE ? "reta" : "tremida", sob: "triste", lagrima: s < T_BPRENDE + 0.4 }} boch={prende(s, T_BPRENDE, 1e9, 0.75)} s={s} vivo />
-        <Ator k="bia" p={BIA_CAMA} r={PI / 2 + 0.25} pose={{ ...SENTADO, bracoE: -0.75 - segura * 0.25, bracoEz: -0.25 * segura, cabecaY: -0.35, cabecaX: 0.1 }} e={{ olhos: "normal", boca: "reta", sob: "triste" }} s={s} vivo />
+        <Ator k="daviCasa" p={DAVI_CAMA} r={0} pose={{ ...SENTADO, tronco: 0.1, cabecaX: s > T_BPRENDE ? -0.05 : 0.3, cabecaY: s > T_BPRENDE ? 0.15 : 0, bracoE: -0.35, bracoD: -0.35 - segura * 0.1, bracoDz: segura * 0.3 }} e={{ olhos: s > T_BPRENDE ? "bolinha" : "fechado", boca: s > T_BPRENDE ? "reta" : "tremida", sob: "triste", lagrima: s < T_BPRENDE + 0.4 }} boch={prende(s, T_BPRENDE, 1e9, 0.75)} s={s} vivo />
+        <Ator k="bia" p={BIA_CAMA} r={-0.1} pose={{ ...SENTADO, bracoE: -0.4 - segura * 0.1, bracoEz: 0.3 * segura, bracoD: -0.3, cabecaY: -0.4, cabecaX: 0.1 }} e={{ olhos: "normal", boca: "reta", sob: "triste" }} s={s} vivo />
       </>
     );
   },
@@ -1095,7 +1097,7 @@ const A31_T0 = 70.45;
 const camA31 = (s: number): CamF => {
   const h = cabeca(BIA_CAMA, "bia");
   const u = smoother(A31_T0, 71.95, s);
-  return { pos: [h[0] + 1.25, h[1] + 0.35, h[2] + lerp(1.0, 0.85, u)], look: [h[0], h[1] - 0.08, h[2]], fov: 38 };
+  return { pos: [h[0] + 0.35, h[1] + 0.12, h[2] + lerp(1.35, 1.15, u)], look: [h[0], h[1] - 0.05, h[2]], fov: 38 };
 };
 const Poeira: React.FC<{ c: V3; seed?: number }> = ({ c, seed = 3 }) => {
   const pts = React.useMemo(() => {
@@ -1125,8 +1127,8 @@ const A31: Plano = {
       <>
         <Quarto3 t={70} />
         <Poeira c={add(cabeca(BIA_CAMA, "bia"), [0.4, 0, 0])} />
-        <Ator k="daviCasa" p={DAVI_CAMA} r={PI / 2} pose={{ ...SENTADO, tronco: 0.25, bracoE: -0.7, bracoD: -0.55 }} e={{ olhos: "bolinha", boca: "reta", sob: "alta" }} boch={0.75} s={s} vivo />
-        <Ator k="bia" p={BIA_CAMA} r={PI / 2 + 0.25} pose={{ ...SENTADO, bracoE: -0.6, bracoEz: -0.2, cabecaY: olha * 0.6, cabecaX: -0.1 }} e={{ olhos: "bolinha", boca: "o", sob: "alta", olharX: olha * 0.5 }} s={s} vivo />
+        <Ator k="daviCasa" p={DAVI_CAMA} r={0} pose={{ ...SENTADO, tronco: 0.1, bracoE: -0.35, bracoD: -0.35, bracoDz: 0.3, cabecaY: 0.15 }} e={{ olhos: "bolinha", boca: "reta", sob: "alta" }} boch={0.75} s={s} vivo />
+        <Ator k="bia" p={BIA_CAMA} r={-0.1} pose={{ ...SENTADO, bracoE: -0.4, bracoEz: 0.3, cabecaY: olha * 0.6, cabecaX: -0.1 }} e={{ olhos: "bolinha", boca: "o", sob: "alta", olharX: olha * 0.5 }} s={s} vivo />
       </>
     );
   },

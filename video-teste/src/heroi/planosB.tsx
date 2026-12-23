@@ -453,16 +453,16 @@ const B12: Plano = {
       <>
         <Praia t={TB_PARA} alvoSombra={VB12} tamSombra={8} barracas={false} />
         <Tornado base={TORN} tt={TB_PARA} escala={1} n={900} />
-        <Ator k="ventania" p={VB12} r={0.15} pose={{ pernaE: 0.3, pernaD: -0.2, bracoE: -2.4, bracoD: -2.5, bracoEz: 0.45, bracoDz: 0.45, tronco: 0.2 }} e={{ olhos: "determinado", boca: "sorriso", sob: "brava" }} />
-        <Ator k="davi" p={[VB12[0] - 0.95, 0, VB12[2] - 0.55]} r={0.75} pose={{ bracoE: -2.5 - v * 0.15, bracoD: -2.3 + v * 0.25, bracoEz: -0.1, cabecaX: -0.35 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} boch={0.8} s={s} vivo />
-        <Ator k="bia" p={[VB12[0] + 1.0, 0, VB12[2] - 0.5]} r={-0.75} pose={{ bracoE: -2.6 + v * 0.25, bracoD: -2.5, bracoDz: -0.1, cabecaX: -0.45 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} s={s} vivo />
+        <Ator k="ventania" p={VB12} r={PI / 2} pose={{ pernaE: 0.3, pernaD: -0.2, bracoE: -2.4, bracoD: -2.5, bracoEz: 0.45, bracoDz: 0.45, tronco: 0.2 }} e={{ olhos: "determinado", boca: "sorriso", sob: "brava" }} />
+        <Ator k="davi" p={[VB12[0] - 1.05, 0, VB12[2] + 0.4]} r={PI / 2 - 0.25} pose={{ bracoE: -2.5 - v * 0.15, bracoD: -2.3 + v * 0.25, bracoEz: -0.1, cabecaX: -0.35 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} boch={0.8} s={s} vivo />
+        <Ator k="bia" p={[VB12[0] - 1.0, 0, VB12[2] - 0.45]} r={PI / 2 + 0.25} pose={{ bracoE: -2.6 + v * 0.25, bracoD: -2.5, bracoDz: -0.1, cabecaX: -0.45 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} s={s} vivo />
       </>
     );
   },
   cam: (f) => {
     const s = sec(B12_T0, f);
     const u = smoother(B12_T0, 113.8, s);
-    return { pos: [VB12[0] + lerp(2.8, 2.5, u), 1.5, VB12[2] + lerp(2.4, 2.1, u)], look: [VB12[0], 1.15, VB12[2] - 0.5], fov: 48 };
+    return { pos: [VB12[0] - lerp(0.3, 0.45, u), 1.6, VB12[2] + lerp(4.2, 3.8, u)], look: [VB12[0] - 0.5, 1.2, VB12[2]], fov: 50 };
   },
 };
 // "Aí todo mundo soltou o ar ao mesmo tempo." — a onda de cor volta do meio da corrente
