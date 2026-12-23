@@ -113,17 +113,17 @@ const Turma: React.FC<{ s: number; sem?: string[] }> = ({ s, sem = [] }) => {
         />
       )}
       {/* ovos (somem quando chocam) */}
-      {s < T_TITO && (
+      {!sem.includes("tito") && s < T_TITO && (
         <group position={OVO_T} rotation={[0, 0, s > T_TITO - 0.7 ? Math.sin(s * 50) * 0.08 : 0]}>
           <OvoCristal cor="#7fe8ff" brilho={1 + smooth(T_TITO - 0.7, T_TITO, s) * 2} />
         </group>
       )}
-      {s < T_LINA && (
+      {!sem.includes("lina") && s < T_LINA && (
         <group position={OVO_L} rotation={[0, 0, s > T_LINA - 0.7 ? Math.sin(s * 50) * 0.08 : 0]}>
           <OvoCristal cor="#b89aff" brilho={1 + smooth(T_LINA - 0.7, T_LINA, s) * 2} />
         </group>
       )}
-      {s < T_BENTO && (
+      {!sem.includes("bento") && s < T_BENTO && (
         <group position={OVO_B} scale={1.3} rotation={[0, 0, s > T_BENTO - 0.6 ? Math.sin(s * 50) * 0.08 : 0]}>
           <OvoCristal cor="#ffe27a" brilho={1 + smooth(T_BENTO - 0.6, T_BENTO, s) * 2} />
         </group>
@@ -131,20 +131,20 @@ const Turma: React.FC<{ s: number; sem?: string[] }> = ({ s, sem = [] }) => {
       <Choca s={s} t0={T_TITO} p={OVO_T} cor="#7fe8ff" />
       <Choca s={s} t0={T_LINA} p={OVO_L} cor="#b89aff" />
       <Choca s={s} t0={T_BENTO} p={OVO_B} cor="#ffe27a" escala={1.3} />
-      {urso > 0 && (
+      {!sem.includes("urso") && urso > 0 && (
         <group position={OVO_T} rotation={[0, -2.0, 0]} scale={urso}>
           <Ursinho espirro={espirro} cabeca={s > T_ESPIRRO && s < T_ESPIRRO + 0.3 ? 0.5 : 0} />
         </group>
       )}
       {s > T_ESPIRRO && s < T_ESPIRRO + 1.6 && <NuvemNeve s={s} t0={T_ESPIRRO} de={add(OVO_T, [-0.15, 0.62, -0.07])} para={add(cabeca(TITO, "tito"), [0.2, 0, 0.1])} />}
-      {lobo > 0 && (
+      {!sem.includes("lina") && lobo > 0 && (
         <group position={OVO_L} rotation={[0, 0.4, 0]} scale={lobo}>
           <Lobo uiva={s > T_LINA + 0.25 && s < T_LINA + 2.2 ? 1 : 0.15} passo={0} />
           <Faiscas c={[0, 0.9, 0]} u={((s * 1.7) % 1) * 0.9 + 0.05} n={30} raio={1.0} cor="#7fdcff" seed={Math.floor(s * 1.7)} />
           {s > T_LINA + 0.3 && s < T_LINA + 1.8 && <Raio de={[0, 1.4, 0.6]} ate={[Math.sin(s * 9) * 2, 9, -2]} op={0.5 + 0.5 * Math.abs(Math.sin(s * 23))} seed={Math.floor(s * 12)} />}
         </group>
       )}
-      {morsa > 0 && (
+      {!sem.includes("bento") && morsa > 0 && (
         <group position={[lerp(OVO_B[0], BENTO[0], pula), Math.sin(pula * PI) * 1.5 + pula * 0.25, lerp(OVO_B[2], BENTO[2] - 0.62, pula)]} scale={morsa * 1.15}>
           <Morsa olhos={pula > 0.95 ? 0.85 : 0.35} />
         </group>
@@ -188,8 +188,8 @@ export const plano = (t0: number, nome: string, cena: (s: number) => React.React
   mb: 2,
   ...extra,
 });
-const ninho = (s: number, extra?: React.ReactNode, sem?: string[], noite?: boolean) => (
-  <CenaNinho s={s} noite={noite}>
+const ninho = (s: number, extra?: React.ReactNode, sem?: string[], noite?: boolean, semOvos?: boolean) => (
+  <CenaNinho s={s} noite={noite} semOvos={semOvos}>
     <Turma s={s} sem={sem} />
     <Pedestal />
     {extra}
@@ -271,18 +271,18 @@ const A06 = plano(
 );
 const A07 = plano(7.3, "tito-ovo", (s) => ninho(s), (s) => vai(s, 7.3, 8.65, add(OVO_T, [0.9, 0.55, 1.8]), add(OVO_T, [0.7, 0.6, 1.45]), add(OVO_T, [-0.4, 0.55, -0.2]), add(OVO_T, [-0.4, 0.65, -0.2]), 62, 54, 0.08, 0.02));
 const A08 = plano(8.65, "ursinho", (s) => ninho(s), (s) => vai(s, 8.65, 9.9, add(OVO_T, [-0.6, 0.45, -1.15]), add(OVO_T, [-0.45, 0.45, -0.95]), add(OVO_T, [0, 0.5, 0]), add(OVO_T, [0, 0.55, 0]), 50, 44, 0, 0, 0.006));
-const A09 = plano(9.9, "ursinho-inspira", (s) => ninho(s), (s) => snap(s, 9.9, add(OVO_T, [0, 0.6, 0]), [-0.9, 0.15, -0.6], 2.0, 1.3, 40, 0.006));
+const A09 = plano(9.9, "ursinho-inspira", (s) => ninho(s, undefined, ["tito"]), (s) => snap(s, 9.9, add(OVO_T, [0, 0.62, 0]), [-0.9, 0.12, -0.42], 2.0, 1.25, 40, 0.006));
 const A10 = plano(10.75, "espirro-tito", (s) => ninho(s), (s) => vai(s, 10.75, 11.85, add(TITO, [0.5, 1.5, 2.6]), add(TITO, [0.55, 1.45, 2.2]), add(TITO, [0.6, 1.0, 0.1]), add(TITO, [0.4, 1.25, 0.0]), 56, 50, 0, 0, 0.02));
 const A11 = plano(11.85, "lina-neve", (s) => ninho(s), (s) => snap(s, 11.85, add(cabeca(LINA, "lina"), [0, -0.1, 0]), [-0.85, 0.05, 0.55], 2.4, 1.3, 42));
 const A12 = plano(12.65, "lina-ovo", (s) => ninho(s), (s) => vai(s, 12.65, 13.85, add(OVO_L, [-0.9, 0.5, 2.2]), add(OVO_L, [-0.75, 0.6, 1.8]), add(OVO_L, [0.3, 0.6, -0.3]), add(OVO_L, [0.3, 0.85, -0.3]), 64, 58, -0.08, -0.03));
 const A13 = plano(13.85, "lobo-uiva", (s) => ninho(s), (s) => vai(s, 13.85, 14.85, add(OVO_L, [0.35, 0.25, 2.3]), add(OVO_L, [0.3, 0.3, 2.0]), add(OVO_L, [0.2, 1.4, 0.5]), add(OVO_L, [0.2, 1.6, 0.5]), 68, 62, 0.1, 0.05, 0.02));
 const A14 = plano(14.85, "bento-ovo", (s) => ninho(s), (s) => vai(s, 14.85, 15.95, add(BENTO, [0.9, 1.0, 3.6]), add(BENTO, [0.7, 0.95, 3.1]), add(BENTO, [0, 0.9, 0.5]), add(BENTO, [0, 0.85, 0.5]), 56, 52));
 const A15 = plano(15.95, "morsa", (s) => ninho(s), (s) => snap(s, 15.95, add(OVO_B, [0, 0.9, 0]), [0.25, 0.05, 1], 3.6, 2.4, 48, 0.008));
-const A16 = plano(16.8, "morsa-senta", (s) => ninho(s, undefined, ["lina", "tito"]), (s) => vai(s, 16.8, 18.1, add(BENTO, [2.6, 1.2, 3.4]), add(BENTO, [2.3, 1.1, 3.1]), add(BENTO, [0, 1.0, 0.5]), add(BENTO, [0, 0.7, 0.5]), 58, 55, 0, 0, 0.02));
+const A16 = plano(16.8, "morsa-senta", (s) => ninho(s, undefined, ["lina", "tito", "urso"]), (s) => vai(s, 16.8, 18.1, add(BENTO, [2.6, 1.2, 3.4]), add(BENTO, [2.3, 1.1, 3.1]), add(BENTO, [0, 1.0, 0.5]), add(BENTO, [0, 0.7, 0.5]), 58, 55, 0, 0, 0.02));
 const A17 = plano(18.1, "bento-esmagado", (s) => ninho(s), (s) => snap(s, 18.1, [BENTO[0], 0.5, BENTO[2] + 0.5], [0.12, 0.12, 1], 2.6, 1.7, 46, 0.008));
 
 // ================= n02: o ovo que não choca =================
-const SEM3 = ["tito", "lina", "bento"];
+const SEM3 = ["tito", "lina", "bento", "urso"];
 const KV: V3 = [-1.0, 0, 0.15]; // Kai diante do ovo
 const A18 = plano(
   19.55,
@@ -321,11 +321,11 @@ const A20 = plano(
   (s) => vai(s, 22.1, 23.1, add(KV, [0.6, 0.25, -2.6]), add(KV, [0.5, 0.2, -2.3]), add(KV, [0, 1.5, 0]), add(KV, [0, 1.65, 0]), 66, 62, -0.05, -0.02, 0.02)
 );
 const KS: V3 = [-1.0, ySenta(), 0.0]; // Kai sentado diante do ovo
-const kaiSentado = (s: number, e: Partial<Expr>, extra: Pose = {}) => <Ator k="kai" p={KS} r={PI} pose={{ ...SENTA, bracoE: -0.6, bracoD: -0.6, ...extra }} e={{ olhos: "normal", boca: "reta", sob: "normal", ...e }} s={s} />;
+const kaiSentado = (s: number, e: Partial<Expr>, extra: Pose = {}) => <Ator k="kai" p={KS} r={PI + 0.5} pose={{ ...SENTA, bracoE: -0.6, bracoD: -0.6, ...extra }} e={{ olhos: "normal", boca: "reta", sob: "normal", ...e }} s={s} />;
 const A21 = plano(
   23.1,
   "esperei-1",
-  (s) => ninho(s, <>{kaiSentado(s, { olhos: "bolinha" })}<OvoK /></>, SEM3),
+  (s) => ninho(s, <>{kaiSentado(s, { olhos: "bolinha" })}<OvoK /></>, SEM3, false, true),
   (s) => vai(s, 23.1, 24.0, [-5.4, 0.75, -0.45], [-5.1, 0.75, -0.45], [-0.9, 0.62, -0.45], [-0.9, 0.62, -0.45], 44, 42, 0, 0, 0.004)
 );
 const A22 = plano(
@@ -345,11 +345,12 @@ const A22 = plano(
         <OvoK />
       </>,
       SEM3,
+      true,
       true
     ),
   (s) => vai(s, 24.0, 25.0, [-5.4, 0.75, -0.45], [-5.1, 0.75, -0.45], [-0.9, 0.62, -0.45], [-0.9, 0.62, -0.45], 44, 42, 0, 0, 0.004)
 );
-const A23 = plano(25.0, "nada-1", (s) => ninho(s, <>{kaiSentado(s, { olhos: "semi", sob: "triste" })}<OvoK /></>, SEM3), (s) => snap(s, 25.0, add(OVO_K, [0, 0.42, 0]), [-1, 0.12, 0.25], 2.8, 1.35, 40, 0.004));
+const A23 = plano(25.0, "nada-1", (s) => ninho(s, <>{kaiSentado(s, { olhos: "semi", sob: "triste" })}<OvoK /></>, SEM3, false, true), (s) => snap(s, 25.0, add(OVO_K, [0, 0.42, 0]), [-1, 0.12, 0.25], 2.8, 1.35, 40, 0.004));
 const A24 = plano(
   25.6,
   "chacoalhei",
@@ -552,9 +553,9 @@ const A33 = plano(
   { mb: 1 }
 );
 const RIDENTES: [V3, number][] = [
-  [[1.0, 0, 3.0], -1.75],
-  [[2.4, 0, 4.4], -1.6],
-  [[1.6, 0, 6.0], -1.4],
+  [[1.0, 0, 6.0], -1.75],
+  [[2.4, 0, 7.4], -1.6],
+  [[1.6, 0, 9.0], -1.4],
 ];
 const A34 = plano(
   37.0,
@@ -564,10 +565,10 @@ const A34 = plano(
       {RIDENTES.map(([p, r], i) => (
         <Ator key={i} k={`aldeao${i + 1}`} p={p} r={r} pose={{ bracoD: -1.65, bracoE: -0.5, bracoEz: -0.4, tronco: Math.sin(s * 14 + i) * 0.12 }} e={RISO(s, i)} s={s} bob={Math.abs(Math.sin(s * 12 + i * 2)) * 0.05} />
       ))}
-      {kaiCostas(s, [-3.0, 0, 5.4], PI * 0.75, { tronco: 0.2 }, { olhos: "baixo", boca: "fechadaTriste", sob: "triste" })}
+      {kaiCostas(s, [-3.0, 0, 8.4], PI * 0.75, { tronco: 0.2 }, { olhos: "baixo", boca: "fechadaTriste", sob: "triste" })}
     </CenaVila>
   ),
-  (s) => vai(s, 37.0, 38.45, [-1.2, 1.5, 3.2], [-1.4, 1.5, 5.6], [1.2, 1.35, 3.0], [1.7, 1.35, 5.6], 52, 52, 0, 0, 0.01),
+  (s) => vai(s, 37.0, 38.45, [-1.2, 1.5, 6.2], [-1.4, 1.5, 8.6], [1.2, 1.35, 6.0], [1.7, 1.35, 8.6], 52, 52, 0, 0, 0.01),
   { mb: 1 }
 );
 const RODA = (s: number) =>
@@ -637,12 +638,12 @@ const A38 = plano(
         <Faiscas c={[0, 1.2, 0.5]} u={((s * 2) % 1) * 0.9 + 0.05} n={40} raio={1.6} cor="#7fdcff" seed={Math.floor(s * 2)} />
       </group>
       {[0, 1, 2].map((k) => (
-        <Raio key={k} de={[1.0, 1.9, -0.5]} ate={[0.8 + Math.sin(s * 3 + k * 2) * 5, 16, -5.2 + k * 3]} op={Math.abs(Math.sin(s * 17 + k * 1.3))} seed={Math.floor(s * 10) + k * 7} />
+        <Raio key={k} de={[1.0, 1.9, -0.5]} ate={[0.8 + Math.sin(s * 3 + k * 2) * 5, 16, -5.2 + k * 3]} op={0.6 * Math.abs(Math.sin(s * 17 + k * 1.3))} seed={Math.floor(s * 10) + k * 7} />
       ))}
-      <pointLight position={[0.8, 3, -0.6]} color="#7fdcff" intensity={40 + Math.abs(Math.sin(s * 17)) * 60} distance={15} decay={2} />
+      <pointLight position={[0.8, 3, -0.6]} color="#7fdcff" intensity={12 + Math.abs(Math.sin(s * 17)) * 18} distance={12} decay={2} />
     </CenaVila>
   ),
-  (s) => vai(s, 41.65, 43.4, [1.7, 0.25, 2.6], [1.6, 0.3, 2.0], [0.9, 2.2, -1.0], [0.9, 2.8, -1.0], 72, 68, 0.08, 0.04, 0.02)
+  (s) => vai(s, 41.65, 43.4, [3.4, 0.5, 1.6], [3.0, 0.55, 1.2], [0.8, 1.7, -1.0], [0.8, 2.1, -1.0], 66, 62, 0.08, 0.04, 0.02)
 );
 const KB: V3 = [-4.4, 0.23, 7.2]; // Kai sentado no barril
 const kaiBarril = (s: number, e: Partial<Expr>, pose: Pose = {}) => (
@@ -669,7 +670,7 @@ const A40 = plano(
   (s) => snap(s, 45.55, add(KB, [0.15, 1.15, 0.1]), [0.7, 0.1, 1], 2.6, 1.35, 44)
 );
 // quarto
-const KQ: V3 = [-0.7, -0.09, -0.98];
+const KQ: V3 = [-0.7, 0.05, -0.98];
 const A41 = plano(
   46.75,
   "dormia",
@@ -680,14 +681,14 @@ const A41 = plano(
       <directionalLight position={[2, 3, 1]} intensity={0.8} color="#ffc890" />
       <pointLight position={[0.9, 1.9, -1.4]} color="#9ab8ff" intensity={4} distance={4} decay={2} />
       <Quarto t={s} />
-      <Ator k="kai" p={KQ} r={0} pose={{ pitch: -PI / 2, bracoE: -2.6, bracoD: -2.6, bracoEz: -0.45, bracoDz: -0.45 }} e={{ olhos: "fechado", boca: "sorriso", sob: "normal" }} s={s} bob={Math.sin(s * 2.2) * 0.008} />
-      <group position={[-0.7, 0.62, -1.05]} rotation={[0.3, 0, 0]}>
-        <OvoPedra escala={0.8} />
+      <Ator k="kai" p={KQ} r={0} pose={{ pitch: -PI / 2, bracoE: -0.3, bracoD: -2.9, bracoEz: 0, bracoDz: 0.25 }} e={{ olhos: "fechado", boca: "sorriso", sob: "normal" }} s={s} bob={Math.sin(s * 2.2) * 0.008} />
+      <group position={[-0.28, 0.5, -1.45]} rotation={[0.2, 0, -0.25]}>
+        <OvoPedra escala={0.62} />
       </group>
       <Edredom p={[-0.7, 0.72, -0.25]} />
     </>
   ),
-  (s) => vai(s, 46.75, 48.3, [0.4, 1.75, 0.3], [0.3, 1.6, 0.1], [-0.7, 0.65, -1.15], [-0.7, 0.65, -1.2], 50, 46, 0, 0, 0.004),
+  (s) => vai(s, 46.75, 48.3, [-0.35, 2.45, -0.45], [-0.37, 2.3, -0.6], [-0.45, 0.66, -1.42], [-0.45, 0.66, -1.44], 46, 42, 0, 0, 0.004),
   { grade: { contraste: 0.04, bloom: 1.0 } }
 );
 // pesca no lago

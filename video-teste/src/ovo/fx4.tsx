@@ -104,7 +104,7 @@ export const Choque: React.FC<{ c: V3; u: number; raio?: number; cor?: string; r
 export const Vortice: React.FC<{ c: V3; t: number; forca: number; raio?: number; cor1?: string; cor2?: string }> = ({ c, t, forca, raio = 40, cor1 = "#3dff9a", cor2 = "#9a5aff" }) => {
   const fitas = useMemo(() => {
     const r = rng(55);
-    return Array.from({ length: 70 }, (_, i) => ({ a: r() * Math.PI * 2, k: r(), h: (r() - 0.3) * 0.8, cor: i % 2 ? cor1 : cor2 }));
+    return Array.from({ length: 170 }, (_, i) => ({ a: r() * Math.PI * 2, k: r(), h: (r() - 0.2) * 0.6, cor: i % 2 ? cor1 : cor2 }));
   }, [cor1, cor2]);
   if (forca <= 0) return null;
   return (
@@ -114,7 +114,7 @@ export const Vortice: React.FC<{ c: V3; t: number; forca: number; raio?: number;
         const rr = raio * (1 - u) * (1 - u) + 0.1;
         const a = f.a + u * 7;
         return (
-          <mesh key={i} position={[Math.cos(a) * rr, f.h * rr + 0.2, Math.sin(a) * rr]} rotation={[0, -a, 0]} scale={[0.15 + rr * 0.08, 0.15 + rr * 0.04, 1.5 + rr * 0.3]}>
+          <mesh key={i} position={[Math.cos(a) * rr, f.h * rr + 0.2, Math.sin(a) * rr]} rotation={[0, -a, 0]} scale={[0.06 + rr * 0.01, 0.06 + rr * 0.006, 1.2 + rr * 0.35]}>
             <boxGeometry args={[1, 1, 1]} />
             <meshBasicMaterial color={new THREE.Color(f.cor).multiplyScalar(2.5)} transparent opacity={forca * Math.min(1, u * 4) * 0.8} depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} />
           </mesh>
@@ -237,14 +237,17 @@ export const CascaMapa: React.FC<{ brilho?: number; vermelho?: number }> = ({ br
   return (
     <group>
       {/* casca curva (pedaço de esfera) com o mapa no lado de dentro */}
-      <mesh material={m} rotation={[0, Math.PI, 0]}>
+      {/* centrada na origem, lado de dentro (com o mapa) virado para +z */}
+      <group position={[0, 0, 0.5]} rotation={[0, Math.PI / 2, 0]}>
+      <mesh material={m}>
         <sphereGeometry args={[0.5, 24, 16, Math.PI * 0.6, Math.PI * 0.8, Math.PI * 0.25, Math.PI * 0.5]} />
       </mesh>
-      <mesh rotation={[0, Math.PI, 0]} scale={1.02}>
+      <mesh scale={1.02}>
         <sphereGeometry args={[0.5, 24, 16, Math.PI * 0.6, Math.PI * 0.8, Math.PI * 0.25, Math.PI * 0.5]} />
         <meshStandardMaterial color="#7a7c84" roughness={0.95} side={THREE.BackSide} />
       </mesh>
-      <pointLight position={[0, 0, -0.6]} color="#ffc86a" intensity={3 * brilho} distance={3} decay={2} />
+      </group>
+      <pointLight position={[0, 0, 0.6]} color="#ffc86a" intensity={3 * brilho} distance={3} decay={2} />
     </group>
   );
 };

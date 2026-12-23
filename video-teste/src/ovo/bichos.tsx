@@ -590,8 +590,8 @@ export const Passarinho: React.FC<{ sono?: number; boceja?: number; asas?: numbe
 
 // ===================== FÊNIX DE GELO (asas de luz; envergadura ~2,6 x escala) =====================
 const FENIX_CORPO: Parte[] = [
-  { c: [0, 0.2, 0], r: [0.15, 0.17, 0.34], fluxo: [0, -0.1, -1] },
-  { c: [0, 0.32, 0.24], r: [0.08, 0.13, 0.08], rot: [0.5, 0, 0], fluxo: [0, -0.5, -1] },
+  { c: [0, 0.2, 0], r: [0.12, 0.13, 0.34], fluxo: [0, -0.1, -1] },
+  { c: [0, 0.33, 0.25], r: [0.06, 0.13, 0.06], rot: [0.5, 0, 0], fluxo: [0, -0.5, -1] },
   { c: [0, 0.42, 0.3], r: [0.09, 0.085, 0.1], fluxo: [0, 0, -1], tam: 0.016 },
 ];
 const corFenix = (p: THREE.Vector3, n: THREE.Vector3, k: number) => {
@@ -678,9 +678,10 @@ export const Fenix: React.FC<{ t: number; bate?: number; brilho?: number }> = ({
   const cauda = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(0.8, 2.2, 2.0), side: THREE.DoubleSide, toneMapped: false, transparent: true, opacity: 0.85 }), []);
   return (
     <group>
-      <Esf p={[0, 0.2, 0]} s={[0.14, 0.16, 0.32]} m={corpo} />
+      <Esf p={[0, 0.2, 0]} s={[0.115, 0.125, 0.32]} m={corpo} />
+      <Esf p={[0, 0.33, 0.25]} s={[0.055, 0.12, 0.055]} r={[0.5, 0, 0]} m={corpo} />
       <Esf p={[0, 0.42, 0.3]} s={[0.085, 0.08, 0.095]} m={corpo} />
-      <Revestimento tipo="pena" partes={FENIX_CORPO} cor={corFenix} tam={0.03} inclina={0.2} densidade={2600} seed={15} rough={0.35} emissivo="#5fd8ff" emissivoI={0.35 * brilho} />
+      <Revestimento tipo="pena" partes={FENIX_CORPO} cor={corFenix} tam={0.022} inclina={0.04} densidade={4200} seed={15} rough={0.3} emissivo="#5fd8ff" emissivoI={0.5 * brilho} />
       {/* cabeça: bico dourado, olhos de luz, crista */}
       <group position={[0, 0.42, 0.3]}>
         <mesh position={[0, -0.015, 0.12]} rotation={[Math.PI / 2 + 0.2, 0, 0]} material={Mt("#ffd27a", 0.3, "#ffb03a", 0.8, 0.3)}>

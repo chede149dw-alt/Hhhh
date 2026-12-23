@@ -217,12 +217,12 @@ const tRunas = (cor: string) =>
       ctx.fill();
     }
   });
-export const Runas: React.FC<{ p: V3; raio: number; giro: number; forca?: number; cor?: string }> = ({ p, raio, giro, forca = 1, cor = "#ffd36a" }) => {
+export const Runas: React.FC<{ p: V3; raio: number; giro: number; forca?: number; cor?: string; rot?: V3 }> = ({ p, raio, giro, forca = 1, cor = "#ffd36a", rot }) => {
   const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tRunas("#ffffff"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4 }), []);
   mat.color.set(cor).multiplyScalar(1.3 * forca);
   if (forca <= 0.01) return null;
   return (
-    <group position={p}>
+    <group position={p} rotation={rot}>
       <mesh rotation={[-Math.PI / 2, 0, giro]} material={mat}>
         <planeGeometry args={[raio * 2, raio * 2]} />
       </mesh>
@@ -259,7 +259,7 @@ export const Fogueira: React.FC<{ t: number; s?: number }> = ({ t, s = 1 }) => (
       </mesh>
     ))}
     <group position={[0, 0.05, 0]} scale={2.2}>
-      <Chama t={t} luz={2.2} />
+      <Chama t={t} luz={1.0} />
     </group>
   </group>
 );
@@ -354,12 +354,12 @@ export const CASAS: Casa[] = (() => {
   const cores = ["#8a5a3a", "#9a6a42", "#7a4a2e", "#a8744a", "#6a4a3a"];
   // anel de casas em volta da praça (raio ~13), aberto para o lago (norte, -z)
   for (let i = 0; i < 11; i++) {
-    const a = -0.15 + (i / 10) * (Math.PI * 1.3) + Math.PI * 0.35;
+    const a = -0.5 + (i / 10) * (Math.PI + 1.0);
     const R = 13 + r() * 2.5;
     out.push({ x: Math.cos(a) * R, z: Math.sin(a) * R, r: -a - Math.PI / 2, w: 4.2 + r() * 1.6, d: 3.6 + r() * 1.2, h: 2.6 + r() * 1.2, cor: cores[i % cores.length] });
   }
   for (let i = 0; i < 10; i++) {
-    const a = r() * Math.PI * 1.4 + Math.PI * 0.3;
+    const a = -0.3 + r() * (Math.PI + 0.6);
     const R = 22 + r() * 10;
     out.push({ x: Math.cos(a) * R, z: Math.sin(a) * R, r: -a - Math.PI / 2, w: 4 + r() * 2, d: 3.5 + r() * 1.5, h: 2.5 + r() * 1.5, cor: cores[(i + 2) % cores.length] });
   }
@@ -373,7 +373,7 @@ const triangulo = (meia: number, alt: number) => {
   sh.closePath();
   return sh;
 };
-const CasaM: React.FC<{ c: Casa; janela: number; congelada?: boolean }> = ({ c, janela }) => {
+const CasaM: React.FC<{ c: Casa; janela: number; gelo?: number }> = ({ c, janela, gelo = 0 }) => {
   const mats = useMemo(() => {
     const pt = plankTex([c.w / 1.2, c.h / 1.2], 30);
     return { parede: new THREE.MeshStandardMaterial({ map: pt, color: c.cor, roughness: 0.85 }) };
@@ -414,6 +414,13 @@ const CasaM: React.FC<{ c: Casa; janela: number; congelada?: boolean }> = ({ c, 
       <mesh position={[c.w * 0.3, c.h + tel * 0.9, -c.d * 0.15]} material={M("#6a6a70", 0.9)} castShadow>
         <boxGeometry args={[0.5, 1.2, 0.5]} />
       </mesh>
+      {/* casca de gelo (congelada) */}
+      {gelo > 0.01 && (
+        <mesh position={[0, ((c.h + tel) * gelo) / 2, 0]} scale={[c.w * 1.12, (c.h + tel * 0.9) * gelo, c.d * 1.12]} renderOrder={4}>
+          <boxGeometry args={[1, 1, 1]} />
+          <meshPhysicalMaterial color="#bfefff" roughness={0.05} transparent opacity={0.45} emissive="#3fa8ff" emissiveIntensity={0.3} clearcoat={1} depthWrite={false} />
+        </mesh>
+      )}
     </group>
   );
 };
@@ -506,10 +513,10 @@ export const Lago: React.FC<{ t: number; racha?: number; buraco?: number; brilho
     </group>
   );
 };
-export const Vila: React.FC<{ t: number; janela?: number; tochas?: number }> = ({ t, janela = 1.2, tochas = 1 }) => (
+export const Vila: React.FC<{ t: number; janela?: number; tochas?: number; gelo?: (x: number, z: number) => number; semTotem?: boolean }> = ({ t, janela = 1.2, tochas = 1, gelo, semTotem }) => (
   <group>
     {CASAS.map((c, i) => (
-      <CasaM key={i} c={c} janela={janela} />
+      <CasaM key={i} c={c} janela={gelo ? janela * (1 - gelo(c.x, c.z) * 0.7) : janela} gelo={gelo ? gelo(c.x, c.z) : 0} />
     ))}
     {TOCHAS.map((p, i) => (
       <group key={i} position={p}>
@@ -520,7 +527,7 @@ export const Vila: React.FC<{ t: number; janela?: number; tochas?: number }> = (
     <Bandeirinhas a={[-9, 1.95, -4]} b={[-3, 1.95, 9]} />
     <Bandeirinhas a={[9, 1.95, -4]} b={[3, 1.95, 9]} />
     {/* totem da praça */}
-    <group position={[0, 0, 2]}>
+    <group position={[0, 0, 2]} visible={!semTotem}>
       <mesh position={[0, 1.6, 0]} material={M("#7a5a3a", 0.9)} castShadow>
         <cylinderGeometry args={[0.28, 0.34, 3.2, 8]} />
       </mesh>

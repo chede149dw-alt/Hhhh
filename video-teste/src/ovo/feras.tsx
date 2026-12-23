@@ -118,7 +118,7 @@ const tRachas = (n: number) =>
 export const OvoPedra: React.FC<{ veios?: number; rachas?: number; escala?: number }> = ({ veios = 0, rachas = 0, escala = 1 }) => {
   const mats = useMemo(() => {
     const base = new THREE.MeshStandardMaterial({ map: tPedra(), roughness: 0.95, emissive: new THREE.Color("#ffc23a"), emissiveMap: tVeios(), emissiveIntensity: 0 });
-    const rach = [6, 18, 50].map((n) => new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 3.2, 1.6), alphaMap: tRachas(n), transparent: true, depthWrite: false, toneMapped: false }));
+    const rach = [6, 18, 50].map((n) => new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.9, 1.0), alphaMap: tRachas(n), transparent: true, depthWrite: false, toneMapped: false }));
     return { base, rach };
   }, []);
   mats.base.emissiveIntensity = veios * 2.5;
@@ -133,7 +133,7 @@ export const OvoPedra: React.FC<{ veios?: number; rachas?: number; escala?: numb
           <sphereGeometry args={[1, 28, 20]} />
         </mesh>
       )}
-      {veios > 0.05 && <pointLight position={[0, 0.3, 0.5]} color="#ffc86a" intensity={veios * 6 + rachas * 6} distance={4} decay={2} />}
+      {veios > 0.05 && <pointLight position={[0, 0.3, 0.5]} color="#ffc86a" intensity={veios * 3 + rachas * 2.5} distance={4} decay={2} />}
     </group>
   );
 };
