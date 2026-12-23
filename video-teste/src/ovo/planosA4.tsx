@@ -141,7 +141,7 @@ const Turma: React.FC<{ s: number; sem?: string[] }> = ({ s, sem = [] }) => {
         <group position={OVO_L} rotation={[0, 0.4, 0]} scale={lobo}>
           <Lobo uiva={s > T_LINA + 0.25 && s < T_LINA + 2.2 ? 1 : 0.15} passo={0} />
           <Faiscas c={[0, 0.9, 0]} u={((s * 1.7) % 1) * 0.9 + 0.05} n={30} raio={1.0} cor="#7fdcff" seed={Math.floor(s * 1.7)} />
-          {s > T_LINA + 0.3 && s < T_LINA + 1.8 && <Raio de={[0, 1.4, 0.6]} ate={[Math.sin(s * 9) * 2, 9, -2]} op={0.5 + 0.5 * Math.abs(Math.sin(s * 23))} seed={Math.floor(s * 12)} />}
+          {s > T_LINA + 0.3 && s < T_LINA + 1.38 && <Raio de={[0, 1.4, 0.6]} ate={[Math.sin(s * 9) * 2, 9, -2]} op={0.5 + 0.5 * Math.abs(Math.sin(s * 23))} seed={Math.floor(s * 12)} />}
         </group>
       )}
       {!sem.includes("bento") && morsa > 0 && (
@@ -549,7 +549,7 @@ const A33 = plano(
       </CenaVila>
     );
   },
-  (s) => vai(s, 35.75, 37.0, [-8.6, 1.3, 4.8], [-6.6, 1.2, 2.8], [-5.2, 1.0, 8.2], [-3.4, 1.0, 5.8], 58, 58, 0, 0, 0.01),
+  (s) => vai(s, 35.75, 37.0, [-8.4, 1.4, 10.8], [-7.4, 1.3, 9.8], [-5.6, 1.0, 8.6], [-3.6, 1.0, 6.2], 56, 56, 0, 0, 0.01),
   { mb: 1 }
 );
 const RIDENTES: [V3, number][] = [

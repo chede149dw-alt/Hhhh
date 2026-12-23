@@ -524,8 +524,6 @@ export const Vila: React.FC<{ t: number; janela?: number; tochas?: number; gelo?
       </group>
     ))}
     <Bandeirinhas a={[-6, 1.95, 4]} b={[6, 1.95, 4]} />
-    <Bandeirinhas a={[-9, 1.95, -4]} b={[-3, 1.95, 9]} />
-    <Bandeirinhas a={[9, 1.95, -4]} b={[3, 1.95, 9]} />
     {/* totem da praça */}
     <group position={[0, 0, 2]} visible={!semTotem}>
       <mesh position={[0, 1.6, 0]} material={M("#7a5a3a", 0.9)} castShadow>

@@ -201,7 +201,7 @@ export const Mundo: React.FC<MundoProps> = ({ s, kai, sem = [], extra }) => {
         </group>
       )}
       {/* sopro gelado da boca até a vila */}
-      {mostraGig && s > T_SOPRO + 0.4 && s < T_SOPRO + 2.2 && <Sopro de={cabecaGig(s, [0, -0.2, 0.9])} dir={[0, -0.55, 1]} u={clamp((s - T_SOPRO - 0.4) / 1.8)} t={s} comp={34} larg={14} />}
+      {mostraGig && s > T_SOPRO + 0.4 && s < T_SOPRO + 2.2 && <Sopro de={cabecaGig(s, [0, -0.2, 0.9])} dir={[0, -0.55, 1]} u={clamp((s - T_SOPRO - 0.4) / 1.8)} t={s} comp={34} larg={14} n={500} />}
       <OndaGelo c={[GIG[0], 0, GIG[2]]} r={s < T_DESC ? TL.anel(s) : 0} op={1 - smooth(68, 69.5, s)} />
       {s > T_CONG - 1 && s < T_DESC + 1 && <Geada s={s} />}
       {/* virou neve: explosão de neve */}
@@ -254,7 +254,7 @@ export const Mundo: React.FC<MundoProps> = ({ s, kai, sem = [], extra }) => {
         </group>
       )}
       {s > T_BRILHA - 1.2 && s < T_ABRE + 0.2 && TL.ovoU(s) >= 1 && <Runas p={add(OVO_AR, [0, -0.1, -0.8])} rot={[PI / 2, 0, 0]} raio={1.6 + clamp((s - 85.2) / 2) * 1.0} giro={s * 0.8} forca={smooth(85.1, 85.8, s)} />}
-      {s > T_BRILHA && s < T_ABRE + 0.4 && <RaiosLuz c={OVO_AR} u={smooth(T_BRILHA, T_ABRE, s) * (s > T_ABRE ? 1 - (s - T_ABRE) / 0.4 : 1)} n={18} comp={10} />}
+      {s > T_BRILHA && s < T_ABRE + 0.4 && <RaiosLuz c={OVO_AR} u={smooth(T_BRILHA, T_ABRE, s) * (s > T_ABRE ? 1 - (s - T_ABRE) / 0.4 : 1)} n={14} comp={4.5} />}
       {s > T_ABRE - 0.05 && s < T_ABRE + 1.2 && (
         <group position={add(OVO_AR, [0, -0.25, 0])} scale={2}>
           <Cacos u={clamp((s - T_ABRE) / 1.1)} cor="#7a7c84" n={22} seed={41} />
@@ -477,8 +477,8 @@ const Vitoria: React.FC<{ s: number; ajoelha?: number; baixa?: number; kaiE?: Pa
   </>
 );
 const HKH = cabeca(KH, "kai");
-const B49 = plano(118.45, "naquela-noite", (s) => <Vitoria s={s} />, (s) => vai(s, 118.45, 119.55, [-9, 7, 20], [-7, 6, 17], [0, 3, 2], [0, 3, 2], 60, 56, 0.04, 0.02, 0.02));
-const B50 = plano(119.55, "chefe-ajoelha", (s) => <Vitoria s={s} ajoelha={smooth(120.2, 120.9, s)} />, (s) => vai(s, 119.55, 121.2, [-3.6, 1.1, 3.6], [-3.5, 1.0, 4.0], [-2.5, 0.9, 5.9], [-2.5, 0.75, 5.9], 56, 52, 0, 0, 0.004));
+const B49 = plano(118.45, "naquela-noite", (s) => <Vitoria s={s} />, (s) => vai(s, 118.45, 119.55, [-2, 10, 24], [-1.5, 8.5, 20], [0, 3, 2], [0, 3, 2], 60, 56, 0.04, 0.02, 0.02));
+const B50 = plano(119.55, "chefe-ajoelha", (s) => <Vitoria s={s} ajoelha={smooth(120.2, 120.9, s)} />, (s) => vai(s, 119.55, 121.2, [-5.4, 1.1, 3.8], [-5.2, 1.0, 4.1], [-2.6, 0.85, 5.8], [-2.6, 0.7, 5.8], 54, 50, 0, 0, 0.004));
 const B51 = plano(121.2, "feras-baixam", (s) => <Vitoria s={s} ajoelha={1} baixa={smooth(121.5, 122.3, s)} />, (s) => vai(s, 121.2, 123.4, [0.3, 1.3, 4.6], [0.2, 1.2, 5.0], [0.1, 0.6, 8.2], [0.1, 0.6, 8.4], 72, 68, 0, 0, 0.004));
 const B52 = plano(123.4, "menino-pedra", (s) => <Vitoria s={s} ajoelha={1} baixa={1} kaiE={{ olhos: "normal", boca: "reta" }} />, (s) => vai(s, 123.4, 124.7, add(HKH, [0.4, -0.5, 2.6]), add(HKH, [0.3, -0.4, 2.0]), add(HKH, [0, -0.2, 0]), add(HKH, [0, -0.15, 0]), 50, 46));
 const B53 = plano(124.7, "menino-fenix", (s) => <Vitoria s={s} ajoelha={1} baixa={1} kaiP={{ bracoD: -2.9, bracoDz: 0.2 }} kaiE={{ olhos: "feliz", boca: "aberta", sob: "alta" }} />, (s) => vai(s, 124.7, 126.4, add(KH, [0.6, 0.25, 3.4]), add(KH, [0.5, 0.2, 2.8]), add(KH, [0, 2.5, -1]), add(KH, [0, 3.2, -2]), 76, 72, -0.06, -0.03, 0.01));
@@ -486,7 +486,7 @@ const B53 = plano(124.7, "menino-fenix", (s) => <Vitoria s={s} ajoelha={1} baixa
 const KJ: V3 = [0, -0.41, 3.6];
 const kaiJunta = (s: number, olha = 0) => (
   <>
-    <Ator k="kai" p={KJ} r={0} pose={{ pernaE: -PI / 2, pernaD: -PI / 2, tronco: 0.45 - olha * 0.35, cabecaX: 0.45 - olha * 0.5, bracoD: -1.2 - olha * 0.3, bracoE: -1.0 }} e={{ olhos: olha > 0.5 ? "bolinha" : "normal", boca: olha > 0.5 ? "o" : "reta", sob: olha > 0.5 ? "alta" : "normal" }} s={s} />
+    <Ator k="kai" p={KJ} r={0} pose={{ pernaE: -PI / 2, pernaD: -PI / 2, tronco: 0.25 - olha * 0.2, cabecaX: 0.12 - olha * 0.2, bracoD: -1.2 - olha * 0.3, bracoE: -1.0 }} e={{ olhos: olha > 0.5 ? "bolinha" : "normal", boca: olha > 0.5 ? "o" : "reta", sob: olha > 0.5 ? "alta" : "normal" }} s={s} />
     {[
       [0.4, 0.03, 4.0, 0.3],
       [-0.3, 0.03, 4.2, 2.1],
@@ -499,7 +499,7 @@ const kaiJunta = (s: number, olha = 0) => (
     ))}
   </>
 );
-const B54 = plano(126.4, "junta-casca", (s) => <Vitoria s={s} ajoelha={1} baixa={0.4} kai={kaiJunta(s)} />, (s) => vai(s, 126.4, 129.1, add(KJ, [0.8, 0.95, 2.7]), add(KJ, [0.65, 0.9, 2.35]), add(KJ, [0.05, 0.85, 0.6]), add(KJ, [0.05, 0.8, 0.6]), 54, 50, 0, 0, 0.004));
+const B54 = plano(126.4, "junta-casca", (s) => <Vitoria s={s} ajoelha={1} baixa={0.4} kai={kaiJunta(s)} />, (s) => vai(s, 126.4, 129.1, add(KJ, [0.7, 0.5, 2.3]), add(KJ, [0.6, 0.45, 2.0]), add(KJ, [0, 0.85, 0.4]), add(KJ, [0, 0.82, 0.4]), 54, 50, 0, 0, 0.004));
 const CASCA_P: V3 = add(KJ, [0.12, 1.05, 0.55]);
 const B55 = plano(
   129.1,

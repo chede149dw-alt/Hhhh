@@ -121,7 +121,7 @@ export const OvoPedra: React.FC<{ veios?: number; rachas?: number; escala?: numb
     const rach = [6, 18, 50].map((n) => new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.9, 1.0), alphaMap: tRachas(n), transparent: true, depthWrite: false, toneMapped: false }));
     return { base, rach };
   }, []);
-  mats.base.emissiveIntensity = veios * 2.5;
+  mats.base.emissiveIntensity = veios * 1.5;
   const nR = Math.min(3, Math.floor(rachas));
   return (
     <group scale={escala}>

@@ -66,7 +66,7 @@ export const Sopro: React.FC<{ de: V3; dir: V3; u: number; t: number; comp?: num
     const r = rng(77);
     return Array.from({ length: n }, () => [r(), (r() - 0.5) * 2, (r() - 0.5) * 2, 0.5 + r()] as const);
   }, [n]);
-  const L = Math.hypot(...dir) || 1;
+  const L = Math.hypot(dir[0], dir[1], dir[2]) || 1;
   const d = new THREE.Vector3(dir[0] / L, dir[1] / L, dir[2] / L);
   const lado = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 1, 0)).normalize();
   const cima = new THREE.Vector3().crossVectors(lado, d).normalize();
@@ -80,8 +80,8 @@ export const Sopro: React.FC<{ de: V3; dir: V3; u: number; t: number; comp?: num
         const w = (0.3 + k) * larg * 0.5;
         const p = new THREE.Vector3(...de).addScaledVector(d, dist).addScaledVector(lado, b[1] * w).addScaledVector(cima, b[2] * w * 0.6);
         return (
-          <mesh key={i} position={p} scale={0.15 + k * 0.9}>
-            <icosahedronGeometry args={[1, 0]} />
+          <mesh key={i} position={p} scale={0.06 + k * 0.32}>
+            <icosahedronGeometry args={[1, 1]} />
             <meshBasicMaterial color={new THREE.Color(0.9, 1.6, 2.4)} transparent opacity={0.35 * fade * (1 - k)} depthWrite={false} toneMapped={false} />
           </mesh>
         );
@@ -136,7 +136,7 @@ export const RaiosLuz: React.FC<{ c: V3; u: number; n?: number; comp?: number; c
         <group key={i} rotation={[k.b, k.a, 0]}>
           <mesh position={[0, 0, (comp * k.l * u) / 2]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[k.w * 0.2, k.w * u * 2, comp * k.l * u, 6, 1, true]} />
-            <meshBasicMaterial color={new THREE.Color(cor).multiplyScalar(2.5)} transparent opacity={0.55 * Math.min(1, u * 2)} depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+            <meshBasicMaterial color={new THREE.Color(cor).multiplyScalar(1.6)} transparent opacity={0.3 * Math.min(1, u * 2)} depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
           </mesh>
         </group>
       ))}
