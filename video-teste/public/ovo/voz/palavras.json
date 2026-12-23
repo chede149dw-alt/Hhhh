@@ -1,0 +1,2648 @@
+{
+ "n01": {
+  "text": "Hoje eu ganho a minha fera. Na minha vila, no meio do gelo, quem faz doze anos sobe a montanha e escolhe um ovo. O do Tito chocou na hora: um ursinho de gelo que espirrava neve na cara de todo mundo. O da Lina saiu um lobo de raio. O do Bento... uma morsa. Que sentou em cima dele. E não levantou mais.",
+  "dur": 21.44,
+  "words": [
+   {
+    "text": "Hoje",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "ganho",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.12
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 1.16,
+    "end": 1.28
+   },
+   {
+    "text": "fera.",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.92
+   },
+   {
+    "text": "Na",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "vila,",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.2
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.36
+   },
+   {
+    "text": "meio",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 3.68,
+    "end": 3.76
+   },
+   {
+    "text": "gelo,",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.4
+   },
+   {
+    "text": "quem",
+    "type": "word",
+    "start": 4.44,
+    "end": 4.56
+   },
+   {
+    "text": "faz",
+    "type": "word",
+    "start": 4.64,
+    "end": 4.88
+   },
+   {
+    "text": "doze",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.2
+   },
+   {
+    "text": "anos",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.6
+   },
+   {
+    "text": "sobe",
+    "type": "word",
+    "start": 5.68,
+    "end": 5.92
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 5.96,
+    "end": 6
+   },
+   {
+    "text": "montanha",
+    "type": "word",
+    "start": 6.12,
+    "end": 6.56
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 6.64,
+    "end": 6.72
+   },
+   {
+    "text": "escolhe",
+    "type": "word",
+    "start": 6.8,
+    "end": 7.12
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 7.16,
+    "end": 7.2
+   },
+   {
+    "text": "ovo.",
+    "type": "word",
+    "start": 7.28,
+    "end": 7.8
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 8,
+    "end": 8.08
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 8.16,
+    "end": 8.24
+   },
+   {
+    "text": "Tito",
+    "type": "word",
+    "start": 8.32,
+    "end": 8.72
+   },
+   {
+    "text": "chocou",
+    "type": "word",
+    "start": 8.76,
+    "end": 9.04
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.28
+   },
+   {
+    "text": "hora:",
+    "type": "word",
+    "start": 9.36,
+    "end": 10
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 10.04,
+    "end": 10.08
+   },
+   {
+    "text": "ursinho",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.56
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 10.64,
+    "end": 10.72
+   },
+   {
+    "text": "gelo",
+    "type": "word",
+    "start": 10.8,
+    "end": 11.04
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 11.12,
+    "end": 11.2
+   },
+   {
+    "text": "espirrava",
+    "type": "word",
+    "start": 11.28,
+    "end": 11.76
+   },
+   {
+    "text": "neve",
+    "type": "word",
+    "start": 11.84,
+    "end": 12.08
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 12.16,
+    "end": 12.24
+   },
+   {
+    "text": "cara",
+    "type": "word",
+    "start": 12.32,
+    "end": 12.48
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 12.6,
+    "end": 12.72
+   },
+   {
+    "text": "todo",
+    "type": "word",
+    "start": 12.8,
+    "end": 12.96
+   },
+   {
+    "text": "mundo.",
+    "type": "word",
+    "start": 13.04,
+    "end": 13.84
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 13.88,
+    "end": 13.92
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 14,
+    "end": 14.08
+   },
+   {
+    "text": "Lina",
+    "type": "word",
+    "start": 14.16,
+    "end": 14.48
+   },
+   {
+    "text": "saiu",
+    "type": "word",
+    "start": 14.64,
+    "end": 14.88
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 14.96,
+    "end": 15.04
+   },
+   {
+    "text": "lobo",
+    "type": "word",
+    "start": 15.12,
+    "end": 15.36
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 15.4,
+    "end": 15.44
+   },
+   {
+    "text": "raio.",
+    "type": "word",
+    "start": 15.52,
+    "end": 16.12
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 16.32,
+    "end": 16.4
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 16.44,
+    "end": 16.48
+   },
+   {
+    "text": "Bento...",
+    "type": "word",
+    "start": 16.56,
+    "end": 17.44
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 17.52,
+    "end": 17.6
+   },
+   {
+    "text": "morsa.",
+    "type": "word",
+    "start": 17.68,
+    "end": 18.32
+   },
+   {
+    "text": "Que",
+    "type": "word",
+    "start": 18.48,
+    "end": 18.56
+   },
+   {
+    "text": "sentou",
+    "type": "word",
+    "start": 18.64,
+    "end": 19.04
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 19.08,
+    "end": 19.12
+   },
+   {
+    "text": "cima",
+    "type": "word",
+    "start": 19.16,
+    "end": 19.36
+   },
+   {
+    "text": "dele.",
+    "type": "word",
+    "start": 19.44,
+    "end": 19.76
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 20,
+    "end": 20.08
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 20.24,
+    "end": 20.32
+   },
+   {
+    "text": "levantou",
+    "type": "word",
+    "start": 20.4,
+    "end": 20.8
+   },
+   {
+    "text": "mais.",
+    "type": "word",
+    "start": 20.88,
+    "end": 21.52
+   }
+  ]
+ },
+ "n02": {
+  "text": "Aí chegou a minha vez. Eu peguei o maior ovo da montanha. Esperei. Esperei. Nada. Chacoalhei. Esquentei na fogueira. Cantei pra ele. Até contei piada. Nada.",
+  "dur": 13.28,
+  "words": [
+   {
+    "text": "Aí",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "chegou",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 0.68,
+    "end": 0.8
+   },
+   {
+    "text": "vez.",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.48
+   },
+   {
+    "text": "Eu",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "peguei",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.08
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.16
+   },
+   {
+    "text": "maior",
+    "type": "word",
+    "start": 2.28,
+    "end": 2.72
+   },
+   {
+    "text": "ovo",
+    "type": "word",
+    "start": 2.84,
+    "end": 2.96
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "montanha.",
+    "type": "word",
+    "start": 3.24,
+    "end": 3.88
+   },
+   {
+    "text": "Esperei.",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.96
+   },
+   {
+    "text": "Esperei.",
+    "type": "word",
+    "start": 5.12,
+    "end": 6.12
+   },
+   {
+    "text": "Nada.",
+    "type": "word",
+    "start": 6.4,
+    "end": 7.04
+   },
+   {
+    "text": "Chacoalhei.",
+    "type": "word",
+    "start": 7.28,
+    "end": 8.08
+   },
+   {
+    "text": "Esquentei",
+    "type": "word",
+    "start": 8.24,
+    "end": 8.693
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 8.747,
+    "end": 8.8
+   },
+   {
+    "text": "fogueira.",
+    "type": "word",
+    "start": 8.84,
+    "end": 9.48
+   },
+   {
+    "text": "Cantei",
+    "type": "word",
+    "start": 9.6,
+    "end": 10.08
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.24
+   },
+   {
+    "text": "ele.",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.68
+   },
+   {
+    "text": "Até",
+    "type": "word",
+    "start": 10.8,
+    "end": 11.12
+   },
+   {
+    "text": "contei",
+    "type": "word",
+    "start": 11.28,
+    "end": 11.52
+   },
+   {
+    "text": "piada.",
+    "type": "word",
+    "start": 11.6,
+    "end": 12.36
+   },
+   {
+    "text": "Nada.",
+    "type": "word",
+    "start": 12.64,
+    "end": 13.36
+   }
+  ]
+ },
+ "n03": {
+  "text": "O chefe da vila bateu no ovo e falou:",
+  "dur": 2.64,
+  "words": [
+   {
+    "text": "O",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "chefe",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "vila",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.96
+   },
+   {
+    "text": "bateu",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.36
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "ovo",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "falou:",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.72
+   }
+  ]
+ },
+ "c1": {
+  "text": "Isso aí é uma pedra, garoto.",
+  "dur": 2.16,
+  "words": [
+   {
+    "text": "Isso",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "aí",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "é",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "pedra,",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.4
+   },
+   {
+    "text": "garoto.",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.24
+   }
+  ]
+ },
+ "n04": {
+  "text": "Em uma semana, a vila inteira me chamava de Menino da Pedra. As feras dos outros já voavam, corriam, soltavam raio. E eu carregava uma pedra no colo. Mas eu não larguei. Dormia abraçado nele. Levava pra pescar no gelo. Tinha horas que eu jurava que ele ficava quentinho.",
+  "dur": 18.72,
+  "words": [
+   {
+    "text": "Em",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "semana,",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.12
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.16,
+    "end": 1.2
+   },
+   {
+    "text": "vila",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.52
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 1.72,
+    "end": 2
+   },
+   {
+    "text": "me",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "chamava",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.56
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.72
+   },
+   {
+    "text": "Menino",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.2
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.36
+   },
+   {
+    "text": "Pedra.",
+    "type": "word",
+    "start": 3.44,
+    "end": 4.08
+   },
+   {
+    "text": "As",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.48
+   },
+   {
+    "text": "feras",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.8
+   },
+   {
+    "text": "dos",
+    "type": "word",
+    "start": 4.88,
+    "end": 4.96
+   },
+   {
+    "text": "outros",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.36
+   },
+   {
+    "text": "já",
+    "type": "word",
+    "start": 5.4,
+    "end": 5.52
+   },
+   {
+    "text": "voavam,",
+    "type": "word",
+    "start": 5.6,
+    "end": 6.24
+   },
+   {
+    "text": "corriam,",
+    "type": "word",
+    "start": 6.36,
+    "end": 6.96
+   },
+   {
+    "text": "soltavam",
+    "type": "word",
+    "start": 7,
+    "end": 7.44
+   },
+   {
+    "text": "raio.",
+    "type": "word",
+    "start": 7.52,
+    "end": 8
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 8.4,
+    "end": 8.48
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 8.56,
+    "end": 8.72
+   },
+   {
+    "text": "carregava",
+    "type": "word",
+    "start": 8.96,
+    "end": 9.36
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 9.44,
+    "end": 9.52
+   },
+   {
+    "text": "pedra",
+    "type": "word",
+    "start": 9.68,
+    "end": 9.92
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 10,
+    "end": 10.08
+   },
+   {
+    "text": "colo.",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.72
+   },
+   {
+    "text": "Mas",
+    "type": "word",
+    "start": 10.96,
+    "end": 11.12
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 11.2,
+    "end": 11.28
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 11.36,
+    "end": 11.52
+   },
+   {
+    "text": "larguei.",
+    "type": "word",
+    "start": 11.64,
+    "end": 12.2
+   },
+   {
+    "text": "Dormia",
+    "type": "word",
+    "start": 12.4,
+    "end": 12.72
+   },
+   {
+    "text": "abraçado",
+    "type": "word",
+    "start": 12.88,
+    "end": 13.44
+   },
+   {
+    "text": "nele.",
+    "type": "word",
+    "start": 13.52,
+    "end": 13.84
+   },
+   {
+    "text": "Levava",
+    "type": "word",
+    "start": 14.08,
+    "end": 14.4
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 14.48,
+    "end": 14.56
+   },
+   {
+    "text": "pescar",
+    "type": "word",
+    "start": 14.6,
+    "end": 14.88
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 14.96,
+    "end": 15.04
+   },
+   {
+    "text": "gelo.",
+    "type": "word",
+    "start": 15.12,
+    "end": 15.6
+   },
+   {
+    "text": "Tinha",
+    "type": "word",
+    "start": 15.92,
+    "end": 16.08
+   },
+   {
+    "text": "horas",
+    "type": "word",
+    "start": 16.16,
+    "end": 16.48
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 16.52,
+    "end": 16.56
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 16.6,
+    "end": 16.64
+   },
+   {
+    "text": "jurava",
+    "type": "word",
+    "start": 16.72,
+    "end": 17.2
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 17.28,
+    "end": 17.36
+   },
+   {
+    "text": "ele",
+    "type": "word",
+    "start": 17.4,
+    "end": 17.44
+   },
+   {
+    "text": "ficava",
+    "type": "word",
+    "start": 17.52,
+    "end": 17.76
+   },
+   {
+    "text": "quentinho.",
+    "type": "word",
+    "start": 17.92,
+    "end": 18.8
+   }
+  ]
+ },
+ "n05": {
+  "text": "Até a noite em que a aurora ficou vermelha. O lago congelado rachou de ponta a ponta. E lá de baixo saiu o Devorador de Inverno. Um gigante de ossos de gelo, com fogo azul nos olhos. Ele soprou uma vez... e a vila inteira congelou. O ursinho do Tito congelou. O lobo da Lina congelou. A morsa do Bento... fugiu.",
+  "dur": 23.12,
+  "words": [
+   {
+    "text": "Até",
+    "type": "word",
+    "start": 0,
+    "end": 0.28
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.36
+   },
+   {
+    "text": "noite",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.8
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 0.88,
+    "end": 0.96
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 1,
+    "end": 1.04
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.12
+   },
+   {
+    "text": "aurora",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.52
+   },
+   {
+    "text": "ficou",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "vermelha.",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.64
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "lago",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.28
+   },
+   {
+    "text": "congelado",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.92
+   },
+   {
+    "text": "rachou",
+    "type": "word",
+    "start": 3.96,
+    "end": 4.48
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.64
+   },
+   {
+    "text": "ponta",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.04
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 5.093,
+    "end": 5.147
+   },
+   {
+    "text": "ponta.",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.6
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 6,
+    "end": 6.08
+   },
+   {
+    "text": "lá",
+    "type": "word",
+    "start": 6.16,
+    "end": 6.24
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 6.28,
+    "end": 6.32
+   },
+   {
+    "text": "baixo",
+    "type": "word",
+    "start": 6.4,
+    "end": 6.8
+   },
+   {
+    "text": "saiu",
+    "type": "word",
+    "start": 6.96,
+    "end": 7.28
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 7.32,
+    "end": 7.36
+   },
+   {
+    "text": "Devorador",
+    "type": "word",
+    "start": 7.48,
+    "end": 8.08
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 8.16,
+    "end": 8.2
+   },
+   {
+    "text": "Inverno.",
+    "type": "word",
+    "start": 8.24,
+    "end": 8.88
+   },
+   {
+    "text": "Um",
+    "type": "word",
+    "start": 9.2,
+    "end": 9.28
+   },
+   {
+    "text": "gigante",
+    "type": "word",
+    "start": 9.36,
+    "end": 9.92
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 10,
+    "end": 10.08
+   },
+   {
+    "text": "ossos",
+    "type": "word",
+    "start": 10.2,
+    "end": 10.4
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 10.48,
+    "end": 10.56
+   },
+   {
+    "text": "gelo,",
+    "type": "word",
+    "start": 10.72,
+    "end": 11.12
+   },
+   {
+    "text": "com",
+    "type": "word",
+    "start": 11.16,
+    "end": 11.2
+   },
+   {
+    "text": "fogo",
+    "type": "word",
+    "start": 11.44,
+    "end": 11.68
+   },
+   {
+    "text": "azul",
+    "type": "word",
+    "start": 11.76,
+    "end": 12
+   },
+   {
+    "text": "nos",
+    "type": "word",
+    "start": 12.08,
+    "end": 12.24
+   },
+   {
+    "text": "olhos.",
+    "type": "word",
+    "start": 12.32,
+    "end": 12.96
+   },
+   {
+    "text": "Ele",
+    "type": "word",
+    "start": 13.2,
+    "end": 13.36
+   },
+   {
+    "text": "soprou",
+    "type": "word",
+    "start": 13.4,
+    "end": 13.68
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 13.76,
+    "end": 13.92
+   },
+   {
+    "text": "vez...",
+    "type": "word",
+    "start": 14,
+    "end": 14.8
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 14.84,
+    "end": 14.88
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 14.92,
+    "end": 14.96
+   },
+   {
+    "text": "vila",
+    "type": "word",
+    "start": 15.04,
+    "end": 15.28
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 15.48,
+    "end": 15.84
+   },
+   {
+    "text": "congelou.",
+    "type": "word",
+    "start": 15.92,
+    "end": 16.48
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 16.96,
+    "end": 17.04
+   },
+   {
+    "text": "ursinho",
+    "type": "word",
+    "start": 17.16,
+    "end": 17.44
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 17.48,
+    "end": 17.52
+   },
+   {
+    "text": "Tito",
+    "type": "word",
+    "start": 17.68,
+    "end": 18
+   },
+   {
+    "text": "congelou.",
+    "type": "word",
+    "start": 18.08,
+    "end": 18.64
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 18.96,
+    "end": 19.04
+   },
+   {
+    "text": "lobo",
+    "type": "word",
+    "start": 19.12,
+    "end": 19.36
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 19.44,
+    "end": 19.52
+   },
+   {
+    "text": "Lina",
+    "type": "word",
+    "start": 19.6,
+    "end": 19.92
+   },
+   {
+    "text": "congelou.",
+    "type": "word",
+    "start": 20,
+    "end": 20.64
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 21.04,
+    "end": 21.12
+   },
+   {
+    "text": "morsa",
+    "type": "word",
+    "start": 21.2,
+    "end": 21.52
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 21.56,
+    "end": 21.6
+   },
+   {
+    "text": "Bento...",
+    "type": "word",
+    "start": 21.68,
+    "end": 22.48
+   },
+   {
+    "text": "fugiu.",
+    "type": "word",
+    "start": 22.52,
+    "end": 23.2
+   }
+  ]
+ },
+ "n06": {
+  "text": "Só sobrou eu. E a minha pedra. Ele olhou pra mim e riu. Eu não tinha fera, não tinha arma, não tinha nada. Então eu fiz a única coisa que eu podia. Joguei o ovo na cara dele.",
+  "dur": 12.16,
+  "words": [
+   {
+    "text": "Só",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "sobrou",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.56
+   },
+   {
+    "text": "eu.",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.96
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.4,
+    "end": 1.44
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 1.48,
+    "end": 1.6
+   },
+   {
+    "text": "pedra.",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.24
+   },
+   {
+    "text": "Ele",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.8
+   },
+   {
+    "text": "olhou",
+    "type": "word",
+    "start": 2.84,
+    "end": 3.04
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.2
+   },
+   {
+    "text": "mim",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.52
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.68
+   },
+   {
+    "text": "riu.",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.08
+   },
+   {
+    "text": "Eu",
+    "type": "word",
+    "start": 4.48,
+    "end": 4.56
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 4.587,
+    "end": 4.64
+   },
+   {
+    "text": "tinha",
+    "type": "word",
+    "start": 4.72,
+    "end": 4.88
+   },
+   {
+    "text": "fera,",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.6
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 5.653,
+    "end": 5.76
+   },
+   {
+    "text": "tinha",
+    "type": "word",
+    "start": 5.84,
+    "end": 6
+   },
+   {
+    "text": "arma,",
+    "type": "word",
+    "start": 6.08,
+    "end": 6.64
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 6.68,
+    "end": 6.8
+   },
+   {
+    "text": "tinha",
+    "type": "word",
+    "start": 6.88,
+    "end": 7.04
+   },
+   {
+    "text": "nada.",
+    "type": "word",
+    "start": 7.2,
+    "end": 7.6
+   },
+   {
+    "text": "Então",
+    "type": "word",
+    "start": 8,
+    "end": 8.24
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 8.28,
+    "end": 8.32
+   },
+   {
+    "text": "fiz",
+    "type": "word",
+    "start": 8.4,
+    "end": 8.48
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 8.56,
+    "end": 8.64
+   },
+   {
+    "text": "única",
+    "type": "word",
+    "start": 8.72,
+    "end": 9.04
+   },
+   {
+    "text": "coisa",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.28
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 9.36,
+    "end": 9.4
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 9.44,
+    "end": 9.52
+   },
+   {
+    "text": "podia.",
+    "type": "word",
+    "start": 9.6,
+    "end": 10.12
+   },
+   {
+    "text": "Joguei",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.72
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 10.76,
+    "end": 10.8
+   },
+   {
+    "text": "ovo",
+    "type": "word",
+    "start": 10.88,
+    "end": 11.12
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 11.24,
+    "end": 11.36
+   },
+   {
+    "text": "cara",
+    "type": "word",
+    "start": 11.4,
+    "end": 11.6
+   },
+   {
+    "text": "dele.",
+    "type": "word",
+    "start": 11.68,
+    "end": 12.24
+   }
+  ]
+ },
+ "n07": {
+  "text": "O ovo não quebrou. Ele parou no ar. E começou a brilhar. Uma rachadura. Duas. Mil. E de dentro saiu... um passarinho. Do tamanho de uma galinha. Com cara de sono. O Devorador gargalhou tão alto que a montanha tremeu.",
+  "dur": 16.64,
+  "words": [
+   {
+    "text": "O",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "ovo",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "quebrou.",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.4
+   },
+   {
+    "text": "Ele",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "parou",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.08
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.24
+   },
+   {
+    "text": "ar.",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.76
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.04
+   },
+   {
+    "text": "começou",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.44
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 3.48,
+    "end": 3.52
+   },
+   {
+    "text": "brilhar.",
+    "type": "word",
+    "start": 3.6,
+    "end": 4.32
+   },
+   {
+    "text": "Uma",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.8
+   },
+   {
+    "text": "rachadura.",
+    "type": "word",
+    "start": 4.84,
+    "end": 5.64
+   },
+   {
+    "text": "Duas.",
+    "type": "word",
+    "start": 5.84,
+    "end": 6.52
+   },
+   {
+    "text": "Mil.",
+    "type": "word",
+    "start": 6.72,
+    "end": 7.12
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 7.52,
+    "end": 7.56
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 7.6,
+    "end": 7.68
+   },
+   {
+    "text": "dentro",
+    "type": "word",
+    "start": 7.76,
+    "end": 8.08
+   },
+   {
+    "text": "saiu...",
+    "type": "word",
+    "start": 8.12,
+    "end": 8.96
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 9,
+    "end": 9.04
+   },
+   {
+    "text": "passarinho.",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.76
+   },
+   {
+    "text": "Do",
+    "type": "word",
+    "start": 10.08,
+    "end": 10.16
+   },
+   {
+    "text": "tamanho",
+    "type": "word",
+    "start": 10.24,
+    "end": 10.64
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 10.68,
+    "end": 10.72
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 10.8,
+    "end": 10.88
+   },
+   {
+    "text": "galinha.",
+    "type": "word",
+    "start": 11,
+    "end": 11.44
+   },
+   {
+    "text": "Com",
+    "type": "word",
+    "start": 11.68,
+    "end": 11.76
+   },
+   {
+    "text": "cara",
+    "type": "word",
+    "start": 11.92,
+    "end": 12.08
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 12.16,
+    "end": 12.32
+   },
+   {
+    "text": "sono.",
+    "type": "word",
+    "start": 12.4,
+    "end": 12.8
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 13.2,
+    "end": 13.28
+   },
+   {
+    "text": "Devorador",
+    "type": "word",
+    "start": 13.36,
+    "end": 13.84
+   },
+   {
+    "text": "gargalhou",
+    "type": "word",
+    "start": 13.92,
+    "end": 14.4
+   },
+   {
+    "text": "tão",
+    "type": "word",
+    "start": 14.56,
+    "end": 14.72
+   },
+   {
+    "text": "alto",
+    "type": "word",
+    "start": 14.88,
+    "end": 15.12
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 15.2,
+    "end": 15.28
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 15.307,
+    "end": 15.333
+   },
+   {
+    "text": "montanha",
+    "type": "word",
+    "start": 15.36,
+    "end": 15.92
+   },
+   {
+    "text": "tremeu.",
+    "type": "word",
+    "start": 16,
+    "end": 16.72
+   }
+  ]
+ },
+ "n08": {
+  "text": "Aí o passarinho abriu o bico... e engoliu a aurora. Inteira. O céu ficou escuro. E ele começou a crescer. Do tamanho de uma casa. Do tamanho da montanha. Uma fênix de gelo, com as asas feitas de luz. Ela bateu as asas uma vez só. O Devorador virou neve. E a vila inteira descongelou de uma vez.",
+  "dur": 22.48,
+  "words": [
+   {
+    "text": "Aí",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.32
+   },
+   {
+    "text": "passarinho",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.88
+   },
+   {
+    "text": "abriu",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.2
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 1.24,
+    "end": 1.28
+   },
+   {
+    "text": "bico...",
+    "type": "word",
+    "start": 1.32,
+    "end": 2.16
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.24
+   },
+   {
+    "text": "engoliu",
+    "type": "word",
+    "start": 2.36,
+    "end": 2.8
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.84,
+    "end": 2.88
+   },
+   {
+    "text": "aurora.",
+    "type": "word",
+    "start": 3,
+    "end": 3.44
+   },
+   {
+    "text": "Inteira.",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.56
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.04
+   },
+   {
+    "text": "céu",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.44
+   },
+   {
+    "text": "ficou",
+    "type": "word",
+    "start": 5.52,
+    "end": 5.76
+   },
+   {
+    "text": "escuro.",
+    "type": "word",
+    "start": 5.92,
+    "end": 6.4
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 6.88,
+    "end": 6.96
+   },
+   {
+    "text": "ele",
+    "type": "word",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "começou",
+    "type": "word",
+    "start": 7.2,
+    "end": 7.52
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 7.56,
+    "end": 7.6
+   },
+   {
+    "text": "crescer.",
+    "type": "word",
+    "start": 7.64,
+    "end": 8.32
+   },
+   {
+    "text": "Do",
+    "type": "word",
+    "start": 8.48,
+    "end": 8.56
+   },
+   {
+    "text": "tamanho",
+    "type": "word",
+    "start": 8.64,
+    "end": 8.96
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 9,
+    "end": 9.04
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.2
+   },
+   {
+    "text": "casa.",
+    "type": "word",
+    "start": 9.36,
+    "end": 9.88
+   },
+   {
+    "text": "Do",
+    "type": "word",
+    "start": 10,
+    "end": 10.08
+   },
+   {
+    "text": "tamanho",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.56
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 10.64,
+    "end": 10.72
+   },
+   {
+    "text": "montanha.",
+    "type": "word",
+    "start": 10.88,
+    "end": 11.52
+   },
+   {
+    "text": "Uma",
+    "type": "word",
+    "start": 11.84,
+    "end": 12.08
+   },
+   {
+    "text": "fênix",
+    "type": "word",
+    "start": 12.24,
+    "end": 12.64
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 12.68,
+    "end": 12.72
+   },
+   {
+    "text": "gelo,",
+    "type": "word",
+    "start": 12.88,
+    "end": 13.36
+   },
+   {
+    "text": "com",
+    "type": "word",
+    "start": 13.44,
+    "end": 13.52
+   },
+   {
+    "text": "as",
+    "type": "word",
+    "start": 13.6,
+    "end": 13.68
+   },
+   {
+    "text": "asas",
+    "type": "word",
+    "start": 13.76,
+    "end": 14.08
+   },
+   {
+    "text": "feitas",
+    "type": "word",
+    "start": 14.12,
+    "end": 14.4
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 14.48,
+    "end": 14.56
+   },
+   {
+    "text": "luz.",
+    "type": "word",
+    "start": 14.64,
+    "end": 15.28
+   },
+   {
+    "text": "Ela",
+    "type": "word",
+    "start": 15.52,
+    "end": 15.68
+   },
+   {
+    "text": "bateu",
+    "type": "word",
+    "start": 15.8,
+    "end": 15.96
+   },
+   {
+    "text": "as",
+    "type": "word",
+    "start": 16,
+    "end": 16.16
+   },
+   {
+    "text": "asas",
+    "type": "word",
+    "start": 16.24,
+    "end": 16.56
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 16.64,
+    "end": 16.8
+   },
+   {
+    "text": "vez",
+    "type": "word",
+    "start": 16.88,
+    "end": 17.04
+   },
+   {
+    "text": "só.",
+    "type": "word",
+    "start": 17.12,
+    "end": 17.44
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 17.76,
+    "end": 17.84
+   },
+   {
+    "text": "Devorador",
+    "type": "word",
+    "start": 17.92,
+    "end": 18.48
+   },
+   {
+    "text": "virou",
+    "type": "word",
+    "start": 18.56,
+    "end": 18.8
+   },
+   {
+    "text": "neve.",
+    "type": "word",
+    "start": 18.96,
+    "end": 19.44
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 19.68,
+    "end": 19.72
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 19.76,
+    "end": 19.8
+   },
+   {
+    "text": "vila",
+    "type": "word",
+    "start": 19.84,
+    "end": 20.16
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 20.24,
+    "end": 20.8
+   },
+   {
+    "text": "descongelou",
+    "type": "word",
+    "start": 20.92,
+    "end": 21.52
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 21.56,
+    "end": 21.6
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 21.68,
+    "end": 21.76
+   },
+   {
+    "text": "vez.",
+    "type": "word",
+    "start": 21.84,
+    "end": 22.56
+   }
+  ]
+ },
+ "n09": {
+  "text": "Naquela noite, o chefe da vila se ajoelhou. As feras todas baixaram a cabeça. E o Menino da Pedra virou o Menino da Fênix. Só que, quando eu juntei os pedaços da casca, eu vi um desenho do lado de dentro. Um mapa. Com outro ovo. Bem embaixo da vila. E ele já estava rachando.",
+  "dur": 20,
+  "words": [
+   {
+    "text": "Naquela",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "noite,",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.04
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.12
+   },
+   {
+    "text": "chefe",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.52
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.68
+   },
+   {
+    "text": "vila",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "se",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.08
+   },
+   {
+    "text": "ajoelhou.",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.72
+   },
+   {
+    "text": "As",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.36
+   },
+   {
+    "text": "feras",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.76
+   },
+   {
+    "text": "todas",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.32
+   },
+   {
+    "text": "baixaram",
+    "type": "word",
+    "start": 4.36,
+    "end": 4.72
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 4.8,
+    "end": 4.84
+   },
+   {
+    "text": "cabeça.",
+    "type": "word",
+    "start": 4.88,
+    "end": 5.6
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 5.84,
+    "end": 5.92
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 5.947,
+    "end": 5.973
+   },
+   {
+    "text": "Menino",
+    "type": "word",
+    "start": 6,
+    "end": 6.32
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 6.36,
+    "end": 6.4
+   },
+   {
+    "text": "Pedra",
+    "type": "word",
+    "start": 6.56,
+    "end": 6.88
+   },
+   {
+    "text": "virou",
+    "type": "word",
+    "start": 7.12,
+    "end": 7.36
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 7.4,
+    "end": 7.44
+   },
+   {
+    "text": "Menino",
+    "type": "word",
+    "start": 7.56,
+    "end": 7.84
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 7.92,
+    "end": 8
+   },
+   {
+    "text": "Fênix.",
+    "type": "word",
+    "start": 8.16,
+    "end": 9
+   },
+   {
+    "text": "Só",
+    "type": "word",
+    "start": 9.28,
+    "end": 9.44
+   },
+   {
+    "text": "que,",
+    "type": "word",
+    "start": 9.52,
+    "end": 9.76
+   },
+   {
+    "text": "quando",
+    "type": "word",
+    "start": 10,
+    "end": 10.16
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 10.2,
+    "end": 10.24
+   },
+   {
+    "text": "juntei",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.64
+   },
+   {
+    "text": "os",
+    "type": "word",
+    "start": 10.68,
+    "end": 10.72
+   },
+   {
+    "text": "pedaços",
+    "type": "word",
+    "start": 10.8,
+    "end": 11.2
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 11.24,
+    "end": 11.28
+   },
+   {
+    "text": "casca,",
+    "type": "word",
+    "start": 11.44,
+    "end": 12.08
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 12.16,
+    "end": 12.24
+   },
+   {
+    "text": "vi",
+    "type": "word",
+    "start": 12.32,
+    "end": 12.4
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 12.44,
+    "end": 12.48
+   },
+   {
+    "text": "desenho",
+    "type": "word",
+    "start": 12.64,
+    "end": 13.04
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 13.08,
+    "end": 13.12
+   },
+   {
+    "text": "lado",
+    "type": "word",
+    "start": 13.2,
+    "end": 13.36
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 13.44,
+    "end": 13.52
+   },
+   {
+    "text": "dentro.",
+    "type": "word",
+    "start": 13.6,
+    "end": 14
+   },
+   {
+    "text": "Um",
+    "type": "word",
+    "start": 14.32,
+    "end": 14.4
+   },
+   {
+    "text": "mapa.",
+    "type": "word",
+    "start": 14.56,
+    "end": 15.16
+   },
+   {
+    "text": "Com",
+    "type": "word",
+    "start": 15.36,
+    "end": 15.52
+   },
+   {
+    "text": "outro",
+    "type": "word",
+    "start": 15.6,
+    "end": 15.92
+   },
+   {
+    "text": "ovo.",
+    "type": "word",
+    "start": 16,
+    "end": 16.52
+   },
+   {
+    "text": "Bem",
+    "type": "word",
+    "start": 16.72,
+    "end": 16.88
+   },
+   {
+    "text": "embaixo",
+    "type": "word",
+    "start": 16.96,
+    "end": 17.36
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 17.44,
+    "end": 17.52
+   },
+   {
+    "text": "vila.",
+    "type": "word",
+    "start": 17.6,
+    "end": 18
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 18.32,
+    "end": 18.4
+   },
+   {
+    "text": "ele",
+    "type": "word",
+    "start": 18.48,
+    "end": 18.56
+   },
+   {
+    "text": "já",
+    "type": "word",
+    "start": 18.64,
+    "end": 18.72
+   },
+   {
+    "text": "estava",
+    "type": "word",
+    "start": 18.84,
+    "end": 19.12
+   },
+   {
+    "text": "rachando.",
+    "type": "word",
+    "start": 19.16,
+    "end": 20.08
+   }
+  ]
+ },
+ "n10": {
+  "text": "E você? Se pudesse chocar um ovo de fera, o que ia querer que saísse dele? Segue e comenta!",
+  "dur": 6.08,
+  "words": [
+   {
+    "text": "E",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "você?",
+    "type": "word",
+    "start": 0.12,
+    "end": 0.64
+   },
+   {
+    "text": "Se",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "pudesse",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.28
+   },
+   {
+    "text": "chocar",
+    "type": "word",
+    "start": 1.32,
+    "end": 1.6
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "ovo",
+    "type": "word",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.24
+   },
+   {
+    "text": "fera,",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.8
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "ia",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "querer",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.6
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 3.64,
+    "end": 3.68
+   },
+   {
+    "text": "saísse",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.08
+   },
+   {
+    "text": "dele?",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.8
+   },
+   {
+    "text": "Segue",
+    "type": "word",
+    "start": 4.88,
+    "end": 5.2
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.36
+   },
+   {
+    "text": "comenta!",
+    "type": "word",
+    "start": 5.44,
+    "end": 6.16
+   }
+  ]
+ },
+ "g1": {
+  "text": "[evil laugh] Hahahahaha! Hahahaha!",
+  "dur": 4.64,
+  "words": [
+   {
+    "text": "[evil",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "laugh]",
+    "type": "word",
+    "start": 0.32,
+    "end": 1.2
+   },
+   {
+    "text": "Hahahahaha!",
+    "type": "word",
+    "start": 1.52,
+    "end": 3.2
+   },
+   {
+    "text": "Hahahaha!",
+    "type": "word",
+    "start": 3.24,
+    "end": 4.64
+   }
+  ]
+ }
+}
