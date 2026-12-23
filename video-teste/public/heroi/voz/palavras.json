@@ -1,0 +1,2744 @@
+{
+ "n01": {
+  "text": "Toda vez que eu prendo a respiração, o mundo para. O problema é que eu só aguento sete segundos.",
+  "dur": 6.64,
+  "words": [
+   {
+    "text": "Toda",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "vez",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.48
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 0.52,
+    "end": 0.56
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.72
+   },
+   {
+    "text": "prendo",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.067
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.093,
+    "end": 1.12
+   },
+   {
+    "text": "respiração,",
+    "type": "word",
+    "start": 1.24,
+    "end": 2.24
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 2.28,
+    "end": 2.32
+   },
+   {
+    "text": "mundo",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.72
+   },
+   {
+    "text": "para.",
+    "type": "word",
+    "start": 2.92,
+    "end": 3.4
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 3.68,
+    "end": 3.76
+   },
+   {
+    "text": "problema",
+    "type": "word",
+    "start": 3.88,
+    "end": 4.4
+   },
+   {
+    "text": "é",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.64
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 4.68,
+    "end": 4.72
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 4.76,
+    "end": 4.8
+   },
+   {
+    "text": "só",
+    "type": "word",
+    "start": 4.84,
+    "end": 4.92
+   },
+   {
+    "text": "aguento",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.36
+   },
+   {
+    "text": "sete",
+    "type": "word",
+    "start": 5.44,
+    "end": 5.72
+   },
+   {
+    "text": "segundos.",
+    "type": "word",
+    "start": 5.76,
+    "end": 6.72
+   }
+  ]
+ },
+ "n02": {
+  "text": "Tudo começou numa tempestade. Eu tava entregando pizza quando um raio caiu bem no meu capacete. Levei um susto, prendi o ar... e a chuva parou no meio do caminho. Soltei o ar, e a chuva inteira caiu de uma vez na minha cara.",
+  "dur": 14.8,
+  "words": [
+   {
+    "text": "Tudo",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "começou",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.72
+   },
+   {
+    "text": "numa",
+    "type": "word",
+    "start": 0.8,
+    "end": 1
+   },
+   {
+    "text": "tempestade.",
+    "type": "word",
+    "start": 1.04,
+    "end": 2.04
+   },
+   {
+    "text": "Eu",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "tava",
+    "type": "word",
+    "start": 2.36,
+    "end": 2.48
+   },
+   {
+    "text": "entregando",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.88
+   },
+   {
+    "text": "pizza",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.44
+   },
+   {
+    "text": "quando",
+    "type": "word",
+    "start": 3.48,
+    "end": 3.68
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.84
+   },
+   {
+    "text": "raio",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.24
+   },
+   {
+    "text": "caiu",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.64
+   },
+   {
+    "text": "bem",
+    "type": "word",
+    "start": 4.72,
+    "end": 4.88
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 4.92,
+    "end": 4.96
+   },
+   {
+    "text": "meu",
+    "type": "word",
+    "start": 5,
+    "end": 5.12
+   },
+   {
+    "text": "capacete.",
+    "type": "word",
+    "start": 5.2,
+    "end": 6
+   },
+   {
+    "text": "Levei",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.48
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 6.56,
+    "end": 6.64
+   },
+   {
+    "text": "susto,",
+    "type": "word",
+    "start": 6.72,
+    "end": 7.28
+   },
+   {
+    "text": "prendi",
+    "type": "word",
+    "start": 7.4,
+    "end": 7.6
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 7.64,
+    "end": 7.68
+   },
+   {
+    "text": "ar...",
+    "type": "word",
+    "start": 7.76,
+    "end": 8.56
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 8.6,
+    "end": 8.64
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 8.68,
+    "end": 8.72
+   },
+   {
+    "text": "chuva",
+    "type": "word",
+    "start": 8.8,
+    "end": 9.04
+   },
+   {
+    "text": "parou",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.28
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 9.4,
+    "end": 9.52
+   },
+   {
+    "text": "meio",
+    "type": "word",
+    "start": 9.6,
+    "end": 9.76
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 9.8,
+    "end": 9.84
+   },
+   {
+    "text": "caminho.",
+    "type": "word",
+    "start": 9.92,
+    "end": 10.56
+   },
+   {
+    "text": "Soltei",
+    "type": "word",
+    "start": 10.8,
+    "end": 11.16
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 11.2,
+    "end": 11.28
+   },
+   {
+    "text": "ar,",
+    "type": "word",
+    "start": 11.4,
+    "end": 11.6
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 11.92,
+    "end": 11.96
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 12,
+    "end": 12.04
+   },
+   {
+    "text": "chuva",
+    "type": "word",
+    "start": 12.08,
+    "end": 12.32
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 12.4,
+    "end": 13.04
+   },
+   {
+    "text": "caiu",
+    "type": "word",
+    "start": 13.12,
+    "end": 13.28
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 13.32,
+    "end": 13.36
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 13.44,
+    "end": 13.6
+   },
+   {
+    "text": "vez",
+    "type": "word",
+    "start": 13.76,
+    "end": 13.92
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 13.96,
+    "end": 14
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 14.08,
+    "end": 14.24
+   },
+   {
+    "text": "cara.",
+    "type": "word",
+    "start": 14.28,
+    "end": 14.88
+   }
+  ]
+ },
+ "n03": {
+  "text": "Fiz todo tipo de teste. Prendia o ar, mudava as coisas de lugar e soltava. Virei herói de coisa pequena. Um vaso caindo da janela. Um gato no meio da rua. O sorvete da minha irmã. Até fiz uma máscara com a caixa da pizza.",
+  "dur": 14.8,
+  "words": [
+   {
+    "text": "Fiz",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "todo",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "tipo",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.2
+   },
+   {
+    "text": "teste.",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.84
+   },
+   {
+    "text": "Prendia",
+    "type": "word",
+    "start": 2,
+    "end": 2.4
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 2.44,
+    "end": 2.48
+   },
+   {
+    "text": "ar,",
+    "type": "word",
+    "start": 2.56,
+    "end": 3.04
+   },
+   {
+    "text": "mudava",
+    "type": "word",
+    "start": 3.08,
+    "end": 3.36
+   },
+   {
+    "text": "as",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.52
+   },
+   {
+    "text": "coisas",
+    "type": "word",
+    "start": 3.56,
+    "end": 3.76
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 3.84,
+    "end": 3.92
+   },
+   {
+    "text": "lugar",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.4
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 4.44,
+    "end": 4.48
+   },
+   {
+    "text": "soltava.",
+    "type": "word",
+    "start": 4.52,
+    "end": 5.32
+   },
+   {
+    "text": "Virei",
+    "type": "word",
+    "start": 5.52,
+    "end": 5.76
+   },
+   {
+    "text": "herói",
+    "type": "word",
+    "start": 5.88,
+    "end": 6.16
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.32
+   },
+   {
+    "text": "coisa",
+    "type": "word",
+    "start": 6.36,
+    "end": 6.56
+   },
+   {
+    "text": "pequena.",
+    "type": "word",
+    "start": 6.64,
+    "end": 7.2
+   },
+   {
+    "text": "Um",
+    "type": "word",
+    "start": 7.52,
+    "end": 7.6
+   },
+   {
+    "text": "vaso",
+    "type": "word",
+    "start": 7.68,
+    "end": 8
+   },
+   {
+    "text": "caindo",
+    "type": "word",
+    "start": 8.04,
+    "end": 8.32
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 8.36,
+    "end": 8.4
+   },
+   {
+    "text": "janela.",
+    "type": "word",
+    "start": 8.48,
+    "end": 9.12
+   },
+   {
+    "text": "Um",
+    "type": "word",
+    "start": 9.16,
+    "end": 9.2
+   },
+   {
+    "text": "gato",
+    "type": "word",
+    "start": 9.36,
+    "end": 9.68
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 9.76,
+    "end": 9.84
+   },
+   {
+    "text": "meio",
+    "type": "word",
+    "start": 9.88,
+    "end": 10.08
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 10.12,
+    "end": 10.16
+   },
+   {
+    "text": "rua.",
+    "type": "word",
+    "start": 10.24,
+    "end": 10.68
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 10.8,
+    "end": 10.88
+   },
+   {
+    "text": "sorvete",
+    "type": "word",
+    "start": 10.92,
+    "end": 11.36
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 11.4,
+    "end": 11.44
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 11.52,
+    "end": 11.6
+   },
+   {
+    "text": "irmã.",
+    "type": "word",
+    "start": 11.72,
+    "end": 12.24
+   },
+   {
+    "text": "Até",
+    "type": "word",
+    "start": 12.36,
+    "end": 12.56
+   },
+   {
+    "text": "fiz",
+    "type": "word",
+    "start": 12.64,
+    "end": 12.8
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 12.88,
+    "end": 13.04
+   },
+   {
+    "text": "máscara",
+    "type": "word",
+    "start": 13.12,
+    "end": 13.52
+   },
+   {
+    "text": "com",
+    "type": "word",
+    "start": 13.56,
+    "end": 13.6
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 13.64,
+    "end": 13.68
+   },
+   {
+    "text": "caixa",
+    "type": "word",
+    "start": 13.76,
+    "end": 14
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 14.04,
+    "end": 14.08
+   },
+   {
+    "text": "pizza.",
+    "type": "word",
+    "start": 14.24,
+    "end": 14.88
+   }
+  ]
+ },
+ "n04": {
+  "text": "A Bia desenhava super-heróis o dia inteiro. Eu nunca contei nada pra ela. Até o dia em que a Ventania chegou. Ela soprava carro como se fosse papel. E queria o caminhão-forte do banco.",
+  "dur": 12.16,
+  "words": [
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "Bia",
+    "type": "word",
+    "start": 0.2,
+    "end": 0.4
+   },
+   {
+    "text": "desenhava",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.96
+   },
+   {
+    "text": "super-heróis",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.68
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 1.72,
+    "end": 1.76
+   },
+   {
+    "text": "dia",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "inteiro.",
+    "type": "word",
+    "start": 2.28,
+    "end": 2.88
+   },
+   {
+    "text": "Eu",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.28
+   },
+   {
+    "text": "nunca",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.68
+   },
+   {
+    "text": "contei",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.08
+   },
+   {
+    "text": "nada",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.4
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 4.48,
+    "end": 4.64
+   },
+   {
+    "text": "ela.",
+    "type": "word",
+    "start": 4.76,
+    "end": 5.36
+   },
+   {
+    "text": "Até",
+    "type": "word",
+    "start": 5.48,
+    "end": 5.64
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 5.68,
+    "end": 5.76
+   },
+   {
+    "text": "dia",
+    "type": "word",
+    "start": 5.88,
+    "end": 6
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 6.04,
+    "end": 6.08
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 6.12,
+    "end": 6.16
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 6.2,
+    "end": 6.24
+   },
+   {
+    "text": "Ventania",
+    "type": "word",
+    "start": 6.36,
+    "end": 6.8
+   },
+   {
+    "text": "chegou.",
+    "type": "word",
+    "start": 6.84,
+    "end": 7.6
+   },
+   {
+    "text": "Ela",
+    "type": "word",
+    "start": 7.64,
+    "end": 7.84
+   },
+   {
+    "text": "soprava",
+    "type": "word",
+    "start": 7.92,
+    "end": 8.32
+   },
+   {
+    "text": "carro",
+    "type": "word",
+    "start": 8.44,
+    "end": 8.64
+   },
+   {
+    "text": "como",
+    "type": "word",
+    "start": 8.72,
+    "end": 8.88
+   },
+   {
+    "text": "se",
+    "type": "word",
+    "start": 8.96,
+    "end": 9.04
+   },
+   {
+    "text": "fosse",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.28
+   },
+   {
+    "text": "papel.",
+    "type": "word",
+    "start": 9.36,
+    "end": 10.24
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 10.28,
+    "end": 10.32
+   },
+   {
+    "text": "queria",
+    "type": "word",
+    "start": 10.4,
+    "end": 10.56
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 10.6,
+    "end": 10.64
+   },
+   {
+    "text": "caminhão-forte",
+    "type": "word",
+    "start": 10.72,
+    "end": 11.44
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 11.48,
+    "end": 11.52
+   },
+   {
+    "text": "banco.",
+    "type": "word",
+    "start": 11.6,
+    "end": 12.24
+   }
+  ]
+ },
+ "v1": {
+  "text": "Sai da frente, ou vai voar junto!",
+  "dur": 2.64,
+  "words": [
+   {
+    "text": "Sai",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.32
+   },
+   {
+    "text": "frente,",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.12
+   },
+   {
+    "text": "ou",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "vai",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "voar",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "junto!",
+    "type": "word",
+    "start": 2,
+    "end": 2.72
+   }
+  ]
+ },
+ "n05": {
+  "text": "Eu prendi o ar e corri. Três. Quatro. Cinco. Seis... Faltou um segundo.",
+  "dur": 7.92,
+  "words": [
+   {
+    "text": "Eu",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "prendi",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "ar",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.96
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.2
+   },
+   {
+    "text": "corri.",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.96
+   },
+   {
+    "text": "Três.",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.8
+   },
+   {
+    "text": "Quatro.",
+    "type": "word",
+    "start": 3.28,
+    "end": 4.04
+   },
+   {
+    "text": "Cinco.",
+    "type": "word",
+    "start": 4.32,
+    "end": 5.08
+   },
+   {
+    "text": "Seis...",
+    "type": "word",
+    "start": 5.36,
+    "end": 6.32
+   },
+   {
+    "text": "Faltou",
+    "type": "word",
+    "start": 6.4,
+    "end": 6.8
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 6.88,
+    "end": 6.96
+   },
+   {
+    "text": "segundo.",
+    "type": "word",
+    "start": 7.04,
+    "end": 8
+   }
+  ]
+ },
+ "v2": {
+  "text": "[laughs] Ih, olha aí o herói de sete segundos!",
+  "dur": 3.68,
+  "words": [
+   {
+    "text": "[laughs]",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "Ih,",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.4
+   },
+   {
+    "text": "olha",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.76
+   },
+   {
+    "text": "aí",
+    "type": "word",
+    "start": 1.8,
+    "end": 2
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.08
+   },
+   {
+    "text": "herói",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.48
+   },
+   {
+    "text": "sete",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.76
+   },
+   {
+    "text": "segundos!",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.76
+   }
+  ]
+ },
+ "n06": {
+  "text": "No dia seguinte, a cidade inteira ria do herói de sete segundos. Joguei a máscara de papelão no lixo. Foi a Bia que me pegou chorando no quarto. Ela segurou a minha mão bem na hora em que eu prendi o ar. E ela não congelou. Quem encosta em mim entra no tempo parado também. Aí ela teve a ideia:",
+  "dur": 19.76,
+  "words": [
+   {
+    "text": "No",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "dia",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "seguinte,",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.12
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.16,
+    "end": 1.2
+   },
+   {
+    "text": "cidade",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.68
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.32
+   },
+   {
+    "text": "ria",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.8
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 2.84,
+    "end": 2.88
+   },
+   {
+    "text": "herói",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.2
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.36
+   },
+   {
+    "text": "sete",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.68
+   },
+   {
+    "text": "segundos.",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.56
+   },
+   {
+    "text": "Joguei",
+    "type": "word",
+    "start": 4.8,
+    "end": 5.08
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.16
+   },
+   {
+    "text": "máscara",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.52
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 5.6,
+    "end": 5.68
+   },
+   {
+    "text": "papelão",
+    "type": "word",
+    "start": 5.787,
+    "end": 6.08
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 6.16,
+    "end": 6.24
+   },
+   {
+    "text": "lixo.",
+    "type": "word",
+    "start": 6.4,
+    "end": 6.72
+   },
+   {
+    "text": "Foi",
+    "type": "word",
+    "start": 7.2,
+    "end": 7.36
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 7.4,
+    "end": 7.44
+   },
+   {
+    "text": "Bia",
+    "type": "word",
+    "start": 7.6,
+    "end": 7.84
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 7.88,
+    "end": 7.92
+   },
+   {
+    "text": "me",
+    "type": "word",
+    "start": 8,
+    "end": 8.08
+   },
+   {
+    "text": "pegou",
+    "type": "word",
+    "start": 8.16,
+    "end": 8.4
+   },
+   {
+    "text": "chorando",
+    "type": "word",
+    "start": 8.52,
+    "end": 8.88
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 8.96,
+    "end": 9.04
+   },
+   {
+    "text": "quarto.",
+    "type": "word",
+    "start": 9.08,
+    "end": 9.52
+   },
+   {
+    "text": "Ela",
+    "type": "word",
+    "start": 9.92,
+    "end": 10.08
+   },
+   {
+    "text": "segurou",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.48
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 10.52,
+    "end": 10.56
+   },
+   {
+    "text": "minha",
+    "type": "word",
+    "start": 10.6,
+    "end": 10.72
+   },
+   {
+    "text": "mão",
+    "type": "word",
+    "start": 10.8,
+    "end": 10.96
+   },
+   {
+    "text": "bem",
+    "type": "word",
+    "start": 11.2,
+    "end": 11.36
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 11.44,
+    "end": 11.6
+   },
+   {
+    "text": "hora",
+    "type": "word",
+    "start": 11.68,
+    "end": 11.76
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 11.8,
+    "end": 11.84
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 11.92,
+    "end": 11.947
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 11.973,
+    "end": 12
+   },
+   {
+    "text": "prendi",
+    "type": "word",
+    "start": 12.08,
+    "end": 12.4
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 12.44,
+    "end": 12.48
+   },
+   {
+    "text": "ar.",
+    "type": "word",
+    "start": 12.56,
+    "end": 13.04
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 13.28,
+    "end": 13.36
+   },
+   {
+    "text": "ela",
+    "type": "word",
+    "start": 13.48,
+    "end": 13.6
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 13.76,
+    "end": 13.92
+   },
+   {
+    "text": "congelou.",
+    "type": "word",
+    "start": 14,
+    "end": 14.64
+   },
+   {
+    "text": "Quem",
+    "type": "word",
+    "start": 15.12,
+    "end": 15.28
+   },
+   {
+    "text": "encosta",
+    "type": "word",
+    "start": 15.36,
+    "end": 15.68
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 15.76,
+    "end": 15.84
+   },
+   {
+    "text": "mim",
+    "type": "word",
+    "start": 15.88,
+    "end": 16.08
+   },
+   {
+    "text": "entra",
+    "type": "word",
+    "start": 16.24,
+    "end": 16.48
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 16.56,
+    "end": 16.64
+   },
+   {
+    "text": "tempo",
+    "type": "word",
+    "start": 16.72,
+    "end": 16.96
+   },
+   {
+    "text": "parado",
+    "type": "word",
+    "start": 17.04,
+    "end": 17.36
+   },
+   {
+    "text": "também.",
+    "type": "word",
+    "start": 17.44,
+    "end": 17.84
+   },
+   {
+    "text": "Aí",
+    "type": "word",
+    "start": 18.4,
+    "end": 18.64
+   },
+   {
+    "text": "ela",
+    "type": "word",
+    "start": 18.72,
+    "end": 18.8
+   },
+   {
+    "text": "teve",
+    "type": "word",
+    "start": 18.88,
+    "end": 19.04
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 19.08,
+    "end": 19.12
+   },
+   {
+    "text": "ideia:",
+    "type": "word",
+    "start": 19.24,
+    "end": 19.84
+   }
+  ]
+ },
+ "b1": {
+  "text": "E se a gente revezar? Quando você soltar o ar, eu seguro!",
+  "dur": 3.84,
+  "words": [
+   {
+    "text": "E",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "se",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.24
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.32
+   },
+   {
+    "text": "gente",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "revezar?",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.36
+   },
+   {
+    "text": "Quando",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "você",
+    "type": "word",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "soltar",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.56
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.64
+   },
+   {
+    "text": "ar,",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.04
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.2
+   },
+   {
+    "text": "seguro!",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.92
+   }
+  ]
+ },
+ "n07": {
+  "text": "No sábado, a Ventania atacou a praia. Um tornado levantou carro, barraca, cachorro, tudo. Eu peguei a mão da Bia. Ela prendeu o ar. O mundo parou.",
+  "dur": 10.88,
+  "words": [
+   {
+    "text": "No",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "sábado,",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.88
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.92,
+    "end": 0.96
+   },
+   {
+    "text": "Ventania",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.44
+   },
+   {
+    "text": "atacou",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.92
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2,
+    "end": 2.08
+   },
+   {
+    "text": "praia.",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.56
+   },
+   {
+    "text": "Um",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "tornado",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.44
+   },
+   {
+    "text": "levantou",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.92
+   },
+   {
+    "text": "carro,",
+    "type": "word",
+    "start": 4,
+    "end": 4.48
+   },
+   {
+    "text": "barraca,",
+    "type": "word",
+    "start": 4.587,
+    "end": 5.12
+   },
+   {
+    "text": "cachorro,",
+    "type": "word",
+    "start": 5.16,
+    "end": 5.92
+   },
+   {
+    "text": "tudo.",
+    "type": "word",
+    "start": 5.96,
+    "end": 6.4
+   },
+   {
+    "text": "Eu",
+    "type": "word",
+    "start": 6.8,
+    "end": 6.88
+   },
+   {
+    "text": "peguei",
+    "type": "word",
+    "start": 6.96,
+    "end": 7.147
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 7.173,
+    "end": 7.2
+   },
+   {
+    "text": "mão",
+    "type": "word",
+    "start": 7.28,
+    "end": 7.36
+   },
+   {
+    "text": "da",
+    "type": "word",
+    "start": 7.44,
+    "end": 7.52
+   },
+   {
+    "text": "Bia.",
+    "type": "word",
+    "start": 7.56,
+    "end": 7.92
+   },
+   {
+    "text": "Ela",
+    "type": "word",
+    "start": 8.24,
+    "end": 8.4
+   },
+   {
+    "text": "prendeu",
+    "type": "word",
+    "start": 8.48,
+    "end": 8.8
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 8.84,
+    "end": 8.88
+   },
+   {
+    "text": "ar.",
+    "type": "word",
+    "start": 8.96,
+    "end": 9.28
+   },
+   {
+    "text": "O",
+    "type": "word",
+    "start": 9.68,
+    "end": 9.76
+   },
+   {
+    "text": "mundo",
+    "type": "word",
+    "start": 9.84,
+    "end": 10.16
+   },
+   {
+    "text": "parou.",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.96
+   }
+  ]
+ },
+ "n08": {
+  "text": "Quando ela cansava, eu segurava. Quando eu cansava, ela segurava. Mas o tornado era grande demais pra nós dois. E cada pessoa que a gente tocava acordava dentro do tempo parado. Em segundos, tinha uma corrente de gente de mãos dadas na praia inteira, revezando o fôlego.",
+  "dur": 17.76,
+  "words": [
+   {
+    "text": "Quando",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "ela",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.293
+   },
+   {
+    "text": "cansava,",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.96
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.32
+   },
+   {
+    "text": "segurava.",
+    "type": "word",
+    "start": 1.36,
+    "end": 2
+   },
+   {
+    "text": "Quando",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.56
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.8
+   },
+   {
+    "text": "cansava,",
+    "type": "word",
+    "start": 2.84,
+    "end": 3.68
+   },
+   {
+    "text": "ela",
+    "type": "word",
+    "start": 3.8,
+    "end": 3.92
+   },
+   {
+    "text": "segurava.",
+    "type": "word",
+    "start": 4,
+    "end": 4.56
+   },
+   {
+    "text": "Mas",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.12
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.24
+   },
+   {
+    "text": "tornado",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.68
+   },
+   {
+    "text": "era",
+    "type": "word",
+    "start": 5.76,
+    "end": 5.84
+   },
+   {
+    "text": "grande",
+    "type": "word",
+    "start": 6,
+    "end": 6.32
+   },
+   {
+    "text": "demais",
+    "type": "word",
+    "start": 6.44,
+    "end": 6.8
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 6.88,
+    "end": 6.96
+   },
+   {
+    "text": "nós",
+    "type": "word",
+    "start": 7,
+    "end": 7.2
+   },
+   {
+    "text": "dois.",
+    "type": "word",
+    "start": 7.28,
+    "end": 7.8
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 8,
+    "end": 8.08
+   },
+   {
+    "text": "cada",
+    "type": "word",
+    "start": 8.16,
+    "end": 8.4
+   },
+   {
+    "text": "pessoa",
+    "type": "word",
+    "start": 8.48,
+    "end": 8.8
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 8.84,
+    "end": 8.88
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 8.92,
+    "end": 8.96
+   },
+   {
+    "text": "gente",
+    "type": "word",
+    "start": 9,
+    "end": 9.2
+   },
+   {
+    "text": "tocava",
+    "type": "word",
+    "start": 9.32,
+    "end": 9.68
+   },
+   {
+    "text": "acordava",
+    "type": "word",
+    "start": 9.76,
+    "end": 10.24
+   },
+   {
+    "text": "dentro",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.64
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 10.68,
+    "end": 10.72
+   },
+   {
+    "text": "tempo",
+    "type": "word",
+    "start": 10.8,
+    "end": 11
+   },
+   {
+    "text": "parado.",
+    "type": "word",
+    "start": 11.04,
+    "end": 11.6
+   },
+   {
+    "text": "Em",
+    "type": "word",
+    "start": 12,
+    "end": 12.16
+   },
+   {
+    "text": "segundos,",
+    "type": "word",
+    "start": 12.28,
+    "end": 12.88
+   },
+   {
+    "text": "tinha",
+    "type": "word",
+    "start": 13.04,
+    "end": 13.2
+   },
+   {
+    "text": "uma",
+    "type": "word",
+    "start": 13.28,
+    "end": 13.36
+   },
+   {
+    "text": "corrente",
+    "type": "word",
+    "start": 13.48,
+    "end": 13.92
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 13.96,
+    "end": 14
+   },
+   {
+    "text": "gente",
+    "type": "word",
+    "start": 14.08,
+    "end": 14.32
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 14.4,
+    "end": 14.48
+   },
+   {
+    "text": "mãos",
+    "type": "word",
+    "start": 14.52,
+    "end": 14.72
+   },
+   {
+    "text": "dadas",
+    "type": "word",
+    "start": 14.8,
+    "end": 15.12
+   },
+   {
+    "text": "na",
+    "type": "word",
+    "start": 15.16,
+    "end": 15.2
+   },
+   {
+    "text": "praia",
+    "type": "word",
+    "start": 15.36,
+    "end": 15.52
+   },
+   {
+    "text": "inteira,",
+    "type": "word",
+    "start": 15.6,
+    "end": 16.4
+   },
+   {
+    "text": "revezando",
+    "type": "word",
+    "start": 16.48,
+    "end": 17.04
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 17.093,
+    "end": 17.147
+   },
+   {
+    "text": "fôlego.",
+    "type": "word",
+    "start": 17.2,
+    "end": 17.84
+   }
+  ]
+ },
+ "n09": {
+  "text": "A gente desceu cada carro, cada barraca, cada cachorro do vento. E virou as turbinas dela de trás pra frente. Aí todo mundo soltou o ar ao mesmo tempo.",
+  "dur": 10.24,
+  "words": [
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "gente",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "desceu",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.8
+   },
+   {
+    "text": "cada",
+    "type": "word",
+    "start": 0.84,
+    "end": 1.12
+   },
+   {
+    "text": "carro,",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.84
+   },
+   {
+    "text": "cada",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "barraca,",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.88
+   },
+   {
+    "text": "cada",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.12
+   },
+   {
+    "text": "cachorro",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.76
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 3.84,
+    "end": 3.92
+   },
+   {
+    "text": "vento.",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.72
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 4.76,
+    "end": 4.8
+   },
+   {
+    "text": "virou",
+    "type": "word",
+    "start": 4.88,
+    "end": 5.04
+   },
+   {
+    "text": "as",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.2
+   },
+   {
+    "text": "turbinas",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.68
+   },
+   {
+    "text": "dela",
+    "type": "word",
+    "start": 5.76,
+    "end": 5.92
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 6.04,
+    "end": 6.16
+   },
+   {
+    "text": "trás",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.4
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 6.48,
+    "end": 6.56
+   },
+   {
+    "text": "frente.",
+    "type": "word",
+    "start": 6.64,
+    "end": 7.52
+   },
+   {
+    "text": "Aí",
+    "type": "word",
+    "start": 7.56,
+    "end": 7.84
+   },
+   {
+    "text": "todo",
+    "type": "word",
+    "start": 7.92,
+    "end": 8.16
+   },
+   {
+    "text": "mundo",
+    "type": "word",
+    "start": 8.32,
+    "end": 8.56
+   },
+   {
+    "text": "soltou",
+    "type": "word",
+    "start": 8.6,
+    "end": 8.96
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 9,
+    "end": 9.04
+   },
+   {
+    "text": "ar",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.2
+   },
+   {
+    "text": "ao",
+    "type": "word",
+    "start": 9.28,
+    "end": 9.36
+   },
+   {
+    "text": "mesmo",
+    "type": "word",
+    "start": 9.44,
+    "end": 9.76
+   },
+   {
+    "text": "tempo.",
+    "type": "word",
+    "start": 9.92,
+    "end": 10.32
+   }
+  ]
+ },
+ "n10": {
+  "text": "O tornado se desfez em brisa. E a Ventania saiu voando com o próprio vento, direto pra rede de um barco de pesca. A praia inteira aplaudiu. Não um herói. Todo mundo. Naquele dia eu entendi. Ninguém precisa ser herói sozinho.",
+  "dur": 16.72,
+  "words": [
+   {
+    "text": "O",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "tornado",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.64
+   },
+   {
+    "text": "se",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "desfez",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.36
+   },
+   {
+    "text": "em",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "brisa.",
+    "type": "word",
+    "start": 1.64,
+    "end": 2.28
+   },
+   {
+    "text": "E",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.64
+   },
+   {
+    "text": "Ventania",
+    "type": "word",
+    "start": 2.76,
+    "end": 3.2
+   },
+   {
+    "text": "saiu",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.52
+   },
+   {
+    "text": "voando",
+    "type": "word",
+    "start": 3.6,
+    "end": 4
+   },
+   {
+    "text": "com",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.16
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 4.24,
+    "end": 4.32
+   },
+   {
+    "text": "próprio",
+    "type": "word",
+    "start": 4.36,
+    "end": 4.64
+   },
+   {
+    "text": "vento,",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.36
+   },
+   {
+    "text": "direto",
+    "type": "word",
+    "start": 5.44,
+    "end": 5.92
+   },
+   {
+    "text": "pra",
+    "type": "word",
+    "start": 6,
+    "end": 6.08
+   },
+   {
+    "text": "rede",
+    "type": "word",
+    "start": 6.16,
+    "end": 6.4
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 6.44,
+    "end": 6.48
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 6.52,
+    "end": 6.56
+   },
+   {
+    "text": "barco",
+    "type": "word",
+    "start": 6.64,
+    "end": 6.88
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 6.96,
+    "end": 7.04
+   },
+   {
+    "text": "pesca.",
+    "type": "word",
+    "start": 7.16,
+    "end": 7.68
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 7.92,
+    "end": 8
+   },
+   {
+    "text": "praia",
+    "type": "word",
+    "start": 8.08,
+    "end": 8.48
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 8.56,
+    "end": 9.12
+   },
+   {
+    "text": "aplaudiu.",
+    "type": "word",
+    "start": 9.2,
+    "end": 10.08
+   },
+   {
+    "text": "Não",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.24
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.4
+   },
+   {
+    "text": "herói.",
+    "type": "word",
+    "start": 10.48,
+    "end": 11.04
+   },
+   {
+    "text": "Todo",
+    "type": "word",
+    "start": 11.28,
+    "end": 11.52
+   },
+   {
+    "text": "mundo.",
+    "type": "word",
+    "start": 11.68,
+    "end": 12.36
+   },
+   {
+    "text": "Naquele",
+    "type": "word",
+    "start": 12.64,
+    "end": 13.04
+   },
+   {
+    "text": "dia",
+    "type": "word",
+    "start": 13.12,
+    "end": 13.36
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 13.44,
+    "end": 13.52
+   },
+   {
+    "text": "entendi.",
+    "type": "word",
+    "start": 13.6,
+    "end": 14.36
+   },
+   {
+    "text": "Ninguém",
+    "type": "word",
+    "start": 14.64,
+    "end": 15.12
+   },
+   {
+    "text": "precisa",
+    "type": "word",
+    "start": 15.24,
+    "end": 15.52
+   },
+   {
+    "text": "ser",
+    "type": "word",
+    "start": 15.6,
+    "end": 15.68
+   },
+   {
+    "text": "herói",
+    "type": "word",
+    "start": 15.76,
+    "end": 16
+   },
+   {
+    "text": "sozinho.",
+    "type": "word",
+    "start": 16.12,
+    "end": 16.8
+   }
+  ]
+ },
+ "n11": {
+  "text": "A Bia fez um gibi novo. Na capa: Os Heróis de Sete Segundos. Com a praia inteira desenhada.",
+  "dur": 7.04,
+  "words": [
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "Bia",
+    "type": "word",
+    "start": 0.2,
+    "end": 0.4
+   },
+   {
+    "text": "fez",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "um",
+    "type": "word",
+    "start": 0.68,
+    "end": 0.72
+   },
+   {
+    "text": "gibi",
+    "type": "word",
+    "start": 0.76,
+    "end": 0.96
+   },
+   {
+    "text": "novo.",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.76
+   },
+   {
+    "text": "Na",
+    "type": "word",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "capa:",
+    "type": "word",
+    "start": 2,
+    "end": 2.64
+   },
+   {
+    "text": "Os",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.8
+   },
+   {
+    "text": "Heróis",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.28
+   },
+   {
+    "text": "de",
+    "type": "word",
+    "start": 3.32,
+    "end": 3.36
+   },
+   {
+    "text": "Sete",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.84
+   },
+   {
+    "text": "Segundos.",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.8
+   },
+   {
+    "text": "Com",
+    "type": "word",
+    "start": 4.84,
+    "end": 4.88
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.04
+   },
+   {
+    "text": "praia",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.52
+   },
+   {
+    "text": "inteira",
+    "type": "word",
+    "start": 5.6,
+    "end": 6.16
+   },
+   {
+    "text": "desenhada.",
+    "type": "word",
+    "start": 6.24,
+    "end": 7.12
+   }
+  ]
+ },
+ "n12": {
+  "text": "Na manhã seguinte, a Bia espirrou... e o mundo parou. Só que eu não tava encostado nela.",
+  "dur": 6.32,
+  "words": [
+   {
+    "text": "Na",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "manhã",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "seguinte,",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.28
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.32,
+    "end": 1.36
+   },
+   {
+    "text": "Bia",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "espirrou...",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.8
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 2.84,
+    "end": 2.88
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.04
+   },
+   {
+    "text": "mundo",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.52
+   },
+   {
+    "text": "parou.",
+    "type": "word",
+    "start": 3.64,
+    "end": 4.08
+   },
+   {
+    "text": "Só",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.72
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 4.8,
+    "end": 4.827
+   },
+   {
+    "text": "eu",
+    "type": "word",
+    "start": 4.853,
+    "end": 4.88
+   },
+   {
+    "text": "não",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.04
+   },
+   {
+    "text": "tava",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.28
+   },
+   {
+    "text": "encostado",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.76
+   },
+   {
+    "text": "nela.",
+    "type": "word",
+    "start": 5.84,
+    "end": 6.4
+   }
+  ]
+ },
+ "n13": {
+  "text": "E você? Se pudesse parar o tempo por sete segundos, o que faria? Segue e comenta!",
+  "dur": 6,
+  "words": [
+   {
+    "text": "E",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "você?",
+    "type": "word",
+    "start": 0.293,
+    "end": 0.76
+   },
+   {
+    "text": "Se",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.04
+   },
+   {
+    "text": "pudesse",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.44
+   },
+   {
+    "text": "parar",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.76
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "tempo",
+    "type": "word",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "por",
+    "type": "word",
+    "start": 2.28,
+    "end": 2.4
+   },
+   {
+    "text": "sete",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.8
+   },
+   {
+    "text": "segundos,",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.6
+   },
+   {
+    "text": "o",
+    "type": "word",
+    "start": 3.64,
+    "end": 3.68
+   },
+   {
+    "text": "que",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.8
+   },
+   {
+    "text": "faria?",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.72
+   },
+   {
+    "text": "Segue",
+    "type": "word",
+    "start": 4.88,
+    "end": 5.04
+   },
+   {
+    "text": "e",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.2
+   },
+   {
+    "text": "comenta!",
+    "type": "word",
+    "start": 5.28,
+    "end": 6.08
+   }
+  ]
+ },
+ "b2": {
+  "text": "[sneezes] Atchim!",
+  "dur": 1.76,
+  "words": [
+   {
+    "text": "[sneezes]",
+    "type": "word",
+    "start": 0,
+    "end": 0.72
+   },
+   {
+    "text": "Atchim!",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.76
+   }
+  ]
+ }
+}
