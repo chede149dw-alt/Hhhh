@@ -2,7 +2,7 @@
 
 **Gênero:** fantasia épica no gelo, com feras, comédia e virada de poder.
 **Estilo:** o da referência 4 (cortes rápidos, legenda palavra por palavra, lente grande-angular, feras detalhadas, efeitos de luz).
-**Duração-alvo:** cerca de 2:25, com 405 palavras narradas rápido. Narrador: Kai, em primeira pessoa.
+**Duração-alvo:** cerca de 2:25, com 425 palavras narradas rápido. Narrador: Kai, em primeira pessoa.
 
 **O que muda em relação aos filmes 1 a 3:**
 - **Cenário:** vila nórdica no gelo, com aurora boreal, lago congelado e montanha de cristal. Os outros foram vila medieval, vila medieval e cidade de praia.
