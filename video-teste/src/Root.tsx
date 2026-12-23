@@ -37,6 +37,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CapaSombras" component={CapaSombras} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="LabVila" component={LabVila} durationInFrames={DURACAO_LABVILA} fps={30} width={1080} height={1920} />
     <Composition id="HeroiFilme" component={Filme3} durationInFrames={DURACAO_FILME3} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false }} />
+    <Composition id="CapaHeroi" component={Filme3} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false, capa: true }} />
     <Composition id="LabCidade" component={LabCidade} durationInFrames={DURACAO_LABCIDADE} fps={30} width={1080} height={1920} />
     <Composition id="LabHeroi" component={LabHeroi} durationInFrames={DURACAO_LAB3} fps={30} width={1080} height={1920} />
     <Composition id="LabSombras" component={LabSombras} durationInFrames={DURACAO_LAB2} fps={30} width={1080} height={1920} />

@@ -20,6 +20,7 @@ import { CamF, Plano, FPS, TOTAL, Grade } from "./kit3";
 import { PLANOS_A } from "./planosA";
 import { PLANOS_B } from "./planosB";
 import { TempoEffect, renderMascara, zeraTempo, TEMPO } from "./fx";
+import { PLANO_CAPA } from "./capa3";
 
 export const PLANOS: Plano[] = [...PLANOS_A, ...PLANOS_B].sort((a, b) => a.t0 - b.t0);
 const INI = PLANOS.map((p) => Math.round(p.t0 * FPS));
@@ -33,7 +34,7 @@ export function planoNo(frame: number) {
   return { i, p: PLANOS[i], f: frame - f0, d: f1 - f0 };
 }
 
-const Diretor: React.FC<{ frame: number }> = ({ frame }) => {
+const Diretor: React.FC<{ frame: number; capa?: boolean }> = ({ frame, capa }) => {
   const { gl, scene, camera: cam, size } = useThree();
   const fx = useMemo(() => {
     const composer = new EffectComposer(gl, { multisampling: 4, frameBufferType: THREE.HalfFloatType, stencilBuffer: true });
@@ -72,7 +73,7 @@ const Diretor: React.FC<{ frame: number }> = ({ frame }) => {
 
   useFrame(() => {
     scene.updateMatrixWorld(true);
-    const { p, f, d, i: idx } = planoNo(frame);
+    const { p, f, d, i: idx } = capa ? { p: PLANO_CAPA, f: 0, d: 1, i: 0 } : planoNo(frame);
     const g: Grade = p.grade ?? {};
     fx.hs.saturation = 0.03 + (g.sat ?? 0);
     fx.bc.contrast = 0.06 + (g.contraste ?? 0);
@@ -145,24 +146,24 @@ const Diretor: React.FC<{ frame: number }> = ({ frame }) => {
   return null;
 };
 
-const Cena: React.FC = () => {
+const Cena: React.FC<{ capa?: boolean }> = ({ capa }) => {
   const frame = useCurrentFrame();
-  const { p, f, d, i } = planoNo(frame);
+  const { p, f, d, i } = capa ? { p: PLANO_CAPA, f: 0, d: 1, i: 0 } : planoNo(frame);
   zeraTempo();
   return (
     <>
       <group>{p.cena(f, d)}</group>
-      <Diretor frame={frame} />
+      <Diretor frame={frame} capa={capa} />
     </>
   );
 };
 
-export const Filme3: React.FC<{ comAudio?: boolean }> = ({ comAudio = false }) => {
+export const Filme3: React.FC<{ comAudio?: boolean; capa?: boolean }> = ({ comAudio = false, capa = false }) => {
   const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <ThreeCanvas width={width} height={height} shadows flat gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }} camera={{ fov: 40, near: 0.03, far: 1200, position: [0, 5, 0] }}>
-        <Cena />
+        <Cena capa={capa} />
       </ThreeCanvas>
       {comAudio && <Audio src={staticFile("heroi/filme_audio.wav")} />}
     </AbsoluteFill>
