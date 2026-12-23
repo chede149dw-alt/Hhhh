@@ -147,7 +147,7 @@ const A4_T0 = 8.3;
 const daviA4 = (s: number): V3 => [-8 + (s - A4_T0) * 1.55, 0.15, -8.6];
 const camA4 = (s: number): CamF => {
   const p = daviA4(s);
-  return { pos: [p[0] + 2.2, 1.2, -4.4], look: [p[0] + 0.5, 1.0, p[2]], fov: 50 };
+  return { pos: [p[0] + 3.4, 1.2, -5.2], look: [p[0] + 0.6, 1.0, p[2]], fov: 46 };
 };
 const PIZZA_MAO = (p: V3): V3 => [p[0] + 0.34, p[1] + 0.82, p[2]];
 const A4: Plano = {
@@ -161,6 +161,7 @@ const A4: Plano = {
       <>
         <Centro t={s} noite />
         <Chuva c={[p[0], 0, -6]} tam={[16, 9, 10]} n={2400} tc={s} op={0.42} />
+        <pointLight position={[p[0] + 1.2, 2.6, p[2] + 1.8]} color="#ffd9a8" intensity={14} distance={7} decay={2} />
         <Ator k="daviCapacete" p={p} r={PI / 2} pose={{ ...andar(s * 9.5, 0.5, 0), bracoE: -1.25, bracoD: -1.25, bracoEz: -0.18, bracoDz: -0.18, cabecaX: 0.12 }} e={{ olhos: "semi", boca: "reta", sob: "triste" }} s={s} />
         <group position={PIZZA_MAO(p)} rotation={[0, 0, 0]}>
           <CaixaPizza n={2} />
@@ -348,7 +349,7 @@ const A9: Plano = {
     const s = sec(A9_T0, f);
     const u = smoother(A9_T0, 21.9, s);
     const m = QUARTO.mesa;
-    return { pos: [m[0] + lerp(0.75, 1.15, u), lerp(1.45, 1.3, u), m[2] + lerp(0.55, 1.05, u)], look: [m[0] + lerp(0.1, 0.0, u), lerp(0.78, 1.0, u), m[2] + lerp(0.1, 0.45, u)], fov: 46 };
+    return { pos: [m[0] + lerp(0.3, 0.4, u), lerp(1.95, 1.75, u), m[2] + lerp(0.05, -0.12, u)], look: [m[0] + lerp(0.1, 0.0, u), lerp(0.77, 1.02, u), m[2] + lerp(0.08, 0.62, u)], fov: 50 };
   },
 };
 // joga a bola, prende o ar, guarda a bola na lixeira (cesta!) e solta
@@ -471,7 +472,7 @@ const A13: Plano = {
     const pd: V3 = mix3([2.4, 0, 19.6], [2.4, 0.15, 24.6], u);
     return (
       <>
-        <Praia t={28} alvoSombra={GATO0} tamSombra={10} />
+        <Praia t={28} alvoSombra={GATO0} tamSombra={10} carros={false} />
         <group position={[GATO0[0] - 3.4, 0, GATO0[2] - 0.1]}>
           <Carro cor="#e8433a" farol={0.3} />
         </group>
@@ -504,7 +505,7 @@ const A13: Plano = {
     const s = sec(A13_T0, f);
     const u = smoother(A13_T0, 30.15, s);
     const pd: V3 = mix3([2.4, 0, 19.6], [2.4, 0.15, 24.6], smoother(28.85, 30.1, s));
-    return { pos: [lerp(6.4, 6.0, u), 1.0, lerp(17.6, 20.4, u)], look: [lerp(1.6, 2.2, u), 0.75, lerp(19.3, pd[2] - 0.3, u)], fov: 50 };
+    return { pos: [lerp(6.2, 6.0, u), 1.15, lerp(16.4, 17.4, u)], look: [lerp(1.8, 2.3, u), 0.7, lerp(19.4, pd[2] - 0.6, u)], fov: 54 };
   },
 };
 // o sorvete da irmã
@@ -546,7 +547,7 @@ const A14: Plano = {
   cam: (f) => {
     const s = sec(A14_T0, f);
     const u = smoother(A14_T0, 31.6, s);
-    return { pos: [BIA14[0] - lerp(0.9, 0.7, u), lerp(1.15, 1.1, u), BIA14[2] + lerp(2.6, 2.3, u)], look: [BIA14[0] + 0.45, 0.9, BIA14[2] + 0.3], fov: 44 };
+    return { pos: [BIA14[0] - lerp(1.5, 1.3, u), lerp(1.2, 1.15, u), BIA14[2] + lerp(2.9, 2.6, u)], look: [BIA14[0] + 0.4, 0.88, BIA14[2] + 0.3], fov: 44 };
   },
 };
 // a máscara de caixa de pizza
@@ -659,7 +660,7 @@ const A17: Plano = {
   cam: (f) => {
     const s = sec(A17_T0, f);
     const u = smoother(A17_T0, 39.0, s);
-    return { pos: [lerp(-1.6, -1.3, u), 1.2, lerp(-0.6, -0.3, u)], look: [DAVI_PORTA[0], 1.05, DAVI_PORTA[2]], fov: 42 };
+    return { pos: [lerp(-1.9, -1.7, u), 0.62, lerp(0.05, 0.25, u)], look: [DAVI_PORTA[0], 1.0, DAVI_PORTA[2]], fov: 44 };
   },
 };
 
@@ -788,7 +789,8 @@ const A21: Plano = {
 const A22_T0 = 47.75;
 const camA22 = (s: number): CamF => {
   const h = cabeca(DAVI21, "davi");
-  return { pos: [h[0] - 0.25, h[1] + 0.02, h[2] - 1.25], look: [h[0], h[1] - 0.05, h[2]], fov: 38 };
+  const sai = smooth(49.1, 49.7, s);
+  return { pos: [h[0] - 0.25 - sai * 0.6, h[1] + 0.02, h[2] - 1.25 - sai * 1.6], look: [h[0], h[1] - 0.05 - sai * 0.2, h[2] - sai * 0.8], fov: 38 + sai * 8 };
 };
 const A22: Plano = {
   t0: A22_T0,
@@ -826,10 +828,10 @@ const elapsedV = (s: number) =>
     [T_VSOLTA, 7],
   ]);
 const A23_T0 = 49.7;
-const daviA23 = (s: number): V3 => [DAVI21[0] + (s - A23_T0) * 0.12, 0, DAVI21[2] - 0.8 - (s - A23_T0) * 1.6];
+const daviA23 = (s: number): V3 => [DAVI21[0] + (s - A23_T0) * 0.05, 0, DAVI21[2] - 0.8 - (s - A23_T0) * 0.9];
 const camA23 = (s: number): CamF => {
   const p = daviA23(s);
-  return { pos: [p[0] + 2.2, 1.0, p[2] - 0.2], look: [p[0], 1.05, p[2] - 0.4], fov: 46 };
+  return { pos: [p[0] + 3.0, 1.15, p[2] - 0.1], look: [p[0], 1.0, p[2] - 0.7], fov: 48 };
 };
 const Papeis: React.FC<{ c: V3; n?: number; seed?: number }> = ({ c, n = 26, seed = 2 }) => {
   const pts = React.useMemo(() => {
@@ -875,11 +877,11 @@ const A23: Plano = {
 };
 // "Cinco. Seis..." — rosto vermelho, a mão quase na turbina
 const A24_T0 = 51.6;
-const DAVI24: V3 = [VENT21[0] - 0.1, 0, VENT21[2] + 1.05];
+const DAVI24: V3 = [VENT21[0] - 0.1, 0, VENT21[2] + 1.6];
 const camA24 = (s: number): CamF => {
   const h = cabeca(DAVI24, "davi");
   const u = smoother(A24_T0, 53.6, s);
-  return { pos: [h[0] + lerp(0.85, 0.7, u), h[1] - 0.02, h[2] - lerp(0.7, 0.55, u)], look: [h[0] - 0.15, h[1] - 0.06, h[2] - 0.3], fov: 42, foco: h, bokeh: 2.0 };
+  return { pos: [h[0] + lerp(0.6, 0.5, u), h[1] - 0.04, h[2] - lerp(1.0, 0.85, u)], look: [h[0] - 0.05, h[1] - 0.06, h[2]], fov: 42, foco: h, bokeh: 2.0 };
 };
 const A24: Plano = {
   t0: A24_T0,
@@ -906,7 +908,7 @@ const LIXO25: V3 = [-3.2, 0.15, 10.4];
 const camA25 = (s: number): CamF => {
   const u = smoother(A25_T0, 55.85, s);
   const tr = s > 54.7 ? tremida(s * 30, 0.03 * Math.max(0, 1 - (s - 54.7) * 2)) : ([0, 0, 0] as V3);
-  return { pos: add([lerp(5.0, 4.6, u), 1.7, lerp(13.6, 14.4, u)], tr), look: [lerp(-1.2, -2.0, u), 1.1, lerp(5.6, 7.4, u)], fov: 56 };
+  return { pos: add([lerp(2.8, 2.4, u), 1.5, lerp(11.8, 12.4, u)], tr), look: [lerp(-1.4, -2.2, u), 1.0, lerp(5.8, 7.8, u)], fov: 54 };
 };
 const A25: Plano = {
   t0: A25_T0,
@@ -999,7 +1001,7 @@ const A27: Plano = {
   cam: (f) => {
     const s = sec(A27_T0, f);
     const u = smoother(A27_T0, 63.15, s);
-    return { pos: [lerp(0.8, -1.4, u), lerp(1.35, 1.28, u), lerp(-1.2, 0.25, u)], look: [SALA.tv[0], SALA.tv[1] - 0.02, SALA.tv[2]], fov: lerp(52, 40, u) };
+    return { pos: [lerp(2.5, -0.7, u), lerp(1.35, 1.3, u), lerp(0.9, 0.0, u)], look: mix3([-1.3, 0.95, -1.0], [SALA.tv[0], SALA.tv[1] - 0.02, SALA.tv[2]], smooth(58.9, 62.0, s)), fov: lerp(58, 42, u) };
   },
 };
 const A28_T0 = 63.15;
@@ -1028,12 +1030,12 @@ const A28: Plano = {
   cam: (f) => {
     const s = sec(A28_T0, f);
     const u = smoother(A28_T0, 65.2, s);
-    return { pos: [QUARTO.lixo[0] + 0.35, lerp(0.55, 0.6, u), QUARTO.lixo[2] + 1.35], look: [QUARTO.lixo[0] - 0.25, lerp(0.75, 0.4, u), QUARTO.lixo[2]], fov: 52 };
+    return { pos: [2.35, lerp(0.6, 0.55, u), -0.7], look: [QUARTO.lixo[0] - 0.3, lerp(0.7, 0.4, u), QUARTO.lixo[2]], fov: 54 };
   },
 };
 const A29_T0 = 65.2;
 const DAVI_CAMA: V3 = [QUARTO.cama[0] + 0.55, ySentado(0.6, 0.94), QUARTO.cama[2] + 0.4];
-const BIA_PORTA: V3 = [QUARTO.w / 2 - 0.4, 0, 1.4];
+const BIA_PORTA: V3 = [QUARTO.w / 2 - 0.45, 0, -0.9];
 const A29: Plano = {
   t0: A29_T0,
   nome: "chorando",
@@ -1051,7 +1053,8 @@ const A29: Plano = {
   cam: (f) => {
     const s = sec(A29_T0, f);
     const u = smoother(A29_T0, 67.45, s);
-    return { pos: [lerp(-0.2, -0.4, u), 1.3, lerp(2.3, 2.2, u)], look: [lerp(0.0, 0.5, u), 0.9, lerp(-0.2, 0.2, u)], fov: 64 };
+    const pan = smoother(65.85, 66.5, s);
+    return { pos: [0.4, 1.25, lerp(1.7, 1.6, u)], look: mix3([DAVI_CAMA[0] + 0.05, 0.75, DAVI_CAMA[2]], [BIA_PORTA[0], 1.0, BIA_PORTA[2]], pan), fov: 56 };
   },
 };
 // Ela segura a mão dele bem na hora em que ele prende o ar (soluço)
@@ -1060,7 +1063,7 @@ const BIA_CAMA: V3 = [QUARTO.cama[0] + 0.55, ySentado(0.6, 0.8), QUARTO.cama[2] 
 const camA30 = (s: number): CamF => {
   const u = smoother(A30_T0, 70.45, s);
   const m: V3 = [DAVI_CAMA[0] + 0.35, 0.95, (DAVI_CAMA[2] + BIA_CAMA[2]) / 2];
-  return { pos: [m[0] + lerp(2.5, 2.1, u), lerp(1.1, 1.2, u), m[2] + lerp(0.35, 0.2, u)], look: [m[0], lerp(0.75, 1.0, u), m[2]], fov: 46 };
+  return { pos: [m[0] + lerp(2.4, 2.0, u), lerp(1.45, 1.4, u), m[2] + lerp(0.35, 0.2, u)], look: [m[0], lerp(0.9, 1.05, u), m[2]], fov: 40 };
 };
 const A30: Plano = {
   t0: A30_T0,
@@ -1085,7 +1088,7 @@ const A31_T0 = 70.45;
 const camA31 = (s: number): CamF => {
   const h = cabeca(BIA_CAMA, "bia");
   const u = smoother(A31_T0, 71.95, s);
-  return { pos: [h[0] + 1.5, h[1] + 0.02, h[2] + lerp(0.55, 0.4, u)], look: [h[0], h[1] - 0.1, h[2]], fov: 38 };
+  return { pos: [h[0] + 1.35, h[1] + 0.05, h[2] + lerp(1.0, 0.85, u)], look: [h[0], h[1] - 0.1, h[2]], fov: 38 };
 };
 const Poeira: React.FC<{ c: V3; seed?: number }> = ({ c, seed = 3 }) => {
   const pts = React.useMemo(() => {
@@ -1126,7 +1129,7 @@ const A31: Plano = {
 const A32_T0 = 71.95;
 const DAVI32: V3 = [-0.35, 0, -0.55];
 const BIA32: V3 = [0.4, 0, -0.55];
-const LAPIS: V3 = [0.05, 1.0, -0.95];
+const LAPIS: V3 = [0.05, 1.22, -0.7];
 const R_D32 = 1.0;
 const R_B32 = -1.0;
 const A32: Plano = {
@@ -1207,7 +1210,7 @@ const A34: Plano = {
     const u = smoother(A34_T0, 80, s);
     const h = cabeca(BIA32, "bia");
     const d = cabeca(DAVI32, "davi");
-    return { pos: [lerp(0.05, 0.25, u), lerp(1.05, 1.0, u), lerp(1.5, 1.0, u)], look: [lerp(0.05, h[0] - 0.1, u), lerp(0.98, h[1] - 0.08, u), -0.55], fov: 44, foco: h, bokeh: 1.6 };
+    return { pos: [lerp(0.0, 0.2, u), lerp(1.1, 1.05, u), lerp(2.2, 1.6, u)], look: [lerp(0.05, h[0] - 0.1, u), lerp(0.95, h[1] - 0.1, u), -0.55], fov: 42, foco: h, bokeh: 1.4 };
   },
 };
 

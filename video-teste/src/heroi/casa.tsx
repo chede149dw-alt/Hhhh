@@ -609,7 +609,15 @@ export const Quarto3: React.FC<{ t: number; noite?: number; lixoMascara?: boolea
         )}
       </group>
       <Quadro p={[1.0, 1.75, -QUARTO.d / 2 + 0.01]} tex={poster} w={0.7} h={0.88} />
-      <Quadro p={[QUARTO.w / 2 - 0.01, 1.6, -0.5]} r={-Math.PI / 2} tex={desenhoTex(31)} w={0.5} h={0.62} />
+      <group position={[QUARTO.w / 2 - 0.01, 0, -0.9]}>
+        <mesh position={[0, 1.05, 0]} rotation={[0, -Math.PI / 2, 0]} material={M("#7a5a3a", 0.7)}>
+          <planeGeometry args={[1.0, 2.1]} />
+        </mesh>
+        <mesh position={[-0.02, 1.05, 0]} rotation={[0, -Math.PI / 2, 0]} material={M("#3a2a20", 0.9)}>
+          <planeGeometry args={[0.86, 2.02]} />
+        </mesh>
+      </group>
+      <Quadro p={[QUARTO.w / 2 - 0.01, 1.6, 0.9]} r={-Math.PI / 2} tex={desenhoTex(31)} w={0.5} h={0.62} />
       {/* bola no chão */}
       <mesh position={[1.5, 0.16, 0.6]} material={M("#ff8a3a", 0.6)} castShadow>
         <sphereGeometry args={[0.16, 18, 12]} />
@@ -655,7 +663,7 @@ export const Cozinha3: React.FC<{ t: number }> = () => (
           <boxGeometry args={[0.06, 0.74, 0.06]} />
         </mesh>
       ))}
-      <mesh position={[0.3, 0.92, -0.25]} geometry={rb(0.26, 0.32, 0.1, 0.02)} material={M("#ffd23a", 0.6)} castShadow />
+      <mesh position={[-0.62, 0.92, -0.32]} geometry={rb(0.26, 0.32, 0.1, 0.02)} material={M("#ffd23a", 0.6)} castShadow />
     </group>
   </group>
 );

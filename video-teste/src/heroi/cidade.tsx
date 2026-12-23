@@ -495,7 +495,7 @@ export const Praia: React.FC<PraiaProps> = ({ t, preset = "dia", sol = 1, alvoSo
   }, [pal]);
   mats.mar.color.set(preset === "dourado" ? "#4f9aa6" : "#2f9fc0");
   mats.nrm.offset.set(t * 0.01, t * 0.016);
-  const predios = useMemo(() => gerarPredios(61, -150, 150, PRAIA.predios, 22, 58, 1), []);
+  const predios = useMemo(() => gerarPredios(61, -150, 150, PRAIA.predios, 22, 58, -1), []);
   const carrosPar = useMemo(() => {
     const r = rng(71);
     return Array.from({ length: 14 }, (_, i) => ({ x: -90 + i * 13 + r() * 3, cor: CORES_CARRO[i % CORES_CARRO.length] }));

@@ -249,10 +249,10 @@ export const Bolhas: React.FC<{ c: V3; resta: number; op?: number; rotY?: number
     <group position={c} rotation={[0, rotY, 0]} scale={tam} userData={{ vivo: true }}>
       {Array.from({ length: 7 }, (_, i) => {
         const a = ((i - 3) / 3) * 0.9;
-        const x = Math.sin(a) * 0.5,
-          y = Math.cos(a) * 0.5 - 0.5;
+        const x = Math.sin(a) * 0.42,
+          y = Math.cos(a) * 0.42 - 0.42;
         const f = clamp(resta - i);
-        const s = 0.06 + 0.035 * f;
+        const s = 0.042 + 0.026 * f;
         return (
           <group key={i} position={[x, y, 0]}>
             <mesh material={f > 0.05 ? cheia : vazia} scale={s}>

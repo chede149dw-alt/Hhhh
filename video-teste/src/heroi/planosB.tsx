@@ -17,7 +17,7 @@ const PI = Math.PI;
 const TORN: V3 = [10, 0, -8];
 const D0: V3 = [-1.0, 0, 2.2];
 const B0: V3 = [-0.3, 0, 2.2];
-const R_KIDS = PI + 0.55; // de frente para o tornado
+const R_KIDS = PI + 0.2; // de frente para o tornado
 const VB: V3 = [5.2, 3.2, -3.2];
 const TB_PARA = W("n07", "mundo") + 0.05;
 const TB_SOLTA = W("n09", "soltou") + 0.05;
@@ -78,7 +78,7 @@ const VentaniaAr: React.FC<{ s: number; p?: V3; vivo?: boolean; pose?: object; e
 // a corrente de gente: arco na areia, de mãos dadas
 type Elo = { k: string; p: V3; r: number };
 const CORRENTE: Elo[] = (() => {
-  const nomes = ["salva", "banhista0", "vovo", "banhista1", "sorveteiro", "banhista2", "banhista3", "surfista", "banhista4", "banhista5", "pescador", "banhista6", "banhista7", "banhista8", "banhista9", "banhista2", "banhista5", "banhista0"];
+  const nomes = ["salva", "banhista0", "vovo", "banhista1", "sorveteiro", "banhista2", "banhista3", "surfista", "davi", "bia", "pescador", "banhista6", "banhista7", "banhista8", "banhista9", "banhista2", "banhista5", "banhista0"];
   const out: Elo[] = [];
   const n = nomes.length;
   for (let i = 0; i < n; i++) {
@@ -94,9 +94,9 @@ const CORRENTE: Elo[] = (() => {
 })();
 const MAOS_DADAS = { bracoEz: 1.25, bracoDz: 1.25, bracoE: -0.15, bracoD: -0.15 };
 const bochOnda = (s: number, i: number) => 0.55 + 0.35 * Math.sin(s * 3.2 - i * 0.7);
-const Corrente: React.FC<{ s: number; vivo?: boolean; boch?: (i: number) => number; aplaude?: boolean; ate?: number; olhos?: string }> = ({ s, vivo = true, boch, aplaude, ate = 99 }) => (
+const Corrente: React.FC<{ s: number; vivo?: boolean; boch?: (i: number) => number; aplaude?: boolean; ate?: number; semHerois?: boolean }> = ({ s, vivo = true, boch, aplaude, ate = 99, semHerois }) => (
   <group>
-    {CORRENTE.slice(0, ate).map((c, i) => (
+    {CORRENTE.slice(0, ate).map((c, i) => (semHerois && (c.k === "davi" || c.k === "bia") ? null : (
       <Ator
         key={i}
         k={c.k}
@@ -108,7 +108,7 @@ const Corrente: React.FC<{ s: number; vivo?: boolean; boch?: (i: number) => numb
         s={s + i}
         vivo={vivo}
       />
-    ))}
+    )))}
   </group>
 );
 
@@ -137,7 +137,7 @@ const B1: Plano = {
   cam: (f) => {
     const s = sec(B1_T0, f);
     const u = smoother(B1_T0, 82.75, s);
-    return { pos: [lerp(-12, -10, u), lerp(6.5, 5.2, u), lerp(15, 14, u)], look: [lerp(3, 6, u), lerp(5.5, 8, u), -8], fov: 60 };
+    return { pos: [lerp(-15, -13.5, u), lerp(6.5, 5.2, u), lerp(15, 14, u)], look: [lerp(3, 6, u), lerp(5.5, 8, u), -8], fov: 60 };
   },
 };
 const B2_T0 = 82.75;
@@ -189,7 +189,7 @@ const B3: Plano = {
     const s = sec(B3_T0, f);
     const m: V3 = [(D0[0] + B0[0]) / 2, 0.62, D0[2] - 0.2];
     const u = smoother(B3_T0, 87.7, s);
-    return { pos: [m[0] + 0.35, lerp(0.85, 0.8, u), m[2] + lerp(1.45, 1.15, u)], look: [m[0] - 0.1, 0.72, m[2] - 0.6], fov: 46, foco: m, bokeh: 1.8 };
+    return { pos: [m[0] + 0.1, lerp(0.78, 0.72, u), m[2] + lerp(2.4, 2.0, u)], look: [m[0] + 0.05, 0.62, m[2] - 1.0], fov: 40, foco: m, bokeh: 1.6 };
   },
 };
 // "Ela prendeu o ar."
@@ -383,7 +383,7 @@ const B10: Plano = {
     const s = sec(B10_T0, f);
     const u = smoother(B10_T0, 106.95, s);
     const c = CORRENTE[3].p;
-    return { pos: [lerp(c[0] - 2, -6, u), lerp(1.6, 16, u), lerp(c[2] + 4, 20, u)], look: [lerp(c[0] + 3, TORN[0] - 1, u), lerp(1.2, 3.5, u), lerp(c[2] - 2, TORN[2] + 2, u)], fov: lerp(52, 56, u) };
+    return { pos: [lerp(c[0] - 2, -12, u), lerp(1.6, 17, u), lerp(c[2] + 4, 21, u)], look: [lerp(c[0] + 3, TORN[0] - 1, u), lerp(1.2, 3.5, u), lerp(c[2] - 2, TORN[2] + 2, u)], fov: lerp(52, 56, u) };
   },
 };
 // desceram cada carro, cada barraca, cada cachorro
@@ -439,7 +439,7 @@ const B11: Plano = {
 };
 // viram as turbinas dela de trás pra frente
 const B12_T0 = 111.2;
-const VB12: V3 = [3.2, 0.25, -2.6];
+const VB12: V3 = [3.2, 0.3, -2.6];
 const B12: Plano = {
   t0: B12_T0,
   nome: "vira-turbinas",
@@ -453,16 +453,16 @@ const B12: Plano = {
       <>
         <Praia t={TB_PARA} alvoSombra={VB12} tamSombra={8} barracas={false} />
         <Tornado base={TORN} tt={TB_PARA} escala={1} n={900} />
-        <Ator k="ventania" p={VB12} r={-0.9} pose={{ pernaE: 0.3, pernaD: -0.2, bracoE: -2.4, bracoD: -2.5, bracoEz: 0.45, bracoDz: 0.45, tronco: 0.2 }} e={{ olhos: "determinado", boca: "sorriso", sob: "brava" }} />
-        <Ator k="davi" p={[VB12[0] + 0.15, 0, VB12[2] + 1.0]} r={PI - 0.3} pose={{ bracoE: -2.3 - v * 0.2, bracoD: -2.1 + v * 0.3, bracoEz: 0.15, cabecaX: -0.35 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} boch={0.8} s={s} vivo />
-        <Ator k="bia" p={[VB12[0] + 1.0, 0, VB12[2] + 0.5]} r={-PI / 2 - 0.4} pose={{ bracoE: -2.6 + v * 0.3, bracoD: -2.5, cabecaX: -0.45 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} s={s} vivo />
+        <Ator k="ventania" p={VB12} r={0.15} pose={{ pernaE: 0.3, pernaD: -0.2, bracoE: -2.4, bracoD: -2.5, bracoEz: 0.45, bracoDz: 0.45, tronco: 0.2 }} e={{ olhos: "determinado", boca: "sorriso", sob: "brava" }} />
+        <Ator k="davi" p={[VB12[0] - 0.62, 0, VB12[2] - 0.78]} r={0.45} pose={{ bracoE: -2.5 - v * 0.15, bracoD: -2.3 + v * 0.25, bracoEz: -0.1, cabecaX: -0.35 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} boch={0.8} s={s} vivo />
+        <Ator k="bia" p={[VB12[0] + 0.72, 0, VB12[2] - 0.72]} r={-0.45} pose={{ bracoE: -2.6 + v * 0.25, bracoD: -2.5, bracoDz: -0.1, cabecaX: -0.45 }} e={{ olhos: "determinado", boca: "reta", sob: "alta" }} s={s} vivo />
       </>
     );
   },
   cam: (f) => {
     const s = sec(B12_T0, f);
     const u = smoother(B12_T0, 113.8, s);
-    return { pos: [VB12[0] + lerp(3.6, 3.2, u), 1.55, VB12[2] + lerp(3.4, 3.0, u)], look: [VB12[0] + 0.2, 1.1, VB12[2] + 0.1], fov: 48 };
+    return { pos: [VB12[0] + lerp(1.5, 1.2, u), 1.35, VB12[2] + lerp(3.6, 3.1, u)], look: [VB12[0], 1.2, VB12[2] - 0.4], fov: 46 };
   },
 };
 // "Aí todo mundo soltou o ar ao mesmo tempo." — a onda de cor volta do meio da corrente
@@ -488,8 +488,6 @@ const B13: Plano = {
         <Tornado base={TORN} tt={tt} escala={1} desfaz={smooth(TB_SOLTA + 0.4, 118.6, s) * 0.3} />
         <Ator k="ventania" p={VB12} r={-0.9} pose={{ pernaE: 0.3, pernaD: -0.2, bracoE: -2.4, bracoD: -2.5, bracoEz: 0.45, bracoDz: 0.45, tronco: 0.2 }} e={{ olhos: soltou ? "bolinha" : "determinado", boca: soltou ? "o" : "sorriso", sob: soltou ? "alta" : "brava" }} s={s} />
         <Corrente s={s} boch={(i) => (soltou ? prende(s, 0, TB_SOLTA + i * 0.01, 0.9) : 0.9)} vivo={!soltou} />
-        <Ator k="davi" p={[CORRENTE[8].p[0] + 0.7, 0, CORRENTE[8].p[2] + 0.6]} r={CORRENTE[8].r} pose={MAOS_DADAS} e={{ olhos: "determinado", boca: soltou ? "o" : "reta", sob: "alta" }} boch={prende(s, 0, TB_SOLTA, 0.9)} s={s} vivo={!soltou} />
-        <Ator k="bia" p={[CORRENTE[9].p[0] + 0.7, 0, CORRENTE[9].p[2] + 0.6]} r={CORRENTE[9].r} pose={MAOS_DADAS} e={{ olhos: "determinado", boca: soltou ? "o" : "reta", sob: "alta" }} boch={prende(s, 0, TB_SOLTA, 0.9)} s={s} vivo={!soltou} />
       </>
     );
   },
@@ -592,7 +590,7 @@ const B17: Plano = {
       <>
         <Praia t={s} alvoSombra={[2, 0, 0]} tamSombra={18} barracas={false} />
         <Multidao n={46} seed={21} t={s} area={[-18, 22, -10, 3]} modo="aplaude" />
-        <Corrente s={s} aplaude />
+        <Corrente s={s} aplaude semHerois />
         <Ator k="davi" p={[3.2, 0, 4.2]} r={0.3} pose={{ bracoE: -2.7, bracoD: -2.7, bracoEz: 0.3, bracoDz: 0.3 }} e={{ olhos: "feliz", boca: "aberta", sob: "alta" }} bob={Math.abs(Math.sin(s * 8)) * 0.08} s={s} />
         <Ator k="bia" p={[4.0, 0, 4.0]} r={-0.2} pose={{ bracoE: -2.8, bracoD: -2.8, bracoEz: 0.35, bracoDz: 0.35 }} e={{ olhos: "feliz", boca: "aberta", sob: "alta" }} bob={Math.abs(Math.sin(s * 8 + 1)) * 0.1} s={s} />
       </>
@@ -616,7 +614,7 @@ const B18: Plano = {
     return (
       <>
         <Praia t={s} alvoSombra={[4, 0, 0]} tamSombra={18} barracas={false} />
-        <Corrente s={s} aplaude />
+        <Corrente s={s} aplaude semHerois />
         <Ator k="davi" p={[3.2, 0, 4.2]} r={PI + 0.3 - aponta * 0.6} pose={{ bracoD: lerp(-0.3, -1.6, aponta), bracoDz: aponta * 0.6, bracoE: -0.2 }} e={{ olhos: "feliz", boca: "sorriso", sob: "alta" }} s={s} />
         <Ator k="bia" p={[4.0, 0, 4.0]} r={PI - 0.2} pose={{ bracoE: -1.3 + Math.sin(s * 16) * 0.25, bracoD: -1.3 - Math.sin(s * 16) * 0.25, bracoEz: -0.3, bracoDz: -0.3 }} e={{ olhos: "feliz", boca: "aberta", sob: "alta" }} s={s} />
       </>
@@ -628,7 +626,7 @@ const B18: Plano = {
     const a = CORRENTE[4].p,
       b = CORRENTE[13].p;
     const alvo = mix3(a, b, u);
-    return { pos: [alvo[0], 1.5, alvo[2] - 4.2], look: [alvo[0], 1.2, alvo[2]], fov: 50 };
+    return { pos: [alvo[0] + 0.5, 1.55, alvo[2] + 5.8], look: [alvo[0], 1.2, alvo[2]], fov: 48 };
   },
 };
 // pôr do sol: todo mundo de mãos dadas na beira do mar; Davi e Bia sentados na areia
@@ -641,7 +639,7 @@ const B19: Plano = {
     return (
       <>
         <Praia t={s} preset="dourado" alvoSombra={[0, 0, -8]} tamSombra={24} barracas={false} />
-        {CORRENTE.map((c, i) => (
+        {CORRENTE.filter((c) => c.k !== "davi" && c.k !== "bia").map((c, i) => (
           <Ator key={i} k={c.k} p={[-14 + i * 1.55, 0, -14.5]} r={PI} pose={MAOS_DADAS} e={{ olhos: "feliz", boca: "sorriso", sob: "normal" }} s={s + i} />
         ))}
         <Ator k="davi" p={[-0.5, ySentado(0.0, 0.94) + 0.04, -4]} r={PI} pose={{ ...SENTADO, bracoE: 0.3, bracoD: 0.3, cabecaY: s > 129.6 ? -0.4 : 0 }} e={{ olhos: "feliz", boca: "sorriso", sob: "normal" }} s={s} />
@@ -843,7 +841,8 @@ const B24: Plano = {
     const u = smoother(B24_T0, 144.9, s);
     const h = cabeca(DAVI_COZ, "davi");
     const b = cabeca(BIA_COZ, "bia");
-    return { pos: [lerp(h[0] - 1.4, b[0] - 0.2, u), lerp(h[1] + 0.05, b[1] + 0.1, u), lerp(h[2] + 0.9, b[2] + 1.7, u)], look: mix3([h[0], h[1] - 0.15, h[2]], [b[0], b[1] - 0.1, b[2]], u), fov: 44 };
+    const pan = smoother(143.5, 144.15, s);
+    return { pos: [lerp(-0.55, -0.75, u), 1.32, lerp(1.75, 1.85, u)], look: mix3([h[0], h[1] - 0.12, h[2]], [b[0], b[1] - 0.06, b[2]], pan), fov: 38 };
   },
 };
 // a pergunta final: a Bia olha pra câmera, bochechas cheias, e pisca
