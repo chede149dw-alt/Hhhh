@@ -9,6 +9,7 @@ import { LabSombras, DURACAO_LAB2 } from "./sombras/Lab";
 import { LabVila, DURACAO_LABVILA } from "./sombras/LabVila";
 import { Filme2, DURACAO_FILME2 } from "./sombras/Filme2";
 import { CapaSombras } from "./sombras/Capa";
+import { LabHeroi, DURACAO_LAB3 } from "./heroi/Lab3";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -33,6 +34,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SombrasFilme" component={Filme2} durationInFrames={DURACAO_FILME2} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false }} />
     <Composition id="CapaSombras" component={CapaSombras} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="LabVila" component={LabVila} durationInFrames={DURACAO_LABVILA} fps={30} width={1080} height={1920} />
+    <Composition id="LabHeroi" component={LabHeroi} durationInFrames={DURACAO_LAB3} fps={30} width={1080} height={1920} />
     <Composition id="LabSombras" component={LabSombras} durationInFrames={DURACAO_LAB2} fps={30} width={1080} height={1920} />
     <Composition id="LabCabelo" component={TesteCabelo} durationInFrames={DURACAO_LAB} fps={30} width={1080} height={1080} />
   </>

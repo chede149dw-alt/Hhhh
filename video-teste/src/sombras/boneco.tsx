@@ -89,11 +89,15 @@ export type BonecoProps = {
   cinza?: string; // chave dos uniformes de desbotado (ver cinzaU)
   silhueta?: THREE.Material; // tudo com este material (sombra viva)
   cabeloNo?: React.ReactNode; // substitui o cabelo do spec (ex.: chapéu voando)
+  bochecha?: number; // 0..1 bochechas infladas (prendendo o ar); acima de 0.6 vão ficando vermelhas
   sombra?: boolean;
 };
 
-export const Boneco2: React.FC<BonecoProps> = ({ spec, expr, pose = {}, position = [0, 0, 0], rotY = 0, largura = 1, naMao, naMaoE, escala = 1, cinza, silhueta, cabeloNo, sombra = true }) => {
+export const Boneco2: React.FC<BonecoProps> = ({ spec, expr, pose = {}, position = [0, 0, 0], rotY = 0, largura = 1, naMao, naMaoE, escala = 1, cinza, silhueta, cabeloNo, sombra = true, bochecha = 0 }) => {
+  const bochMat = useMemo(() => new THREE.MeshStandardMaterial({ color: spec.pele, roughness: 0.55 }), [spec.pele]);
+  bochMat.color.set(spec.pele).lerp(new THREE.Color("#ff5a5a"), Math.max(0, bochecha - 0.55) * 1.4);
   const skinMat = useMemo(() => new THREE.MeshStandardMaterial({ color: spec.pele, roughness: 0.6 }), [spec.pele]);
+  skinMat.color.set(spec.pele).lerp(new THREE.Color("#e8484a"), Math.max(0, bochecha - 0.6) * 0.9);
   const faceMat = useMemo(() => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }), []);
   faceMat.map = faceTex(expr);
   faceMat.needsUpdate = true;
@@ -138,6 +142,12 @@ export const Boneco2: React.FC<BonecoProps> = ({ spec, expr, pose = {}, position
                   </mesh>
                 )}
                 <group position={[0, 0.66, 0]}>{cabeloFinal}</group>
+                {bochecha > 0.02 &&
+                  [-1, 1].map((sx) => (
+                    <mesh key={`b${sx}`} position={[sx * 0.34, 0.47, 0.6]} scale={[0.27 * bochecha, 0.22 * bochecha, 0.16 * bochecha]} material={silhueta ?? (cinza ? desbotar(bochMat, cinza) : bochMat)} castShadow={false}>
+                      <sphereGeometry args={[1, 14, 10]} />
+                    </mesh>
+                  ))}
               </group>
             </group>
           </group>

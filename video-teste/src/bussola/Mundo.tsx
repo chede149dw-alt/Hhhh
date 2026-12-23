@@ -62,7 +62,7 @@ export function makeSkyMaterial(pal: Pal = PRESETS.aurora) {
   });
 }
 
-const Ceu: React.FC<{ pal: Pal }> = ({ pal }) => {
+export const Ceu: React.FC<{ pal: Pal }> = ({ pal }) => {
   const m = useMemo(() => makeSkyMaterial(pal), [pal]);
   return (
     <mesh material={m} renderOrder={-10} frustumCulled={false}>
@@ -72,7 +72,7 @@ const Ceu: React.FC<{ pal: Pal }> = ({ pal }) => {
 };
 
 // Ambiente para reflexos (água, metal): o próprio céu num PMREM.
-const Ambiente: React.FC<{ pal: Pal }> = ({ pal }) => {
+export const Ambiente: React.FC<{ pal: Pal }> = ({ pal }) => {
   const { gl, scene } = useThree();
   useLayoutEffect(() => {
     const s = new THREE.Scene();
@@ -91,7 +91,7 @@ const Ambiente: React.FC<{ pal: Pal }> = ({ pal }) => {
 };
 
 // ---------- nuvens fofas ----------
-const Nuvens: React.FC<{ pal: Pal }> = ({ pal }) => {
+export const Nuvens: React.FC<{ pal: Pal }> = ({ pal }) => {
   const { geo, mat } = useMemo(() => {
     const r = rng(101);
     const parts: THREE.BufferGeometry[] = [];
