@@ -74,11 +74,15 @@ const ITENS: Item[] = [
   {
     nome: "fenix",
     noite: true,
-    no: <Fenix t={1} bate={0.6} brilho={1} />,
+    no: (
+      <group position={[0, 1.6, 0]}>
+        <Fenix t={1} bate={0.6} brilho={1} />
+      </group>
+    ),
     vistas: [
-      { pos: [1.6, 1.0, 2.6], look: [0, 0.3, -0.1], fov: 50 },
-      { pos: [0.0, 2.6, 0.6], look: [0, 0.2, -0.2], fov: 60 },
-      { pos: [0.35, 0.5, 0.8], look: [0, 0.42, 0.3], fov: 40 },
+      { pos: [0.4, 1.3, 5.6], look: [0, 1.6, 0], fov: 46 },
+      { pos: [2.4, 1.8, 3.4], look: [0, 1.7, 0], fov: 50 },
+      { pos: [0.3, 2.32, 0.95], look: [0, 2.22, 0.05], fov: 42 },
     ],
   },
 ];

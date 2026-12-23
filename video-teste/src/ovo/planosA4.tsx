@@ -527,7 +527,6 @@ const A32 = plano(
 );
 
 // ================= n04: o Menino da Pedra =================
-const KW0: V3 = [-6, 0, 9];
 const kaiCostas = (s: number, p: V3, r: number, pose: Pose, e: Partial<Expr>) => (
   <>
     <Ator k="kai" p={p} r={r} pose={pose} e={e} s={s} />
@@ -536,20 +535,18 @@ const kaiCostas = (s: number, p: V3, r: number, pose: Pose, e: Partial<Expr>) =>
     </group>
   </>
 );
+const KW = (s: number): V3 => [lerp(-6.8, -3.7, smooth(35.6, 37.2, s)), 0, lerp(7.7, 5.7, smooth(35.6, 37.2, s))];
 const A33 = plano(
   35.75,
   "vila-anda",
-  (s) => {
-    const p: V3 = [lerp(KW0[0], -3.4, smooth(35.75, 37.0, s)), 0, lerp(KW0[2], 6.0, smooth(35.75, 37.0, s))];
-    return (
-      <CenaVila s={s}>
-        {kaiCostas(s, p, PI * 0.8, { ...andar(s * 6, 0.45), tronco: 0.25 }, { olhos: "baixo", boca: "fechadaTriste", sob: "triste" })}
-        <Ator k="aldeao3" p={[-1.5, 0, 4.0]} r={-2.2} pose={{ bracoD: -0.4 }} e={{ olhos: "semi", boca: "sorriso", sob: "alta" }} s={s} />
-        <Ator k="aldeao4" p={[-0.8, 0, 5.2]} r={-2.0} pose={{ bracoD: -1.0, bracoE: -0.3 }} e={{ olhos: "feliz", boca: "sorriso" }} s={s} />
-      </CenaVila>
-    );
-  },
-  (s) => vai(s, 35.75, 37.0, [-8.4, 1.4, 10.8], [-7.4, 1.3, 9.8], [-5.6, 1.0, 8.6], [-3.6, 1.0, 6.2], 56, 56, 0, 0, 0.01),
+  (s) => (
+    <CenaVila s={s}>
+      {kaiCostas(s, KW(s), 2.14, { ...andar(s * 6, 0.45), tronco: 0.2, cabecaX: 0.15 }, { olhos: "baixo", boca: "fechadaTriste", sob: "triste" })}
+      <Ator k="aldeao3" p={[-6.4, 0, 9.6]} r={1.9} pose={{ bracoD: -1.5 }} e={RISO(s, 1)} s={s} />
+      <Ator k="aldeao4" p={[-7.6, 0, 8.6]} r={1.9} pose={{ bracoD: -1.0, bracoE: -0.3 }} e={RISO(s, 2)} s={s} />
+    </CenaVila>
+  ),
+  (s) => ({ pos: add([lerp(-1.9, -0.9, smooth(35.75, 37.0, s)), 1.0, 4.7], mao(s, 0.008)), look: add(KW(s), [0, 0.95, 0]), fov: 50 }),
   { mb: 1 }
 );
 const RIDENTES: [V3, number][] = [
