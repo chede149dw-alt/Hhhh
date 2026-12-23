@@ -372,7 +372,7 @@ def main():
     for k in range(9):
         celesta(M, CONGELA[1][0] + 0.4 + k * 0.27, [86, 89, 93, 91, 89, 86, 84, 86, 89][k], 0.035, 0.6)
     descongela(S, CONGELA[1][1], 0.3)
-    respingo(S, W("n02", "caiu") - 0.05)
+    respingo(S, W("n02", "caiu", 2) - 0.05)
     wah(M, W("n02", "cara") + 0.2, 0.08)
 
     # ===== testes e coisas pequenas (20 – 34) =====

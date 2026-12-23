@@ -19,7 +19,7 @@ const T_SOLTA1 = W("n01", "segundos") + 0.12;
 const T_RAIO = W("n02", "capacete");
 const T_PRENDE2 = W("n02", "ar") - 0.1;
 const T_SOLTA2 = W("n02", "Soltei") + 0.05;
-const T_CAIU = W("n02", "caiu");
+const T_CAIU = W("n02", "caiu", 2);
 const T_BOLA_PRENDE = W("n03", "Prendia") + 0.1;
 const T_BOLA_SOLTA = W("n03", "soltava") + 0.1;
 const T_VPRENDE = W("n05", "ar") + 0.0;
@@ -725,7 +725,7 @@ const A19: Plano = {
   cam: (f) => {
     const s = sec(A19_T0, f);
     const u = smoother(A19_T0, 43.4, s);
-    return { pos: [lerp(6.5, 6.0, u), 1.3, lerp(10.5, 11.0, u)], look: [lerp(-1.5, -4.5, u), lerp(1.4, 2.6, u), 3.0], fov: 56 };
+    return { pos: [lerp(3.4, 3.0, u), 1.15, lerp(8.2, 8.6, u)], look: [lerp(-2.6, -5.0, u), lerp(1.5, 2.4, u), 3.2], fov: 58 };
   },
 };
 // quer o carro-forte do banco
@@ -883,7 +883,7 @@ const DAVI24: V3 = [VENT21[0] - 0.1, 0, VENT21[2] + 1.6];
 const camA24 = (s: number): CamF => {
   const h = cabeca(DAVI24, "davi");
   const u = smoother(A24_T0, 53.6, s);
-  return { pos: [h[0] + lerp(2.7, 2.5, u), h[1] + 0.05, h[2] + 0.2], look: [h[0], h[1] - 0.18, h[2] - 0.8], fov: 52, foco: h, bokeh: 1.2 };
+  return { pos: [h[0] + lerp(2.7, 2.5, u), h[1] + 0.05, h[2] + 0.35], look: [h[0] + 0.1, h[1] - 0.18, h[2] - 0.55], fov: 54, foco: h, bokeh: 1.2 };
 };
 const A24: Plano = {
   t0: A24_T0,
@@ -1192,7 +1192,7 @@ const A33: Plano = {
       <>
         <Quarto3 t={74} />
         <Ator k="daviCasa" p={DAVI32} r={R_D32} pose={{ bracoD: -0.5 }} e={{ olhos: "normal", boca: s > T_BSOLTA && s < T_BSOLTA + 0.4 ? "o" : "reta", sob: "alta" }} boch={prende(s, 0, T_BSOLTA, 0.75)} s={s} />
-        <Ator k="bia" p={BIA32} r={R_B32} pose={{ bracoD: lerp(-0.4, -2.85, ideia), bracoDz: 0.1, cabecaX: -0.05, cabecaY: 0.2 }} e={{ olhos: ideia > 0.5 ? "feliz" : "normal", boca: ideia > 0.5 ? "aberta" : "reta", sob: "alta" }} bob={ideia > 0.5 ? Math.max(0, Math.sin((s - 75.5) * 10)) * 0.03 : 0} s={s} />
+        <Ator k="bia" p={BIA32} r={R_B32} pose={{ bracoD: lerp(-0.4, -2.85, ideia), bracoDz: 0.1, cabecaX: -0.05, cabecaY: 0.2 }} e={{ olhos: ideia > 0.5 ? "feliz" : "normal", boca: ideia > 0.5 ? "aberta" : "reta", sob: "alta" }} bob={ideia > 0.5 ? Math.max(0, Math.sin((s - 75.5) * 10)) * 0.03 : 0} s={s} vivo />
       </>
     );
   },
