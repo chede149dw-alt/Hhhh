@@ -520,9 +520,9 @@ export const Sala5: React.FC<SalaP> = ({ t, clima = DIA, quadro = {}, lampadas, 
   return (
     <group>
       {/* luzes: número fixo, só a força muda */}
-      <AmbienteCor cor={clima.noite > 0.5 ? "#4a6a78" : "#ffe6c8"} forca={lerp(0.34, 0.2, clima.noite)} />
-      <ambientLight color={clima.noite > 0.5 ? "#4f7f8c" : "#ffd9b0"} intensity={lerp(0.55, 0.3, clima.noite) + ml * 0.25} />
-      <Luz pos={[-13, 7.2, 4.5]} alvo={[0, 0.4, 0]} cor={clima.noite > 0.5 ? "#8fd8ff" : "#ffb066"} i={clima.noite > 0.5 ? 0.9 + clima.sol : 5.2 * clima.sol} tam={7.5} />
+      <AmbienteCor cor={clima.noite > 0.5 ? "#6f8c98" : "#f4eee8"} forca={lerp(0.36, 0.3, clima.noite)} />
+      <ambientLight color={clima.noite > 0.5 ? "#7fa6b0" : "#fff0e0"} intensity={lerp(0.5, 0.42, clima.noite) + ml * 0.25} />
+      <Luz pos={[-13, 7.2, 4.5]} alvo={[0, 0.4, 0]} cor={clima.noite > 0.5 ? "#a8e0ff" : "#ffcf9c"} i={clima.noite > 0.5 ? 1.5 + clima.sol * 2 : 3.9 * clima.sol} tam={7.5} />
       <pointLight position={[0, 2.35, -1.7]} color="#eaf4ff" intensity={(lp[0] + lp[1]) * 3.6} distance={9} decay={1.6} />
       <pointLight position={[0, 2.35, 2.4]} color="#eaf4ff" intensity={(lp[2] + lp[3]) * 3.6} distance={9} decay={1.6} />
       <pointLight position={[0, 1.8, -3.5]} color="#6affd0" intensity={clima.magia * 6} distance={8} decay={1.5} />
@@ -757,7 +757,7 @@ const MesaProf: React.FC = () => (
     </group>
   </group>
 );
-export const PORTA: V3 = [S5.x, 0, -3.1];
+export const PORTA: V3 = [S5.x, 0, 4.0];
 const ParedeDireita: React.FC<{ mat: THREE.Material; porta: number }> = ({ mat, porta }) => {
   const L = S5.zt - S5.zf;
   const seg = (z0: number, z1: number, y0: number, y1: number) => (

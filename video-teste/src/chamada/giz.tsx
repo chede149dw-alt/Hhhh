@@ -173,7 +173,7 @@ export const sorteio = (n: number, seed: number) => {
   return semente.get(k)!;
 };
 // estouro de pó: nuvem + migalhas que caem (dt = segundos desde o estouro)
-export const Estouro: React.FC<{ c: V3; dt: number; tam?: V3; forca?: number; n?: number; dura?: number; cores?: string[]; seed?: number; dir?: V3; op?: number; luz?: number }> = ({ c, dt, tam = [0.4, 0.8, 0.3], forca = 1, n = 60, dura = 1.6, cores = ["#f2f6fa"], seed = 1, dir = [0, 0, 0], op = 0.5, luz = 0.9 }) => {
+export const Estouro: React.FC<{ c: V3; dt: number; tam?: V3; forca?: number; n?: number; dura?: number; cores?: string[]; seed?: number; dir?: V3; op?: number; luz?: number; grao?: number }> = ({ c, dt, tam = [0.4, 0.8, 0.3], forca = 1, n = 60, dura = 1.6, cores = ["#f2f6fa"], seed = 1, dir = [0, 0, 0], op = 0.5, luz = 0.9, grao = 1 }) => {
   if (dt <= 0 || dt > dura) return null;
   const S = sorteio(n, seed);
   const u = dt / dura;
@@ -190,8 +190,8 @@ export const Estouro: React.FC<{ c: V3; dt: number; tam?: V3; forca?: number; n?
   };
   return (
     <>
-      <Graos n={n} luz={luz} f={(i) => ({ p: pos(S[i], 0.35 + S[i][5] * 0.75, 0.05), tam: (0.35 + S[i][5] * 0.6) * (0.5 + 1.3 * Math.sqrt(u)) * Math.sqrt(forca + 0.2), a: op * Math.pow(1 - u, 1.3) * Math.min(1, dt * 14), cor: cores[i % cores.length] })} />
-      <Graos n={n * 2} duro luz={luz * 1.1} f={(i) => { const q = S[i % n]; const k = i >= n ? 1.6 : 1; return { p: pos([q[k > 1 ? 1 : 0], q[2], q[k > 1 ? 0 : 1], (q[3] * 3.7 * k) % 1, q[4], q[5]], 0.7 + ((q[5] * 7 * k) % 1) * 1.1, 1.5), tam: 0.012 + 0.03 * ((q[0] * 9 * k) % 1), a: 0.95 * (1 - Math.pow(u, 3)), cor: cores[(i * 3) % cores.length] }; }} />
+      <Graos n={n} luz={luz} f={(i) => ({ p: pos(S[i], 0.35 + S[i][5] * 0.75, 0.05), tam: grao * (0.35 + S[i][5] * 0.6) * (0.5 + 1.3 * Math.sqrt(u)) * Math.sqrt(forca + 0.2), a: op * Math.pow(1 - u, 1.3) * Math.min(1, dt * 14), cor: cores[i % cores.length] })} />
+      <Graos n={n * 2} duro luz={luz * 1.1} f={(i) => { const q = S[i % n]; const k = i >= n ? 1.6 : 1; return { p: pos([q[k > 1 ? 1 : 0], q[2], q[k > 1 ? 0 : 1], (q[3] * 3.7 * k) % 1, q[4], q[5]], 0.7 + ((q[5] * 7 * k) % 1) * 1.1, 1.5), tam: grao * (0.008 + 0.022 * ((q[0] * 9 * k) % 1)), a: 0.95 * (1 - Math.pow(u, 3)), cor: cores[(i * 3) % cores.length] }; }} />
     </>
   );
 };

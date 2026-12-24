@@ -46,7 +46,7 @@ ORDEM = [
 ]
 # falas sobrepostas: (clipe, clipe de referência, palavra, deslocamento em s)
 SOBRE = [("p6", "n10", "nome", 0.12)]
-CAUDA = 0.35
+CAUDA = 1.15
 
 
 def carrega(nome: str, tempo: float) -> np.ndarray:
