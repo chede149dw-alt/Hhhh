@@ -149,8 +149,9 @@ const Diretor: React.FC<{ frame: number; capa?: boolean }> = ({ frame, capa }) =
   return null;
 };
 
-const Cena: React.FC<{ capa?: boolean }> = ({ capa }) => {
-  const frame = useCurrentFrame();
+const Cena: React.FC<{ capa?: boolean; quadros?: number[] }> = ({ capa, quadros }) => {
+  const f0 = useCurrentFrame();
+  const frame = quadros ? quadros[Math.min(f0, quadros.length - 1)] : f0;
   const { p, f, d, i } = capa ? { p: PLANO_CAPA, f: 0, d: 1, i: 0 } : planoNo(frame);
   zeraTempo();
   return (
@@ -161,7 +162,7 @@ const Cena: React.FC<{ capa?: boolean }> = ({ capa }) => {
   );
 };
 
-export const Filme5: React.FC<{ comAudio?: boolean; capa?: boolean; legenda?: boolean; rapido?: boolean }> = ({ comAudio = false, capa = false, legenda = true, rapido = false }) => {
+export const Filme5: React.FC<{ comAudio?: boolean; capa?: boolean; legenda?: boolean; rapido?: boolean; quadros?: number[] }> = ({ comAudio = false, capa = false, legenda = true, rapido = false, quadros }) => {
   // rapido: sem borrão de movimento, só para tirar quadros de teste
   if (rapido) (globalThis as { __mb?: number }).__mb = 1;
   const { width, height } = useVideoConfig();
@@ -169,7 +170,7 @@ export const Filme5: React.FC<{ comAudio?: boolean; capa?: boolean; legenda?: bo
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <ComFontes>
       <ThreeCanvas width={width} height={height} shadows flat gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }} camera={{ fov: 40, near: 0.03, far: 1200, position: [0, 5, 0] }}>
-        <Cena capa={capa} />
+        <Cena capa={capa} quadros={quadros} />
       </ThreeCanvas>
       </ComFontes>
       {!capa && legenda && <Legenda />}
@@ -178,5 +179,7 @@ export const Filme5: React.FC<{ comAudio?: boolean; capa?: boolean; legenda?: bo
   );
 };
 
+// revisão: o quadro i da composição mostra o quadro quadros[i] do filme (tudo numa página só, sem borrão)
+export const Revisa5: React.FC<{ quadros: number[] }> = ({ quadros }) => <Filme5 rapido legenda={false} quadros={quadros} />;
 // folha de planos: índice i mostra o plano i em 3 momentos (0 = começo, 1 = meio, 2 = fim), para revisar
 export const quadrosRevisao = () => PLANOS.map((p, i) => ({ nome: p.nome, a: INI[i], b: (i < PLANOS.length - 1 ? INI[i + 1] : DURACAO_FILME5) - 1 }));

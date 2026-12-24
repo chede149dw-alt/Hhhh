@@ -14,7 +14,7 @@ import { LabCidade, DURACAO_LABCIDADE } from "./heroi/LabCidade";
 import { Filme3, DURACAO_FILME3 } from "./heroi/Filme3";
 import { Filme4, DURACAO_FILME4 } from "./ovo/Filme4";
 import { LabFeras, DURACAO_LABFERAS } from "./ovo/LabFeras";
-import { Filme5, DURACAO_FILME5 } from "./chamada/Filme5";
+import { Filme5, Revisa5, DURACAO_FILME5 } from "./chamada/Filme5";
 import { Lab5, DUR_LAB5 } from "./chamada/Lab5";
 import { LabDragao, DUR_DRAGAO } from "./ovo/LabDragao";
 
@@ -43,6 +43,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LabVila" component={LabVila} durationInFrames={DURACAO_LABVILA} fps={30} width={1080} height={1920} />
     <Composition id="ChamadaFilme" component={Filme5} durationInFrames={DURACAO_FILME5} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false }} />
     <Composition id="ChamadaSemLegenda" component={Filme5} durationInFrames={DURACAO_FILME5} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false, legenda: false }} />
+    <Composition id="ChamadaRevisa" component={Revisa5} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ quadros: [0] }} calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, props.quadros.length) })} />
     <Composition id="Lab5" component={Lab5} durationInFrames={DUR_LAB5} fps={30} width={1080} height={1920} />
     <Composition id="LabDragao" component={LabDragao} durationInFrames={3} fps={30} width={1080} height={1920} defaultProps={{ vista: -2 }} />
     <Composition id="DragaoClipe" component={LabDragao} durationInFrames={DUR_DRAGAO} fps={30} width={1080} height={1920} />

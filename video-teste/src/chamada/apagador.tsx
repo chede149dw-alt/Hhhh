@@ -249,7 +249,7 @@ const C = (h: string) => new THREE.Color(h);
 
 function constroi() {
   const pele = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, emissive: C("#1fae83"), emissiveIntensity: 0.3 });
-  const placa = new THREE.MeshStandardMaterial({ vertexColors: true, map: restosTex(), roughness: 0.62, side: THREE.DoubleSide, flatShading: true });
+  const placa = new THREE.MeshStandardMaterial({ vertexColors: true, map: restosTex(), roughness: 0.85, side: THREE.DoubleSide, flatShading: true });
   const osso = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 });
   const cacos = ARD.map((c, i) => geoCaco(i + 1, c.clone().multiplyScalar(1.5)));
   const escuro = () => C("#0b2019");

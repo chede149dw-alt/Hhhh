@@ -214,8 +214,8 @@ export const monstroEm = (s: number): Mon | null => {
     A.boca = 0.45 + 0.3 * Math.sin(s * 11);
     if (s > T.engasga - 0.2) {
       const m = smooth(T.engasga - 0.2, T.engasga + 0.15, s);
-      A.maoE = mix3(A.maoE, [-0.62, 1.55, 1.15], m);
-      A.maoD = mix3(A.maoD, [0.62, 1.55, 1.15], m);
+      A.maoE = mix3(A.maoE, [-0.75, 1.12, 1.0], m);
+      A.maoD = mix3(A.maoD, [0.75, 1.12, 1.0], m);
       A.olha = [0, -0.12 * m];
       A.boca = lerp(0.3, 0.12, m);
       A.tomba = 0.05 * Math.sin(s * 34);
@@ -248,10 +248,10 @@ const NOMES: Nome[] = (() => {
     { t: 76.9, d: 0.4, x: "Sol", p: [S5.x - 0.02, 1.15, -0.9], r: [0, -PI / 2, -0.06], alt: 0.72, cor: "#ffb05a" },
     { t: 76.7, d: 0.4, x: "Nina", p: [S5.x - 0.02, 1.98, -1.75], r: [0, -PI / 2, 0.04], alt: 0.8, cor: "#ffe15a" },
     // chão
-    { t: 77.45, d: 0.45, x: "Beto", p: [0, 0.02, 1.15], r: [-PI / 2, 0, 0.12], alt: 0.72, cor: "#7fd8ff" },
+    { t: 77.45, d: 0.45, x: "Beto", p: [0, 0.02, 1.2], r: [-PI / 2, 0, PI + 0.12], alt: 0.72, cor: "#7fd8ff" },
     // teto
-    { t: 78.05, d: 0.4, x: "Davi", p: [-0.55, S5.h - 0.02, 1.35], r: [PI / 2, 0, 0.1], alt: 0.85, cor: "#ffe15a" },
-    { t: 78.2, d: 0.4, x: "Igor", p: [-0.4, S5.h - 0.02, 2.35], r: [PI / 2, 0, -0.1], alt: 0.7, cor: "#ff8ac0" },
+    { t: 78.05, d: 0.4, x: "Davi", p: [-0.55, S5.h - 0.02, 1.35], r: [PI / 2, 0, PI + 0.1], alt: 0.85, cor: "#ffe15a" },
+    { t: 78.2, d: 0.4, x: "Igor", p: [-0.4, S5.h - 0.02, 2.35], r: [PI / 2, 0, PI - 0.1], alt: 0.7, cor: "#ff8ac0" },
     // o que ele apaga
     { t: 76.0, d: 0.35, x: "Rafa", p: [-1.6, 1.24, ZQ], r: [0, 0, 0.08], alt: 0.5, cor: "#7fd8ff", ap: 79.3 },
   ];
@@ -290,7 +290,7 @@ const SUME = [
   { a: 52.42, c: 52.5, m: 52.5 },
   { a: 54.42, c: 54.6, m: 53.74 },
 ];
-const uSume = (s: number, t: number, i: number, d = 0.34) => (s < t ? 0 : s < T.voltam ? smooth(t, t + d, s) : 1 - smooth(T.voltam + 0.2 + i * 0.17, T.voltam + 0.75 + i * 0.17, s));
+const uSume = (s: number, t: number, i: number, d = 0.34) => (s < t ? 0 : s < T.voltam ? smooth(t, t + d, s) : 1 - smooth(T.voltam - 0.02 + i * 0.13, T.voltam + 0.42 + i * 0.13, s));
 
 // ---------- turma ----------
 const saida = (i: number): V3[] => {
@@ -364,7 +364,7 @@ export const alunoEm = (s: number, i: number): EstadoAtor | null => {
   // tapa a boca
   if (s > T.cala - 0.05 && s < 13.0) {
     const u = smooth(T.cala + (i % 4) * 0.04, T.cala + 0.16 + (i % 4) * 0.04, s);
-    return { ...base, pose: { ...SENTADO, bracoE: lerp(-1.12, -1.95, u), bracoD: lerp(-1.08, -1.95, u), bracoEz: -0.74 * u, bracoDz: -0.74 * u, cabecaX: 0.12 }, e: { olhos: "bolinha", boca: "nenhuma", sob: "alta", olharX: Math.sin(s * 5 + i) * 0.8 } };
+    return { ...base, pose: { ...SENTADO, bracoE: lerp(-1.12, -1.68, u), bracoD: lerp(-1.08, -1.68, u), bracoEz: -0.74 * u, bracoDz: -0.74 * u, cabecaX: 0.12 }, e: { olhos: "bolinha", boca: "nenhuma", sob: "alta", olharX: Math.sin(s * 5 + i) * 0.8 } };
   }
   const a = alvoTurma(s, i);
   if (a) {
@@ -408,10 +408,10 @@ export const teoEm = (s: number): EstadoAtor | null => {
       s: undefined,
     };
   }
-  if (s < 22.7) return { ...b, pose: { ...SENTADO, bracoE: -1.95, bracoD: -1.95, bracoEz: -0.72, bracoDz: -0.72, cabecaY: s > 21.4 ? Math.sin((s - 21.4) * 3) * 0.5 : 0 }, e: { olhos: "bolinha", boca: "nenhuma", sob: "alta", suor: true }, s: undefined };
+  if (s < 22.7) return { ...b, pose: { ...SENTADO, bracoE: -1.6, bracoD: -1.6, bracoEz: -0.72, bracoDz: -0.72, cabecaY: s > 21.4 ? Math.sin((s - 21.4) * 3) * 0.5 : 0 }, e: { olhos: "bolinha", boca: "nenhuma", sob: "alta", suor: true }, s: undefined };
   if (s < T.corre + 0.35) {
     const a = alvoTurma(s, 6);
-    const y = a ? olhaPara(S, PI, a.alvo, 1.4) * a.u : 0;
+    const y = a && !(s > 26.1 && s < 28.2) ? olhaPara(S, PI, a.alvo, 1.4) * a.u : 0;
     const trem = Math.sin(s * 47) * 0.014;
     return { ...b, r: PI + y * 0.35, pose: { ...SENTADO, bracoE: -1.3, bracoD: -1.3, cabecaY: y * 0.7 + trem, cabecaX: s > T.sai ? -0.1 : 0 }, e: s > 26.1 && s < 28.2 ? { ...MEDO, boca: "reta" } : MEDO, s: undefined };
   }
@@ -448,7 +448,7 @@ export const teoEm = (s: number): EstadoAtor | null => {
   if (s < T.sexta) {
     const pulo = s > 88.3 ? Math.abs(Math.sin(s * 8)) : 0;
     const q = s < 85.9;
-    return { ...b, p: q ? [-1.0, 0, -3.3] : [-0.72, 0, 2.3], r: q ? 0.1 : 0.62, pose: { bracoE: s > 88.3 ? -2.8 : -0.3, bracoD: s > 88.3 ? -2.8 : -0.4, bracoEz: 0.2, bracoDz: 0.2, cabecaX: -0.05 }, bob: pulo * 0.24, e: s > 86.8 || q ? FELIZ : { olhos: "bolinha", boca: "o", sob: "alta" } };
+    return { ...b, p: q ? [-1.0, 0, -3.3] : [-1.2, 0, 2.15], r: q ? 0.1 : 0.62, pose: { bracoE: s > 88.3 ? -2.8 : -0.3, bracoD: s > 88.3 ? -2.8 : -0.4, bracoEz: 0.2, bracoDz: 0.2, cabecaX: -0.05 }, bob: pulo * 0.24, e: s > 86.8 || q ? FELIZ : { olhos: "bolinha", boca: "o", sob: "alta" } };
   }
   if (s < 94.3) return { ...b, e: { olhos: "feliz", boca: "sorriso", sob: "alta" } };
   if (s < T.fim) {
@@ -466,9 +466,12 @@ export const teoGizEm = (s: number): EstadoAtor | null => {
 };
 export const maluEm = (s: number): EstadoAtor | null => {
   const b: EstadoAtor = { k: "malu", p: MALU_S, r: PI, pose: { ...SENTADO }, e: { olhos: "normal", boca: "reta", sob: "normal" }, s: s + 1 };
-  if (s > 8.4 && s < T.cala - 0.1) return { ...b, pose: { ...SENTADO, bracoD: lerp(-1.1, -1.9, smooth(8.45, 8.65, s)), bracoDz: -0.62 * smooth(8.45, 8.65, s) }, e: { olhos: "determinado", boca: "o", sob: "brava" } };
+  if (s > 8.4 && s < T.cala - 0.1) return { ...b, pose: { ...SENTADO, bracoD: lerp(-1.1, -1.62, smooth(8.45, 8.65, s)), bracoDz: -0.66 * smooth(8.45, 8.65, s) }, e: { olhos: "determinado", boca: "o", sob: "brava" } };
   if (s > 17.7 && s < T.presente + 0.35) return { ...b, r: PI + 0.35, pose: { ...SENTADO, cabecaY: 0.7, bracoE: -1.6 }, e: { olhos: "bolinha", boca: "aberta", sob: "alta" } };
-  if (s >= T.corre && s < T.malu - 0.45) return { ...alunoEm(s, 6)!, k: "malu" };
+  if (s >= T.corre && s < T.malu - 0.45) {
+    const f = alunoEm(s, 6);
+    return f ? { ...f, k: "malu" } : null;
+  }
   if (s >= T.malu - 0.45 && s < T.explode) {
     const giz = <GizMao cor="#ff8ac0" />;
     const w = Math.sin(s * 21 + 2);
@@ -481,7 +484,7 @@ export const maluEm = (s: number): EstadoAtor | null => {
   if (s >= T.explode && s < T.sexta) {
     const pulo = s > 88.3 ? Math.abs(Math.sin(s * 8 + 1)) : 0;
     const q = s < 85.9;
-    return { ...b, p: q ? [0.9, 0, -3.3] : [0.75, 0, 2.3], r: q ? -0.1 : -0.62, pose: { bracoE: s > 88.3 ? -2.8 : -0.3, bracoD: s > 88.3 ? -2.8 : -0.3, bracoEz: 0.2, bracoDz: 0.2 }, bob: pulo * 0.24, e: s > 86.9 || q ? FELIZ : SUSTO };
+    return { ...b, p: q ? [0.9, 0, -3.3] : [1.2, 0, 2.15], r: q ? -0.1 : -0.62, pose: { bracoE: s > 88.3 ? -2.8 : -0.3, bracoD: s > 88.3 ? -2.8 : -0.3, bracoEz: 0.2, bracoDz: 0.2 }, bob: pulo * 0.24, e: s > 86.9 || q ? FELIZ : SUSTO };
   }
   const a = alunoEm(s, 6);
   return a ? { ...a, k: "malu" } : null;
@@ -648,14 +651,14 @@ export const GizCai: React.FC<{ s: number }> = ({ s }) => {
 // montinhos de pó onde ficava a fileira
 const MontesPo: React.FC<{ s: number }> = ({ s }) => {
   if (s < 52 || s >= T.voltam + 0.6) return null;
-  const S = sorteio(40, 77);
+  const S = sorteio(90, 77);
   return (
     <>
       {[0, 1, 2, 3].map((i) => {
         const u = smooth(SUME[i].a + 0.1, SUME[i].a + 0.8, s) * (1 - smooth(T.voltam + 0.1, T.voltam + 0.6, s));
         const q = posAluno(i);
         if (u <= 0) return null;
-        return <Graos key={i} n={40} duro luz={0.85} f={(j) => { const a = S[j][0] * 6.28, d = Math.sqrt(S[j][1]) * 0.42; return { p: [q[0] + Math.cos(a) * d, 0.02 + (0.42 - d) * 0.16, q[2] + Math.sin(a) * d * 0.8], tam: 0.1 + S[j][2] * 0.12, a: 0.85 * u, cor: S[j][3] > 0.5 ? "#e8eef0" : "#cfd8dc" }; }} />;
+        return <Graos key={i} n={90} luz={0.8} f={(j) => { const a = S[j][0] * 6.28, d = Math.sqrt(S[j][1]) * 0.42; return { p: [q[0] + Math.cos(a) * d, 0.012 + (0.42 - d) * 0.14, q[2] + Math.sin(a) * d * 0.8], tam: 0.16 + S[j][2] * 0.14, a: 0.8 * u, cor: S[j][3] > 0.5 ? "#e8eef0" : "#cfd8dc" }; }} />;
       })}
     </>
   );
@@ -776,9 +779,9 @@ export const Mundo5: React.FC<MundoP> = ({ s, sem = [], over = {}, sala = {}, cl
       <GizCai s={s} />
       <MontesPo s={s} />
       {/* estouros de pó da fileira */}
-      {s > 51.5 && s < 56.5 && [0, 1, 2, 3].map((i) => <Estouro key={i} c={add(posAluno(i), [0, 0.75, 0])} dt={s - SUME[i].a} tam={[0.3, 0.6, 0.25]} forca={0.9} dura={1.9} n={46} seed={i + 3} op={0.5} dir={[0.5, 0, 0.1]} />)}
-      {s > 53 && s < 55 && <Estouro c={add(posAluno(0), [0, 0.45, -0.2])} dt={s - SUME[0].c} tam={[0.3, 0.35, 0.3]} forca={0.6} dura={1.3} n={36} seed={21} op={0.45} />}
-      {s > 53 && s < 55.4 && <Estouro c={add(posAluno(3), [0.5, 0.22, 0.05])} dt={s - SUME[3].m} tam={[0.15, 0.2, 0.12]} forca={0.45} dura={1.2} n={30} seed={22} op={0.5} />}
+      {s > 51.5 && s < 56.5 && [0, 1, 2, 3].map((i) => <Estouro key={i} c={add(posAluno(i), [0, 0.75, 0])} dt={s - SUME[i].a} tam={[0.3, 0.6, 0.25]} forca={0.9} dura={1.5} n={40} seed={i + 3} op={0.3} grao={0.7} dir={[0.5, 0, 0.1]} />)}
+      {s > 53 && s < 55 && <Estouro c={add(posAluno(0), [0, 0.45, -0.2])} dt={s - SUME[0].c} tam={[0.3, 0.35, 0.3]} forca={0.6} dura={1.3} n={30} seed={21} op={0.2} grao={0.5} />}
+      {s > 53 && s < 55.4 && <Estouro c={add(posAluno(3), [0.5, 0.22, 0.05])} dt={s - SUME[3].m} tam={[0.15, 0.2, 0.12]} forca={0.45} dura={1.2} n={24} seed={22} op={0.2} grao={0.4} />}
       {/* pó do quadro apagado */}
       {s > T.ap1 && s < 72.6 && [T.ap1 + 0.2, T.ap2 + 0.1].map((t, i) => <Estouro key={i} c={[0.1, QD.y, -4.1]} dt={s - t} tam={[1.6, 0.35, 0.1]} forca={0.7} dura={1.5} n={50} seed={31 + i} op={0.32} dir={[0.6, -0.3, 0.7]} />)}
       {/* a explosão colorida */}
@@ -789,9 +792,11 @@ export const Mundo5: React.FC<MundoP> = ({ s, sem = [], over = {}, sala = {}, cl
         </>
       )}
       {/* luz fria em cima do menino de giz e luz de rosto nos dois amigos */}
-      <pointLight position={[0.5, 1.9, 2.0]} color="#dff4ff" intensity={s > T.volta && s < T.explode ? 2.6 : 0} distance={4} />
-      <pointLight position={[0, 1.7, -0.9]} color="#d8f0ff" intensity={s > T.volta && s < T.explode ? 2.2 : 0} distance={4} />
+      <pointLight position={[0.5, 1.9, 2.0]} color="#eef6ff" intensity={s > T.volta && s < T.explode ? 2.2 : 0} distance={5} />
+      <pointLight position={[0.3, 2.3, -0.7]} color="#fff4ea" intensity={s > T.volta && s < T.explode ? 2.0 : 0} distance={5} />
       {/* luz colorida da festa */}
+      {/* luz de rosto: na porta durante a fuga e perto do quadro quando a turma escreve */}
+      <pointLight position={s < 63 ? [0, 1.7, 3.7] : [2.0, 1.75, -2.3]} color="#fff4ea" intensity={(s > T.corre && s < 63) || (s > 71.7 && s < T.explode) ? 2.6 : 0} distance={3.6} />
       <pointLight position={[-1.5, 2.2, 1.5]} color="#ff8ac0" intensity={s > pX && s < T.sexta ? 5 : 0} distance={7} />
       <pointLight position={[1.8, 2.2, 0.2]} color="#7fd8ff" intensity={s > pX && s < T.sexta ? 5 : 0} distance={7} />
       {extra}

@@ -311,9 +311,18 @@ export const vaoQuadro = (x: number, abre: number) => abre * 0.72 * Math.pow(Mat
 const LouçaMetade: React.FC<{ lado: 1 | -1; q: Quadro5; t: number }> = ({ lado, q, t }) => {
   const { geo, mat } = useMemo(() => {
     const geo = new THREE.PlaneGeometry(1, 1, NXQ, NYQ);
+    if (lado < 0) {
+      // a metade de baixo é espelhada: inverte os triângulos para a frente ficar virada para a sala
+      const ix = geo.index!;
+      for (let i = 0; i < ix.count; i += 3) {
+        const a = ix.getX(i);
+        ix.setX(i, ix.getX(i + 1));
+        ix.setX(i + 1, a);
+      }
+    }
     const mat = new THREE.MeshStandardMaterial({ map: lousaTex(), roughness: 0.75, side: THREE.DoubleSide });
     return { geo, mat };
-  }, []);
+  }, [lado]);
   const P = geo.getAttribute("position") as THREE.BufferAttribute,
     UVs = geo.getAttribute("uv") as THREE.BufferAttribute;
   const ab = q.abre ?? 0,
@@ -377,7 +386,7 @@ export const QuadroVivo: React.FC<{ q: Quadro5; t: number }> = ({ q, t }) => {
     const pts: V3[] = [];
     for (let i = 0; i <= 120; i++) {
       const x = -2.32 + (i / 120) * 4.64;
-      pts.push([x, jag(x), 0.012]);
+      pts.push([x, jag(x), 0.09]);
     }
     const c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
     return new THREE.TubeGeometry(c, 240, 0.011, 5);
@@ -393,8 +402,8 @@ export const QuadroVivo: React.FC<{ q: Quadro5; t: number }> = ({ q, t }) => {
       {ab > 0.01 && <Vazio t={t} p={[0, 0, -0.55]} tam={[2.5, 1.25, 1.5]} forca={0.6 + ab * 0.8} />}
       <Dentes q={q} t={t} />
       {rc > 0.01 && ab < 0.05 && (
-        <mesh geometry={linha}>
-          <meshBasicMaterial color={q.cicatriz ? "#0a1a16" : "#a8ffe0"} toneMapped={false} />
+        <mesh geometry={linha} position={[0, 0, q.cicatriz ? -0.082 : 0]}>
+          <meshBasicMaterial color={q.cicatriz ? "#123a30" : "#a8ffe0"} toneMapped={false} />
         </mesh>
       )}
       {/* moldura e calha do giz */}
@@ -521,11 +530,11 @@ export const Sala5: React.FC<SalaP> = ({ t, clima = DIA, quadro = {}, lampadas, 
     <group>
       {/* luzes: número fixo, só a força muda */}
       <AmbienteCor cor={clima.noite > 0.5 ? "#6f8c98" : "#f4eee8"} forca={lerp(0.36, 0.3, clima.noite)} />
-      <ambientLight color={clima.noite > 0.5 ? "#7fa6b0" : "#fff0e0"} intensity={lerp(0.5, 0.42, clima.noite) + ml * 0.25} />
-      <Luz pos={[-13, 7.2, 4.5]} alvo={[0, 0.4, 0]} cor={clima.noite > 0.5 ? "#a8e0ff" : "#ffcf9c"} i={clima.noite > 0.5 ? 1.5 + clima.sol * 2 : 3.9 * clima.sol} tam={7.5} />
+      <ambientLight color={clima.noite > 0.5 ? "#a9b8bc" : "#fff0e0"} intensity={lerp(0.5, 0.42, clima.noite) + ml * 0.25} />
+      <Luz pos={[-13, 7.2, 4.5]} alvo={[0, 0.4, 0]} cor={clima.noite > 0.5 ? "#cfe6f4" : "#ffcf9c"} i={clima.noite > 0.5 ? 1.5 + clima.sol * 2 : 3.9 * clima.sol} tam={7.5} />
       <pointLight position={[0, 2.35, -1.7]} color="#eaf4ff" intensity={(lp[0] + lp[1]) * 3.6} distance={9} decay={1.6} />
       <pointLight position={[0, 2.35, 2.4]} color="#eaf4ff" intensity={(lp[2] + lp[3]) * 3.6} distance={9} decay={1.6} />
-      <pointLight position={[0, 1.8, -3.5]} color="#6affd0" intensity={clima.magia * 6} distance={8} decay={1.5} />
+      <pointLight position={[0, 2.75, -4.0]} color="#8affdc" intensity={clima.magia * 4} distance={8} decay={1.5} />
       {/* chão e teto */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, (S5.zf + S5.zt) / 2]} material={m.chao} receiveShadow>
         <planeGeometry args={[S5.x * 2 + 0.4, S5.zt - S5.zf]} />
@@ -720,7 +729,7 @@ const MesaProf: React.FC = () => (
       </mesh>
     ))}
     {/* maçã, livros, globo */}
-    <group position={[-0.5, 0.79, 0.05]}>
+    <group position={[-0.58, 0.79, -0.12]}>
       {["#c8483a", "#2f6fc4", "#e8b030"].map((c, i) => (
         <mesh key={c} position={[i * 0.02, 0.025 + i * 0.05, 0]} rotation={[0, i * 0.2, 0]} material={M(c, 0.7)} castShadow>
           <boxGeometry args={[0.34, 0.045, 0.25]} />
@@ -733,7 +742,7 @@ const MesaProf: React.FC = () => (
         <cylinderGeometry args={[0.005, 0.005, 0.05, 6]} />
       </mesh>
     </group>
-    <group position={[0.52, 0.79, -0.05]}>
+    <group position={[0.62, 0.79, -0.12]}>
       <mesh position={[0, 0.02, 0]} material={M("#5a3a1e", 0.5)} castShadow>
         <cylinderGeometry args={[0.09, 0.11, 0.04, 20]} />
       </mesh>
