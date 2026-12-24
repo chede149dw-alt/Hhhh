@@ -1,7 +1,7 @@
 // Rostos 2D pintados na frente da cabeça-cubo. Cada expressão vira uma textura (com cache).
 import { canvasTex } from "./tex";
 
-export type Olhos = "normal" | "bolinha" | "fechado" | "feliz" | "determinado" | "baixo" | "semi";
+export type Olhos = "normal" | "bolinha" | "fechado" | "feliz" | "determinado" | "baixo" | "semi" | "branco";
 export type Boca = "reta" | "sorriso" | "o" | "aberta" | "tremida" | "fechadaTriste" | "nenhuma";
 export type Sobrancelha = "normal" | "alta" | "brava" | "triste" | "nenhuma";
 
@@ -41,6 +41,22 @@ function eye(ctx: CanvasRenderingContext2D, cx: number, cy: number, e: Expr, sid
       ctx.fillStyle = INK;
       ctx.beginPath();
       ctx.arc(cx + ox * 1.4, cy + oy * 1.4, 11, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "branco": {
+      // olho sem pupila: anel escuro borrado e miolo branco
+      const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, 50);
+      g.addColorStop(0, "rgba(30,40,52,0.95)");
+      g.addColorStop(0.7, "rgba(40,52,66,0.55)");
+      g.addColorStop(1, "rgba(60,70,90,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 50, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 25, 33, 0, 0, Math.PI * 2);
       ctx.fill();
       break;
     }
