@@ -14,6 +14,7 @@ import { LabCidade, DURACAO_LABCIDADE } from "./heroi/LabCidade";
 import { Filme3, DURACAO_FILME3 } from "./heroi/Filme3";
 import { Filme4, DURACAO_FILME4 } from "./ovo/Filme4";
 import { LabFeras, DURACAO_LABFERAS } from "./ovo/LabFeras";
+import { LabDragao, DUR_DRAGAO } from "./ovo/LabDragao";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -38,6 +39,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SombrasFilme" component={Filme2} durationInFrames={DURACAO_FILME2} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false }} />
     <Composition id="CapaSombras" component={CapaSombras} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="LabVila" component={LabVila} durationInFrames={DURACAO_LABVILA} fps={30} width={1080} height={1920} />
+    <Composition id="LabDragao" component={LabDragao} durationInFrames={3} fps={30} width={1080} height={1920} defaultProps={{ vista: -2 }} />
+    <Composition id="DragaoClipe" component={LabDragao} durationInFrames={DUR_DRAGAO} fps={30} width={1080} height={1920} />
     <Composition id="LabFeras" component={LabFeras} durationInFrames={DURACAO_LABFERAS} fps={30} width={1080} height={1920} />
     <Composition id="OvoSemLegenda" component={Filme4} durationInFrames={DURACAO_FILME4} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false, legenda: false }} />
     <Composition id="OvoFilme" component={Filme4} durationInFrames={DURACAO_FILME4} fps={30} width={1080} height={1920} defaultProps={{ comAudio: false }} />
