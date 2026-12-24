@@ -15,17 +15,17 @@ def main(entrada, saida):
     grad = Image.new("L", (1, H))
     for y in range(H):
         a = 0
-        if y < 760:
-            a = int(190 * (1 - y / 760) ** 1.2)
-        elif y > 1350:
-            a = int(130 * ((y - 1350) / (H - 1350)) ** 1.3)
+        if y < 420:
+            a = int(110 * (1 - y / 420) ** 1.2)
+        elif y > 950:
+            a = int(min(1, (y - 950) / 420) * 185)
         grad.putpixel((0, y), a)
     escuro = Image.new("RGBA", (W, H), (4, 22, 18, 255))
     escuro.putalpha(grad.resize((W, H)))
     base.alpha_composite(escuro)
-    texto_centro(base, 250, "NUNCA", 170, (255, 255, 255), espaco=6, cor_contorno=(4, 30, 24))
-    texto_centro(base, 430, "RESPONDA", 160, (255, 214, 60), contorno=13, espaco=3, cor_contorno=(4, 30, 24))
-    visor(base, 1580, "CAIO LUZ?")
+    texto_centro(base, 1150, "NUNCA", 170, (255, 255, 255), espaco=6, cor_contorno=(4, 30, 24))
+    texto_centro(base, 1330, "RESPONDA", 160, (255, 214, 60), contorno=13, espaco=3, cor_contorno=(4, 30, 24))
+    visor(base, 1590, "CAIO LUZ?")
     base.convert("RGB").save(saida, quality=95)
     print("capa:", saida)
 
