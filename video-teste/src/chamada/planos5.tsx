@@ -3,7 +3,7 @@ import React from "react";
 import { Plano, CamF, W, cabeca, clamp, lerp, smooth, smoother, V3 } from "./kit5";
 import { PI, vai, snap, add, mao, orb } from "./cams5";
 import { plano } from "../ovo/planosA4";
-import { Mundo5, MundoP, T, cabSent, cabMon, monstroEm, Livro, PROF_P, velhaEm, TEO_S } from "./mundo5";
+import { GizMao, Mundo5, MundoP, T, cabSent, cabMon, monstroEm, Livro, PROF_P, velhaEm, TEO_S } from "./mundo5";
 import { Estouro, Escrita, Graos, sorteio } from "./giz";
 import { Relogio, FOTO5, QD, S5, Sala5, DIA } from "./sala";
 import { MaoApagador } from "./apagador";
@@ -130,18 +130,18 @@ const D: Plano[] = [
   plano(62.93, "eu não", M({ sem: ["prof", "al4", "al7", "al8", "al9", "malu"] }), (s) => vai(s, 62.93, 64.0, [0.35, 0.65, -0.55], [0.25, 0.75, -0.35], [0, 1.05, 0.95], [0, 1.1, 0.95], 52, 48, 0.08, 0.02), { grade: FRIO }),
   plano(64.0, "a ideia", M({ sem: ["prof", "malu", "monstro"], over: { teo: { r: PI } } }), (s) => snap(s, 64.12, [0, 1.3, 0.95], [-0.12, 0.0, -1], 1.7, 1.1, 40), { grade: FRIO }),
   plano(65.0, "a gente escreve!", M({ sem: ["prof"] }), (s) => tremeSempre({ pos: add([-2.9, 0.75, lerp(-3.7, -3.95, smooth(65, 66.1, s))], mao(s, 0.01)), look: [-1.9, 1.0, lerp(0.4, -2.2, smooth(65.2, 66.0, s))], fov: 66 }, s, 0.015), { mb: 1, grade: FRIO }),
-  plano(66.1, "pega o giz", M({ sem: ["monstro"], over: { teo: { r: 0.3, pose: { bracoD: -2.75, bracoDz: 0.25, bracoE: -0.35, cabecaX: -0.08 }, e: { olhos: "determinado", boca: "sorriso", sob: "brava" } } } }), (s) => snap(s, 66.3, [-1.45, 1.3, -3.6], [0.35, -0.05, 1], 2.3, 1.75, 44), { grade: FRIO }),
+  plano(66.1, "pega o giz", M({ sem: ["monstro"], over: { teo: { r: 0.3, pose: { bracoD: -2.75, bracoDz: 0.25, bracoE: -0.35, cabecaX: -0.08 }, e: { olhos: "determinado", boca: "sorriso", sob: "brava" } } } }), (s) => snap(s, 66.3, [-1.27, 1.45, -3.6], [0.35, -0.05, 1], 2.6, 2.2, 50), { grade: FRIO }),
   plano(66.72, "bem grande", M({ sem: ["monstro"] }), (s) => vai(s, 66.72, 67.75, [-0.4, 1.35, -0.7], [-0.15, 1.45, -1.0], [-0.4, 1.6, -4.3], [-0.1, 1.65, -4.3], 56, 54), { grade: FRIO }),
   plano(67.75, "Caio Luz", M({ sem: ["monstro"] }), (s) => vai(s, 67.75, 68.35, [1.9, 1.5, -3.55], [1.95, 1.5, -3.5], [0.35, 1.5, -4.0], [0.6, 1.5, -4.0], 54, 52, -0.05, 0), { mb: 1, grade: FRIO }),
-  plano(68.35, "ele percebe", M(), (s) => snap(s, 68.6, add(cabMon(s), [0, 0.05, 0]), [0.15, 0.02, -1], 2.4, 1.35, 46), { mb: 1, grade: FRIO }),
+  plano(68.35, "ele percebe", M(), (s) => snap(s, 68.6, add(cabMon(s), [0, -0.05, 0]), [0.22, -0.08, -1], 2.05, 1.8, 62), { mb: 1, grade: FRIO }),
   plano(68.85, "ele apagou", M({ monstro: { semPo: true } }), (s) => vai(s, 68.85, 69.6, [2.35, 2.4, -2.65], [2.25, 2.3, -2.6], [-0.1, 1.55, -4.2], [0.1, 1.55, -4.2], 62, 60, 0.05, 0.02), { mb: 1, grade: FRIO }),
   plano(69.6, "escrevi de novo", M({ sem: ["monstro"] }), (s) => vai(s, 69.6, 70.5, [0.3, 1.25, -1.4], [0.15, 1.35, -1.75], [-0.1, 1.65, -4.3], [0, 1.68, -4.3], 56, 52, -0.06, 0.03), { grade: FRIO }),
   plano(70.5, "mais rápido", M({ monstro: { semPo: true } }), (s) => treme(vai(s, 70.5, 71.1, [-2.6, 1.7, -2.5], [-2.5, 1.6, -2.6], [0.2, 1.6, -4.2], [0.3, 1.5, -4.0], 60, 58, -0.06, -0.02), s, T.ap2, 0.05), { mb: 1, grade: FRIO }),
   plano(71.1, "encurralado", M({ sem: ["monstro"] }), (s) => tremeSempre(vai(s, 71.1, 71.8, [0.55, 1.95, -1.55], [0.65, 1.8, -1.8], [1.0, 0.8, -3.35], [1.0, 0.78, -3.35], 46, 42, 0.1, 0.05), s, 0.01), { grade: FRIO }),
-  plano(71.8, "a Malu pega um giz", (s) => M({ sem: ["monstro", "teo"], over: s > 72.0 ? { malu: { r: lerp(PI, 0.35, smooth(72.0, 72.22, s)), pose: { bracoD: lerp(-0.95, -2.75, smooth(72.1, 72.32, s)), bracoDz: 0.25, bracoE: -0.35, cabecaX: -0.06 }, e: { olhos: "determinado", boca: "sorriso", sob: "brava" } } } : {} })(s), (s) => vai(s, 71.8, 72.65, [2.75, 1.45, -1.35], [2.45, 1.4, -1.75], [1.85, 1.1, -3.6], [1.78, 1.25, -3.6], 50, 46), { mb: 1, grade: FRIO }),
+  plano(71.8, "a Malu pega um giz", (s) => M({ sem: ["monstro", "teo"], over: s > 72.0 ? { malu: { r: lerp(PI, 0.35, smooth(72.0, 72.22, s)), pose: { bracoD: lerp(-0.95, -2.75, smooth(72.1, 72.32, s)), bracoDz: 0.25, bracoE: -0.35, cabecaX: -0.06 }, e: { olhos: "determinado", boca: "sorriso", sob: "brava" } } } : {} })(s), (s) => vai(s, 71.8, 72.65, [2.75, 1.45, -1.35], [2.45, 1.4, -1.75], [1.95, 1.15, -3.6], [1.98, 1.35, -3.6], 54, 54), { mb: 1, grade: FRIO }),
   plano(72.65, "e escreve", M({ sem: ["monstro"] }), (s) => vai(s, 72.65, 73.05, [0.1, 1.55, -2.35], [0.15, 1.6, -2.45], [0.7, 1.75, -4.3], [0.7, 1.75, -4.3], 52, 50), { grade: FRIO }),
-  plano(73.03, "o professor também", M({ sem: ["monstro"] }), (s) => vai(s, 73.03, 74.2, [2.35, 1.2, -2.2], [2.3, 1.35, -2.45], [2.05, 1.5, -3.72], [2.05, 1.52, -3.72], 44, 40, 0.06, 0), { grade: FRIO }),
-  plano(74.2, "a turma voltou!", M({ sem: ["caio", "monstro"] }), (s) => tremeSempre(vai(s, 74.2, 75.3, [0.9, 0.85, 3.2], [1.1, 0.9, 3.1], [3.9, 1.15, 4.0], [3.6, 1.1, 3.9], 62, 60, 0.05, 0), s, 0.015), { mb: 1, grade: FRIO }),
+  plano(73.03, "o professor também", (s) => M({ sem: ["monstro", "malu", "teo"], over: { prof: { r: 0.3, naMao: <GizMao cor="#9dff9a" />, pose: { bracoD: lerp(-0.6, -2.7, smooth(73.25, 73.5, s)), bracoDz: 0.25, bracoE: -0.35, cabecaX: -0.04 }, e: { olhos: "determinado", boca: s > 73.3 ? "sorriso" : "reta", sob: "brava" } } } })(s), (s) => vai(s, 73.03, 74.2, [2.75, 1.5, -1.3], [2.6, 1.5, -1.65], [2.25, 1.55, -3.72], [2.32, 1.65, -3.72], 52, 52, 0.06, 0), { grade: FRIO }),
+  plano(74.2, "a turma voltou!", M({ sem: ["caio", "monstro"] }), (s) => tremeSempre(vai(s, 74.2, 75.3, [1.1, 1.55, 1.5], [0.7, 1.6, 0.9], [3.9, 1.1, 4.0], [3.0, 1.05, 3.4], 58, 58, 0.05, 0), s, 0.015), { mb: 1, grade: FRIO }),
   plano(75.3, "correria", M({ sem: ["monstro"] }), (s) => tremeSempre(vai(s, 75.3, 75.95, [1.6, 0.5, -0.4], [1.6, 0.5, -0.7], [1.9, 1.0, 3.4], [1.7, 1.05, 3.2], 64, 64, -0.08, -0.04), s, 0.02), { mb: 1, grade: FRIO }),
   plano(75.95, "nome no quadro", M({ sem: ["monstro"] }), (s) => vai(s, 75.95, 76.68, [0.35, 1.7, -0.9], [0.25, 1.75, -1.3], [-0.05, 1.7, -4.3], [-0.05, 1.7, -4.3], 62, 58), { grade: FRIO }),
   plano(76.68, "nome na parede", M({ sem: ["monstro"] }), (s) => vai(s, 76.68, 77.4, [0.7, 1.6, -0.5], [0.95, 1.6, -0.8], [3.8, 1.5, -1.35], [3.8, 1.55, -1.45], 58, 56), { mb: 1, grade: FRIO }),

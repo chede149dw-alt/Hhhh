@@ -121,7 +121,7 @@ export const monstroEm = (s: number): Mon | null => {
   const av = smoother(T.busca, T.busca + 1.3, s);
   z = lerp(z, -1.55, av);
   let r = 0;
-  if (s > 67) r = lerp(0, PI, smoother(68.15, T.ap1 + 0.05, s));
+  if (s > 67) r = lerp(0, PI, smoother(67.9, 68.55, s));
   if (s > 74) r = chaves(s, [[74.2, PI], [74.9, PI * 1.9], [76.0, PI * 2], [76.6, PI * 2.45], [77.3, PI * 2.45], [77.8, PI * 1.6], [78.4, PI * 1.6], [78.9, PI * 1.02], [79.7, PI * 1.02], [80.3, PI * 1.9], [80.9, PI * 2]]);
   const k = lerp(0.72, 1.06, sai);
   const p: V3 = [x, y, z];
