@@ -148,7 +148,7 @@ const D: Plano[] = [
   plano(77.4, "nome no chão", M({ sem: ["monstro", "al5", "al7"] }), (s) => vai(s, 77.4, 78.0, [-0.25, 2.1, 0.0], [-0.15, 2.0, 0.1], [0, 0.3, 1.45], [0, 0.3, 1.4], 56, 52, 0.12, 0.05), { mb: 1, grade: FRIO }),
   plano(78.0, "nome no teto!", M({ sem: ["monstro", "al9"] }), (s) => vai(s, 78.0, 78.98, [0.1, 0.75, 0.2], [0.05, 0.85, 0.45], [-0.45, 2.35, 2.6], [-0.45, 2.45, 2.5], 64, 60, -0.06, -0.02), { mb: 1, grade: FRIO }),
   plano(78.98, "ele apagava um", M({ sem: ["prof"] }), (s) => vai(s, 78.98, 79.85, [-2.9, 1.5, -2.4], [-2.8, 1.45, -2.5], [-1.0, 1.5, -3.6], [-0.9, 1.5, -3.6], 62, 60), { mb: 1, grade: FRIO }),
-  plano(79.85, "nasciam dez!", M({ sem: ["caio"] }), (s) => {
+  plano(79.85, "nasciam dez!", M({ sem: ["caio", "al5", "al7"] }), (s) => {
     const u = smoother(79.85, 81.0, s);
     const a = lerp(-0.7, 0.75, u);
     return { pos: add([Math.sin(a) * 2.7, lerp(1.9, 2.5, u), 2.1 + Math.cos(a) * 0.9], mao(s, 0.01)), look: [0, 1.5, -2.2], fov: 74, roll: lerp(0.06, -0.06, u) };
