@@ -1,4 +1,4 @@
-"""Passo 2: treina o reconhecedor de golpes (rede convolucional causal, ~60 mil pesos).
+"""Passo 2: treina o reconhecedor de golpes (rede convolucional causal, ~122 mil pesos).
 
 Recebe som em tempo real e, a cada 20 ms, dá a chance de cada golpe ter acabado de ser dito.
 Uso: python treinar.py <pasta_preparada> <pasta_fleurs> <saida.npz> <minutos> [rede_anterior.npz]
@@ -62,14 +62,20 @@ def ambiente(x, rng):
     return np.fft.irfft(X * 10 ** (k / 20))[:len(x)]
 
 
-def exemplo(rng, pos, neg, falas, sons):
+def exemplo(rng, pos, neg, falas, sons, papos):
     n = QUADROS * SALTO
     x = np.zeros(n)
     alvo = np.zeros((QUADROS, C), np.float32); peso = np.ones((QUADROS, C), np.float32)
     t = int(rng.uniform(0, .8) * SR)
     so_fala = rng.random() < .35
     while t < n:
-        if so_fala or rng.random() < .22:
+        if papos and rng.random() < (.55 if so_fala else .2):
+            f = papos[rng.integers(len(papos))]
+            d = int(rng.uniform(.4, 5) * SR); i = rng.integers(0, max(1, len(f) - d))
+            c = f[i:i + d] / 32768.; ev = []
+            # "vai" aparece de verdade na conversa (e só vale com a Genki Dama pronta): não conta nem a favor nem contra
+            peso[t // SALTO:(t + len(c)) // SALTO + 5, CLASSES.index("vai")] = 0
+        elif so_fala or rng.random() < .22:
             f = falas[rng.integers(len(falas))]
             d = int(rng.uniform(.6, 6) * SR); i = rng.integers(0, max(1, len(f) - d))
             c = f[i:i + d]; c = c / (np.abs(c).max() + 1e-6) * rng.uniform(.4, 1); ev = []
@@ -121,12 +127,13 @@ def trabalhador(fila, semente, prep, fundo):
             return g[rng.integers(len(g))]
     arqs = carregar_fundo(fundo)[0]
     falas = [ler_fala(arqs[i]) for i in rng.choice(len(arqs), min(220, len(arqs)), replace=False)]
+    papos = d.get("papos", [])
     sons = []
     for f in glob.glob(str(pathlib.Path(__file__).resolve().parents[2] / "src/main/resources/assets/gritodepoder/sounds/*.ogg")):
         b = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True).stdout
         sons.append(np.frombuffer(b, "<i2") / 32768.)
     while True:
-        fila.put([np.stack(z) for z in zip(*(exemplo(rng, Pos(), neg, falas, sons) for _ in range(32)))])
+        fila.put([np.stack(z) for z in zip(*(exemplo(rng, Pos(), neg, falas, sons, papos) for _ in range(32)))])
 
 
 # ------------------------------------------------------------------ rede (JAX)

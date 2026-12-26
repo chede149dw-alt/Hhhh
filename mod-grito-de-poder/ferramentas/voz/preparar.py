@@ -134,6 +134,18 @@ def gerar_voz(args):
     return saida
 
 
+def papo(args):
+    """Conversa empolgada de jogo, com outras alturas de voz: ensina que animação não é golpe."""
+    arq, semente = args
+    rng = np.random.default_rng(semente)
+    x = ler(arq); a = analisar(x)
+    saida = [(x / np.abs(x).max() * 32000).astype(np.int16)]
+    for _ in range(9):
+        y, _m = juntar([a], [len(x) / SR * rng.uniform(.8, 1.25)], float(np.exp(rng.uniform(np.log(.72), np.log(1.6)))), float(rng.uniform(.84, 1.24)), rng)
+        saida.append((y * 32000).astype(np.int16))
+    return saida
+
+
 def robo(args):
     """Vozes de robô (espeak): pouco naturais, mas trazem sotaques e timbres que as gravações não têm."""
     variante, semente, pasta = args
@@ -167,5 +179,6 @@ if __name__ == "__main__":
         for r in p.map(gerar_voz, vozes): clipes += r
         n = len(clipes)
         for r in p.map(robo, robos): clipes += r
-    pickle.dump({"clipes": clipes, "naturais": n}, open(SAIDA / "clipes.pkl", "wb"))
+        papos = [y for r in p.map(papo, [(str(f), 200 + i) for i, f in enumerate(sorted(FALAS.glob("papo_*.wav")))]) for y in r]
+    pickle.dump({"clipes": clipes, "naturais": n, "papos": papos}, open(SAIDA / "clipes.pkl", "wb"))
     print("clipes:", len(clipes), "naturais:", n, "segundos:", round(sum(len(c[0]) for c in clipes) / SR))

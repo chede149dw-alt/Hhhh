@@ -2,7 +2,7 @@
 
 Uso: python avaliar.py <rede.npz> <pasta_falas> <pasta_fleurs> [pasta_preparada]
 """
-import sys, collections
+import sys, collections, glob
 import numpy as np, jax, jax.numpy as jnp
 import treinar as T
 from preparar import CLASSES, SR, TESTE, SIMPLES, ler
@@ -65,4 +65,6 @@ if __name__ == "__main__":
         x = T.ler_fala(a); x = x / (np.abs(x).max() + 1e-6) * .7; seg += len(x) / SR
         cont.update(c for _, c in eventos(rodar(x)))
     print(f"== fala comum (reserva): {seg/60:.0f} min, golpes sem querer: {dict(cont)}")
-    print("== papo de jogo:", eventos(rodar(ler(f"{sys.argv[2]}/papo.wav"))))
+    # Conversa empolgada: papo.wav e prova_papo_* ficam fora do treino; papo_* entram nele.
+    for a in sorted(glob.glob(f"{sys.argv[2]}/*papo*.wav")):
+        print("== papo", a.split("/")[-1], [(round(t, 1), c) for t, c in eventos(rodar(ler(a)))])
