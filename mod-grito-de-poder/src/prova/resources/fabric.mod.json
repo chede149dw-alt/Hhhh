@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "id": "gritodepoder-prova", "version": "1", "name": "Prova",
+  "entrypoints": { "fabric-gametest": ["br.com.gritodepoder.prova.ProvaPoderes"] }, "depends": { "gritodepoder": "*" } }

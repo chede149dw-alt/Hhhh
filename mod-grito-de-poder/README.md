@@ -43,6 +43,7 @@ O som do microfone é analisado no próprio computador e **nunca é gravado nem 
 ```bash
 gradle build                       # gera o .jar em build/libs
 gradle test                        # testes do reconhecimento de voz
+gradle runProva                    # provas das regras num servidor dedicado, sem tela
 gradle runClient                   # abre o jogo com o mod
 gradle runDemo -Pcena=kamehameha   # cena automática com fotos (primeira, genki, naruto, aura, voz)
 ```

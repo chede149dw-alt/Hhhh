@@ -5,6 +5,8 @@ plugins {
 sourceSets {
     // Cenas de demonstração para desenvolvimento; não entra no .jar.
     demo
+    // Provas dos golpes num servidor dedicado; também não entra.
+    prova
 }
 
 version = "${mod_version}+${minecraft_version}"
@@ -19,8 +21,15 @@ loom {
             sourceSet sourceSets.client
         }
         'gritodepoder-demo' { sourceSet 'demo' }
+        'gritodepoder-prova' { sourceSet 'prova' }
     }
     runs {
+        prova {
+            server()
+            source sourceSets.prova
+            runDir 'build/prova'
+            property 'fabric-api.gametest'
+        }
         demo {
             client()
             source sourceSets.demo
@@ -56,6 +65,10 @@ sourceSets {
     demo {
         compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.runtimeClasspath
+    }
+    prova {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }
     test {
         compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
