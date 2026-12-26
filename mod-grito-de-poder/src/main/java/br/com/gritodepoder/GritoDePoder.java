@@ -1,0 +1,108 @@
+package br.com.gritodepoder;
+
+import br.com.gritodepoder.entidade.EsferaEnergia;
+import br.com.gritodepoder.poder.Lutadores;
+import br.com.gritodepoder.poder.Poder;
+import br.com.gritodepoder.rede.EfeitoS2C;
+import br.com.gritodepoder.rede.EstadoS2C;
+import br.com.gritodepoder.rede.VozC2S;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.GameRules;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.Arrays;
+
+public class GritoDePoder implements ModInitializer {
+    public static final String ID = "gritodepoder";
+    public static final Logger LOG = LoggerFactory.getLogger("Grito de Poder");
+
+    public static final ResourceKey<DamageType> DANO_ENERGIA = ResourceKey.create(Registries.DAMAGE_TYPE, id("energia"));
+
+    /** /gamerule poderesQuebramBlocos false protege as construções. */
+    public static final GameRules.Key<GameRules.BooleanValue> QUEBRAM_BLOCOS = GameRuleRegistry.register(
+            "poderesQuebramBlocos", GameRules.Category.PLAYER, GameRuleFactory.createBooleanRule(true));
+
+    public static final EntityType<EsferaEnergia> ESFERA = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE, id("esfera_energia"),
+            EntityType.Builder.<EsferaEnergia>of(EsferaEnergia::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(12).updateInterval(1).fireImmune().build("esfera_energia"));
+
+    public static ResourceLocation id(String caminho) {
+        return ResourceLocation.fromNamespaceAndPath(ID, caminho);
+    }
+
+    @Override
+    public void onInitialize() {
+        Sons.registrar();
+
+        PayloadTypeRegistry.playC2S().register(VozC2S.TYPE, VozC2S.CODEC);
+        PayloadTypeRegistry.playS2C().register(EstadoS2C.TYPE, EstadoS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(EfeitoS2C.TYPE, EfeitoS2C.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(VozC2S.TYPE, (voz, ctx) -> Lutadores.ouvir(ctx.player(), voz));
+
+        ServerTickEvents.END_SERVER_TICK.register(Lutadores::tick);
+        ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> Lutadores.esquecer(h.getPlayer()));
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> Lutadores.limpar());
+
+        AttackEntityCallback.EVENT.register((jogador, mundo, mao, alvo, hit) -> {
+            if (jogador instanceof ServerPlayer sp && Lutadores.acertarComRasengan(sp, alvo.position().add(0, alvo.getBbHeight() * 0.5, 0)))
+                return InteractionResult.SUCCESS;
+            return InteractionResult.PASS;
+        });
+        AttackBlockCallback.EVENT.register((jogador, mundo, mao, pos, lado) -> {
+            if (jogador instanceof ServerPlayer sp && Lutadores.acertarComRasengan(sp, pos.getCenter()))
+                return InteractionResult.SUCCESS;
+            return InteractionResult.PASS;
+        });
+
+        registrarComandos();
+    }
+
+    /** Comandos de trapaça/teste (precisam de permissão de operador). */
+    private static void registrarComandos() {
+        CommandRegistrationCallback.EVENT.register((d, reg, amb) -> d.register(Commands.literal("grito")
+                .requires(s -> s.hasPermission(2))
+                .then(Commands.literal("ki").executes(c -> {
+                    Lutadores.encherKi(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> Component.translatable("gritodepoder.comando.ki"), false);
+                    return 1;
+                }))
+                .then(Commands.literal("soltar").then(Commands.argument("poder", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(Poder.TODOS).map(p -> p.id), b))
+                        .executes(c -> {
+                            Poder p = Poder.porId(StringArgumentType.getString(c, "poder"));
+                            if (p == null) {
+                                c.getSource().sendFailure(Component.translatable("gritodepoder.comando.desconhecido"));
+                                return 0;
+                            }
+                            Lutadores.ouvir(c.getSource().getPlayerOrException(),
+                                    new VozC2S((byte) p.ordinal(), VozC2S.SOLTAR, 0.8F));
+                            return 1;
+                        })))));
+    }
+}

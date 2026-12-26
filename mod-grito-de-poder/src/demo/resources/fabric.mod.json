@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "id": "gritodepoder-demo", "version": "1", "name": "Demo", "environment": "client",
+  "entrypoints": { "client": ["br.com.gritodepoder.demo.Demo"] }, "mixins": ["demo.mixins.json"], "depends": { "gritodepoder": "*" } }

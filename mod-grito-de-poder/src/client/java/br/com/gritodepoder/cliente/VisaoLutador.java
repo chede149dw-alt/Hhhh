@@ -1,0 +1,92 @@
+package br.com.gritodepoder.cliente;
+
+import br.com.gritodepoder.poder.Fase;
+import br.com.gritodepoder.poder.Poder;
+import br.com.gritodepoder.rede.EstadoS2C;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+/** O que este computador sabe sobre um lutador, suavizado para desenhar entre um tick e outro. */
+public final class VisaoLutador {
+    public final int entidade;
+    public Poder poder;
+    public Fase fase;
+    public boolean transformado;
+    public float ki = 100, volume;
+    public int ticksFase;
+    public int semNoticias;
+
+    private float cargaAnt, carga, cargaAlvo;
+    private float alcanceAnt, alcance, alcanceAlvo;
+    private float auraAnt, aura;
+
+    /** Feixe que acabou de terminar: some afinando em vez de sumir de uma vez. */
+    public static final int TICKS_APAGANDO = 7;
+    public int apagando;
+    public float cargaApagando, alcanceApagando;
+
+    /** Rastro do Chidori. */
+    public final Deque<Vec3> rastro = new ArrayDeque<>();
+
+    VisaoLutador(int entidade) {
+        this.entidade = entidade;
+    }
+
+    void receber(EstadoS2C e) {
+        Poder novo = Poder.porIndice(e.poder());
+        Fase novaFase = novo == null ? null : Fase.TODAS[Mth.clamp(e.fase(), 0, Fase.TODAS.length - 1)];
+        semNoticias = 0;
+        ki = e.ki();
+        volume = e.volume();
+        transformado = e.transformado();
+        if (novo != poder || novaFase != fase) {
+            if (poder == Poder.KAMEHAMEHA && fase == Fase.SOLTANDO) {
+                apagando = TICKS_APAGANDO;
+                cargaApagando = carga;
+                alcanceApagando = alcance;
+            }
+            if (novo != poder) {
+                carga = cargaAnt = e.carga();
+                rastro.clear();
+            }
+            alcance = alcanceAnt = e.alcance();
+            poder = novo;
+            fase = novaFase;
+            ticksFase = 0;
+        }
+        cargaAlvo = e.carga();
+        alcanceAlvo = e.alcance();
+    }
+
+    void tick() {
+        semNoticias++;
+        ticksFase++;
+        if (apagando > 0) apagando--;
+        cargaAnt = carga;
+        carga = cargaAlvo;
+        alcanceAnt = alcance;
+        alcance = alcanceAlvo;
+        auraAnt = aura;
+        float alvo = transformado ? 1F : poder == Poder.SUPER_SAIYAJIN ? 0.4F + 1.1F * carga : 0F;
+        aura += (alvo - aura) * 0.2F;
+    }
+
+    public float carga(float parcial) {
+        return Mth.lerp(parcial, cargaAnt, carga);
+    }
+
+    public float alcance(float parcial) {
+        return Mth.lerp(parcial, alcanceAnt, alcance);
+    }
+
+    public float aura(float parcial) {
+        return Mth.lerp(parcial, auraAnt, aura);
+    }
+
+    public boolean em(Poder p, Fase f) {
+        return poder == p && fase == f;
+    }
+}

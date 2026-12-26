@@ -1,0 +1,77 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+sourceSets {
+    // Cenas de demonstração para desenvolvimento; não entra no .jar.
+    demo
+}
+
+version = "${mod_version}+${minecraft_version}"
+group = 'br.com.gritodepoder'
+base { archivesName = 'grito-de-poder' }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        gritodepoder {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        'gritodepoder-demo' { sourceSet 'demo' }
+    }
+    runs {
+        demo {
+            client()
+            source sourceSets.demo
+            runDir 'run/demo'
+            property 'demo.cena', (findProperty('cena') ?: 'kamehameha').toString()
+            property 'demo.hora', (findProperty('hora') ?: '6000').toString()
+            if (findProperty('wav')) property 'gritodepoder.wav', findProperty('wav').toString()
+            programArgs '--width', '1280', '--height', '720', '--username', 'Goku'
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+sourceSets {
+    demo {
+        compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.runtimeClasspath
+    }
+    test {
+        compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+        runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+test { useJUnitPlatform() }

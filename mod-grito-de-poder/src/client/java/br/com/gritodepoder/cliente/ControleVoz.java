@@ -1,0 +1,61 @@
+package br.com.gritodepoder.cliente;
+
+import br.com.gritodepoder.cliente.voz.Decisor;
+import br.com.gritodepoder.cliente.voz.MotorVoz;
+import br.com.gritodepoder.poder.Fase;
+import br.com.gritodepoder.poder.Poder;
+import br.com.gritodepoder.rede.VozC2S;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
+
+/** Liga a voz ao jogo: lê o que o motor ouviu e manda os golpes para o servidor. */
+public final class ControleVoz {
+    private final MotorVoz motor = new MotorVoz();
+    private String ouvido = "";
+    private int ouvidoHa = 1000;
+    private int tick;
+
+    public MotorVoz motor() {
+        return motor;
+    }
+
+    /** Último golpe reconhecido, para mostrar na tela; vazio depois de alguns segundos. */
+    public String ouvido() {
+        return ouvidoHa < 60 ? ouvido : "";
+    }
+
+    void tick(Minecraft mc, boolean teclaFalar) {
+        Config cfg = Config.get();
+        tick++;
+        ouvidoHa++;
+        boolean jogando = mc.player != null && mc.level != null;
+        motor.ativar(cfg.microfoneLigado && jogando && (!cfg.segurarParaFalar || teclaFalar || mc.screen instanceof TelaVoz));
+
+        motor.carregando(jogando ? carregando(mc) : null);
+
+        // Na tela de teste do microfone o golpe aparece escrito, mas não sai.
+        boolean valendo = jogando && !(mc.screen instanceof TelaVoz) && ClientPlayNetworking.canSend(VozC2S.TYPE);
+        Decisor.Evento e;
+        while ((e = motor.eventos.poll()) != null) {
+            boolean solta = e.tipo() == Decisor.Tipo.DISPARO;
+            ouvido = !solta && e.poder() == Poder.KAMEHAMEHA ? "Kame..." : e.poder().nome + "!";
+            ouvidoHa = 0;
+            if (valendo) enviar(e.poder(), solta ? VozC2S.SOLTAR : VozC2S.INICIAR);
+        }
+
+        // Enquanto o golpe está ativo, o servidor acompanha o volume do grito.
+        if (jogando && tick % 2 == 0) {
+            VisaoLutador v = Visoes.de(mc.player.getId());
+            if (v != null && v.poder != null && ClientPlayNetworking.canSend(VozC2S.TYPE)) enviar(v.poder, VozC2S.VOLUME);
+        }
+    }
+
+    private static Poder carregando(Minecraft mc) {
+        VisaoLutador v = Visoes.de(mc.player.getId());
+        return v != null && v.fase == Fase.CARREGANDO ? v.poder : null;
+    }
+
+    private void enviar(Poder p, byte acao) {
+        ClientPlayNetworking.send(new VozC2S((byte) p.ordinal(), acao, motor.volume));
+    }
+}

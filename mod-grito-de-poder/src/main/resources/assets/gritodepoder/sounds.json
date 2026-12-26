@@ -1,0 +1,68 @@
+{
+  "carga": {
+    "subtitle": "subtitles.gritodepoder.carga",
+    "sounds": [
+      "gritodepoder:carga"
+    ]
+  },
+  "feixe_inicio": {
+    "subtitle": "subtitles.gritodepoder.feixe_inicio",
+    "sounds": [
+      "gritodepoder:feixe_inicio"
+    ]
+  },
+  "feixe": {
+    "subtitle": "subtitles.gritodepoder.feixe",
+    "sounds": [
+      "gritodepoder:feixe"
+    ]
+  },
+  "explosao": {
+    "subtitle": "subtitles.gritodepoder.explosao",
+    "sounds": [
+      "gritodepoder:explosao"
+    ]
+  },
+  "rasengan": {
+    "subtitle": "subtitles.gritodepoder.rasengan",
+    "sounds": [
+      "gritodepoder:rasengan"
+    ]
+  },
+  "raio": {
+    "subtitle": "subtitles.gritodepoder.raio",
+    "sounds": [
+      "gritodepoder:raio"
+    ]
+  },
+  "onda": {
+    "subtitle": "subtitles.gritodepoder.onda",
+    "sounds": [
+      "gritodepoder:onda"
+    ]
+  },
+  "transformar": {
+    "subtitle": "subtitles.gritodepoder.transformar",
+    "sounds": [
+      "gritodepoder:transformar"
+    ]
+  },
+  "aura": {
+    "subtitle": "subtitles.gritodepoder.aura",
+    "sounds": [
+      "gritodepoder:aura"
+    ]
+  },
+  "arremesso": {
+    "subtitle": "subtitles.gritodepoder.arremesso",
+    "sounds": [
+      "gritodepoder:arremesso"
+    ]
+  },
+  "sem_ki": {
+    "subtitle": "subtitles.gritodepoder.sem_ki",
+    "sounds": [
+      "gritodepoder:sem_ki"
+    ]
+  }
+}

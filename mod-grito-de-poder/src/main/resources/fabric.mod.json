@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gritodepoder",
+  "version": "${version}",
+  "name": "Grito de Poder",
+  "description": "Solte poderes de anime falando o nome deles no microfone. Reconhecimento de voz offline, em português.",
+  "license": "All-Rights-Reserved",
+  "icon": "assets/gritodepoder/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["br.com.gritodepoder.GritoDePoder"],
+    "client": ["br.com.gritodepoder.cliente.GritoDePoderCliente"]
+  },
+  "mixins": [
+    { "config": "gritodepoder.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
