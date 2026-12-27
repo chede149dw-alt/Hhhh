@@ -19,6 +19,17 @@ extra, filtro, base = [], '', '0'
 if 'preto' in cam: filtro += f"[{base}]drawbox=c=black:t=fill:enable='between(t,{cam['preto'][0]},{cam['preto'][1]})'[p];"; base = 'p'
 # "cor": filtro do ffmpeg para clarear ou corrigir a cor da cena
 if 'cor' in cam: filtro += f"[{base}]{cam['cor']}[k];"; base = 'k'
+# "trechos": [[início, fim, filtro], ...] = filtro só naquele pedaço (tem de aceitar enable). "linhas": [[início, fim], ...] = riscos de velocidade de anime
+for a, b, q in cam.get('trechos', []):
+    for i, um in enumerate(q.split(',')): filtro += f"[{base}]{um}{':' if '=' in um else '='}enable='between(t,{a},{b})'[u{base}{i}];"; base = f'u{base}{i}'
+if 'linhas' in cam:
+    import math, random
+    e = '+'.join(f'between(t,{a},{b})' for a, b in cam['linhas'])
+    for i in range(3):
+        r = random.Random(i); im = Image.new('RGBA', (1080, 1920)); d = ImageDraw.Draw(im)
+        for _ in range(95):
+            a = r.uniform(0, 6.283); w = r.uniform(.004, .016); m = r.uniform(.78, 1.05); q = lambda ang, k: (540 + math.cos(ang) * 620 * k, 960 + math.sin(ang) * 1000 * k); d.polygon([q(a, m), q(a - w, 2.2), q(a + w, 2.2)], fill=(255, 255, 255, 215) if r.random() < .75 else (12, 12, 20, 200))
+        im.save(pasta / f'linhas{i}.png'); filtro += f"movie={pasta / f'linhas{i}.png'}:loop=0,setpts=N/30/TB,format=rgba[mv{i}];[{base}][mv{i}]overlay=shortest=1:enable='({e})*eq(mod(floor(t*14),3),{i})'[w{i}];"; base = f'w{i}'
 # "brilho": força = halo em volta do que é muito claro
 if 'brilho' in cam:
     filtro += (f"[{base}]format=gbrp,split[b1][b2];[b2]scale=270:480,lutrgb=r='clip((val-196)*4,0,255)':g='clip((val-196)*4,0,255)':b='clip((val-196)*4,0,255)',split[g1][g2];[g1]gblur=5[g1b];[g2]gblur=22[g2b];"

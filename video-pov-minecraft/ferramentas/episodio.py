@@ -23,12 +23,12 @@ GESTOS = dict(
     acena=lambda t: ([-152, 0, -10 + 15 * S(t * 13)], [-8, 0, -6]), comemora=lambda t: ([-158 + 10 * S(t * 11), 0, -16], [-158 + 10 * S(t * 11 + 1), 0, 16]), rosto=lambda t: ([-124 + 2 * S(t * 9), -24, 0], [-124 + 2 * S(t * 9 + 1), 24, 0]),
     pensa=lambda t: ([-118, -20, 0], [-46, 34, 0]), costas=lambda t: ([26, 0, -12], [26, 0, 12]), dedinhos=lambda t: ([-62 + 4 * S(t * 8), -38, 0], [-62 + 4 * S(t * 8 + 3.1), 38, 0]), grita=lambda t: ([-96 + 14 * S(t * 12), 10, 10], [-96 + 14 * S(t * 12 + 2), -10, -10]),
     ombros=lambda t: ([-52, 34, 14], [-52, -34, -14]), abraca=lambda t: ([-70, -34, 4], [-70, 34, -4]), segura=lambda t: ([-60 + 2 * S(t * 2), 0, 2], [-10, 0, -6]), zumbi=lambda t: ([-86 + 3 * S(t * 3), 0, 0], [-86 + 3 * S(t * 3 + 1), 0, 0]), corre=lambda t: ([48 * S(t * 15), 0, 6], [-48 * S(t * 15), 0, -6]),
-    treme=lambda t: ([-60 + 5 * S(t * 40), -40, 0], [-60 + 5 * S(t * 43), 40, 0]), bate=lambda t: ([-60 - 60 * abs(S(t * 8)), 0, 0], [-20, 0, -8]), cai=lambda t: ([-150, 0, -24], [-150, 0, 24]), carrega=lambda t: ([-46, 6, 0], [-46, -6, 0]), lista=lambda t: ([-72, -20, 0], [-72, 20, 0]))
+    treme=lambda t: ([-60 + 5 * S(t * 40), -40, 0], [-60 + 5 * S(t * 43), 40, 0]), carga=lambda t: ([-28 + 4 * S(t * 31), 0, 34], [-28 + 4 * S(t * 29), 0, -34]), voa=lambda t: ([62 + 6 * S(t * 17), 0, 16], [62 + 6 * S(t * 17 + 1), 0, -16]), golpe=lambda t: ([-96, -34, 0], [30, 0, -20]), bate=lambda t: ([-60 - 60 * abs(S(t * 8)), 0, 0], [-20, 0, -8]), cai=lambda t: ([-150, 0, -24], [-150, 0, 24]), carrega=lambda t: ([-46, 6, 0], [-46, -6, 0]), lista=lambda t: ([-72, -20, 0], [-72, 20, 0]))
 
 class Ator:
     """onde/giro/olha/cor/... são listas de (tempo, valor). Fora de "vivo" ele some."""
     def __init__(s, nome, visual, fase=0., luz=12, calmo=3.3):
-        s.nome, s.visual, s.fase, s.calmo = nome, visual, fase, calmo; visual['luz'] = luz
+        s.nome, s.visual, s.fase, s.calmo, s.voz = nome, visual, fase, calmo, None; visual['luz'] = luz
         s.onde, s.giro, s.olha, s.inclina, s.cor = [(0, (0, 0, 0))], [(0, 180)], [(0, (0, 0))], [(0, 0)], [(0, 0)]; s.bravo, s.espanto, s.triste, s.folego = [(0, 0)], [(0, 0)], [(0, 0)], [(0, 1.)]
         s.gestos, s.feliz, s.vivo, s.pulos, s.tomba, s.andar, s.sem_piscar, s.extra = [], [], [(0, 1e9)], [], [], True, [], None
         s.ar = [0.]
@@ -46,7 +46,7 @@ class Ator:
         return d, e
     def quadro(s, ep, t, k):
         if not any(a <= t < b for a, b in s.vivo): return SUMIDO
-        q = s.nome; tem = q in ep.env; b = ep.env[q][k] if tem else 0; m = ep.lento[q][k] if tem else 0; l = ep.ml[q][k] if tem else 0; f = s.fase * 3
+        q = s.voz or s.nome; tem = q in ep.env; b = ep.env[q][k] if tem else 0; m = ep.lento[q][k] if tem else 0; l = ep.ml[q][k] if tem else 0; f = s.fase * 3
         x, y, z = vetor(t, s.onde); x0, _, z0 = vetor(t - .04, s.onde); x1, _, z1 = vetor(t + .04, s.onde); v = math.hypot(x1 - x0, z1 - z0) / .08; v = 0 if v > 12 or any(abs(t - c) < .06 for c in ep.cortes) else v; p = t * (10 if v < 2.5 else 15); per = min(1, v / 1.6) * (30 if v < 2.5 else 44) * S(p) if s.andar else 0
         y += abs(S(p)) * .05 * min(1, v)
         for a, b_, alt, n in s.pulos:
@@ -135,6 +135,45 @@ class Episodio:
         json.dump(dict(preparo=s.cenario, atores={n: dict(tipo='minecraft:zombie', visual=v) for n, v in vis.items()}, quadros=qs), open(s.saida / 'cena.json', 'w')); (s.saida / 'shader_opcoes.txt').write_text(shader)
         (s.saida / 'camadas.json').write_text(json.dumps(dict(dict(cor='eq=gamma=1.08:saturation=1.10'), **s.camadas))); s.som.fecha(s.saida / 'som.wav', eco=eco, **som); print(s.nome, s.N, 'quadros', len(s.cenario), 'comandos')
 def parado(p, giro=0, pecas=None, brilho=0): return dict(p=list(p), giro=giro, cabeca=Z9, direito=Z9, esquerdo=Z9, pernas=[0, 0], brilho=brilho, pecas=pecas or {})
+
+# ---- energia de anime
+def peca_em(x, y, z, sx=1, sy=1, sz=1, rx=0, ry=0, rz=0): return [rx, ry, rz, 16 * x, 24 - 16 * y, -16 * z, max(sx, .005), max(sy, .005), max(sz, .005)]
+def risco(a, b, g):
+    d = [b[i] - a[i] for i in range(3)]; c = math.sqrt(sum(v * v for v in d)) + 1e-6
+    return peca_em(*[(a[i] + b[i]) / 2 for i in range(3)], g, c * 16 / 14, g, math.degrees(math.acos(max(-1, min(1, d[1] / c)))), math.degrees(math.atan2(d[0], -d[2])), 0)
+def aura(ep, nome, forte, fraca, onde, forca, ondas=(), tam=1., raios=True):
+    """chamas em volta de alguém. onde(t) -> posição no mundo; forca(t) -> 0 a 2; ondas = instantes em que sai um anel pelo chão. Chama que tapa quem está de perto some"""
+    v = bonecos.energia(ep.saida, nome, forte, fraca)
+    def f(t, k):
+        fo = forca(t); on = next((a for a in ondas if a <= t < a + .7), None)
+        if fo < .03 and on is None: return None
+        p = onde(t); cam = ep.camera(t, k)[0]; vx, vz = cam[0] - p[0], cam[2] - p[2]; di = math.hypot(vx, vz) or 1; vx, vz = vx / di, vz / di; tapa = lambda x, z: x * vx + z * vz > .05 * tam and di < 7
+        pe = {n: NADA for n in ('n', 'm', 'f', 'o0', 'o1', 'o2', 'o3', 'p0', 'p1')}
+        for i in range(18):
+            u = (t * (1.5 + .12 * (i % 5)) + i * .377) % 1; a = i * 2.4 + t * 1.1; r = (.62 + .12 * (i % 3)) * (1 - .35 * u) * (.8 + .2 * fo) * tam; x, z = math.cos(a) * r, math.sin(a) * r; h = math.sin(math.pi * u) ** .7 * fo * tam
+            pe[f's{i}'] = NADA if fo < .03 or tapa(x, z) else peca_em(x, .15 + u * 2.3 * tam * fo ** .5, z, .55 * (1 - .5 * u) * tam, h * .95, .55 * (1 - .5 * u) * tam, 0, i * 40 + t * 90)
+        r_ = random.Random(k // 2 * 17 + len(nome)); i = 0
+        if raios and fo > .3:
+            for w in range(4):
+                a = r_.uniform(0, 6.28); q = [(math.cos(a + e) * d * tam, r_.uniform(.2, 1.8) * tam, math.sin(a + e) * d * tam) for e, d in ((0, .55), (.35, .75), (.8, .85))]
+                if any(tapa(x, z) for x, _, z in q): continue
+                for b, c in zip(q, q[1:]): pe[f'l{i}'] = risco(b, c, .3 * tam); i += 1
+        for i in range(i, 24): pe[f'l{i}'] = NADA
+        for i in range(20):
+            if on is None: pe[f'a{i}'] = NADA; continue
+            u = (t - on) / .7; R = .6 + 9 * (1 - (1 - u) ** 2); a = i / 20 * 6.2832; pe[f'a{i}'] = peca_em(math.cos(a) * R, .25, math.sin(a) * R, R * .68, 1.6 * (1 - u), 1.5 * (1 - u), 0, math.degrees(a) + 90)
+        return parado(p, 0, pe, 1)
+    ep.objeto(nome, v, f)
+def pedrinhas(ep, nome, item, onde, janelas, n=16, raio=(1.0, 3.2), tam=.5, semente=3):
+    """pedaços do chão que sobem devagar enquanto a energia dura"""
+    r = random.Random(semente); L = [(r.uniform(0, 6.28), r.uniform(*raio), r.uniform(0, .5), r.uniform(.4, 1), r.uniform(0, 360)) for _ in range(n)]
+    def f(t, k):
+        j = next(((a, b) for a, b in janelas if a <= t < b), None)
+        if not j: return None
+        pe = {}; p = onde(t)
+        for i, (a, d, at, s, g) in enumerate(L): v = max(0, t - j[0] - at); pe[f'g{i}'] = peca_em(math.cos(a) * d, -.3 + min(2.6 * s + .5, 1.5 * v ** .8), math.sin(a) * d, s * tam, s * tam, s * tam, g + t * 60, g * 2 + t * 40)
+        return parado(p, 0, pe)
+    ep.objeto(nome, bonecos.item_solto(ep.saida, nome, item), f)
 
 # ---- trilhas prontas
 def alegre(som, a, b, v=.05, bt=.25, r=262, bat=0, mel=(0, 4, 7, 4, 9, 7, 4, None, 5, 9, 12, 9, 7, 5, 4, 2), baixo=(0, 0, 5, 7)):

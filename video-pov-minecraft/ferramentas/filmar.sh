@@ -1,7 +1,7 @@
 #!/bin/bash
 # SHADER=1 na frente liga os shaders.
 # filmar.sh <pasta da cena> [quadros separados por vírgula]  -> <pasta>/quadros/*.png
-cd "$(dirname "$0")/../gravador" && mkdir -p run && cp opcoes.txt run/options.txt && rm -rf run/saves
+cd "${GRAV:-$(dirname "$0")/../gravador}" && mkdir -p run && cp opcoes.txt run/options.txt && rm -rf run/saves
 EXTRA=""
 if [ -n "$SHADER" ]; then
   EXTRA="-Pshader=1"; mkdir -p run/shaderpacks run/config; cp baixados/ComplementaryReimagined.zip run/shaderpacks/

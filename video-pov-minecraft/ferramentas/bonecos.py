@@ -469,3 +469,32 @@ def bolsa(p):
     """bolsa de couro com tampa que fecha"""
     t = Tela(49); t.peca('saco', 'corpo', '#8a5a2c', (-5, -7, -3.5), (10, 7, 7), (0, 24, 0)); t.peca('boca', 'saco', '#3a2412', (-4.4, -7.3, -2.9), (9, 1, 6)); t.peca('tampa', 'saco', '#a06c38', (-5.2, -.6, -7.6), (10, 1, 8), (0, -7, 3.8), infla=.1); t.peca('fivela', 'tampa', '#e8c94a', (-1, -.8, -8), (2, 2, 1)); t.peca('alca', 'saco', '#6e4620', (-5.6, -10, -.5), (1, 6, 1)); t.peca('alcb', 'saco', '#6e4620', (4.6, -10, -.5), (1, 6, 1)); t.peca('alcc', 'saco', '#6e4620', (-5.6, -11, -.5), (11, 1, 1))
     return t.salvar(p, 'bolsa')
+
+def bloco_do_jogo(n):
+    import zipfile
+    from pathlib import Path
+    with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as j, j.open(f'assets/minecraft/textures/block/{n}.png') as a: return Image.open(a).convert('RGBA').copy()
+def bolo(p, skin, nome='bolo', so=None):
+    """bolo do jogo com cobertura escrita: liso na frente, a cara de quem filma num lado e "VOCÊ" atrás. Sem a peça "canto" aparece o miolo de pedra. so='canto' faz a fatia solta"""
+    from PIL import ImageFont
+    from pathlib import Path
+    t = Tela(50); lado, topo, pedra = bloco_do_jogo('cake_side').crop((1, 8, 15, 16)), bloco_do_jogo('cake_top').crop((1, 1, 15, 15)), bloco_do_jogo('cobblestone')
+    def caixote(n, uv, de, tam, corte={}, eixo=(0, 24, 0), pai='corpo'):
+        u, v = uv; w, h, d = tam
+        for q, (x, y, a, b) in dict(cima=(d, 0, w, d), baixo=(d + w, 0, w, d), dir=(0, d, d, h), frente=(d, d, w, h), esq=(d + w, d, d, h), tras=(2 * d + w, d, w, h)).items(): t.im.paste((topo if q in ('cima', 'baixo') else lado).resize((14, 14 if q in ('cima', 'baixo') else 8)).crop((0, 0, a, b)), (u + x, v + y))
+        for q, (x, a) in corte.items(): t.im.paste(pedra.crop((0, 0, a, h)), (u + x, v + d))
+        caixa(t, n, pai, uv, de, tam, eixo)
+    if so: caixote('canto', (0, 210), (-3.5, -8, -3.5), (7, 8, 7), dict(tras=(21, 7), dir=(0, 7))); return t.salvar(p, nome)
+    t.peca('eixo', 'corpo', '#f4efe6', (-.5, -4, -.5), (1, 1, 1), (0, 24, 0), infla=-.3)
+    caixote('fundo', (0, 194), (-7, -8, 0), (14, 8, 7), dict(frente=(14, 7)), (0, 0, 0), 'eixo'); caixote('frente', (0, 210), (-7, -8, -7), (7, 8, 7), dict(esq=(14, 7)), (0, 0, 0), 'eixo'); caixote('canto', (30, 210), (0, -8, -7), (7, 8, 7), dict(tras=(21, 7), dir=(0, 7)), (0, 0, 0), 'eixo')
+    for n, g in (('l0', 0), ('l1', 90), ('l2', 180)): t.peca(n, 'corpo', '#f4efe6', (-.5, -4, -.5), (1, 1, 1), (0, 24, 0), giro=(0, g, 0), infla=-.3)
+    v = t.salvar(p, nome); f = ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), 230)
+    im = Image.new('RGBA', (1024, 512)); d = ImageDraw.Draw(im); d.text((512, 262), 'VOCÊ', font=f, anchor='mm', fill='#ff4f86', stroke_width=26, stroke_fill='#ffffff'); im.save(p / 'bolo_nome.png')
+    im = Image.new('RGBA', (400, 400)); d = ImageDraw.Draw(im); d.rounded_rectangle((4, 4, 396, 396), 46, fill='#ff7aa5'); sk = Image.open(skin).convert('RGBA'); c = sk.crop((8, 8, 16, 16)); c.alpha_composite(sk.crop((40, 8, 48, 16))); im.paste(c.resize((336, 336), 0), (32, 32)); im.save(p / 'bolo_cara.png')
+    im = Image.new('RGBA', (400, 400)); d = ImageDraw.Draw(im); C = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']
+    for cor_, g in (('#ffffff', 12), ('#ff4f86', 0)):
+        for y, l in enumerate(C):
+            for x, q in enumerate(l):
+                if q == '#': d.rectangle((25 + x * 50 - g, 50 + y * 50 - g, 74 + x * 50 + g, 99 + y * 50 + g), fill=cor_)
+    im.save(p / 'bolo_cora.png')
+    colar(v, 'cora', 'bolo_cora.png', -5.6, -6.6, 5, 5, -7.12, 'l0'); colar(v, 'cara', 'bolo_cara.png', -3.7, -7.7, 7.4, 7.4, -7.12, 'l1'); colar(v, 'nome', 'bolo_nome.png', -6.9, -7.6, 13.8, 6.9, -7.12, 'l2'); return v
