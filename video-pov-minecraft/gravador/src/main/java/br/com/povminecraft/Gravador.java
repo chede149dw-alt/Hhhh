@@ -8,10 +8,12 @@ import com.google.gson.Gson;
 import com.mojang.brigadier.StringReader;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.PrioritizeChunkUpdates;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.commands.arguments.item.ItemParser;
@@ -65,11 +67,18 @@ public class Gravador implements ClientModInitializer {
         List<String> preparo;
         Map<String, Ator> atores;
         List<Quadro> quadros;
+        /** Skin de quem filma (64x64), para o braço que aparece na tela. */
+        String skin;
+        List<Letreiros.Imagem> imagens;
+        /** Quanto a mão vai para dentro da tela; sem isto, a posição feita para o graveto. */
+        float[] mao;
     }
 
     private static class Ator {
         String tipo;
         Map<String, String> itens;
+        String nome;
+        Boneco.Visual visual;
     }
 
     private static class Quadro {
@@ -78,15 +87,26 @@ public class Gravador implements ClientModInitializer {
         List<String> eventos;
     }
 
-    private static class Marca {
+    public static class Marca {
         double[] p;
         float giro;
         float[] cabeca, direito, esquerdo, pernas;
+        /** Deitar ou cair: giros em graus e deslocamento, a partir dos pés. */
+        float[] tomba;
+        /** Força dos olhos e luzes, de 0 a 1. */
+        float brilho;
+        /** Peças extras: giro x y z, deslocamento x y z, escala x y z. */
+        Map<String, float[]> pecas;
     }
 
     private static Cena cena;
     private static final Map<String, LivingEntity> elenco = new HashMap<>();
     private static final Map<Integer, Pose> poses = new HashMap<>();
+    private static final Map<Integer, Marca> marcas = new HashMap<>();
+    private static final Map<Integer, Boneco> bonecos = new HashMap<>();
+    private static final Map<String, String> nomes = new HashMap<>(), falas = new HashMap<>();
+    private static final Map<String, Float> alturas = new HashMap<>();
+    public static ResourceLocation skin;
     private static boolean criando;
     private static int espera = -1;
     /** -1 enquanto o cenário carrega; depois, o quadro que está sendo desenhado. */
@@ -104,6 +124,9 @@ public class Gravador implements ClientModInitializer {
             throw new IllegalStateException("Passe a pasta da cena em -Pcena", e);
         }
         ClientTickEvents.END_CLIENT_TICK.register(Gravador::preparar);
+        WorldRenderEvents.AFTER_ENTITIES.register(c -> {
+            if (quadro >= 0) Letreiros.desenhar(c, cena.imagens, elenco, nomes, falas, alturas);
+        });
     }
 
     private static void preparar(Minecraft mc) {
@@ -128,6 +151,8 @@ public class Gravador implements ClientModInitializer {
         if (espera == ESPERA) {
             mc.gameRenderer.setRenderBlockOutline(false);
             mc.options.prioritizeChunkUpdates().set(PrioritizeChunkUpdates.NEARBY);
+            if (cena.skin != null) skin = Boneco.carregar(PASTA.resolve(cena.skin), "skin");
+            if (cena.imagens != null) Letreiros.carregar(PASTA, cena.imagens);
             cena.atores.forEach((nome, a) -> elenco.put(nome, criar(mc, nome, a)));
             inicio = ultimoReal;
             quadro = 0;
@@ -138,7 +163,14 @@ public class Gravador implements ClientModInitializer {
     private static LivingEntity criar(Minecraft mc, String nome, Ator a) {
         LivingEntity e = (LivingEntity) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(a.tipo)).create(mc.level);
         e.setId(-1000 - elenco.size());
-        a.itens.forEach((lugar, item) -> vestir(mc, e, lugar, item));
+        if (a.itens != null) a.itens.forEach((lugar, item) -> vestir(mc, e, lugar, item));
+        if (a.nome != null) nomes.put(nome, a.nome);
+        if (a.visual != null) {
+            var d = mc.getEntityRenderDispatcher();
+            bonecos.put(e.getId(), new Boneco(new EntityRendererProvider.Context(d, mc.getItemRenderer(), mc.getBlockRenderer(), d.getItemInHandRenderer(),
+                    mc.getResourceManager(), mc.getEntityModels(), mc.font), PASTA, nome, a.visual));
+            alturas.put(nome, a.visual.tamanho);
+        }
         double[] p = cena.quadros.getFirst().atores.get(nome).p;
         e.setPos(p[0], p[1], p[2]);
         mc.level.addEntity(e);
@@ -213,6 +245,9 @@ public class Gravador implements ClientModInitializer {
                 case "golpe" -> golpe(mc, p);
                 case "explosao" -> br.com.gritodepoder.cliente.render.Efeitos.receber(new EfeitoS2C(EfeitoS2C.EXPLOSAO,
                         new Vec3(Double.parseDouble(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3])), Float.parseFloat(p[4]), Poder.KAMEHAMEHA.cor));
+                case "fala" -> falas.put(p[1], e.substring(6 + p[1].length()));
+                case "cala" -> falas.remove(p[1]);
+                case "nome" -> nomes.put(p[1], e.substring(6 + p[1].length()));
                 case "balancar" -> mc.player.swing(InteractionHand.MAIN_HAND);
                 default -> throw new IllegalArgumentException(e);
             }
@@ -247,8 +282,21 @@ public class Gravador implements ClientModInitializer {
             e.setYRot(m.giro); e.yRotO = m.giro;
             e.yBodyRot = e.yBodyRotO = e.yHeadRot = e.yHeadRotO = m.giro;
             e.setXRot(0); e.xRotO = 0;
+            marcas.put(e.getId(), m);
             poses.put(e.getId(), new Pose(m.cabeca, m.direito, m.esquerdo, m.pernas));
         });
+    }
+
+    public static Marca marca(Entity e) {
+        return marcas.get(e.getId());
+    }
+
+    public static Boneco desenhista(Entity e) {
+        return bonecos.get(e.getId());
+    }
+
+    public static float[] mao() {
+        return cena.mao == null ? new float[]{-0.2F, -0.15F, -0.55F} : cena.mao;
     }
 
     public static Pose pose(Entity e) {

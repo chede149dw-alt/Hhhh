@@ -1,0 +1,170 @@
+package br.com.povminecraft;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.monster.Zombie;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Personagem próprio: corpo de jogador com textura nossa e peças extras (boca, sobrancelha, focinho, chapéu...) vindas do roteiro. */
+public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
+    public static class Visual {
+        String textura, brilho;
+        float tamanho = 1;
+        List<Peca> pecas;
+    }
+
+    /** Caixa presa a uma parte do corpo. uv aponta para uma cor chapada da textura. */
+    public static class Peca {
+        String nome, pai;
+        int[] uv;
+        float[] eixo, de, tam;
+        float infla;
+        float[] giro;
+    }
+
+    private final ResourceLocation textura, brilho;
+    private final Visual v;
+
+    public Boneco(EntityRendererProvider.Context ctx, Path pasta, String nome, Visual v) {
+        super(ctx, new Modelo(montar(v), v), 0.45F * v.tamanho);
+        this.v = v;
+        textura = carregar(pasta.resolve(v.textura), nome);
+        brilho = v.brilho == null ? null : carregar(pasta.resolve(v.brilho), nome + "_brilho");
+        addLayer(new Luz(this));
+    }
+
+    public static ResourceLocation carregar(Path arq, String nome) {
+        try (var in = Files.newInputStream(arq)) {
+            var id = ResourceLocation.fromNamespaceAndPath("pov", nome);
+            Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(NativeImage.read(in)));
+            return id;
+        } catch (IOException e) {
+            throw new IllegalStateException(arq.toString(), e);
+        }
+    }
+
+    private static ModelPart montar(Visual v) {
+        MeshDefinition m = HumanoidModel.createMesh(CubeDeformation.NONE, 0);
+        PartDefinition r = m.getRoot();
+        var fora = new CubeDeformation(0.25F);
+        PartDefinition cabeca = r.getChild("head"), corpo = r.getChild("body"), dir = r.getChild("right_arm"), pdir = r.getChild("right_leg");
+        PartDefinition esq = r.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1, -2, -2, 4, 12, 4), PartPose.offset(5, 2, 0));
+        PartDefinition pesq = r.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2, 0, -2, 4, 12, 4), PartPose.offset(1.9F, 12, 0));
+        corpo.addOrReplaceChild("casaco", CubeListBuilder.create().texOffs(16, 32).addBox(-4, 0, -2, 8, 12, 4, fora), PartPose.ZERO);
+        dir.addOrReplaceChild("manga", CubeListBuilder.create().texOffs(40, 32).addBox(-3, -2, -2, 4, 12, 4, fora), PartPose.ZERO);
+        esq.addOrReplaceChild("manga", CubeListBuilder.create().texOffs(48, 48).addBox(-1, -2, -2, 4, 12, 4, fora), PartPose.ZERO);
+        pdir.addOrReplaceChild("calca", CubeListBuilder.create().texOffs(0, 32).addBox(-2, 0, -2, 4, 12, 4, fora), PartPose.ZERO);
+        pesq.addOrReplaceChild("calca", CubeListBuilder.create().texOffs(0, 48).addBox(-2, 0, -2, 4, 12, 4, fora), PartPose.ZERO);
+        Map<String, PartDefinition> pais = new HashMap<>(Map.of("cabeca", cabeca, "corpo", corpo, "direito", dir, "esquerdo", esq, "pdireita", pdir, "pesquerda", pesq));
+        if (v.pecas != null) for (Peca p : v.pecas) {
+            float[] g = p.giro == null ? new float[3] : p.giro;
+            pais.put(p.nome, pais.get(p.pai).addOrReplaceChild(p.nome, CubeListBuilder.create().texOffs(p.uv[0], p.uv[1])
+                            .addBox(p.de[0], p.de[1], p.de[2], p.tam[0], p.tam[1], p.tam[2], new CubeDeformation(p.infla)),
+                    PartPose.offsetAndRotation(p.eixo[0], p.eixo[1], p.eixo[2], rad(g[0]), rad(g[1]), rad(g[2]))));
+        }
+        return LayerDefinition.create(m, 128, 128).bakeRoot();
+    }
+
+    static float rad(float g) {
+        return (float) Math.toRadians(g);
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(Zombie z) {
+        return textura;
+    }
+
+    @Override
+    protected void scale(Zombie z, PoseStack p, float pt) {
+        p.scale(v.tamanho, v.tamanho, v.tamanho);
+    }
+
+    @Override
+    protected void setupRotations(Zombie z, PoseStack p, float bob, float giro, float pt, float escala) {
+        super.setupRotations(z, p, bob, giro, pt, escala);
+        var m = Gravador.marca(z);
+        if (m != null && m.tomba != null) {
+            p.translate(m.tomba[3], m.tomba[4], m.tomba[5]);
+            p.mulPose(Axis.XP.rotationDegrees(m.tomba[0]));
+            p.mulPose(Axis.YP.rotationDegrees(m.tomba[1]));
+            p.mulPose(Axis.ZP.rotationDegrees(m.tomba[2]));
+        }
+    }
+
+    public static class Modelo extends HumanoidModel<Zombie> {
+        private final Map<String, ModelPart> nomes = new HashMap<>();
+
+        Modelo(ModelPart raiz, Visual v) {
+            super(raiz);
+            hat.visible = true;
+            for (var e : Map.of("cabeca", head, "corpo", body, "direito", rightArm, "esquerdo", leftArm, "pdireita", rightLeg, "pesquerda", leftLeg).entrySet()) nomes.put(e.getKey(), e.getValue());
+            if (v.pecas != null) for (Peca p : v.pecas) nomes.put(p.nome, nomes.get(p.pai).getChild(p.nome));
+        }
+
+        @Override
+        public void setupAnim(Zombie z, float a, float b, float c, float d, float e) {
+            var m = Gravador.marca(z);
+            if (m == null) return;
+            girar(head, m.cabeca);
+            girar(rightArm, m.direito);
+            girar(leftArm, m.esquerdo);
+            rightLeg.xRot = rad(m.pernas[0]);
+            leftLeg.xRot = rad(m.pernas[1]);
+            hat.copyFrom(head);
+            if (m.pecas != null) m.pecas.forEach((nome, v) -> {
+                ModelPart p = nomes.get(nome);
+                p.resetPose();
+                p.xRot += rad(v[0]); p.yRot += rad(v[1]); p.zRot += rad(v[2]);
+                p.x += v[3]; p.y += v[4]; p.z += v[5];
+                p.xScale = v[6]; p.yScale = v[7]; p.zScale = v[8];
+                p.visible = v[7] > 0.01F;
+            });
+        }
+
+        private static void girar(ModelPart p, float[] g) {
+            p.setRotation(rad(g[0]), rad(g[1]), rad(g[2]));
+        }
+    }
+
+    private static class Luz extends RenderLayer<Zombie, Modelo> {
+        private final Boneco b;
+
+        Luz(RenderLayerParent<Zombie, Modelo> pai) {
+            super(pai);
+            b = (Boneco) pai;
+        }
+
+        @Override
+        public void render(PoseStack p, MultiBufferSource buf, int luz, Zombie z, float a, float s, float pt, float i, float y, float x) {
+            var m = Gravador.marca(z);
+            if (b.brilho == null || m == null || m.brilho <= 0) return;
+            int c = Math.min(255, Math.round(255 * m.brilho));
+            getParentModel().renderToBuffer(p, buf.getBuffer(RenderType.eyes(b.brilho)), 15728640, OverlayTexture.NO_OVERLAY, 0xFF000000 | c << 16 | c << 8 | c);
+        }
+    }
+}

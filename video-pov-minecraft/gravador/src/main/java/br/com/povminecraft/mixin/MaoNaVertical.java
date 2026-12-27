@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MaoNaVertical {
     @Inject(method = "renderHandsWithItems", at = @At("HEAD"))
     private void pov$mao(float pt, PoseStack pilha, MultiBufferSource.BufferSource b, LocalPlayer j, int luz, CallbackInfo ci) {
-        pilha.translate(-0.2, -0.15, -0.55);
+        float[] m = br.com.povminecraft.Gravador.mao();
+        pilha.translate(m[0], m[1], m[2]);
     }
 }

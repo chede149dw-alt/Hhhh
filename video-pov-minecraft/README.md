@@ -11,3 +11,8 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 - `ferramentas/capa.py`: capa a partir de um quadro. Os vídeos prontos ficam em `entregas/`.
 - `cenas/aluguel/vozes`: falas do ElevenLabs (zumbi: voz "Sergio Funny"; jogador: "Wesley Bessa"; modelo eleven_v4).
 - Os sons do jogo vêm da instalação baixada pelo Gradle; não ficam no repositório.
+
+## Cena da pizzaria
+
+`ferramentas/pizzaria.py <pasta>` faz o papel do `animar.py` nesta cena; `ferramentas/bonecos.py` pinta e monta os personagens
+(Nando, Fornalha, capivara, tucano, tatu e o boneco com a skin de quem filma, `cenas/pizzaria/skin.png`). Todos são originais.
