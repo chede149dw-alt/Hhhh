@@ -72,8 +72,18 @@ public final class MotorVoz {
 
     public static List<String> microfones() {
         List<String> nomes = new ArrayList<>();
-        for (Mixer.Info m : AudioSystem.getMixerInfo()) if (escolherFormato(m) != null) nomes.add(m.getName());
+        for (Mixer.Info m : dispositivos()) if (escolherFormato(m) != null) nomes.add(m.getName());
         return nomes;
+    }
+
+    /** Vazio onde o Java não tem áudio próprio, como nos aplicativos que rodam o jogo no celular. */
+    private static Mixer.Info[] dispositivos() {
+        try {
+            return AudioSystem.getMixerInfo();
+        } catch (LinkageError | RuntimeException e) {
+            GritoDePoder.LOG.debug("Java sem áudio próprio", e);
+            return new Mixer.Info[0];
+        }
     }
 
     private static AudioFormat escolherFormato(Mixer.Info m) {
@@ -165,12 +175,14 @@ public final class MotorVoz {
         final AudioFormat formato;
         private final TargetDataLine linha;
         private final AudioInputStream arquivo;
+        private final MicrofoneOpenAL openal;
         private long hora = System.nanoTime();
 
-        Fonte(AudioFormat formato, TargetDataLine linha, AudioInputStream arquivo) {
+        Fonte(AudioFormat formato, TargetDataLine linha, AudioInputStream arquivo, MicrofoneOpenAL openal) {
             this.formato = formato;
             this.linha = linha;
             this.arquivo = arquivo;
+            this.openal = openal;
         }
 
         int ler(byte[] b) throws IOException, InterruptedException {
@@ -178,6 +190,7 @@ public final class MotorVoz {
                 int n = linha.read(b, 0, b.length);
                 return n == 0 && !linha.isOpen() ? -1 : n;
             }
+            if (openal != null) return openal.ler(b);
             // Arquivo de teste: toca em tempo real e depois fica em silêncio.
             hora = Math.max(hora + 20_000_000, System.nanoTime() - 200_000_000);
             Thread.sleep(Math.max(0, (hora - System.nanoTime()) / 1_000_000));
@@ -189,6 +202,7 @@ public final class MotorVoz {
         @Override
         public void close() {
             if (linha != null) linha.close();
+            if (openal != null) openal.close();
         }
     }
 
@@ -198,7 +212,7 @@ public final class MotorVoz {
         if (wav != null) {
             try {
                 AudioInputStream a = AudioSystem.getAudioInputStream(new File(wav));
-                return new Fonte(a.getFormat(), null, a);
+                return new Fonte(a.getFormat(), null, a, null);
             } catch (javax.sound.sampled.UnsupportedAudioFileException e) {
                 throw new IOException(e);
             }
@@ -206,7 +220,7 @@ public final class MotorVoz {
         String escolhido = Config.get().microfone;
         Mixer.Info info = null;
         AudioFormat formato = null;
-        for (Mixer.Info m : AudioSystem.getMixerInfo()) {
+        for (Mixer.Info m : dispositivos()) {
             AudioFormat f = escolherFormato(m);
             if (f == null) continue;
             if (info == null || m.getName().equals(escolhido)) {
@@ -215,12 +229,17 @@ public final class MotorVoz {
             }
             if (m.getName().equals(escolhido)) break;
         }
-        if (info == null) throw new LineUnavailableException("nenhum microfone encontrado");
+        if (info == null) {
+            MicrofoneOpenAL mic = MicrofoneOpenAL.abrir();
+            if (mic == null) throw new LineUnavailableException("nenhum microfone encontrado");
+            GritoDePoder.LOG.info("Ouvindo o microfone pelo OpenAL");
+            return new Fonte(new AudioFormat(MicrofoneOpenAL.TAXA, 16, 1, true, false), null, null, mic);
+        }
         TargetDataLine linha = AudioSystem.getTargetDataLine(formato, info);
         linha.open(formato);
         linha.start();
         GritoDePoder.LOG.info("Ouvindo o microfone \"{}\" ({})", info.getName(), formato);
-        return new Fonte(formato, linha, null);
+        return new Fonte(formato, linha, null, null);
     }
 
     private static InputStream pesos() throws IOException {

@@ -97,6 +97,16 @@ Use fone de ouvido: sem ele, o seu microfone pode escutar o grito do amigo na ca
 
 Para jogar com amigos, o servidor e todos os jogadores precisam do mod.
 
+### No celular (Android, experimental)
+
+O mod é de Minecraft **Java**: não funciona no Minecraft da Play Store (Bedrock). No Android dá para rodar o Java com um aplicativo como o [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) ou o [Amethyst](https://github.com/AngelAuraMC/Amethyst-Android), com a sua conta do Minecraft Java:
+
+1. No aplicativo, crie a versão **1.21.1 com Fabric** e coloque o Fabric API e o Grito de Poder na pasta de mods dela.
+2. Nas configurações do Android, dê a permissão de **microfone** ao aplicativo, se ela existir.
+3. Crie um botão na tela para a tecla **J**.
+
+Quando o Java não acha microfone, o mod tenta pela biblioteca de som do jogo (OpenAL). Isso ainda não foi testado num celular de verdade: se aparecer "Sem microfone", abra o J e toque no nome do golpe (precisa de cheats).
+
 ## Teclas
 
 - **J**: testar microfone, sensibilidade, chat de voz e lista de golpes (com ki e descanso de cada um)
@@ -106,7 +116,7 @@ Para jogar com amigos, o servidor e todos os jogadores precisam do mod.
 ## Comandos (operador)
 
 - `/grito ki`: enche o ki e zera os descansos
-- `/grito soltar <poder>`: solta sem microfone
+- `/grito soltar <poder>`: solta sem microfone (ou aperte **J** e clique no nome do golpe)
 - `/gamerule poderesQuebramBlocos false`: protege as construções
 - `/gamerule chatDeVoz false`: desliga o chat de voz no servidor inteiro
 
