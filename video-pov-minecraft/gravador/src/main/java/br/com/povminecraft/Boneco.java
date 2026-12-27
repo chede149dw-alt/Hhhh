@@ -43,6 +43,10 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
         int luz = -1;
         /** Em vez de um corpo, mostra este item do jogo; cada peça "g..." do roteiro é uma cópia dele. */
         String item;
+        /** O item brilha sozinho (diamante); sem isto, recebe a luz do lugar. */
+        boolean apagado;
+        /** Skin de braço fino (3 pixels), como a do modelo Alex. */
+        boolean fino;
         List<Peca> pecas;
     }
 
@@ -83,10 +87,14 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
         var fora = new CubeDeformation(0.25F);
         PartDefinition cabeca = r.getChild("head"), corpo = r.getChild("body"), dir = r.getChild("right_arm"), pdir = r.getChild("right_leg");
         PartDefinition esq = r.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1, -2, -2, 4, 12, 4), PartPose.offset(5, 2, 0));
+        if (v.fino) {
+            dir = r.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-2, -2, -2, 3, 12, 4), PartPose.offset(-5, 2, 0));
+            esq = r.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1, -2, -2, 3, 12, 4), PartPose.offset(5, 2, 0));
+        }
         PartDefinition pesq = r.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).addBox(-2, 0, -2, 4, 12, 4), PartPose.offset(1.9F, 12, 0));
         corpo.addOrReplaceChild("casaco", CubeListBuilder.create().texOffs(16, 32).addBox(-4, 0, -2, 8, 12, 4, fora), PartPose.ZERO);
-        dir.addOrReplaceChild("manga", CubeListBuilder.create().texOffs(40, 32).addBox(-3, -2, -2, 4, 12, 4, fora), PartPose.ZERO);
-        esq.addOrReplaceChild("manga", CubeListBuilder.create().texOffs(48, 48).addBox(-1, -2, -2, 4, 12, 4, fora), PartPose.ZERO);
+        dir.addOrReplaceChild("manga", CubeListBuilder.create().texOffs(40, 32).addBox(v.fino ? -2 : -3, -2, -2, v.fino ? 3 : 4, 12, 4, fora), PartPose.ZERO);
+        esq.addOrReplaceChild("manga", CubeListBuilder.create().texOffs(48, 48).addBox(-1, -2, -2, v.fino ? 3 : 4, 12, 4, fora), PartPose.ZERO);
         pdir.addOrReplaceChild("calca", CubeListBuilder.create().texOffs(0, 32).addBox(-2, 0, -2, 4, 12, 4, fora), PartPose.ZERO);
         pesq.addOrReplaceChild("calca", CubeListBuilder.create().texOffs(0, 48).addBox(-2, 0, -2, 4, 12, 4, fora), PartPose.ZERO);
         Map<String, PartDefinition> pais = new HashMap<>(Map.of("cabeca", cabeca, "corpo", corpo, "direito", dir, "esquerdo", esq, "pdireita", pdir, "pesquerda", pesq));
@@ -173,9 +181,11 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
 
     private static class Itens extends RenderLayer<Zombie, Modelo> {
         private final ItemStack item;
+        private final Boneco b;
 
         Itens(Boneco b) {
             super(b);
+            this.b = b;
             item = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(b.v.item)));
         }
 
@@ -192,7 +202,8 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
                 p.mulPose(Axis.XP.rotationDegrees(v[0]));
                 p.mulPose(Axis.ZP.rotationDegrees(v[2]));
                 p.scale(v[6], v[7], v[8]);
-                Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, 0xF00000, OverlayTexture.NO_OVERLAY, p, buf, z.level(), 0);
+                Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, b.v.apagado ? 0xF000B0 : 0xF00000, OverlayTexture.NO_OVERLAY, p, buf, z.level(), 0);
+                if (b.v.apagado) { p.popPose(); return; }
                 // brilho próprio: com shader, a luz das tochas deixava o diamante verde
                 var atlas = RenderType.eyes(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS);
                 Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, p, r -> buf.getBuffer(atlas), z.level(), 0);

@@ -27,19 +27,20 @@ class Tela:
         for i, j in pontos:
             s.im.putpixel((x + i, y + j), c)
             if brilha: s.luz.putpixel((x + i, y + j), c)
-    def cor(s, c, brilha=False, var=.06):
+    def cor(s, c, brilha=False, var=.06, so_luz=False):
         """retângulo 64x16 de uma cor só, para as peças extras"""
-        if (c, brilha) not in s.cores:
+        ch = (c, brilha, so_luz)
+        if ch not in s.cores:
             n = len(s.cores); x, y = (64, n * 16) if n < 8 else (0, 64 + (n - 8) * 16) if n < 12 else (n % 2 * 64, 128 + (n - 12) // 2 * 16); assert n < 28, 'cores demais'
             for i in range(64):
                 for j in range(16):
-                    s.im.putpixel((x + i, y + j), tom(hexa(c), 1 + s.r.uniform(-var, var)))
+                    if not so_luz: s.im.putpixel((x + i, y + j), tom(hexa(c), 1 + s.r.uniform(-var, var)))
                     if brilha: s.luz.putpixel((x + i, y + j), hexa(c))
-            s.cores[(c, brilha)] = [x, y]
-        return s.cores[(c, brilha)]
-    def peca(s, nome, pai, c, de, tam, eixo=(0, 0, 0), giro=None, infla=0, brilha=False):
+            s.cores[ch] = [x, y]
+        return s.cores[ch]
+    def peca(s, nome, pai, c, de, tam, eixo=(0, 0, 0), giro=None, infla=0, brilha=False, so_luz=False):
         w, h, d = tam; assert 2 * (w + d) <= 64 and h + d <= 16, (nome, tam)
-        s.pecas.append(dict(nome=nome, pai=pai, uv=s.cor(c, brilha), eixo=list(eixo), de=list(de), tam=list(tam), infla=infla, giro=list(giro or (0, 0, 0))))
+        s.pecas.append(dict(nome=nome, pai=pai, uv=s.cor(c, brilha or so_luz, so_luz=so_luz), eixo=list(eixo), de=list(de), tam=list(tam), infla=infla, giro=list(giro or (0, 0, 0))))
     def salvar(s, pasta, nome, tamanho=1):
         s.im.save(pasta / f'{nome}.png'); s.luz.save(pasta / f'{nome}_luz.png')
         return dict(textura=f'{nome}.png', brilho=f'{nome}_luz.png', tamanho=tamanho, pecas=s.pecas)
@@ -214,6 +215,7 @@ def voce(p, skin):
     for n, x in (('palpD', -2), ('palpE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.12), (1, 2, 1), (x, -5, -4), infla=.03)
     for n, x in (('sobD', -2.6), ('sobE', .6)): t.peca(n, 'cabeca', '#1c1a22', (0, -.5, -.55), (2, 1, 1), (x, -5.8, -4), infla=-.14)
     t.peca('boca', 'cabeca', '#3a1218', (-1, 0, -.15), (2, 1, 1), (0, -2, -4), infla=-.02); t.peca('dentes', 'boca', '#f4f1ea', (-.5, -.1, -.22), (1, 1, 1), infla=-.24)
+    for n, x in (('luzD', -2), ('luzE', 1)): t.peca(n, 'cabeca', '#7fe0ff', (0, 0, -.3), (1, 2, 1), (x, -5, -4), infla=.06, brilha=True)
     return t.salvar(p, 'voce')
 
 def juca(p):
@@ -236,6 +238,15 @@ def juca(p):
     t.peca('lagrima', 'cabeca', '#7fd4ff', (-.5, 0, -.4), (1, 2, 1), (1.8, -3.2, -4), infla=-.1)
     return t.salvar(p, 'juca')
 
+def juca_skin(p, skin):
+    """Juca com a skin mandada (braço fino); pálpebras, sobrancelhas e boca mexem"""
+    t = Tela(16); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#d2b6ae'
+    for n, x in (('palpD', -3), ('palpE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.12), (2, 2, 1), (x, -3, -4), infla=.03)
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#1c1a18', (0, -.5, -.5), (2, 1, 1), (x, -4.3, -4), infla=-.14)
+    t.peca('boca', 'cabeca', '#5a2226', (-1, 0, -.15), (2, 1, 1), (0, -1, -4), infla=-.02); t.peca('dentes', 'boca', '#f4f1ea', (-.5, -.1, -.22), (1, 1, 1), infla=-.24)
+    for n, x in (('luzD', -3), ('luzE', 1)): t.peca(n, 'cabeca', '#d06bff', (0, 0, -.3), (2, 2, 1), (x, -3, -4), infla=.03, brilha=True)
+    v = t.salvar(p, 'juca'); v['fino'] = True; return v
+
 def item_solto(p, nome, item):
     """sem corpo: só cópias de um item do jogo"""
     v = Tela(13).salvar(p, nome); v['item'] = item; return v
@@ -255,3 +266,44 @@ def galinha(p):
     for n, x in (('pD', -2), ('pE', 1)): real(n, 'corpo', (26, 0), (-1, 0, -3), (3, 5, 3), (x, 19, 1))
     t.peca('oculos', 'cara', '#15151c', (-2.5, -1, -.6), (5, 2, 1), (0, -4.4, -2)); t.peca('hasteD', 'oculos', '#15151c', (-2.6, -.6, 0), (1, 1, 3), infla=-.2); t.peca('hasteE', 'oculos', '#15151c', (1.6, -.6, 0), (1, 1, 3), infla=-.2)
     return t.salvar(p, 'galinha')
+
+
+def energia(p, nome, forte, fraca):
+    """tudo o que brilha de uma cor: aura, raio, bola, relâmpago, anel. "so_luz" soma cor na imagem, sem corpo"""
+    t = Tela(21)
+    for i in range(18): t.peca(f's{i}', 'corpo', forte if i % 2 else fraca, (-1.5, -6, -1.5), (3, 12, 3), so_luz=True)
+    for n, c, l, so in (('n', '#ffffff', 2, False), ('m', forte, 4, True), ('f', fraca, 7, True)): t.peca(n, 'corpo', c, (-8, -l / 2, -l / 2), (16, l, l), brilha=True, so_luz=so)
+    for n, c, l, so in (('o0', '#ffffff', 4, False), ('o1', forte, 6, True), ('o2', forte, 7, True), ('o3', fraca, 8, True)): t.peca(n, 'corpo', c, (-l / 2,) * 3, (l,) * 3, brilha=True, so_luz=so)
+    for i in range(24): t.peca(f'l{i}', 'corpo', '#ffffff' if i % 2 else forte, (-.5, -7, -.5), (1, 14, 1), brilha=True)
+    for i in range(20): t.peca(f'a{i}', 'corpo', fraca, (-4, -2, -.5), (8, 4, 1), so_luz=True)
+    t.peca('p0', 'corpo', fraca, (-4, -4, -4), (8, 8, 8), so_luz=True); t.peca('p1', 'corpo', forte, (-2, -4, -2), (4, 8, 4), so_luz=True)
+    return t.salvar(p, nome)
+
+def meteoro(p):
+    t = Tela(22)
+    for i, (l, c) in enumerate(((8, '#3a2c33'), (7, '#4a343a'), (7, '#2c2228'))): t.peca(f'r{i}', 'corpo', c, (-l / 2,) * 3, (l,) * 3, giro=(i * 31, i * 47, i * 22))
+    for i in range(3): t.peca(f'v{i}', f'r{i}', '#ffb14a', (-3, -1, -4.3), (6, 2, 1), brilha=True)
+    for i in range(14): t.peca(f'c{i}', 'corpo', ('#ff7a22', '#c23a10', '#ffc04a')[i % 3], (-3,) * 3, (6,) * 3, so_luz=True)
+    return t.salvar(p, 'meteoro')
+
+def sol_novo(p):
+    """o sol quadrado do jogo e o redondo (12 faixas giradas), com halo"""
+    t = Tela(23)
+    t.peca('quad', 'corpo', '#fff3d2', (-11, -5.5, 0), (22, 11, 1), brilha=True); t.peca('quadh', 'corpo', '#7a4a10', (-13, -6.5, .5), (26, 13, 1), so_luz=True)
+    t.peca('disco', 'corpo', '#fff3d2', (-1, -1, 0), (2, 2, 1), brilha=True); t.peca('halo', 'corpo', '#9a5a14', (-1, -1, 1.5), (2, 2, 1), so_luz=True)
+    for i in range(12): t.peca(f'd{i}', 'disco', '#fff3d2', (-13, -1.72, -i * .14), (26, 3, 1), giro=(0, 0, i * 15), infla=.22, brilha=True)
+    for i in range(12): t.peca(f'h{i}', 'halo', '#9a5a14', (-1.5, -17, 0), (3, 7, 1), giro=(0, 0, i * 30), so_luz=True)
+    return t.salvar(p, 'sol', 8)
+
+def galinha_bola(p):
+    """a galinha depois do conserto"""
+    v = galinha(p); t = Tela(24); t.im = Image.open(p / 'galinha.png').convert('RGBA'); B = '#f6f4ee'
+    v = [q for q in v['pecas'] if q['nome'] in ('bico', 'barbela')]
+    t.cores = {i: 0 for i in range(2)}      # as primeiras casas já têm cor da galinha
+    t.peca('bola', 'corpo', B, (-3.6, -3.6, -3.6), (7, 7, 7), (0, 18.6, 0))
+    for i, d in enumerate(((10.6, 4.6, 4.6), (4.6, 10.6, 4.6), (4.6, 4.6, 10.6), (8.6, 7.4, 4.8), (8.6, 4.8, 7.4), (7.4, 8.6, 4.8), (4.8, 8.6, 7.4), (7.4, 4.8, 8.6), (4.8, 7.4, 8.6), (7.6, 7.6, 7.6))): t.peca(f'b{i}', 'bola', B, tuple(-x / 2 for x in d), d)
+    for q in v: t.pecas.append(dict(q, pai='bola', eixo=[0, 2.2, -3.2]))
+    for n, x in (('oD', -2.2), ('oE', 1.2)): t.peca(n, 'bola', '#14121a', (0, 0, 0), (1, 1, 1), (x, -2, -5.0))
+    for n, x in (('aD', -5.9), ('aE', 4.9)): t.peca(n, 'bola', '#dcd8cc', (0, -1, -2), (1, 3, 4), (x, 0, 0))
+    for n, x in (('fD', -2.2), ('fE', .8)): t.peca(n, 'bola', '#e0a33a', (0, 4.6, -2), (1, 2, 2), (x, 0, 0))
+    return t.salvar(p, 'bola')

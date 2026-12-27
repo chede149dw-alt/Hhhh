@@ -16,6 +16,14 @@ import json
 cam = json.loads((pasta / 'camadas.json').read_text()) if (pasta / 'camadas.json').exists() else {}
 extra, filtro, base = [], '', '0'
 if 'preto' in cam: filtro += f"[{base}]drawbox=c=black:t=fill:enable='between(t,{cam['preto'][0]},{cam['preto'][1]})'[p];"; base = 'p'
+# "brilho": força = halo em volta do que é muito claro
+if 'brilho' in cam:
+    filtro += (f"[{base}]format=gbrp,split[b1][b2];[b2]scale=270:480,lutrgb=r='clip((val-196)*4,0,255)':g='clip((val-196)*4,0,255)':b='clip((val-196)*4,0,255)',split[g1][g2];[g1]gblur=5[g1b];[g2]gblur=22[g2b];"
+               f"[g1b][g2b]blend=all_mode=screen,scale=1080:1920,format=gbrp[g];[b1][g]blend=all_mode=screen:all_opacity={cam['brilho']}[h];"); base = 'h'
+# "clarao": [[começo, sobe em, desce em, força], ...] = a tela estoura em branco
+if 'clarao' in cam:
+    e = '+'.join(f'{f}*min(1,max(0,(t-{a})/{s}))*max(0,1-max(0,t-{a + s})/{d})' for a, s, d, f in cam['clarao'])
+    filtro += f"[{base}]eq=brightness='min(1,{e})':eval=frame[c];"; base = 'c'
 if 'visor' in cam:
     extra = ['-loop', '1', '-framerate', '30', '-i', pasta / 'visor.png']
     filtro += f"[3]fps=30[vis];[{base}][vis]overlay=x=0:y='14*sin(t*2.1)':shortest=1:enable='gte(t,{cam['visor']})'[q];"; base = 'q'
