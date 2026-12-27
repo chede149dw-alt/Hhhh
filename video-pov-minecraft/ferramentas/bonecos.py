@@ -381,3 +381,13 @@ def moca(p, skin):
     for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#281812', (0, -.5, -.55), (2, 1, 1), (x, -4.7, -4), infla=-.2)
     t.peca('boca', 'cabeca', '#6e2a30', (-.75, 0, -.06), (1.5, 1, 1), (0, -1, -4), infla=-.02); t.peca('gota', 'cabeca', '#79cfff', (-.5, 0, -.7), (1, 2, 1), (3.2, -7.4, -4), infla=.02); t.peca('gotab', 'gota', '#e6f7ff', (-.5, 0, -.9), (1, 1, 1), infla=-.25)
     v = t.salvar(p, 'moca'); v['fino'] = True; return v
+
+def voce_novo(p, skin):
+    """a skin nova de quem filma, com o rosto do estilo novo (cenas/voce/skin.png)"""
+    t = Tela(44); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#d9d2dc'
+    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 2, 1), (x, -5, -4), infla=.012); t.peca('lin' + n[-1], n, '#241f2b', (0, 1, -.05), (2, 1, 1), infla=.014)
+    for n, x in (('corD', -2), ('corE', 1)): t.peca(n, 'cabeca', '#eba9b4', (0, 0, -.03), (1, 1, 1), (x, -3, -4), infla=.012); t.peca('forte' + n[-1], 'cabeca', '#e8718c', (0, 0, -.06), (1, 1, 1), (x, -3, -4), infla=.016)
+    for i, x in enumerate((-2.0, 1.0)): t.peca(f'ris{i}', 'cabeca', '#c23a5c', (0, 0, -.12), (1, 1, 1), (x, -3, -4), giro=(0, 0, 20), infla=-.3)
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#241f2b', (0, -.5, -.55), (2, 1, 1), (x, -5.6, -4), infla=-.2)
+    t.peca('boca', 'cabeca', '#3a1a24', (-1, 0, -.06), (2, 1, 1), (0, -2, -4), infla=-.02); t.peca('gota', 'cabeca', '#79cfff', (-.5, 0, -.7), (1, 2, 1), (3.2, -7.4, -4), infla=.02); t.peca('gotab', 'gota', '#e6f7ff', (-.5, 0, -.9), (1, 1, 1), infla=-.25)
+    return t.salvar(p, 'voce')
