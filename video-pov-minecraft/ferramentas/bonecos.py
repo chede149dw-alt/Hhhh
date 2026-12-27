@@ -474,7 +474,7 @@ def bloco_do_jogo(n):
     import zipfile
     from pathlib import Path
     with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as j, j.open(f'assets/minecraft/textures/block/{n}.png') as a: return Image.open(a).convert('RGBA').copy()
-def bolo(p, skin, nome='bolo', so=None, escrito='CHEDE'):
+def bolo(p, skin, nome='bolo', so=None, escrito='SHED'):
     """bolo do jogo com cobertura escrita: liso na frente, a cara de quem filma num lado e o nome dele (escrito) atrás. Sem a peça "canto" aparece o miolo de pedra. so='canto' faz a fatia solta"""
     from PIL import ImageFont
     from pathlib import Path

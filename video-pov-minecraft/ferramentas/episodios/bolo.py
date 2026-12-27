@@ -30,7 +30,7 @@ mel.cor = [(0, .1), (8.0, .1), (9, .45), (10.6, .35), (13, .5), (14.2, 1), (17, 
 mel.feliz = [(16.0, 16.9), (32.3, 33.9), (45.4, 46.4)]; mel.pulos = [(32.4, 34.3, .10, 5), (28.7, 29.2, .04, 1)]
 for q in (('excl', 13.4, 14.5), ('cora', 32.3, 34.2)): ep.simbolo('mel', *q)
 # ---- bolos
-SK = RAIZ / 'cenas/voce/skin.png'; BV = bonecos.bolo(ep.saida, SK, escrito=sys.argv[2] if len(sys.argv) > 2 else 'CHEDE'); BV['luz'] = 11; ver = {n: E(1) for n in ('cora', 'cara', 'nome')}
+SK = RAIZ / 'cenas/voce/skin.png'; BV = bonecos.bolo(ep.saida, SK, escrito=sys.argv[2] if len(sys.argv) > 2 else 'SHED'); BV['luz'] = 11; ver = {n: E(1) for n in ('cora', 'cara', 'nome')}
 def bolo(t, k):
     if B <= t: return parado((X, -59, 1.45), 270 - 180, ver) if t >= C else None
     z = ch(t, (0, 2.0), (.45, 2.0), (1.1, 1.45)); y = -59 + ch(t, (0, .3), (.8, .3), (1.12, 0)); g = ch(t, (6.95, 180), (7.7, 90), (11.8, 90), (12.55, 0), (16.95, 0), (17.35, 180)); pulo = .06 * abs(math.sin(t * 15)) * (entre(t, (6.95, 7.7), (11.8, 12.55)))

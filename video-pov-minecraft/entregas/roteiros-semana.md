@@ -1,7 +1,7 @@
 # Os 10 roteiros da semana
 
 **Quem é quem**
-- **Você:** primeira pessoa quase sempre, com a skin de cabelo branco.
+- **Você (Shed):** primeira pessoa quase sempre, com a skin de cabelo branco.
 - **Mel:** irmã do Juca. Gosta de você e morre antes de admitir. Mandona, cobra tudo e cora fácil.
 - **Juca:** seu melhor amigo. Atrapalhado, aparece na pior hora.
 - **O Cléber:** o peixe do Juca.
