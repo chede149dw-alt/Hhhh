@@ -11,16 +11,27 @@ public final class Decisor {
     public record Evento(Tipo tipo, Poder poder) {
     }
 
-    private static final int KAME = 0, HA = 1, GENKI = 2, VAI = 7;
-    private static final Poder[] SOZINHOS = {null, null, null, Poder.RASENGAN, Poder.CHIDORI, Poder.SHINRA_TENSEI, Poder.SUPER_SAIYAJIN, null};
-    private static final float[] LIMIAR = {0.5F, 0.5F, 0.55F, 0.55F, 0.55F, 0.55F, 0.55F, 0.6F};
+    private static final int KAME = 0, HA = 1, GENKI = 2, VAI = 7, EXPANSAO = 29, SANTUARIO = 30, CLASSES = 31;
+    /** Golpes de um grito só, na posição da classe deles; as outras posições têm regra própria. */
+    private static final Poder[] SOZINHOS = new Poder[CLASSES];
+    private static final float[] LIMIAR = new float[CLASSES];
+
+    static {
+        for (int k = 3; k <= 6; k++) SOZINHOS[k] = Poder.values()[k - 1];
+        // De Muralha de Terra em diante as classes seguem a ordem dos poderes.
+        for (int k = 8; k < EXPANSAO; k++) SOZINHOS[k] = Poder.values()[k - 2];
+        java.util.Arrays.fill(LIMIAR, 0.55F);
+        LIMIAR[KAME] = LIMIAR[HA] = 0.5F;
+        LIMIAR[VAI] = 0.6F;
+    }
+
     /** Quadros de 20 ms: quantos seguidos para valer, e quantos de descanso depois. */
     private static final int SEGUIDOS = 3, DESCANSO = 40;
-    /** O "HAAA" e o "VAI" só contam até este tempo depois do começo do golpe. */
-    private static final int VALIDADE_KAME = 400, VALIDADE_GENKI = 1000;
+    /** O "HAAA", o "VAI" e o "Santuário" só contam até este tempo depois do começo do golpe. */
+    private static final int VALIDADE_KAME = 400, VALIDADE_GENKI = 1000, VALIDADE_EXPANSAO = 600;
 
     private final int[] seguidos = new int[LIMIAR.length], liberadoEm = new int[LIMIAR.length];
-    private int agora, ultimoKame = Integer.MIN_VALUE / 2, ultimoGenki = Integer.MIN_VALUE / 2;
+    private int agora, ultimoKame = Integer.MIN_VALUE / 2, ultimoGenki = Integer.MIN_VALUE / 2, ultimaExpansao = Integer.MIN_VALUE / 2;
 
     /** @param carregando golpe que está carregando agora no jogo, ou null */
     public void quadro(float[] chances, Poder carregando, Consumer<Evento> saida) {
@@ -46,6 +57,15 @@ public final class Decisor {
                     if (carregando != Poder.GENKI_DAMA && agora - ultimoGenki > VALIDADE_GENKI) continue;
                     ultimoGenki = Integer.MIN_VALUE / 2;
                     saida.accept(new Evento(Tipo.DISPARO, Poder.GENKI_DAMA));
+                }
+                case EXPANSAO -> {
+                    ultimaExpansao = agora;
+                    saida.accept(new Evento(Tipo.INICIO, Poder.EXPANSAO_DE_DOMINIO));
+                }
+                case SANTUARIO -> {
+                    if (carregando != Poder.EXPANSAO_DE_DOMINIO && agora - ultimaExpansao > VALIDADE_EXPANSAO) continue;
+                    ultimaExpansao = Integer.MIN_VALUE / 2;
+                    saida.accept(new Evento(Tipo.DISPARO, Poder.EXPANSAO_DE_DOMINIO));
                 }
                 default -> saida.accept(new Evento(Tipo.DISPARO, SOZINHOS[k]));
             }

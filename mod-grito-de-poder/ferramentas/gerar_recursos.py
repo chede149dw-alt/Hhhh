@@ -109,6 +109,94 @@ def sons():
     salvar("sem_ki", varrer(np.where(t < .13, 220, 155)) * np.exp(-(t % .13) * 9), 0.5)
 
 
+def pedras(s, quantas, de=0.0, ate=None, grave=1.0):
+    """Muitos estalos curtos e graves: terra rachando e pedra caindo."""
+    n = int(SR * s); x = np.zeros(n); ate = ate or s * .8
+    for _ in range(quantas):
+        i, d = int(SR * rng.uniform(de, ate)), int(SR * rng.uniform(.015, .11))
+        f = rng.uniform(70, 420) * grave
+        g = (rng.normal(size=d) * .7 + np.sin(2 * np.pi * f * np.arange(d) / SR)) * np.exp(-np.arange(d) / (d / 5)) * rng.uniform(.2, 1)
+        g = np.convolve(g, np.ones(9) / 9, "same")
+        x[i:i + d] += g[:max(0, n - i)]
+    return x
+
+
+def sons_novos():
+    s = 1.6; t = tempo(s); sobe = np.clip(t / s, 0, 1)
+    salvar("conjurar", sobe ** .6 * np.exp(-np.maximum(0, t - 1.0) / .2) * (.5 * varrer(140 + 260 * sobe ** 2) + .3 * varrer(212 + 390 * sobe ** 2) + .5 * ruido(s, 400, 3500))
+           + .25 * ruido(s, 5000, 11000) * sobe ** 3 * np.exp(-np.maximum(0, t - 1.1) / .15), .7)
+
+    s = 1.8; t = tempo(s)
+    salvar("terra", 1.2 * varrer(34 + 60 * np.exp(-t * 4)) * env(t, .02, .5) + .9 * ruido(s, 40, 500, .4) * env(t, .05, .55) + .9 * pedras(s, 90, 0, 1.0)
+           + .35 * ruido(s, 800, 3500) * env(t, .02, .25), .95, 2.4)
+
+    s = 3.6; t = tempo(s)
+    salvar("terremoto", (ruido(s, 22, 150, .4) * 1.3 + .5 * varrer(31 + 5 * np.sin(t * 9))) * env(t, .15, 1.5) * (.75 + .25 * np.sin(t * 38)) + .9 * pedras(s, 220, 0, 2.8, .8) * env(t, .05, 1.6), .97, 2.6)
+
+    s = 1.5; t = tempo(s)
+    salvar("pedra_quebra", 1.1 * varrer(45 + 130 * np.exp(-t * 9)) * env(t, .003, .3) + 1.2 * pedras(s, 120, 0, .7, 1.4) + .8 * ruido(s, 300, 4500) * env(t, .002, .1), .95, 2.4)
+
+    s = 2.0; t = tempo(s)
+    salvar("fogo", ruido(s, 90, 1400, .3) * np.minimum(1, t / .12) * np.exp(-np.maximum(0, t - .2) / .6) * (.8 + .2 * np.sin(t * 60)) + .5 * ruido(s, 1500, 7000) * env(t, .06, .3)
+           + .9 * varrer(55 + 90 * np.exp(-t * 6)) * env(t, .02, .4), .95, 2.0)
+
+    s = 2.2; t = tempo(s); bolhas = np.zeros(int(SR * s))
+    for _ in range(140):
+        i, d = int(SR * rng.uniform(0, 1.8)), int(SR * rng.uniform(.02, .07)); f0 = rng.uniform(300, 1100); q = np.arange(d) / SR
+        g = np.sin(2 * np.pi * (f0 * q + f0 * 4 * q * q)) * np.sin(np.pi * np.arange(d) / d) * rng.uniform(.1, .6)
+        bolhas[i:i + d] += g[:len(bolhas) - i]
+    salvar("agua", ruido(s, 150, 2600, .15) * np.sin(np.pi * np.clip(t / s, 0, 1)) ** .7 * (.7 + .3 * np.sin(t * 17)) + .6 * bolhas + .5 * varrer(60 + 40 * np.exp(-t * 3)) * env(t, .05, .7), .9, 1.7)
+
+    s = 1.9; t = tempo(s); sinos = np.zeros(int(SR * s))
+    for _ in range(70):
+        i, d = int(SR * abs(rng.normal(0, .35))), int(SR * rng.uniform(.05, .35)); f0 = rng.uniform(1800, 7500); q = np.arange(d) / SR
+        if i >= len(sinos): continue
+        g = np.sin(2 * np.pi * f0 * q) * np.exp(-q * 18) * rng.uniform(.1, .7); sinos[i:i + d] += g[:len(sinos) - i]
+    salvar("gelo", .8 * sinos + .7 * ruido(s, 2500, 12000) * env(t, .01, .3) + .7 * varrer(70 + 120 * np.exp(-t * 7)) * env(t, .005, .35) + .4 * ruido(s, 300, 1500) * env(t, .08, .5), .9, 1.6)
+
+    s = 3.0
+    salvar("vento", ruido(s, 120, 700, .2) * (.7 + .3 * ciclico(1.0, s)) + .55 * ruido(s, 600, 1500) * (.5 + .5 * ciclico(2.33, s)) + .25 * ruido(s, 2500, 6000), .8, 1.6, repete=True)
+
+    s = 3.0; t = tempo(s)
+    salvar("trovao", 1.3 * ruido(s, 500, 9000) * env(t, .001, .07) + ruido(s, 25, 300, .5) * env(t, .03, 1.0) * (.7 + .3 * np.sin(t * 23 + 2 * np.sin(t * 5))) + .9 * varrer(28 + 70 * np.exp(-t * 5)) * env(t, .004, .7)
+           + .6 * ruido(s, 700, 6000) * np.exp(-((t - .22) / .03) ** 2), .97, 2.8)
+
+    s = 1.5; t = tempo(s)
+    salvar("perfurar", .9 * varrer(900 * np.exp(-t * 2.5) + 180 + 60 * np.sin(2 * np.pi * 34 * t)) * env(t, .004, .45) + .7 * ruido(s, 1200, 8000) * env(t, .003, .25) * (.6 + .4 * np.sin(2 * np.pi * 34 * t))
+           + 1.0 * varrer(50 + 160 * np.exp(-t * 9)) * env(t, .003, .3), .93, 2.0)
+
+    s = .5; t = tempo(s)
+    salvar("teleporte", .7 * varrer(700 + 3600 * (t / s) ** .5) * env(t, .003, .09) + .8 * ruido(s, 1500, 9000) * env(t, .004, .07) + .5 * varrer(1400 * np.exp(-t * 14) + 90) * env(t, .002, .12), .8)
+
+    s = .9; t = tempo(s)
+    salvar("corte", ruido(s, 1800, 12000) * np.exp(-((t - .05) / .045) ** 2) + .8 * ruido(s, 500, 3000) * env(t, .03, .16) + .5 * varrer(2600 * np.exp(-t * 9) + 250) * env(t, .01, .16)
+           + .22 * (np.sin(2 * np.pi * 3170 * t) + np.sin(2 * np.pi * 4710 * t)) * env(t, .03, .22), .9, 1.8)
+
+    s = .7; t = tempo(s)
+    salvar("esticar", .8 * varrer(130 + 620 * (t / s) ** 1.4 + 26 * np.sin(2 * np.pi * 31 * t)) * env(t, .01, .3) + .5 * ruido(s, 700, 5000) * np.exp(-((t - .18) / .1) ** 2), .8, 2.2)
+
+    s = 1.0; t = tempo(s)
+    salvar("impacto", 1.4 * varrer(42 + 190 * np.exp(-t * 16)) * env(t, .002, .22) + 1.0 * ruido(s, 200, 5000) * env(t, .001, .045) + .4 * pedras(s, 30, 0, .4), .97, 2.8)
+
+    s = 2.8; t = tempo(s)
+    salvar("haki", 1.2 * varrer(30 + 40 * np.exp(-t * 3)) * env(t, .01, 1.0) + .7 * np.sign(varrer(58 + 8 * np.sin(t * 30))) * ruido(s, 60, 900) * env(t, .02, .8)
+           + .6 * ruido(s, 2500, 9000) * env(t, .002, .1) + .4 * varrer(420 * np.exp(-t * 1.6) + 40) * env(t, .02, .7), .96, 2.6)
+
+    s = 2.6; t = tempo(s)
+    salvar("vazio", 1.3 * varrer(26 + 170 * np.exp(-t * 3.2)) * env(t, .01, .9) + .5 * varrer(83 + 4 * np.sin(t * 40)) * env(t, .1, .9) + .6 * ruido(s, 60, 700, .2) * env(t, .05, .9)
+           + .4 * varrer(2400 * np.exp(-t * 4) + 60) * env(t, .003, .4), .96, 2.4)
+
+    s = 2.6; t = tempo(s); tiques = sum(np.where(t > k, np.exp(-np.maximum(0, t - k) * 90) * np.sin(2 * np.pi * (2300 if i % 2 else 1700) * t), 0) for i, k in enumerate(np.arange(1.0, 2.6, .4)))
+    salvar("tempo_para", (1.2 * varrer(900 * np.exp(-t * 3.4) + 28) + .5 * varrer(1350 * np.exp(-t * 3.4) + 42)) * env(t, .004, .6) + .7 * ruido(s, 200, 6000) * np.exp(-((t - .05) / .06) ** 2) + .45 * tiques, .95, 2.0)
+
+    s = 1.4; t = tempo(s)
+    salvar("tempo_volta", (.9 * varrer(60 + 900 * (t / s) ** 2.4) + .5 * varrer(90 + 1350 * (t / s) ** 2.4)) * (t / s) ** .7 * np.where(t < 1.12, 1, np.exp(-np.maximum(0, t - 1.12) / .05))
+           + 1.1 * varrer(45 + 120 * np.exp(-np.maximum(0, t - 1.12) * 14)) * (t > 1.12) * np.exp(-np.maximum(0, t - 1.12) / .1), .9, 1.8)
+
+    s = 4.2; t = tempo(s); sino = sum(a * np.sin(2 * np.pi * f0 * t) for f0, a in ((73.4, 1), (110.6, .55), (147.9, .5), (219, .3), (331, .2), (523, .1)))
+    salvar("dominio", sino * env(t, .006, 1.5) + 1.1 * varrer(27 + 60 * np.exp(-t * 2.5)) * env(t, .02, 1.2) + .35 * ruido(s, 60, 500, .3) * env(t, .5, 1.3) + .5 * ruido(s, 1500, 8000) * env(t, .002, .09), .97, 2.2)
+
+
 def imagens():
     im = Image.new("RGB", (32, 32))
     for x in range(32):
@@ -136,3 +224,4 @@ if __name__ == "__main__":
     (RAIZ / "sounds").mkdir(parents=True, exist_ok=True)
     sons()
     imagens()
+    sons_novos()

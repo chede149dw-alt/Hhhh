@@ -2,7 +2,7 @@ package br.com.gritodepoder.poder;
 
 import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.Sons;
-import br.com.gritodepoder.entidade.EsferaEnergia;
+import br.com.gritodepoder.entidade.GolpeSolto;
 import br.com.gritodepoder.rede.EfeitoS2C;
 import br.com.gritodepoder.rede.EstadoS2C;
 import br.com.gritodepoder.rede.VozC2S;
@@ -63,6 +63,7 @@ public final class Lutadores {
 
     public static void limpar() {
         TODOS.clear();
+        Parados.soltarTodos();
     }
 
     public static void encherKi(ServerPlayer p) {
@@ -96,11 +97,10 @@ public final class Lutadores {
         if (l.poder == poder) return;
         // Um golpe já saindo não é interrompido; uma carga pode ser trocada por outro poder.
         if (l.poder != null && l.fase == Fase.SOLTANDO) return;
-        if (poder == Poder.SUPER_SAIYAJIN && l.transformado > 0) return;
+        if (poder == Poder.SUPER_SAIYAJIN && l.com(poder)) return;
         if (l.ki < poder.custo && !p.isCreative()) {
-            p.displayClientMessage(Component.translatable("gritodepoder.sem_ki").withStyle(ChatFormatting.RED), true);
+            recusar(p, "gritodepoder.sem_ki");
             ServerPlayNetworking.send(p, estado(p, l));
-            tocar(p, Sons.SEM_KI, 0.7F, 1F);
             return;
         }
         switch (poder) {
@@ -123,10 +123,27 @@ public final class Lutadores {
                 l.comecar(poder, Fase.CARREGANDO, PREPARO_TRANSFORMACAO);
                 tocar(p, Sons.TRANSFORMAR, 2F, 1F);
             }
+            default -> {
+                Golpe g = Golpes.de(poder);
+                String nao = g.impedimento.apply(p, l);
+                if (nao != null) {
+                    if (!nao.isEmpty()) recusar(p, nao);
+                    return;
+                }
+                // O domínio só gasta quando abre.
+                if (poder != Poder.EXPANSAO_DE_DOMINIO) gastar(p, l, poder.custo);
+                l.comecar(poder, Fase.CARREGANDO, g.preparo);
+                g.comeco.accept(p, l);
+            }
         }
     }
 
-    private static void gastar(ServerPlayer p, Lutador l, float quanto) {
+    private static void recusar(ServerPlayer p, String motivo) {
+        p.displayClientMessage(Component.translatable(motivo).withStyle(ChatFormatting.RED), true);
+        tocar(p, Sons.SEM_KI, 0.7F, 1F);
+    }
+
+    static void gastar(ServerPlayer p, Lutador l, float quanto) {
         if (!p.isCreative()) l.ki = Math.max(0, l.ki - quanto);
         l.sujo = true;
     }
@@ -134,6 +151,8 @@ public final class Lutadores {
     // ---------------------------------------------------------------- tick
 
     public static void tick(MinecraftServer servidor) {
+        Parados.tick();
+        Mundo.tick();
         for (ServerPlayer p : servidor.getPlayerList().getPlayers()) {
             Lutador l = de(p);
             if (!p.isAlive() || p.isSpectator()) {
@@ -167,7 +186,7 @@ public final class Lutadores {
         switch (l.poder) {
             case KAMEHAMEHA -> {
                 if (l.fase == Fase.CARREGANDO) carregarKamehameha(p, l);
-                else soltarKamehameha(p, l);
+                else soltarFeixe(p, l);
             }
             case GENKI_DAMA -> tickGenkiDama(p, l);
             case RASENGAN -> tickRasengan(p, l);
@@ -180,12 +199,38 @@ public final class Lutadores {
                 l.carga = l.ticks / (float) PREPARO_TRANSFORMACAO;
                 if (--l.restante <= 0) {
                     l.parar();
-                    l.transformado = DURACAO_TRANSFORMACAO;
+                    l.transformar(Poder.SUPER_SAIYAJIN, DURACAO_TRANSFORMACAO);
                     efeito(p.serverLevel(), EfeitoS2C.TRANSFORMACAO, p.position(), 7F, Poder.SUPER_SAIYAJIN.cor);
                     empurrar(p, p.position(), 5, 0.9, 0);
                 }
             }
+            case FINAL_FLASH -> {
+                if (l.fase == Fase.SOLTANDO) soltarFeixe(p, l);
+                else tickGolpe(p, l);
+            }
+            default -> tickGolpe(p, l);
         }
+    }
+
+    private static void tickGolpe(ServerPlayer p, Lutador l) {
+        Golpe g = Golpes.de(l.poder);
+        if (l.fase == Fase.CARREGANDO) {
+            l.carga = Math.min(1F, l.ticks / (float) g.preparo);
+            lento(p, 2, 4);
+            g.preparando.accept(p, l);
+            if (l.ticks < g.preparo) return;
+            // Expansão de Domínio espera o segundo grito: "Santuário!".
+            if (l.poder == Poder.EXPANSAO_DE_DOMINIO && !l.soltarLogo) {
+                if (l.silencio > 20 * 12) l.parar();
+                return;
+            }
+            l.mudarFase(Fase.SOLTANDO, g.duracao);
+            g.soltar.accept(p, l);
+        } else {
+            g.saindo.accept(p, l);
+            l.restante--;
+        }
+        if (l.restante <= 0) l.parar();
     }
 
     // ---------------------------------------------------------------- Kamehameha
@@ -193,7 +238,7 @@ public final class Lutadores {
     private static void carregarKamehameha(ServerPlayer p, Lutador l) {
         // Falar baixo carrega devagar; gritar carrega quase quatro vezes mais rápido.
         l.carga = Math.min(1F, l.carga + 0.007F + 0.018F * l.volume);
-        lento(p, 2);
+        lento(p, 2, 4);
         if (l.soltarLogo && l.ticks >= 10) {
             gastar(p, l, 20 + 25 * l.carga);
             l.mudarFase(Fase.SOLTANDO, (int) (24 + 40 * l.carga));
@@ -203,9 +248,9 @@ public final class Lutadores {
         }
     }
 
-    private static void soltarKamehameha(ServerPlayer p, Lutador l) {
+    private static void soltarFeixe(ServerPlayer p, Lutador l) {
         ServerLevel mundo = p.serverLevel();
-        lento(p, 4);
+        lento(p, 4, 4);
 
         Vec3 olho = p.getEyePosition();
         Vec3 dir = p.getLookAngle();
@@ -235,8 +280,8 @@ public final class Lutadores {
             }
         }
 
-        // Continuar gritando segura o feixe, até acabar o ki ou dar 7 segundos.
-        boolean segurando = l.volume > GRITANDO && l.silencio < 6 && l.ticks < 140 && (l.ki > 1 || p.isCreative());
+        // Continuar gritando segura o Kamehameha, até acabar o ki ou dar 7 segundos.
+        boolean segurando = l.poder == Poder.KAMEHAMEHA && l.volume > GRITANDO && l.silencio < 6 && l.ticks < 140 && (l.ki > 1 || p.isCreative());
         if (segurando && l.restante < 12) gastar(p, l, 0.7F);
         else l.restante--;
 
@@ -244,7 +289,7 @@ public final class Lutadores {
             if (bateu) {
                 cratera(p, fim, 1.8 + 2.4 * l.carga);
                 explodir(p, fim, 3.5F + 5F * l.carga, 1F);
-                efeito(mundo, EfeitoS2C.EXPLOSAO, fim, 4F + 6F * l.carga, Poder.KAMEHAMEHA.cor);
+                efeito(mundo, EfeitoS2C.EXPLOSAO, fim, 4F + 6F * l.carga, l.poder.cor);
             }
             l.parar();
         }
@@ -258,7 +303,7 @@ public final class Lutadores {
 
     private static void tickGenkiDama(ServerPlayer p, Lutador l) {
         l.carga = Math.min(1F, l.carga + 0.004F + 0.009F * l.volume);
-        lento(p, 3);
+        lento(p, 3, 4);
         if (l.soltarLogo && l.ticks >= 24) {
             gastar(p, l, 45 + 35 * l.carga);
             Vec3 olho = p.getEyePosition();
@@ -266,7 +311,7 @@ public final class Lutadores {
             HitResult hit = p.level().clip(new ClipContext(olho, alvo, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
             float raio = raioGenkiDama(l.carga);
             Vec3 origem = centroGenkiDama(p.position(), p.getBbHeight(), l.carga);
-            EsferaEnergia esfera = new EsferaEnergia(p.level(), p, origem, hit.getLocation().subtract(origem).normalize().scale(0.95), raio, l.forca());
+            GolpeSolto esfera = new GolpeSolto(p.level(), p, GolpeSolto.Tipo.GENKI_DAMA, origem, hit.getLocation().subtract(origem).normalize().scale(0.95), raio, l.forca());
             p.level().addFreshEntity(esfera);
             tocar(p, Sons.ARREMESSO, 3F, 1F);
             l.parar();
@@ -363,9 +408,9 @@ public final class Lutadores {
         tocar(p, Sons.ONDA, 3F, 1F);
     }
 
-    private static void empurrar(ServerPlayer p, Vec3 centro, double raio, double forca, float dano) {
+    static void empurrar(ServerPlayer p, Vec3 centro, double raio, double forca, float dano) {
         for (Entity e : p.serverLevel().getEntities(p, AABB.ofSize(centro, raio * 2, raio * 2, raio * 2))) {
-            if (e.isSpectator() || e instanceof EsferaEnergia) continue;
+            if (e.isSpectator() || e instanceof GolpeSolto) continue;
             Vec3 d = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(centro);
             double dist = d.length();
             if (dist > raio) continue;
@@ -377,16 +422,21 @@ public final class Lutadores {
         }
     }
 
-    // ---------------------------------------------------------------- Super Saiyajin
+    // ---------------------------------------------------------------- transformações
 
     private static void tickTransformado(ServerPlayer p, Lutador l) {
         l.transformado--;
         if (l.transformado % 20 == 0) {
-            efeitoPocao(p, MobEffects.DAMAGE_BOOST, 1);
-            efeitoPocao(p, MobEffects.MOVEMENT_SPEED, 1);
+            boolean saiyajin = l.aura == Poder.SUPER_SAIYAJIN, kaioken = l.aura == Poder.KAIOKEN;
+            efeitoPocao(p, MobEffects.DAMAGE_BOOST, kaioken ? 2 : 1);
+            efeitoPocao(p, MobEffects.MOVEMENT_SPEED, saiyajin ? 1 : 2);
             efeitoPocao(p, MobEffects.JUMP, 1);
-            efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 0);
-            efeitoPocao(p, MobEffects.REGENERATION, 0);
+            if (saiyajin) {
+                efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 0);
+                efeitoPocao(p, MobEffects.REGENERATION, 0);
+            }
+            // Kaioken é mais forte, mas o corpo paga: meio coração a cada 3 segundos, sem nunca matar.
+            if (kaioken && l.transformado % 60 == 0 && !p.isCreative() && p.getHealth() > 4) p.setHealth(p.getHealth() - 1);
         }
         p.fallDistance = 0;
         if (l.transformado == 0) l.sujo = true;
@@ -398,8 +448,8 @@ public final class Lutadores {
         p.addEffect(new MobEffectInstance(efeito, 45, nivel, true, false, false));
     }
 
-    private static void lento(ServerPlayer p, int nivel) {
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 4, nivel, true, false, false));
+    static void lento(LivingEntity e, int nivel, int ticks) {
+        e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, nivel, true, false, false));
     }
 
     public static void ferir(ServerPlayer autor, LivingEntity alvo, float dano) {
@@ -410,7 +460,7 @@ public final class Lutadores {
 
     public static void explodir(ServerPlayer autor, Vec3 onde, float raio, float volume) {
         ServerLevel mundo = autor.serverLevel();
-        boolean quebra = mundo.getGameRules().getBoolean(GritoDePoder.QUEBRAM_BLOCOS) && autor.mayBuild();
+        boolean quebra = Mundo.podeQuebrar(autor);
         mundo.explode(autor, onde.x, onde.y, onde.z, raio, false,
                 quebra ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE);
         mundo.playSound(null, onde.x, onde.y, onde.z, Sons.EXPLOSAO, SoundSource.PLAYERS, 4F * volume, 1.15F - raio * 0.05F);
@@ -419,7 +469,7 @@ public final class Lutadores {
     /** Abre um buraco redondo. A explosão do jogo quase não marca pedra; obsidiana e rocha matriz continuam de pé. */
     public static void cratera(ServerPlayer autor, Vec3 onde, double raio) {
         ServerLevel mundo = autor.serverLevel();
-        if (!mundo.getGameRules().getBoolean(GritoDePoder.QUEBRAM_BLOCOS) || !autor.mayBuild()) return;
+        if (!Mundo.podeQuebrar(autor)) return;
         BlockPos centro = BlockPos.containing(onde);
         int r = Mth.ceil(raio) + 1;
         for (BlockPos pos : BlockPos.betweenClosed(centro.offset(-r, -r, -r), centro.offset(r, r, r))) {
@@ -427,30 +477,42 @@ public final class Lutadores {
             double borda = raio * (0.86 + 0.14 * autor.getRandom().nextDouble());
             if (Vec3.atCenterOf(pos).distanceToSqr(onde) > borda * borda) continue;
             BlockState b = mundo.getBlockState(pos);
-            if (b.isAir() || b.getDestroySpeed(mundo, pos) < 0 || b.getBlock().getExplosionResistance() >= 600) continue;
-            if (!b.getFluidState().isEmpty() || !mundo.mayInteract(autor, pos)) continue;
+            if (!Mundo.quebravel(autor, mundo, pos, b)) continue;
             mundo.setBlock(pos.immutable(), Blocks.AIR.defaultBlockState(), 3);
         }
     }
 
-    private static void tocar(ServerPlayer p, SoundEvent som, float volume, float tom) {
+    static void tocar(ServerPlayer p, SoundEvent som, float volume, float tom) {
         p.serverLevel().playSound(null, p.getX(), p.getEyeY(), p.getZ(), som, SoundSource.PLAYERS, volume, tom);
     }
 
-    private static double distanciaAoSegmento(Vec3 p, Vec3 a, Vec3 b) {
+    static void tocarEm(ServerLevel mundo, Vec3 onde, SoundEvent som, float volume, float tom) {
+        mundo.playSound(null, onde.x, onde.y, onde.z, som, SoundSource.PLAYERS, volume, tom);
+    }
+
+    static double distanciaAoSegmento(Vec3 p, Vec3 a, Vec3 b) {
         Vec3 ab = b.subtract(a);
         double t = ab.lengthSqr() < 1e-6 ? 0 : Mth.clamp(p.subtract(a).dot(ab) / ab.lengthSqr(), 0, 1);
         return p.distanceTo(a.add(ab.scale(t)));
     }
 
     public static void efeito(ServerLevel mundo, byte tipo, Vec3 pos, float tamanho, int cor) {
-        EfeitoS2C pacote = new EfeitoS2C(tipo, pos, tamanho, cor);
+        efeito(mundo, tipo, pos, Vec3.ZERO, tamanho, cor, 0, -1);
+    }
+
+    static void efeito(ServerLevel mundo, byte tipo, Vec3 pos, Vec3 dir, float tamanho, int cor) {
+        efeito(mundo, tipo, pos, dir, tamanho, cor, 0, -1);
+    }
+
+    static void efeito(ServerLevel mundo, byte tipo, Vec3 pos, Vec3 dir, float tamanho, int cor, int duracao, int entidade) {
+        EfeitoS2C pacote = new EfeitoS2C(tipo, pos, dir, tamanho, cor, duracao, entidade);
         for (ServerPlayer p : PlayerLookup.around(mundo, pos, 160)) ServerPlayNetworking.send(p, pacote);
     }
 
     private static EstadoS2C estado(ServerPlayer p, Lutador l) {
         return new EstadoS2C(p.getId(), (byte) (l.poder == null ? -1 : l.poder.ordinal()),
-                (byte) (l.fase == null ? 0 : l.fase.ordinal()), l.carga, l.alcance, l.volume, l.transformado > 0, l.ki);
+                (byte) (l.fase == null ? 0 : l.fase.ordinal()), l.carga, l.alcance, l.volume,
+                (byte) (l.transformado > 0 ? l.aura.ordinal() : -1), l.ki);
     }
 
     private static void enviarEstado(ServerPlayer p, Lutador l) {

@@ -6,7 +6,7 @@ import sys, collections, glob
 import numpy as np, jax, jax.numpy as jnp
 import treinar as T
 from preparar import CLASSES, SR, TESTE, SIMPLES, ler
-from marcas import M
+from marcas import M, N, NOVOS
 
 LIMIAR = {"kame": .5, "ha": .5, "vai": .6}
 PADRAO = .55
@@ -58,7 +58,16 @@ if __name__ == "__main__":
                     else: det.append(f"{n}:{c}@{a:.1f}")
                 extra = [e for i, e in enumerate(ev) if i not in usados]
                 falsos += len(extra); det += [f"{n}:+{c}@{t:.1f}" for t, c in extra]
-            print(f"  {nc:10} acertos {sum(ok.values())}/{sum(tot.values())}  sobrando {falsos}  ", " ".join(det)[:170])
+                if n in N:
+                    ev = eventos(rodar(np.concatenate([f(ler(f"{sys.argv[2]}/{n}_2.wav")), np.zeros(SR)]))); usados = set()
+                    for c, (a, b) in zip(NOVOS, N[n]):
+                        tot[c] += 1
+                        h = [i for i, (t, k) in enumerate(ev) if k == c and a + .3 * (b - a) <= t <= b + .5]
+                        if h: ok[c] += 1; usados.add(h[0])
+                        else: det.append(f"{n}:{c}")
+                    extra = [e for i, e in enumerate(ev) if i not in usados]
+                    falsos += len(extra); det += [f"{n}:+{c}@{t:.1f}" for t, c in extra]
+            print(f"  {nc:10} acertos {sum(ok.values())}/{sum(tot.values())}  sobrando {falsos}  ", " ".join(det)[:600])
     fala = T.carregar_fundo(sys.argv[3])[1]
     seg, cont = 0, collections.Counter()
     for a in fala:

@@ -4,8 +4,17 @@ import br.com.gritodepoder.cliente.render.Brilho.Camada;
 import br.com.gritodepoder.rede.EfeitoS2C;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -23,13 +32,26 @@ public final class Efeitos {
 
         Ativo(EfeitoS2C e) {
             this.e = e;
-            this.duracao = switch (e.tipo()) {
+            this.duracao = e.duracao() > 0 ? e.duracao() : switch (e.tipo()) {
+                case EfeitoS2C.CORTE -> 7;
+                case EfeitoS2C.TELEPORTE -> 13;
+                case EfeitoS2C.ESPLASH -> 26;
+                case EfeitoS2C.ONDA_GELO -> 26;
+                case EfeitoS2C.HAKI -> 30;
+                case EfeitoS2C.KIRIN -> 34;
                 case EfeitoS2C.EXPLOSAO -> 34;
                 case EfeitoS2C.ONDA -> 18;
                 case EfeitoS2C.TRANSFORMACAO -> 26;
                 default -> 16;
             };
-            this.semente = Double.doubleToLongBits(e.pos().x + e.pos().z * 7);
+            this.semente = Double.doubleToLongBits(e.pos().x + e.pos().z * 7) ^ e.entidade();
+        }
+
+        /** Preso em alguém? Vai junto com a pessoa; TEMPO e DOMINIO guardam só quem os criou. */
+        Vec3 onde(float pt) {
+            boolean junto = e.tipo() == EfeitoS2C.CHAMAS_NEGRAS || e.tipo() == EfeitoS2C.GELO || e.tipo() == EfeitoS2C.TONTO;
+            Entity quem = junto && e.entidade() >= 0 && Minecraft.getInstance().level != null ? Minecraft.getInstance().level.getEntity(e.entidade()) : null;
+            return quem == null ? e.pos() : e.tipo() == EfeitoS2C.GELO ? quem.position() : quem.getPosition(pt);
         }
     }
 
@@ -46,11 +68,90 @@ public final class Efeitos {
         double forca = switch (e.tipo()) {
             case EfeitoS2C.EXPLOSAO -> 1.6 + e.tamanho() * 0.14;
             case EfeitoS2C.ONDA -> 2.2;
-            case EfeitoS2C.TRANSFORMACAO -> 2.0;
+            case EfeitoS2C.TRANSFORMACAO, EfeitoS2C.HAKI, EfeitoS2C.DOMINIO -> 2.0;
+            case EfeitoS2C.POEIRA, EfeitoS2C.ONDA_GELO, EfeitoS2C.TEMPO, EfeitoS2C.ESPLASH -> 1.3;
+            case EfeitoS2C.CORTE, EfeitoS2C.GELO, EfeitoS2C.TONTO, EfeitoS2C.CHAMAS_NEGRAS, EfeitoS2C.TELEPORTE, EfeitoS2C.KIRIN -> 0;
             default -> 1.0;
         };
         Tremor.somar((float) (forca * Math.max(0, 1 - dist / (28 + e.tamanho() * 3))));
-        faiscas(mc.level, e);
+        switch (e.tipo()) {
+            case EfeitoS2C.EXPLOSAO, EfeitoS2C.ONDA, EfeitoS2C.ESPIRAL, EfeitoS2C.TRANSFORMACAO -> faiscas(mc.level, e);
+            case EfeitoS2C.POEIRA -> poeira(mc.level, e, 60);
+            case EfeitoS2C.ONDA_GELO -> {
+                for (int i = 0; i < 60; i++) {
+                    double g = i * 2.399;
+                    mc.level.addParticle(ParticleTypes.SNOWFLAKE, true, e.pos().x, e.pos().y + 0.4, e.pos().z, Math.cos(g) * 0.7, 0.1 + 0.2 * mc.level.random.nextDouble(), Math.sin(g) * 0.7);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** Terra pulando do chão numa roda. */
+    private static void poeira(ClientLevel mundo, EfeitoS2C e, int quantas) {
+        RandomSource r = mundo.random;
+        for (int i = 0; i < quantas; i++) {
+            double g = r.nextDouble() * Math.PI * 2, d = e.tamanho() * Math.sqrt(r.nextDouble());
+            double x = e.pos().x + Math.cos(g) * d, z = e.pos().z + Math.sin(g) * d;
+            BlockState chao = mundo.getBlockState(BlockPos.containing(x, e.pos().y - 0.4, z));
+            if (chao.isAir()) continue;
+            mundo.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, chao), true, x, e.pos().y + 0.1, z, 0, 0.3 + 0.3 * r.nextDouble(), 0);
+            if (i % 7 == 0) mundo.addParticle(new BlockParticleOption(ParticleTypes.DUST_PILLAR, chao), true, x, e.pos().y + 0.1, z, 0, 0.35, 0);
+        }
+    }
+
+    /** A criatura está congelada agora? Se estiver, o jogo não a anima. */
+    public static boolean parado(Entity e) {
+        if (ATIVOS.isEmpty() || e instanceof Player) return false;
+        for (Ativo a : ATIVOS) {
+            if (a.e.tipo() == EfeitoS2C.GELO && a.e.entidade() == e.getId()) return true;
+            if (a.e.tipo() != EfeitoS2C.TEMPO || e instanceof Projectile && e.tickCount < 4) continue;
+            if (e.position().distanceTo(a.e.pos()) <= Math.min(a.e.tamanho(), a.idade * 3.0)) return true;
+        }
+        return false;
+    }
+
+    /** Chama negra e bloco de gelo substituem o fogo laranja do jogo na criatura. */
+    public static boolean semFogo(Entity e) {
+        for (Ativo a : ATIVOS)
+            if (a.e.entidade() == e.getId() && (a.e.tipo() == EfeitoS2C.CHAMAS_NEGRAS || a.e.tipo() == EfeitoS2C.GELO)) return true;
+        return false;
+    }
+
+    public static boolean noDominio(Vec3 camera) {
+        for (Ativo a : ATIVOS)
+            if (a.e.tipo() == EfeitoS2C.DOMINIO && camera.distanceTo(a.e.pos()) <= a.e.tamanho() * CenasLongas.abertura(a.idade, a.duracao)) return true;
+        return false;
+    }
+
+    /** Cor que cobre a tela de quem está dentro do domínio ou do tempo parado; 0 = nenhuma. */
+    public static int veu(Vec3 camera) {
+        for (Ativo a : ATIVOS) {
+            boolean dominio = a.e.tipo() == EfeitoS2C.DOMINIO;
+            if (!dominio && a.e.tipo() != EfeitoS2C.TEMPO) continue;
+            if (camera.distanceTo(a.e.pos()) > (dominio ? a.e.tamanho() * CenasLongas.abertura(a.idade, a.duracao) : a.e.tamanho())) continue;
+            double f = Math.clamp(a.idade / 10.0, 0, 1) * Math.clamp((a.duracao - a.idade) / 8.0, 0, 1);
+            return (int) (f * (dominio ? 0x58 : 0x48)) << 24 | (dominio ? 0x2A0004 : 0x6A6E92);
+        }
+        return 0;
+    }
+
+    /** O santuário é feito de blocos, então vai junto com as criaturas e não com o brilho. */
+    static void blocos(WorldRenderContext ctx) {
+        float pt = ctx.tickCounter().getGameTimeDeltaPartialTick(false);
+        for (Ativo a : ATIVOS) {
+            if (a.e.tipo() != EfeitoS2C.DOMINIO || ctx.consumers() == null) continue;
+            double t = a.idade + pt, subiu = 1 - Math.pow(1 - Math.clamp((t - 5) / 18, 0, 1), 3);
+            Vec3 c = a.e.pos().subtract(ctx.camera().getPosition());
+            // De fora o domínio é uma bola fechada.
+            if (subiu <= 0 || a.duracao - t < 6 || c.length() > a.e.tamanho() * CenasLongas.abertura(t, a.duracao)) continue;
+            Santuario.desenhar(ctx.matrixStack() == null ? new PoseStack() : ctx.matrixStack(), ctx.consumers(), c.subtract(a.e.dir().scale(Santuario.ATRAS)), a.e.dir(), subiu);
+        }
+    }
+
+    static void fundo(Brilho b, float pt) {
+        for (Ativo a : ATIVOS) CenasLongas.fundo(b, a.e, a.e.pos().subtract(b.camera), a.idade + pt, a.duracao);
     }
 
     private static void faiscas(ClientLevel mundo, EfeitoS2C e) {
@@ -66,6 +167,22 @@ public final class Efeitos {
 
     public static void tick() {
         ATIVOS.removeIf(a -> ++a.idade >= a.duracao);
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) return;
+        for (Ativo a : ATIVOS) {
+            double dist = mc.player.position().distanceTo(a.e.pos());
+            // Terremoto: treme enquanto durar.
+            if (a.e.tipo() == EfeitoS2C.POEIRA && a.e.duracao() > 0) {
+                poeira(mc.level, a.e, 14);
+                Tremor.manter((float) (1.5 * Math.max(0, 1 - dist / (a.e.tamanho() * 2.5)) * Math.min(1, (a.duracao - a.idade) / 15.0)));
+            }
+            if (a.e.tipo() == EfeitoS2C.KIRIN && a.idade == 12) Tremor.somar((float) (3 * Math.max(0, 1 - dist / 60)));
+            if (a.e.tipo() == EfeitoS2C.GELO && a.idade == a.duracao - 1) {
+                Vec3 p = a.onde(1);
+                for (int i = 0; i < 40; i++) mc.level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState()),
+                        p.x + mc.level.random.nextGaussian() * 0.4, p.y + mc.level.random.nextDouble() * a.e.dir().y, p.z + mc.level.random.nextGaussian() * 0.4, 0, 0.1, 0);
+            }
+        }
     }
 
     public static void limpar() {
@@ -75,7 +192,7 @@ public final class Efeitos {
     static void desenhar(Brilho b, float parcial) {
         for (Ativo a : ATIVOS) {
             double f = Math.min(1, (a.idade + parcial) / a.duracao);
-            Vec3 c = a.e.pos().subtract(b.camera);
+            Vec3 c = a.onde(parcial).subtract(b.camera);
             double tam = a.e.tamanho();
             int cor = a.e.cor();
             double abre = 1 - Math.pow(1 - f, 3), some = 1 - f;
@@ -96,11 +213,12 @@ public final class Efeitos {
                     b.casca(Camada.LUZ, c.add(0, 1, 0), tam * abre * 0.8, cor, 0.7 * some, 2.4);
                     b.orbe(Camada.LUZ, c.add(0, 1, 0), 5 * some, 0xFFF3C0, 0.9 * some, 0);
                 }
-                default -> {
+                case EfeitoS2C.ESPIRAL -> {
                     b.casca(Camada.LUZ, c, tam * abre, cor, 0.9 * some, 1.6);
                     for (int i = 0; i < 5; i++) espiral(b, c, tam * abre, cor, some, i * 1.256 + f * 9);
                     b.orbe(Camada.LUZ, c, tam * 0.9 * some, 0xFFFFFF, some, 0.1);
                 }
+                default -> CenasLongas.desenhar(b, a.e, c, a.idade + parcial, a.duracao, a.semente);
             }
         }
     }

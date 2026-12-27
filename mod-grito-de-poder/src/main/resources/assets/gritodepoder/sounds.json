@@ -64,5 +64,119 @@
     "sounds": [
       "gritodepoder:sem_ki"
     ]
+  },
+  "conjurar": {
+    "subtitle": "subtitles.gritodepoder.conjurar",
+    "sounds": [
+      "gritodepoder:conjurar"
+    ]
+  },
+  "terra": {
+    "subtitle": "subtitles.gritodepoder.terra",
+    "sounds": [
+      "gritodepoder:terra"
+    ]
+  },
+  "terremoto": {
+    "subtitle": "subtitles.gritodepoder.terremoto",
+    "sounds": [
+      "gritodepoder:terremoto"
+    ]
+  },
+  "pedra_quebra": {
+    "subtitle": "subtitles.gritodepoder.pedra_quebra",
+    "sounds": [
+      "gritodepoder:pedra_quebra"
+    ]
+  },
+  "fogo": {
+    "subtitle": "subtitles.gritodepoder.fogo",
+    "sounds": [
+      "gritodepoder:fogo"
+    ]
+  },
+  "agua": {
+    "subtitle": "subtitles.gritodepoder.agua",
+    "sounds": [
+      "gritodepoder:agua"
+    ]
+  },
+  "gelo": {
+    "subtitle": "subtitles.gritodepoder.gelo",
+    "sounds": [
+      "gritodepoder:gelo"
+    ]
+  },
+  "vento": {
+    "subtitle": "subtitles.gritodepoder.vento",
+    "sounds": [
+      "gritodepoder:vento"
+    ]
+  },
+  "trovao": {
+    "subtitle": "subtitles.gritodepoder.trovao",
+    "sounds": [
+      "gritodepoder:trovao"
+    ]
+  },
+  "perfurar": {
+    "subtitle": "subtitles.gritodepoder.perfurar",
+    "sounds": [
+      "gritodepoder:perfurar"
+    ]
+  },
+  "teleporte": {
+    "subtitle": "subtitles.gritodepoder.teleporte",
+    "sounds": [
+      "gritodepoder:teleporte"
+    ]
+  },
+  "corte": {
+    "subtitle": "subtitles.gritodepoder.corte",
+    "sounds": [
+      "gritodepoder:corte"
+    ]
+  },
+  "esticar": {
+    "subtitle": "subtitles.gritodepoder.esticar",
+    "sounds": [
+      "gritodepoder:esticar"
+    ]
+  },
+  "impacto": {
+    "subtitle": "subtitles.gritodepoder.impacto",
+    "sounds": [
+      "gritodepoder:impacto"
+    ]
+  },
+  "haki": {
+    "subtitle": "subtitles.gritodepoder.haki",
+    "sounds": [
+      "gritodepoder:haki"
+    ]
+  },
+  "vazio": {
+    "subtitle": "subtitles.gritodepoder.vazio",
+    "sounds": [
+      "gritodepoder:vazio"
+    ]
+  },
+  "tempo_para": {
+    "subtitle": "subtitles.gritodepoder.tempo_para",
+    "sounds": [
+      "gritodepoder:tempo_para"
+    ]
+  },
+  "tempo_volta": {
+    "subtitle": "subtitles.gritodepoder.tempo_volta",
+    "sounds": [
+      "gritodepoder:tempo_volta"
+    ]
+  },
+  "dominio": {
+    "subtitle": "subtitles.gritodepoder.dominio",
+    "sounds": [
+      "gritodepoder:dominio"
+    ]
   }
 }

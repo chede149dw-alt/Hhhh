@@ -3,7 +3,7 @@ package br.com.gritodepoder.cliente.render;
 import br.com.gritodepoder.cliente.VisaoLutador;
 import br.com.gritodepoder.cliente.Visoes;
 import br.com.gritodepoder.cliente.render.Brilho.Camada;
-import br.com.gritodepoder.entidade.EsferaEnergia;
+import br.com.gritodepoder.entidade.GolpeSolto;
 import br.com.gritodepoder.poder.Fase;
 import br.com.gritodepoder.poder.Lutadores;
 import br.com.gritodepoder.poder.Poder;
@@ -20,7 +20,20 @@ public final class DesenhoPoderes {
     private static final Vec3 X = new Vec3(1, 0, 0), Z = new Vec3(0, 0, 1);
     private static final int BRANCO = 0xFFFFFF;
 
+    /** Cores de um feixe, de fora para dentro. */
+    record Paleta(int halo, int fora, int meio, int miolo, int anel, int cor) {
+    }
+
+    static final Paleta AZUL = new Paleta(0x1560FF, 0x1478FF, 0x4FC0FF, 0xF2FCFF, 0x6FCBFF, Poder.KAMEHAMEHA.cor),
+            AMARELO = new Paleta(0xFF8A10, 0xFFA814, 0xFFDC4A, 0xFFFFF0, 0xFFE27A, Poder.FINAL_FLASH.cor);
+
     private DesenhoPoderes() {
+    }
+
+    /** Partes que usam textura do jogo (o santuário e o braço de borracha). */
+    public static void blocos(WorldRenderContext ctx) {
+        Efeitos.blocos(ctx);
+        BracoElastico.desenhar(ctx);
     }
 
     public static void desenhar(WorldRenderContext ctx) {
@@ -30,13 +43,14 @@ public final class DesenhoPoderes {
         float pt = ctx.tickCounter().getGameTimeDeltaPartialTick(false);
         Brilho b = new Brilho(ctx.camera(), (mundo.getGameTime() % 240000 + pt) / 20.0);
 
+        Efeitos.fundo(b, pt);
         for (VisaoLutador v : Visoes.todas()) {
             if (!(mundo.getEntity(v.entidade) instanceof Player p) || p.isInvisible()) continue;
             boolean primeira = p == ctx.camera().getEntity() && !ctx.camera().isDetached();
             lutador(b, v, p, pt, primeira);
         }
         for (Entity e : mundo.entitiesForRendering()) {
-            if (e instanceof EsferaEnergia esf) genkiDama(b, esf.getPosition(pt).subtract(b.camera), esf.raio(), 1);
+            if (e instanceof GolpeSolto g) DesenhoSoltos.desenhar(b, g, Efeitos.parado(g) ? 1 : pt);
         }
         Efeitos.desenhar(b, pt);
         b.desenhar();
@@ -50,13 +64,14 @@ public final class DesenhoPoderes {
 
         float aura = v.aura(pt);
         if (aura > 0.02F && !primeira) {
-            b.aura(pes, p.getBbHeight() * 1.45, 0.62, Poder.SUPER_SAIYAJIN.cor, aura, v.entidade);
-            b.orbe(Camada.LUZ, pes.add(0, 1, 0), 2.6 * aura, 0xFFB020, 0.22, 0);
+            if (v.corAura == Poder.BANKAI) b.chamasEscuras(pes, p.getBbHeight() * 1.4, 0.62, 0x0A0008, Poder.BANKAI.cor, aura, v.entidade);
+            else b.aura(pes, p.getBbHeight() * 1.45, 0.62, v.corAura.cor, aura, v.entidade);
+            b.orbe(Camada.LUZ, pes.add(0, 1, 0), 2.6 * aura, v.corAura == Poder.SUPER_SAIYAJIN ? 0xFFB020 : v.corAura.cor, v.corAura == Poder.BANKAI ? 0.08 : 0.22, 0);
         }
 
         if (v.apagando > 0) {
             float f = (v.apagando - pt) / VisaoLutador.TICKS_APAGANDO;
-            if (f > 0) feixe(b, maosNaFrente(pes, olho, olhar, primeira), olho.add(olhar.scale(v.alcanceApagando)), v.cargaApagando, f, 1, primeira);
+            if (f > 0) feixe(b, maosNaFrente(pes, olho, olhar, primeira), olho.add(olhar.scale(v.alcanceApagando)), v.cargaApagando, f, 1, primeira, v.feixeApagando == Poder.FINAL_FLASH ? AMARELO : AZUL);
         }
         if (v.poder == null) return;
 
@@ -66,7 +81,7 @@ public final class DesenhoPoderes {
                     cargaKamehameha(b, maosNoQuadril(p, pes, olho, olhar, pt, primeira), pes, carga, v.volume, primeira);
                 } else {
                     double entrada = Math.min(1, (v.ticksFase + pt) / 4.0);
-                    feixe(b, maosNaFrente(pes, olho, olhar, primeira), olho.add(olhar.scale(v.alcance(pt))), carga, entrada, 1 + 0.25 * v.volume, primeira);
+                    feixe(b, maosNaFrente(pes, olho, olhar, primeira), olho.add(olhar.scale(v.alcance(pt))), carga, entrada, 1 + 0.25 * v.volume, primeira, AZUL);
                 }
             }
             case GENKI_DAMA -> {
@@ -76,26 +91,15 @@ public final class DesenhoPoderes {
             }
             case RASENGAN -> rasengan(b, maoDireita(p, pes, olho, olhar, pt, primeira), 0.27 * carga * (primeira ? 0.8 : 1));
             case CHIDORI -> chidori(b, v, maoDireita(p, pes, olho, olhar, pt, primeira), pes, carga, primeira);
-            case SUPER_SAIYAJIN -> {
-                b.anel(Camada.LUZ, pes.add(0, 0.08, 0), X, Z, 1 + 2.2 * ((b.t * 2.2) % 1), 0.7, Poder.SUPER_SAIYAJIN.cor, 0.8 * (1 - (b.t * 2.2) % 1));
-                for (int i = 0; i < 4; i++) {
-                    double g = i * 1.57 + b.t * 3;
-                    b.descarga(pes.add(Math.cos(g) * 0.5, 0.2, Math.sin(g) * 0.5), pes.add(Math.cos(g + 0.9), 1.4 + i * 0.3, Math.sin(g + 0.9)),
-                            0.9, 0.022, 0xFFE27A, carga, i + v.entidade);
-                }
-            }
             case SHINRA_TENSEI -> {
             }
+            default -> Cargas.desenhar(b, v, p, pes, olho, olhar, pt, carga, primeira);
         }
     }
 
     // ---------------------------------------------------------------- posição das mãos
 
-    private static Vec3 naCamera(Brilho b, Vec3 olhar, double dir, double cima, double frente) {
-        return olhar.scale(frente).add(b.direita.scale(dir)).add(b.cima.scale(cima));
-    }
-
-    private static Vec3 noCorpo(Player p, Vec3 pes, float pt, double dir, double altura, double frente) {
+    static Vec3 noCorpo(Player p, Vec3 pes, float pt, double dir, double altura, double frente) {
         double g = Math.toRadians(Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot));
         Vec3 f = new Vec3(-Math.sin(g), 0, Math.cos(g)), d = new Vec3(-Math.cos(g), 0, -Math.sin(g));
         return pes.add(d.scale(dir)).add(f.scale(frente)).add(0, altura, 0);
@@ -106,11 +110,11 @@ public final class DesenhoPoderes {
         return noCorpo(p, pes, pt, 0.5, 0.92, 0.12);
     }
 
-    private static Vec3 maosNaFrente(Vec3 pes, Vec3 olho, Vec3 olhar, boolean primeira) {
+    static Vec3 maosNaFrente(Vec3 pes, Vec3 olho, Vec3 olhar, boolean primeira) {
         return primeira ? olho.add(olhar.scale(0.9)).add(0, -0.5, 0) : olho.add(0, -0.32, 0).add(olhar.scale(0.95));
     }
 
-    private static Vec3 maoDireita(Player p, Vec3 pes, Vec3 olho, Vec3 olhar, float pt, boolean primeira) {
+    static Vec3 maoDireita(Player p, Vec3 pes, Vec3 olho, Vec3 olhar, float pt, boolean primeira) {
         if (primeira) return olho.add(olhar.scale(1.0)).add(olhar.cross(new Vec3(0, 1, 0)).normalize().scale(0.55)).add(0, -0.32, 0);
         return noCorpo(p, pes, pt, 0.36, 1.12, 0.92);
     }
@@ -137,8 +141,7 @@ public final class DesenhoPoderes {
         }
     }
 
-    private static void feixe(Brilho b, Vec3 a, Vec3 fim, float carga, double abertura, double pulso, boolean primeira) {
-        int cor = Poder.KAMEHAMEHA.cor;
+    static void feixe(Brilho b, Vec3 a, Vec3 fim, float carga, double abertura, double pulso, boolean primeira, Paleta c) {
         double comp = a.distanceTo(fim);
         if (comp < 0.1) return;
         double raio = Lutadores.raioFeixe(carga) * abertura * pulso * (1 + 0.05 * Math.sin(b.t * 40));
@@ -153,12 +156,12 @@ public final class DesenhoPoderes {
             larg[i] = raio * boca * (1 + 0.07 * Math.sin(d * 1.9 - b.t * 34));
             cheio[i] = 1;
         }
-        b.fita(Camada.LUZ, p, Brilho.vezes(larg, 3.0), 0x1560FF, Brilho.vezes(cheio, 0.40 * abertura), 0);
-        b.fita(Camada.COR, p, Brilho.vezes(larg, 1.35), 0x1478FF, Brilho.vezes(cheio, 0.95), 0.7);
-        b.fita(Camada.COR, p, Brilho.vezes(larg, 0.98), 0x4FC0FF, Brilho.vezes(cheio, 0.95), 0.5);
-        b.fita(Camada.COR, p, Brilho.vezes(larg, 0.62), 0xF2FCFF, cheio, 0.45);
+        b.fita(Camada.LUZ, p, Brilho.vezes(larg, 3.0), c.halo, Brilho.vezes(cheio, 0.40 * abertura), 0);
+        b.fita(Camada.COR, p, Brilho.vezes(larg, 1.35), c.fora, Brilho.vezes(cheio, 0.95), 0.7);
+        b.fita(Camada.COR, p, Brilho.vezes(larg, 0.98), c.meio, Brilho.vezes(cheio, 0.95), 0.5);
+        b.fita(Camada.COR, p, Brilho.vezes(larg, 0.62), c.miolo, cheio, 0.45);
 
-        espirais(b, a, fim, comp, raio, cor, abertura, primeira);
+        espirais(b, a, fim, comp, raio, c.anel, abertura, primeira);
 
         // Anéis de pressão correndo ao longo do feixe.
         Vec3 dir = fim.subtract(a).scale(1 / comp);
@@ -166,19 +169,19 @@ public final class DesenhoPoderes {
         for (int i = 0; i < 7; i++) {
             double d = (b.t * 34 + i * 10) % 70;
             if (d < (primeira ? 6 : 1.5) || d > comp) continue;
-            b.anel(Camada.LUZ, a.add(dir.scale(d)), ex, ey, raio * 1.9, raio * 0.5, 0x6FCBFF, 0.55 * abertura);
+            b.anel(Camada.LUZ, a.add(dir.scale(d)), ex, ey, raio * 1.9, raio * 0.5, c.anel, 0.55 * abertura);
         }
 
         // Estouro nas mãos e no ponto de impacto.
         double boca = primeira ? 0.16 : 1;
-        b.orbe(Camada.LUZ, a, raio * 3.0 * boca, 0x1E80FF, 0.55 * abertura, 0);
-        b.orbe(Camada.COR, a, raio * 1.25 * boca, 0x4FC0FF, 0.95, 0.45);
-        b.orbe(Camada.COR, a, raio * 0.85 * boca, 0xF2FCFF, 0.95, 0.4);
-        if (!primeira) b.pontas(a, raio * 3.6, 16, 0x6FCBFF, 0.4 * abertura, b.t * 1.5, 5);
-        b.orbe(Camada.LUZ, fim, raio * 5, cor, 0.6 * abertura, 0);
-        b.orbe(Camada.COR, fim, raio * 1.7, 0x9FE4FF, 0.9, 0.5);
+        b.orbe(Camada.LUZ, a, raio * 3.0 * boca, c.halo, 0.55 * abertura, 0);
+        b.orbe(Camada.COR, a, raio * 1.25 * boca, c.meio, 0.95, 0.45);
+        b.orbe(Camada.COR, a, raio * 0.85 * boca, c.miolo, 0.95, 0.4);
+        if (!primeira) b.pontas(a, raio * 3.6, 16, c.anel, 0.4 * abertura, b.t * 1.5, 5);
+        b.orbe(Camada.LUZ, fim, raio * 5, c.cor, 0.6 * abertura, 0);
+        b.orbe(Camada.COR, fim, raio * 1.7, Brilho.clarear(c.meio, 0.4), 0.9, 0.5);
         b.orbe(Camada.COR, fim, raio * 1.25, BRANCO, 1, 0.6);
-        b.pontas(fim, raio * 6, 20, 0x8FD8FF, 0.45 * abertura, b.t * 2, 6);
+        b.pontas(fim, raio * 6, 20, c.anel, 0.45 * abertura, b.t * 2, 6);
     }
 
     private static void espirais(Brilho b, Vec3 a, Vec3 fim, double comp, double raio, int cor, double alfa, boolean primeira) {
@@ -196,11 +199,11 @@ public final class DesenhoPoderes {
                 larg[i] = raio * 0.16;
                 al[i] = 0.5 * alfa * (1 - f * 0.7) * (primeira ? Mth.clamp((d - 1) / 5, 0, 1) : 1);
             }
-            b.fita(Camada.LUZ, p, larg, 0x5FC4FF, al, 0.3);
+            b.fita(Camada.LUZ, p, larg, cor, al, 0.3);
         }
     }
 
-    private static void genkiDama(Brilho b, Vec3 c, double raio, double alfa) {
+    static void genkiDama(Brilho b, Vec3 c, double raio, double alfa) {
         int cor = Poder.GENKI_DAMA.cor;
         double pulso = 1 + 0.03 * Math.sin(b.t * 9);
         b.orbe(Camada.LUZ, c, raio * 2.6 * pulso, cor, 0.5 * alfa, 0);
@@ -214,7 +217,7 @@ public final class DesenhoPoderes {
     }
 
     /** Arco luminoso girando em volta de uma esfera, com cabeça acesa e cauda sumindo. */
-    private static void orbita(Brilho b, Vec3 c, double raio, double incl, double giro, double fase, double grossura, int cor, double alfa) {
+    static void orbita(Brilho b, Vec3 c, double raio, double incl, double giro, double fase, double grossura, int cor, double alfa) {
         Vec3 ex = new Vec3(Math.cos(giro), 0, Math.sin(giro));
         Vec3 ey = new Vec3(-Math.sin(giro) * Math.cos(incl), Math.sin(incl), Math.cos(giro) * Math.cos(incl));
         final int n = 16;

@@ -12,6 +12,7 @@
     "client": ["br.com.gritodepoder.cliente.GritoDePoderCliente"]
   },
   "mixins": [
+    "gritodepoder.mixins.json",
     { "config": "gritodepoder.client.mixins.json", "environment": "client" }
   ],
   "depends": {

@@ -1,7 +1,8 @@
 package br.com.gritodepoder;
 
-import br.com.gritodepoder.entidade.EsferaEnergia;
+import br.com.gritodepoder.entidade.GolpeSolto;
 import br.com.gritodepoder.poder.Lutadores;
+import br.com.gritodepoder.poder.Mundo;
 import br.com.gritodepoder.poder.Poder;
 import br.com.gritodepoder.rede.EfeitoS2C;
 import br.com.gritodepoder.rede.EstadoS2C;
@@ -47,10 +48,10 @@ public class GritoDePoder implements ModInitializer {
     public static final GameRules.Key<GameRules.BooleanValue> QUEBRAM_BLOCOS = GameRuleRegistry.register(
             "poderesQuebramBlocos", GameRules.Category.PLAYER, GameRuleFactory.createBooleanRule(true));
 
-    public static final EntityType<EsferaEnergia> ESFERA = Registry.register(
-            BuiltInRegistries.ENTITY_TYPE, id("esfera_energia"),
-            EntityType.Builder.<EsferaEnergia>of(EsferaEnergia::new, MobCategory.MISC)
-                    .sized(0.5F, 0.5F).clientTrackingRange(12).updateInterval(1).fireImmune().build("esfera_energia"));
+    public static final EntityType<GolpeSolto> GOLPE = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE, id("golpe"),
+            EntityType.Builder.<GolpeSolto>of(GolpeSolto::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(16).updateInterval(1).fireImmune().build("golpe"));
 
     public static ResourceLocation id(String caminho) {
         return ResourceLocation.fromNamespaceAndPath(ID, caminho);
@@ -67,6 +68,8 @@ public class GritoDePoder implements ModInitializer {
 
         ServerTickEvents.END_SERVER_TICK.register(Lutadores::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> Lutadores.esquecer(h.getPlayer()));
+        // Antes de salvar e fechar, o que era passageiro (parede, gelo) volta a ser como era.
+        ServerLifecycleEvents.SERVER_STOPPING.register(s -> Mundo.desfazerTudo());
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> Lutadores.limpar());
 
         AttackEntityCallback.EVENT.register((jogador, mundo, mao, alvo, hit) -> {

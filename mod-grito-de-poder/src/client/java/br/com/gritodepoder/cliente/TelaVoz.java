@@ -1,5 +1,6 @@
 package br.com.gritodepoder.cliente;
 
+import br.com.gritodepoder.cliente.render.Brilho;
 import br.com.gritodepoder.cliente.voz.MotorVoz;
 import br.com.gritodepoder.poder.Poder;
 import net.minecraft.client.gui.GuiGraphics;
@@ -70,12 +71,22 @@ public final class TelaVoz extends Screen {
                 : Component.translatable("gritodepoder.tela.ouvi", ouvido);
         g.drawCenteredString(font, linha, width / 2, 42, ouvindo ? 0xFFF3A0 : 0xFF9A9A);
 
-        int y = 112;
-        for (Poder p : Poder.TODOS) {
-            g.drawString(font, p.nome, x, y, p.cor);
-            g.drawString(font, Component.translatable("gritodepoder.ajuda." + p.id), x + 88, y, 0xD0D0D0);
-            y += 15;
+        // Três colunas com os nomes: é exatamente isso que se grita. O que foi ouvido acende.
+        int n = Poder.TODOS.length, linhas = (n + 2) / 3, y = 108, alt = Math.min(14, Math.max(9, (height - 50 - y) / linhas));
+        g.fill(x - 5, y - 4, x + 319, y + linhas * alt + 1, 0xA0101018);
+        Poder agora = GritoDePoderCliente.voz().ultimo(), apontado = null;
+        for (int i = 0; i < n; i++) {
+            Poder p = Poder.TODOS[i];
+            int cx = x + (i / linhas) * 106, cy = y + (i % linhas) * alt;
+            boolean emCima = mx >= cx && mx < cx + 104 && my >= cy - 1 && my < cy + alt - 1;
+            if (emCima) apontado = p;
+            if (p == agora) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0xFF000000 | Brilho.escurecer(p.cor, 0.45));
+            else if (emCima) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0x50FFFFFF);
+            g.drawString(font, font.plainSubstrByWidth(p == Poder.EXPANSAO_DE_DOMINIO ? "Expansão de Domínio" : p.nome, 108), cx, cy, Brilho.clarear(p.cor, p == agora ? 0.7 : 0.25));
         }
+        Poder ajuda = apontado != null ? apontado : agora;
+        Component dica = ajuda == null ? Component.translatable("gritodepoder.tela.aponte") : Component.translatable("gritodepoder.ajuda." + ajuda.id);
+        g.drawCenteredString(font, dica, width / 2, height - 40, ajuda == null ? 0x909090 : 0xFFFFFF);
     }
 
     @Override

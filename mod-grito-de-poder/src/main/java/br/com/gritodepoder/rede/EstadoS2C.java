@@ -5,9 +5,9 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** Estado de um lutador, para todo mundo por perto desenhar o golpe. poder = -1 quando não há golpe ativo. */
+/** Estado de um lutador, para todo mundo por perto desenhar o golpe. poder e aura (transformação) valem -1 quando não há. */
 public record EstadoS2C(int entidade, byte poder, byte fase, float carga, float alcance, float volume,
-                        boolean transformado, float ki) implements CustomPacketPayload {
+                        byte aura, float ki) implements CustomPacketPayload {
     public static final Type<EstadoS2C> TYPE = new Type<>(GritoDePoder.id("estado"));
     public static final StreamCodec<RegistryFriendlyByteBuf, EstadoS2C> CODEC =
             StreamCodec.ofMember(EstadoS2C::escrever, EstadoS2C::ler);
@@ -19,13 +19,13 @@ public record EstadoS2C(int entidade, byte poder, byte fase, float carga, float 
         b.writeFloat(carga);
         b.writeFloat(alcance);
         b.writeFloat(volume);
-        b.writeBoolean(transformado);
+        b.writeByte(aura);
         b.writeFloat(ki);
     }
 
     private static EstadoS2C ler(RegistryFriendlyByteBuf b) {
         return new EstadoS2C(b.readVarInt(), b.readByte(), b.readByte(), b.readFloat(), b.readFloat(),
-                b.readFloat(), b.readBoolean(), b.readFloat());
+                b.readFloat(), b.readByte(), b.readFloat());
     }
 
     @Override

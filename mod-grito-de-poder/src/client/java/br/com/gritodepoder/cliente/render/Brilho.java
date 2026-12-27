@@ -17,16 +17,19 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Desenha energia: formas com bordas em degradê, sem textura.
  *
- * Há duas camadas. A COR cobre o que está atrás (o golpe continua azul contra o céu claro do dia) e a LUZ
+ * Há três camadas. A SOLIDO tapa o que está atrás de verdade (rocha, dragão). A COR cobre o que está atrás (o golpe continua azul contra o céu claro do dia) e a LUZ
  * soma por cima (é o que dá o brilho estourado). Todas as posições são relativas à câmera.
  */
 public final class Brilho {
-    public enum Camada {COR, LUZ}
+    public enum Camada {SOLIDO, COR, LUZ}
 
-    private static final ByteBufferBuilder MEM_COR = new ByteBufferBuilder(1 << 19), MEM_LUZ = new ByteBufferBuilder(1 << 20);
+    private static final ByteBufferBuilder MEM_COR = new ByteBufferBuilder(1 << 19), MEM_LUZ = new ByteBufferBuilder(1 << 20),
+            MEM_SOLIDO = new ByteBufferBuilder(1 << 18), MEM_INVERSO = new ByteBufferBuilder(1 << 16);
     private static final double[] CORTES = {-1, -0.6, -0.25, 0, 0.25, 0.6, 1};
 
     private final BufferBuilder cor = new BufferBuilder(MEM_COR, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+    private final BufferBuilder solido = new BufferBuilder(MEM_SOLIDO, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+    private final BufferBuilder inverso = new BufferBuilder(MEM_INVERSO, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
     private final BufferBuilder luz = new BufferBuilder(MEM_LUZ, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
     public final Vec3 direita, cima, camera;
     /** Tempo em segundos, contínuo entre ticks. */
@@ -43,8 +46,16 @@ public final class Brilho {
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
-        RenderSystem.depthMask(false);
         RenderSystem.disableCull();
+        RenderSystem.depthMask(true);
+        enviar(solido, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        RenderSystem.depthMask(false);
+        // Negativo da imagem: a cor que já está na tela é trocada pela oposta.
+        MeshData malha = inverso.build();
+        if (malha != null) {
+            RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE_MINUS_DST_COLOR, GlStateManager.DestFactor.ZERO);
+            BufferUploader.drawWithShader(malha);
+        }
         enviar(cor, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         enviar(luz, GlStateManager.DestFactor.ONE);
         RenderSystem.enableCull();
@@ -61,11 +72,11 @@ public final class Brilho {
     }
 
     private void v(Camada c, Vec3 p, int rgb, double a) {
-        (c == Camada.COR ? cor : luz).addVertex((float) p.x, (float) p.y, (float) p.z)
+        (c == Camada.COR ? cor : c == Camada.LUZ ? luz : solido).addVertex((float) p.x, (float) p.y, (float) p.z)
                 .setColor(rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255, (int) (Mth.clamp(a, 0, 1) * 255));
     }
 
-    private void quad(Camada c, Vec3 p1, double a1, Vec3 p2, double a2, Vec3 p3, double a3, Vec3 p4, double a4, int rgb) {
+    public void quad(Camada c, Vec3 p1, double a1, Vec3 p2, double a2, Vec3 p3, double a3, Vec3 p4, double a4, int rgb) {
         v(c, p1, rgb, a1);
         v(c, p2, rgb, a2);
         v(c, p3, rgb, a3);
@@ -148,7 +159,7 @@ public final class Brilho {
         }
     }
 
-    private static Vec3 esf(double fi, double g) {
+    public static Vec3 esf(double fi, double g) {
         return new Vec3(Math.cos(fi) * Math.cos(g), Math.sin(fi), Math.cos(fi) * Math.sin(g));
     }
 
@@ -196,6 +207,144 @@ public final class Brilho {
         }
     }
 
+    // ---------------------------------------------------------------- formas sólidas e grandes
+
+    /** Quanto uma face virada para n recebe de luz de cima. */
+    public static double sombra(Vec3 n) {
+        return 0.58 + 0.42 * Math.max(0, n.x * 0.35 + n.y * 0.85 + n.z * 0.3);
+    }
+
+    /** Face lisa com cor própria em cada canto. */
+    public void face(Camada c, Vec3 p1, int c1, Vec3 p2, int c2, Vec3 p3, int c3, Vec3 p4, int c4, double alfa) {
+        v(c, p1, c1, alfa);
+        v(c, p2, c2, alfa);
+        v(c, p3, c3, alfa);
+        v(c, p4, c4, alfa);
+    }
+
+    /** Corpo comprido de seção oval, com o dorso de uma cor e a barriga de outra. */
+    public void tubo(Camada c, Vec3[] p, double[] rx, double[] ry, Vec3 cimaRef, int dorso, int barriga, double alfa) {
+        final int lados = 12;
+        Vec3[] antes = null;
+        int[] corAntes = null;
+        for (int i = 0; i < p.length; i++) {
+            Vec3 dir = p[Math.min(i + 1, p.length - 1)].subtract(p[Math.max(i - 1, 0)]).normalize();
+            Vec3 lado = dir.cross(cimaRef);
+            lado = lado.lengthSqr() < 1e-6 ? direita : lado.normalize();
+            Vec3 alto = lado.cross(dir);
+            Vec3[] anel = new Vec3[lados];
+            int[] cores = new int[lados];
+            for (int k = 0; k < lados; k++) {
+                double g = Mth.TWO_PI * k / lados, x = Math.cos(g), y = Math.sin(g);
+                Vec3 n = lado.scale(x).add(alto.scale(y));
+                anel[k] = p[i].add(lado.scale(x * rx[i])).add(alto.scale(y * ry[i]));
+                cores[k] = sombrear(misturar(barriga, dorso, Mth.clamp(y * 1.2 + 0.6, 0, 1)), sombra(n));
+            }
+            if (antes != null) for (int k = 0; k < lados; k++) {
+                int j = (k + 1) % lados;
+                face(c, antes[k], corAntes[k], antes[j], corAntes[j], anel[j], cores[j], anel[k], cores[k], alfa);
+            }
+            antes = anel;
+            corAntes = cores;
+        }
+    }
+
+    /** Ponta curva (chifre, dente, espinho). */
+    public void ponta(Camada c, Vec3 raiz, Vec3 meio, Vec3 fim, double raio, int corRaiz, int corPonta) {
+        final int n = 5;
+        Vec3[] p = new Vec3[n];
+        double[] r = new double[n];
+        for (int i = 0; i < n; i++) {
+            double f = (double) i / (n - 1);
+            p[i] = raiz.lerp(meio, f).lerp(meio.lerp(fim, f), f);
+            r[i] = raio * (1 - f) + 0.004;
+        }
+        tubo(c, p, r, r, cima, misturar(corRaiz, corPonta, 0.6), corRaiz, 1);
+    }
+
+    /** Pedregulho em brasa, girando. */
+    public void rocha(Vec3 centro, double raio, int pedra, int brasa, double giro, long semente) {
+        final int lat = 12, lon = 18;
+        Vec3[][] p = new Vec3[lat + 1][lon];
+        int[][] cores = new int[lat + 1][lon];
+        for (int i = 0; i <= lat; i++) for (int k = 0; k < lon; k++) {
+            Vec3 d = esf(Math.PI * i / lat - Math.PI / 2, Mth.TWO_PI * k / lon);
+            double calombo = ondas(d, semente), fenda = Math.abs(ondas(d.scale(2.1), semente + 9));
+            Vec3 g = d.yRot((float) giro).xRot((float) (giro * 0.6));
+            p[i][k] = centro.add(g.scale(raio * (0.86 + 0.22 * calombo)));
+            // As fendas ficam acesas por dentro.
+            double quente = Mth.clamp(1 - fenda * 5.5, 0, 1);
+            cores[i][k] = misturar(escurecer(misturar(pedra, 0x000000, 0.35 - 0.35 * calombo), sombra(g)), brasa, quente);
+        }
+        for (int i = 0; i < lat; i++) for (int k = 0; k < lon; k++) {
+            int j = (k + 1) % lon;
+            face(Camada.SOLIDO, p[i][k], cores[i][k], p[i][j], cores[i][j], p[i + 1][j], cores[i + 1][j], p[i + 1][k], cores[i + 1][k], 1);
+        }
+    }
+
+    private static double ondas(Vec3 d, long s) {
+        double a = s * 0.7 % 6.28;
+        return (Math.sin(d.x * 3.7 + a) + Math.sin(d.y * 4.3 + a * 1.7 + d.x * 2) + Math.sin(d.z * 4.9 + a * 2.3 + d.y * 2.5)
+                + 0.6 * Math.sin(d.x * 9.1 - d.z * 7.3 + a)) / 3.6;
+    }
+
+    /** Céu redondo em volta da cena, visto por dentro ou por fora. */
+    public void cupula(Camada c, Vec3 centro, double raio, int topo, int horizonte, double alfa) {
+        final int lat = 20, lon = 48;
+        for (int i = 0; i < lat; i++) {
+            double p1 = Math.PI * i / lat - Math.PI / 2, p2 = Math.PI * (i + 1) / lat - Math.PI / 2;
+            int c1 = misturar(horizonte, topo, Mth.clamp(Math.sin(p1) * 1.7, 0, 1)), c2 = misturar(horizonte, topo, Mth.clamp(Math.sin(p2) * 1.7, 0, 1));
+            for (int k = 0; k < lon; k++) {
+                double g1 = Mth.TWO_PI * k / lon, g2 = Mth.TWO_PI * (k + 1) / lon;
+                face(c, centro.add(esf(p1, g1).scale(raio)), c1, centro.add(esf(p1, g2).scale(raio)), c1,
+                        centro.add(esf(p2, g2).scale(raio)), c2, centro.add(esf(p2, g1).scale(raio)), c2, alfa);
+            }
+        }
+    }
+
+    /** Esfera em que a imagem aparece em negativo. */
+    public void negativo(Vec3 centro, double raio) {
+        final int lat = 20, lon = 40;
+        boolean dentro = centro.lengthSqr() < raio * raio;
+        for (int i = 0; i < lat; i++) for (int k = 0; k < lon; k++) {
+            double p1 = Math.PI * i / lat - Math.PI / 2, p2 = Math.PI * (i + 1) / lat - Math.PI / 2;
+            double g1 = Mth.TWO_PI * k / lon, g2 = Mth.TWO_PI * (k + 1) / lon;
+            Vec3 m = esf((p1 + p2) / 2, (g1 + g2) / 2);
+            // Só um lado da casca: passar duas vezes desfaria o negativo.
+            if (!dentro && centro.add(m.scale(raio)).dot(m) > 0) continue;
+            for (Vec3 e : new Vec3[]{esf(p1, g1), esf(p1, g2), esf(p2, g2), esf(p2, g1)}) {
+                Vec3 q = centro.add(e.scale(raio));
+                inverso.addVertex((float) q.x, (float) q.y, (float) q.z).setColor(255, 255, 255, 255);
+            }
+        }
+    }
+
+    /** Mancha redonda deitada no chão. */
+    public void disco(Camada c, Vec3 centro, double raio, int rgb, double meio, double beira) {
+        final int fatias = 48;
+        for (int k = 0; k < fatias; k++) {
+            double g1 = Mth.TWO_PI * k / fatias, g2 = Mth.TWO_PI * (k + 1) / fatias;
+            Vec3 a = centro.add(Math.cos(g1) * raio, 0, Math.sin(g1) * raio), b = centro.add(Math.cos(g2) * raio, 0, Math.sin(g2) * raio);
+            quad(c, centro, meio, centro, meio, b, beira, a, beira, rgb);
+        }
+    }
+
+    /** Risco deitado no chão (rachadura), afinando até a ponta. */
+    public void rachadura(Vec3 centro, double giro, double de, double comp, double larg, int rgb, double alfa, long semente) {
+        RandomSource r = RandomSource.create(semente);
+        final int n = 9;
+        Vec3 a1 = null, a2 = null;
+        for (int i = 0; i < n; i++) {
+            double f = (double) i / (n - 1), d = de + comp * f;
+            giro += (r.nextDouble() - 0.5) * 0.34;
+            Vec3 m = centro.add(Math.cos(giro) * d, 0, Math.sin(giro) * d), l = new Vec3(-Math.sin(giro), 0, Math.cos(giro)).scale(larg * (1 - f) + 0.01);
+            Vec3 b1 = m.add(l), b2 = m.subtract(l);
+            if (a1 != null) quad(Camada.COR, a1, alfa, a2, alfa, b2, alfa, b1, alfa, rgb);
+            a1 = b1;
+            a2 = b2;
+        }
+    }
+
     /** Descarga elétrica em zigue-zague, que muda de forma várias vezes por segundo. */
     public void descarga(Vec3 a, Vec3 b, double tremor, double grossura, int rgb, double alfa, long semente) {
         RandomSource r = RandomSource.create(semente * 31 + (long) (t * 22));
@@ -214,6 +363,20 @@ public final class Brilho {
 
     /** Chamas de aura subindo em volta de um corpo. */
     public void aura(Vec3 pes, double altura, double largura, int rgb, double forca, long semente) {
+        // Vermelho somado ao verde do chão vira laranja; quanto mais vermelha a aura, mais ela tapa.
+        double vermelho = Math.max(0, 1 - 2.0 * (rgb >> 8 & 255) / 255) * (rgb >> 16 & 255) / 255;
+        chamas(pes, altura, largura, rgb, rgb, 0.20 + 0.45 * vermelho, 0.42 - 0.2 * vermelho, forca, semente);
+    }
+
+    /** Fogo que tapa em vez de iluminar: miolo escuro com a beirada acesa. */
+    public void chamasEscuras(Vec3 pes, double altura, double largura, int miolo, int beira, double forca, long semente) {
+        chamas(pes, altura * 1.08, largura * 1.12, beira, beira, 0.35, 0.5, forca, semente);
+        // Duas camadas fora de compasso: quando uma língua some a outra já cobriu, e o preto não abre buraco.
+        chamas(pes, altura, largura, miolo, 0, 1, 0, forca, semente);
+        chamas(pes, altura * 0.8, largura * 0.8, miolo, 0, 1, 0, forca, semente + 77);
+    }
+
+    private void chamas(Vec3 pes, double altura, double largura, int rgb, int rgbLuz, double opaco, double brilho, double forca, long semente) {
         final int linguas = 18, n = 7;
         for (int i = 0; i < linguas; i++) {
             RandomSource r = RandomSource.create(semente * 131 + i);
@@ -230,17 +393,30 @@ public final class Brilho {
                 double onda = 0.09 * Math.sin(t * 13 + i * 2.1 + h * 7) * h;
                 double g = ang + onda * 2;
                 p[k] = pes.add(Math.cos(g) * raio, h * topo + f * 0.35 * h, Math.sin(g) * raio);
-                larg[k] = largura * 0.42 * (1 - h) * (0.7 + 0.5 * Math.sin(Math.PI * (h + 0.15))) + 0.015;
-                a[k] = Math.sin(Math.PI * f) * (1 - h * 0.75) * (h == 0 ? 0.2 : 1);
+                larg[k] = largura * (opaco > 0.95 ? 0.72 : 0.42) * (1 - h) * (0.7 + 0.5 * Math.sin(Math.PI * (h + 0.15))) + 0.015;
+                a[k] = Math.pow(Math.sin(Math.PI * f), opaco > 0.95 ? 0.35 : 1) * (1 - h * (opaco > 0.95 ? 0.3 : 0.75)) * (h == 0 ? 0.2 : 1);
             }
-            fita(Camada.COR, p, larg, rgb, vezes(a, 0.20 * Math.min(1, forca)), 0.1);
-            fita(Camada.LUZ, p, vezes(larg, 0.8), rgb, vezes(a, 0.42 * Math.min(1.2, forca)), 0);
+            fita(Camada.COR, p, larg, rgb, vezes(a, opaco * Math.min(1, forca)), opaco > 0.95 ? 0.75 : opaco > 0.5 ? 0.6 : 0.1);
+            if (brilho > 0) fita(Camada.LUZ, p, vezes(larg, 0.8), rgbLuz, vezes(a, brilho * Math.min(1.2, forca)), 0);
         }
     }
 
     public static double[] vezes(double[] a, double f) {
         double[] r = a.clone();
         for (int i = 0; i < r.length; i++) r[i] *= f;
+        return r;
+    }
+
+    public static int misturar(int a, int b, double f) {
+        int r = (int) Mth.lerp(f, a >> 16 & 255, b >> 16 & 255), g = (int) Mth.lerp(f, a >> 8 & 255, b >> 8 & 255), z = (int) Mth.lerp(f, a & 255, b & 255);
+        return r << 16 | g << 8 | z;
+    }
+
+    /** Sombra que escurece sem acinzentar: a cor fica mais funda em vez de mais preta. */
+    public static int sombrear(int rgb, double s) {
+        double e = 1 + (1 - s) * 2.4, m = 0.82 + 0.18 * s;
+        int r = 0;
+        for (int k = 16; k >= 0; k -= 8) r |= (int) (255 * m * Math.pow((rgb >> k & 255) / 255.0, e)) << k;
         return r;
     }
 

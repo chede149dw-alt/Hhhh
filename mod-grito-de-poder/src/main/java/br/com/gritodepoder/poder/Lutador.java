@@ -21,7 +21,9 @@ final class Lutador {
     int silencio;
     /** O jogador já gritou o final: solta assim que a carga mínima ficar pronta. */
     boolean soltarLogo;
-    /** Ticks restantes de Super Saiyajin. */
+    /** Transformação ligada: Super Saiyajin, Kaioken ou Bankai. Uma troca a outra. */
+    Poder aura;
+    /** Ticks restantes da transformação. */
     int transformado;
     final Set<Integer> jaAcertados = new HashSet<>();
 
@@ -53,6 +55,16 @@ final class Lutador {
     }
 
     float forca() {
-        return transformado > 0 ? 1.5F : 1F;
+        return transformado <= 0 ? 1F : aura == Poder.KAIOKEN ? 1.7F : 1.5F;
+    }
+
+    boolean com(Poder p) {
+        return transformado > 0 && aura == p;
+    }
+
+    void transformar(Poder p, int ticks) {
+        aura = p;
+        transformado = ticks;
+        sujo = true;
     }
 }

@@ -14,7 +14,8 @@ public final class VisaoLutador {
     public final int entidade;
     public Poder poder;
     public Fase fase;
-    public boolean transformado;
+    /** Transformação ligada (Super Saiyajin, Kaioken, Bankai) ou null. */
+    public Poder transformacao;
     public float ki = 100, volume;
     public int ticksFase;
     public int semNoticias;
@@ -22,10 +23,13 @@ public final class VisaoLutador {
     private float cargaAnt, carga, cargaAlvo;
     private float alcanceAnt, alcance, alcanceAlvo;
     private float auraAnt, aura;
+    /** De quem é a aura que está aparecendo (ou sumindo). */
+    public Poder corAura = Poder.SUPER_SAIYAJIN;
 
     /** Feixe que acabou de terminar: some afinando em vez de sumir de uma vez. */
     public static final int TICKS_APAGANDO = 7;
     public int apagando;
+    public Poder feixeApagando;
     public float cargaApagando, alcanceApagando;
 
     /** Rastro do Chidori. */
@@ -41,9 +45,11 @@ public final class VisaoLutador {
         semNoticias = 0;
         ki = e.ki();
         volume = e.volume();
-        transformado = e.transformado();
+        transformacao = Poder.porIndice(e.aura());
+        if (transformacao != null) corAura = transformacao;
         if (novo != poder || novaFase != fase) {
-            if (poder == Poder.KAMEHAMEHA && fase == Fase.SOLTANDO) {
+            if ((poder == Poder.KAMEHAMEHA || poder == Poder.FINAL_FLASH) && fase == Fase.SOLTANDO) {
+                feixeApagando = poder;
                 apagando = TICKS_APAGANDO;
                 cargaApagando = carga;
                 alcanceApagando = alcance;
@@ -70,7 +76,9 @@ public final class VisaoLutador {
         alcanceAnt = alcance;
         alcance = alcanceAlvo;
         auraAnt = aura;
-        float alvo = transformado ? 1F : poder == Poder.SUPER_SAIYAJIN ? 0.4F + 1.1F * carga : 0F;
+        boolean virando = poder == Poder.SUPER_SAIYAJIN || poder == Poder.KAIOKEN || poder == Poder.BANKAI;
+        if (virando) corAura = poder;
+        float alvo = virando ? 0.4F + 1.1F * carga : transformacao != null ? 1F : 0F;
         aura += (alvo - aura) * 0.2F;
     }
 
@@ -84,6 +92,10 @@ public final class VisaoLutador {
 
     public float aura(float parcial) {
         return Mth.lerp(parcial, auraAnt, aura);
+    }
+
+    public boolean com(Poder p) {
+        return transformacao == p;
     }
 
     public boolean em(Poder p, Fase f) {

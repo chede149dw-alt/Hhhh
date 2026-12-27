@@ -3,6 +3,7 @@ package br.com.gritodepoder.cliente.render;
 import br.com.gritodepoder.cliente.VisaoLutador;
 import br.com.gritodepoder.cliente.Visoes;
 import br.com.gritodepoder.poder.Fase;
+import br.com.gritodepoder.poder.Poder;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -49,11 +50,146 @@ public final class Poses {
                 m.hat.copyFrom(m.head);
                 base(m, 0.12F);
             }
+            default -> novas(m, v, idade, treme);
         }
         m.rightSleeve.copyFrom(m.rightArm);
         m.leftSleeve.copyFrom(m.leftArm);
         m.rightPants.copyFrom(m.rightLeg);
         m.leftPants.copyFrom(m.leftLeg);
+    }
+
+    private static void novas(PlayerModel<?> m, VisaoLutador v, float idade, float treme) {
+        boolean preparo = v.fase == Fase.CARREGANDO;
+        float c = v.carga(1F), xr = m.head.xRot, yr = m.head.yRot, frente = -Mth.HALF_PI + xr;
+        // Quanto da pose de saída já passou, em ticks.
+        float t = v.ticksFase + (idade - (int) idade);
+        switch (v.poder) {
+            case MURALHA_DE_TERRA -> {
+                // Agacha com as mãos no chão e levanta puxando a terra.
+                if (preparo) bracos(m, -0.5F, 0.1F, 0.15F, -0.5F, -0.1F, -0.15F);
+                else {
+                    float s = Math.min(1, t / 5);
+                    bracos(m, -0.5F - 2.1F * s + treme * 2, 0, 0.35F, -0.5F - 2.1F * s - treme * 2, 0, -0.35F);
+                }
+                base(m, 0.42F);
+            }
+            case ESTACAS_DE_PEDRA -> {
+                // Soco no chão.
+                girar(m.rightArm, preparo ? -2.7F * c : -0.75F, 0, 0);
+                girar(m.leftArm, 0.5F, 0, -0.25F);
+                base(m, 0.45F);
+            }
+            case TERREMOTO -> {
+                if (preparo) bracos(m, -2.8F * c, 0, 0.15F, -2.8F * c, 0, -0.15F);
+                else bracos(m, -0.7F + treme * 3, 0.15F, 0, -0.7F - treme * 3, -0.15F, 0);
+                base(m, 0.45F);
+            }
+            case PRISAO_DE_TERRA -> {
+                girar(m.rightArm, frente + treme, yr, 0);
+                girar(m.leftArm, 0.2F, 0, -0.3F);
+                base(m, 0.3F);
+            }
+            case METEORO, KIRIN -> {
+                float s = preparo ? c : Math.max(0, 1 - t / 6);
+                if (v.poder == Poder.METEORO) bracos(m, -0.6F - 2.3F * s, 0, 0.25F, -0.6F - 2.3F * s, 0, -0.25F);
+                else {
+                    girar(m.rightArm, -0.5F - 2.5F * s + treme, 0, 0.05F);
+                    girar(m.leftArm, 0.35F, 0, -0.35F);
+                }
+                base(m, 0.2F);
+            }
+            case BOLA_DE_FOGO -> {
+                // Selo na frente da boca.
+                bracos(m, -1.55F, -0.62F, 0, -1.55F, 0.62F, 0);
+                base(m, 0.3F);
+            }
+            case AMATERASU -> {
+                girar(m.rightArm, 0.15F, 0, 0.15F);
+                girar(m.leftArm, -2.05F * c, 0.55F, 0);
+            }
+            case DRAGAO_DE_AGUA, TORNADO -> {
+                if (preparo) bracos(m, -1.35F, -0.7F, 0, -1.35F, 0.7F, 0);
+                else {
+                    girar(m.rightArm, frente, yr, 0);
+                    girar(m.leftArm, 0.5F, 0, -0.4F);
+                }
+                base(m, 0.35F);
+            }
+            case ERA_DO_GELO -> {
+                if (preparo) bracos(m, -0.9F * c, -0.5F, 0, -0.9F * c, 0.5F, 0);
+                else bracos(m, -0.55F, 0, 1.15F, -0.55F, 0, -1.15F);
+                base(m, 0.4F);
+            }
+            case FINAL_FLASH -> {
+                if (preparo) {
+                    float junta = Mth.clamp((c - 0.72F) / 0.28F, 0, 1);
+                    bracos(m, frente * junta + treme, Mth.lerp(junta, 0, -0.22F + yr), Mth.lerp(junta, 1.5F, 0), frente * junta - treme, Mth.lerp(junta, 0, 0.22F + yr), Mth.lerp(junta, -1.5F, 0));
+                } else bracos(m, frente + treme, -0.22F + yr, 0, frente - treme, 0.22F + yr, 0);
+                base(m, 0.38F);
+            }
+            case MAKANKOSAPPO -> {
+                // Dois dedos na testa; depois aponta.
+                if (preparo) girar(m.rightArm, -2.25F, -0.55F, 0);
+                else girar(m.rightArm, frente, yr, 0);
+                girar(m.leftArm, preparo ? -0.9F : 0.3F, preparo ? 0.8F : 0, preparo ? 0 : -0.3F);
+                base(m, 0.32F);
+            }
+            case KAIOKEN, BANKAI -> {
+                bracos(m, -0.35F + treme * 2, 0, 0.55F, -0.35F - treme * 2, 0, -0.55F);
+                if (v.poder == Poder.BANKAI) {
+                    // Espada imaginária na vertical, mão esquerda segurando o punho.
+                    girar(m.rightArm, -1.5F + treme, 0, 0);
+                    girar(m.leftArm, -1.25F, 0.65F, 0);
+                }
+                base(m, 0.2F);
+            }
+            case TELETRANSPORTE -> girar(m.rightArm, -2.25F, -0.55F, 0);
+            case GETSUGA_TENSHOU -> {
+                float s = preparo ? c : 0;
+                if (preparo) bracos(m, -2.9F * s, -0.15F, 0, -2.7F * s, 0.35F, 0);
+                else bracos(m, -0.55F, -0.25F, 0, -0.6F, 0.45F, 0);
+                base(m, 0.42F);
+            }
+            case GOMU_GOMU -> {
+                if (preparo) {
+                    // Puxa o braço bem para trás.
+                    girar(m.rightArm, 1.25F * c, 0, 0.2F);
+                    girar(m.leftArm, -1.2F, 0.2F, 0);
+                } else {
+                    // O braço esticado é desenhado à parte, com a mesma skin.
+                    m.rightArm.visible = false;
+                    m.rightSleeve.visible = false;
+                    girar(m.leftArm, 0.6F, 0, -0.3F);
+                }
+                base(m, 0.45F);
+            }
+            case HAKI_DO_REI -> {
+                bracos(m, 0.12F, 0, 0.14F, 0.12F, 0, -0.14F);
+                base(m, 0.1F);
+            }
+            case VAZIO_ROXO -> {
+                if (preparo) {
+                    float junta = Mth.clamp((c - 0.55F) / 0.3F, 0, 1);
+                    bracos(m, -1.45F, Mth.lerp(junta, 0.45F, -0.2F), 0, -1.45F, Mth.lerp(junta, -0.45F, 0.2F), 0);
+                } else {
+                    girar(m.rightArm, frente, yr, 0);
+                    girar(m.leftArm, 0.3F, 0, -0.25F);
+                }
+                base(m, 0.25F);
+            }
+            case ZA_WARUDO -> {
+                if (preparo) bracos(m, -0.9F, -0.9F, 0, -0.9F, 0.9F, 0);
+                else bracos(m, -0.3F, 0, 1.45F, -0.3F, 0, -1.45F);
+                base(m, 0.35F);
+            }
+            case EXPANSAO_DE_DOMINIO -> {
+                // Selo com as duas mãos na altura do peito.
+                bracos(m, -1.15F + treme, -0.72F, 0, -1.15F - treme, 0.72F, 0);
+                base(m, 0.12F);
+            }
+            default -> {
+            }
+        }
     }
 
     private static void bracos(PlayerModel<?> m, float dx, float dy, float dz, float ex, float ey, float ez) {

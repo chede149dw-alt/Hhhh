@@ -118,7 +118,7 @@ def trabalhador(fila, semente, prep, fundo):
     for i, c in enumerate(cl):
         if c[1]: grupos.setdefault((c[1][0][0] if len(c[1]) == 1 else "kamehameha", i < nat), []).append(c)
     nomes = sorted({g for g, _ in grupos})
-    p = np.array([4.0 if g == "kamehameha" else 1.0 for g in nomes]); p /= p.sum()
+    p = np.array([5.0 if g == "kamehameha" else 1.0 for g in nomes]); p /= p.sum()
 
     class Pos:
         def __len__(s): return 1
@@ -195,7 +195,10 @@ if __name__ == "__main__":
     ts = [Process(target=trabalhador, args=(fila, 10 + i, prep, fundo), daemon=True) for i in range(3)]
     [t.start() for t in ts]
     p = iniciar(jax.random.PRNGKey(0))
-    if len(sys.argv) > 5: p = {k: jnp.asarray(v) for k, v in np.load(sys.argv[5]).items()}
+    if len(sys.argv) > 5:
+        # Aproveita o que a rede anterior já sabe; golpes acrescentados no fim começam do zero.
+        for k, v in np.load(sys.argv[5]).items():
+            p[k] = jnp.asarray(v) if v.shape == p[k].shape else p[k].at[..., :v.shape[-1]].set(v)
     print("pesos:", sum(v.size for v in p.values()), flush=True)
     fim = time.time() + minutos * 60
     taxa = lambda f: 3e-3 * min(1, f * 25) * (.5 + .5 * np.cos(np.pi * min(1, f))) + 2e-5

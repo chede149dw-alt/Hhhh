@@ -1,6 +1,7 @@
 package br.com.gritodepoder.cliente;
 
 import br.com.gritodepoder.cliente.render.Brilho;
+import br.com.gritodepoder.cliente.render.Efeitos;
 import br.com.gritodepoder.cliente.voz.MotorVoz;
 import br.com.gritodepoder.poder.Fase;
 import br.com.gritodepoder.poder.Poder;
@@ -20,10 +21,12 @@ final class Hud {
     static void desenhar(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null || mc.player.isSpectator()) return;
+        int veu = Efeitos.veu(mc.gameRenderer.getMainCamera().getPosition());
+        if (veu != 0) g.fill(0, 0, g.guiWidth(), g.guiHeight(), veu);
         float pt = delta.getGameTimeDeltaPartialTick(false);
         VisaoLutador v = Visoes.de(mc.player.getId());
         float ki = v == null ? 100 : v.ki;
-        boolean ssj = v != null && v.transformado;
+        boolean ssj = v != null && v.com(Poder.SUPER_SAIYAJIN);
 
         int x = 8, y = g.guiHeight() - 30;
         MotorVoz motor = GritoDePoderCliente.voz().motor();
@@ -56,9 +59,9 @@ final class Hud {
     private static void golpe(GuiGraphics g, Minecraft mc, VisaoLutador v, float pt) {
         float carga = v.carga(pt);
         int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2 + 34;
-        Component texto = Component.literal(v.poder.nome.toUpperCase(java.util.Locale.ROOT));
+        Component texto = Component.literal((v.poder == Poder.EXPANSAO_DE_DOMINIO && v.fase == Fase.CARREGANDO ? "Expansão de Domínio" : v.poder.nome).toUpperCase(java.util.Locale.ROOT));
         Component dica = null;
-        boolean segura = v.poder == Poder.KAMEHAMEHA || v.poder == Poder.GENKI_DAMA;
+        boolean segura = v.poder == Poder.KAMEHAMEHA || v.poder == Poder.GENKI_DAMA || v.poder == Poder.EXPANSAO_DE_DOMINIO;
         if (segura && v.fase == Fase.CARREGANDO) dica = Component.translatable("gritodepoder.dica." + v.poder.id);
         else if (v.poder == Poder.RASENGAN) dica = Component.translatable("gritodepoder.dica.rasengan");
 

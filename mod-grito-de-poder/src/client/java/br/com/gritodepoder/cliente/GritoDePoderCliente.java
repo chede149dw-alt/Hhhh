@@ -6,6 +6,7 @@ import br.com.gritodepoder.cliente.render.CabeloSaiyajin;
 import br.com.gritodepoder.cliente.render.DesenhoPoderes;
 import br.com.gritodepoder.cliente.render.Efeitos;
 import br.com.gritodepoder.cliente.render.Tremor;
+import br.com.gritodepoder.entidade.GolpeSolto;
 import br.com.gritodepoder.poder.Fase;
 import br.com.gritodepoder.poder.Poder;
 import br.com.gritodepoder.rede.EfeitoS2C;
@@ -57,8 +58,9 @@ public class GritoDePoderCliente implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(GritoDePoderCliente::tick);
 
         WorldRenderEvents.AFTER_TRANSLUCENT.register(DesenhoPoderes::desenhar);
+        WorldRenderEvents.AFTER_ENTITIES.register(DesenhoPoderes::blocos);
         HudRenderCallback.EVENT.register(Hud::desenhar);
-        EntityRendererRegistry.register(GritoDePoder.ESFERA, NoopRenderer::new);
+        EntityRendererRegistry.register(GritoDePoder.GOLPE, NoopRenderer::new);
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((tipo, renderer, registro, ctx) -> {
             if (renderer instanceof PlayerRenderer pr) registro.register(new CabeloSaiyajin(pr));
         });
@@ -87,13 +89,14 @@ public class GritoDePoderCliente implements ClientModInitializer {
             Entity e = mc.level.getEntity(v.entidade);
             if (e != null) ambiente(mc, v, e);
         }
+        for (Entity e : mc.level.entitiesForRendering()) if (e instanceof GolpeSolto g && !Efeitos.parado(g)) rastro(mc, g);
     }
 
     private static void receberEstado(Minecraft mc, EstadoS2C pacote) {
         VisaoLutador antes = Visoes.de(pacote.entidade());
         Poder poderAntes = antes == null ? null : antes.poder;
         Fase faseAntes = antes == null ? null : antes.fase;
-        boolean auraAntes = antes != null && antes.transformado;
+        boolean auraAntes = antes != null && antes.transformacao != null;
         VisaoLutador v = Visoes.receber(pacote);
         Entity e = mc.level == null ? null : mc.level.getEntity(v.entidade);
         if (e == null) return;
@@ -103,22 +106,29 @@ public class GritoDePoderCliente implements ClientModInitializer {
             Fase f = v.fase;
             switch (p) {
                 case KAMEHAMEHA -> {
-                    if (f == Fase.CARREGANDO) repetir(mc, e, v, Sons.CARGA, 1F, () -> v.em(p, f), () -> 0.7 + 0.8 * v.carga(1F));
-                    else repetir(mc, e, v, Sons.FEIXE, 1.6F, () -> v.em(p, f), () -> 1.05 - 0.2 * v.carga(1F));
+                    if (f == Fase.CARREGANDO) repetir(mc, e, Sons.CARGA, 1F, () -> v.em(p, f), () -> 0.7 + 0.8 * v.carga(1F));
+                    else repetir(mc, e, Sons.FEIXE, 1.6F, () -> v.em(p, f), () -> 1.05 - 0.2 * v.carga(1F));
                 }
-                case GENKI_DAMA -> repetir(mc, e, v, Sons.CARGA, 1.2F, () -> v.em(p, f), () -> 0.5 + 0.45 * v.carga(1F));
-                case RASENGAN -> repetir(mc, e, v, Sons.RASENGAN, 0.8F, () -> v.em(p, f), () -> 0.8 + 0.25 * v.carga(1F));
+                case GENKI_DAMA -> repetir(mc, e, Sons.CARGA, 1.2F, () -> v.em(p, f), () -> 0.5 + 0.45 * v.carga(1F));
+                case RASENGAN -> repetir(mc, e, Sons.RASENGAN, 0.8F, () -> v.em(p, f), () -> 0.8 + 0.25 * v.carga(1F));
                 case CHIDORI -> {
-                    if (poderAntes != p) repetir(mc, e, v, Sons.RAIO, 1.2F, () -> v.poder == p, () -> 0.9 + 0.3 * v.carga(1F));
+                    if (poderAntes != p) repetir(mc, e, Sons.RAIO, 1.2F, () -> v.poder == p, () -> 0.9 + 0.3 * v.carga(1F));
+                }
+                case FINAL_FLASH -> {
+                    if (f == Fase.CARREGANDO) repetir(mc, e, Sons.CARGA, 1F, () -> v.em(p, f), () -> 0.9 + 0.7 * v.carga(1F));
+                    else repetir(mc, e, Sons.FEIXE, 1.6F, () -> v.em(p, f), () -> 1.15);
+                }
+                case MAKANKOSAPPO, VAZIO_ROXO -> {
+                    if (f == Fase.CARREGANDO) repetir(mc, e, Sons.CARGA, 0.9F, () -> v.em(p, f), () -> (p == Poder.VAZIO_ROXO ? 0.6 : 1.1) + 0.6 * v.carga(1F));
                 }
                 default -> {
                 }
             }
         }
-        if (v.transformado && !auraAntes) repetir(mc, e, v, Sons.AURA, 0.35F, () -> v.transformado && v.semNoticias < 50, () -> 1);
+        if (v.transformacao != null && !auraAntes) repetir(mc, e, Sons.AURA, 0.35F, () -> v.transformacao != null && v.semNoticias < 50, () -> v.com(Poder.BANKAI) ? 0.75 : 1);
     }
 
-    private static void repetir(Minecraft mc, Entity e, VisaoLutador v, net.minecraft.sounds.SoundEvent som, float volume,
+    private static void repetir(Minecraft mc, Entity e, net.minecraft.sounds.SoundEvent som, float volume,
                                 java.util.function.BooleanSupplier enquanto, java.util.function.DoubleSupplier tom) {
         mc.getSoundManager().play(new SomSeguindo(e, som, volume, enquanto, tom));
     }
@@ -127,7 +137,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
     private static void ambiente(Minecraft mc, VisaoLutador v, Entity e) {
         double dist = e.distanceTo(mc.player);
         if (v.poder == null) {
-            if (v.transformado && mc.level.random.nextInt(4) == 0) pedrinhas(mc, e, 1, 1.0);
+            if (v.transformacao != null && mc.level.random.nextInt(4) == 0) pedrinhas(mc, e, 1, 1.0);
             return;
         }
         float perto = (float) Math.max(0, 1 - dist / 30);
@@ -146,7 +156,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
                 Tremor.manter(0.35F * carga * perto);
                 pedrinhas(mc, e, (int) (1 + 4 * carga), 2 + 3 * carga);
             }
-            case SUPER_SAIYAJIN -> {
+            case SUPER_SAIYAJIN, KAIOKEN, BANKAI -> {
                 Tremor.manter((0.2F + 0.8F * carga) * perto);
                 pedrinhas(mc, e, 5, 2.4);
             }
@@ -158,8 +168,48 @@ public class GritoDePoderCliente implements ClientModInitializer {
                         e.getX() + r.nextGaussian() * 0.5, e.getY() + 0.8 + r.nextGaussian() * 0.4, e.getZ() + r.nextGaussian() * 0.5,
                         r.nextGaussian() * 0.6, r.nextGaussian() * 0.6, r.nextGaussian() * 0.6);
             }
+            case FINAL_FLASH, VAZIO_ROXO, MAKANKOSAPPO -> {
+                Tremor.manter((v.fase == Fase.SOLTANDO ? 1.1F : 0.4F * carga) * perto);
+                pedrinhas(mc, e, (int) (1 + 3 * carga), 1.2 + 1.8 * carga);
+            }
+            case MURALHA_DE_TERRA, ESTACAS_DE_PEDRA, TERREMOTO, METEORO, EXPANSAO_DE_DOMINIO -> {
+                Tremor.manter(0.35F * carga * perto);
+                pedrinhas(mc, e, 3, 2.2);
+            }
             default -> {
             }
+        }
+    }
+
+    /** Fumaça, faíscas e gotas que os golpes soltos vão deixando para trás. */
+    private static void rastro(Minecraft mc, GolpeSolto g) {
+        RandomSource r = mc.level.random;
+        double raio = g.raio();
+        for (int i = 0; i < 6; i++) {
+            double x = g.getX() + r.nextGaussian() * raio * 0.5, y = g.getY() + r.nextGaussian() * raio * 0.5, z = g.getZ() + r.nextGaussian() * raio * 0.5;
+            var tipo = switch (g.tipo()) {
+                case METEORO -> i < 4 ? ParticleTypes.LARGE_SMOKE : i == 4 ? ParticleTypes.LAVA : ParticleTypes.FLAME;
+                case FOGO -> i < 3 ? ParticleTypes.FLAME : i == 3 ? ParticleTypes.LARGE_SMOKE : null;
+                case DRAGAO -> i < 5 ? ParticleTypes.FALLING_WATER : ParticleTypes.SPLASH;
+                case VAZIO -> ParticleTypes.REVERSE_PORTAL;
+                case GETSUGA, GETSUGA_PRETO -> i == 0 ? ParticleTypes.SWEEP_ATTACK : null;
+                default -> null;
+            };
+            if (tipo != null) mc.level.addParticle(tipo, true, x, y, z, r.nextGaussian() * 0.04, r.nextGaussian() * 0.04, r.nextGaussian() * 0.04);
+        }
+        if (g.tipo() == GolpeSolto.Tipo.TORNADO) {
+            for (int i = 0; i < 5; i++) {
+                double a = r.nextDouble() * Mth.TWO_PI, d = raio * (0.3 + 0.8 * r.nextDouble());
+                double x = g.getX() + Math.cos(a) * d, z = g.getZ() + Math.sin(a) * d;
+                BlockState chao = mc.level.getBlockState(BlockPos.containing(x, g.getY() - 0.4, z));
+                if (!chao.isAir()) mc.level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, chao), true, x, g.getY() + 0.2, z, -Math.sin(a) * 0.5, 0.5 + r.nextDouble(), Math.cos(a) * 0.5);
+            }
+            Tremor.manter((float) (0.5 * Math.max(0, 1 - g.distanceTo(mc.player) / 24)));
+        }
+        if (g.tickCount == 2) {
+            if (g.tipo() == GolpeSolto.Tipo.TORNADO) repetir(mc, g, Sons.VENTO, 2.5F, () -> !g.isRemoved(), () -> 1);
+            if (g.tipo() == GolpeSolto.Tipo.METEORO) repetir(mc, g, Sons.FEIXE, 2F, () -> !g.isRemoved(), () -> 0.6);
+            if (g.tipo() == GolpeSolto.Tipo.VAZIO) repetir(mc, g, Sons.CARGA, 1.6F, () -> !g.isRemoved(), () -> 0.5);
         }
     }
 

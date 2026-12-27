@@ -3,6 +3,7 @@ package br.com.gritodepoder.cliente.render;
 import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.cliente.VisaoLutador;
 import br.com.gritodepoder.cliente.Visoes;
+import br.com.gritodepoder.poder.Poder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.PlayerModel;
@@ -61,7 +62,7 @@ public final class CabeloSaiyajin extends RenderLayer<AbstractClientPlayer, Play
     public void render(PoseStack pose, MultiBufferSource buffers, int luz, AbstractClientPlayer p, float passo, float velocidade,
                        float pt, float idade, float yaw, float pitch) {
         VisaoLutador v = Visoes.de(p.getId());
-        if (v == null || !v.transformado || p.isInvisible()) return;
+        if (v == null || !v.com(Poder.SUPER_SAIYAJIN) || p.isInvisible()) return;
         pose.pushPose();
         getParentModel().head.translateAndRotate(pose);
         pose.scale(1 / 16F, 1 / 16F, 1 / 16F);

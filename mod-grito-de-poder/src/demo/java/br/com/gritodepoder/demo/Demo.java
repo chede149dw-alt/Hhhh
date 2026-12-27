@@ -150,8 +150,197 @@ public class Demo implements ClientModInitializer {
                 for (int i = 0; i < 46; i++) foto(30 + i * 10, String.format("voz_%02d", i));
                 fim = 495;
             }
+            case "terra" -> {
+                camera(20, -9, -55.5, -5, 1.5, -58.5, 5);
+                golpe(30, Poder.MURALHA_DE_TERRA);
+                foto(35, "terra_muralha0");
+                foto(40, "terra_muralha1");
+                camera(42, -7.5, -57.5, -4, 1, -58, 4);
+                foto(56, "terra_muralha2");
+                cmd(mc, 58, "fill -9 -60 2 9 -50 7 air");
+                camera(60, -8, -56, 1, 1, -59, 11);
+                golpe(62, Poder.ESTACAS_DE_PEDRA);
+                foto(76, "terra_estacas1");
+                foto(84, "terra_estacas2");
+                fim = 190; foto(188, "terra_estacas3");
+            }
+            case "prisao" -> {
+                cmd(mc, 27, "tick rate 8");
+                cmd(mc, 21, "kill @e[type=zombie]"); cmd(mc, 23, "summon zombie 0.5 -60 9 {PersistenceRequired:1b,Health:20f}");
+                camera(20, -5, -57.5, 4, 0.5, -58.6, 9);
+                golpe(35, Poder.PRISAO_DE_TERRA);
+                foto(42, "prisao1"); foto(48, "prisao2"); foto(80, "prisao3"); foto(101, "prisao4"); foto(104, "prisao5");
+                fim = 112;
+            }
+            case "terremoto" -> {
+                camera(20, -12, -53, -10, 0.5, -59, 1);
+                golpe(30, Poder.TERREMOTO);
+                foto(38, "tremor0"); foto(52, "tremor1"); foto(70, "tremor2"); foto(110, "tremor3");
+                fim = 115;
+            }
+            case "meteoro" -> {
+                camera(20, -14, -56, -6, 1, -50, 12);
+                golpe(30, Poder.METEORO);
+                foto(42, "met_carga");
+                foto(70, "met_cai1"); foto(80, "met_cai2"); foto(88, "met_bate1"); foto(94, "met_bate2"); foto(102, "met_bate3");
+                camera(130, -14, -50, 4, 0, -60, 18);
+                foto(160, "met_cratera");
+                fim = 165;
+            }
+            case "fogo" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -3.4, -58, 4.2, 0.4, -58.8, 0.8);
+                golpe(30, Poder.BOLA_DE_FOGO);
+                foto(40, "fogo_carga");
+                camera(42, -9, -56, 2, 1, -58.5, 9);
+                foto(48, "fogo_voa"); foto(56, "fogo_bate"); foto(62, "fogo_bate2");
+                camera(100, -2, -58.3, 3, 0.4, -58.6, 0.6);
+                cmd(mc, 101, "kill @e[type=zombie]"); cmd(mc, 103, "summon zombie 0.5 -60 12 {PersistenceRequired:1b,NoAI:1b,Health:200f}");
+                golpe(110, Poder.AMATERASU);
+                foto(119, "amat_olho");
+                camera(123, -3, -58, 8, 0.5, -58.8, 12);
+                foto(135, "amat_alvo");
+                fim = 140;
+            }
+            case "agua" -> {
+                camera(20, -8, -56.5, -4, 0.5, -57.5, 3);
+                golpe(30, Poder.DRAGAO_DE_AGUA);
+                foto(42, "agua_carga"); foto(56, "agua_sobe");
+                camera(50, -21, -57, 6, 0, -54.5, 8);
+                foto(62, "agua_voa1"); foto(66, "agua_voa2"); foto(70, "agua_voa3"); foto(75, "agua_voa4"); foto(80, "agua_voa5"); camera(81, 9, -58, 4, 0, -57, 11); foto(86, "agua_bate");
+                fim = 95;
+            }
+            case "gelo" -> {
+                for (int i = 0; i < 4; i++) cmd(mc, 21, "summon " + new String[]{"zombie", "cow", "creeper", "spider"}[i] + " " + (i * 3 - 4) + " -60 " + (4 + i % 2 * 2) + " {PersistenceRequired:1b}");
+                camera(20, -9, -55, -5, 0.5, -59, 3);
+                golpe(30, Poder.ERA_DO_GELO);
+                foto(39, "gelo_carga"); foto(46, "gelo_onda"); foto(54, "gelo_onda2"); 
+                camera(60, -5.5, -57.8, 1, -1, -59, 6);
+                foto(80, "gelo_perto"); foto(126, "gelo_racha");
+                fim = 135;
+            }
+            case "vento" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -4, -57.5, -3, 0.5, -58.7, 0.8); camera(43, -15, -56, -4, 1, -54, 9);
+                golpe(30, Poder.TORNADO);
+                foto(38, "vento_carga0"); foto(41, "vento_carga"); foto(60, "vento1"); foto(80, "vento2"); foto(105, "vento3");
+                fim = 110;
+            }
+            case "kirin" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -24, -58, -8, 0, -43, 14);
+                golpe(30, Poder.KIRIN);
+                foto(48, "kirin_carga"); foto(61, "kirin_nuvem"); foto(64, "kirin_desce1"); foto(66, "kirin_desce2"); foto(68, "kirin_bate"); foto(73, "kirin_bate2"); foto(82, "kirin_fim");
+                fim = 90;
+            }
+            case "feixes" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -2.8, -58.3, 3.8, 0.4, -58.7, 0.5);
+                golpe(30, Poder.FINAL_FLASH);
+                foto(44, "ff_carga1"); foto(54, "ff_carga2");
+                camera(57, -8, -56, -1, 3, -58.5, 9);
+                foto(66, "ff_feixe");
+                camera(120, -1.7, -58, 3.2, 0.4, -58.4, 0.5);
+                golpe(130, Poder.MAKANKOSAPPO);
+                foto(150, "mk_carga");
+                camera(159, -7, -56.5, 0, 2, -58.6, 8);
+                foto(166, "mk_feixe");
+                semCamera(168, CameraType.FIRST_PERSON);
+                foto(171, "mk_primeira");
+                fim = 175;
+            }
+            case "bankai" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -2.6, -58, 3.4, 0.4, -58.8, 0.5);
+                golpe(30, Poder.KAIOKEN);
+                foto(42, "kaio_transforma"); foto(75, "kaio_aura");
+                golpe(80, Poder.GETSUGA_TENSHOU);
+                camera(86, -7, -57, 2, 1, -58.5, 9);
+                foto(91, "getsuga_azul"); foto(93, "getsuga_azul2");
+                camera(100, -2.6, -58, 3.4, 0.4, -58.8, 0.5);
+                golpe(105, Poder.BANKAI);
+                foto(125, "bankai_transforma"); foto(160, "bankai_aura");
+                golpe(165, Poder.GETSUGA_TENSHOU);
+                camera(170, -7, -57, 2, 1, -58.5, 9);
+                foto(176, "getsuga_preto"); foto(178, "getsuga_preto2");
+                semCamera(200, CameraType.THIRD_PERSON_BACK);
+                golpe(205, Poder.GETSUGA_TENSHOU);
+                foto(214, "getsuga_costas");
+                fim = 220;
+            }
+            case "gomu" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -4, -57.6, 2, 1, -58.8, 4);
+                cmd(mc, 21, "summon zombie 0.5 -60 9 {PersistenceRequired:1b}");
+                golpe(30, Poder.GOMU_GOMU);
+                foto(36, "gomu_puxa"); foto(39, "gomu1"); foto(40, "gomu2"); foto(42, "gomu3"); foto(44, "gomu4");
+                semCamera(60, CameraType.FIRST_PERSON);
+                golpe(80, Poder.GOMU_GOMU);
+                foto(91, "gomu_primeira");
+                cmd(mc, 100, "summon husk 0.5 -60 13 {PersistenceRequired:1b,NoAI:1b}");
+                camera(101, -7, -56, 4, 1, -59, 8);
+                golpe(110, Poder.TELETRANSPORTE);
+                foto(115, "tele0"); foto(118, "tele1"); foto(121, "tele2");
+                fim = 126;
+            }
+            case "haki" -> {
+                cmd(mc, 27, "tick rate 5");
+                for (int i = 0; i < 6; i++) cmd(mc, 21, "summon " + (i % 2 == 0 ? "zombie" : "husk") + " " + (i * 2 - 5) + " -60 " + (4 + i % 3) + " {PersistenceRequired:1b}");
+                camera(20, -7, -56.5, -5, 0.5, -58.8, 3);
+                golpe(30, Poder.HAKI_DO_REI);
+                foto(39, "haki_carga"); foto(44, "haki1"); foto(50, "haki2");
+                camera(60, -5, -57.5, 2, 0, -58.8, 6);
+                foto(75, "haki_tontos");
+                fim = 80;
+            }
+            case "vazio" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -2.6, -58.2, 3.8, 0.4, -58.6, 0.8);
+                golpe(30, Poder.VAZIO_ROXO);
+                foto(45, "vazio_c1"); foto(58, "vazio_c2"); foto(65, "vazio_c3");
+                camera(67, -10, -55.5, 6, 2, -58, 14);
+                foto(74, "vazio_voa"); foto(82, "vazio_voa2"); foto(92, "vazio_depois"); foto(110, "vazio_fim");
+                fim = 112;
+            }
+            case "tempo" -> {
+                cmd(mc, 27, "tick rate 5");
+                for (int i = 0; i < 5; i++) cmd(mc, 21, "summon " + new String[]{"zombie", "chicken", "cow", "skeleton", "wolf"}[i] + " " + (i * 3 - 6) + " -60 " + (5 + i % 2 * 2) + " {PersistenceRequired:1b}");
+                camera(20, -9, -55.5, -6, 0.5, -58.5, 3);
+                golpe(40, Poder.ZA_WARUDO);
+                foto(52, "tempo_carga"); foto(58, "tempo1"); foto(61, "tempo2"); foto(66, "tempo3"); foto(90, "tempo4"); foto(120, "tempo5");
+                fim = 180;
+                foto(178, "tempo_fim");
+            }
+            case "dominio" -> {
+                cmd(mc, 27, "tick rate 5");
+                for (int i = 0; i < 6; i++) cmd(mc, 21, "summon husk " + (i * 3 - 7) + " -60 " + (7 + i % 3 * 2) + " {PersistenceRequired:1b,Health:20f}");
+                camera(20, -2.4, -58.6, 5, 0.4, -58.6, 0.5);
+                em(30, m -> voz(m, Poder.EXPANSAO_DE_DOMINIO, VozC2S.INICIAR));
+                foto(52, "dom_carga");
+                em(60, m -> voz(m, Poder.EXPANSAO_DE_DOMINIO, VozC2S.SOLTAR));
+                camera(62, -5, -57, 14, 0, -54.5, -6);
+                foto(66, "dom_abre1"); foto(72, "dom_abre2"); foto(82, "dom1"); foto(100, "dom2");
+                camera(84, 6, -58.6, 4, -1, -53.5, -9);
+                foto(90, "dom_perto"); camera(102, -1, -58.5, 16, 0, -54, 0);
+                foto(115, "dom3");
+                semCamera(118, CameraType.FIRST_PERSON);
+                foto(130, "dom_primeira");
+                camera(135, -40, -40, 40, 0, -52, 0);
+                foto(145, "dom_fora");
+                fim = 150;
+            }
+            case "telas" -> {
+                em(20, m -> m.setScreen(new TelaVoz()));
+                foto(30, "tela");
+                fim = 35;
+            }
             default -> throw new IllegalArgumentException("Cena desconhecida: " + CENA);
         }
+    }
+
+    private void golpe(int t, Poder p) {
+        em(t, m -> jogador(m).setXRot(0));
+        em(t, m -> voz(m, p, VozC2S.SOLTAR));
     }
 
     private void em(int t, Consumer<Minecraft> a) {

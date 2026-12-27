@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 public final class ControleVoz {
     private final MotorVoz motor = new MotorVoz();
     private String ouvido = "";
+    private Poder ultimo;
     private int ouvidoHa = 1000;
     private int tick;
 
@@ -22,6 +23,11 @@ public final class ControleVoz {
     /** Último golpe reconhecido, para mostrar na tela; vazio depois de alguns segundos. */
     public String ouvido() {
         return ouvidoHa < 60 ? ouvido : "";
+    }
+
+    /** O golpe que acabou de ser reconhecido, ou null. */
+    public Poder ultimo() {
+        return ouvidoHa < 60 ? ultimo : null;
     }
 
     void tick(Minecraft mc, boolean teclaFalar) {
@@ -38,7 +44,8 @@ public final class ControleVoz {
         Decisor.Evento e;
         while ((e = motor.eventos.poll()) != null) {
             boolean solta = e.tipo() == Decisor.Tipo.DISPARO;
-            ouvido = !solta && e.poder() == Poder.KAMEHAMEHA ? "Kame..." : e.poder().nome + "!";
+            ouvido = solta ? e.poder().nome + "!" : e.poder() == Poder.KAMEHAMEHA ? "Kame..." : e.poder() == Poder.EXPANSAO_DE_DOMINIO ? "Expansão de Domínio..." : e.poder().nome + "!";
+            ultimo = e.poder();
             ouvidoHa = 0;
             if (valendo) enviar(e.poder(), solta ? VozC2S.SOLTAR : VozC2S.INICIAR);
         }

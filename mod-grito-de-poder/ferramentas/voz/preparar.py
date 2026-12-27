@@ -10,12 +10,12 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 warnings.filterwarnings("ignore")
 import pyworld as pw
-from marcas import M
+from marcas import M, N, NOVOS
 
 SR = 16000
 FALAS, FLEURS, SAIDA = map(pathlib.Path, sys.argv[1:4]) if len(sys.argv) > 3 else (None,) * 3
 TESTE = ("jonas", "laila")
-CLASSES = ["kame", "ha", "genki_dama", "rasengan", "chidori", "shinra_tensei", "super_saiyajin", "vai"]
+CLASSES = ["kame", "ha", "genki_dama", "rasengan", "chidori", "shinra_tensei", "super_saiyajin", "vai"] + NOVOS
 # palavra -> posição em marcas.py
 SIMPLES = {"rasengan": 6, "chidori": 7, "shinra_tensei": 8, "super_saiyajin": 9, "genki_dama": 10, "vai": 11}
 
@@ -134,6 +134,57 @@ def gerar_voz(args):
     return saida
 
 
+def golpes_novos(args):
+    """As palavras da segunda leva: cada uma em várias vozes, ritmos e pedaços."""
+    arq, marcas, semente, vezes = args
+    rng = np.random.default_rng(semente)
+    a = analisar(ler(arq))
+    saida = []
+
+    def novo(partes, dur):
+        y, _m = juntar(partes, dur, float(np.exp(rng.uniform(np.log(.72), np.log(1.6)))), float(rng.uniform(.84, 1.24)), rng)
+        return (y * 32000).astype(np.int16)
+
+    for c, (ini, fim) in zip(NOVOS, marcas):
+        d = fim - ini
+        for _ in range(vezes * 2):
+            corte = ini + d * rng.uniform(.3, .7)
+            d1, d2 = (corte - ini) * rng.uniform(.62, 1.45), (fim - corte) * rng.uniform(.62, 1.6)
+            saida.append((novo([fatia(a, ini, corte), fatia(a, corte, fim)], [d1, d2]), [(c, d1 + d2 - .06)]))
+        for _ in range(max(2, vezes // 2)):
+            k = rng.uniform(.25, .55)
+            p = (ini, ini + d * k) if rng.random() < .5 else (fim - d * k, fim)
+            saida.append((novo([fatia(a, *p)], [(p[1] - p[0]) * rng.uniform(.8, 1.4)]), []))
+    # metade de um golpe com metade de outro não é golpe nenhum
+    for _ in range(vezes * 3):
+        i, j = rng.choice(len(marcas), 2, replace=False)
+        (i0, i1), (j0, j1) = marcas[i], marcas[j]
+        p, q = (i0, i0 + (i1 - i0) * rng.uniform(.35, .5)), (j1 - (j1 - j0) * rng.uniform(.35, .5), j1)
+        saida.append((novo([fatia(a, *p), fatia(a, *q)], [p[1] - p[0], q[1] - q[0]]), []))
+    return saida
+
+
+def robo_novos(args):
+    variante, semente, pasta = args
+    rng = np.random.default_rng(semente)
+    falas = ["murálha de térra", "estácas de pédra", "terremóto", "prisão de térra", "meteóro", "bóla de fôgo", "amaterássu", "dragão de água", "éra do gêlo",
+             "tornádo", "quirím", "fáinal fléch", "macancossápo", "caiôquem", "teletranspórte", "guetsúga tenxô", "bancái", "gômu gômu no pistól", "ráqui do rêi",
+             "vazío rôcho", "zá uarúdo", "expansão de domínio", "santuário"]
+    xs, marcas, t = [], [], 0.0
+    for i, f in enumerate(falas):
+        arq = f"{pasta}/n_{variante}_{i}.wav"
+        subprocess.run(["espeak-ng", "-v", f"pt-br+{variante}", "-s", str(rng.integers(110, 175)), "-p", str(rng.integers(30, 80)), "-w", arq, f + "!"], check=True)
+        y = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", arq, "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True, check=True).stdout, "<i2")
+        forte = np.flatnonzero(np.abs(y) > np.abs(y).max() * .06)
+        y = y[forte[0]:forte[-1] + 1]
+        xs += [y, np.zeros(SR // 10, "i2")]
+        marcas.append((t, t + len(y) / SR)); t += len(y) / SR + .1
+    arq = f"{pasta}/n_{variante}.wav"
+    with wave.open(arq, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.concatenate(xs).tobytes())
+    return golpes_novos((arq, marcas, semente, 3))
+
+
 def papo(args):
     """Conversa empolgada de jogo, com outras alturas de voz: ensina que animação não é golpe."""
     arq, semente = args
@@ -177,8 +228,10 @@ if __name__ == "__main__":
     clipes = []
     with ProcessPoolExecutor(4) as p:
         for r in p.map(gerar_voz, vozes): clipes += r
+        for r in p.map(golpes_novos, [(str(FALAS / f"{v}_2.wav"), N[v], 300 + i, 13) for i, v in enumerate(N) if v not in TESTE]): clipes += r
         n = len(clipes)
         for r in p.map(robo, robos): clipes += r
+        for r in p.map(robo_novos, [(v, 400 + i, str(tmp)) for i, (v, _, _) in enumerate(robos)]): clipes += r
         papos = [y for r in p.map(papo, [(str(f), 200 + i) for i, f in enumerate(sorted(FALAS.glob("papo_*.wav")))]) for y in r]
     pickle.dump({"clipes": clipes, "naturais": n, "papos": papos}, open(SAIDA / "clipes.pkl", "wb"))
     print("clipes:", len(clipes), "naturais:", n, "segundos:", round(sum(len(c[0]) for c in clipes) / SR))
