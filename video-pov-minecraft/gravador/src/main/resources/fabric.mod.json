@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "id": "gravador-pov", "version": "1", "name": "Gravador POV", "environment": "client",
+  "entrypoints": { "client": ["br.com.povminecraft.Gravador"] }, "mixins": ["gravador.mixins.json"], "depends": { "fabric-api": "*" } }

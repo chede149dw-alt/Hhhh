@@ -1,0 +1,17 @@
+onboardAccessibility:false
+tutorialStep:none
+narrator:0
+pauseOnLostFocus:false
+renderDistance:8
+simulationDistance:5
+guiScale:3
+fov:0.0
+gamma:0.8
+maxFps:260
+enableVsync:false
+bobView:true
+chatVisibility:2
+graphicsMode:1
+ao:true
+lang:pt_br
+skipMultiplayerWarning:true

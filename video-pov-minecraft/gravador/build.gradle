@@ -1,0 +1,34 @@
+plugins { id 'fabric-loom' version "${loom_version}" }
+
+version = '1'
+group = 'br.com.povminecraft'
+
+loom {
+    mods { 'gravador-pov' { sourceSet sourceSets.main } }
+    runs {
+        filmar {
+            client()
+            source sourceSets.main
+            runDir 'run'
+            // Pasta com cena.json; os quadros saem em <pasta>/quadros.
+            property 'pov.cena', (findProperty('cena') ?: '').toString()
+            // Ex.: -Pquadros=0,45,90 grava só esses, para conferir rápido.
+            property 'pov.quadros', (findProperty('quadros') ?: '').toString()
+            programArgs '--width', (findProperty('largura') ?: '1080').toString(), '--height', (findProperty('altura') ?: '1920').toString(), '--username', 'Jogador'
+        }
+    }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}

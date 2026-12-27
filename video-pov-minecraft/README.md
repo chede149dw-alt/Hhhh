@@ -1,0 +1,11 @@
+# Vídeos POV de Minecraft
+
+Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem mexer no mod Grito de Poder.
+
+1. `ferramentas/animar.py <pasta>`: das vozes saem os tempos, a pose de cada quadro (`cena.json`) e o som (`som.wav`).
+2. `ferramentas/filmar.sh <pasta> [quadros]`: abre o jogo e salva os quadros. Com `15,60,95` grava só esses, para conferir rápido.
+3. `ferramentas/finalizar.py <pasta> <saida.mp4> "linha 1" "linha 2"`: título fixo + som + mp4.
+
+- `gravador/`: mod só de filmagem. Troca o relógio do jogo pelo do vídeo (cada quadro = 1/30 s), então o desenho lento não trava o filme.
+- `cenas/teste-aluguel/vozes`: falas do ElevenLabs (zumbi: voz "Sergio Funny"; jogador: "Wesley Bessa"; modelo eleven_v4).
+- Os sons do jogo vêm da instalação baixada pelo Gradle; não ficam no repositório.

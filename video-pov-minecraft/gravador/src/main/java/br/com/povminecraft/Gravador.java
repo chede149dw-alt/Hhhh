@@ -1,0 +1,241 @@
+package br.com.povminecraft;
+
+import com.google.gson.Gson;
+import com.mojang.brigadier.StringReader;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.PrioritizeChunkUpdates;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.commands.arguments.blocks.BlockStateParser;
+import net.minecraft.commands.arguments.item.ItemInput;
+import net.minecraft.commands.arguments.item.ItemParser;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+
+/**
+ * Filma uma cena quadro a quadro dentro do jogo. Tudo o que se mexe vem pronto em cena.json (feito por
+ * ferramentas/animar.py); aqui só se monta o cenário, se aplica a pose de cada quadro e se salva a imagem.
+ */
+public class Gravador implements ClientModInitializer {
+    private static final int QPS = 30, ESPERA = 160;
+    private static final Path PASTA = Path.of(System.getProperty("pov.cena", "."));
+    private static final Set<Integer> SO_ESTES = Arrays.stream(System.getProperty("pov.quadros", "").split(","))
+            .filter(s -> !s.isBlank()).map(s -> Integer.valueOf(s.trim())).collect(Collectors.toSet());
+
+    public record Pose(float[] cabeca, float[] direito, float[] esquerdo, float[] pernas) { }
+
+    private static class Cena {
+        List<String> preparo;
+        Map<String, Ator> atores;
+        List<Quadro> quadros;
+    }
+
+    private static class Ator {
+        String tipo;
+        Map<String, String> itens;
+    }
+
+    private static class Quadro {
+        double[] cam;
+        Map<String, Marca> atores;
+        List<String> eventos;
+    }
+
+    private static class Marca {
+        double[] p;
+        float giro;
+        float[] cabeca, direito, esquerdo, pernas;
+    }
+
+    private static Cena cena;
+    private static final Map<String, LivingEntity> elenco = new HashMap<>();
+    private static final Map<Integer, Pose> poses = new HashMap<>();
+    private static boolean criando;
+    private static int espera = -1;
+    /** -1 enquanto o cenário carrega; depois, o quadro que está sendo desenhado. */
+    private static int quadro = -1;
+    private static long inicio, ultimoReal;
+    private static final ExecutorService gravadores = Executors.newFixedThreadPool(3);
+    private static final Semaphore vagas = new Semaphore(8);
+
+    @Override
+    public void onInitializeClient() {
+        try (Reader r = Files.newBufferedReader(PASTA.resolve("cena.json"))) {
+            cena = new Gson().fromJson(r, Cena.class);
+            Files.createDirectories(PASTA.resolve("quadros"));
+        } catch (IOException e) {
+            throw new IllegalStateException("Passe a pasta da cena em -Pcena", e);
+        }
+        ClientTickEvents.END_CLIENT_TICK.register(Gravador::preparar);
+    }
+
+    private static void preparar(Minecraft mc) {
+        if (!criando && mc.screen instanceof TitleScreen && mc.getOverlay() == null) {
+            criando = true;
+            GameRules regras = new GameRules();
+            for (var r : List.of(GameRules.RULE_DAYLIGHT, GameRules.RULE_DOMOBSPAWNING, GameRules.RULE_WEATHER_CYCLE,
+                    GameRules.RULE_SENDCOMMANDFEEDBACK, GameRules.RULE_ANNOUNCE_ADVANCEMENTS)) regras.getRule(r).set(false, null);
+            regras.getRule(GameRules.RULE_RANDOMTICKING).set(0, null);
+            mc.createWorldOpenFlows().createFreshLevel("pov-" + System.currentTimeMillis(),
+                    new LevelSettings("pov", GameType.SURVIVAL, false, Difficulty.PEACEFUL, true, regras, WorldDataConfiguration.DEFAULT),
+                    new WorldOptions(1, false, false),
+                    r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
+        }
+        if (quadro >= 0 || mc.player == null || mc.level == null || mc.screen != null) return;
+        if (++espera == 5) {
+            var s = mc.getSingleplayerServer();
+            s.execute(() -> cena.preparo.forEach(c -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), c)));
+        }
+        if (espera < 5) return;
+        aplicarCamera(mc, cena.quadros.getFirst());
+        if (espera == ESPERA) {
+            mc.gameRenderer.setRenderBlockOutline(false);
+            mc.options.prioritizeChunkUpdates().set(PrioritizeChunkUpdates.NEARBY);
+            cena.atores.forEach((nome, a) -> elenco.put(nome, criar(mc, nome, a)));
+            inicio = ultimoReal;
+            quadro = 0;
+            System.out.println("[pov] gravando " + cena.quadros.size() + " quadros em " + mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight());
+        }
+    }
+
+    private static LivingEntity criar(Minecraft mc, String nome, Ator a) {
+        LivingEntity e = (LivingEntity) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(a.tipo)).create(mc.level);
+        e.setId(-1000 - elenco.size());
+        a.itens.forEach((lugar, item) -> {
+            try {
+                var r = new ItemParser(mc.level.registryAccess()).parse(new StringReader(item));
+                e.setItemSlot(EquipmentSlot.byName(lugar), new ItemInput(r.item(), r.components()).createItemStack(1, false));
+            } catch (Exception x) {
+                throw new IllegalStateException(item, x);
+            }
+        });
+        double[] p = cena.quadros.getFirst().atores.get(nome).p;
+        e.setPos(p[0], p[1], p[2]);
+        mc.level.addEntity(e);
+        return e;
+    }
+
+    /** Chamado uma vez por volta do jogo, antes dos ticks. */
+    public static long relogio(long real) {
+        ultimoReal = real;
+        Minecraft mc = Minecraft.getInstance();
+        if (quadro < 0) return real;
+        if (quadro >= cena.quadros.size()) {
+            if (!gravadores.isShutdown()) {
+                gravadores.shutdown();
+                try {
+                    gravadores.awaitTermination(2, TimeUnit.MINUTES);
+                } catch (InterruptedException ignored) { }
+                System.out.println("[pov] pronto");
+                mc.stop();
+            }
+            return inicio + quadro * 1000L / QPS;
+        }
+        posar();
+        List<String> eventos = cena.quadros.get(quadro).eventos;
+        if (eventos != null) eventos.forEach(e -> evento(mc, e));
+        mc.noRender = !SO_ESTES.isEmpty() && !SO_ESTES.contains(quadro);
+        long agora = inicio + quadro * 1000L / QPS;
+        if (mc.noRender) quadro++;
+        return agora;
+    }
+
+    private static void evento(Minecraft mc, String e) {
+        String[] p = e.split(" ");
+        try {
+            switch (p[0]) {
+                case "bloco" -> mc.level.setBlock(new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3])),
+                        BlockStateParser.parseForBlock(mc.level.holderLookup(Registries.BLOCK), p[4], false).blockState(), 2 | 16);
+                case "particula" -> mc.level.addParticle((ParticleOptions) BuiltInRegistries.PARTICLE_TYPE.get(ResourceLocation.parse(p[1])), true,
+                        Double.parseDouble(p[2]), Double.parseDouble(p[3]), Double.parseDouble(p[4]),
+                        Double.parseDouble(p[5]), Double.parseDouble(p[6]), Double.parseDouble(p[7]));
+                case "balancar" -> mc.player.swing(InteractionHand.MAIN_HAND);
+                default -> throw new IllegalArgumentException(e);
+            }
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException x) {
+            throw new IllegalArgumentException(e, x);
+        }
+    }
+
+    private static void aplicarCamera(Minecraft mc, Quadro q) {
+        var j = mc.player;
+        double[] c = q.cam;
+        j.setPos(c[0], c[1], c[2]);
+        j.setDeltaMovement(0, 0, 0);
+        j.xo = j.xOld = c[0]; j.yo = j.yOld = c[1]; j.zo = j.zOld = c[2];
+        j.setYRot((float) c[3]); j.yRotO = (float) c[3];
+        j.setXRot((float) c[4]); j.xRotO = (float) c[4];
+        j.yHeadRot = j.yHeadRotO = j.yBodyRot = j.yBodyRotO = (float) c[3];
+    }
+
+    /** Põe câmera e atores no lugar exato do quadro (de novo antes do desenho, porque o tick mexe neles). */
+    public static void posar() {
+        if (quadro < 0 || quadro >= cena.quadros.size()) return;
+        Minecraft mc = Minecraft.getInstance();
+        Quadro q = cena.quadros.get(quadro);
+        aplicarCamera(mc, q);
+        mc.getToasts().clear();
+        q.atores.forEach((nome, m) -> {
+            LivingEntity e = elenco.get(nome);
+            e.setPos(m.p[0], m.p[1], m.p[2]);
+            e.setDeltaMovement(0, 0, 0);
+            e.xo = e.xOld = m.p[0]; e.yo = e.yOld = m.p[1]; e.zo = e.zOld = m.p[2];
+            e.setYRot(m.giro); e.yRotO = m.giro;
+            e.yBodyRot = e.yBodyRotO = e.yHeadRot = e.yHeadRotO = m.giro;
+            e.setXRot(0); e.xRotO = 0;
+            poses.put(e.getId(), new Pose(m.cabeca, m.direito, m.esquerdo, m.pernas));
+        });
+    }
+
+    public static Pose pose(Entity e) {
+        return poses.get(e.getId());
+    }
+
+    public static void salvar() {
+        if (quadro < 0 || quadro >= cena.quadros.size()) return;
+        int n = quadro++;
+        var img = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget());
+        vagas.acquireUninterruptibly();
+        gravadores.execute(() -> {
+            try (img) {
+                img.writeToFile(PASTA.resolve("quadros").resolve(String.format("%05d.png", n)));
+            } catch (IOException x) {
+                throw new IllegalStateException(x);
+            } finally {
+                vagas.release();
+            }
+        });
+        if (n % 30 == 0) System.out.println("[pov] quadro " + n);
+    }
+}
