@@ -6,11 +6,13 @@
 - **Juca:** seu melhor amigo. Atrapalhado, aparece na pior hora.
 - **O Cléber:** o peixe do Juca.
 
-**O fio que liga tudo:** na "Guarda do portão" ela disse que você ainda deve DEZ. A semana inteira ela cobra essa dívida, porque é a desculpa dela para te ver.
+**Quem aparece:** só a Mel no 1, 2 e 4. Só o Juca no 3, 7 e 9. Os dois no 5, 6, 8 e 10. Antes do 5 eles nunca aparecem juntos, para a descoberta ter graça.
+
+**O fio que liga tudo:** na "Guarda do portão" ela disse que você ainda deve DEZ. Durante a semana ela cobra essa dívida, porque é a desculpa dela para te ver.
 
 ---
 
-## 1. Ela me cobra TODO dia (uns 60 s)
+## 1. Ela me cobra TODO dia (só a Mel, uns 60 s)
 **Abertura:** 6 da manhã. Você abre os olhos e a Mel está em pé do lado da sua cama.
 
 - **Mel:** Bom dia. Cadê os meus DEZ?
@@ -32,7 +34,7 @@
 
 ---
 
-## 2. Sobrou bolo (uns 60 s)
+## 2. Sobrou bolo (só a Mel, uns 60 s)
 **Abertura:** ela te entrega um bolo pela janela e nem olha para você.
 
 - **Mel:** Toma. SOBROU.
@@ -57,32 +59,34 @@
 
 ---
 
-## 3. ANIME: o último biscoito (uns 75 s)
-**Abertura:** um biscoito na mesa. Sua mão e a da Mel param em cima dele ao mesmo tempo. O vento sopra. A tela fica com faixas de anime.
+## 3. ANIME: o último biscoito (só o Juca, uns 70 s)
+**Abertura:** um biscoito na mesa. Sua mão e a do Juca param em cima dele ao mesmo tempo. O vento sopra. A tela fica com faixas de anime.
 
-- **Mel:** Solta. Esse biscoito.
+- **Juca:** Solta. Esse biscoito.
 - **Você:** Só se me vencer.
 
-*Aura azul em você, aura rosa nela. O chão racha.*
-- **Juca:** *(narrador, de óculos)* Impossível! O poder dela é de mais de OITO BISCOITOS!
+*Aura azul em você, aura laranja nele. O chão racha, pedrinhas sobem.*
+- **Juca:** Você não sabe o quanto eu TREINEI pra isso.
+- **Você:** Juca, a gente comprou o pacote HOJE.
 
-*Os dois gritam carregando energia. Juca explica o golpe por dez segundos, com gráfico.*
-- **Você:** Juca, dá pra ir mais RÁPIDO?
-- **Juca:** Não posso, é o meu flashback.
+*Entra o flashback dele: desenho antigo, música triste, o Juca pequeno olhando um pote vazio.*
+- **Juca:** *(narrando)* Eu tinha seis anos. E não tinha... biscoito.
+- **Você:** *(entra no flashback)* Juca, vai demorar MUITO?
+- **Juca:** Sai do meu FLASHBACK!
 
-*Os dois correm em câmera lenta. Clarão. Um de costas para o outro.*
-- **Mel:** Você... me deixou ganhar.
-- **Você:** Eu não ia comer sem você.
-- **Mel:** *(cora tanto que a aura dela explode)*
+*Os dois correm em câmera lenta. Clarão. Um de costas para o outro. Silêncio.*
+- **Juca:** ...Você ficou forte.
+- **Você:** ...Você também.
 
-*Os dois olham para a mesa. A galinha está comendo o biscoito.*
-- **Galinha:** *(aura dourada)* Có.
+*Os dois viram para a mesa. A galinha está comendo o biscoito, com aura dourada.*
+- **Galinha:** Có.
+- **Juca:** *(de joelhos)* Ela sempre foi... a CHEFE FINAL.
 
-**Pergunta final (Juca):** Quem ganha essa luta: ele, ela ou a galinha? Segue e comenta!
+**Pergunta final (Juca):** Quem vence essa luta: eu, ele ou a galinha? Segue e comenta!
 
 ---
 
-## 4. Eu NÃO tô com ciúme (uns 60 s)
+## 4. Eu NÃO tô com ciúme (só a Mel, uns 60 s)
 **Abertura:** uma aldeã te dá uma flor. Do fundo, bem longe, dois olhinhos acendem na moita.
 
 - **Você:** Olha, Mel, ganhei uma flor!
@@ -102,7 +106,7 @@
 
 ---
 
-## 5. A DESCOBERTA: ela é irmã do Juca (uns 75 s)
+## 5. A DESCOBERTA: ela é irmã do Juca (os dois, uns 75 s)
 **Abertura:** você bate na porta da casa do Juca. Quem abre é a Mel, de pijama.
 
 - **Você:** Mel?! O que você tá fazendo na casa do JUCA?
@@ -130,7 +134,7 @@
 
 ---
 
-## 6. As regras do Juca (uns 65 s)
+## 6. As regras do Juca (os dois, uns 65 s)
 **Abertura:** o Juca desenrola uma lista que atravessa a casa, a rua e o rio.
 
 - **Juca:** Regras pra andar com a minha irmã. Regra um: cinco blocos de distância.
@@ -151,35 +155,40 @@
 
 ---
 
-## 7. TERROR: tem alguém na casa (uns 80 s)
+## 7. TERROR: tem alguém na casa (só o Juca, uns 80 s)
 **Abertura:** escuro total. Só a sua tocha. Respiração.
 
 - **Você:** *(sussurrando)* A gente só entra, pega o baú e sai.
-- **Mel:** Eu não tô com medo. *(agarrada na sua manga)*
+- **Juca:** *(sussurrando)* Eu não tô com medo. *(está agarrado nas suas costas)*
 
-*A tocha pisca. Uma porta bate. No quadro da parede, três pessoas. Você olha de novo: quatro.*
-- **Mel:** Aquilo... tava ali antes?
+*A tocha pisca. Uma porta bate. No quadro da parede há três pessoas. Você olha de novo: quatro.*
+- **Juca:** Aquele ali... tava ANTES?
+- **Você:** Para de respirar no meu ouvido.
+- **Juca:** Eu tô aqui na FRENTE.
 
-*Passos em cima. No fim do corredor, um vulto branco, parado, pingando.*
-- **Vulto:** Cadêêê... ele...
-- **Você e Mel:** AAAAAH!
+*Silêncio. A respiração continua atrás de você. Você vira devagar. Nada.*
+- **Juca:** Achei o baú! Pega uma ponta que eu pego a outra.
 
-*A tocha acende: é o Juca, de toalha na cabeça, com um balde.*
-- **Juca:** Cadê o CLÉBER? Vocês viram?
-- **Você:** Juca, você quase me MATOU!
-- **Mel:** *(percebe que está te abraçando, pula para trás, corada)* Eu tava... te segurando pra VOCÊ não cair.
+*Você carrega o baú pelo corredor escuro. Ele do outro lado, só o vulto.*
+- **Você:** Juca, tá pesado, anda mais rápido.
+- **Juca:** *(voz vindo lá de FORA da casa)* Ô! Por que você tá demorando? Eu já saí faz TEMPO!
 
-*Os três saem rindo. Você olha para trás.*
-- **Você:** Juca... você entrou por onde?
-- **Juca:** Eu? Eu acabei de chegar. Por quê?
+*Você para. Levanta a tocha bem devagar para ver quem está segurando a outra ponta.*
+*Dois olhos brancos abrem. A tocha apaga.*
+- **Você:** AAAAAH!
 
-*Na janela do segundo andar, um vulto acena. Corta para o preto.*
+*Corta: os dois correndo na estrada.*
+- **Juca:** E o BAÚ?
+- **Você:** ELE FICOU COM O BAÚ!
+- **Juca:** ...O meu LANCHE tava lá!
 
-**Pergunta final (Mel, no escuro):** Você voltava pra pegar o baú? Segue e comenta...
+*Última imagem: na janela da casa, o vulto acena, comendo o lanche.*
+
+**Pergunta final (Juca, ofegante):** Você voltava pra pegar o meu lanche? Segue e comenta!
 
 ---
 
-## 8. ANIME: a cena do terraço (uns 70 s)
+## 8. ANIME: a cena do terraço (os dois, uns 70 s)
 **Abertura:** pôr do sol, pétala de cerejeira, vento no cabelo dela. Tudo em câmera lenta.
 
 - **Mel (pensando):** É agora. Eu vou falar.
@@ -203,31 +212,33 @@
 
 ---
 
-## 9. Só tinha um guarda-chuva (uns 60 s)
-**Abertura:** chuva forte. A Mel está debaixo de uma folhinha, fingindo que está tudo bem.
+## 9. O Cléber SUMIU (só o Juca, uns 65 s)
+**Abertura:** o Juca de sobretudo e lupa, no escuro, com música de detetive. Você amarrado numa cadeira, com uma luz na cara.
 
-- **Você:** Quer dividir o guarda-chuva?
-- **Mel:** Não precisa. Eu GOSTO de chuva. *(espirra)*
+- **Juca:** Onde você estava... às três da TARDE?
+- **Você:** Juca, eu tava com VOCÊ.
+- **Juca:** *(anota)* Interessante. Ele tem um CÚMPLICE.
 
-*Vocês dividem. Ficam pertinho. Silêncio bonito, só a chuva.*
-- **Mel:** Só pra você não ficar resfriado, tá?
-- **Você:** Tá.
-- **Mel:** *(baixinho, corada)* ...Dá pra ir pelo caminho mais longo?
+*Você ajuda na investigação. Cartazes de "PROCURA-SE" com a foto do peixe cobrem a cidade inteira.*
+- **Você:** Como ele estava na última vez?
+- **Juca:** Molhado.
 
-*A cabeça do Juca aparece no meio dos dois.*
-- **Juca:** Cabe mais um?
-- **Mel:** NÃO!
-- **Juca:** E dois? *(ergue o balde)* O Cléber não pode se molhar.
-- **Você:** Ele é um PEIXE.
+*Interrogam a vaca. Interrogam a galinha, que está comendo uma prova. O Juca lê uma pegada no chão.*
+- **Juca:** Foi alguém... com PÉ.
+- **Você:** Juca... o que é isso na sua mão?
+- **Juca:** O balde do Cléber. Tô levando de lembrança.
+- **Você:** Olha DENTRO do balde.
 
-*Ela empurra os dois para fora, pega na sua manga e vai andando.*
-- **Mel:** Vem. Pelo caminho longo.
+*Ele olha. O Cléber olha para ele. Violino.*
+- **Juca:** *(chorando)* CLÉBER! Você se achou SOZINHO!
+- **Você:** ...Me desamarra, vai.
+- **Juca:** Ainda não. O biscoito do outro dia também sumiu.
 
-**Pergunta final (Mel):** Você ia pelo caminho curto ou pelo mais longo? Segue e comenta!
+**Pergunta final (Juca):** Quem é o verdadeiro culpado? Segue e comenta!
 
 ---
 
-## 10. O dia que eu paguei (uns 80 s)
+## 10. O dia que eu paguei (os dois, uns 80 s)
 **Abertura:** você coloca dez diamantes na mão dela, um por um.
 
 - **Você:** Oito... nove... DEZ. Tá pago.
