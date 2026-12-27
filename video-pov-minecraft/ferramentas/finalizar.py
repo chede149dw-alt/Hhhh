@@ -5,7 +5,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 pasta, saida, *linhas = sys.argv[1:]; pasta = Path(pasta)
 fonte = Path(__file__).resolve().parents[2] / 'video-teste/public/fonts/inter-latin-800-normal.woff2'
-t = Image.new('RGBA', (1080, 1920)); d = ImageDraw.Draw(t); f = ImageFont.truetype(str(fonte), 82)
+t = Image.new('RGBA', (1080, 1920)); d = ImageDraw.Draw(t); n = 82
+while max(d.textlength(l, font=ImageFont.truetype(str(fonte), n)) for l in linhas) > 900: n -= 2     # nunca corta nas bordas
+f = ImageFont.truetype(str(fonte), n)
 for i, l in enumerate(linhas):
     d.text((540, 250 + i * 100), l, font=f, fill='white', anchor='mm', stroke_width=9, stroke_fill='black')
 t.save(pasta / 'titulo.png')
