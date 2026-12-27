@@ -9,7 +9,7 @@ POSES = dict(
     arma_h=((-86, 74, 0), (-60, 50, 0), (30, -34), 4, 34), golpe_h=((-88, -62, 0), (18, 0, -30), (-36, 36), 13, -38), arma_v=((-178, 0, 8), (-168, 0, -8), (22, -26), -13, 0), golpe_v=((-34, -10, 0), (-32, 12, 0), (-40, 40), 25, 0),
     bloqueia=((-104, -58, 0), (-92, 44, 0), (34, -26), -7, 0), trava=((-96, -30, 0), (-84, 30, 0), (44, -40), 17, 0), estoca=((-90, -4, 0), (34, 0, -24), (-46, 44), 18, 0), recolhe=((-38, 40, 14), (-66, 20, 0), (28, -30), -5, 24),
     abaixa=((-30, 0, 34), (-30, 0, -34), (-64, 50), 34, 0), apanha=((-44, 0, 60), (-44, 0, -60), (-34, -8), -32, 0), derrapa=((-20, 0, 58), (-64, 0, -20), (-46, 34), 22, 0), salto=((-172, 0, 10), (-160, 0, -10), (34, 58), -20, 0), desce=((-120, 0, 0), (-116, 0, 0), (-16, 56), 26, 0),
-    crava=((-40, 0, 0), (-38, 0, 0), (-70, 52), 40, 0), mortal=((-40, 0, 30), (-40, 0, -30), (-70, -70), 0, 0), pouso=((24, 0, 40), (-58, 0, -12), (-62, 46), 26, 0), saque=((-30, -52, 0), (-34, 26, 0), (36, -40), 20, 20), voa=((66, 0, 14), (66, 0, -14), (18, 40), 48, 0), passou=((-94, 64, 0), (26, 0, -26), (-50, 46), 20, 26))
+    crava=((-40, 0, 0), (-38, 0, 0), (-70, 52), 40, 0), mortal=((-40, 0, 30), (-40, 0, -30), (-70, -70), 0, 0), pouso=((24, 0, 40), (-58, 0, -12), (-62, 46), 26, 0), saque=((44, 0, 24), (-38, 16, -8), (36, -40), 22, 12), voa=((66, 0, 14), (66, 0, -14), (18, 40), 48, 0), passou=((-94, 64, 0), (26, 0, -26), (-50, 46), 20, 26))
 JEITO = dict(s=lambda u: u * u * (3 - 2 * u), r=lambda u: 1 - (1 - u) ** 3, l=lambda u: u, c=lambda u: u * u)
 class Lutador:
     def __init__(s, chaves, corre=(), giros=(), corpo=.0): s.c = chaves; s.corre = corre; s.giros = giros; s.a, s.b = chaves[0][0], chaves[-1][0]
@@ -48,7 +48,7 @@ def rastros(ep, nome, forte, fraca, quem, golpes, relo=lambda t: t):
         for i in range(12):
             u0, u1 = cauda + (ponta - cauda) * i / 12, cauda + (ponta - cauda) * (i + 1) / 12
             for j, R in enumerate((1.62, 1.28)):
-                gr = (.75, .5)[j] * (i + 1) / 12
+                gr = (1.5, 1.0)[j] * (i + 1) / 12
                 if ponta <= cauda: pe[f'l{n}'] = NADA; n += 1; continue
                 A, B = ponto(u0, R), ponto(u1, R); pe[f'l{n}'] = risco([A[q] - O[q] for q in range(3)], [B[q] - O[q] for q in range(3)], gr); n += 1
         for q in v['pecas']: pe.setdefault(q['nome'], NADA)
@@ -77,7 +77,7 @@ def estilhacos(ep, nome, item, estouros, n=18, tam=.5, semente=5):
         return parado(e[1], 0, pe)
     ep.objeto(nome, bonecos.item_solto(ep.saida, nome, item), f)
 def faisca(ep, t, x, y, z, n=16, v=.55):
-    ep.ev(t, f'particula flash {x} {y} {z} 0 0 0', *[f'particula {q} {x:.2f} {y:.2f} {z:.2f} {ep.r.uniform(-v, v):.2f} {ep.r.uniform(-v * .5, v):.2f} {ep.r.uniform(-v, v):.2f}' for q in ('crit', 'electric_spark') for _ in range(n)])
+    ep.ev(t, *[f'particula {q} {x:.2f} {y:.2f} {z:.2f} {ep.r.uniform(-v, v):.2f} {ep.r.uniform(-v * .5, v):.2f} {ep.r.uniform(-v, v):.2f}' for q in ('crit', 'electric_spark') for _ in range(n)])
 def cratera(ep, t, cx, cz, R, livre=lambda x, z: True):
     r = random.Random(int(t * 10))
     for x in range(int(cx - R - 2), int(cx + R + 3)):
@@ -86,4 +86,4 @@ def cratera(ep, t, cx, cz, R, livre=lambda x, z: True):
             if d > R + 1.6 or not livre(x, z): continue
             if d < R * .62: ep.ev(t, f'bloco {x} -61 {z} air', f'bloco {x} -62 {z} ' + r.choice(['cobblestone', 'coarse_dirt', 'cobblestone', 'magma_block']))
             elif d < R: ep.ev(t, f'bloco {x} -61 {z} ' + r.choice(['cobblestone', 'coarse_dirt', 'andesite']))
-            elif r.random() < .5: ep.ev(t, f'bloco {x} -60 {z} ' + r.choice(['cobblestone_slab', 'andesite_slab', 'cobblestone_slab']))
+            elif r.random() < .3 and x + .5 > cx: ep.ev(t, f'bloco {x} -60 {z} ' + r.choice(['cobblestone_slab', 'andesite_slab', 'cobblestone_slab']))
