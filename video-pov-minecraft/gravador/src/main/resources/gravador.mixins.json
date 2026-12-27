@@ -1,1 +1,1 @@
-{ "required": true, "package": "br.com.povminecraft.mixin", "compatibilityLevel": "JAVA_21", "client": ["Relogio", "Desenho", "PoseZumbi", "MaoNaVertical"], "injectors": { "defaultRequire": 1 } }
+{ "required": true, "package": "br.com.povminecraft.mixin", "compatibilityLevel": "JAVA_21", "client": ["Relogio", "Desenho", "PoseZumbi", "MaoNaVertical", "EstadoDoRoteiro", "PainelDoGolpe", "BolaNaVertical"], "injectors": { "defaultRequire": 1 } }

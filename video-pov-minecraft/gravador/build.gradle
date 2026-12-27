@@ -26,6 +26,9 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // O mod do vídeo, já pronto: rode "gradle remapJar" em mod-grito-de-poder antes.
+    modImplementation files('../../mod-grito-de-poder/build/libs/grito-de-poder-0.1.0+1.21.1.jar')
+    runtimeOnly 'io.github.jaredmdobson:concentus:1.0.2'
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -1,5 +1,9 @@
 package br.com.povminecraft;
 
+import br.com.gritodepoder.poder.Fase;
+import br.com.gritodepoder.poder.Poder;
+import br.com.gritodepoder.rede.EfeitoS2C;
+import br.com.gritodepoder.rede.EstadoS2C;
 import com.google.gson.Gson;
 import com.mojang.brigadier.StringReader;
 import net.fabricmc.api.ClientModInitializer;
@@ -21,12 +25,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.Vec3;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -132,18 +138,40 @@ public class Gravador implements ClientModInitializer {
     private static LivingEntity criar(Minecraft mc, String nome, Ator a) {
         LivingEntity e = (LivingEntity) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(a.tipo)).create(mc.level);
         e.setId(-1000 - elenco.size());
-        a.itens.forEach((lugar, item) -> {
-            try {
-                var r = new ItemParser(mc.level.registryAccess()).parse(new StringReader(item));
-                e.setItemSlot(EquipmentSlot.byName(lugar), new ItemInput(r.item(), r.components()).createItemStack(1, false));
-            } catch (Exception x) {
-                throw new IllegalStateException(item, x);
-            }
-        });
+        a.itens.forEach((lugar, item) -> vestir(mc, e, lugar, item));
         double[] p = cena.quadros.getFirst().atores.get(nome).p;
         e.setPos(p[0], p[1], p[2]);
         mc.level.addEntity(e);
         return e;
+    }
+
+    private static void vestir(Minecraft mc, LivingEntity e, String lugar, String item) {
+        try {
+            var r = new ItemParser(mc.level.registryAccess()).parse(new StringReader(item));
+            e.setItemSlot(EquipmentSlot.byName(lugar), item.endsWith("air") ? ItemStack.EMPTY : new ItemInput(r.item(), r.components()).createItemStack(1, false));
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException x) {
+            throw new IllegalArgumentException(item, x);
+        }
+    }
+
+    /** Só o roteiro manda no golpe; o servidor corre em outro tempo e é ignorado (EstadoDoRoteiro). */
+    public static boolean estadoDoRoteiro;
+
+    /** golpe CARREGANDO|SOLTANDO|NADA carga alcance volume */
+    private static void golpe(Minecraft mc, String[] p) {
+        boolean nada = p[1].equals("NADA");
+        var estado = new EstadoS2C(mc.player.getId(), (byte) (nada ? -1 : Poder.KAMEHAMEHA.ordinal()), (byte) (nada ? 0 : Fase.valueOf(p[1]).ordinal()),
+                Float.parseFloat(p[2]), Float.parseFloat(p[3]), Float.parseFloat(p[4]), (byte) -1, 100);
+        estadoDoRoteiro = true;
+        try {
+            var m = br.com.gritodepoder.cliente.GritoDePoderCliente.class.getDeclaredMethod("receberEstado", Minecraft.class, EstadoS2C.class);
+            m.setAccessible(true);
+            m.invoke(null, mc, estado);
+        } catch (ReflectiveOperationException x) {
+            throw new IllegalStateException(x);
+        } finally {
+            estadoDoRoteiro = false;
+        }
     }
 
     /** Chamado uma vez por volta do jogo, antes dos ticks. */
@@ -180,6 +208,11 @@ public class Gravador implements ClientModInitializer {
                 case "particula" -> mc.level.addParticle((ParticleOptions) BuiltInRegistries.PARTICLE_TYPE.get(ResourceLocation.parse(p[1])), true,
                         Double.parseDouble(p[2]), Double.parseDouble(p[3]), Double.parseDouble(p[4]),
                         Double.parseDouble(p[5]), Double.parseDouble(p[6]), Double.parseDouble(p[7]));
+                case "item" -> vestir(mc, elenco.get(p[1]), p[2], p[3]);
+                case "bau" -> mc.level.getBlockEntity(new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]))).triggerEvent(1, Integer.parseInt(p[4]));
+                case "golpe" -> golpe(mc, p);
+                case "explosao" -> br.com.gritodepoder.cliente.render.Efeitos.receber(new EfeitoS2C(EfeitoS2C.EXPLOSAO,
+                        new Vec3(Double.parseDouble(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3])), Float.parseFloat(p[4]), Poder.KAMEHAMEHA.cor));
                 case "balancar" -> mc.player.swing(InteractionHand.MAIN_HAND);
                 default -> throw new IllegalArgumentException(e);
             }
