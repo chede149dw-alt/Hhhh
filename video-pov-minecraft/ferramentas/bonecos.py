@@ -307,3 +307,56 @@ def galinha_bola(p):
     for n, x in (('aD', -5.9), ('aE', 4.9)): t.peca(n, 'bola', '#dcd8cc', (0, -1, -2), (1, 3, 4), (x, 0, 0))
     for n, x in (('fD', -2.2), ('fE', .8)): t.peca(n, 'bola', '#e0a33a', (0, 4.6, -2), (1, 2, 2), (x, 0, 0))
     return t.salvar(p, 'bola')
+
+# ---------------------------------------------------------------- monstros do jogo: caixas e texturas originais (lidas do cliente instalado), com boca e sobrancelha que mexem
+def do_jogo(arq):
+    import zipfile
+    from pathlib import Path
+    with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as j, j.open(f'assets/minecraft/textures/entity/{arq}.png') as a: return Image.open(a).convert('RGBA').copy()
+def caixa(t, nome, pai, uv, de, tam, eixo=(0, 0, 0), giro=(0, 0, 0)): t.pecas.append(dict(nome=nome, pai=pai, uv=list(uv), eixo=list(eixo), de=list(de), tam=list(tam), infla=0, giro=list(giro)))
+def espelha(im, a, b, l, h, d):
+    """copia um membro (caixa l x h x d) de a para b, trocando a direita pela esquerda"""
+    f = lambda x, y, w, k: im.crop((x, y, x + w, y + k)).transpose(Image.FLIP_LEFT_RIGHT); (u, v), (m, n) = a, b
+    for de, para, w, y, k in ((d, d, l, 0, d), (d + l, d + l, l, 0, d), (0, d + l, d, d, h), (d + l, 0, d, d, h), (d, d, l, d, h), (2 * d + l, 2 * d + l, l, d, h)): im.paste(f(u + de, v + y, w, k), (m + para, n + y))
+
+def zumbi(p):
+    t = Tela(31); im = do_jogo('zombie/zombie'); espelha(im, (40, 16), (32, 48), 4, 12, 4); espelha(im, (0, 16), (16, 48), 4, 12, 4); t.im.paste(im, (0, 0))
+    for n, x in (('palpD', -3), ('palpE', 1)): t.peca(n, 'cabeca', '#5d8245', (0, 0, -.12), (2, 1, 1), (x, -4, -4), infla=.02)
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#2c4420', (0, -.5, -.4), (2, 1, 1), (x, -4.6, -4), infla=-.12)
+    t.peca('boca', 'cabeca', '#241010', (-1.5, 0, -.15), (3, 1, 1), (0, -2, -4), infla=-.02); t.peca('dentes', 'boca', '#d9d3a8', (-1, 0, -.22), (1, 1, 1), infla=-.25)
+    return t.salvar(p, 'zumbi')
+
+def esqueleto(p):
+    t = Tela(32); im = do_jogo('skeleton/skeleton'); t.im.paste(im, (0, 208)); t.im.paste(im.crop((0, 0, 64, 16)), (0, 0)); t.im.paste(im.crop((16, 16, 40, 32)), (16, 16))
+    for n, x in (('direito', 0), ('esquerdo', 0)): caixa(t, 'o' + n, n, (40, 224), (-1, -2, -1), (2, 12, 2))
+    for n in ('pdireita', 'pesquerda'): caixa(t, 'o' + n, n, (0, 224), (-1, 0, -1), (2, 12, 2))
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#6e6e6e', (0, -.5, -.4), (2, 1, 1), (x, -5.0, -4), infla=-.12)
+    t.peca('boca', 'cabeca', '#1c1c1e', (-2, 0, -.15), (4, 1, 1), (0, -2, -4), infla=-.02); t.peca('dentes', 'boca', '#d8d8d2', (-1.5, 0, -.22), (3, 1, 1), infla=-.27)
+    return t.salvar(p, 'esqueleto')
+
+def creeper(p):
+    t = Tela(33); im = do_jogo('creeper/creeper'); t.im.paste(im, (0, 208)); Y = 208
+    caixa(t, 'tronco', 'corpo', (16, Y + 16), (-4, 0, -2), (8, 12, 4), (0, 6, 0)); caixa(t, 'cara', 'corpo', (0, Y), (-4, -8, -4), (8, 8, 8), (0, 6, 0))
+    for n, x, z in (('pa', -2, 4), ('pb', 2, 4), ('pc', -2, -4), ('pd', 2, -4)): caixa(t, n, 'corpo', (0, Y + 16), (-2, 0, -2), (4, 6, 4), (x, 18, z))
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cara', '#1d4a16', (0, -.5, -.4), (2, 1, 1), (x, -6.6, -4), infla=-.12)
+    for n, x in (('palpD', -3), ('palpE', 1)): t.peca(n, 'cara', '#58b34a', (0, 0, -.12), (2, 2, 1), (x, -6, -4), infla=.02)
+    t.peca('boca', 'cara', '#050505', (-1, 0, -.2), (2, 2, 1), (0, -3.4, -4), infla=.03)
+    for n, x in (('aroD', -3.6), ('aroE', .4)):          # os óculos de professor
+        t.peca(n, 'cara', '#f3d27a', (0, 0, -.9), (3, 1, 1), (x + .1, -6.8, -4), infla=-.33); t.peca(n + 'b', n, '#f3d27a', (0, 3, -.9), (3, 1, 1), infla=-.33); t.peca(n + 'c', n, '#f3d27a', (-.6, .5, -.9), (1, 3, 1), infla=-.33); t.peca(n + 'd', n, '#f3d27a', (2.6, .5, -.9), (1, 3, 1), infla=-.33)
+    t.peca('ponte', 'aroD', '#f3d27a', (3, 1.3, -.9), (1, 1, 1), infla=-.36)
+    return t.salvar(p, 'creeper')
+
+def caneca(p):
+    t = Tela(34); t.peca('copo', 'corpo', '#f2efe8', (-2, -5, -2), (4, 5, 4), (0, 24, 0)); t.peca('cafe', 'copo', '#4a2a14', (-1.5, -5.2, -1.5), (3, 1, 3), infla=.1); t.peca('alca', 'copo', '#f2efe8', (-.5, -4, -3.4), (1, 3, 1)); t.peca('alcb', 'copo', '#f2efe8', (-.5, -4, -3), (1, 1, 1)); t.peca('alcc', 'copo', '#f2efe8', (-.5, -2, -3), (1, 1, 1)); t.peca('faixa', 'copo', '#c8412e', (-2, -3.4, -2), (4, 1, 4), infla=.06)
+    return t.salvar(p, 'caneca')
+
+def gotas(p):
+    t = Tela(35)
+    for i in range(14): t.peca(f'g{i}', 'corpo', '#5a3418', (-.5, -.5, -.5), (1, 1, 1))
+    t.peca('poca', 'corpo', '#4a2a14', (-4, -1, -4), (8, 1, 8)); return t.salvar(p, 'gotas')
+
+def pistola(p):
+    """arma de brinquedo em blocos"""
+    t = Tela(36); t.peca('base', 'corpo', '#3a3d44', (-1, -3, -8), (2, 3, 9), (0, 24, 0)); t.peca('trilho', 'base', '#565b66', (-1, -4, -8.5), (2, 1, 9), infla=.05); t.peca('cabo', 'base', '#6b4526', (-1, -.4, -.6), (2, 5, 2), giro=(14, 0, 0)); t.peca('gat', 'base', '#24262b', (-.5, 0, -2.6), (1, 1, 1)); t.peca('mira', 'base', '#24262b', (-.5, -5, -8), (1, 1, 1))
+    t.peca('fogo', 'base', '#fff2a0', (-2, -4, -13), (4, 4, 4), brilha=True); t.peca('fogob', 'base', '#ff8a1e', (-3.5, -5.5, -15), (7, 7, 7), so_luz=True)
+    return t.salvar(p, 'pistola')

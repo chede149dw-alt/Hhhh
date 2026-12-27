@@ -97,6 +97,9 @@ public class Gravador implements ClientModInitializer {
         Integer fov;
         /** Primeiro quadro depois de um corte: é desenhado várias vezes, para o shader não misturar com o plano anterior. */
         boolean corte;
+        /** Inventário e barra de itens por cima da imagem; sem isto, não aparecem. */
+        Janela.Inventario inv;
+        Janela.Barra barra;
     }
 
     public static class Marca {
@@ -141,6 +144,7 @@ public class Gravador implements ClientModInitializer {
             if (quadro >= 0) Letreiros.desenhar(c, cena.imagens);
         });
         HudRenderCallback.EVENT.register((g, t) -> {
+            if (quadro >= 0 && quadro < cena.quadros.size()) Janela.desenhar(g, cena.quadros.get(quadro).inv, cena.quadros.get(quadro).barra, elenco);
             if (quadro >= 0) Letreiros.textos(g, elenco, nomes, falas, alturas);
         });
     }

@@ -23,4 +23,6 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 - `ferramentas/lua.py <pasta>`: cena da Lua. Dona Lua, Seu Sol e Seu Zé estão em `bonecos.py`.
 - `ferramentas/diamante.py <pasta> [a|b]`: dois amigos e um diamante. `a`: a galinha leva sem ninguém ver; `b`: ela engole na cara dos dois e a mochila entrega o Juca. O diamante e a galinha são os originais do jogo (a textura da galinha é lida do cliente instalado, não fica no repositório).
 - `ferramentas/poderes.py <pasta>`: "Salvar ou consertar?". Meteoro, auras, raios, montanha flutuando, sol quadrado que vira redondo e galinha-bola. `bonecos.energia` faz tudo o que brilha; trilha e efeitos saem do mesmo arquivo.
+- `ferramentas/caverna.py <pasta>` (som em `caverna_som.py`): "Esse cara joga há 5 anos?". Zumbi, esqueleto e Creeper com o modelo e a textura do jogo, mais boca e sobrancelha. `Janela.java` desenha o inventário e a barra de itens a partir de `inv` e `barra` em cada quadro.
+- `ferramentas/estudio.py`: som, contas de movimento, rosto, mão e câmera para as próximas cenas.
 - `camadas.json`: `clarao` (tela branca) e `brilho` (halo nas partes claras) são aplicados por `finalizar.py`.
