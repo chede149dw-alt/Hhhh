@@ -7,5 +7,7 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 3. `ferramentas/finalizar.py <pasta> <saida.mp4> "linha 1" "linha 2"`: título fixo + som + mp4.
 
 - `gravador/`: mod só de filmagem. Troca o relógio do jogo pelo do vídeo (cada quadro = 1/30 s), então o desenho lento não trava o filme.
-- `cenas/teste-aluguel/vozes`: falas do ElevenLabs (zumbi: voz "Sergio Funny"; jogador: "Wesley Bessa"; modelo eleven_v4).
+- Antes da primeira gravação, rode `gradle remapJar` em `mod-grito-de-poder`: o Kamehameha da cena é o do mod.
+- `ferramentas/capa.py`: capa a partir de um quadro. Os vídeos prontos ficam em `entregas/`.
+- `cenas/aluguel/vozes`: falas do ElevenLabs (zumbi: voz "Sergio Funny"; jogador: "Wesley Bessa"; modelo eleven_v4).
 - Os sons do jogo vêm da instalação baixada pelo Gradle; não ficam no repositório.

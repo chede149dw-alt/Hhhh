@@ -11,5 +11,5 @@ for i, l in enumerate(linhas):
 t.save(pasta / 'titulo.png')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30', '-i', pasta / 'quadros/%05d.png', '-i', pasta / 'titulo.png', '-i', pasta / 'som.wav',
     '-filter_complex', '[0][1]overlay=format=auto,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[2]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,pan=stereo|c0=c0|c1=c0[a]',
-    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', saida], check=True)

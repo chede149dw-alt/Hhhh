@@ -244,7 +244,7 @@ for k in range(int(DUR * QPS)):
         carga = min(1, (t - 34.95) / 7.2)
         ev.append(f'golpe CARREGANDO {carga:.3f} 0 {min(1, .25 + .75 * nivel_j[k]):.3f}')
     elif HA <= t < FIM_FEIXE: ev.append(f'golpe SOLTANDO 1 {min(27, 3 + (t - HA) * 70):.2f} 1')
-    elif 51.8 <= t < 55.6: ev.append(f'golpe CARREGANDO {min(1, (t - 51.8) / 5):.3f} 0 {min(1, .25 + .75 * nivel_j[k]):.3f}')
+    elif 51.8 <= t < 55.6: ev.append(f'golpe CARREGANDO {min((t - 51.8) / 5, max(0, 55.6 - t) / 1.1):.3f} 0 {min(1, .25 + .75 * nivel_j[k]):.3f}')
     elif uma_vez('nada', FIM_FEIXE, t) or t >= 55.6 and uma_vez('nada2', 55.6, t): ev.append('golpe NADA 0 0 0')
     ev += estrago(t)
     r = lambda v: [round(float(a), 4) for a in v]
