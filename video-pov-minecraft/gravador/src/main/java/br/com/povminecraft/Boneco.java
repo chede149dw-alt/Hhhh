@@ -175,6 +175,14 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
             girar(leftArm, m.esquerdo);
             rightLeg.xRot = rad(m.pernas[0]);
             leftLeg.xRot = rad(m.pernas[1]);
+            float r = m.respira;
+            head.y = body.y = -0.55F * r;
+            rightArm.y = leftArm.y = 2 - 0.55F * r;
+            rightArm.x = -5 - 0.18F * r;
+            leftArm.x = 5 + 0.18F * r;
+            body.yScale = 1 + 0.55F * r / 12;
+            body.xScale = 1 + 0.035F * r;
+            body.zScale = 1 + 0.10F * r;
             hat.copyFrom(head);
             if (m.pecas != null) m.pecas.forEach((nome, v) -> {
                 ModelPart p = nomes.get(nome);

@@ -112,6 +112,8 @@ public class Gravador implements ClientModInitializer {
         float brilho;
         /** Peças extras: giro x y z, deslocamento x y z, escala x y z. */
         Map<String, float[]> pecas;
+        /** Ar no peito, de 0 a 1: estufa o tronco e levanta ombros e cabeça. */
+        float respira;
     }
 
     private static Cena cena;
@@ -164,7 +166,15 @@ public class Gravador implements ClientModInitializer {
         if (quadro >= 0 || mc.player == null || mc.level == null || mc.screen != null) return;
         if (++espera == 5) {
             var s = mc.getSingleplayerServer();
-            s.execute(() -> cena.preparo.forEach(c -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), c)));
+            s.execute(() -> cena.preparo.forEach(c -> {
+                if (c.startsWith("carregar ")) {        // carregar <raio em chunks>: sem isto, comando em lugar distante é ignorado
+                    int r = Integer.parseInt(c.substring(9));
+                    for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+                        s.overworld().setChunkForced(x, z, true);
+                        s.overworld().getChunk(x, z);
+                    }
+                } else s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), c);
+            }));
         }
         if (espera < 5) return;
         aplicarCamera(mc, cena.quadros.getFirst());
