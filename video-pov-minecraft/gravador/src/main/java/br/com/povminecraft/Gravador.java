@@ -63,6 +63,8 @@ public class Gravador implements ClientModInitializer {
     private static final int QPS = 30, ESPERA = 160, IMAGENS_ANTES = 24;
     /** Imagens desenhadas depois do cenário pronto: com shader elas são lentas, e o mundo só se atualiza entre uma e outra. */
     private static int imagensAntes;
+    private static final int POR_VISITA = 10;
+    private static List<Integer> visitas;
     private static final Path PASTA = Path.of(System.getProperty("pov.cena", "."));
     private static final Set<Integer> SO_ESTES = Arrays.stream(System.getProperty("pov.quadros", "").split(","))
             .filter(s -> !s.isBlank()).map(s -> Integer.valueOf(s.trim())).collect(Collectors.toSet());
@@ -177,12 +179,18 @@ public class Gravador implements ClientModInitializer {
             }));
         }
         if (espera < 5) return;
-        aplicarCamera(mc, cena.quadros.getFirst());
+        // antes de gravar, passa por onde cada corte cai: assim todos os lugares já estão montados na hora
+        if (visitas == null) {
+            visitas = new java.util.ArrayList<>();
+            for (int i = 0; i < cena.quadros.size(); i++) if (cena.quadros.get(i).corte) visitas.add(i);
+        }
+        int v = espera > ESPERA ? imagensAntes / POR_VISITA : visitas.size();
+        aplicarCamera(mc, cena.quadros.get(v < visitas.size() ? visitas.get(v) : 0));
         if (espera == ESPERA) {
             mc.levelRenderer.allChanged();      // refaz o mundo inteiro: com shader algum pedaço podia ficar velho
             imagensAntes = 0;
         }
-        if (espera >= ESPERA && imagensAntes >= IMAGENS_ANTES) {
+        if (espera >= ESPERA && imagensAntes >= IMAGENS_ANTES + visitas.size() * POR_VISITA) {
             mc.gameRenderer.setRenderBlockOutline(false);
             mc.options.prioritizeChunkUpdates().set(PrioritizeChunkUpdates.NEARBY);
             if (cena.skin != null) skin = Boneco.carregar(PASTA.resolve(cena.skin), "skin");

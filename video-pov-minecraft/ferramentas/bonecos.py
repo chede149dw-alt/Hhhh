@@ -454,3 +454,18 @@ def so_bracos(p, skin):
     t = Tela(47); im = Image.open(skin).convert('RGBA')
     for c in ((40, 16, 56, 32), (40, 32, 56, 48), (32, 48, 48, 64), (48, 48, 64, 64)): t.im.paste(im.crop(c), c[:2])
     return t.salvar(p, 'bracos')
+
+def juca_novo(p, skin):
+    """Juca com o rosto do estilo novo: olho que troca, sobrancelha, boca e corado"""
+    t = Tela(48); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#d2b6ae'
+    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 3, 1), (x, -4, -4), infla=.012); t.peca('lin' + n[-1], n, '#1c1a18', (0, 1.4, -.05), (2, 1, 1), infla=.0)
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#1c1a18', (0, -.5, -.55), (2, 1, 1), (x, -4.5, -4), infla=-.16)
+    t.peca('boca', 'cabeca', '#5a2226', (-.9, 0, -.06), (1.8, 1, 1), (0, -1, -4), infla=-.02)
+    v = t.salvar(p, 'juca'); v['fino'] = True; corado(p, 'corado_j.png', 1.0, 1); gota_desenhada(p, 'gota.png')
+    for n in ('corF', 'corA'): colar(v, n, 'corado_j.png', -3.4, -1.7, 6.8, 1.7, -4.1)
+    colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
+
+def bolsa(p):
+    """bolsa de couro com tampa que fecha"""
+    t = Tela(49); t.peca('saco', 'corpo', '#8a5a2c', (-5, -7, -3.5), (10, 7, 7), (0, 24, 0)); t.peca('boca', 'saco', '#3a2412', (-4.4, -7.3, -2.9), (9, 1, 6)); t.peca('tampa', 'saco', '#a06c38', (-5.2, -.6, -7.6), (10, 1, 8), (0, -7, 3.8), infla=.1); t.peca('fivela', 'tampa', '#e8c94a', (-1, -.8, -8), (2, 2, 1)); t.peca('alca', 'saco', '#6e4620', (-5.6, -10, -.5), (1, 6, 1)); t.peca('alcb', 'saco', '#6e4620', (4.6, -10, -.5), (1, 6, 1)); t.peca('alcc', 'saco', '#6e4620', (-5.6, -11, -.5), (11, 1, 1))
+    return t.salvar(p, 'bolsa')
