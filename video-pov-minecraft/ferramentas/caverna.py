@@ -227,6 +227,6 @@ for c in ('cv', 'cz', 'cs'): vis[c] = dict(bonecos.caneca(SAIDA))
 for q in ('voce', 'juca', 'zumbi', 'esqueleto', 'creeper'): vis[q]['luz'] = 11
 at = {n: dict(tipo='minecraft:zombie', visual=v) for n, v in vis.items()}; at['esqueleto']['itens'] = dict(mainhand='minecraft:bow'); at['esqueleto2']['itens'] = dict(mainhand='minecraft:bow')
 json.dump(dict(preparo=P, atores=at, quadros=quadros), open(SAIDA / 'cena.json', 'w'))
-(SAIDA / 'shader_opcoes.txt').write_text('XLIGHT_R=0.80\nXLIGHT_G=1.10\nXLIGHT_B=1.60\nTM_EXPOSURE=1.25\nCAVE_LIGHTING=200\n'); (SAIDA / 'camadas.json').write_text(json.dumps(dict(brilho=.3, clarao=[[TIRO, .02, .22, .55]])))
+(SAIDA / 'shader_opcoes.txt').write_text('XLIGHT_R=0.80\nXLIGHT_G=1.10\nXLIGHT_B=1.60\nTM_EXPOSURE=1.25\nCAVE_LIGHTING=200\n'); (SAIDA / 'camadas.json').write_text(json.dumps(dict(cor='eq=gamma=1.22:saturation=1.10,colorbalance=rs=-.03:rm=-.05:bs=.03:bm=.05', brilho=.3, clarao=[[TIRO, .02, .22, .55]])))
 exec(open(Path(__file__).parent / 'caverna_som.py').read()) if (Path(__file__).parent / 'caverna_som.py').exists() else None
 print(N, 'quadros', len(P), 'comandos')

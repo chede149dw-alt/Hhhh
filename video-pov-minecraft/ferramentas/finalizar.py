@@ -16,6 +16,8 @@ import json
 cam = json.loads((pasta / 'camadas.json').read_text()) if (pasta / 'camadas.json').exists() else {}
 extra, filtro, base = [], '', '0'
 if 'preto' in cam: filtro += f"[{base}]drawbox=c=black:t=fill:enable='between(t,{cam['preto'][0]},{cam['preto'][1]})'[p];"; base = 'p'
+# "cor": filtro do ffmpeg para clarear ou corrigir a cor da cena
+if 'cor' in cam: filtro += f"[{base}]{cam['cor']}[k];"; base = 'k'
 # "brilho": força = halo em volta do que é muito claro
 if 'brilho' in cam:
     filtro += (f"[{base}]format=gbrp,split[b1][b2];[b2]scale=270:480,lutrgb=r='clip((val-196)*4,0,255)':g='clip((val-196)*4,0,255)':b='clip((val-196)*4,0,255)',split[g1][g2];[g1]gblur=5[g1b];[g2]gblur=22[g2b];"
