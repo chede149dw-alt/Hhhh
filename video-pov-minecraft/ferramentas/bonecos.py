@@ -474,8 +474,8 @@ def bloco_do_jogo(n):
     import zipfile
     from pathlib import Path
     with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as j, j.open(f'assets/minecraft/textures/block/{n}.png') as a: return Image.open(a).convert('RGBA').copy()
-def bolo(p, skin, nome='bolo', so=None):
-    """bolo do jogo com cobertura escrita: liso na frente, a cara de quem filma num lado e "VOCÊ" atrás. Sem a peça "canto" aparece o miolo de pedra. so='canto' faz a fatia solta"""
+def bolo(p, skin, nome='bolo', so=None, escrito='CHEDE'):
+    """bolo do jogo com cobertura escrita: liso na frente, a cara de quem filma num lado e o nome dele (escrito) atrás. Sem a peça "canto" aparece o miolo de pedra. so='canto' faz a fatia solta"""
     from PIL import ImageFont
     from pathlib import Path
     t = Tela(50); lado, topo, pedra = bloco_do_jogo('cake_side').crop((1, 8, 15, 16)), bloco_do_jogo('cake_top').crop((1, 1, 15, 15)), bloco_do_jogo('cobblestone')
@@ -489,7 +489,7 @@ def bolo(p, skin, nome='bolo', so=None):
     caixote('fundo', (0, 194), (-7, -8, 0), (14, 8, 7), dict(frente=(14, 7)), (0, 0, 0), 'eixo'); caixote('frente', (0, 210), (-7, -8, -7), (7, 8, 7), dict(esq=(14, 7)), (0, 0, 0), 'eixo'); caixote('canto', (30, 210), (0, -8, -7), (7, 8, 7), dict(tras=(21, 7), dir=(0, 7)), (0, 0, 0), 'eixo')
     for n, g in (('l0', 0), ('l1', 90), ('l2', 180)): t.peca(n, 'corpo', '#f4efe6', (-.5, -4, -.5), (1, 1, 1), (0, 24, 0), giro=(0, g, 0), infla=-.3)
     v = t.salvar(p, nome); f = ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), 230)
-    im = Image.new('RGBA', (1024, 512)); d = ImageDraw.Draw(im); d.text((512, 262), 'VOCÊ', font=f, anchor='mm', fill='#ff4f86', stroke_width=26, stroke_fill='#ffffff'); im.save(p / 'bolo_nome.png')
+    im = Image.new('RGBA', (1024, 512)); d = ImageDraw.Draw(im); f = next(g for g in (ImageFont.truetype(f.path, k) for k in range(260, 90, -4)) if d.textlength(escrito, font=g) < 900); d.text((512, 262), escrito, font=f, anchor='mm', fill='#ff4f86', stroke_width=26, stroke_fill='#ffffff'); im.save(p / 'bolo_nome.png')
     im = Image.new('RGBA', (400, 400)); d = ImageDraw.Draw(im); d.rounded_rectangle((4, 4, 396, 396), 46, fill='#ff7aa5'); sk = Image.open(skin).convert('RGBA'); c = sk.crop((8, 8, 16, 16)); c.alpha_composite(sk.crop((40, 8, 48, 16))); im.paste(c.resize((336, 336), 0), (32, 32)); im.save(p / 'bolo_cara.png')
     im = Image.new('RGBA', (400, 400)); d = ImageDraw.Draw(im); C = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']
     for cor_, g in (('#ffffff', 12), ('#ff4f86', 0)):
