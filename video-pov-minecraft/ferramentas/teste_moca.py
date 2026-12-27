@@ -13,19 +13,18 @@ legenda.escrever(SAIDA, FALAS, dict(moca=('#7a3fb0', .83), eu=('#c22f2f', .72)))
 def boca(t): return max([abs(math.sin((t - a) * math.pi / (b - a) * 2)) for q, a, b, _ in FALAS if q == 'moca' and a <= t < b] or [0])
 PISCA = [1.62, 3.55, 5.1, 5.35, 7.05, 9.15]; FELIZ = [(3.05, 3.5)]                    # 3 quadros cada; olho fechado de satisfeita quando fala DEZ
 def moca(t):
-    b = boca(t); k = round(t * QPS); fech = any(round(p * QPS) <= k < round(p * QPS) + 3 for p in PISCA) or any(a <= t < c for a, c in FELIZ) or 11.3 < t < 11.9
+    b = boca(t); k = round(t * QPS); fech = any(round(p * QPS) <= k < round(p * QPS) + 3 for p in PISCA) or any(a <= t < c for a, c in FELIZ) or 10.9 < t < 12.4
     br = ch(t, (0, .7), (1.8, .4), (3, .2), (6.1, .2), (6.3, 1), (8.5, .9), (9.1, 0)); ver = ch(t, (0, 0), (9.0, 0), (9.6, .55), (10.6, 1)); es = ch(t, (4.4, 0), (4.6, .8), (5.6, .4), (6.1, 0), (8.9, 0), (9.05, 1), (10, .5), (10.5, 0))
-    on = lambda c: E(1) if c else NADA; pe = dict(fechD=on(fech), fechE=on(fech), corD=on(ver > .15), corE=on(ver > .15), forteD=on(ver > .7), forteE=on(ver > .7), gota=E(1, dy=((t - 9.6) * .5 % 1) * 3) if t > 9.8 else NADA, boca=E(.3 + 1.5 * b + .7 * es * (b < .1), sx=.8 + .3 * b), sobD=E(1, rz=24 * br - 14 * ver, dy=.35 * br - .7 * es), sobE=E(1, rz=-24 * br + 14 * ver, dy=.35 * br - .7 * es), )
-    for i in range(4): pe[f'ris{i}'] = on(ver > .85)
+    on = lambda c: E(1) if c else NADA; pe = dict(fechD=on(fech), fechE=on(fech), corF=E(1, sx=ver * fech), corA=E(1, sx=ver * (not fech)),  boca=E(.3 + 1.5 * b + .7 * es * (b < .1), sx=.8 + .3 * b), sobD=E(1, rz=24 * br - 14 * ver, dy=.35 * br - .7 * es), sobE=E(1, rz=-24 * br + 14 * ver, dy=.35 * br - .7 * es), )
     cab = [ch(t, (0, -6), (1.8, 2), (2.6, 8), (4.2, -4), (6.2, 8), (8.6, -2), (9.4, 10), (10.4, 16), (13, 14)) - 9 + b * 3 + ruido(t, 1) * 1.6, ch(t, (0, 0), (6.1, 0), (6.35, -34), (7.0, -30), (7.2, 0), (9.3, 0), (9.9, 34), (11.2, 30), (12.2, 12)) + ruido(t, 2) * 3, ch(t, (0, 0), (.6, 9), (1.6, -7), (2.4, 9), (3.1, 13), (4.3, 0), (4.6, -11), (6.1, 0), (7.3, 11), (8.5, 0), (9.2, -9), (10.6, 12), (13, 8)) + math.sin(t * 6.4) * b * 4]
-    d = [ch(t, (0, -30), (.45, -30), (.6, -96), (1.7, -90), (2.1, -38), (2.7, -38), (3.0, -120), (3.6, -110), (4.1, -44), (6.0, -44), (6.25, -84), (7.0, -80), (7.25, -92), (8.4, -84), (9.0, -20), (9.7, -128), (13, -124)) - b * 5, ch(t, (4.0, 0), (4.3, -28), (6, -28), (6.2, 0)), ch(t, (0, 6), (9.0, 6), (9.7, -26), (13, -26)) + (-22 * (6.2 < t < 7.05))]
+    d = [ch(t, (0, -30), (.45, -30), (.6, -96), (1.7, -90), (2.1, -38), (2.7, -38), (3.0, -120), (3.6, -110), (4.1, -44), (6.0, -44), (6.25, -84), (7.0, -80), (7.25, -92), (8.4, -84), (9.0, -20), (9.7, -46), (13, -42)) - b * 5, ch(t, (4.0, 0), (4.3, -28), (6, -28), (6.2, 0)), ch(t, (0, 6), (9.0, 6), (9.7, -26), (13, -26)) + (-22 * (6.2 < t < 7.05))]
     e = [ch(t, (0, -8), (1.8, -8), (2.2, -46), (3.8, -40), (4.1, -48), (6.0, -48), (6.4, -10), (13, -10)) - b * 4, ch(t, (4.0, 0), (4.3, 30), (6, 30), (6.2, 0)), -8 - ch(t, (6.2, 0), (6.6, 22), (8.6, 22), (9.2, 0))]
     x, z = ch(t, (0, 0), (9.2, 0), (9.8, .12)), ch(t, (0, 1.0), (.4, 1.0), (.75, .55), (6.9, .55), (7.3, .12), (8.6, .15), (9.3, .55)); return dict(p=[x, -60 + .05 * abs(math.sin(t * 9)) * suave(t, 8.95, 9.0) * (1 - suave(t, 9.3, 9.5)), z], giro=180 + ch(t, (9.1, 0), (9.8, -22), (11.4, -18)), cabeca=cab, direito=d, esquerdo=e, pernas=[0, 0], brilho=0, pecas=pe)
 def simb(t, a):
     def s(q, a_, b_, lado, alt=1.98): u = 1 - math.exp(-(t - a_) * 11) * math.cos((t - a_) * 16) if a_ <= t < b_ else 0; u *= 1 - suave(t, b_ - .12, b_); return [0, 14 * math.sin(t * 3), 10 * math.sin(t * 5), 16 * lado, 24 - 16 * (alt + .03 * math.sin(t * 4)), 2.5, max(.005, u * .8), max(.005, u * .8), max(.005, u * .8)]
-    return dict(p=a['p'], giro=180, cabeca=Z9, direito=Z9, esquerdo=Z9, pernas=[0, 0], brilho=1, pecas=dict(excl=s('e', 4.55, 5.8, .40), veia=s('v', 6.3, 8.4, .42), gota=s('g', 10.5, 12.8, -.42), cora=s('c', 9.05, 10.1, .42)))
+    return dict(p=a['p'], giro=180, cabeca=Z9, direito=Z9, esquerdo=Z9, pernas=[0, 0], brilho=1, pecas=dict(excl=s('e', 4.55, 5.8, .40), veia=s('v', 6.3, 8.4, .42), gota=NADA, cora=s('c', 9.05, 10.1, .42)))
 def camera(t):
-    v = ch(t, (4.2, 0), (4.5, 1), (5.5, 1), (5.9, 0)); c = [ruido(t, 11) * .03, -58.42 + ruido(t, 14) * .02 + .02 * math.sin(t * 6) * (t < 1), -2.0 + ch(t, (0, -1.5), (1.5, 0), (8.6, 0), (9.4, .3))]
+    v = ch(t, (4.2, 0), (4.5, 1), (5.5, 1), (5.9, 0)); c = [ruido(t, 11) * .03, -58.42 + ruido(t, 14) * .02 + .02 * math.sin(t * 6) * (t < 1), -2.0 + ch(t, (0, -1.5), (1.5, 0), (8.6, 0), (9.6, .3), (10.4, .3), (11.4, .72))]
     m = [.05 + 1.15 * v, -58.62 - .10 * v, .9 + 2.6 * v]; dx, dy, dz = (m[i] - c[i] for i in range(3))
     return [c[0], c[1] - 1.62, c[2], math.degrees(math.atan2(-dx, dz)) + ruido(t, 12) * .8, -math.degrees(math.atan2(dy, math.hypot(dx, dz))) + ruido(t, 13) * .6]
 # placa com letra em relevo
@@ -68,5 +67,5 @@ som.trilhas['x'] = np.zeros_like(som.seco); som.seco += passa(som.g.normal(0, 1,
 for i, t in enumerate(np.arange(.2, DUR - .3, .27)):
     q = [0, 4, 7, 4, 9, 7, 4, None, 0, 5, 9, 5, 12, 9, 5, None][i % 16]
     if q is not None: som.pizz(t, 262 * 2 ** (q / 12), .05)
-for t in (4.55, 6.3, 9.05, 10.5): som.do_jogo('random/pop', t, .12)
+for t in (4.55, 6.3, 9.05): som.do_jogo('random/pop', t, .12)
 som.fecha(SAIDA / 'som.wav'); print(N, 'quadros')

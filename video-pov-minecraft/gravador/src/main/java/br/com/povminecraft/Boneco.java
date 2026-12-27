@@ -48,6 +48,15 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
         /** Skin de braço fino (3 pixels), como a do modelo Alex. */
         boolean fino;
         List<Peca> pecas;
+        /** Desenhos em alta resolução colados numa parte do corpo (corado, gota). */
+        List<Adesivo> adesivos;
+    }
+
+    /** Folha plana na frente de uma parte; x, y, larg, alt em pixels do modelo, z = distância. No roteiro, a escala x da peça de mesmo nome é a opacidade. */
+    public static class Adesivo {
+        String nome, arquivo, pai;
+        float x, y, z, larg, alt;
+        transient ResourceLocation id;
     }
 
     /** Caixa presa a uma parte do corpo. uv aponta para uma cor chapada da textura. */
@@ -69,6 +78,10 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
         brilho = v.brilho == null ? null : carregar(pasta.resolve(v.brilho), nome + "_brilho");
         addLayer(new Luz(this));
         if (v.item != null) addLayer(new Itens(this));
+        if (v.adesivos != null) {
+            for (Adesivo a : v.adesivos) a.id = carregar(pasta.resolve(a.arquivo), nome + "_" + a.nome);
+            addLayer(new Colados(this));
+        }
     }
 
     public static ResourceLocation carregar(Path arq, String nome) {
@@ -209,6 +222,35 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
                 Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, p, r -> buf.getBuffer(atlas), z.level(), 0);
                 p.popPose();
             });
+        }
+    }
+
+    private static class Colados extends RenderLayer<Zombie, Modelo> {
+        private final Boneco b;
+
+        Colados(Boneco b) {
+            super(b);
+            this.b = b;
+        }
+
+        @Override
+        public void render(PoseStack p, MultiBufferSource buf, int luz, Zombie z, float a, float s, float pt, float i, float y, float x) {
+            var m = Gravador.marca(z);
+            if (m == null || m.pecas == null) return;
+            for (Adesivo d : b.v.adesivos) {
+                float[] v = m.pecas.get(d.nome);
+                if (v == null || v[6] < 0.01F) continue;
+                p.pushPose();
+                getParentModel().nomes.get(d.pai).translateAndRotate(p);
+                p.translate(v[3] / 16, v[4] / 16, v[5] / 16);
+                var vc = buf.getBuffer(RenderType.entityTranslucent(d.id));
+                var e = p.last();
+                int cor = Math.min(255, Math.round(255 * v[6])) << 24 | 0xFFFFFF;
+                float x0 = d.x / 16, x1 = (d.x + d.larg) / 16, y0 = d.y / 16, y1 = (d.y + d.alt) / 16, zz = d.z / 16;
+                float[][] q = {{x0, y1, 0, 1}, {x1, y1, 1, 1}, {x1, y0, 1, 0}, {x0, y0, 0, 0}};
+                for (float[] c : q) vc.addVertex(e, c[0], c[1], zz).setColor(cor).setUv(c[2], c[3]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(luz).setNormal(e, 0, 0, -1);
+                p.popPose();
+            }
         }
     }
 

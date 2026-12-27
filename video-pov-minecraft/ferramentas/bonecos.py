@@ -372,22 +372,52 @@ def simbolos(p):
     for i, (x, y, w, h) in enumerate(((-3, -2, 2, 2), (1, -2, 2, 2), (-3, -1, 6, 2), (-2, 1, 4, 1), (-1, 2, 2, 1))): t.peca(f'c{i}', 'cora', '#ff5b8f', (x, y, -1), (w, h, 2), brilha=True)
     return t.salvar(p, 'simbolos')
 
+def corado(p, nome, meio=.9, topo=0):
+    """rosa em degradê nas duas bochechas com risquinhos por cima; meio = altura do rosa mais forte (0 a 1)"""
+    from PIL import ImageFilter
+    W, H = 1536, 768; import math as _m
+    im = Image.new('RGBA', (W, H)); px = im.load()
+    for x in range(0, W, 3):
+        for y in range(0, H, 3):
+            u, v = x / W, y / H; a = 0
+            for cx in (.22, .78): d = _m.hypot((u - cx) / .27, (v - meio) / .62); a = max(a, (1 - min(1, d)) ** .8)
+            geral = .20 * min(1, v * 2); a = min(1, geral + .92 * a); c = (255, int(168 - 66 * a), int(172 - 44 * a), int(222 * a))
+            for i in range(3):
+                for j in range(3): px[x + i, y + j] = c
+    im = im.filter(ImageFilter.GaussianBlur(9)); r = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(r); rn = random.Random(3)
+    for cx in (.22, .78):
+        for fila, y in enumerate((.36, .60, .84)):
+            for k in range(6 - (fila == 0)):
+                x = (cx - .17 + k * .066 + fila * .018) * W; yy = (y + rn.uniform(-.03, .03)) * H; t = 62 + rn.uniform(-9, 9)
+                if topo and fila == 0: continue
+                d.line((x - t * .55, yy + t, x + t * .55, yy - t), fill=(206, 38, 78, 215), width=9)
+    r = r.filter(ImageFilter.GaussianBlur(2.2)); im.alpha_composite(r); im.resize((768, 384), Image.LANCZOS).save(p / nome)
+
+def gota_desenhada(p, nome):
+    """gota de vergonha em pixels, meio transparente, colada no cabelo"""
+    D = ['....#....', '....#....', '...###...', '...#o#...', '..##o##..', '..#ooo#..', '.##ooo##.', '.#ooooo#.', '#oowoooo#', '#owwoooo#', '#owooooo#', '.#ooooo#.', '..#####..']
+    im = Image.new('RGBA', (9, 13)); C = {'#': (126, 178, 222, 235), 'o': (178, 222, 244, 220), 'w': (240, 251, 255, 245)}
+    for y, l in enumerate(D):
+        for x, c in enumerate(l):
+            if c in C: im.putpixel((x, y), C[c])
+    im.resize((144, 208), 0).save(p / nome)
+def colar(v, nome, arq, x, y, larg, alt, z, pai='cabeca'): v.setdefault('adesivos', []).append(dict(nome=nome, arquivo=arq, pai=pai, x=x, y=y, larg=larg, alt=alt, z=z))
+
 def moca(p, skin):
-    """a skin mandada para a personagem do estilo novo: o rosto troca inteiro (aberto, fechado, corado), sem dobrar nada"""
-    t = Tela(43); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#b18c78'
-    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 3, 1), (x, -4, -4), infla=.012); t.peca('lin' + n[-1], n, '#281812', (0, 2, -.05), (2, 1, 1), infla=.014)
-    for n, x in (('corD', -3), ('corE', 1)): t.peca(n, 'cabeca', '#d98a80', (0, 0, -.03), (2, 1, 1), (x, -1, -4), infla=.012); t.peca('forte' + n[-1], 'cabeca', '#e2607a', (0, 0, -.06), (2, 1, 1), (x, -1, -4), infla=.016)
-    for i, x in enumerate((-3.0, -2.0, 1.0, 2.0)): t.peca(f'ris{i}', 'cabeca', '#b52a4c', (0, 0, -.12), (1, 1, 1), (x, -1, -4), giro=(0, 0, 20), infla=-.3)
+    """a skin mandada para a personagem do estilo novo: o rosto troca inteiro (aberto, fechado), sem dobrar nada; o corado é desenho em alta resolução"""
+    t = Tela(43); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#b9a494'
+    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 3, 1), (x, -4, -4), infla=.012); t.peca('lin' + n[-1], n, '#281812', (0, 1, -.05), (2, 1, 1), infla=.014); t.peca('pon' + n[-1], n, '#281812', (-.35 if x < 0 else 1.35, 1.6, -.05), (1, 1, 1), infla=-.16)
     for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#281812', (0, -.5, -.55), (2, 1, 1), (x, -4.7, -4), infla=-.2)
-    t.peca('boca', 'cabeca', '#6e2a30', (-.75, 0, -.06), (1.5, 1, 1), (0, -1, -4), infla=-.02); t.peca('gota', 'cabeca', '#79cfff', (-.5, 0, -.7), (1, 2, 1), (3.2, -7.4, -4), infla=.02); t.peca('gotab', 'gota', '#e6f7ff', (-.5, 0, -.9), (1, 1, 1), infla=-.25)
-    v = t.salvar(p, 'moca'); v['fino'] = True; return v
+    t.peca('boca', 'cabeca', '#6e2a30', (-.75, 0, -.06), (1.5, 1, 1), (0, -1, -4), infla=-.02)
+    v = t.salvar(p, 'moca'); v['fino'] = True; corado(p, 'corado.png'); corado(p, 'corado_a.png', 1.0, 1); gota_desenhada(p, 'gota.png')
+    colar(v, 'corF', 'corado.png', -3.4, -2.3, 6.8, 2.3, -4.1); colar(v, 'corA', 'corado_a.png', -3.4, -1.5, 6.8, 1.5, -4.1); colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
 
 def voce_novo(p, skin):
     """a skin nova de quem filma, com o rosto do estilo novo (cenas/voce/skin.png)"""
     t = Tela(44); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#d9d2dc'
     for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 2, 1), (x, -5, -4), infla=.012); t.peca('lin' + n[-1], n, '#241f2b', (0, 1, -.05), (2, 1, 1), infla=.014)
-    for n, x in (('corD', -2), ('corE', 1)): t.peca(n, 'cabeca', '#eba9b4', (0, 0, -.03), (1, 1, 1), (x, -3, -4), infla=.012); t.peca('forte' + n[-1], 'cabeca', '#e8718c', (0, 0, -.06), (1, 1, 1), (x, -3, -4), infla=.016)
-    for i, x in enumerate((-2.0, 1.0)): t.peca(f'ris{i}', 'cabeca', '#c23a5c', (0, 0, -.12), (1, 1, 1), (x, -3, -4), giro=(0, 0, 20), infla=-.3)
     for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#241f2b', (0, -.5, -.55), (2, 1, 1), (x, -5.6, -4), infla=-.2)
-    t.peca('boca', 'cabeca', '#3a1a24', (-1, 0, -.06), (2, 1, 1), (0, -2, -4), infla=-.02); t.peca('gota', 'cabeca', '#79cfff', (-.5, 0, -.7), (1, 2, 1), (3.2, -7.4, -4), infla=.02); t.peca('gotab', 'gota', '#e6f7ff', (-.5, 0, -.9), (1, 1, 1), infla=-.25)
-    return t.salvar(p, 'voce')
+    t.peca('boca', 'cabeca', '#3a1a24', (-1, 0, -.06), (2, 1, 1), (0, -2, -4), infla=-.02)
+    v = t.salvar(p, 'voce'); corado(p, 'corado_v.png'); gota_desenhada(p, 'gota.png')
+    for n in ('corF', 'corA'): colar(v, n, 'corado_v.png', -2.6, -3, 5.2, 2.2, -4.1)
+    colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
