@@ -28,6 +28,11 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     // O mod do vídeo, já pronto: rode "gradle remapJar" em mod-grito-de-poder antes.
     modImplementation files('../../mod-grito-de-poder/build/libs/grito-de-poder-0.1.0+1.21.1.jar')
+    // -Pshader: Iris, Sodium e o pacote de shaders, baixados do Modrinth por ferramentas/baixar_shaders.sh
+    if (findProperty('shader')) {
+        modRuntimeOnly files('baixados/iris.jar', 'baixados/sodium.jar')
+        runtimeOnly fileTree('baixados/libs') { include 'antlr*.jar', 'glsl*.jar', 'jcpp*.jar' }
+    }
     runtimeOnly 'io.github.jaredmdobson:concentus:1.0.2'
 }
 

@@ -8,6 +8,7 @@ import com.google.gson.Gson;
 import com.mojang.brigadier.StringReader;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.PrioritizeChunkUpdates;
@@ -56,7 +57,9 @@ import java.util.stream.Collectors;
  * ferramentas/animar.py); aqui só se monta o cenário, se aplica a pose de cada quadro e se salva a imagem.
  */
 public class Gravador implements ClientModInitializer {
-    private static final int QPS = 30, ESPERA = 160;
+    private static final int QPS = 30, ESPERA = 160, IMAGENS_ANTES = 24;
+    /** Imagens desenhadas depois do cenário pronto: com shader elas são lentas, e o mundo só se atualiza entre uma e outra. */
+    private static int imagensAntes;
     private static final Path PASTA = Path.of(System.getProperty("pov.cena", "."));
     private static final Set<Integer> SO_ESTES = Arrays.stream(System.getProperty("pov.quadros", "").split(","))
             .filter(s -> !s.isBlank()).map(s -> Integer.valueOf(s.trim())).collect(Collectors.toSet());
@@ -125,7 +128,10 @@ public class Gravador implements ClientModInitializer {
         }
         ClientTickEvents.END_CLIENT_TICK.register(Gravador::preparar);
         WorldRenderEvents.AFTER_ENTITIES.register(c -> {
-            if (quadro >= 0) Letreiros.desenhar(c, cena.imagens, elenco, nomes, falas, alturas);
+            if (quadro >= 0) Letreiros.desenhar(c, cena.imagens);
+        });
+        HudRenderCallback.EVENT.register((g, t) -> {
+            if (quadro >= 0) Letreiros.textos(g, elenco, nomes, falas, alturas);
         });
     }
 
@@ -149,6 +155,10 @@ public class Gravador implements ClientModInitializer {
         if (espera < 5) return;
         aplicarCamera(mc, cena.quadros.getFirst());
         if (espera == ESPERA) {
+            mc.levelRenderer.allChanged();      // refaz o mundo inteiro: com shader algum pedaço podia ficar velho
+            imagensAntes = 0;
+        }
+        if (espera >= ESPERA && imagensAntes >= IMAGENS_ANTES) {
             mc.gameRenderer.setRenderBlockOutline(false);
             mc.options.prioritizeChunkUpdates().set(PrioritizeChunkUpdates.NEARBY);
             if (cena.skin != null) skin = Boneco.carregar(PASTA.resolve(cena.skin), "skin");
@@ -304,6 +314,7 @@ public class Gravador implements ClientModInitializer {
     }
 
     public static void salvar() {
+        if (quadro < 0 && espera > 10) imagensAntes++;
         if (quadro < 0 || quadro >= cena.quadros.size()) return;
         int n = quadro++;
         var img = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget());

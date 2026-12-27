@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -12,6 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -34,7 +37,7 @@ final class Letreiros {
         for (int i = 0; i < l.size(); i++) l.get(i).id = Boneco.carregar(pasta.resolve(l.get(i).arquivo), "imagem" + i);
     }
 
-    static void desenhar(WorldRenderContext ctx, List<Imagem> imagens, Map<String, LivingEntity> elenco, Map<String, String> nomes, Map<String, String> falas, Map<String, Float> alturas) {
+    static void desenhar(WorldRenderContext ctx, List<Imagem> imagens) {
         Minecraft mc = Minecraft.getInstance();
         PoseStack ps = ctx.matrixStack();
         Vec3 cam = ctx.camera().getPosition();
@@ -52,35 +55,41 @@ final class Letreiros {
             for (float[] v : q) vc.addVertex(e, v[0], v[1], 0).setColor(-1).setUv(v[2], v[3]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(luz).setNormal(e, 0, g.brilha ? 1 : 0, g.brilha ? 0 : -1);
             ps.popPose();
         }
+        buf.endBatch();
+    }
+
+    /** Nomes e balões vão na tela, por cima do mundo pronto: assim nem o shader nem o céu mexem na cor das letras. */
+    static void textos(GuiGraphics g, Map<String, LivingEntity> elenco, Map<String, String> nomes, Map<String, String> falas, Map<String, Float> alturas) {
+        Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         elenco.forEach((quem, ent) -> {
             float alt = alturas.getOrDefault(quem, 1F);
             String nome = nomes.get(quem), fala = falas.get(quem);
             Vec3 p = ent.position();
-            if (nome != null) texto(ctx, buf, nome, p.add(0, (alt > 1.1 ? 2.72 : 2.42) * alt, 0), 0.022F, false);
+            if (p.y < -80) return;
+            if (nome != null) texto(g, nome, p.add(0, (alt > 1.1 ? 2.72 : 2.42) * alt, 0), 0.022F, false);
             if (fala != null) {
                 Vec3 peito = p.add(0, 1.12 * alt, 0), para = cam.subtract(peito).multiply(1, 0, 1).normalize();
-                texto(ctx, buf, fala, peito.add(para.scale(0.62 * alt)), 0.0125F, true);
+                texto(g, fala, peito.add(para.scale(0.62 * alt)), 0.0125F, true);
             }
         });
-        buf.endBatch();
     }
 
-    private static void texto(WorldRenderContext ctx, net.minecraft.client.renderer.MultiBufferSource.BufferSource buf, String s, Vec3 p, float t, boolean balao) {
+    private static void texto(GuiGraphics g, String s, Vec3 p, float t, boolean balao) {
         Minecraft mc = Minecraft.getInstance();
-        PoseStack ps = ctx.matrixStack();
-        Vec3 cam = ctx.camera().getPosition();
+        var camera = mc.gameRenderer.getMainCamera();
+        Vector3f v = p.subtract(camera.getPosition()).toVector3f().rotate(camera.rotation().conjugate(new Quaternionf()));
+        if (v.z > -0.2F) return;
+        float foco = (float) (g.guiHeight() / 2.0 / Math.tan(Math.toRadians(mc.options.fov().get()) / 2)) / -v.z;
+        PoseStack ps = g.pose();
         ps.pushPose();
-        ps.translate(p.x - cam.x, p.y - cam.y, p.z - cam.z);
-        ps.mulPose(ctx.camera().rotation());
-        ps.scale(t, -t, t);
+        ps.translate(g.guiWidth() / 2F + v.x * foco, g.guiHeight() / 2F - v.y * foco, 0);
+        ps.scale(t * foco, t * foco, 1);
         String[] linhas = s.split("\\|");
-        // Primeiro só os fundos, depois as letras: juntos, o fundo de uma letra escurece a vizinha.
-        for (int passo = 0; passo < 2; passo++) {
-            for (int i = 0; i < linhas.length; i++)
-                mc.font.drawInBatch(linhas[i], -mc.font.width(linhas[i]) / 2F, i * 10 - linhas.length * 5, 0xFFFFFFFF, false, ps.last().pose(), buf,
-                        Font.DisplayMode.SEE_THROUGH, passo == 1 ? 0 : balao ? 0xB0000000 : 0x40000000, 0xF000F0);
-            buf.endBatch();
+        for (int i = 0; i < linhas.length; i++) {
+            int l = mc.font.width(linhas[i]), y = i * 10 - linhas.length * 5;
+            g.fill(-l / 2 - 2, y - 1, l - l / 2 + 1, y + 9, balao ? 0xB0000000 : 0x40000000);
         }
+        for (int i = 0; i < linhas.length; i++) g.drawString(mc.font, linhas[i], -mc.font.width(linhas[i]) / 2, i * 10 - linhas.length * 5, 0xFFFFFFFF, false);
         ps.popPose();
     }
 }
