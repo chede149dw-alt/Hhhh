@@ -421,3 +421,36 @@ def voce_novo(p, skin):
     v = t.salvar(p, 'voce'); corado(p, 'corado_v.png'); gota_desenhada(p, 'gota.png')
     for n in ('corF', 'corA'): colar(v, n, 'corado_v.png', -2.6, -3, 5.2, 2.2, -4.1)
     colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
+
+def aldeao(p, nome, profissao):
+    """o aldeão do jogo (corpo, roupa da planície e profissão), com os braços cruzados de sempre"""
+    t = Tela(45); im = do_jogo('villager/villager'); im.alpha_composite(do_jogo('villager/type/plains')); im.alpha_composite(do_jogo(f'villager/profession/{profissao}')); t.im.paste(im, (0, 192)); Y = 192
+    caixa(t, 'cara', 'corpo', (0, Y), (-4, -10, -4), (8, 10, 8)); caixa(t, 'nariz', 'cara', (24, Y), (-1, -1, -6), (2, 4, 2), (0, -2, 0)); t.pecas.append(dict(nome='chapeu', pai='cara', uv=[32, Y], eixo=[0, 0, 0], de=[-4, -10, -4], tam=[8, 10, 8], infla=.51, giro=[0, 0, 0]))
+    caixa(t, 'tronco', 'corpo', (16, Y + 20), (-4, 0, -3), (8, 12, 6)); t.pecas.append(dict(nome='roupa', pai='tronco', uv=[0, Y + 38], eixo=[0, 0, 0], de=[-4, 0, -3], tam=[8, 20, 6], infla=.5, giro=[0, 0, 0]))
+    caixa(t, 'bracos', 'corpo', (44, Y + 22), (-8, -2, -2), (4, 8, 4), (0, 3, -1), (-43, 0, 0)); caixa(t, 'bracoe', 'bracos', (44, Y + 22), (4, -2, -2), (4, 8, 4)); caixa(t, 'maos', 'bracos', (40, Y + 38), (-4, 2, -2), (8, 4, 4))
+    for n, x in (('pD', -2), ('pE', 2)): caixa(t, n, 'corpo', (0, Y + 22), (-2, 0, -2), (4, 12, 4), (x, 12, 0))
+    return t.salvar(p, nome)
+
+def placa(p, nome, faces, larg=24, alt=18):
+    """placa grande de madeira com letra em relevo. faces: {nome do texto: [(linha, cor, tamanho), ...]}; no roteiro, a escala x de "<texto><i>" mostra ou esconde"""
+    from PIL import ImageFont
+    from pathlib import Path
+    t = Tela(46); n = 4; h = alt / n
+    t.peca('tab', 'corpo', '#7a5630', (-larg / 2, -alt / 2, -.4), (larg, alt if alt + 1 <= 16 else 14, .8), (0, 24, 0), infla=-.3)
+    for i in range(n): t.peca(f'r{i}', 'tab', ('#a87c4a', '#9c7142', '#b08350', '#a37745')[i], (-larg / 2, -alt / 2 + i * h, -.6), (larg, h - .25, 1.2))
+    v = t.salvar(p, nome); f = lambda k: ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), k); W, H = 1024, int(1024 * alt / larg)
+    for q, linhas in faces.items():
+        for suf in 'sl':
+            im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); y = H / (len(linhas) + 1) * (.92 if len(linhas) > 1 else 1)
+            for i, (s, c, k) in enumerate(linhas):
+                while d.textlength(s, font=f(k)) > W * .88: k -= 4
+                d.text((W / 2, y * (i + 1) + (H * .04 * i)), s, font=f(k), anchor='mm', fill='#3a2412' if suf == 's' else c, stroke_width=16 if suf == 's' else 0, stroke_fill='#3a2412')
+            im.save(p / f'{nome}_{q}_{suf}.png')
+        for i in range(5): colar(v, f'{q}{i}', f'{nome}_{q}_{"l" if i == 4 else "s"}.png', -larg / 2, -alt / 2, larg, alt, -.75 - i * .22, 'tab')
+    return v
+
+def so_bracos(p, skin):
+    """os braços de quem filma, para a visão em primeira pessoa"""
+    t = Tela(47); im = Image.open(skin).convert('RGBA')
+    for c in ((40, 16, 56, 32), (40, 32, 56, 48), (32, 48, 48, 64), (48, 48, 64, 64)): t.im.paste(im.crop(c), c[:2])
+    return t.salvar(p, 'bracos')

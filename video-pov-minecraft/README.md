@@ -25,4 +25,5 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 - `ferramentas/poderes.py <pasta>`: "Salvar ou consertar?". Meteoro, auras, raios, montanha flutuando, sol quadrado que vira redondo e galinha-bola. `bonecos.energia` faz tudo o que brilha; trilha e efeitos saem do mesmo arquivo.
 - `ferramentas/caverna.py <pasta>` (som em `caverna_som.py`): "Esse cara joga há 5 anos?". Zumbi, esqueleto e Creeper com o modelo e a textura do jogo, mais boca e sobrancelha. `Janela.java` desenha o inventário e a barra de itens a partir de `inv` e `barra` em cada quadro.
 - `ferramentas/estudio.py`: som, contas de movimento, rosto, mão e câmera para as próximas cenas.
+- `ferramentas/guarda.py <pasta>`: "A guarda do portão", em primeira pessoa. Rosto que troca (`moca`, `voce_novo`), corado em `adesivos`, placas, aldeões e legenda palavra por palavra (`legenda.py`).
 - `camadas.json`: `clarao` (tela branca) e `brilho` (halo nas partes claras) são aplicados por `finalizar.py`.
