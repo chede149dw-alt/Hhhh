@@ -235,7 +235,7 @@ def closeup(q, t, d0, d1, lado=.35, alto=0., mira=0.):
     return ((f[0] + s * d0 * .88, f[1] + alto, f[2] - d0 * lado * 1.25), (f[0] + s * d1 * .88, f[1] + alto, f[2] - d1 * lado * 1.25), (f[0], f[1] - .12 + mira, f[2]), (f[0], f[1] - .06 + mira, f[2]))
 VO, JU = (LONGE, -58.4, 0), (-LONGE, -58.4, 0)
 PLANOS = [(0, CAI + .05, (.2, -58.9, -7.4), (0, -59.0, -6.4), (1.2, -55.4, 6), (0, -57.0, 4), 66), (CAI + .05, 3.6, (0, -59.2, -8.6), (0, -59.1, -7.2), (0, -57.6, 0), (0, -57.4, 0), 60),
-          (3.6, 6.65, *closeup('voce', 4.6, 2.1, 1.65, .42), 50), (6.65, 8.05, *closeup('juca', 7.2, 1.95, 1.7, .42), 50), (8.05, 9.75, *closeup('juca', 8.6, 3.0, 2.75, .42, -.35, -.6), 50),
+          (3.6, 6.65, *closeup('voce', 4.6, 2.1, 1.65, .42), 50), (6.65, 8.05, *closeup('juca', 7.2, 1.95, 1.7, .42), 50), (8.05, 9.75, *closeup('juca', 8.6, 3.5, 3.2, .42, -.2, -.25), 50),
           (9.75, 11.35, (.4, -59.4, -7.8), (.1, -59.3, -9.4), (PERTO, -56.0, 0), (PERTO, -53.8, 0), 66), (11.35, 14.2, (PERTO - .7, -58.9, -2.5), (PERTO - .5, -58.8, -2.05), (PERTO, -57.95, 0), (PERTO, -57.95, 0), 58),
           (14.2, 17.5, (1.6, -58.75, -1.0), (-1.2, -58.65, -.75), (-LONGE, -58.5, 0), (-LONGE, -58.45, 0), 48), (17.5, 20.75, (-LONGE + 2.6, -58.55, -.9), (-LONGE + 1.75, -58.35, -.75), (-LONGE, -58.4, 0), (-LONGE, -57.98, 0), 48),
           (20.75, 21.45, (.8, -59.3, -14.8), (.3, -59.2, -14.2), (0, -56.6, 0), (0, -56.6, 0), 58), (21.45, 22.9, *closeup('voce', 22, 1.95, 1.7, .42), 50), (22.9, 24.25, *closeup('juca', 23.5, 1.85, 1.55, .36, -.22), 46),
@@ -305,7 +305,7 @@ for k in range(N):
     if RAIO + .25 < t < CLARAO and not 28.3 < t < 30.5:
         b = encontro(t)
         for _ in range(3): a = rnd.uniform(0, 6.28); ev.append(f'particula {rnd.choice(["end_rod", "electric_spark", "firework"])} {b[0]:.2f} {b[1]:.2f} {b[2]:.2f} {math.cos(a) * .22:.2f} {rnd.uniform(-.05, .3):.2f} {math.sin(a) * .22:.2f}')
-    if CLARAO + .5 < t < 40.8 and k % 6 == 0: a = rnd.uniform(0, 6.28); r = rnd.uniform(1.9, 4.2); ev.append(f'particula campfire_cosy_smoke {math.cos(a) * r:.2f} -61.6 {math.sin(a) * r:.2f} 0 {rnd.uniform(.02, .05):.3f} 0')
+    if CLARAO + .5 < t < 34.6 and k % 6 == 0: a = rnd.uniform(0, 6.28); r = rnd.uniform(1.9, 4.2); ev.append(f'particula campfire_cosy_smoke {math.cos(a) * r:.2f} -61.6 {math.sin(a) * r:.2f} 0 {rnd.uniform(.02, .05):.3f} 0')
     if uma('popg', POPG, t): ev += [f'particula poof {4 + rnd.uniform(-.4, .4):.2f} {-59.6 + rnd.uniform(-.3, .4):.2f} {rnd.uniform(-.4, .4):.2f} {rnd.uniform(-.08, .08):.2f} .05 {rnd.uniform(-.08, .08):.2f}' for _ in range(14)]
     if uma('pop', POP, t): ev += [f'particula electric_spark {.75 + rnd.uniform(-.2, .2):.2f} -57.9 {1.2 + rnd.uniform(-.2, .2):.2f} {rnd.uniform(-.1, .1):.2f} {rnd.uniform(-.1, .1):.2f} {rnd.uniform(-.1, .1):.2f}' for _ in range(12)]
     at = dict(voce=voce(t, k), juca=juca(t, k), azul=energia('voce', t, k, cam), roxo=energia('juca', t, k, cam), choque=bola_choque(t), meteoro=meteoro(t), grama=blocos('grama', t), pedra=blocos('pedra', t), sol=sol(t), galinha=galinha(t), bola=bola(t))
