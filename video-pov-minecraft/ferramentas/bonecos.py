@@ -498,3 +498,32 @@ def bolo(p, skin, nome='bolo', so=None, escrito='SHED'):
                 if q == '#': d.rectangle((25 + x * 50 - g, 50 + y * 50 - g, 74 + x * 50 + g, 99 + y * 50 + g), fill=cor_)
     im.save(p / 'bolo_cora.png')
     colar(v, 'cora', 'bolo_cora.png', -5.6, -6.6, 5, 5, -7.12, 'l0'); colar(v, 'cara', 'bolo_cara.png', -3.7, -7.7, 7.4, 7.4, -7.12, 'l1'); colar(v, 'nome', 'bolo_nome.png', -6.9, -7.6, 13.8, 6.9, -7.12, 'l2'); return v
+
+def item_do_jogo(n):
+    import zipfile
+    from pathlib import Path
+    with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as j, j.open(f'assets/minecraft/textures/item/{n}.png') as a: return Image.open(a).convert('RGBA').copy()
+def de_frente(skin, fino=True):
+    """a skin desenhada de frente, 16 x 32"""
+    s = Image.open(skin).convert('RGBA'); a = 3 if fino else 4; im = Image.new('RGBA', (16, 32)); c = lambda x, y, w, h: s.crop((x, y, x + w, y + h))
+    for x, y, w, h, px, py in ((4, 20, 4, 12, 4, 20), (20, 52, 4, 12, 8, 20), (20, 20, 8, 12, 4, 8), (44, 20, a, 12, 4 - a, 8), (36, 52, a, 12, 12, 8), (8, 8, 8, 8, 4, 0), (40, 8, 8, 8, 4, 0), (20, 36, 8, 12, 4, 8), (44, 36, a, 12, 4 - a, 8), (52, 52, a, 12, 12, 8)): q = c(x, y, w, h); im.alpha_composite(q, (px, py))
+    return im
+def retrato(p, nome, a, b, meio):
+    """quadro de parede: os dois pequenos puxando a mesma coisa (item do jogo)"""
+    t = Tela(51); t.peca('tab', 'corpo', '#6b4423', (-11, -8.5, -.4), (22, 14, .8), (0, 24, 0)); t.peca('tac', 'tab', '#6b4423', (-11, 4.5, -.4), (22, 4, .8)); v = t.salvar(p, nome)
+    im = Image.new('RGBA', (80, 60), '#9fd3f2'); d = ImageDraw.Draw(im); r = random.Random(4)
+    for x in range(80):
+        for y in range(44, 60): im.putpixel((x, y), tom(hexa('#6fae4a'), r.uniform(.9, 1.1)))
+    d.rectangle((6, 8, 24, 12), fill='#ffffff'); d.rectangle((11, 5, 20, 9), fill='#ffffff'); d.rectangle((58, 14, 72, 17), fill='#ffffff')
+    for q, x in ((a, 8), (b, 50)): im.alpha_composite(de_frente(q).resize((22, 44), 0), (x, 11))
+    im.alpha_composite(item_do_jogo(meio).resize((26, 26), 0), (27, 22)); g = Image.new('RGBA', (88, 68), '#e8c25a'); g.paste(im, (4, 4)); g.resize((880, 680), 0).save(p / f'{nome}_foto.png'); colar(v, 'foto', f'{nome}_foto.png', -11, -8.5, 22, 17, -.6, 'tab'); return v
+def caderno(p, escrito):
+    from PIL import ImageFont
+    from pathlib import Path
+    t = Tela(52); t.peca('tab', 'corpo', '#e2487f', (-5, -7, -.8), (10, 14, .6), (0, 24, 0)); t.peca('pag', 'tab', '#fbf6ea', (-4.6, -6.7, -.3), (9, 13, 1)); t.peca('tras', 'tab', '#c23566', (-5, -7, .7), (10, 14, .5)); v = t.salvar(p, 'caderno')
+    im = Image.new('RGBA', (500, 700)); d = ImageDraw.Draw(im); f = ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), 128); d.rounded_rectangle((40, 70, 460, 250), 24, fill='#fff7e6'); d.text((250, 158), escrito, font=f, anchor='mm', fill='#c23566')
+    for g, c in ((14, '#ffffff'), (0, '#ff2f6d')):
+        for y, l in enumerate(('.##.##.', '#######', '#######', '.#####.', '..###..', '...#...')):
+            for x, q in enumerate(l):
+                if q == '#': d.rectangle((75 + x * 50 - g, 330 + y * 50 - g, 124 + x * 50 + g, 379 + y * 50 + g), fill=c)
+    im.save(p / 'caderno_capa.png'); colar(v, 'capa', 'caderno_capa.png', -5, -7, 10, 14, -.95, 'tab'); return v
