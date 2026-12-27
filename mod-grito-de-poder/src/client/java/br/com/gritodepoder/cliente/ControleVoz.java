@@ -1,16 +1,20 @@
 package br.com.gritodepoder.cliente;
 
+import br.com.gritodepoder.cliente.fala.VozesPorPerto;
 import br.com.gritodepoder.cliente.voz.Decisor;
 import br.com.gritodepoder.cliente.voz.MotorVoz;
 import br.com.gritodepoder.poder.Fase;
 import br.com.gritodepoder.poder.Poder;
+import br.com.gritodepoder.rede.FalaC2S;
 import br.com.gritodepoder.rede.VozC2S;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 
 /** Liga a voz ao jogo: lê o que o motor ouviu e manda os golpes para o servidor. */
 public final class ControleVoz {
-    private final MotorVoz motor = new MotorVoz();
+    private final MotorVoz motor = new MotorVoz(opus -> Minecraft.getInstance().execute(() -> {
+        if (ClientPlayNetworking.canSend(FalaC2S.TYPE)) ClientPlayNetworking.send(new FalaC2S(opus));
+    }));
     private String ouvido = "";
     private Poder ultimo;
     private int ouvidoHa = 1000;
@@ -37,6 +41,9 @@ public final class ControleVoz {
         boolean jogando = mc.player != null && mc.level != null;
         motor.ativar(cfg.microfoneLigado && jogando && (!cfg.segurarParaFalar || teclaFalar || mc.screen instanceof TelaVoz));
 
+        // Sozinho no mundo não há para quem falar: nem comprime, nem manda nada.
+        motor.transmitir(cfg.chatDeVoz && jogando && mc.level.players().size() > 1 && ClientPlayNetworking.canSend(FalaC2S.TYPE));
+        VozesPorPerto.tick(mc);
         motor.carregando(jogando ? carregando(mc) : null);
 
         // Na tela de teste do microfone o golpe aparece escrito, mas não sai.

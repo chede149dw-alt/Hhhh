@@ -1,6 +1,7 @@
 package br.com.gritodepoder.prova;
 
 import br.com.gritodepoder.GritoDePoder;
+import br.com.gritodepoder.fala.ChatDeVoz;
 import br.com.gritodepoder.poder.Lutadores;
 import br.com.gritodepoder.poder.Poder;
 import br.com.gritodepoder.rede.VozC2S;
@@ -120,9 +121,13 @@ public class ProvaPoderes implements FabricGameTest {
         double antes = e.distanceToSqr(p);
         voz(p, Poder.SHINRA_TENSEI, VozC2S.SOLTAR, 1F);
         h.runAtTickTime(12, () -> h.assertTrue(e.distanceToSqr(p) > antes + 4, "devia ter empurrado"));
-        // 100 de ki paga dois Shinra Tensei (35 cada); o terceiro não sai.
-        h.runAtTickTime(20, () -> voz(p, Poder.SHINRA_TENSEI, VozC2S.SOLTAR, 1F));
+        // 100 de ki paga dois Shinra Tensei (35 cada); o terceiro não sai, nem sem o tempo de espera.
+        h.runAtTickTime(20, () -> {
+            Lutadores.liberar(p);
+            voz(p, Poder.SHINRA_TENSEI, VozC2S.SOLTAR, 1F);
+        });
         h.runAtTickTime(40, () -> {
+            Lutadores.liberar(p);
             Husk novo = alvo(h, 3, 3);
             voz(p, Poder.SHINRA_TENSEI, VozC2S.SOLTAR, 1F);
             h.runAfterDelay(5, () -> {
@@ -155,6 +160,60 @@ public class ProvaPoderes implements FabricGameTest {
             h.assertTrue(blocos(h, Blocks.STONE_BRICKS) < 36, "a Genki Dama devia ter aberto um rombo");
             fim(h, p);
         });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "espera", timeoutTicks = 700)
+    public void mesmoGolpeEsperaMasOutroSai(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        p.setGameMode(GameType.CREATIVE);
+        // Começar a carregar e desistir não custa espera nenhuma.
+        voz(p, Poder.KAMEHAMEHA, VozC2S.INICIAR, 1F);
+        h.runAtTickTime(150, () -> {
+            h.assertTrue(Lutadores.faltam(p, Poder.KAMEHAMEHA) == 0, "desistir do Kamehameha não devia custar espera");
+            voz(p, Poder.SHINRA_TENSEI, VozC2S.SOLTAR, 1F);
+        });
+        h.runAtTickTime(180, () -> {
+            h.assertTrue(Lutadores.faltam(p, Poder.SHINRA_TENSEI) > 10, "o Shinra Tensei devia estar em espera");
+            Husk e = alvo(h, 3, 3);
+            voz(p, Poder.SHINRA_TENSEI, VozC2S.SOLTAR, 1F);
+            h.runAfterDelay(5, () -> h.assertTrue(e.getHealth() == e.getMaxHealth(), "o mesmo golpe não podia sair de novo"));
+            h.runAfterDelay(6, () -> voz(p, Poder.CHIDORI, VozC2S.SOLTAR, 1F));
+            h.runAfterDelay(60, () -> h.assertTrue(Lutadores.faltam(p, Poder.CHIDORI) > 0, "outro golpe devia ter saído"));
+        });
+        h.runAtTickTime(250, () -> {
+            Lutadores.sair(p);
+            h.assertTrue(Lutadores.faltam(p, Poder.SHINRA_TENSEI) > 5, "sair e voltar não pode zerar a espera");
+            voz(p, Poder.SUPER_SAIYAJIN, VozC2S.SOLTAR, 1F);
+        });
+        h.runAtTickTime(300, () -> {
+            h.assertTrue(Lutadores.faltam(p, Poder.SUPER_SAIYAJIN) == 0, "a espera da transformação só começa quando ela acaba");
+            voz(p, Poder.KAIOKEN, VozC2S.SOLTAR, 1F);
+        });
+        h.runAtTickTime(330, () -> h.assertTrue(Lutadores.faltam(p, Poder.SUPER_SAIYAJIN) > 25, "trocar de transformação encerra a anterior"));
+        h.runAtTickTime(480, () -> {
+            h.assertTrue(Lutadores.faltam(p, Poder.SHINRA_TENSEI) == 0, "a espera devia ter acabado");
+            Husk e = alvo(h, 3, 3);
+            voz(p, Poder.SHINRA_TENSEI, VozC2S.SOLTAR, 1F);
+            h.runAfterDelay(5, () -> {
+                h.assertTrue(e.getHealth() < e.getMaxHealth(), "depois da espera o golpe sai de novo");
+                fim(h, p);
+            });
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "chat", timeoutTicks = 60)
+    public void vozSoChegaEmQuemEstaPerto(GameTestHelper h) {
+        ServerPlayer p = jogador(h), amigo = jogador(h);
+        amigo.moveTo(p.getX() + 40, p.getY(), p.getZ());
+        h.assertTrue(ChatDeVoz.ouvintes(p).equals(java.util.List.of(amigo)), "a 40 blocos ainda se escuta (e ninguém ouve a si mesmo)");
+        amigo.moveTo(p.getX() + 50, p.getY(), p.getZ());
+        h.assertTrue(ChatDeVoz.ouvintes(p).isEmpty(), "a 50 blocos não se escuta mais");
+        amigo.moveTo(p.getX() + 5, p.getY(), p.getZ());
+        p.setGameMode(GameType.SPECTATOR);
+        h.assertTrue(ChatDeVoz.ouvintes(p).isEmpty(), "espectador não pode ser ouvido por quem está jogando");
+        h.assertTrue(ChatDeVoz.ouvintes(amigo).equals(java.util.List.of(p)), "mas ele escuta");
+        h.getLevel().getServer().getPlayerList().remove(amigo);
+        fim(h, p);
     }
 
     // ---------------------------------------------------------------- terra, elementos e o resto do anime
@@ -199,6 +258,8 @@ public class ProvaPoderes implements FabricGameTest {
     public void estacasFeremESomem(GameTestHelper h) {
         ServerPlayer p = jogador(h);
         chao(h);
+        // Sobras das explosões das outras provas.
+        h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, h.getBounds().inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
         Husk e = alvo(h, 3, 5);
         voz(p, Poder.ESTACAS_DE_PEDRA, VozC2S.SOLTAR, 1F);
         h.runAtTickTime(25, () -> {
@@ -208,7 +269,10 @@ public class ProvaPoderes implements FabricGameTest {
         h.runAtTickTime(240, () -> {
             h.assertTrue(cheios(h) == 0, "as estacas deviam ter sumido");
             chaoInteiro(h);
-            h.assertTrue(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, h.getBounds().inflate(20)).isEmpty(), "estaca não pode virar item");
+            // O zumbi pode morrer e largar as coisas dele; o que não pode é sobrar pedaço de estaca ou de chão.
+            var itens = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, h.getBounds().inflate(20)).stream()
+                    .map(i -> i.getItem().getItem().toString()).toList();
+            h.assertTrue(itens.stream().noneMatch(i -> i.contains("dripstone") || i.contains("dirt") || i.contains("stone")), "estaca não pode virar item: " + itens);
             fim(h, p);
         });
     }

@@ -22,6 +22,8 @@ public final class Config {
     public boolean microfoneLigado = true;
     /** Só escuta enquanto a tecla de falar estiver apertada. */
     public boolean segurarParaFalar = false;
+    /** Conversa com quem está por perto. */
+    public boolean chatDeVoz = true;
     public boolean tremerCamera = true;
 
     public static Config get() {

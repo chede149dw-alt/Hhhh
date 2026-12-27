@@ -9,7 +9,10 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
@@ -30,6 +33,8 @@ import java.util.function.Consumer;
  */
 public class Demo implements ClientModInitializer {
     private static final String CENA = System.getProperty("demo.cena", "kamehameha");
+    /** Endereço de um servidor já aberto, para testar com mais de um jogador; vazio = mundo novo. */
+    private static final String SERVIDOR = System.getProperty("demo.servidor", "");
     private final Map<Integer, Consumer<Minecraft>> roteiro = new TreeMap<>();
     private int tick = -1, fim;
     private boolean criando;
@@ -46,6 +51,10 @@ public class Demo implements ClientModInitializer {
             criando = true;
             mc.options.renderDistance().set(6);
             mc.options.pauseOnLostFocus = false;
+            if (!SERVIDOR.isEmpty()) {
+                ConnectScreen.startConnecting(mc.screen, mc, ServerAddress.parseString(SERVIDOR), new ServerData("teste", SERVIDOR, ServerData.Type.OTHER), false, null);
+                return;
+            }
             GameRules regras = new GameRules();
             regras.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
             regras.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
@@ -67,6 +76,11 @@ public class Demo implements ClientModInitializer {
     // ------------------------------------------------------------ cenas
 
     private void montar(Minecraft mc) {
+        if (!SERVIDOR.isEmpty()) {
+            for (int t = 40; t < 12000; t += 60) foto(t, "conversa_" + t / 60);
+            fim = 12000;
+            return;
+        }
         cmd(mc, 1, "time set " + System.getProperty("demo.hora", "6000"));
         cmd(mc, 1, "tp @s 0.5 -60 0.5 0 0");
         for (int i = -2; i <= 2; i++) cmd(mc, 2, "summon zombie " + (i * 2 + 0.5) + " -60 " + (17 + i % 2) + " {PersistenceRequired:1b,ArmorItems:[{},{},{},{id:\"stone_button\",count:1}]}");
@@ -380,6 +394,9 @@ public class Demo implements ClientModInitializer {
     }
 
     private static void voz(Minecraft m, Poder p, byte acao) {
-        m.getSingleplayerServer().execute(() -> Lutadores.ouvir(jogador(m), new VozC2S((byte) p.ordinal(), acao, 0.85F)));
+        m.getSingleplayerServer().execute(() -> {
+            Lutadores.liberar(jogador(m));
+            Lutadores.ouvir(jogador(m), new VozC2S((byte) p.ordinal(), acao, 0.85F));
+        });
     }
 }

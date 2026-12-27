@@ -4,6 +4,7 @@ import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.Sons;
 import br.com.gritodepoder.entidade.GolpeSolto;
 import br.com.gritodepoder.rede.EfeitoS2C;
+import br.com.gritodepoder.rede.EsperasS2C;
 import br.com.gritodepoder.rede.EstadoS2C;
 import br.com.gritodepoder.rede.VozC2S;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
@@ -57,6 +58,15 @@ public final class Lutadores {
         return TODOS.computeIfAbsent(p.getUUID(), u -> new Lutador());
     }
 
+    /** Quem sai no meio volta com o mesmo ki e as mesmas esperas: reconectar não é atalho. */
+    public static void sair(ServerPlayer p) {
+        Lutador l = TODOS.get(p.getUUID());
+        if (l == null) return;
+        l.parar();
+        if (l.transformado > 0) l.destransformar();
+        l.esperasMudaram = true;
+    }
+
     public static void esquecer(ServerPlayer p) {
         TODOS.remove(p.getUUID());
     }
@@ -69,7 +79,17 @@ public final class Lutadores {
     public static void encherKi(ServerPlayer p) {
         Lutador l = de(p);
         l.ki = Lutador.KI_MAX;
+        l.liberarTudo();
         l.sujo = true;
+    }
+
+    public static void liberar(ServerPlayer p) {
+        de(p).liberarTudo();
+    }
+
+    /** Segundos que faltam para o golpe sair de novo. */
+    public static int faltam(ServerPlayer p, Poder poder) {
+        return de(p).faltam(poder);
     }
 
     // ---------------------------------------------------------------- voz
@@ -98,6 +118,11 @@ public final class Lutadores {
         // Um golpe já saindo não é interrompido; uma carga pode ser trocada por outro poder.
         if (l.poder != null && l.fase == Fase.SOLTANDO) return;
         if (poder == Poder.SUPER_SAIYAJIN && l.com(poder)) return;
+        int faltam = l.faltam(poder);
+        if (faltam > 0) {
+            recusar(p, Component.translatable("gritodepoder.espere", poder.nome, faltam));
+            return;
+        }
         if (l.ki < poder.custo && !p.isCreative()) {
             recusar(p, "gritodepoder.sem_ki");
             ServerPlayNetworking.send(p, estado(p, l));
@@ -106,20 +131,20 @@ public final class Lutadores {
         switch (poder) {
             case KAMEHAMEHA, GENKI_DAMA -> l.comecar(poder, Fase.CARREGANDO, Integer.MAX_VALUE);
             case RASENGAN -> {
-                gastar(p, l, poder.custo);
+                pagar(p, l, poder, poder.custo);
                 l.comecar(poder, Fase.NA_MAO, 20 * 12);
             }
             case CHIDORI -> {
-                gastar(p, l, poder.custo);
+                pagar(p, l, poder, poder.custo);
                 l.comecar(poder, Fase.CARREGANDO, PREPARO_CHIDORI);
             }
             case SHINRA_TENSEI -> {
-                gastar(p, l, poder.custo);
+                pagar(p, l, poder, poder.custo);
                 l.comecar(poder, Fase.SOLTANDO, 16);
                 shinraTensei(p, l);
             }
             case SUPER_SAIYAJIN -> {
-                gastar(p, l, poder.custo);
+                pagar(p, l, poder, poder.custo);
                 l.comecar(poder, Fase.CARREGANDO, PREPARO_TRANSFORMACAO);
                 tocar(p, Sons.TRANSFORMAR, 2F, 1F);
             }
@@ -131,7 +156,7 @@ public final class Lutadores {
                     return;
                 }
                 // O domínio só gasta quando abre.
-                if (poder != Poder.EXPANSAO_DE_DOMINIO) gastar(p, l, poder.custo);
+                if (poder != Poder.EXPANSAO_DE_DOMINIO) pagar(p, l, poder, poder.custo);
                 l.comecar(poder, Fase.CARREGANDO, g.preparo);
                 g.comeco.accept(p, l);
             }
@@ -139,11 +164,21 @@ public final class Lutadores {
     }
 
     private static void recusar(ServerPlayer p, String motivo) {
-        p.displayClientMessage(Component.translatable(motivo).withStyle(ChatFormatting.RED), true);
+        recusar(p, Component.translatable(motivo));
+    }
+
+    private static void recusar(ServerPlayer p, net.minecraft.network.chat.MutableComponent motivo) {
+        p.displayClientMessage(motivo.withStyle(ChatFormatting.RED), true);
         tocar(p, Sons.SEM_KI, 0.7F, 1F);
     }
 
-    static void gastar(ServerPlayer p, Lutador l, float quanto) {
+    /** Cobra o golpe. A partir daqui ele conta como usado e, quando acabar, entra em espera. */
+    static void pagar(ServerPlayer p, Lutador l, Poder poder, float quanto) {
+        gastar(p, l, quanto);
+        l.pagar(poder);
+    }
+
+    private static void gastar(ServerPlayer p, Lutador l, float quanto) {
         if (!p.isCreative()) l.ki = Math.max(0, l.ki - quanto);
         l.sujo = true;
     }
@@ -158,7 +193,7 @@ public final class Lutadores {
             if (!p.isAlive() || p.isSpectator()) {
                 if (l.poder != null || l.transformado > 0) {
                     l.parar();
-                    l.transformado = 0;
+                    if (l.transformado > 0) l.destransformar();
                 }
             } else {
                 tickLutador(p, l);
@@ -169,10 +204,15 @@ public final class Lutadores {
                 enviarEstado(p, l);
                 l.sujo = false;
             }
+            if (l.esperasMudaram) {
+                if (ServerPlayNetworking.canSend(p, EsperasS2C.TYPE)) ServerPlayNetworking.send(p, new EsperasS2C(l.esperas.clone()));
+                l.esperasMudaram = false;
+            }
         }
     }
 
     private static void tickLutador(ServerPlayer p, Lutador l) {
+        l.passarTempo();
         l.silencio++;
         if (l.silencio > 10) l.volume = 0;
 
@@ -240,7 +280,7 @@ public final class Lutadores {
         l.carga = Math.min(1F, l.carga + 0.007F + 0.018F * l.volume);
         lento(p, 2, 4);
         if (l.soltarLogo && l.ticks >= 10) {
-            gastar(p, l, 20 + 25 * l.carga);
+            pagar(p, l, l.poder, 20 + 25 * l.carga);
             l.mudarFase(Fase.SOLTANDO, (int) (24 + 40 * l.carga));
             tocar(p, Sons.FEIXE_INICIO, 3F, 1.1F - 0.25F * l.carga);
         } else if (l.silencio > 20 * 7) {
@@ -305,7 +345,7 @@ public final class Lutadores {
         l.carga = Math.min(1F, l.carga + 0.004F + 0.009F * l.volume);
         lento(p, 3, 4);
         if (l.soltarLogo && l.ticks >= 24) {
-            gastar(p, l, 45 + 35 * l.carga);
+            pagar(p, l, l.poder, 45 + 35 * l.carga);
             Vec3 olho = p.getEyePosition();
             Vec3 alvo = olho.add(p.getLookAngle().scale(80));
             HitResult hit = p.level().clip(new ClipContext(olho, alvo, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
@@ -439,7 +479,7 @@ public final class Lutadores {
             if (kaioken && l.transformado % 60 == 0 && !p.isCreative() && p.getHealth() > 4) p.setHealth(p.getHealth() - 1);
         }
         p.fallDistance = 0;
-        if (l.transformado == 0) l.sujo = true;
+        if (l.transformado == 0) l.destransformar();
     }
 
     // ---------------------------------------------------------------- utilidades

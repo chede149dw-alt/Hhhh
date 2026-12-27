@@ -1,5 +1,6 @@
 package br.com.gritodepoder.cliente;
 
+import br.com.gritodepoder.cliente.fala.VozesPorPerto;
 import br.com.gritodepoder.cliente.render.Brilho;
 import br.com.gritodepoder.cliente.render.Efeitos;
 import br.com.gritodepoder.cliente.voz.MotorVoz;
@@ -10,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 
 /** Barra de ki, medidor do microfone e o golpe que está carregando. */
 final class Hud {
@@ -40,7 +42,8 @@ final class Hud {
         // Microfone
         int my = y + 12;
         boolean ouvindo = motor.estado == MotorVoz.Estado.OUVINDO;
-        microfone(g, x, my - 1, ouvindo ? 0xFF6BE675 : 0xFFE05555);
+        // Azul: além de ouvir os golpes, a sua voz está chegando em quem está perto.
+        microfone(g, x, my - 1, motor.noAr ? 0xFF6FD6FF : ouvindo ? 0xFF6BE675 : 0xFFE05555);
         if (ouvindo) {
             barra(g, x + 11, my + 1, LARG - 11, 4, motor.volume, 0xFFB8FF9A, 0xFF35B34A);
         } else {
@@ -50,6 +53,47 @@ final class Hud {
         if (!ouvido.isEmpty()) g.drawString(mc.font, "\u201C" + ouvido + "\u201D", x, y - 22, 0xD8D8D8);
 
         if (v != null && v.poder != null) golpe(g, mc, v, pt);
+        esperas(g, mc, pt);
+        falando(g, mc);
+    }
+
+    /** Golpes descansando, no canto de baixo à direita: o nome enche de cor conforme volta. */
+    private static void esperas(GuiGraphics g, Minecraft mc, float pt) {
+        var lista = Esperas.lista();
+        int larg = 118, x = g.guiWidth() - larg - 8;
+        // Em janela estreita sobe, para não cobrir a barra de itens.
+        int y = g.guiHeight() - (x < g.guiWidth() / 2 + 98 ? 60 : 20);
+        for (Poder p : lista.subList(0, Math.min(6, lista.size()))) {
+            g.fill(x - 1, y - 1, x + larg + 1, y + 12, 0xC0101018);
+            int w = Math.round(larg * (1 - Esperas.resta(p, pt)));
+            g.fillGradient(x, y, x + w, y + 11, 0xFF000000 | Brilho.escurecer(p.cor, 0.62), 0xFF000000 | Brilho.escurecer(p.cor, 0.38));
+            g.fill(x, y + 10, x + w, y + 11, 0xFF000000 | p.cor);
+            g.drawString(mc.font, p.nome, x + 3, y + 2, 0xE8E8E8);
+            String s = Integer.toString(Esperas.segundos(p));
+            g.drawString(mc.font, s, x + larg - 3 - mc.font.width(s), y + 2, 0xFFFFFF);
+            y -= 14;
+        }
+    }
+
+    /** Nome de quem está falando por perto. */
+    private static void falando(GuiGraphics g, Minecraft mc) {
+        int y = 8;
+        for (Entity e : VozesPorPerto.falando(mc)) {
+            int larg = mc.font.width(e.getDisplayName());
+            g.fill(6, y - 2, 6 + larg + 19, y + 11, 0xA0101018);
+            altoFalante(g, 9, y, 0xFF6FD6FF);
+            g.drawString(mc.font, e.getDisplayName(), 21, y + 1, 0xFFFFFF);
+            y += 15;
+            if (y > 90) break;
+        }
+    }
+
+    private static void altoFalante(GuiGraphics g, int x, int y, int cor) {
+        g.fill(x, y + 3, x + 2, y + 6, cor);
+        g.fill(x + 2, y + 2, x + 3, y + 7, cor);
+        g.fill(x + 3, y + 1, x + 4, y + 8, cor);
+        g.fill(x + 5, y + 3, x + 6, y + 6, cor);
+        g.fill(x + 7, y + 1, x + 8, y + 8, cor);
     }
 
     static Component textoEstado(MotorVoz.Estado e) {

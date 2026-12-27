@@ -52,7 +52,41 @@ São **28 golpes**. Quanto mais alto o grito, mais forte a maioria deles sai.
 | **"Vazio Roxo!"** | Junta o azul e o vermelho numa esfera que apaga tudo no caminho. |
 | **"Za Warudo!"** | Para o tempo em volta por 6 segundos. Só você anda. |
 
-Tudo gasta **ki** (barra no canto da tela), que volta sozinho. No criativo é infinito.
+Não precisa selecionar nada: é só gritar.
+
+## Ki e tempo de espera
+
+- Cada golpe gasta **ki** (barra no canto da tela). Sem ki suficiente ele não sai. O ki volta sozinho, e no criativo é infinito.
+- Depois de usado, o mesmo golpe precisa **descansar** antes de sair de novo; os outros continuam liberados. A contagem aparece no canto direito da tela, e vale também no criativo.
+- Começar a carregar e desistir não custa nada. Nas transformações, o descanso começa quando elas acabam.
+
+| Descanso | Golpes |
+|---|---|
+| 3 s | Gomu Gomu no Pistol |
+| 4 s | Teletransporte |
+| 5 s | Getsuga Tenshou |
+| 6 s | Bola de Fogo |
+| 8 s | Kamehameha, Estacas de Pedra |
+| 10 s | Rasengan, Chidori, Muralha de Terra, Makankosappo |
+| 12 s | Prisão de Terra |
+| 15 s | Shinra Tensei, Terremoto, Dragão de Água |
+| 20 s | Amaterasu, Era do Gelo, Tornado, Final Flash, Kaioken, Haki do Rei |
+| 25 s | Kirin |
+| 30 s | Genki Dama, Super Saiyajin, Meteoro, Bankai |
+| 40 s | Vazio Roxo, Za Warudo |
+| 60 s | Expansão de Domínio |
+
+## Chat de voz por proximidade
+
+Jogando com outras pessoas, o mesmo microfone serve para conversar:
+
+- Até 4 blocos a voz chega inteira. Dali em diante ela vai ficando **mais baixa, abafada e com eco**, e some a **48 blocos**.
+- A voz vem do lado em que a pessoa está.
+- O nome de quem está falando aparece no canto de cima. O seu microfone fica azul quando a sua voz está indo para alguém.
+- Para desligar, use o botão "Chat de voz" na tela do **J**. O volume dos outros fica em Opções > Música e sons > Voz/Fala.
+- A voz passa pela própria conexão do Minecraft, então não precisa abrir porta nem instalar outro mod.
+
+Use fone de ouvido: sem ele, o seu microfone pode escutar o grito do amigo na caixa de som e soltar o golpe por você.
 
 ## Instalar
 
@@ -65,33 +99,38 @@ Para jogar com amigos, o servidor e todos os jogadores precisam do mod.
 
 ## Teclas
 
-- **J**: testar microfone, sensibilidade e lista de golpes
+- **J**: testar microfone, sensibilidade, chat de voz e lista de golpes (com ki e descanso de cada um)
 - **H**: liga/desliga o microfone
 - **R**: segurar para falar (só no modo "segurar tecla", que se escolhe na tela do J)
 
 ## Comandos (operador)
 
-- `/grito ki`: enche o ki
+- `/grito ki`: enche o ki e zera os descansos
 - `/grito soltar <poder>`: solta sem microfone
 - `/gamerule poderesQuebramBlocos false`: protege as construções
+- `/gamerule chatDeVoz false`: desliga o chat de voz no servidor inteiro
 
 ## Privacidade
 
-O som do microfone é analisado no próprio computador e **nunca é gravado nem enviado**. Para o servidor vão só o nome do golpe e o volume do grito.
+Os golpes são reconhecidos no próprio computador, sem internet. Com o chat de voz ligado e outra pessoa no mundo, a sua voz vai para o servidor, que só repassa para quem está a até 48 blocos. Sozinho no mundo, ou com o chat desligado, nenhum som sai do computador. **Nada é gravado.**
 
 ## Para desenvolver
 
 ```bash
 gradle build                       # gera o .jar em build/libs
-gradle test                        # testes do reconhecimento de voz
+gradle test                        # testes do reconhecimento e do chat de voz
 gradle runProva                    # provas das regras num servidor dedicado, sem tela
 gradle runClient                   # abre o jogo com o mod
 gradle runDemo -Pcena=kamehameha   # cena automática com fotos (a lista de cenas está em Demo.java)
+# dois jogos ao mesmo tempo num servidor local:
+gradle runDemo -Pservidor=127.0.0.1:25565 -Pnome=Vegeta -Ppasta=vegeta
 ```
 
 - `src/main`: regras do jogo (servidor). `src/client`: voz, visual, telas.
 - `ferramentas/gerar_recursos.py`: sintetiza sons, textura e ícone.
 - `ferramentas/voz`: treino do reconhecedor, em 4 passos (`preparar`, `treinar`, `avaliar`, `exportar`). As gravações não ficam no repositório.
   Fala comum usada no treino: [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC-BY 4.0).
+
+A voz é comprimida com [Concentus](https://github.com/lostromb/concentus) (Opus em Java, licença BSD em `LICENCA-concentus.txt`).
 
 Projeto de fã, sem vínculo com os donos de Dragon Ball, Naruto, Bleach, One Piece, JoJo ou Jujutsu Kaisen.

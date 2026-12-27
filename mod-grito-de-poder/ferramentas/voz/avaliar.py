@@ -10,16 +10,17 @@ from marcas import M, N, NOVOS
 
 LIMIAR = {"kame": .5, "ha": .5, "vai": .6}
 PADRAO = .55
-SEGUIDOS, DESCANSO = 3, 40  # quadros de 20 ms
+SEGUIDOS = {"kame": 3, "ha": 3, "vai": 3}  # quadros de 20 ms
+SEGUIDOS_PADRAO, DESCANSO = 5, 40
 
 
 def eventos(prob):
-    """O mesmo que o jogo faz: chance alta por 3 quadros seguidos = golpe."""
+    """O mesmo que o jogo faz: chance alta por alguns quadros seguidos = golpe."""
     ev = []; seg = np.zeros(len(CLASSES), int); trava = np.zeros(len(CLASSES), int); kame = -10 ** 6
     for q, linha in enumerate(prob):
         for k, c in enumerate(CLASSES):
             seg[k] = seg[k] + 1 if linha[k] > LIMIAR.get(c, PADRAO) else 0
-            if seg[k] == SEGUIDOS and q >= trava[k]:
+            if seg[k] == SEGUIDOS.get(c, SEGUIDOS_PADRAO) and q >= trava[k]:
                 trava[k] = q + DESCANSO
                 if c == "ha" and q - kame > 400: continue  # HA só vale com Kamehameha carregando
                 if c == "vai": continue                     # idem para a Genki Dama; contado à parte

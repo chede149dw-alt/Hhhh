@@ -75,7 +75,7 @@ final class Anime {
 
     /** Já transformado: ignora calado. Nos últimos segundos, gritar de novo renova. */
     static String jaTransformado(Lutador l, Poder qual) {
-        return l.com(qual) && l.transformado > 100 ? "" : null;
+        return l.com(qual) ? "" : null;
     }
 
     static void transformar(ServerPlayer p, Lutador l) {

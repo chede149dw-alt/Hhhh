@@ -192,16 +192,19 @@ final class Terra {
         alvo.teleportTo(pes.getX() + 0.5, pes.getY(), pes.getZ() + 0.5);
         Parados.congelar(alvo, 74);
 
-        int a = Mth.ceil((alvo.getBbWidth() - 1) / 2) + 1, h = Mth.ceil(alvo.getBbHeight());
+        // Uma pedra redonda, mais larga na barriga, com alguém dentro. O miolo fica vazio para não sufocar.
+        int dentro = Mth.ceil((alvo.getBbWidth() - 1) / 2), altura = Mth.ceil(alvo.getBbHeight());
+        double raio = dentro + 2.45, meia = altura / 2.0 + 1.75;
+        int a = Mth.ceil(raio), h = (int) Math.ceil(altura / 2.0 + meia);
         List<BlockPos> casca = new ArrayList<>();
         for (int y = 0; y <= h; y++) for (int x = -a; x <= a; x++) for (int z = -a; z <= a; z++) {
-            boolean parede = Math.abs(x) == a || Math.abs(z) == a, quina = Math.abs(x) == a && Math.abs(z) == a;
-            // Paredes fechadas, algumas quinas lascadas e a tampa arredondada: um pedregulho com alguém dentro.
-            if (y == h ? !quina : parede && (!quina || y == 0 || mundo.random.nextBoolean())) casca.add(pes.offset(x, y, z));
+            if (y < altura && Math.abs(x) <= dentro && Math.abs(z) <= dentro) continue;
+            double v = (y + 0.5 - altura / 2.0) / meia, d = (x * x + z * z) / (raio * raio) + v * v;
+            if (d <= 0.92 + 0.14 * mundo.random.nextDouble()) casca.add(pes.offset(x, y, z));
         }
-        // Pedras soltas encostadas no pé.
+        // Lascas que subiram junto, encostadas no pé.
         for (Direction d : Direction.Plane.HORIZONTAL)
-            if (mundo.random.nextInt(3) > 0) casca.add(pes.relative(d, a + 1).relative(d.getClockWise(), mundo.random.nextInt(2 * a + 1) - a));
+            if (mundo.random.nextInt(3) > 0) casca.add(pes.relative(d, a).relative(d.getClockWise(), mundo.random.nextInt(3) - 1));
         Lutadores.tocarEm(mundo, alvo.position(), Sons.TERRA, 2F, 1.15F);
 
         int[] t = {0};
@@ -211,7 +214,12 @@ final class Terra {
                 for (BlockPos b : casca) {
                     if (b.getY() - pes.getY() != k) continue;
                     BlockState feito = Mundo.terraDaqui(solo, mundo.random, false);
-                    if (feito.is(BlockTags.DIRT) && mundo.random.nextInt(3) > 0) feito = (mundo.random.nextBoolean() ? Blocks.COBBLESTONE : Blocks.PACKED_MUD).defaultBlockState();
+                    // Terra socada, com pedra aparecendo em manchas e mais embaixo.
+                    if (feito.is(BlockTags.DIRT)) {
+                        double veio = Math.sin(b.getX() * 1.3 + b.getY() * 0.9) + Math.cos(b.getZ() * 1.1 - b.getY() * 0.7) - 0.25 * k;
+                        if (veio > 0.35) feito = (mundo.random.nextInt(3) == 0 ? Blocks.STONE : Blocks.COBBLESTONE).defaultBlockState();
+                        else if (mundo.random.nextInt(4) == 0) feito = Blocks.PACKED_MUD.defaultBlockState();
+                    }
                     Mundo.por(p, b, feito, 72 - k);
                     Mundo.poeira(mundo, Vec3.atCenterOf(b), solo, 3, 0.3);
                 }

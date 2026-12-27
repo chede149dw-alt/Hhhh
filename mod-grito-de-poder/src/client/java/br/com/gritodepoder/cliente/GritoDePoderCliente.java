@@ -2,6 +2,7 @@ package br.com.gritodepoder.cliente;
 
 import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.Sons;
+import br.com.gritodepoder.cliente.fala.VozesPorPerto;
 import br.com.gritodepoder.cliente.render.CabeloSaiyajin;
 import br.com.gritodepoder.cliente.render.DesenhoPoderes;
 import br.com.gritodepoder.cliente.render.Efeitos;
@@ -10,7 +11,9 @@ import br.com.gritodepoder.entidade.GolpeSolto;
 import br.com.gritodepoder.poder.Fase;
 import br.com.gritodepoder.poder.Poder;
 import br.com.gritodepoder.rede.EfeitoS2C;
+import br.com.gritodepoder.rede.EsperasS2C;
 import br.com.gritodepoder.rede.EstadoS2C;
+import br.com.gritodepoder.rede.FalaS2C;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -51,9 +54,13 @@ public class GritoDePoderCliente implements ClientModInitializer {
 
         ClientPlayNetworking.registerGlobalReceiver(EstadoS2C.TYPE, (e, ctx) -> receberEstado(ctx.client(), e));
         ClientPlayNetworking.registerGlobalReceiver(EfeitoS2C.TYPE, (e, ctx) -> Efeitos.receber(e));
+        ClientPlayNetworking.registerGlobalReceiver(EsperasS2C.TYPE, (e, ctx) -> Esperas.receber(e));
+        ClientPlayNetworking.registerGlobalReceiver(FalaS2C.TYPE, (f, ctx) -> VozesPorPerto.receber(ctx.client(), f));
         ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> mc.execute(() -> {
             Visoes.limpar();
             Efeitos.limpar();
+            Esperas.limpar();
+            VozesPorPerto.limpar();
         }));
         ClientTickEvents.END_CLIENT_TICK.register(GritoDePoderCliente::tick);
 
@@ -84,6 +91,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
         if (mc.level == null || mc.player == null || mc.isPaused()) return;
         Visoes.tick(mc.player.getId());
         Efeitos.tick();
+        Esperas.tick();
         Tremor.tick();
         for (VisaoLutador v : Visoes.todas()) {
             Entity e = mc.level.getEntity(v.entidade);

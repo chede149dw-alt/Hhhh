@@ -1,11 +1,15 @@
 package br.com.gritodepoder;
 
 import br.com.gritodepoder.entidade.GolpeSolto;
+import br.com.gritodepoder.fala.ChatDeVoz;
 import br.com.gritodepoder.poder.Lutadores;
 import br.com.gritodepoder.poder.Mundo;
 import br.com.gritodepoder.poder.Poder;
 import br.com.gritodepoder.rede.EfeitoS2C;
+import br.com.gritodepoder.rede.EsperasS2C;
 import br.com.gritodepoder.rede.EstadoS2C;
+import br.com.gritodepoder.rede.FalaC2S;
+import br.com.gritodepoder.rede.FalaS2C;
 import br.com.gritodepoder.rede.VozC2S;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ModInitializer;
@@ -48,6 +52,10 @@ public class GritoDePoder implements ModInitializer {
     public static final GameRules.Key<GameRules.BooleanValue> QUEBRAM_BLOCOS = GameRuleRegistry.register(
             "poderesQuebramBlocos", GameRules.Category.PLAYER, GameRuleFactory.createBooleanRule(true));
 
+    /** /gamerule chatDeVoz false desliga a conversa por proximidade no servidor inteiro. */
+    public static final GameRules.Key<GameRules.BooleanValue> CHAT_DE_VOZ = GameRuleRegistry.register(
+            "chatDeVoz", GameRules.Category.CHAT, GameRuleFactory.createBooleanRule(true));
+
     public static final EntityType<GolpeSolto> GOLPE = Registry.register(
             BuiltInRegistries.ENTITY_TYPE, id("golpe"),
             EntityType.Builder.<GolpeSolto>of(GolpeSolto::new, MobCategory.MISC)
@@ -62,15 +70,25 @@ public class GritoDePoder implements ModInitializer {
         Sons.registrar();
 
         PayloadTypeRegistry.playC2S().register(VozC2S.TYPE, VozC2S.CODEC);
+        PayloadTypeRegistry.playC2S().register(FalaC2S.TYPE, FalaC2S.CODEC);
+        PayloadTypeRegistry.playS2C().register(FalaS2C.TYPE, FalaS2C.CODEC);
         PayloadTypeRegistry.playS2C().register(EstadoS2C.TYPE, EstadoS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(EsperasS2C.TYPE, EsperasS2C.CODEC);
         PayloadTypeRegistry.playS2C().register(EfeitoS2C.TYPE, EfeitoS2C.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(VozC2S.TYPE, (voz, ctx) -> Lutadores.ouvir(ctx.player(), voz));
+        ServerPlayNetworking.registerGlobalReceiver(FalaC2S.TYPE, (fala, ctx) -> ChatDeVoz.falar(ctx.player(), fala));
 
         ServerTickEvents.END_SERVER_TICK.register(Lutadores::tick);
-        ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> Lutadores.esquecer(h.getPlayer()));
+        ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> {
+            Lutadores.sair(h.getPlayer());
+            ChatDeVoz.esquecer(h.getPlayer());
+        });
         // Antes de salvar e fechar, o que era passageiro (parede, gelo) volta a ser como era.
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> Mundo.desfazerTudo());
-        ServerLifecycleEvents.SERVER_STOPPED.register(s -> Lutadores.limpar());
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+            Lutadores.limpar();
+            ChatDeVoz.limpar();
+        });
 
         AttackEntityCallback.EVENT.register((jogador, mundo, mao, alvo, hit) -> {
             if (jogador instanceof ServerPlayer sp && Lutadores.acertarComRasengan(sp, alvo.position().add(0, alvo.getBbHeight() * 0.5, 0)))
@@ -103,6 +121,7 @@ public class GritoDePoder implements ModInitializer {
                                 c.getSource().sendFailure(Component.translatable("gritodepoder.comando.desconhecido"));
                                 return 0;
                             }
+                            Lutadores.liberar(c.getSource().getPlayerOrException());
                             Lutadores.ouvir(c.getSource().getPlayerOrException(),
                                     new VozC2S((byte) p.ordinal(), VozC2S.SOLTAR, 0.8F));
                             return 1;

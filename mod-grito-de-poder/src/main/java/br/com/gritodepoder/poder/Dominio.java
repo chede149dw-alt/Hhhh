@@ -21,7 +21,7 @@ final class Dominio {
 
     static void abrir(ServerPlayer p, Lutador l) {
         ServerLevel mundo = p.serverLevel();
-        Lutadores.gastar(p, l, Poder.EXPANSAO_DE_DOMINIO.custo);
+        Lutadores.pagar(p, l, Poder.EXPANSAO_DE_DOMINIO, Poder.EXPANSAO_DE_DOMINIO.custo);
         double raio = 16 + 8 * l.volume;
         float dano = 3.2F * l.forca();
         Vec3 c = p.position(), frente = Mira.frentePlana(p);

@@ -27,7 +27,37 @@ final class Lutador {
     int transformado;
     final Set<Integer> jaAcertados = new HashSet<>();
 
+    /** Ticks que faltam para cada golpe poder sair de novo, na ordem de Poder. */
+    final int[] esperas = new int[Poder.TODOS.length];
+    boolean esperasMudaram = true;
+    /** O golpe que já gastou ki: quando ele acabar, começa a espera dele. Desistir de carregar não custa nada. */
+    private Poder pago;
+
     boolean sujo = true;
+
+    void pagar(Poder p) {
+        if (pago != null && pago != p) esperar(pago);
+        pago = p;
+    }
+
+    private void esperar(Poder p) {
+        esperas[p.ordinal()] = p.espera * 20;
+        esperasMudaram = true;
+    }
+
+    /** Segundos que faltam, arredondados para cima; 0 = liberado. */
+    int faltam(Poder p) {
+        return (esperas[p.ordinal()] + 19) / 20;
+    }
+
+    void liberarTudo() {
+        java.util.Arrays.fill(esperas, 0);
+        esperasMudaram = true;
+    }
+
+    void passarTempo() {
+        for (int i = 0; i < esperas.length; i++) if (esperas[i] > 0) esperas[i]--;
+    }
 
     void comecar(Poder p, Fase f, int duracao) {
         poder = p;
@@ -47,6 +77,9 @@ final class Lutador {
     }
 
     void parar() {
+        // A espera da transformação só começa quando ela termina.
+        if (pago != null && !pago.transformacao()) esperar(pago);
+        pago = null;
         poder = null;
         fase = null;
         carga = 0;
@@ -63,8 +96,16 @@ final class Lutador {
     }
 
     void transformar(Poder p, int ticks) {
+        destransformar();
         aura = p;
         transformado = ticks;
+        sujo = true;
+    }
+
+    void destransformar() {
+        if (aura != null) esperar(aura);
+        aura = null;
+        transformado = 0;
         sujo = true;
     }
 }

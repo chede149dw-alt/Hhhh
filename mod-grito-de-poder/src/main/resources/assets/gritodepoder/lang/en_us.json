@@ -91,5 +91,10 @@
   "subtitles.gritodepoder.vazio": "Void devours",
   "subtitles.gritodepoder.tempo_para": "Time stops",
   "subtitles.gritodepoder.tempo_volta": "Time resumes",
-  "subtitles.gritodepoder.dominio": "Domain opens"
+  "subtitles.gritodepoder.dominio": "Domain opens",
+  "gritodepoder.espere": "%s is back in %s s",
+  "gritodepoder.tela.chat": "Voice chat: %s",
+  "gritodepoder.tela.chat.explica": "Anyone within 48 blocks hears you. Close up your voice is clear; far away it is quiet and muffled. Other people's volume is under Options > Music & Sounds > Voice/Speech.",
+  "gritodepoder.tela.custo": " (%s ki, %s s cooldown)",
+  "gamerule.chatDeVoz": "Proximity voice chat"
 }

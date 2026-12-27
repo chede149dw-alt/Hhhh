@@ -15,6 +15,10 @@ public final class Decisor {
     /** Golpes de um grito só, na posição da classe deles; as outras posições têm regra própria. */
     private static final Poder[] SOZINHOS = new Poder[CLASSES];
     private static final float[] LIMIAR = new float[CLASSES];
+    /** Quadros de 20 ms seguidos para valer. Conversa comum às vezes dá um pico de 60 ms; grito de verdade dura bem mais. */
+    private static final int[] SEGUIDOS = new int[CLASSES];
+    /** Quadros de descanso depois de valer. */
+    private static final int DESCANSO = 40;
 
     static {
         for (int k = 3; k <= 6; k++) SOZINHOS[k] = Poder.values()[k - 1];
@@ -23,10 +27,11 @@ public final class Decisor {
         java.util.Arrays.fill(LIMIAR, 0.55F);
         LIMIAR[KAME] = LIMIAR[HA] = 0.5F;
         LIMIAR[VAI] = 0.6F;
+        java.util.Arrays.fill(SEGUIDOS, 5);
+        // Estes três são sílabas curtas. O HA e o VAI só contam com um golpe carregando, e o KAME só começa a carga.
+        SEGUIDOS[KAME] = SEGUIDOS[HA] = SEGUIDOS[VAI] = 3;
     }
 
-    /** Quadros de 20 ms: quantos seguidos para valer, e quantos de descanso depois. */
-    private static final int SEGUIDOS = 3, DESCANSO = 40;
     /** O "HAAA", o "VAI" e o "Santuário" só contam até este tempo depois do começo do golpe. */
     private static final int VALIDADE_KAME = 400, VALIDADE_GENKI = 1000, VALIDADE_EXPANSAO = 600;
 
@@ -37,7 +42,7 @@ public final class Decisor {
     public void quadro(float[] chances, Poder carregando, Consumer<Evento> saida) {
         for (int k = 0; k < LIMIAR.length; k++) {
             seguidos[k] = chances[k] > LIMIAR[k] ? seguidos[k] + 1 : 0;
-            if (seguidos[k] != SEGUIDOS || agora < liberadoEm[k]) continue;
+            if (seguidos[k] != SEGUIDOS[k] || agora < liberadoEm[k]) continue;
             liberadoEm[k] = agora + DESCANSO;
             switch (k) {
                 case KAME -> {

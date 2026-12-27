@@ -6,7 +6,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** O que o jogador falou. O áudio nunca sai do computador dele: só vai o poder, a ação e o volume (0 a 1). */
+/** O golpe que o jogador falou, já reconhecido no computador dele: o poder, a ação e o volume (0 a 1). */
 public record VozC2S(byte poder, byte acao, float volume) implements CustomPacketPayload {
     public static final byte INICIAR = 0, VOLUME = 1, SOLTAR = 2;
 

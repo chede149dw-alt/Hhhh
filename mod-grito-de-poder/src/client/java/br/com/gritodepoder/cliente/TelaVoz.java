@@ -6,6 +6,7 @@ import br.com.gritodepoder.poder.Poder;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -35,7 +36,12 @@ public final class TelaVoz extends Screen {
             c.salvar();
             GritoDePoderCliente.voz().motor().trocarMicrofone();
             b.setMessage(nomeMicrofone());
-        }).bounds(x, y, 310, 20).build());
+        }).bounds(x, y, 203, 20).build());
+        addRenderableWidget(Button.builder(chat(), b -> {
+            c.chatDeVoz = !c.chatDeVoz;
+            c.salvar();
+            b.setMessage(chat());
+        }).bounds(x + 207, y, 103, 20).tooltip(Tooltip.create(Component.translatable("gritodepoder.tela.chat.explica"))).build());
         addRenderableWidget(new Sensibilidade(x, y + 24, 153, 20));
         addRenderableWidget(Button.builder(modo(), b -> {
             c.segurarParaFalar = !c.segurarParaFalar;
@@ -47,8 +53,12 @@ public final class TelaVoz extends Screen {
 
     private Component nomeMicrofone() {
         String m = Config.get().microfone;
-        String curto = font.plainSubstrByWidth(m, 220);
+        String curto = font.plainSubstrByWidth(m, 130);
         return Component.translatable("gritodepoder.tela.microfone", m.isEmpty() ? Component.translatable("gritodepoder.tela.padrao") : Component.literal(curto));
+    }
+
+    private static Component chat() {
+        return Component.translatable("gritodepoder.tela.chat", Component.translatable(Config.get().chatDeVoz ? "options.on" : "options.off"));
     }
 
     private static Component modo() {
@@ -82,10 +92,10 @@ public final class TelaVoz extends Screen {
             if (emCima) apontado = p;
             if (p == agora) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0xFF000000 | Brilho.escurecer(p.cor, 0.45));
             else if (emCima) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0x50FFFFFF);
-            g.drawString(font, font.plainSubstrByWidth(p == Poder.EXPANSAO_DE_DOMINIO ? "Expansão de Domínio" : p.nome, 108), cx, cy, Brilho.clarear(p.cor, p == agora ? 0.7 : 0.25));
+            g.drawString(font, font.plainSubstrByWidth(p == Poder.EXPANSAO_DE_DOMINIO ? "Expansão de Domínio" : p.nome, 108), cx, cy, Esperas.segundos(p) > 0 ? Brilho.escurecer(p.cor, 0.5) : Brilho.clarear(p.cor, p == agora ? 0.7 : 0.25));
         }
         Poder ajuda = apontado != null ? apontado : agora;
-        Component dica = ajuda == null ? Component.translatable("gritodepoder.tela.aponte") : Component.translatable("gritodepoder.ajuda." + ajuda.id);
+        Component dica = ajuda == null ? Component.translatable("gritodepoder.tela.aponte") : Component.translatable("gritodepoder.ajuda." + ajuda.id).append(Component.translatable("gritodepoder.tela.custo", ajuda.custo, ajuda.espera).withStyle(net.minecraft.ChatFormatting.GRAY));
         g.drawCenteredString(font, dica, width / 2, height - 40, ajuda == null ? 0x909090 : 0xFFFFFF);
     }
 

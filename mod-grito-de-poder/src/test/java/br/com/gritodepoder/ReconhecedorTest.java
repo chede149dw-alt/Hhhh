@@ -67,7 +67,8 @@ class ReconhecedorTest {
     void haSozinhoNaoSoltaNada() {
         Decisor d = new Decisor();
         List<Decisor.Evento> ev = new ArrayList<>();
-        float[] ha = {0, 1, 0, 0, 0, 0, 0, 0};
+        float[] ha = new float[31];
+        ha[1] = 1;
         for (int i = 0; i < 20; i++) d.quadro(ha, null, ev::add);
         assertTrue(ev.isEmpty());
         Decisor e = new Decisor();

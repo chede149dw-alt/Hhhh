@@ -91,5 +91,10 @@
   "subtitles.gritodepoder.vazio": "Vazio devora",
   "subtitles.gritodepoder.tempo_para": "O tempo para",
   "subtitles.gritodepoder.tempo_volta": "O tempo volta",
-  "subtitles.gritodepoder.dominio": "Domínio se abre"
+  "subtitles.gritodepoder.dominio": "Domínio se abre",
+  "gritodepoder.espere": "%s volta em %s s",
+  "gritodepoder.tela.chat": "Chat de voz: %s",
+  "gritodepoder.tela.chat.explica": "Quem estiver a até 48 blocos escuta você. De perto a voz chega inteira; de longe, baixa e abafada. O volume das outras pessoas fica em Opções > Música e sons > Voz/Fala.",
+  "gritodepoder.tela.custo": " (%s de ki, espera %s s)",
+  "gamerule.chatDeVoz": "Chat de voz por proximidade"
 }

@@ -2,6 +2,7 @@ package br.com.gritodepoder.cliente.voz;
 
 import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.cliente.Config;
+import br.com.gritodepoder.cliente.fala.Transmissor;
 import br.com.gritodepoder.poder.Poder;
 
 import javax.sound.sampled.AudioFormat;
@@ -18,9 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.function.Consumer;
 
 /**
  * Escuta o microfone numa thread própria e reconhece os golpes no próprio computador, sem internet.
+ * O mesmo áudio alimenta o chat de voz quando ele está ligado.
  * O jogo só lê {@link #volume}, {@link #estado} e a fila de eventos.
  */
 public final class MotorVoz {
@@ -36,8 +39,14 @@ public final class MotorVoz {
     private volatile boolean ativo = true;
     private volatile boolean trocarMicrofone;
     private volatile Poder carregando;
+    private volatile boolean transmitindo;
+    /** A voz do jogador está indo para quem está perto. */
+    public volatile boolean noAr;
+    private final Consumer<byte[]> enviarFala;
 
-    public MotorVoz() {
+    /** @param enviarFala recebe a voz já comprimida; é chamado na thread do microfone */
+    public MotorVoz(Consumer<byte[]> enviarFala) {
+        this.enviarFala = enviarFala;
         Thread t = new Thread(this::rodar, "grito-voz");
         t.setDaemon(true);
         t.start();
@@ -45,6 +54,11 @@ public final class MotorVoz {
 
     public void ativar(boolean sim) {
         ativo = sim;
+    }
+
+    /** Liga ou desliga o envio da voz para o chat por proximidade. */
+    public void transmitir(boolean sim) {
+        transmitindo = sim;
     }
 
     public void trocarMicrofone() {
@@ -98,7 +112,11 @@ public final class MotorVoz {
         try (Fonte fonte = abrirFonte()) {
             Reamostrador ream = new Reamostrador((int) fonte.formato.getSampleRate(), fonte.formato.getChannels());
             Medidor medidor = new Medidor();
-            byte[] bytes = new byte[(int) fonte.formato.getSampleRate() / 20 * fonte.formato.getFrameSize()];
+            Transmissor transmissor = new Transmissor();
+            // De 20 em 20 ms, para a conversa não atrasar; o volume continua medido em pedaços de 50 ms.
+            byte[] bytes = new byte[(int) fonte.formato.getSampleRate() / 50 * fonte.formato.getFrameSize()];
+            short[] trecho = new short[Reamostrador.TAXA / 20];
+            int noTrecho = 0;
             short[] pcm = new short[Reamostrador.TAXA / 10];
             Decisor decisor = new Decisor();
             rec.zerar();
@@ -112,12 +130,22 @@ public final class MotorVoz {
                     if (ouvia) rec.zerar();
                     ouvia = false;
                     volume = 0;
+                    noAr = false;
+                    transmissor.calar();
                     estado = Estado.PAUSADO;
                     continue;
                 }
                 ouvia = true;
                 estado = Estado.OUVINDO;
-                volume = medidor.medir(pcm, amostras, Config.get().sensibilidade);
+                for (int i = 0; i < amostras; i++) {
+                    trecho[noTrecho++] = pcm[i];
+                    if (noTrecho < trecho.length) continue;
+                    volume = medidor.medir(trecho, noTrecho, Config.get().sensibilidade);
+                    noTrecho = 0;
+                }
+                if (transmitindo) transmissor.ouvir(pcm, amostras, volume, enviarFala);
+                else transmissor.calar();
+                noAr = transmissor.noAr();
 
                 rec.ouvir(pcm, amostras, chances -> decisor.quadro(chances, carregando, eventos::add));
             }
@@ -125,6 +153,7 @@ public final class MotorVoz {
             if (estado != Estado.SEM_MICROFONE) GritoDePoder.LOG.warn("Microfone indisponível: {}", e.toString());
             estado = Estado.SEM_MICROFONE;
             volume = 0;
+            noAr = false;
             // Tenta de novo sozinho: o jogador pode plugar o microfone com o jogo aberto.
             for (int i = 0; i < 30 && !trocarMicrofone; i++) Thread.sleep(100);
         }
@@ -136,6 +165,7 @@ public final class MotorVoz {
         final AudioFormat formato;
         private final TargetDataLine linha;
         private final AudioInputStream arquivo;
+        private long hora = System.nanoTime();
 
         Fonte(AudioFormat formato, TargetDataLine linha, AudioInputStream arquivo) {
             this.formato = formato;
@@ -149,7 +179,8 @@ public final class MotorVoz {
                 return n == 0 && !linha.isOpen() ? -1 : n;
             }
             // Arquivo de teste: toca em tempo real e depois fica em silêncio.
-            Thread.sleep(50);
+            hora = Math.max(hora + 20_000_000, System.nanoTime() - 200_000_000);
+            Thread.sleep(Math.max(0, (hora - System.nanoTime()) / 1_000_000));
             int n = arquivo.readNBytes(b, 0, b.length);
             java.util.Arrays.fill(b, n, b.length, (byte) 0);
             return b.length;

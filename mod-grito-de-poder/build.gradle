@@ -33,11 +33,13 @@ loom {
         demo {
             client()
             source sourceSets.demo
-            runDir 'run/demo'
+            // -Pnome e -Ppasta deixam abrir dois jogos ao mesmo tempo (cena "conversa", com um servidor local).
+            runDir "run/${findProperty('pasta') ?: 'demo'}"
             property 'demo.cena', (findProperty('cena') ?: 'kamehameha').toString()
+            property 'demo.servidor', (findProperty('servidor') ?: '').toString()
             property 'demo.hora', (findProperty('hora') ?: '6000').toString()
             if (findProperty('wav')) property 'gritodepoder.wav', findProperty('wav').toString()
-            programArgs '--width', '1280', '--height', '720', '--username', 'Goku'
+            programArgs '--width', '1280', '--height', '720', '--username', (findProperty('nome') ?: 'Goku').toString()
         }
     }
 }
@@ -51,6 +53,9 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    // Compressão da voz (Opus em Java puro), para o chat por proximidade. Vai dentro do .jar.
+    implementation include("io.github.jaredmdobson:concentus:1.0.2")
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
