@@ -102,8 +102,7 @@ def eu(p, skin):
     """animatrônico com a skin de quem filma: juntas de metal, queixo solto, olhos acesos"""
     t = Tela(3); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0))
     im = t.im
-    for a, b in ((11, 11), (13, 11)):      # olhos da própria skin: um amarelo, um azul
-        for y in (11, 12): t.luz.putpixel((a if a == 11 else 13, y), im.getpixel((a if a == 11 else 13, y))[:3] + (255,)); 
+    # olhos da própria skin: um amarelo, um azul
     for y in (11, 12):
         for x in (10, 13): t.luz.putpixel((x, y), im.getpixel((x, y))[:3] + (255,))
     MET = '#7d8490'
