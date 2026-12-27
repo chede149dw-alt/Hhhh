@@ -360,3 +360,24 @@ def pistola(p):
     t = Tela(36); t.peca('base', 'corpo', '#3a3d44', (-1, -3, -8), (2, 3, 9), (0, 24, 0)); t.peca('trilho', 'base', '#565b66', (-1, -4, -8.5), (2, 1, 9), infla=.05); t.peca('cabo', 'base', '#6b4526', (-1, -.4, -.6), (2, 5, 2), giro=(14, 0, 0)); t.peca('gat', 'base', '#24262b', (-.5, 0, -2.6), (1, 1, 1)); t.peca('mira', 'base', '#24262b', (-.5, -5, -8), (1, 1, 1))
     t.peca('fogo', 'base', '#fff2a0', (-2, -4, -13), (4, 4, 4), brilha=True); t.peca('fogob', 'base', '#ff8a1e', (-3.5, -5.5, -15), (7, 7, 7), so_luz=True)
     return t.salvar(p, 'pistola')
+
+# ---------------------------------------------------------------- estilo novo: conversa em primeira pessoa
+def simbolos(p):
+    """símbolos de anime em 3D: veia de raiva, exclamação, gota, coração"""
+    t = Tela(42)
+    for n, c in (('veia', '#e8263c'), ('excl', '#ffd21f'), ('gota', '#5bc0ff'), ('cora', '#ff5b8f')): t.peca(n, 'corpo', c, (-.5, -.5, -.5), (1, 1, 1), infla=-.45)
+    for i, (x, y) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))): t.peca(f'v{i}a', 'veia', '#e8263c', (min(x, x * 3.2), y * 1 - .5, -.6), (2.2, 1, 1), brilha=True); t.peca(f'v{i}b', 'veia', '#e8263c', (x - .5, min(y, y * 3.2), -.6), (1, 2.2, 1), brilha=True)
+    t.peca('e0', 'excl', '#ffd21f', (-1, -5, -1), (2, 6, 2), brilha=True); t.peca('e1', 'excl', '#ffd21f', (-1, 2, -1), (2, 2, 2), brilha=True)
+    t.peca('g0', 'gota', '#5bc0ff', (-2, -1, -1), (4, 4, 2), brilha=True); t.peca('g1', 'gota', '#5bc0ff', (-1, -3, -1), (2, 2, 2), brilha=True); t.peca('g2', 'gota', '#5bc0ff', (-.5, -4.4, -.5), (1, 2, 1), brilha=True); t.peca('g3', 'gota', '#ffffff', (-1.3, 0, -1.3), (1, 1, 1), brilha=True)
+    for i, (x, y, w, h) in enumerate(((-3, -2, 2, 2), (1, -2, 2, 2), (-3, -1, 6, 2), (-2, 1, 4, 1), (-1, 2, 2, 1))): t.peca(f'c{i}', 'cora', '#ff5b8f', (x, y, -1), (w, h, 2), brilha=True)
+    return t.salvar(p, 'simbolos')
+
+def moca(p, skin):
+    """a skin mandada para a personagem do estilo novo: o rosto troca inteiro (aberto, fechado, corado), sem dobrar nada"""
+    t = Tela(43); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#b18c78'
+    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 3, 1), (x, -4, -4), infla=.012); t.peca('lin' + n[-1], n, '#281812', (0, 2, -.05), (2, 1, 1), infla=.014)
+    for n, x in (('corD', -3), ('corE', 1)): t.peca(n, 'cabeca', '#d98a80', (0, 0, -.03), (2, 1, 1), (x, -1, -4), infla=.012); t.peca('forte' + n[-1], 'cabeca', '#e2607a', (0, 0, -.06), (2, 1, 1), (x, -1, -4), infla=.016)
+    for i, x in enumerate((-3.0, -2.0, 1.0, 2.0)): t.peca(f'ris{i}', 'cabeca', '#b52a4c', (0, 0, -.12), (1, 1, 1), (x, -1, -4), giro=(0, 0, 20), infla=-.3)
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#281812', (0, -.5, -.55), (2, 1, 1), (x, -4.7, -4), infla=-.2)
+    t.peca('boca', 'cabeca', '#6e2a30', (-.75, 0, -.06), (1.5, 1, 1), (0, -1, -4), infla=-.02); t.peca('gota', 'cabeca', '#79cfff', (-.5, 0, -.7), (1, 2, 1), (3.2, -7.4, -4), infla=.02); t.peca('gotab', 'gota', '#e6f7ff', (-.5, 0, -.9), (1, 1, 1), infla=-.25)
+    v = t.salvar(p, 'moca'); v['fino'] = True; return v

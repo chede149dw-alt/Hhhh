@@ -6,7 +6,8 @@ from PIL import Image, ImageDraw, ImageFont
 pasta, saida, *linhas = sys.argv[1:]; pasta = Path(pasta)
 fonte = Path(__file__).resolve().parents[2] / 'video-teste/public/fonts/inter-latin-800-normal.woff2'
 t = Image.new('RGBA', (1080, 1920)); d = ImageDraw.Draw(t); n = 82
-while max(d.textlength(l, font=ImageFont.truetype(str(fonte), n)) for l in linhas) > 900: n -= 2     # nunca corta nas bordas
+linhas = [l for l in linhas if l]
+while linhas and max(d.textlength(l, font=ImageFont.truetype(str(fonte), n)) for l in linhas) > 900: n -= 2     # nunca corta nas bordas
 f = ImageFont.truetype(str(fonte), n)
 for i, l in enumerate(linhas):
     d.text((540, 250 + i * 100), l, font=f, fill='white', anchor='mm', stroke_width=9, stroke_fill='black')
@@ -29,6 +30,8 @@ if 'clarao' in cam:
 if 'visor' in cam:
     extra = ['-loop', '1', '-framerate', '30', '-i', pasta / 'visor.png']
     filtro += f"[3]fps=30[vis];[{base}][vis]overlay=x=0:y='14*sin(t*2.1)':shortest=1:enable='gte(t,{cam['visor']})'[q];"; base = 'q'
+# legenda.ass (opcional): palavra por palavra, feita por legenda.py
+if (pasta / 'legenda.ass').exists(): filtro += f"[{base}]ass={pasta / 'legenda.ass'}:fontsdir={Path(__file__).resolve().parent / 'fontes'}[l];"; base = 'l'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30', '-i', pasta / 'quadros/%05d.png', '-i', pasta / 'titulo.png', '-i', pasta / 'som.wav', *extra,
     '-filter_complex', filtro + f'[{base}][1]overlay=format=auto,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[2]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,pan=stereo|c0=c0|c1=c0[a]',
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
