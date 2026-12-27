@@ -93,7 +93,7 @@ final class Letreiros {
         float escala = Math.min(balao ? Math.max(t * foco, 1.4F) : t * foco, g.guiWidth() * 0.9F / larg), meia = larg * escala / 2, x = g.guiWidth() / 2F + v.x * foco, y0 = g.guiHeight() / 2F - v.y * foco;
         if (x < -meia || x > g.guiWidth() + meia) return;
         x = Mth.clamp(x, meia + 4, g.guiWidth() - meia - 4);
-        y0 = Mth.clamp(y0, g.guiHeight() * 0.235F, g.guiHeight() * 0.86F);
+        y0 = Mth.clamp(y0, g.guiHeight() * 0.28F, g.guiHeight() * 0.86F);
         ps.pushPose();
         ps.translate(x, y0, 0);
         ps.scale(escala, escala, 1);
