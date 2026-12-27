@@ -89,7 +89,7 @@ class Episodio:
     def camera(s, t, k):
         i = next((i for i, p in enumerate(s.planos) if t < p[1]), len(s.planos) - 1); de, ate, cam, alvo, fov, mao = s.planos[i]; c, m = vetor(t, cam), vetor(t, alvo); l = s.ml['eu'][k] if 'eu' in s.ml else 0; tr = sum(f * math.exp(-(t - a) * d) for a, f, d in s.treme if t >= a)
         c = [c[0] + ruido(t, 11) * .028 * mao, c[1] + ruido(t, 14) * .018 * mao + ar(t / 3.4) * .022 * mao, c[2]]; dx, dy, dz = (m[j] - c[j] for j in range(3))
-        return [c[0], c[1] - 1.62, c[2], math.degrees(math.atan2(-dx, dz)) % 360 + ruido(t, 12) * .8 * mao + tr * math.sin(t * 60), -math.degrees(math.atan2(dy, math.hypot(dx, dz))) + ruido(t, 13) * .6 * mao + math.sin(t * 7) * l * .5 * mao + tr * math.sin(t * 71)], round(vetor(t, fov)), i
+        return [c[0], c[1] - 1.62, c[2], math.degrees(math.atan2(-dx, dz)) % 360 + ruido(t, 12) * .8 * mao + tr * .8 * math.sin(t * 36), -math.degrees(math.atan2(dy, math.hypot(dx, dz))) + ruido(t, 13) * .6 * mao + math.sin(t * 7) * l * .5 * mao + tr * .8 * math.sin(t * 43)], round(vetor(t, fov), 3), i
     MAOS = dict(aponta=lambda t: ([-82, -20, -4], [40, 0, 0]), duas=lambda t: ([-62 + 3 * S(t * 7), -20, -4], [-62 + 3 * S(t * 7 + 1), 20, 4]), segura=lambda t: ([-72 + 2 * S(t * 2), -14, 0], [40, 0, 0]), minera=lambda t: ([-70 - 34 * abs(S(t * 9)), -16, 0], [40, 0, 0]), oferece=lambda t: ([-76 + 2 * S(t * 3), -20, -4], [-76 + 2 * S(t * 3), 20, 4]), pesca=lambda t: ([-66 + 3 * S(t * 1.6), -18, 0], [40, 0, 0]), esquerda=lambda t: ([40, 0, 0], [-80, 20, 4]))
     def bracos(s, t, cam):
         w, d, e = 0, [40, 0, 0], [40, 0, 0]

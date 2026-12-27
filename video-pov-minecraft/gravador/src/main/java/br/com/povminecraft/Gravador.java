@@ -96,7 +96,7 @@ public class Gravador implements ClientModInitializer {
         /** Hora do mundo; sem isto, a do servidor. */
         Long hora;
         /** Abertura da lente deste plano, em graus. */
-        Integer fov;
+        Float fov;
         /** Primeiro quadro depois de um corte: é desenhado várias vezes, para o shader não misturar com o plano anterior. */
         boolean corte;
         /** Inventário e barra de itens por cima da imagem; sem isto, não aparecem. */
@@ -320,13 +320,18 @@ public class Gravador implements ClientModInitializer {
         j.yHeadRot = j.yHeadRotO = j.yBodyRot = j.yBodyRotO = (float) c[3];
     }
 
+    /** Campo de visão exato do quadro (mixin ZoomLiso). */
+    public static Float zoom() {
+        return quadro < 0 || quadro >= cena.quadros.size() ? null : cena.quadros.get(quadro).fov;
+    }
+
     /** Põe câmera e atores no lugar exato do quadro (de novo antes do desenho, porque o tick mexe neles). */
     public static void posar() {
         if (quadro < 0 || quadro >= cena.quadros.size()) return;
         Minecraft mc = Minecraft.getInstance();
         Quadro q = cena.quadros.get(quadro);
         aplicarCamera(mc, q);
-        if (q.fov != null) mc.options.fov().set(q.fov);
+        if (q.fov != null) mc.options.fov().set(Math.clamp(Math.round(q.fov), 30, 110));
         if (q.hora != null) mc.level.setDayTime(q.hora);
         mc.getToasts().clear();
         q.atores.forEach((nome, m) -> {
