@@ -57,6 +57,8 @@ dependencies {
     // Compressão da voz (Opus em Java puro), para o chat por proximidade. Vai dentro do .jar.
     implementation include("io.github.jaredmdobson:concentus:1.0.2")
 
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -93,3 +95,11 @@ java {
 }
 
 test { useJUnitPlatform() }
+
+// Abre o jogo com o .jar final, igual ao de quem instala (nomes de produção, sem nada do ambiente de desenvolvimento).
+tasks.register('runJar', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    runDir = file('run/jar')
+    useXVFB = false
+    if (findProperty('wav')) jvmArgs.add("-Dgritodepoder.wav=${findProperty('wav')}")
+    if (findProperty('mundo')) programArgs.addAll('--quickPlaySingleplayer', findProperty('mundo').toString())
+}
