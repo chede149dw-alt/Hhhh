@@ -86,4 +86,3 @@ def cratera(ep, t, cx, cz, R, livre=lambda x, z: True):
             if d > R + 1.6 or not livre(x, z): continue
             if d < R * .62: ep.ev(t, f'bloco {x} -61 {z} air', f'bloco {x} -62 {z} ' + r.choice(['cobblestone', 'coarse_dirt', 'cobblestone', 'magma_block']))
             elif d < R: ep.ev(t, f'bloco {x} -61 {z} ' + r.choice(['cobblestone', 'coarse_dirt', 'andesite']))
-            elif r.random() < .3 and x + .5 > cx: ep.ev(t, f'bloco {x} -60 {z} ' + r.choice(['cobblestone_slab', 'andesite_slab', 'cobblestone_slab']))
