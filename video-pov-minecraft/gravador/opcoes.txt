@@ -16,3 +16,4 @@ ao:true
 lang:pt_br
 skipMultiplayerWarning:true
 entityDistanceScaling:5.0
+fovEffectScale:0.0

@@ -206,3 +206,52 @@ def ze(p):
     t.peca('nariz', 'cabeca', '#c4845c', (-1, -1, -1.2), (2, 2, 1), (0, -3.2, -4), infla=-.1)
     t.peca('aba', 'cabeca', '#d9b75c', (-6, -1, -6), (12, 1, 12), (0, -6.8, 0)); t.peca('copa', 'cabeca', '#cfab4e', (-4, -3, -4), (8, 3, 8), (0, -7.6, 0), infla=.1); t.peca('fita', 'cabeca', '#7a1f1f', (-4, -1, -4), (8, 1, 8), (0, -7.5, 0), infla=.18)
     return t.salvar(p, 'ze')
+
+# ------------------------------------------------ dois amigos e um diamante
+def voce(p, skin):
+    """a skin de quem pediu, com pálpebras, sobrancelhas e boca que mexem"""
+    t = Tela(11); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#e3e1ea'
+    for n, x in (('palpD', -2), ('palpE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.12), (1, 2, 1), (x, -5, -4), infla=.03)
+    for n, x in (('sobD', -2.6), ('sobE', .6)): t.peca(n, 'cabeca', '#1c1a22', (0, -.5, -.55), (2, 1, 1), (x, -5.8, -4), infla=-.14)
+    t.peca('boca', 'cabeca', '#3a1218', (-1, 0, -.15), (2, 1, 1), (0, -2, -4), infla=-.02); t.peca('dentes', 'boca', '#f4f1ea', (-.5, -.1, -.22), (1, 1, 1), infla=-.24)
+    return t.salvar(p, 'voce')
+
+def juca(p):
+    """Juca: capacete de mineiro com lanterna, sardas, dentão, moletom azul e mochila estufada."""
+    t = Tela(12); PELE = '#efbf95'; CAB = '#c4531c'
+    for q in ('cabeca', 'direito', 'esquerdo'): t.tudo(q, PELE, .03)
+    t.pinta('cabeca', CAB, 0, 3); t.pinta('cabeca', CAB, 0, 7, ('tras',)); t.pinta('cabeca', CAB, 0, 5, ('dir', 'esq')); rosto(t, PELE, '#3a6ea8', '#9c3f12')
+    t.px('cabeca', 'frente', [(1, 5), (6, 5), (0, 5), (7, 5)], '#d98f62')
+    A = '#2f62b0'
+    for q in ('corpo', 'direito', 'esquerdo'): t.tudo(q, A)
+    for q in ('direito', 'esquerdo'): t.pinta(q, PELE, 9, 12, var=.03); t.pinta(q, PELE, lados=('baixo',)); t.pinta(q, '#f0c63c', 8, 9)
+    t.px('corpo', 'frente', [(1, j) for j in range(9)] + [(6, j) for j in range(9)], '#7a4a24'); t.px('corpo', 'frente', [(3, 6), (4, 6), (2, 7), (3, 7), (4, 7), (5, 7)], '#264f90')
+    for q in ('pdireita', 'pesquerda'): t.tudo(q, '#6a5136'); t.pinta(q, '#33261a', 9, 12); t.pinta(q, '#33261a', lados=('baixo',))
+    t.peca('dentao', 'cabeca', '#fbf8ee', (-1, 0, -.2), (2, 1, 1), (0, -2.1, -4), infla=-.2)
+    t.peca('capacete', 'cabeca', '#f0b81e', (-4, -3, -4), (8, 3, 8), (0, -6.4, 0), infla=.5); t.peca('aba', 'capacete', '#d99f12', (-3, -1, -3), (6, 1, 3), (0, .3, -4)); t.peca('friso', 'capacete', '#d99f12', (-1, -4, -4), (2, 1, 8), infla=.35)
+    t.peca('suporte', 'capacete', '#4a4a52', (-1.5, -2.5, -1.6), (3, 2, 1), (0, 0, -4)); t.peca('lanterna', 'suporte', '#fff2b0', (-1, -2.3, -2.2), (2, 2, 1), brilha=True, infla=-.15)
+    t.peca('mochila', 'corpo', '#8a5a2c', (-4, 0, 0), (8, 9, 5), (0, .8, 2.2)); t.peca('bolsoD', 'mochila', '#6e4620', (-5.5, 4, 1), (2, 4, 3)); t.peca('bolsoE', 'mochila', '#6e4620', (3.5, 4, 1), (2, 4, 3))
+    t.peca('tampa', 'mochila', '#a06c38', (-4.5, -1, 0), (9, 2, 6), (0, 0, 0), infla=.1); t.peca('fivela', 'tampa', '#e8c94a', (-1, .5, 5.8), (2, 3, 1), infla=-.1)
+    t.peca('suorD', 'cabeca', '#7fd4ff', (-.5, 0, -.4), (1, 2, 1), (-3.4, -6, -4), infla=-.12); t.peca('suorE', 'cabeca', '#7fd4ff', (-.5, 0, -.4), (1, 2, 1), (3.4, -5, -4), infla=-.12)
+    t.peca('lagrima', 'cabeca', '#7fd4ff', (-.5, 0, -.4), (1, 2, 1), (1.8, -3.2, -4), infla=-.1)
+    return t.salvar(p, 'juca')
+
+def item_solto(p, nome, item):
+    """sem corpo: só cópias de um item do jogo"""
+    v = Tela(13).salvar(p, nome); v['item'] = item; return v
+
+def galinha(p):
+    """a galinha do jogo: mesmas caixas do modelo original e a textura lida do cliente instalado (não vai para o repositório)"""
+    import zipfile
+    from pathlib import Path
+    t = Tela(15); B = '#f3f0e6'; X, Y = 0, 208
+    with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as j, j.open('assets/minecraft/textures/entity/chicken.png') as a: t.im.paste(Image.open(a).convert('RGBA'), (X, Y))
+    def real(nome, pai, uv, de, tam, eixo=(0, 0, 0), giro=(0, 0, 0)): t.pecas.append(dict(nome=nome, pai=pai, uv=[X + uv[0], Y + uv[1]], eixo=list(eixo), de=list(de), tam=list(tam), infla=0, giro=list(giro)))
+    # "tronco" e "pescoco" são só articulações, escondidas dentro do corpo e da cabeça
+    t.peca('tronco', 'corpo', B, (-.5, -1.5, -.5), (1, 1, 1), (0, 17, 0), infla=-.3); real('penas', 'tronco', (0, 9), (-3, -4, -3), (6, 8, 6), (0, -1, 0), (90, 0, 0))
+    real('asaD', 'tronco', (24, 13), (0, 0, -3), (1, 4, 6), (-4, -4, 0)); real('asaE', 'tronco', (24, 13), (-1, 0, -3), (1, 4, 6), (4, -4, 0))
+    t.peca('pescoco', 'tronco', B, (-.5, -2, -1), (1, 1, 1), (0, -2, -4), infla=-.3); real('cara', 'pescoco', (0, 0), (-2, -6, -2), (4, 6, 3))
+    real('bico', 'cara', (14, 0), (-2, -4, -4), (4, 2, 2)); real('barbela', 'cara', (14, 4), (-1, -2, -3), (2, 2, 2))
+    for n, x in (('pD', -2), ('pE', 1)): real(n, 'corpo', (26, 0), (-1, 0, -3), (3, 5, 3), (x, 19, 1))
+    t.peca('oculos', 'cara', '#15151c', (-2.5, -1, -.6), (5, 2, 1), (0, -4.4, -2)); t.peca('hasteD', 'oculos', '#15151c', (-2.6, -.6, 0), (1, 1, 3), infla=-.2); t.peca('hasteE', 'oculos', '#15151c', (1.6, -.6, 0), (1, 1, 3), infla=-.2)
+    return t.salvar(p, 'galinha')

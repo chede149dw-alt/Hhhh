@@ -93,6 +93,10 @@ public class Gravador implements ClientModInitializer {
         List<String> eventos;
         /** Hora do mundo; sem isto, a do servidor. */
         Long hora;
+        /** Abertura da lente deste plano, em graus. */
+        Integer fov;
+        /** Primeiro quadro depois de um corte: é desenhado várias vezes, para o shader não misturar com o plano anterior. */
+        boolean corte;
     }
 
     public static class Marca {
@@ -120,6 +124,7 @@ public class Gravador implements ClientModInitializer {
     /** -1 enquanto o cenário carrega; depois, o quadro que está sendo desenhado. */
     private static int quadro = -1;
     private static long inicio, ultimoReal;
+    private static int comEventos = -1, repetidos;
     private static final ExecutorService gravadores = Executors.newFixedThreadPool(3);
     private static final Semaphore vagas = new Semaphore(8);
 
@@ -240,7 +245,10 @@ public class Gravador implements ClientModInitializer {
         }
         posar();
         List<String> eventos = cena.quadros.get(quadro).eventos;
-        if (eventos != null) eventos.forEach(e -> evento(mc, e));
+        if (eventos != null && comEventos < quadro) {
+            comEventos = quadro;
+            eventos.forEach(e -> evento(mc, e));
+        }
         mc.noRender = !SO_ESTES.isEmpty() && !SO_ESTES.contains(quadro);
         long agora = inicio + quadro * 1000L / QPS;
         if (mc.noRender) quadro++;
@@ -296,6 +304,7 @@ public class Gravador implements ClientModInitializer {
         Minecraft mc = Minecraft.getInstance();
         Quadro q = cena.quadros.get(quadro);
         aplicarCamera(mc, q);
+        if (q.fov != null) mc.options.fov().set(q.fov);
         if (q.hora != null) mc.level.setDayTime(q.hora);
         mc.getToasts().clear();
         q.atores.forEach((nome, m) -> {
@@ -330,6 +339,8 @@ public class Gravador implements ClientModInitializer {
     public static void salvar() {
         if (quadro < 0 && espera > 10) imagensAntes++;
         if (quadro < 0 || quadro >= cena.quadros.size()) return;
+        if (cena.quadros.get(quadro).corte && repetidos++ < 7) return;
+        repetidos = 0;
         int n = quadro++;
         var img = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget());
         vagas.acquireUninterruptibly();

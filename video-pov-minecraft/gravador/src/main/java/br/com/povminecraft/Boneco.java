@@ -21,8 +21,11 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -38,6 +41,8 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
         float tamanho = 1;
         /** Gigantes têm luz própria: a do bloco onde estão os pés não serve. -1 = luz do lugar. */
         int luz = -1;
+        /** Em vez de um corpo, mostra este item do jogo; cada peça "g..." do roteiro é uma cópia dele. */
+        String item;
         List<Peca> pecas;
     }
 
@@ -59,6 +64,7 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
         textura = carregar(pasta.resolve(v.textura), nome);
         brilho = v.brilho == null ? null : carregar(pasta.resolve(v.brilho), nome + "_brilho");
         addLayer(new Luz(this));
+        if (v.item != null) addLayer(new Itens(this));
     }
 
     public static ResourceLocation carregar(Path arq, String nome) {
@@ -151,6 +157,7 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
             hat.copyFrom(head);
             if (m.pecas != null) m.pecas.forEach((nome, v) -> {
                 ModelPart p = nomes.get(nome);
+                if (p == null) return;
                 p.resetPose();
                 p.xRot += rad(v[0]); p.yRot += rad(v[1]); p.zRot += rad(v[2]);
                 p.x += v[3]; p.y += v[4]; p.z += v[5];
@@ -161,6 +168,36 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
 
         private static void girar(ModelPart p, float[] g) {
             p.setRotation(rad(g[0]), rad(g[1]), rad(g[2]));
+        }
+    }
+
+    private static class Itens extends RenderLayer<Zombie, Modelo> {
+        private final ItemStack item;
+
+        Itens(Boneco b) {
+            super(b);
+            item = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(b.v.item)));
+        }
+
+        @Override
+        public void render(PoseStack p, MultiBufferSource buf, int luz, Zombie z, float a, float s, float pt, float i, float y, float x) {
+            var m = Gravador.marca(z);
+            if (m == null || m.pecas == null) return;
+            m.pecas.forEach((nome, v) -> {
+                if (v[6] < 0.01F) return;
+                p.pushPose();
+                p.translate(v[3] / 16, v[4] / 16, v[5] / 16);
+                p.mulPose(Axis.ZP.rotationDegrees(180));
+                p.mulPose(Axis.YP.rotationDegrees(v[1]));
+                p.mulPose(Axis.XP.rotationDegrees(v[0]));
+                p.mulPose(Axis.ZP.rotationDegrees(v[2]));
+                p.scale(v[6], v[7], v[8]);
+                Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, 0xF00000, OverlayTexture.NO_OVERLAY, p, buf, z.level(), 0);
+                // brilho próprio: com shader, a luz das tochas deixava o diamante verde
+                var atlas = RenderType.eyes(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS);
+                Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, p, r -> buf.getBuffer(atlas), z.level(), 0);
+                p.popPose();
+            });
         }
     }
 
