@@ -6,6 +6,8 @@ import br.com.gritodepoder.rede.EfeitoS2C;
 import br.com.gritodepoder.rede.EstadoS2C;
 import com.google.gson.Gson;
 import com.mojang.brigadier.StringReader;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -29,6 +31,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
@@ -88,6 +91,8 @@ public class Gravador implements ClientModInitializer {
         double[] cam;
         Map<String, Marca> atores;
         List<String> eventos;
+        /** Hora do mundo; sem isto, a do servidor. */
+        Long hora;
     }
 
     public static class Marca {
@@ -173,6 +178,7 @@ public class Gravador implements ClientModInitializer {
     private static LivingEntity criar(Minecraft mc, String nome, Ator a) {
         LivingEntity e = (LivingEntity) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(a.tipo)).create(mc.level);
         e.setId(-1000 - elenco.size());
+        e.noCulling = true;
         if (a.itens != null) a.itens.forEach((lugar, item) -> vestir(mc, e, lugar, item));
         if (a.nome != null) nomes.put(nome, a.nome);
         if (a.visual != null) {
@@ -241,6 +247,10 @@ public class Gravador implements ClientModInitializer {
         return agora;
     }
 
+    public static long nanos(long real) {
+        return quadro < 0 ? real : (inicio + quadro * 1000L / QPS) * 1_000_000L;
+    }
+
     private static void evento(Minecraft mc, String e) {
         String[] p = e.split(" ");
         try {
@@ -258,6 +268,9 @@ public class Gravador implements ClientModInitializer {
                 case "fala" -> falas.put(p[1], e.substring(6 + p[1].length()));
                 case "cala" -> falas.remove(p[1]);
                 case "nome" -> nomes.put(p[1], e.substring(6 + p[1].length()));
+                case "fogos" -> mc.level.createFireworks(Double.parseDouble(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3]), 0, 0, 0,
+                        List.of(new FireworkExplosion(FireworkExplosion.Shape.valueOf(p[4]), new IntArrayList(Arrays.stream(p[5].split(",")).mapToInt(x -> Integer.parseInt(x, 16)).toArray()),
+                                IntList.of(0xFFFFFF), true, true)));
                 case "balancar" -> mc.player.swing(InteractionHand.MAIN_HAND);
                 default -> throw new IllegalArgumentException(e);
             }
@@ -283,6 +296,7 @@ public class Gravador implements ClientModInitializer {
         Minecraft mc = Minecraft.getInstance();
         Quadro q = cena.quadros.get(quadro);
         aplicarCamera(mc, q);
+        if (q.hora != null) mc.level.setDayTime(q.hora);
         mc.getToasts().clear();
         q.atores.forEach((nome, m) -> {
             LivingEntity e = elenco.get(nome);

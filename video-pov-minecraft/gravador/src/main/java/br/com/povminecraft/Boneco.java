@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.monster.Zombie;
 
@@ -35,6 +36,8 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
     public static class Visual {
         String textura, brilho;
         float tamanho = 1;
+        /** Gigantes têm luz própria: a do bloco onde estão os pés não serve. -1 = luz do lugar. */
+        int luz = -1;
         List<Peca> pecas;
     }
 
@@ -51,7 +54,7 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
     private final Visual v;
 
     public Boneco(EntityRendererProvider.Context ctx, Path pasta, String nome, Visual v) {
-        super(ctx, new Modelo(montar(v), v), 0.45F * v.tamanho);
+        super(ctx, new Modelo(montar(v), v), v.tamanho > 4 ? 0 : 0.45F * v.tamanho);
         this.v = v;
         textura = carregar(pasta.resolve(v.textura), nome);
         brilho = v.brilho == null ? null : carregar(pasta.resolve(v.brilho), nome + "_brilho");
@@ -87,7 +90,7 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
                             .addBox(p.de[0], p.de[1], p.de[2], p.tam[0], p.tam[1], p.tam[2], new CubeDeformation(p.infla)),
                     PartPose.offsetAndRotation(p.eixo[0], p.eixo[1], p.eixo[2], rad(g[0]), rad(g[1]), rad(g[2]))));
         }
-        return LayerDefinition.create(m, 128, 128).bakeRoot();
+        return LayerDefinition.create(m, 128, 256).bakeRoot();
     }
 
     static float rad(float g) {
@@ -97,6 +100,16 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
     @Override
     public ResourceLocation getTextureLocation(Zombie z) {
         return textura;
+    }
+
+    @Override
+    protected int getBlockLightLevel(Zombie z, BlockPos p) {
+        return v.luz < 0 ? super.getBlockLightLevel(z, p) : v.luz;
+    }
+
+    @Override
+    protected int getSkyLightLevel(Zombie z, BlockPos p) {
+        return v.luz < 0 ? super.getSkyLightLevel(z, p) : 15;
     }
 
     @Override

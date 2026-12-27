@@ -16,3 +16,8 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 
 `ferramentas/pizzaria.py <pasta>` faz o papel do `animar.py` nesta cena; `ferramentas/bonecos.py` pinta e monta os personagens
 (Nando, Fornalha, capivara, tucano, tatu e o boneco com a skin de quem filma, `cenas/pizzaria/skin.png`). Todos são originais.
+
+## Shaders e cena da Lua
+
+- `ferramentas/baixar_shaders.sh` baixa Iris, Sodium e o pacote Complementary Reimagined (a licença permite usar em vídeo). Depois, `SHADER=1 ferramentas/filmar.sh ...`. Sai perto de 1 quadro por segundo.
+- `ferramentas/lua.py <pasta>`: cena da Lua. Dona Lua, Seu Sol e Seu Zé estão em `bonecos.py`.

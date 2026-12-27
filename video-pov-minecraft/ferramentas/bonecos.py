@@ -1,4 +1,4 @@
-"""Pinta as texturas (128x128: corpo de jogador em cima à esquerda, cores chapadas no resto) e lista as peças de cada personagem."""
+"""Pinta as texturas (128x256: corpo de jogador em cima à esquerda, cores chapadas no resto) e lista as peças de cada personagem."""
 import random
 from PIL import Image, ImageDraw
 
@@ -8,7 +8,7 @@ def tom(c, f): return tuple(max(0, min(255, int(v * f))) for v in c[:3]) + (255,
 class Tela:
     CAIXAS = dict(cabeca=(0, 0, 8, 8, 8), corpo=(16, 16, 8, 12, 4), direito=(40, 16, 4, 12, 4), esquerdo=(32, 48, 4, 12, 4), pdireita=(0, 16, 4, 12, 4), pesquerda=(16, 48, 4, 12, 4))
     def __init__(s, semente=1):
-        s.im = Image.new('RGBA', (128, 128)); s.luz = Image.new('RGBA', (128, 128), (0, 0, 0, 255)); s.r = random.Random(semente); s.cores = {}; s.pecas = []
+        s.im = Image.new('RGBA', (128, 256)); s.luz = Image.new('RGBA', (128, 256), (0, 0, 0, 255)); s.r = random.Random(semente); s.cores = {}; s.pecas = []
     def face(s, parte, lado):
         """canto da face na textura; frente/tras olhando de fora"""
         u, v, w, h, d = s.CAIXAS[parte]
@@ -30,7 +30,7 @@ class Tela:
     def cor(s, c, brilha=False, var=.06):
         """retângulo 64x16 de uma cor só, para as peças extras"""
         if (c, brilha) not in s.cores:
-            n = len(s.cores); x, y = (64, n * 16) if n < 8 else (0, 64 + (n - 8) * 16); assert n < 12, 'cores demais'
+            n = len(s.cores); x, y = (64, n * 16) if n < 8 else (0, 64 + (n - 8) * 16) if n < 12 else (n % 2 * 64, 128 + (n - 12) // 2 * 16); assert n < 28, 'cores demais'
             for i in range(64):
                 for j in range(16):
                     s.im.putpixel((x + i, y + j), tom(hexa(c), 1 + s.r.uniform(-var, var)))
@@ -145,3 +145,64 @@ def tatu(p):
     for i in range(4): t.peca(f'casco{i}', 'corpo', '#7a6654' if i % 2 else '#8f7a64', (-4.5, 0, 0), (9, 3, 3), (0, i * 3 - .2, 1.6), infla=.15 + .1 * (i in (1, 2)))
     for q, x in (('direito', -1), ('esquerdo', 1)): t.peca('baq' + q, q, '#d9b77a', (-.5, 0, -8), (1, 1, 9), (x, 9, 0), infla=-.15)
     return t.salvar(p, 'tatu', 1.25)
+
+# ------------------------------------------------ gigantes do céu (só a cabeça do corpo base é pintada; o resto fica transparente)
+def lua(p):
+    """Dona Lua: cara quadrada cheia de crateras, touca de dormir, rojão espetado na testa."""
+    t = Tela(7); B = '#d9dce8'; t.tudo('cabeca', B, .05); C = '#aab0c6'; C2 = '#969db6'
+    for l, pts in dict(frente=[(0, 0), (1, 0), (0, 1), (7, 5), (7, 6), (6, 7), (0, 6), (3, 0)], dir=[(2, 2), (3, 2), (2, 3), (5, 5), (6, 5), (6, 6), (1, 6)], esq=[(1, 1), (5, 2), (5, 3), (4, 3), (2, 6), (3, 6)], cima=[(2, 2), (5, 5), (5, 4)], baixo=[(2, 3), (5, 5), (4, 5)], tras=[(2, 2), (3, 2), (5, 5), (2, 6)]).items(): t.px('cabeca', l, pts, C)
+    for l in ('frente', 'dir', 'esq', 'cima', 'baixo', 'tras'):      # brilho próprio
+        x, y, w, h = t.face('cabeca', l)
+        for i in range(w):
+            for j in range(h): t.luz.putpixel((x + i, y + j), tom(t.im.getpixel((x + i, y + j)), .42))
+    for n, x in (('olhoD', -2), ('olhoE', 2)):
+        t.peca(n, 'cabeca', '#ffffff', (-1, -1, -.3), (2, 2, 1), (x, -4.4, -4), brilha=True, infla=.02); t.peca('pup' + n[-1], n, '#2b2f55', (-.5, -.5, -.6), (1, 1, 1), (0, 0, 0))
+        t.peca('palp' + n[-1], 'cabeca', C2, (-1, 0, -.75), (2, 2, 1), (x, -5.4, -4), infla=.1); t.peca('sob' + n[-1], 'cabeca', '#767e9c', (-1.2, -.5, -.9), (2, 1, 1), (x, -5.9, -4), infla=-.1)
+    t.peca('bocha', 'cabeca', '#e9a9b8', (-.5, -.5, -.2), (1, 1, 1), (-3.2, -2.4, -4), infla=-.05); t.peca('bochb', 'cabeca', '#e9a9b8', (-.5, -.5, -.2), (1, 1, 1), (3.2, -2.4, -4), infla=-.05)
+    t.peca('boca', 'cabeca', '#3a2338', (-1.5, 0, -.25), (3, 1, 1), (0, -2.1, -4)); t.peca('dentes', 'boca', '#f4f1e6', (-1, 0, -.35), (2, 1, 1), infla=-.28)
+    t.peca('touca', 'cabeca', '#4b3a8c', (-4, -1, -4), (8, 2, 8), (0, -8, 0), infla=.25); t.peca('touca2', 'touca', '#5a47a5', (-3, -3, -3), (6, 3, 6), (.4, -1, 0), giro=(0, 0, 10)); t.peca('touca3', 'touca2', '#4b3a8c', (0, -2, -2), (5, 3, 4), (1, -2, 0), giro=(0, 0, 38))
+    t.peca('pompom', 'touca3', '#f3d873', (0, -1, -1), (2, 2, 2), (4.6, .2, 0), brilha=True)
+    t.peca('queimado', 'cabeca', '#2b2424', (-1, -1, -.12), (2, 2, 1), (2.4, -6.9, -4), infla=.05); t.peca('rojao', 'queimado', '#d8432f', (-.5, -.5, -2.6), (1, 1, 3), (0, 0, 0), giro=(28, -30, 0), infla=-.12); t.peca('vareta', 'rojao', '#c9a36a', (-.5, -.5, -5), (1, 1, 3), (0, .1, 0), infla=-.36)
+    v = t.salvar(p, 'lua', 20); v['luz'] = 9; return v
+
+def mao(p):
+    """luva gigante da Lua: palma para cima, dedos que fecham"""
+    t = Tela(8); L = '#e6e8f2'; D = '#d3d7e6'
+    t.peca('palma', 'cabeca', L, (-4, -1, -4), (8, 2, 8)); t.peca('punho', 'cabeca', '#4b3a8c', (-3, -1.3, 4), (6, 3, 3), infla=.3); t.peca('barra', 'cabeca', '#f3d873', (-3, -1.3, 7), (6, 3, 1), infla=.5)
+    for i in range(4): t.peca(f'dedo{i}', 'cabeca', D, (-1, -1, -3), (2, 2, 3), (-3 + i * 2, 0, -4), infla=-.08); t.peca(f'ponta{i}', f'dedo{i}', L, (-1, -1, -3), (2, 2, 3), (0, 0, -3), infla=-.12)
+    t.peca('polegar', 'cabeca', D, (-3, -1, -1), (3, 2, 2), (-4, 0, 0), infla=-.05); t.peca('polegarb', 'polegar', L, (-3, -1, -1), (3, 2, 2), (-3, 0, 0), infla=-.1)
+    v = t.salvar(p, 'mao', 9); v['luz'] = 9; return v
+
+def sol(p):
+    """Seu Sol: cubo de fogo de óculos escuros, raios que giram."""
+    t = Tela(9); O = '#ffb01f'; t.tudo('cabeca', O, .06)
+    for l in ('frente', 'dir', 'esq', 'cima', 'baixo', 'tras'):
+        x, y, w, h = t.face('cabeca', l)
+        for i in range(w):
+            for j in range(h):
+                if min(i, j, w - 1 - i, h - 1 - j) == 0: t.im.putpixel((x + i, y + j), tom(hexa('#ff8a12'), 1 + t.r.uniform(-.06, .06)))
+                t.luz.putpixel((x + i, y + j), tom(t.im.getpixel((x + i, y + j)), .75))
+    for n, x in (('lenteD', -2.05), ('lenteE', 2.05)): t.peca(n, 'cabeca', '#15151c', (-1.5, -1, -.5), (3, 2, 1), (x, -4.6, -4), infla=.05); t.peca('reflexo' + n[-1], n, '#ff6a3a', (-1.2, -.8, -.75), (1, 1, 1), infla=-.2, brilha=True)
+    t.peca('ponte', 'cabeca', '#15151c', (-1, -.5, -.4), (2, 1, 1), (0, -5, -4), infla=-.1)
+    for n, x, g in (('sobD', -2, 16), ('sobE', 2, -16)): t.peca(n, 'cabeca', '#b84a08', (-1.4, -.5, -.8), (3, 1, 1), (x, -6.4, -4), giro=(0, 0, g))
+    t.peca('boca', 'cabeca', '#5a1606', (-2, 0, -.3), (4, 1, 1), (0, -2.4, -4)); t.peca('dentes', 'boca', '#fff3d6', (-1.5, 0, -.4), (3, 1, 1), infla=-.28)
+    t.peca('coroa', 'cabeca', '#ff8a12', (-1, -1, 0), (2, 2, 1), (0, -4, 1.5), brilha=True)
+    for i in range(12): t.peca(f'raio{i}', 'coroa', '#ff9d1c' if i % 2 else '#ffd34a', (-1, -9 - (i % 2), 0), (2, 3 + (i % 2), 1), (0, 0, 0), giro=(0, 0, i * 30), brilha=True)
+    v = t.salvar(p, 'sol', 26); v['luz'] = 15; return v
+
+def ze(p):
+    """Seu Zé: vizinho fofoqueiro, chapéu de palha, bigodão branco, camisa xadrez."""
+    t = Tela(10); PELE = '#d49a72'
+    for q in ('cabeca', 'direito', 'esquerdo'): t.tudo(q, PELE, .03)
+    t.pinta('cabeca', '#e4e1da', 2, 6, ('dir', 'esq')); t.pinta('cabeca', '#e4e1da', 1, 6, ('tras',)); rosto(t, PELE, '#5a3a1e', '#f0eee8')
+    for q in ('corpo', 'direito', 'esquerdo'):
+        for l in ('dir', 'frente', 'esq', 'tras', 'cima'):
+            x, y, w, h = t.face(q, l)
+            for i in range(w):
+                for j in range(h if q == 'corpo' else min(h, 9)): t.ponto(x + i, y + j, hexa('#7a1f1f' if (i // 2 + j // 2) % 2 else '#b83a30'), .04)
+    t.pinta('corpo', '#3c5a8c', 7, 12); t.px('corpo', 'frente', [(1, j) for j in range(7)] + [(6, j) for j in range(7)], '#3c5a8c'); t.px('corpo', 'frente', [(1, 6), (6, 6)], '#e8c94a')
+    for q in ('pdireita', 'pesquerda'): t.tudo(q, '#3c5a8c'); t.pinta(q, '#4a3222', 9, 12); t.pinta(q, '#4a3222', lados=('baixo',))
+    t.peca('bigD', 'cabeca', '#f0eee8', (-3, -.5, -.6), (3, 1, 1), (0, -2.5, -4), giro=(0, 0, -12), infla=.15); t.peca('bigE', 'cabeca', '#f0eee8', (0, -.5, -.6), (3, 1, 1), (0, -2.5, -4), giro=(0, 0, 12), infla=.15)
+    t.peca('nariz', 'cabeca', '#c4845c', (-1, -1, -1.2), (2, 2, 1), (0, -3.2, -4), infla=-.1)
+    t.peca('aba', 'cabeca', '#d9b75c', (-6, -1, -6), (12, 1, 12), (0, -6.8, 0)); t.peca('copa', 'cabeca', '#cfab4e', (-4, -3, -4), (8, 3, 8), (0, -7.6, 0), infla=.1); t.peca('fita', 'cabeca', '#7a1f1f', (-4, -1, -4), (8, 1, 8), (0, -7.5, 0), infla=.18)
+    return t.salvar(p, 'ze')
