@@ -21,3 +21,4 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 
 - `ferramentas/baixar_shaders.sh` baixa Iris, Sodium e o pacote Complementary Reimagined (a licença permite usar em vídeo). Depois, `SHADER=1 ferramentas/filmar.sh ...`. Sai perto de 1 quadro por segundo.
 - `ferramentas/lua.py <pasta>`: cena da Lua. Dona Lua, Seu Sol e Seu Zé estão em `bonecos.py`.
+- `ferramentas/diamante.py <pasta> [a|b]`: dois amigos e um diamante. `a`: a galinha leva sem ninguém ver; `b`: ela engole na cara dos dois e a mochila entrega o Juca. O diamante e a galinha são os originais do jogo (a textura da galinha é lida do cliente instalado, não fica no repositório).
