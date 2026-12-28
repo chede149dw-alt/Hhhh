@@ -28,6 +28,7 @@ def eventos(prob, versos=False):
     Feitiço só conta quando os versos vêm na ordem; com versos=True cada verso aceito também aparece na lista."""
     ev = []; seg = np.zeros(len(CLASSES), int); trava = np.zeros(len(CLASSES), int); kame = -10 ** 6
     feit, foi, quando = None, 0, 0
+    grito = -10 ** 6
     for q, linha in enumerate(prob):
         if feit and q - quando > VALIDADE_VERSO: feit = None
         for k, c in enumerate(CLASSES):
@@ -50,6 +51,9 @@ def eventos(prob, versos=False):
                 trava[k] = q + DESCANSO
                 if c == "ha" and q - kame > 400: continue  # HA só vale com Kamehameha carregando
                 if c == "vai": continue                     # idem para a Genki Dama; contado à parte
+                if c not in ("kame", "ha", "genki_dama", "expansao_de_dominio", "santuario"):
+                    if q - grito < 25: continue  # um grito, um golpe
+                    grito = q
                 if c == "kame": kame = q
                 if c == "ha": kame = -10 ** 6
                 ev.append(((q + 1) * .02, c))

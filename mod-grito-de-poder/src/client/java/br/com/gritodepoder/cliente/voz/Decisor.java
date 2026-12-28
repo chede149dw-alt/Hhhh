@@ -59,6 +59,12 @@ public final class Decisor {
     /** Feitiço sendo recitado, quantos versos já foram e quando foi o último. */
     private Poder feitico;
     private int ultimoChamado = Integer.MIN_VALUE / 2;
+    /** Depois do chamado, quanto cada armadura já somou e em que quadro sai a decisão (-1: ninguém passou ainda). */
+    private final float[] somaArmadura = new float[CLASSES];
+    private int decideEm = -1;
+    /** Um grito só solta um golpe: nomes parecidos que acendem juntos ficam com o primeiro. */
+    private static final int UM_POR_GRITO = 25, SO_ARMADURA = 300, ESPERA_ARMADURA = 10;
+    private int ultimoGrito = Integer.MIN_VALUE / 2;
     private int versos, ultimoVerso;
 
     private final int[] seguidos = new int[LIMIAR.length], liberadoEm = new int[LIMIAR.length];
@@ -95,6 +101,8 @@ public final class Decisor {
     /** @param carregando golpe que está carregando agora no jogo, ou null */
     public void quadro(float[] chances, Poder carregando, Consumer<Evento> saida) {
         if (feitico != null && agora - ultimoVerso > VALIDADE_VERSO) feitico = null;
+        if (agora - ultimoChamado <= VALIDADE_CHAMADO) for (int k = NOVOS; k < CONSTELACAO; k++) if (SOZINHO_ARMADURA[k]) somaArmadura[k] += chances[k];
+        if (decideEm >= 0 && agora >= decideEm) vestir(saida);
         for (int k = 0; k < LIMIAR.length; k++) {
             seguidos[k] = chances[k] > LIMIAR[k] ? seguidos[k] + 1 : 0;
             if (seguidos[k] != SEGUIDOS[k] || agora < liberadoEm[k]) continue;
@@ -105,6 +113,7 @@ public final class Decisor {
             // No meio de um feitiço, uma palavra parecida com outro golpe não pode estragar tudo.
             if (feitico != null && versos >= 2) continue;
             liberadoEm[k] = agora + DESCANSO;
+            if (SOZINHOS[k] != null && !SOZINHO_ARMADURA[k] && (agora - ultimoGrito < UM_POR_GRITO || agora - ultimoChamado < SO_ARMADURA)) continue;
             if (k != HA && k != VAI) ultimoEvento = agora;
             switch (k) {
                 case KAME -> {
@@ -136,19 +145,32 @@ public final class Decisor {
                 }
                 case CONSTELACAO -> {
                     ultimoChamado = agora;
+                    decideEm = -1;
+                    java.util.Arrays.fill(somaArmadura, 0);
                     saida.accept(new Evento(Tipo.CHAMADO, Poder.ARMADURA_ARIES));
                 }
                 default -> {
                     // O nome da armadura só vale logo depois do chamado: "armadura de peixes" solto é conversa.
                     if (SOZINHO_ARMADURA[k]) {
-                        if (agora - ultimoChamado > VALIDADE_CHAMADO) continue;
-                        ultimoChamado = Integer.MIN_VALUE / 2;
+                        if (agora - ultimoChamado <= VALIDADE_CHAMADO && decideEm < 0) decideEm = agora + ESPERA_ARMADURA;
+                        continue;
                     }
+                    ultimoGrito = agora;
                     saida.accept(new Evento(Tipo.DISPARO, SOZINHOS[k]));
                 }
             }
         }
         agora++;
+    }
+
+    /** Os doze nomes começam igual ("armadura de"): vale a que somou mais chance, não a que acendeu primeiro. */
+    private void vestir(Consumer<Evento> saida) {
+        int melhor = NOVOS;
+        for (int k = NOVOS; k < CONSTELACAO; k++) if (somaArmadura[k] > somaArmadura[melhor]) melhor = k;
+        decideEm = -1;
+        ultimoChamado = Integer.MIN_VALUE / 2;
+        ultimoGrito = agora;
+        saida.accept(new Evento(Tipo.DISPARO, SOZINHOS[melhor]));
     }
 
     /** Os versos valem na ordem. Um pode ter escapado do microfone; dois, não. */

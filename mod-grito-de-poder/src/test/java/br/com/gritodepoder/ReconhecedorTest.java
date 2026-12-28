@@ -110,6 +110,34 @@ class ReconhecedorTest {
         assertTrue(!soltou(recitar(trovao, 1, 2, 3, 0, 0, 0, 0, 0, 4, 5), Poder.TROVAO));
     }
 
+    /** Os nomes parecidos acendem juntos: sai a armadura mais provável, e nenhum golpe se mete no meio. */
+    @Test
+    void depoisDoChamadoSoVemAArmaduraMaisProvavel() {
+        int leao = Decisor.NOVOS + Poder.ARMADURA_LEAO.ordinal() - Poder.HADOUKEN.ordinal(), touro = Decisor.NOVOS + Poder.ARMADURA_TOURO.ordinal() - Poder.HADOUKEN.ordinal();
+        Decisor d = new Decisor();
+        List<Decisor.Evento> ev = new ArrayList<>();
+        float[] chama = new float[Decisor.CLASSES], nome = new float[Decisor.CLASSES];
+        chama[Decisor.CONSTELACAO] = 0.9F;
+        nome[touro] = 0.5F;
+        nome[leao] = 0.8F;
+        nome[Decisor.NOVOS] = 0.9F;
+        for (int i = 0; i < 20; i++) d.quadro(chama, null, ev::add);
+        for (int i = 0; i < 30; i++) d.quadro(nome, null, ev::add);
+        assertEquals(List.of(Tipo.CHAMADO, Tipo.DISPARO), ev.stream().map(Decisor.Evento::tipo).toList());
+        assertEquals(Poder.ARMADURA_LEAO, ev.get(1).poder());
+    }
+
+    @Test
+    void umGritoSoltaUmGolpeSo() {
+        float[] c = new float[Decisor.CLASSES];
+        c[Decisor.NOVOS] = 0.9F;
+        c[Decisor.NOVOS + 2] = 0.8F;
+        Decisor d = new Decisor();
+        List<Decisor.Evento> ev = new ArrayList<>();
+        for (int i = 0; i < 25; i++) d.quadro(c, null, ev::add);
+        assertEquals(1, ev.size());
+    }
+
     @Test
     void cadaClasseNovaSoltaOPoderCerto() {
         for (int k = Decisor.NOVOS; k < Decisor.CONSTELACAO; k++) {

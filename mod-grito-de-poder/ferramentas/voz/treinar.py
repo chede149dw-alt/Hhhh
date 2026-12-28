@@ -151,7 +151,9 @@ def trabalhador(fila, semente, prep, fundo):
     p = np.array([5.0 if g == "kamehameha" else 1.0 for g in nomes]); p /= p.sum()
 
     gente, conversa = GENTE
-    todos = [k for k in gente for _ in range(3 if k in ("kamehameha", "versos") else 1)]
+    # REFORCO=nome,nome: golpes que a rede ainda entende pouco aparecem cinco vezes mais.
+    fracos = os.environ.get("REFORCO", "").split(",")
+    todos = [k for k in gente for _ in range(5 if k in fracos else 3 if k in ("kamehameha", "versos") else 1)]
 
     class Pos:
         def __len__(s): return 1
