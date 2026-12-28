@@ -632,3 +632,21 @@ def cartola(p):
     t = Tela(67); t.peca('aba', 'corpo', '#1b1b22', (-4, -1, -3.6), (8, 1, 7), (0, 24 - 16, 0)); t.peca('copa', 'aba', '#24242e', (-2.6, -6, -2.4), (5, 5, 5), infla=.1); t.peca('fitah', 'aba', '#d5304a', (-2.7, -2.4, -2.5), (5, 1, 5), infla=.22)
     for n, x, g in (('gD', -3.1, 12), ('gE', .4, -12)): t.peca(n, 'corpo', '#d5304a', (x, -1.2, -.5), (2.7, 2.4, 1), (0, 24 - 9.6, -2.9), giro=(0, 0, g))
     t.peca('gn', 'corpo', '#8f1a2e', (-.6, -.6, -.8), (1.2, 1.2, 1), (0, 24 - 9.6, -2.9)); return t.salvar(p, 'cartola')
+def porta(p):
+    """a porta de abeto do jogo, solta; o pé dela fica no chão"""
+    t = Tela(68); d = 3; im = Image.new('RGBA', (16, 32)); im.paste(bloco_do_jogo('spruce_door_top').crop((0, 0, 16, 16)), (0, 0)); im.paste(bloco_do_jogo('spruce_door_bottom').crop((0, 0, 16, 16)), (0, 16)); t.im.paste(Image.new('RGBA', (38, 35), '#5a4024'), (0, 192)); t.im.paste(im, (d, 192 + d)); t.im.paste(im, (2 * d + 16, 192 + d))
+    caixa(t, 'fol', 'corpo', (0, 192), (-8, -32, -1.5), (16, 32, d), (0, 24, 0)); return t.salvar(p, 'porta')
+def janela(p):
+    t = Tela(69); t.peca('eixo', 'corpo', '#6b4a28', (-7, -14, -.8), (14, 1.6, 1.6), (0, 24, 0)); t.peca('bx', 'eixo', '#6b4a28', (-7, -1.6, -.8), (14, 1.6, 1.6)); t.peca('ld', 'eixo', '#6b4a28', (-7, -13, -.8), (1.6, 12, 1.6)); t.peca('le', 'eixo', '#6b4a28', (5.4, -13, -.8), (1.6, 12, 1.6)); t.peca('mv', 'eixo', '#7d5830', (-.6, -13, -.6), (1.2, 12, 1.2)); t.peca('mh', 'eixo', '#7d5830', (-6, -7.6, -.6), (12, 1.2, 1.2)); t.peca('vid', 'eixo', '#bfe4f2', (-6, -13, -.2), (12, 12, .4)); return t.salvar(p, 'janela')
+def carrinho(p):
+    t = Tela(70); C = '#7a7d86'; t.peca('chao', 'corpo', '#55585f', (-8, -3, -5), (16, 1, 10), (0, 24, 0)); t.peca('la', 'corpo', C, (-8, -10, -6), (16, 8, 1), (0, 24, 0)); t.peca('lb', 'corpo', C, (-8, -10, 5), (16, 8, 1), (0, 24, 0)); [t.peca(n + str(j), 'corpo', '#8b8e97', (x, -10 + 4 * j, -6), (1, 4, 12), (0, 24, 0)) for n, x in (('lc', -9), ('ld', 8)) for j in range(2)]
+    for i, (x, z) in enumerate(((-6, -6.6), (4, -6.6), (-6, 5.6), (4, 5.6))): t.peca(f'r{i}', 'corpo', '#33353b', (x, -3, z), (3, 3, 1), (0, 24, 0))
+    return t.salvar(p, 'carrinho')
+def fuligem(p, v, nome):
+    """o mesmo boneco, preto de fumaça"""
+    im = Image.open(p / v['textura']).convert('RGBA'); px = im.load(); r = random.Random(8)
+    for y in range(im.height):
+        for x in range(im.width):
+            q = px[x, y]
+            if q[3]: k = r.uniform(.13, .30); px[x, y] = (int(q[0] * k + 10), int(q[1] * k + 10), int(q[2] * k + 12), q[3])
+    im.save(p / f'{nome}.png'); w = dict(v); w['textura'] = f'{nome}.png'; w['adesivos'] = [dict(a) for a in v.get('adesivos', [])]; return w
