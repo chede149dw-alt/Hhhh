@@ -46,7 +46,7 @@ def balde(t, k):
     else: p = vetor(t, [(BA, (G + .42, -59.55, 1.22)), (46.0, (G + .42, -59.55, 1.22)), (46.5, (G, -59.27, .98)), (99, (G, -59.27, .98))]); g = 180 + (20 * S((t - 56.2) * 9) if 56.2 < t < 58.6 else 0)
     if t >= 56 and t < 58.6: p = [p[0], p[1] + .12 * abs(S((t - 56) * math.pi * 7 / 2.4)), p[2]]
     sobe = suave(t, 53.2, 54.9) if t < S3 else 1; pis = .12 if int(t * 10) % 31 == 0 else 1
-    return parado(p, g, dict(peixe=E(1, dy=9.6 * (1 - sobe), rz=4 * S(t * 2.1), ry=5 * S(t * 1.6)), sD=E(1, rz=24), sE=E(1, rz=-24), oD=E(pis, sx=1), oE=E(pis, sx=1), nD=E(1, rz=20 * S(t * 5)), nE=E(1, rz=-20 * S(t * 5))))
+    return parado(p, g, dict(peixe=E(.22 + .78 * sobe, sx=.6 + .4 * sobe, dy=4 * (1 - sobe), rz=4 * S(t * 2.1), ry=5 * S(t * 1.6)), sD=E(1, rz=24), sE=E(1, rz=-24), oD=E(pis, sx=1), oE=E(pis, sx=1), nD=E(1, rz=20 * S(t * 5)), nE=E(1, rz=-20 * S(t * 5))))
 ep.objeto('balde', CV, balde)
 CH = bonecos.chapeu(ep.saida); CH['luz'] = 13; pecas_ch = {n['nome']: E(1) for n in CH['pecas']}
 ep.objeto('ch1', CH, lambda t, k: parado((X - 1.05, -59.0 + .98, 1.35), 172, dict(eixo=E(.62))) if t >= S3 else None)
