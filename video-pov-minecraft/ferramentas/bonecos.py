@@ -627,3 +627,8 @@ def pegada(p):
 def cordas(p):
     """as voltas de corda de quem está amarrado na cadeira, com o nó"""
     t = Tela(66); [t.peca(f'c{i}', 'corpo', '#c9a066' if i % 2 else '#b58b52', (-9, i * 2.3, -1), (18, 1.7, 2), (0, 24, 0), giro=(0, 0, (-3, 2, -1, 3)[i])) for i in range(4)]; t.peca('no', 'corpo', '#d8b27a', (-1.8, 1.6, -2.6), (3.6, 4, 2.4), (0, 24, 0)); t.peca('pt1', 'corpo', '#c9a066', (1, 4, -2.4), (1, 6, 1), (0, 24, 0), giro=(0, 0, -24)); t.peca('pt2', 'corpo', '#c9a066', (-2, 4, -2.4), (1, 6, 1), (0, 24, 0), giro=(0, 0, 22)); return t.salvar(p, 'cordas')
+def cartola(p):
+    """cartola e gravata-borboleta do padrinho, no tamanho do peixe do balde"""
+    t = Tela(67); t.peca('aba', 'corpo', '#1b1b22', (-4, -1, -3.6), (8, 1, 7), (0, 24 - 16, 0)); t.peca('copa', 'aba', '#24242e', (-2.6, -6, -2.4), (5, 5, 5), infla=.1); t.peca('fitah', 'aba', '#d5304a', (-2.7, -2.4, -2.5), (5, 1, 5), infla=.22)
+    for n, x, g in (('gD', -3.1, 12), ('gE', .4, -12)): t.peca(n, 'corpo', '#d5304a', (x, -1.2, -.5), (2.7, 2.4, 1), (0, 24 - 9.6, -2.9), giro=(0, 0, g))
+    t.peca('gn', 'corpo', '#8f1a2e', (-.6, -.6, -.8), (1.2, 1.2, 1), (0, 24 - 9.6, -2.9)); return t.salvar(p, 'cartola')
