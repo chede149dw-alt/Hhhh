@@ -463,6 +463,34 @@ public class Demo implements ClientModInitializer {
                 for (int i = 0; i < q.length; i++) foto(q[i], "b_" + (i < 10 ? "0" : "") + i);
                 fim = 180;
             }
+            case "signos1", "signos2" -> {
+                boolean um = CENA.equals("signos1");
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -9, -55.5, 0, 0.5, -58, 6);
+                cmd(mc, 21, "kill @e[type=zombie]");
+                cmd(mc, 22, "summon husk 0.5 -60 7 {NoAI:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:generic.max_health\",base:900}]}"); cmd(mc, 23, "data merge entity @e[type=husk,limit=1] {Health:900f}");
+                Poder[] l = um ? new Poder[]{Poder.CHIFRADA_SOLAR, Poder.ESTOURO_DA_MANADA, Poder.ESPELHO_PARTIDO, Poder.MARE_DE_PRATA, Poder.RUGIDO_DO_MEIO_DIA, Poder.JARDIM_DE_LUZ}
+                        : new Poder[]{Poder.PESO_DO_MUNDO, Poder.FERRAO_DO_CREPUSCULO, Poder.FLECHA_DO_INFINITO, Poder.SALTO_DA_MONTANHA, Poder.RIO_DE_ESTRELAS, Poder.CARDUME_CELESTE};
+                int[][] em = um ? new int[][]{{14, 18}, {26, 34}, {40, 74}, {24, 32}, {19, 26}, {50, 100}} : new int[][]{{26, 38}, {18, 24}, {20, 50}, {24, 34}, {30, 46}, {34, 60}};
+                for (int i = 0; i < l.length; i++) {
+                    int t = 25 + i * 110;
+                    cmd(mc, t, "tp @e[type=husk] 0.5 -60 7"); cmd(mc, t, "tp @s 0.5 -60 0.5 0 0");
+                    golpe(t + 5, l[i]);
+                    for (int k = 0; k < 2; k++) foto(t + 5 + em[i][k], "s_" + l[i].id + k);
+                }
+                fim = 30 + l.length * 110;
+            }
+            case "ultima" -> {
+                cmd(mc, 27, "tick rate 5");
+                cmd(mc, 21, "kill @e[type=zombie]"); cmd(mc, 22, "summon husk 0.5 -60 5 {PersistenceRequired:1b}");
+                camera(20, -13, -57, -6, 0.5, -52, 2.5);
+                golpe(30, Poder.ULTIMA_ESTRELA);
+                foto(50, "u_0"); foto(78, "u_1"); foto(96, "u_2"); foto(116, "u_3");
+                camera(118, -26, -40, -20, 0.5, -22, 2.5); foto(140, "u_4"); foto(160, "u_5"); foto(180, "u_6");
+                camera(190, -34, -10, -30, 0.5, 8, 2.5); foto(198, "u_7"); foto(203, "u_8"); foto(212, "u_9");
+                camera(222, 0.5, -58.4, -6, 0.5, -20, 8); foto(236, "u_a"); foto(300, "u_b");
+                fim = 305;
+            }
             case "estrelas1" -> {
                 cmd(mc, 27, "tick rate 5");
                 camera(20, -9, -55.5, 0, 0.5, -58, 6);

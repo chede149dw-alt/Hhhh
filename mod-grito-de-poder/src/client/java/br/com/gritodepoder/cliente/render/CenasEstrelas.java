@@ -212,6 +212,7 @@ final class CenasEstrelas {
             }
             case EXCALIBUR -> DesenhoSoltos.meiaLua(b, c, frente, r, nasce * Math.min(1, morre * 2), 0xFFB82E, 0xFFE07A, 0xFFFFFF);
             case FENIX -> fenix(b, c, frente, rastro, r * nasce);
+            case CARDUME -> CenasSignos.cardume(b, g, c, r, Math.min(nasce, morre));
             case CRISTAL -> cristal(b, g, c, r, nasce, morre);
             default -> {
             }
@@ -283,7 +284,7 @@ final class CenasEstrelas {
         return new Vec3[]{f, new Vec3(f.z, 0, -f.x)};
     }
 
-    private static void estrela(Brilho b, Vec3 c, double r, int cor, double al) {
+    static void estrela(Brilho b, Vec3 c, double r, int cor, double al) {
         b.orbe(Camada.LUZ, c, r * 2.2, cor, 0.75 * al, 0);
         b.orbe(Camada.COR, c, r * 0.42, 0xFFFFFF, al, 0.5);
         for (int i = 0; i < 4; i++) {
@@ -313,7 +314,7 @@ final class CenasEstrelas {
     }
 
     /** O céu se rasga num círculo: beirada de nuvem dourada, noite estrelada lá dentro e a constelação acendendo. */
-    private static void ceu(Brilho b, Constelacao k, Vec3 pes, double abre, double al) {
+    static void ceu(Brilho b, Vec3 pes, double abre, double al) {
         if (al <= 0.01 || abre <= 0) return;
         Vec3 c = pes.add(0, CEU, 0);
         double r = 11 * abre;
@@ -342,7 +343,7 @@ final class CenasEstrelas {
         if (k == null) return;
         Vec3[] e = eixos(p, pt);
         double abre = 1 - Math.pow(1 - Math.min(1, carga * 1.6), 3);
-        ceu(b, k, pes, abre, 1);
+        ceu(b, pes, abre, 1);
         constelacao(b, k, pes.add(0, CEU - 7.5, 0), e[1], Y, 6.5, 4.6, Mth.clamp((carga - 0.25) / 0.7, 0, 1), 0.42, 1);
         // No chão, um anel de pó de estrela.
         b.anel(Camada.LUZ, pes.add(0, 0.06, 0), X, Z, 2.4 - 0.8 * carga, 0.3, OURO, 0.8 * carga);
@@ -358,7 +359,7 @@ final class CenasEstrelas {
         if (k == null || t > Constelacao.VESTIR + 16) return;
         Vec3[] e = eixos(p, pt);
         double fecha = Mth.clamp((t - 22) / 26, 0, 1);
-        ceu(b, k, pes, 1 - fecha * fecha, 1 - fecha * 0.6);
+        ceu(b, pes, 1 - fecha * fecha, 1 - fecha * 0.6);
         if (t < Constelacao.CAI) {
             // A constelação se junta num ponto só e cai como estrela.
             double q = Math.min(1, t / 4), cai = Math.max(0, (t - 3) / (Constelacao.CAI - 3));

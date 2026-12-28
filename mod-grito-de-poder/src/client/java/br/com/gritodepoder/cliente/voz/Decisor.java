@@ -18,7 +18,7 @@ public final class Decisor {
 
     private static final int KAME = 0, HA = 1, GENKI = 2, VAI = 7, EXPANSAO = 29, SANTUARIO = 30;
     /** Onde começam os golpes da versão 0.2 e os versos dos feitiços, na ordem do treino. */
-    public static final int NOVOS = 31, CONSTELACAO = 92, VERSOS = 93, CLASSES = VERSOS + 2 * Poder.VERSOS;
+    public static final int NOVOS = 31, CONSTELACAO = 105, VERSOS = 106, CLASSES = VERSOS + 2 * Poder.VERSOS;
     /** Golpes de um grito só, na posição da classe deles; as outras posições têm regra própria. */
     private static final Poder[] SOZINHOS = new Poder[CLASSES];
     private static final boolean[] SOZINHO_ARMADURA = new boolean[CLASSES];

@@ -91,6 +91,19 @@ final class Golpes {
         TODOS.put(Poder.CAIXAO_DE_AREIA, new Golpe(12, 46, Estrelas::caixaoDeAreia).so(Novos::precisaDeAlvo).comeco(som(Sons.TERRA, 1F, 1.5F)));
         TODOS.put(Poder.KIKOHO, new Golpe(16, 18, Estrelas::kikoho).comeco(som(Sons.CONJURAR, 1.4F, 1.2F)));
         TODOS.put(Poder.MURALHA_DE_CRISTAL, new Golpe(3, 14, Escudos::cristal));
+        TODOS.put(Poder.CHIFRADA_SOLAR, new Golpe(10, 18, Signos::chifrada).saindo(Signos::correndo));
+        TODOS.put(Poder.ESTOURO_DA_MANADA, new Golpe(16, 24, Signos::manada).comeco(som(Sons.TERREMOTO, 1.2F, 1.2F)));
+        TODOS.put(Poder.ESPELHO_PARTIDO, new Golpe(12, 24, Signos::espelho).so(Novos::precisaDeAlvo));
+        TODOS.put(Poder.MARE_DE_PRATA, new Golpe(14, 20, Signos::mare).comeco(som(Sons.AGUA, 1.2F, 1.3F)));
+        TODOS.put(Poder.RUGIDO_DO_MEIO_DIA, new Golpe(14, 20, Signos::rugido).comeco(som(Sons.HAKI, 1.2F, 1.4F)));
+        TODOS.put(Poder.JARDIM_DE_LUZ, new Golpe(16, 20, Signos::jardim).comeco(som(Sons.CONJURAR, 1.2F, 1.6F)));
+        TODOS.put(Poder.PESO_DO_MUNDO, new Golpe(14, 28, Signos::peso).comeco(som(Sons.CONJURAR, 1.4F, 0.6F)));
+        TODOS.put(Poder.FERRAO_DO_CREPUSCULO, new Golpe(10, 22, Signos::ferrao).so(Novos::precisaDeAlvo));
+        TODOS.put(Poder.FLECHA_DO_INFINITO, new Golpe(16, 22, Signos::flecha).comeco(som(Sons.ESTICAR, 1.2F, 1.3F)));
+        TODOS.put(Poder.SALTO_DA_MONTANHA, new Golpe(6, 46, Signos::salto).saindo(Signos::caindo));
+        TODOS.put(Poder.RIO_DE_ESTRELAS, new Golpe(14, 46, Signos::rio).comeco(som(Sons.AGUA, 1.2F, 1.7F)));
+        TODOS.put(Poder.CARDUME_CELESTE, new Golpe(12, 14, Signos::cardume).comeco(som(Sons.AGUA, 1F, 1.9F)));
+        TODOS.put(Poder.ULTIMA_ESTRELA, new Golpe(40, 136, Signos::ultimaEstrela).so(Signos::precisaDeAlvoJunto).comeco(som(Sons.DOMINIO, 2F, 0.6F)));
         for (Constelacao c : Constelacao.values()) TODOS.put(c.poder, new Golpe(40, 0, Estrelas::vestir).so((p, l) -> Anime.jaTransformado(l, c.poder)).comeco(som(Sons.CONJURAR, 2F, 1.2F)));
     }
 

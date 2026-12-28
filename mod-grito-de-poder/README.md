@@ -2,7 +2,7 @@
 
 Mod de Minecraft Java em que você solta poderes de anime **gritando o nome deles no microfone**.
 
-São **56 golpes e 2 feitiços**. Quanto mais alto o grito, mais forte a maioria deles sai.
+São **90 golpes, 12 armaduras e 2 feitiços**. Quanto mais alto o grito, mais forte a maioria deles sai.
 
 ### Os que têm duas partes
 
@@ -91,6 +91,70 @@ Um verso que o microfone perdeu é perdoado. Passou uns 9 s sem falar o próximo
 | **"Técnica Azul!"** | Puxa e esmaga tudo num ponto. |
 | **"Pó de Diamante!"** | Sopro de gelo que congela quem está na frente. |
 
+### Armaduras das constelações
+
+Fale **"Venha a mim, minha constelação protetora"** e, em até 8 segundos, **"Armadura de Leão"** (ou do seu signo). O céu se abre, a constelação acende, uma estrela dourada cai e as peças vêm uma por uma para o corpo. Dura 90 s, e os golpes saem 50% mais fortes.
+
+| Armadura | O que dá |
+|---|---|
+| **Áries** | Muita força |
+| **Touro** | Pele quase impenetrável |
+| **Gêmeos** | Muita velocidade |
+| **Câncer** | Cura e respira na água |
+| **Leão** | Força, velocidade e imune a fogo |
+| **Virgem** | Cura, proteção e queda leve |
+| **Libra** | Um pouco de tudo |
+| **Escorpião** | Força e visão no escuro |
+| **Sagitário** | Pulos enormes e velocidade |
+| **Capricórnio** | Proteção e quebra blocos depressa |
+| **Aquário** | Velocidade em terra e na água |
+| **Peixes** | Cura e poder no fundo do mar |
+
+### Golpes de signo
+
+Qualquer um pode usar. Com a armadura do mesmo signo, saem ainda mais fortes.
+
+| Você grita | O que acontece |
+|---|---|
+| **"Chifrada Solar!"** | Corre com chifres de sol e atropela quem estiver na frente. Mais forte com a armadura de Áries |
+| **"Estouro da Manada!"** | Touros de luz saem correndo e levam tudo. Mais forte com a armadura de Touro |
+| **"Espelho Partido!"** | Cerca o alvo de espelhos que atiram luz e se quebram. Mais forte com a armadura de Gêmeos |
+| **"Maré de Prata!"** | Uma onda enorme varre os inimigos e cura você. Mais forte com a armadura de Câncer |
+| **"Rugido do Meio-Dia!"** | Um rugido de sol empurra, atordoa e enfraquece. Mais forte com a armadura de Leão |
+| **"Jardim de Luz!"** | Flores de luz machucam os inimigos e curam você por 8 s. Mais forte com a armadura de Virgem |
+| **"Peso do Mundo!"** | O prato de uma balança gigante cai do céu. Mais forte com a armadura de Libra |
+| **"Ferrão do Crepúsculo!"** | Uma cauda sai do chão e crava com veneno. Mais forte com a armadura de Escorpião |
+| **"Flecha do Infinito!"** | Uma flecha atravessa tudo e chama uma chuva de outras. Mais forte com a armadura de Sagitário |
+| **"Salto da Montanha!"** | Pula alto e cai levantando picos de pedra. Mais forte com a armadura de Capricórnio |
+| **"Rio de Estrelas!"** | Um rio de estrelas arrasta quem está na frente. Mais forte com a armadura de Aquário |
+| **"Cardume Celeste!"** | Peixes de luz perseguem os inimigos por 9 s. Mais forte com a armadura de Peixes |
+| **"Última Estrela!"** | **Sacrifício.** O céu se abre, você e o alvo viram dois cometas, sobem até lá em cima e explodem juntos. **Você morre também**, e os seus itens caem onde você estava. Descansa 10 minutos. |
+
+### Terceira leva
+
+| Você grita | O que acontece |
+|---|---|
+| **"Shoryuken!"** | Sobe num gancho em chamas. |
+| **"Leigan!"** | Tiro de energia que sai do dedo, muito rápido. |
+| **"Chamas Negras Mortais!"** | Um dragão de fogo negro persegue o alvo e explode. |
+| **"Me Dê Sua Força, Pégaso!"** | Cem socos de luz em quem estiver na frente. |
+| **"Cólera do Dragão!"** | Um dragão nasce do chão e joga todos para o alto. |
+| **"Excalibur!"** | Um corte de luz que rasga tudo no caminho. |
+| **"Execução Aurora!"** | Sopro gelado que congela quem está na frente por 6 s. |
+| **"Outra Dimensão!"** | Engole o alvo e o cospe lá do alto. |
+| **"Explosão Galáctica!"** | Uma galáxia se fecha no lugar mirado e explode. |
+| **"Corrente de Andrômeda!"** | Prende até 5 inimigos por 4 s. |
+| **"Ave Fênix!"** | Uma ave de fogo atravessa todo mundo. |
+| **"Agulha Escarlate!"** | Quinze agulhas com veneno; a última é a pior. |
+| **"Relâmpago de Plasma!"** | Uma teia de raios enche o lugar mirado. |
+| **"Punhos Espectrais!"** | Uma chuva de socos fantasmas de perto. |
+| **"Erga-se!"** | Seis guerreiros de sombra lutam por você 1 minuto. |
+| **"Zoltraak!"** | Raio mágico rápido que atravessa inimigos. |
+| **"Sessenta e Quatro Palmas!"** | Uma sequência de palmas que trava o alvo. |
+| **"Lótus Primária!"** | Joga para o alto e desce batendo no chão. |
+| **"Caixão de Areia!"** | A areia prende o alvo e esmaga. |
+| **"Kikoho!"** | Coluna quadrada de luz. Custa um pouco da sua vida. |
+
 ### Invocações
 
 Lutam do seu lado por 1 minuto, uma de cada vez. No sapo e na raposa dá para subir: clique com o botão direito (Shift desce). Eles derrubam folhas e troncos no caminho, e em lugar apertado aparecem menores.
@@ -106,6 +170,7 @@ Lutam do seu lado por 1 minuto, uma de cada vez. No sapo e na raposa dá para su
 | Você grita | O que acontece |
 |---|---|
 | **"Escudo de Ataque Aéreo!"** | Um escudo parado no ar por 10 s. Se você mirar num inimigo longe, ele aparece na frente dele. |
+| **"Muralha de Cristal!"** | Parede de cristal por 14 s: o que bate nela volta mais forte. |
 | **"Escudo em Área!"** | Uma redoma em volta de você por 12 s, que anda junto. Golpe, flecha e monstro não entram; os seus golpes saem. |
 
 Não precisa selecionar nada: é só gritar.
@@ -119,23 +184,31 @@ Não precisa selecionar nada: é só gritar.
 | Descanso | Golpes |
 |---|---|
 | 3 s | Gomu Gomu no Pistol |
-| 4 s | Teletransporte, Hadouken |
+| 4 s | Teletransporte, Hadouken, Zoltraak |
 | 5 s | Getsuga Tenshou, Shambles, Escudo de Ataque Aéreo |
 | 6 s | Bola de Fogo, Diable Jambe |
+| 7 s | Shoryuken, Leigan |
 | 8 s | Kamehameha, Estacas de Pedra, Kienzan, Masenko, Santoryu |
 | 10 s | Rasengan, Chidori, Muralha de Terra, Makankosappo, Punho de Fogo, Kokusen |
-| 12 s | Prisão de Terra, Pó de Diamante |
-| 15 s | Shinra Tensei, Terremoto, Dragão de Água, Clarão Solar, Big Bang Attack, Técnica Azul |
-| 18 s | Clones das Sombras, Detroit Smash |
-| 20 s | Amaterasu, Era do Gelo, Tornado, Final Flash, Kaioken, Haki do Rei, Senbonzakura |
-| 22 s | Gran Rey Cero |
-| 25 s | Kirin, Tsukuyomi, Escudo em Área |
-| 30 s | Genki Dama, Super Saiyajin, Meteoro, Bankai |
+| 11 s | Chifrada Solar |
+| 12 s | Prisão de Terra, Pó de Diamante, Me Dê Sua Força, Pégaso, Excalibur |
+| 14 s | Corrente de Andrômeda, Ave Fênix, Agulha Escarlate, Lótus Primária, Ferrão do Crepúsculo |
+| 15 s | Shinra Tensei, Terremoto, Dragão de Água, Clarão Solar, Big Bang Attack, Técnica Azul, Cólera do Dragão, Punhos Espectrais, Salto da Montanha |
+| 16 s | Relâmpago de Plasma, Sessenta e Quatro Palmas, Caixão de Areia, Espelho Partido, Maré de Prata, Rugido do Meio-Dia, Rio de Estrelas |
+| 18 s | Clones das Sombras, Detroit Smash, Flecha do Infinito, Cardume Celeste |
+| 20 s | Amaterasu, Era do Gelo, Tornado, Final Flash, Kaioken, Haki do Rei, Senbonzakura, Kikoho, Estouro da Manada, Peso do Mundo |
+| 22 s | Gran Rey Cero, Muralha de Cristal |
+| 24 s | Jardim de Luz |
+| 25 s | Kirin, Tsukuyomi, Escudo em Área, Execução Aurora, Outra Dimensão |
+| 30 s | Genki Dama, Super Saiyajin, Meteoro, Bankai, Chamas Negras Mortais |
+| 35 s | Explosão Galáctica |
 | 40 s | Vazio Roxo, Za Warudo |
-| 60 s | Santuário, Instinto Superior, Susanoo, Soco Sério, Quinta Marcha, Plus Ultra |
+| 60 s | Santuário, Instinto Superior, Susanoo, Soco Sério, Quinta Marcha, Plus Ultra, as 12 armaduras |
+| 70 s | Erga-se |
 | 90 s | Mestre Sapo |
 | 120 s | Oitavo Portão, Kurama, General Mahoraga, Trovão |
 | 180 s | Abismo |
+| 600 s | Última Estrela |
 
 ## Se um golpe não te entende
 

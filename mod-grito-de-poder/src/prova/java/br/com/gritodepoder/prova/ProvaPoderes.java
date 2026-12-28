@@ -708,6 +708,32 @@ public class ProvaPoderes implements FabricGameTest {
                 Poder.CAIXAO_DE_AREIA, Poder.KIKOHO);
     }
 
+    @GameTest(template = EMPTY_STRUCTURE, batch = "signos", timeoutTicks = 2700)
+    public void osGolpesDeSignoFerem(GameTestHelper h) {
+        ferem(h, Poder.CHIFRADA_SOLAR, Poder.ESTOURO_DA_MANADA, Poder.ESPELHO_PARTIDO, Poder.MARE_DE_PRATA, Poder.RUGIDO_DO_MEIO_DIA, Poder.JARDIM_DE_LUZ, Poder.PESO_DO_MUNDO, Poder.FERRAO_DO_CREPUSCULO,
+                Poder.FLECHA_DO_INFINITO, Poder.SALTO_DA_MONTANHA, Poder.RIO_DE_ESTRELAS, Poder.CARDUME_CELESTE);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "ultima", timeoutTicks = 500)
+    public void ultimaEstrelaLevaOsDoisEDeixaOsItensNoLugar(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        chao(h);
+        for (int x = -4; x <= 12; x++) for (int z = -4; z <= 12; z++) for (int y = 5; y <= 90; y++) if (y < 14) h.setBlock(x, y, z, Blocks.AIR);
+        Vec3 pos = p.position();
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 3));
+        Husk e = h.spawn(EntityType.HUSK, new BlockPos(3, 2, 5));
+        voz(p, Poder.ULTIMA_ESTRELA, VozC2S.SOLTAR, 1F);
+        h.runAtTickTime(20, () -> h.assertTrue(p.isAlive() && e.isAlive(), "ainda está abrindo o céu"));
+        h.runAtTickTime(240, () -> {
+            h.assertTrue(!e.isAlive(), "o alvo devia ter caído, vida " + e.getHealth());
+            h.assertTrue(p.isDeadOrDying(), "é um sacrifício: quem chama também cai, vida " + p.getHealth());
+            var itens = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(pos, pos).inflate(8), i -> i.getItem().is(net.minecraft.world.item.Items.DIAMOND));
+            h.assertTrue(!itens.isEmpty(), "os diamantes deviam cair onde a pessoa estava");
+            fim(h, p);
+        });
+    }
+
     @GameTest(template = EMPTY_STRUCTURE, batch = "cristal", timeoutTicks = 500)
     public void muralhaDeCristalDevolveAFlecha(GameTestHelper h) {
         ServerPlayer p = jogador(h);
@@ -803,7 +829,7 @@ public class ProvaPoderes implements FabricGameTest {
     }
 
     /** Com a regra desligada, nada do que os golpes fazem pode mudar o cenário para sempre. */
-    @GameTest(template = EMPTY_STRUCTURE, batch = "respeita", timeoutTicks = 11500)
+    @GameTest(template = EMPTY_STRUCTURE, batch = "respeita", timeoutTicks = 13500)
     public void regraDesligadaDeixaTudoComoEstava(GameTestHelper h) {
         ServerPlayer p = jogador(h);
         var regra = h.getLevel().getGameRules().getRule(GritoDePoder.QUEBRAM_BLOCOS);
@@ -813,7 +839,8 @@ public class ProvaPoderes implements FabricGameTest {
         Vec3 pos = p.position();
         int i = 0;
         for (Poder poder : Poder.values()) {
-            if (poder.ordinal() < Poder.MURALHA_DE_TERRA.ordinal()) continue;
+            // A Última Estrela mata quem chama; tem prova só dela.
+            if (poder.ordinal() < Poder.MURALHA_DE_TERRA.ordinal() || poder == Poder.ULTIMA_ESTRELA) continue;
             h.runAtTickTime(1 + 110 * i++, () -> {
                 Lutadores.encherKi(p);
                 p.teleportTo(h.getLevel(), pos.x, pos.y, pos.z, 0, 15);

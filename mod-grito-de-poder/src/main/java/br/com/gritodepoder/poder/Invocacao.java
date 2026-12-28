@@ -125,7 +125,7 @@ public final class Invocacao {
         double r = m.getBbWidth() * 0.5 + 3;
         Vec3 d = alvo.position().subtract(m.position()), dir = new Vec3(d.x, 0, d.z).normalize(), c = m.position().add(dir.scale(r)).add(0, 2, 0);
         for (LivingEntity e : mundo.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(c, r * 2, 8, r * 2), e -> podeFerir(m, dono, e, alvo)))
-            bater(m, e, m.dano(e), new Vec3(dir.x * 1.1, 0.35, dir.z * 1.1));
+            bater(m, e, m.dano(e), new Vec3(dir.x, 0.32, dir.z).scale(m.getBbHeight() < 3 ? 0.25 : 1.1));
         Lutadores.efeito(mundo, EfeitoS2C.ARCO, m.position().add(0, 1.6 + r * 0.25, 0), dir, (float) r + 2, cor(m));
         Lutadores.tocarEm(mundo, c, Sons.CORTE, 2.5F, 0.55F);
         if (m.getBbWidth() > 4) {

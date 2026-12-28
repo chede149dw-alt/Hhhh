@@ -168,7 +168,7 @@ final class Estrelas {
         Lutadores.tocar(p, Sons.PERFURAR, 2F, 1.6F);
     }
 
-    private static List<LivingEntity> naLinha(ServerPlayer p, Vec3 de, Vec3 ate, double folga) {
+    static List<LivingEntity> naLinha(ServerPlayer p, Vec3 de, Vec3 ate, double folga) {
         List<LivingEntity> l = p.serverLevel().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(de, ate).inflate(folga + 1), e -> e != p && e.isAlive() && !e.isSpectator());
         l.removeIf(e -> Lutadores.distanciaAoSegmento(meio(e), de, ate) > folga + e.getBbWidth() * 0.5 + e.getBbHeight() * 0.25);
         return l;

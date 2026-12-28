@@ -120,7 +120,7 @@ public final class Poses {
                 else bracos(m, -0.55F, 0, 1.15F, -0.55F, 0, -1.15F);
                 base(m, 0.4F);
             }
-            case FINAL_FLASH, MASENKO, HADOUKEN, CLARAO_SOLAR, GRAN_REY_CERO, EXECUCAO_AURORA, EXPLOSAO_GALACTICA, KIKOHO, CHAMAS_NEGRAS, AVE_FENIX -> {
+            case FINAL_FLASH, MASENKO, HADOUKEN, CLARAO_SOLAR, GRAN_REY_CERO, EXECUCAO_AURORA, EXPLOSAO_GALACTICA, KIKOHO, CHAMAS_NEGRAS, AVE_FENIX, RUGIDO_DO_MEIO_DIA, RIO_DE_ESTRELAS, MARE_DE_PRATA, CARDUME_CELESTE -> {
                 if (preparo) {
                     float junta = Mth.clamp((c - 0.72F) / 0.28F, 0, 1);
                     bracos(m, frente * junta + treme, Mth.lerp(junta, 0, -0.22F + yr), Mth.lerp(junta, 1.5F, 0), frente * junta - treme, Mth.lerp(junta, 0, 0.22F + yr), Mth.lerp(junta, -1.5F, 0));
@@ -193,17 +193,26 @@ public final class Poses {
                 girar(m.leftArm, preparo ? -1.1F : 0.5F, preparo ? 0.2F : 0, preparo ? 0 : -0.3F);
                 base(m, 0.42F);
             }
-            case LEIGAN, AGULHA_ESCARLATE, ZOLTRAAK -> {
+            case LEIGAN, AGULHA_ESCARLATE, ZOLTRAAK, FLECHA_DO_INFINITO, FERRAO_DO_CREPUSCULO, ESPELHO_PARTIDO -> {
                 girar(m.rightArm, frente, yr, 0);
                 girar(m.leftArm, -0.9F, 0.75F, 0);
                 base(m, 0.3F);
+            }
+            case CHIFRADA_SOLAR -> {
+                // Corpo baixo, braços para trás.
+                bracos(m, 0.9F * c, 0, 0.35F, 0.9F * c, 0, -0.35F);
+                base(m, 0.3F);
+            }
+            case ULTIMA_ESTRELA -> {
+                if (preparo) bracos(m, -2.9F * c, 0, 0.15F, -2.9F * c, 0, -0.15F);
+                else bracos(m, -0.35F, 0, 1.35F, -0.35F, 0, -1.35F);
             }
             case SHORYUKEN -> {
                 girar(m.rightArm, preparo ? 0.9F * c : -3.05F, 0, preparo ? 0.3F : 0);
                 girar(m.leftArm, 0.5F, 0, -0.2F);
                 base(m, 0.3F);
             }
-            case ERGA_SE -> {
+            case ERGA_SE, PESO_DO_MUNDO, JARDIM_DE_LUZ, ESTOURO_DA_MANADA -> {
                 float ergue = preparo ? c : 1;
                 bracos(m, -1.5F * ergue, 0, 0.5F, 0.1F, 0, -0.15F);
             }

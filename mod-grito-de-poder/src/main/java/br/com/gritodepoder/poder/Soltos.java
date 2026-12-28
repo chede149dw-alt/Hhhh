@@ -33,7 +33,7 @@ public final class Soltos {
             case GETSUGA, GETSUGA_PRETO, EXCALIBUR -> getsuga(g, dono, mundo);
             case VAZIO -> vazio(g, dono, mundo);
             case KIENZAN -> Novos.disco(g, dono, mundo);
-            case PETALAS -> Novos.petalas(g, dono, mundo);
+            case PETALAS, CARDUME -> Novos.petalas(g, dono, mundo);
             case PUNHO, FENIX -> Novos.punho(g, dono, mundo);
             case ESCUDO, REDOMA, CRISTAL -> Escudos.tick(g, dono, mundo);
             case NUVEM -> Feiticos.nuvem(g, dono, mundo);

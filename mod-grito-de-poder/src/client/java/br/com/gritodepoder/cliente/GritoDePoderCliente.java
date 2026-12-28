@@ -102,7 +102,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
     /** Em primeira pessoa não daria para ver a armadura vestindo: a câmera vai para a frente e depois volta. */
     private static void assistir(Minecraft mc) {
         VisaoLutador v = Visoes.de(mc.player.getId());
-        boolean chamando = v != null && v.poder != null && v.poder.armadura(), vestindo = v != null && v.transformacao != null && v.transformacao.armadura() && v.vestindo < br.com.gritodepoder.poder.Constelacao.VESTIR + 22;
+        boolean chamando = v != null && v.poder != null && (v.poder.armadura() || v.poder == Poder.ULTIMA_ESTRELA && v.fase == Fase.SOLTANDO), vestindo = v != null && v.transformacao != null && v.transformacao.armadura() && v.vestindo < br.com.gritodepoder.poder.Constelacao.VESTIR + 22;
         if ((chamando || vestindo) && cameraAntes == null && mc.options.getCameraType().isFirstPerson()) {
             cameraAntes = mc.options.getCameraType();
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);

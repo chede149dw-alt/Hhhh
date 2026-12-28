@@ -22,7 +22,7 @@ final class DesenhoSoltos {
                 cauda(b, espinha(b, g, pt), r * 0.95, 0xFF5A10, 0xFFB030);
                 bolaDeFogo(b, c, r * nasce);
             }
-            case LEIGAN, FENIX, EXCALIBUR, CRISTAL -> CenasEstrelas.solto(b, g, c, espinha(b, g, pt), r, nasce, morre);
+            case LEIGAN, FENIX, EXCALIBUR, CRISTAL, CARDUME -> CenasEstrelas.solto(b, g, c, espinha(b, g, pt), r, nasce, morre);
             case DRAGAO, DRAGAO_NEGRO -> {
                 boolean negro = g.tipo() == GolpeSolto.Tipo.DRAGAO_NEGRO;
                 Dragao.Cores cores = negro ? CenasEstrelas.NEGRO : Dragao.AGUA;

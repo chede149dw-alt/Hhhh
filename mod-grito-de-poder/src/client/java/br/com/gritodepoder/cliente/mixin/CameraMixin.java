@@ -37,7 +37,12 @@ public abstract class CameraMixin {
     /** Montado num gigante, a câmera de fora se afasta para ele caber na tela. */
     @ModifyArg(method = "setup", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getMaxZoom(F)F"))
     private float gritodepoder$afastar(float d) {
-        return entity != null && entity.getVehicle() instanceof Invocado i ? d + (i instanceof Kurama ? 9 : 14) * i.getScale() : d;
+        return entity != null && entity.getVehicle() instanceof Invocado i ? d + (i instanceof Kurama ? 9 : 14) * i.getScale() : gritodepoder$sacrificio() ? d + 7 : d;
+    }
+
+    private boolean gritodepoder$sacrificio() {
+        VisaoLutador v = entity == null ? null : Visoes.de(entity.getId());
+        return v != null && v.poder == br.com.gritodepoder.poder.Poder.ULTIMA_ESTRELA;
     }
 
     @Shadow
@@ -49,6 +54,7 @@ public abstract class CameraMixin {
         if (!GritoDePoderCliente.assistindo() || !terceira) return;
         VisaoLutador v = Visoes.de(e.getId());
         if (v == null) return;
+        if (v.poder == br.com.gritodepoder.poder.Poder.ULTIMA_ESTRELA) return;
         double alto, longe;
         if (v.transformacao != null && v.transformacao.armadura() && v.poder == null) {
             double t = v.vestindo + pt, cai = Mth.clamp((t - 3) / (Constelacao.CAI - 3), 0, 1), chega = Mth.clamp((t - Constelacao.VEM) / 40, 0, 1);

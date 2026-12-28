@@ -6,7 +6,7 @@ Copie cada parte para o campo de mesmo nome.
 Grito de Poder
 
 ## Summary
-Grite o nome do poder no microfone e ele sai no jogo: Kamehameha, Hadouken, Susanoo e mais 55. Shout anime powers (in Portuguese) into your mic!
+Grite o nome do poder no microfone e ele sai no jogo: Kamehameha, Hadouken, Susanoo e mais 101. Shout anime powers (in Portuguese) into your mic!
 
 ## Categorias
 Magic (principal) e Adventure and RPG
@@ -20,7 +20,7 @@ All Rights Reserved
 
 **Grite o nome do poder e ele sai de verdade no Minecraft.** Sem botão, sem comando e sem selecionar nada: é só falar no microfone.
 
-São **56 poderes e 2 feitiços** inspirados em animes, jogos e nos elementos. Quanto mais alto o grito, mais forte a maioria deles sai.
+São **90 poderes, 12 armaduras e 2 feitiços** inspirados em animes, jogos e nos elementos. Quanto mais alto o grito, mais forte a maioria deles sai.
 
 ## 🌩️ Feitiços
 
@@ -28,6 +28,12 @@ Difíceis de falar e absurdamente fortes. Recite os versos na ordem, e a tela mo
 
 - **Trovão:** "Por ordem do meu poder, decifre as leis da natureza e faça o meu inimigo temer diante do raio. TROVÃO!" Uma nuvem gigante persegue o inimigo soltando raios.
 - **Abismo:** "Eu chamo a escuridão que existia antes das estrelas. Devore a luz e devore o céu, e não deixe nada de pé. ABISMO!" Um buraco negro engole tudo.
+
+## ✨ Armaduras das constelações
+
+Fale "Venha a mim, minha constelação protetora... Armadura de Leão!" O céu se abre, uma estrela dourada cai e as peças saem do desenho da constelação para o seu corpo. São 12, uma para cada signo, cada uma com o seu dom e um golpe que combina com ela: Chifrada Solar, Estouro da Manada, Espelho Partido, Maré de Prata, Rugido do Meio-Dia, Jardim de Luz, Peso do Mundo, Ferrão do Crepúsculo, Flecha do Infinito, Salto da Montanha, Rio de Estrelas, Cardume Celeste.
+
+**Última Estrela** é o sacrifício: você e o inimigo sobem até o céu e explodem juntos.
 
 ## ⚡ Poderes
 
@@ -37,7 +43,8 @@ Difíceis de falar e absurdamente fortes. Recite os versos na ordem, e a tela mo
 - **Ataques:** Rasengan, Chidori, Shinra Tensei, Final Flash, Makankosappo, Getsuga Tenshou, Gomu Gomu no Pistol, Vazio Roxo, Hadouken, Kienzan, Big Bang Attack, Masenko, Gran Rey Cero, Soco Sério, Detroit Smash, Kokusen, Diable Jambe, Punho de Fogo, Pó de Diamante, Técnica Azul
 - **Espadas:** Santoryu, Senbonzakura
 - **Invocações:** General Mahoraga, Mestre Sapo e Kurama lutam do seu lado por 1 minuto. O sapo e a raposa são gigantes, e dá para montar neles
-- **Defesa:** Escudo de Ataque Aéreo e Escudo em Área (uma redoma em volta de você)
+- **Mais golpes:** Shoryuken, Leigan, Chamas Negras Mortais, Me Dê Sua Força, Pégaso, Cólera do Dragão, Excalibur, Execução Aurora, Outra Dimensão, Explosão Galáctica, Corrente de Andrômeda, Ave Fênix, Agulha Escarlate, Relâmpago de Plasma, Punhos Espectrais, Erga-se, Zoltraak, Sessenta e Quatro Palmas, Lótus Primária, Caixão de Areia, Kikoho
+- **Defesa:** Muralha de Cristal (devolve o que bate nela), Escudo de Ataque Aéreo e Escudo em Área (uma redoma em volta de você)
 - **Transformações:** Super Saiyajin, Kaioken, Bankai, Instinto Superior, Susanoo, Quinta Marcha, Oitavo Portão
 - **Especiais:** Teletransporte, Haki do Rei, Za Warudo (para o tempo!), Clones das Sombras, Tsukuyomi, Shambles, Clarão Solar, Plus Ultra
 
@@ -79,7 +86,7 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 
 ## 🇺🇸 English
 
-**Shout the name of a power into your microphone and it happens in the game.** 56 powers and 2 spells inspired by anime, games and the elements: energy beams, earth walls, shadow clones, giant summons that fight for you, shields, transformations, stopping time and more. The spells are long chants: a giant storm cloud that hunts your enemy and a black hole. Louder shouts make most of them stronger.
+**Shout the name of a power into your microphone and it happens in the game.** 90 powers, 12 constellation armors and 2 spells inspired by anime, games and the elements: energy beams, earth walls, shadow clones, giant summons that fight for you, shields, transformations, stopping time and more. The spells are long chants: a giant storm cloud that hunts your enemy and a black hole. Louder shouts make most of them stronger.
 
 - Voice recognition is **offline** and runs on your own computer. No audio is recorded. If you use "Teach my voice", only measurements of how you say each power are saved on your computer, and one button deletes them. With voice chat on, your voice is sent only to nearby players.
 - Power names are recognized in **Brazilian Portuguese** pronunciation.
@@ -94,9 +101,9 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 
 ## Arquivo
 
-- **File:** `grito-de-poder-0.2.2+1.21.1.jar`
-- **Display name:** Grito de Poder 0.2.2 (Fabric 1.21.1)
+- **File:** `grito-de-poder-0.3.0+1.21.1.jar`
+- **Display name:** Grito de Poder 0.3.0 (Fabric 1.21.1)
 - **Release type:** Beta
 - **Game version:** 1.21.1, Fabric, Java 21, Client e Server
 - **Related project:** Fabric API (Required dependency)
-- **Changelog:** Primeira versão pública: 56 poderes e 2 feitiços por voz, ki, tempo de espera e chat de voz por proximidade.
+- **Changelog:** Primeira versão pública: 90 poderes, 12 armaduras e 2 feitiços por voz, ki, tempo de espera e chat de voz por proximidade.
