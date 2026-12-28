@@ -154,7 +154,7 @@ O Shed acorda e descobre que dormiu 97 dias. O mundo acabou: a cinza cobriu tudo
 - **Todos:** JUCA!
 
 *O céu fica ROXO.*
-- **Juca:** ...Quem quer a PARTE DOIS? Se inscreve e comenta!
+- **Juca:** ...Quais serão as nossas PRÓXIMAS aventuras? Se inscreve e comenta!
 
 ---
 **Regras da produção:** os primeiros 3 segundos já são ação. Um capítulo por vez, com aprovação do dono do canal. Voz: uns 7 a 9 mil créditos no total; liberado só o que sobrou (uns 1.380), para o capítulo 1. Skins em `cenas/elementos/skins` (`braco-direito.png` é a da cicatriz, que era a opção de vilão).
