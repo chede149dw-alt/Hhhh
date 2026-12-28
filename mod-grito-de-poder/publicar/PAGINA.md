@@ -31,6 +31,10 @@ São **28 poderes** inspirados em animes e nos elementos. Quanto mais alto o gri
 - **Transformações:** Super Saiyajin, Kaioken, Bankai
 - **Especiais:** Teletransporte, Haki do Rei, Za Warudo (para o tempo!)
 
+## 🎓 Ensine a sua voz
+
+Algum poder não te entende? Aperte **J**, abra **Ensinar minha voz** e fale o nome 3 vezes, do seu jeito. O mod aprende a sua fala.
+
 ## 🔋 Ki e espera
 
 Cada poder gasta **ki** e precisa descansar antes de sair de novo. A contagem aparece na tela.
@@ -53,7 +57,7 @@ Para jogar com amigos, o servidor e todos os jogadores precisam do mod. Use fone
 
 ## 🔒 Seu microfone
 
-O reconhecimento de voz roda no seu computador, sem internet, e nada é gravado. Com o chat de voz ligado, a sua voz vai pela conexão do Minecraft só para quem está perto. Dá para desligar no J.
+O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gravado. Se você usar "Ensinar minha voz", o mod guarda no seu computador só medidas de como você fala cada poder, e dá para apagar tudo com um botão. Com o chat de voz ligado, a sua voz vai pela conexão do Minecraft só para quem está perto. Dá para desligar no J.
 
 ## ⚠️ Bom saber
 
@@ -79,8 +83,8 @@ O reconhecimento de voz roda no seu computador, sem internet, e nada é gravado.
 
 ## Arquivo
 
-- **File:** `grito-de-poder-0.1.1+1.21.1.jar`
-- **Display name:** Grito de Poder 0.1.1 (Fabric 1.21.1)
+- **File:** `grito-de-poder-0.1.2+1.21.1.jar`
+- **Display name:** Grito de Poder 0.1.2 (Fabric 1.21.1)
 - **Release type:** Beta
 - **Game version:** 1.21.1, Fabric, Java 21, Client e Server
 - **Related project:** Fabric API (Required dependency)

@@ -4,6 +4,7 @@ import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.cliente.Config;
 import br.com.gritodepoder.cliente.fala.Transmissor;
 import br.com.gritodepoder.poder.Poder;
+import net.fabricmc.loader.api.FabricLoader;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
@@ -15,6 +16,8 @@ import javax.sound.sampled.TargetDataLine;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
@@ -33,6 +36,14 @@ public final class MotorVoz {
     private static final int[][] FORMATOS = {{16000, 1}, {48000, 1}, {44100, 1}, {48000, 2}, {44100, 2}};
 
     public final Queue<Decisor.Evento> eventos = new ConcurrentLinkedQueue<>();
+    /** O último golpe que quase valeu. */
+    public final java.util.concurrent.atomic.AtomicReference<Decisor.Quase> quase = new java.util.concurrent.atomic.AtomicReference<>();
+    /** O jeito deste jogador falar, gravado na tela "Ensinar minha voz". */
+    public final Ensinado ensinado = new Ensinado();
+    /** O golpe que está sendo ensinado agora: enquanto isso nada é reconhecido, só gravado. */
+    private volatile Poder ensinando;
+    /** Conta as repetições recusadas por saírem muito diferentes das outras. */
+    public volatile int recusadas;
     public volatile Estado estado = Estado.PREPARANDO;
     public volatile float volume;
 
@@ -70,6 +81,42 @@ public final class MotorVoz {
         carregando = p;
     }
 
+    /** A rede não entendeu esta fala: vê se é um golpe do jeito que o jogador ensinou. */
+    private void soltarEnsinado(Ensinado.Fala fala) {
+        Poder p = ensinado.reconhecer(fala), c = carregando;
+        Decisor.Tipo tipo = p == Poder.GENKI_DAMA || p == Poder.EXPANSAO_DE_DOMINIO ? Decisor.Tipo.INICIO : Decisor.Tipo.DISPARO;
+        // Quem precisou ensinar estes dois também solta com qualquer grito: o "VAI" e o "Santuário" dele podem não ser entendidos.
+        if (p == null && (c == Poder.GENKI_DAMA || c == Poder.EXPANSAO_DE_DOMINIO) && ensinado.ensinado(c)) p = c;
+        if (p == null) return;
+        eventos.add(new Decisor.Evento(tipo, p));
+        GritoDePoder.LOG.info("Ouvi {} (ensinado, {})", p.nome, tipo);
+    }
+
+    public void ensinar(Poder p) {
+        ensinando = p;
+    }
+
+    private static Path arquivoEnsinado() {
+        return FabricLoader.getInstance().getConfigDir().resolve("gritodepoder_voz.bin");
+    }
+
+    private void lerEnsinado() {
+        if (!Files.exists(arquivoEnsinado())) return;
+        try (InputStream in = new java.io.BufferedInputStream(Files.newInputStream(arquivoEnsinado()))) {
+            ensinado.ler(in);
+        } catch (IOException e) {
+            GritoDePoder.LOG.warn("Não deu para ler a voz ensinada", e);
+        }
+    }
+
+    public void salvarEnsinado() {
+        try (java.io.OutputStream o = new java.io.BufferedOutputStream(Files.newOutputStream(arquivoEnsinado()))) {
+            ensinado.salvar(o);
+        } catch (IOException e) {
+            GritoDePoder.LOG.warn("Não deu para salvar a voz ensinada", e);
+        }
+    }
+
     public static List<String> microfones() {
         List<String> nomes = new ArrayList<>();
         for (Mixer.Info m : dispositivos()) if (escolherFormato(m) != null) nomes.add(m.getName());
@@ -105,6 +152,7 @@ public final class MotorVoz {
     private void rodar() {
         try {
             Reconhecedor rec = new Reconhecedor(pesos());
+            lerEnsinado();
             GritoDePoder.LOG.info("Reconhecimento de voz pronto");
             while (true) escutar(rec);
         } catch (InterruptedException e) {
@@ -130,6 +178,9 @@ public final class MotorVoz {
             short[] pcm = new short[Reamostrador.TAXA / 10];
             Decisor decisor = new Decisor();
             rec.zerar();
+            Ensinado recorte = new Ensinado();
+            // A fala que a rede já entendeu não vale de novo quando o recorte dela terminar.
+            boolean[] jaValeu = {false};
             boolean ouvia = false;
 
             while (!trocarMicrofone) {
@@ -137,7 +188,10 @@ public final class MotorVoz {
                 if (n < 0) throw new LineUnavailableException("o microfone foi desconectado");
                 int amostras = ream.converter(bytes, n, pcm);
                 if (!ativo) {
-                    if (ouvia) rec.zerar();
+                    if (ouvia) {
+                        rec.zerar();
+                        recorte.zerar();
+                    }
                     ouvia = false;
                     volume = 0;
                     noAr = false;
@@ -157,7 +211,28 @@ public final class MotorVoz {
                 else transmissor.calar();
                 noAr = transmissor.noAr();
 
-                rec.ouvir(pcm, amostras, chances -> decisor.quadro(chances, carregando, eventos::add));
+                rec.ouvir(pcm, amostras, chances -> {
+                    Ensinado.Fala fala = recorte.quadro(rec.espectro());
+                    if (recorte.comecou()) jaValeu[0] = false;
+                    Poder aula = ensinando;
+                    if (aula != null) {
+                        if (fala != null && !ensinado.gravar(aula, fala)) recusadas++;
+                        jaValeu[0] = true;
+                        return;
+                    }
+                    decisor.quadro(chances, carregando, e -> {
+                        eventos.add(e);
+                        jaValeu[0] = true;
+                        // Só o nome do golpe vai para o registro do jogo, nunca o som.
+                        GritoDePoder.LOG.info("Ouvi {} ({})", e.poder().nome, e.tipo());
+                    });
+                    Decisor.Quase q = decisor.quase(chances);
+                    if (q != null) {
+                        quase.set(q);
+                        GritoDePoder.LOG.info("Quase ouvi {} ({}%)", q.poder().nome, q.chance());
+                    }
+                    if (recorte.terminou() && fala != null && !jaValeu[0]) soltarEnsinado(fala);
+                });
             }
         } catch (LineUnavailableException | IOException | RuntimeException e) {
             if (estado != Estado.SEM_MICROFONE) GritoDePoder.LOG.warn("Microfone indisponível: {}", e.toString());

@@ -88,6 +88,11 @@ public final class Reconhecedor {
         return classes;
     }
 
+    /** O espectro do último quadro. O conteúdo muda a cada quadro. */
+    float[] espectro() {
+        return espectro;
+    }
+
     /** Esquece tudo o que ouviu. */
     public void zerar() {
         java.util.Arrays.fill(som, 0);

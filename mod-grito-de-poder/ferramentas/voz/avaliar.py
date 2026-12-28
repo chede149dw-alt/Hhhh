@@ -8,10 +8,10 @@ import treinar as T
 from preparar import CLASSES, SR, TESTE, SIMPLES, ler
 from marcas import M, N, NOVOS
 
-LIMIAR = {"kame": .5, "ha": .5, "vai": .6}
+LIMIAR = {"kame": .5, "ha": .7, "vai": .6}
 PADRAO = .55
-SEGUIDOS = {"kame": 3, "ha": 3, "vai": 3}  # quadros de 20 ms
-SEGUIDOS_PADRAO, DESCANSO = 5, 40
+SEGUIDOS = {"kame": 3, "ha": 8, "vai": 3}  # quadros de 20 ms
+SEGUIDOS_PADRAO, DESCANSO = 7, 40
 
 
 def eventos(prob):

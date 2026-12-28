@@ -1,6 +1,7 @@
-"""Passo 2: treina o reconhecedor de golpes (rede convolucional causal, ~122 mil pesos).
+"""Passo 2: treina o reconhecedor de golpes (rede convolucional causal, ~250 mil pesos).
 
 Recebe som em tempo real e, a cada 20 ms, dá a chance de cada golpe ter acabado de ser dito.
+A pasta preparada tem o clipes.pkl de preparar.py e os g_*.pkl de gerar.py.
 Uso: python treinar.py <pasta_preparada> <pasta_fleurs> <saida.npz> <minutos> [rede_anterior.npz]
 """
 import glob, os, pathlib, pickle, subprocess, sys, time, wave
@@ -8,7 +9,7 @@ from multiprocessing import Process, Queue
 import numpy as np
 from preparar import CLASSES, SR
 
-SALTO, JANELA, NFFT, MELS, CANAIS = 320, 400, 512, 40, 64
+SALTO, JANELA, NFFT, MELS, CANAIS = 320, 400, 512, 40, 96
 DILAT = [1, 2, 4, 8, 16, 32, 8]
 NUCLEO = 5
 QUADROS = 400  # 8 s
@@ -62,14 +63,39 @@ def ambiente(x, rng):
     return np.fft.irfft(X * 10 ** (k / 20))[:len(x)]
 
 
-def exemplo(rng, pos, neg, falas, sons, papos):
+def pessoas(prep):
+    """Falas de gerar.py: centenas de vozes, várias pronúncias. Devolve {classe: [(som, eventos)]} e a conversa."""
+    por, conversa = {}, []
+    for arq in sorted(glob.glob(f"{prep}/g_*.pkl")):
+        for c, _quem, texto, y in pickle.load(open(arq, "rb")):
+            d = len(y) / SR
+            if not c: conversa.append((y, [])); continue
+            if c == "kamehameha": ev = [("kame", d * .42), ("ha", d * .8)]
+            elif c == "kame": ev = [("kame", d * .5 if "ram" in texto or "râm" in texto else d - .06)]
+            elif c == "ha": ev = [("ha", min(.2, d * .7))]
+            else: ev = [({"expansao": "expansao_de_dominio"}.get(c, c), d - .06)]
+            por.setdefault(c, []).append((y, ev))
+    return por, conversa
+
+
+def outra_voz(c, ev, rng):
+    """Muda altura e pressa juntas, como acelerar uma fita: barato e dá mais vozes."""
+    r = rng.uniform(.84, 1.2)
+    n = int(len(c) / r)
+    return np.interp(np.arange(n) * r, np.arange(len(c)), c), [(k, t / r) for k, t in ev]
+
+
+def exemplo(rng, pos, neg, falas, sons, papos, conversa=()):
     n = QUADROS * SALTO
     x = np.zeros(n)
     alvo = np.zeros((QUADROS, C), np.float32); peso = np.ones((QUADROS, C), np.float32)
     t = int(rng.uniform(0, .8) * SR)
     so_fala = rng.random() < .35
     while t < n:
-        if papos and rng.random() < (.55 if so_fala else .2):
+        if conversa and rng.random() < (.5 if so_fala else .22):
+            c, ev = conversa[rng.integers(len(conversa))]; c, ev = outra_voz(c / 32768., ev, rng)
+            peso[t // SALTO:(t + len(c)) // SALTO + 5, CLASSES.index("vai")] = 0
+        elif papos and rng.random() < (.55 if so_fala else .2):
             f = papos[rng.integers(len(papos))]
             d = int(rng.uniform(.4, 5) * SR); i = rng.integers(0, max(1, len(f) - d))
             c = f[i:i + d] / 32768.; ev = []
@@ -120,9 +146,15 @@ def trabalhador(fila, semente, prep, fundo):
     nomes = sorted({g for g, _ in grupos})
     p = np.array([5.0 if g == "kamehameha" else 1.0 for g in nomes]); p /= p.sum()
 
+    gente, conversa = pessoas(prep)
+    todos = [k for k in gente for _ in range(3 if k == "kamehameha" else 1)]
+
     class Pos:
         def __len__(s): return 1
         def __getitem__(s, _):
+            if gente and rng.random() < .65:
+                g = gente[todos[rng.integers(len(todos))]]; c, ev = g[rng.integers(len(g))]
+                return outra_voz(c, ev, rng)
             g = grupos[(nomes[rng.choice(len(nomes), p=p)], rng.random() < .78)]
             return g[rng.integers(len(g))]
     arqs = carregar_fundo(fundo)[0]
@@ -133,7 +165,7 @@ def trabalhador(fila, semente, prep, fundo):
         b = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ar", str(SR), "-ac", "1", "-f", "s16le", "-"], capture_output=True).stdout
         sons.append(np.frombuffer(b, "<i2") / 32768.)
     while True:
-        fila.put([np.stack(z) for z in zip(*(exemplo(rng, Pos(), neg, falas, sons, papos) for _ in range(32)))])
+        fila.put([np.stack(z) for z in zip(*(exemplo(rng, Pos(), neg, falas, sons, papos, conversa) for _ in range(32)))])
 
 
 # ------------------------------------------------------------------ rede (JAX)
@@ -213,7 +245,8 @@ if __name__ == "__main__":
         return p, est, jax.tree.map(lambda m, a: .997 * m + .003 * a, media, p), l
     ini = time.time(); n = 0; soma = []; ch = jax.random.PRNGKey(1); aviso = ini
     while time.time() < fim:
-        x, y, w = fila.get()
+        # Cada lote vale por dois: a rede esconde pedaços diferentes a cada vez, e misturar som é o que demora.
+        if n % 2 == 0: x, y, w = fila.get()
         ch, c = jax.random.split(ch)
         p, est, media, l = passo(p, est, media, x, y, w, c, taxa((time.time() - ini) / (fim - ini)))
         soma.append(float(l)); n += 1

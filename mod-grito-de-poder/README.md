@@ -76,6 +76,10 @@ Não precisa selecionar nada: é só gritar.
 | 40 s | Vazio Roxo, Za Warudo |
 | 60 s | Expansão de Domínio |
 
+## Se um golpe não te entende
+
+Aperte **J** e depois **Ensinar minha voz**. Fale cada golpe 3 vezes, do seu jeito, com uma pausa entre elas. O mod passa a reconhecer a sua fala, até com sotaque. Tocar num nome ensina só ele. Depois de ensinar a Genki Dama ou a Expansão de Domínio, qualquer grito solta o golpe carregado. O Kamehameha não precisa ser ensinado: ele é ouvido sílaba por sílaba.
+
 ## Chat de voz por proximidade
 
 Jogando com outras pessoas, o mesmo microfone serve para conversar:
@@ -109,7 +113,7 @@ Quando o Java não acha microfone, o mod tenta pela biblioteca de som do jogo (O
 
 ## Teclas
 
-- **J**: testar microfone, sensibilidade, chat de voz e lista de golpes (com ki e descanso de cada um)
+- **J**: testar microfone, ensinar a sua voz, sensibilidade, chat de voz e lista de golpes (com ki e descanso de cada um)
 - **H**: liga/desliga o microfone
 - **R**: segurar para falar (só no modo "segurar tecla", que se escolhe na tela do J)
 
@@ -122,7 +126,7 @@ Quando o Java não acha microfone, o mod tenta pela biblioteca de som do jogo (O
 
 ## Privacidade
 
-Os golpes são reconhecidos no próprio computador, sem internet. Com o chat de voz ligado e outra pessoa no mundo, a sua voz vai para o servidor, que só repassa para quem está a até 48 blocos. Sozinho no mundo, ou com o chat desligado, nenhum som sai do computador. **Nada é gravado.**
+Os golpes são reconhecidos no próprio computador, sem internet. Com o chat de voz ligado e outra pessoa no mundo, a sua voz vai para o servidor, que só repassa para quem está a até 48 blocos. Sozinho no mundo, ou com o chat desligado, nenhum som sai do computador. **Nenhum som é gravado.** A tela "Ensinar minha voz" guarda só medidas de como você fala cada golpe, em `config/gritodepoder_voz.bin`, no seu computador; o botão "Apagar tudo" limpa.
 
 ## Para desenvolver
 
@@ -138,7 +142,7 @@ gradle runDemo -Pservidor=127.0.0.1:25565 -Pnome=Vegeta -Ppasta=vegeta
 
 - `src/main`: regras do jogo (servidor). `src/client`: voz, visual, telas.
 - `ferramentas/gerar_recursos.py`: sintetiza sons, textura e ícone.
-- `ferramentas/voz`: treino do reconhecedor, em 4 passos (`preparar`, `treinar`, `avaliar`, `exportar`). As gravações não ficam no repositório.
+- `ferramentas/voz`: treino do reconhecedor, em passos (`gerar`, `preparar`, `treinar`, `avaliar`, `exportar`). As gravações não ficam no repositório.
   Fala comum usada no treino: [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC-BY 4.0).
 
 A voz é comprimida com [Concentus](https://github.com/lostromb/concentus) (Opus em Java, licença BSD em `LICENCA-concentus.txt`).

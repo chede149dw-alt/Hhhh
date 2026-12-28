@@ -18,6 +18,8 @@ public final class ControleVoz {
     private String ouvido = "";
     private Poder ultimo;
     private int ouvidoHa = 1000;
+    private Decisor.Quase quase;
+    private int quaseHa = 1000;
     private int tick;
 
     public MotorVoz motor() {
@@ -29,6 +31,11 @@ public final class ControleVoz {
         return ouvidoHa < 60 ? ouvido : "";
     }
 
+    /** O golpe que quase foi reconhecido há pouco, ou null. */
+    public Decisor.Quase quase() {
+        return quaseHa < 60 && quaseHa < ouvidoHa ? quase : null;
+    }
+
     /** O golpe que acabou de ser reconhecido, ou null. */
     public Poder ultimo() {
         return ouvidoHa < 60 ? ultimo : null;
@@ -38,8 +45,14 @@ public final class ControleVoz {
         Config cfg = Config.get();
         tick++;
         ouvidoHa++;
+        quaseHa++;
+        Decisor.Quase q = motor.quase.getAndSet(null);
+        if (q != null) {
+            quase = q;
+            quaseHa = 0;
+        }
         boolean jogando = mc.player != null && mc.level != null;
-        motor.ativar(cfg.microfoneLigado && jogando && (!cfg.segurarParaFalar || teclaFalar || mc.screen instanceof TelaVoz));
+        motor.ativar(cfg.microfoneLigado && jogando && (!cfg.segurarParaFalar || teclaFalar || testando(mc)));
 
         // Sozinho no mundo não há para quem falar: nem comprime, nem manda nada.
         motor.transmitir(cfg.chatDeVoz && jogando && mc.level.players().size() > 1 && ClientPlayNetworking.canSend(FalaC2S.TYPE));
@@ -47,7 +60,7 @@ public final class ControleVoz {
         motor.carregando(jogando ? carregando(mc) : null);
 
         // Na tela de teste do microfone o golpe aparece escrito, mas não sai.
-        boolean valendo = jogando && !(mc.screen instanceof TelaVoz) && ClientPlayNetworking.canSend(VozC2S.TYPE);
+        boolean valendo = jogando && !testando(mc) && ClientPlayNetworking.canSend(VozC2S.TYPE);
         Decisor.Evento e;
         while ((e = motor.eventos.poll()) != null) {
             boolean solta = e.tipo() == Decisor.Tipo.DISPARO;
@@ -62,6 +75,10 @@ public final class ControleVoz {
             VisaoLutador v = Visoes.de(mc.player.getId());
             if (v != null && v.poder != null && ClientPlayNetworking.canSend(VozC2S.TYPE)) enviar(v.poder, VozC2S.VOLUME);
         }
+    }
+
+    private static boolean testando(Minecraft mc) {
+        return mc.screen instanceof TelaVoz || mc.screen instanceof TelaEnsinar;
     }
 
     private static Poder carregando(Minecraft mc) {

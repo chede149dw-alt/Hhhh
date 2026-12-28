@@ -1,5 +1,7 @@
 package br.com.gritodepoder.demo;
 
+import br.com.gritodepoder.cliente.GritoDePoderCliente;
+import br.com.gritodepoder.cliente.TelaEnsinar;
 import br.com.gritodepoder.cliente.TelaVoz;
 import br.com.gritodepoder.poder.Lutadores;
 import br.com.gritodepoder.poder.Poder;
@@ -66,7 +68,7 @@ public class Demo implements ClientModInitializer {
                     new WorldOptions(1, false, false),
                     r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
         }
-        if (mc.player == null || mc.level == null || mc.screen != null && !(mc.screen instanceof TelaVoz)) return;
+        if (mc.player == null || mc.level == null || mc.screen != null && !(mc.screen instanceof TelaVoz) && !(mc.screen instanceof TelaEnsinar)) return;
         if (tick++ < 0) montar(mc);
         Consumer<Minecraft> a = roteiro.get(tick);
         if (a != null) a.accept(mc);
@@ -346,7 +348,21 @@ public class Demo implements ClientModInitializer {
             case "telas" -> {
                 em(20, m -> m.setScreen(new TelaVoz()));
                 foto(30, "tela");
-                fim = 35;
+                em(35, m -> m.setScreen(new TelaEnsinar()));
+                foto(45, "ensinar");
+                fim = 50;
+            }
+            // Com -Pwav: ensina a voz na tela e depois fala os golpes de novo, já no mundo.
+            case "ensinar" -> {
+                em(20, m -> {
+                    m.setScreen(new TelaEnsinar());
+                    GritoDePoderCliente.voz().motor().ensinado.esquecerTudo();
+                    GritoDePoderCliente.voz().motor().trocarMicrofone();
+                });
+                foto(390, "ensinar_meio");
+                foto(795, "ensinar_fim");
+                em(800, m -> m.setScreen(null));
+                fim = 1340;
             }
             default -> throw new IllegalArgumentException("Cena desconhecida: " + CENA);
         }

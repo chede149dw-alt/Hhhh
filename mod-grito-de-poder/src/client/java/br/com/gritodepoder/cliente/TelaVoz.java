@@ -50,7 +50,9 @@ public final class TelaVoz extends Screen {
             c.salvar();
             b.setMessage(modo());
         }).bounds(x + 157, y + 24, 153, 20).build());
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 75, height - 26, 150, 20).build());
+        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(x + 157, height - 26, 153, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gritodepoder.ensinar.botao"), b -> minecraft.setScreen(new TelaEnsinar()))
+                .bounds(x, height - 26, 153, 20).tooltip(Tooltip.create(Component.translatable("gritodepoder.ensinar.explica"))).build());
     }
 
     private Component nomeMicrofone() {
@@ -78,7 +80,9 @@ public final class TelaVoz extends Screen {
         Hud.microfone(g, x, 27, ouvindo ? 0xFF6BE675 : 0xFFE05555);
         Hud.barra(g, x + 12, 28, 298, 7, ouvindo ? motor.volume : 0, 0xFFB8FF9A, 0xFF35B34A);
         String ouvido = GritoDePoderCliente.voz().ouvido();
+        br.com.gritodepoder.cliente.voz.Decisor.Quase quase = GritoDePoderCliente.voz().quase();
         Component linha = !ouvindo ? Hud.textoEstado(motor.estado)
+                : quase != null ? Component.translatable("gritodepoder.tela.quase", quase.poder().nome)
                 : ouvido.isEmpty() ? Component.translatable("gritodepoder.tela.fale")
                 : Component.translatable("gritodepoder.tela.ouvi", ouvido);
         g.drawCenteredString(font, linha, width / 2, 42, ouvindo ? 0xFFF3A0 : 0xFF9A9A);
