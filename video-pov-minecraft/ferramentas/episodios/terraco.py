@@ -16,7 +16,7 @@ ep.plano(E2_, E3_, [(E2_, (MX + 1.35, OL - .5, Z - .12)), (E3_, (MX + 1.35, OL -
 ep.plano(E3_, E4_, [(E3_, (CX, OL, Z))], (CX - 2, OL + .8, Z), 46)
 ep.plano(E4_, V, [(E4_, (3.7, OL - .30, 1.55)), (V, (3.85, OL - .30, 1.55))], (4.75, OL - .28, 1.55), [(E4_, 44), (V, 36)])
 ep.plano(V, G + .62, [(V, (CX - .1, OL, Z)), (36.8, (CX - .15, OL, Z)), (G + .62, (CX - .1, OL, Z))], [(V, (MX, OL - .1, Z)), (G, (MX, OL - .1, Z)), (G + .18, (CX - 1.2, OL - .05, Z - 2.2)), (G + .36, (CX + 1.6, OL - .05, Z - 2.0)), (G + .62, (4.6, OL - .15, Z + .3))], [(V, 48), (24.6, 36), (24.8, 56), (27.7, 48), (29.5, 38), (29.8, 58), (32.8, 46), (33.8, 36), (34.0, 62), (37, 50), (G, 56), (G + .62, 60)])
-ep.plano(G + .62, RAIVA, [(G + .62, (CX - .1, OL, Z)), (RAIVA, (CX + .25, OL, Z))], [(G + .62, (4.6, OL - .15, Z + .3)), (RAIVA, (4.6, OL - .2, Z + .35))], [(G + .62, 60), (41.8, 58), (42.3, 48), (RAIVA, 44)])
+ep.plano(G + .62, RAIVA, [(G + .62, (CX - .1, OL, Z)), (RAIVA, (CX + .25, OL, Z))], [(G + .62, (4.6, OL - .15, Z + .3)), (41.6, (4.6, OL - .15, Z + .3)), (42.3, (4.6, OL - .12, Z + .12)), (RAIVA, (4.6, OL - .14, Z + .2))], [(G + .62, 62), (41.8, 60), (42.3, 54), (RAIVA, 50)])
 ep.plano(RAIVA, FUGA, [(RAIVA, (CX - .4, OL - .5, Z)), (FUGA, (CX - .9, OL - .5, Z))], [(RAIVA, (MX, OL - .05, Z)), (FUGA, (MX, OL, Z))], [(RAIVA, 58), (FUGA, 44)])
 ep.plano(FUGA, VOLTA, [(FUGA, (7.2, Y + 5.6, 6.9)), (VOLTA, (6.6, Y + 4.8, 6.6))], [(FUGA, (0, Y + .4, .2)), (VOLTA, (.6, Y + .5, .2))], [(FUGA, 74), (VOLTA, 66)])
 ep.plano(VOLTA, 99, [(VOLTA, (CX - .1, OL, Z)), (76.4, (CX - .2, OL, Z))], [(VOLTA, (MX, OL - .1, Z)), (66.9, (MX, OL - .1, Z)), (67.3, (MX, OL - .12, Z)), (76.4, (MX, OL - .06, Z))], [(VOLTA, 56), (59.6, 50), (63.9, 36), (64.6, 54), (69.9, 54), (71.2, 50), (76, 42)])
@@ -33,6 +33,10 @@ def pista(d):
         d -= c
     return *PT[0], 0
 FT = 55.5; cj = lambda t: 8.6 + 5.4 * (min(t, FT) - FUGA); cm = lambda t: 4.0 + 5.55 * (t - FUGA - .25) if t > FUGA + .25 else 4.0
+def meio(t):          # a câmera de cima acompanha os dois
+    a, b = pista(cj(t)), pista(cm(t)); return .62 * (a[0] + b[0]) / 2, Y + .4, .62 * (a[1] + b[1]) / 2
+def lisa(t): q = [meio(max(FUGA, min(VOLTA, t + j * .06))) for j in range(-8, 9)]; return tuple(sum(v[i] for v in q) / len(q) for i in range(3))
+i_ = next(i for i, p in enumerate(ep.planos) if p[0] == FUGA); p_ = ep.planos[i_]; ep.planos[i_] = (*p_[:3], [(FUGA + j / QPS, lisa(FUGA + j / QPS)) for j in range(int((VOLTA - FUGA) * QPS) + 2)], *p_[4:])
 mel.onde = [(0, (MX, H, Z)), (FUGA - .01, (MX, H, Z)), (VOLTA, (MX, H, Z)), (99, (MX, H, Z))]; mel.giro = [(0, 90), (2.0, 90), (2.9, 270), (99, 270)]
 mel.olha = [(0, (-6, 0)), (3.2, (6, 0)), (4.6, (-4, 0)), (7.0, (0, 0)), (9.8, (0, 0)), (12.4, (8, 14)), (13.6, (2, 0)), (15.6, (6, -8)), (20.9, (10, 12)), (22.6, (4, 0)), (24.5, (0, 0)), (27.6, (0, 0)), (32.8, (-4, 0)), (37.6, (0, 0)), (G, (0, 0)), (RAIVA, (22, 0)), (47.8, (10, 0)), (VOLTA, (0, 0)), (59.5, (0, 0)), (61.0, (4, 26)), (63.0, (0, -14)), (64.4, (2, 0)), (67.3, (0, 0)), (67.9, (20, 0)), (70.0, (6, 0)), (71.3, (0, 0))]
 mel.inclina = [(0, 4), (3.2, 0), (6.8, 7), (12.4, -7), (15, 8), (21, -8), (24.4, 0), (27.7, 6), (32.8, 0), (37.4, 9), (RAIVA, 0), (47.6, 9), (FUGA, 0), (VOLTA, 0), (57.6, 7), (60, -8), (63, 8), (64.8, 0), (68, 0), (71.4, 9), (74, -8), (76, 8)]
@@ -83,7 +87,7 @@ def peixe(t, k):
 ep.objeto('cleber', CL, peixe); ep.objeto('buzina', BZ, lambda t, k: parado((4.42, Y + 1.12, 1.55), 90, dict(tubo=E(1 + .12 * abs(S(t * 22)) * (t < 41.4), rx=8))) if E4_ <= t < V or G <= t < RAIVA else None)
 # a pétala em câmera lenta
 ep.objeto('petala', bonecos.item_solto(ep.saida, 'petala', 'minecraft:pink_petals'), lambda t, k: parado((CX - 1.3, OL + .62 - .28 * (t - E3_), Z + .22 * S((t - E3_) * 2.4)), 0, dict(g0=[60 + t * 50, 30 + t * 40, 20, 0, 24, 0, .42, .42, .42])) if E3_ <= t < E4_ else None)
-ep.objeto('pao', bonecos.item_solto(ep.saida, 'pao', 'minecraft:bread'), lambda t, k: parado(vetor(t, [(69.35, (MX + .5, OL - .75, Z)), (69.6, (MX + .55, OL - .55, Z)), (69.95, (CX - .5, OL - .5, Z - .15))]), 90, dict(g0=[0, 0, 10, 0, 24, 0, .62, .62, .62])) if 69.35 <= t < 69.95 else None)
+ep.objeto('pao', bonecos.item_solto(ep.saida, 'pao', 'minecraft:bread'), lambda t, k: parado(vetor(t, [(69.35, (MX + .5, OL - .75, Z)), (69.6, (MX + .55, OL - .55, Z)), (69.95, (CX - .8, OL - .55, Z - .12))]), 90, dict(g0=[0, 0, 10, 0, 24, 0, .62, .62, .62])) if 69.35 <= t < 69.95 else None)
 # ---- vento e pétalas: todas vêm de trás de quem filma, que é onde está o leque
 forte = lambda t: 1 if t < 24.6 else 3 if (24.7 < t < 26.2 or 29.7 < t < 31.1) else 5 if 33.9 < t < 36.7 else 1.4 if t < 41.4 else .15
 for k in range(0, int(76.4 * QPS), 2):
