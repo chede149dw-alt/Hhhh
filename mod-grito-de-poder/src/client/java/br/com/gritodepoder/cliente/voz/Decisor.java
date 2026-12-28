@@ -34,7 +34,7 @@ public final class Decisor {
         for (int k = 8; k < EXPANSAO; k++) SOZINHOS[k] = Poder.values()[k - 2];
         for (int k = NOVOS; k < CONSTELACAO; k++) SOZINHOS[k] = Poder.TODOS[Poder.HADOUKEN.ordinal() + k - NOVOS];
         for (int k = 0; k < CLASSES; k++) SOZINHO_ARMADURA[k] = SOZINHOS[k] != null && SOZINHOS[k].armadura();
-        java.util.Arrays.fill(LIMIAR, 0.45F);
+        java.util.Arrays.fill(LIMIAR, 0.35F);
         LIMIAR[KAME] = 0.5F;
         // O grito final é comprido; exigir mais dele evita soltar no "ha" do meio de "ka-me-ha-me".
         LIMIAR[HA] = 0.7F;
