@@ -455,12 +455,13 @@ def so_bracos(p, skin):
     for c in ((40, 16, 56, 32), (40, 32, 56, 48), (32, 48, 48, 64), (48, 48, 64, 64)): t.im.paste(im.crop(c), c[:2])
     return t.salvar(p, 'bracos')
 
-def juca_novo(p, skin):
+def juca_novo(p, skin, detetive=False):
     """Juca com o rosto do estilo novo: olho que troca, sobrancelha, boca e corado"""
     t = Tela(48); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); PELE = '#d2b6ae'
     for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 3, 1), (x, -4, -4), infla=.012); t.peca('lin' + n[-1], n, '#1c1a18', (0, 1.4, -.05), (2, 1, 1), infla=.0)
     for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#1c1a18', (0, -.5, -.55), (2, 1, 1), (x, -4.5, -4), infla=-.16)
     t.peca('boca', 'cabeca', '#5a2226', (-.9, 0, -.06), (1.8, 1, 1), (0, -1, -4), infla=-.02)
+    if detetive: chapeu_em(t, 'cabeca', -8); [t.peca(n, 'corpo', c, de, tam, infla=i) for n, c, de, tam, i in (('casaco', '#a8834e', (-4, 0, -2), (8, 12, 4), .32), ('golaD', '#8a6a3c', (-3.4, -.4, -2.6), (3, 5, 1), 0), ('golaE', '#8a6a3c', (.4, -.4, -2.6), (3, 5, 1), 0), ('cinto', '#4a3420', (-4, 8, -2), (8, 1, 4), .4), ('fivel', '#e8c94a', (-1, 7.6, -2.7), (2, 2, 1), -.1))]
     v = t.salvar(p, 'juca'); v['fino'] = True; corado(p, 'corado_j.png', 1.0, 1); gota_desenhada(p, 'gota.png')
     for n in ('corF', 'corA'): colar(v, n, 'corado_j.png', -3.4, -1.7, 6.8, 1.7, -4.1)
     colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
@@ -592,3 +593,37 @@ def retrato_medo(p):
             for x in range(72): l = g.getpixel((x, y)) * r.uniform(.92, 1.06) * (1 - .4 * ((x - 36) ** 2 / 1296 + (y - 38) ** 2 / 1444) * .8); px[x, y] = (min(255, int(l * 1.05)), min(255, int(l * .9)), min(255, int(l * .66)), 255)
         q = Image.new('RGBA', (80, 84), '#7a5a22'); q.paste(im, (4, 4)); q.resize((800, 840), 0).save(p / f'medo_{nome}.png'); colar(v, 'f' + nome, f'medo_{nome}.png', -9, -7.5, 18, 17.5, -.6 - .02 * 'abc'.index(nome), 'tab')
     return v
+
+def leque(p):
+    """leque gigante de papel: cabo e nove varetas abertas"""
+    t = Tela(60); t.peca('cabo', 'corpo', '#7a4a24', (-1, -1, -1), (2, 9, 2), (0, 24, 0))
+    for i in range(9): g = -64 + i * 16; t.peca(f'v{i}', 'cabo', '#f7efe0' if i % 2 else '#ff7aa5', (-2.6, -14, -.3 - .04 * i), (5, 13, .6), giro=(0, 0, g)); t.peca(f'w{i}', 'cabo', '#8a5a2c', (-.5, -15, -.7), (1, 14, .4), giro=(0, 0, g))
+    t.peca('sol', 'cabo', '#e8344e', (-3, -11, -1.0), (6, 6, .5)); return t.salvar(p, 'leque')
+def buzina(p):
+    t = Tela(61); t.peca('tubo', 'corpo', '#e8c03a', (-.7, -.7, -5), (1.4, 1, 7), (0, 24, 0)); t.peca('boca1', 'tubo', '#e8c03a', (-1.6, -1.6, -7), (3, 3, 2)); t.peca('boca2', 'tubo', '#f6d860', (-2.6, -2.6, -8.4), (5, 5, 1.4)); t.peca('pera', 'tubo', '#1d1d24', (-1.7, -1.7, 2), (3.4, 3, 4)); return t.salvar(p, 'buzina')
+
+def chapeu_em(t, pai, y):
+    t.peca('aba', pai, '#8a6a3c', (-6, -1, -6), (12, 1, 12), (0, y + .6, 0)); t.peca('copa', 'aba', '#a8834e', (-4.4, -5, -4.4), (9, 4, 9), infla=.05); t.peca('fitah', 'aba', '#3a2a1a', (-4.6, -2.2, -4.6), (9, 1, 9), infla=.12); t.peca('vinco', 'copa', '#8a6a3c', (-1, -5.5, -3), (2, 1, 6))
+def chapeu(p):
+    t = Tela(62); t.peca('eixo', 'corpo', '#8a6a3c', (-.5, -.5, -.5), (1, 1, 1), (0, 24, 0)); chapeu_em(t, 'eixo', 0); return t.salvar(p, 'chapeu')
+def lupa(p):
+    t = Tela(63); t.peca('cabo', 'corpo', '#6a3f1e', (-.8, 4, -.8), (1.6, 7, 1.6), (0, 24, 0))
+    for i in range(12): a = i * 30; t.peca(f'r{i}', 'corpo', '#d8b23c', (-1.3, -4.6, -.6), (2.6, 1, 1.2), (0, 24, 0), giro=(0, 0, a))
+    t.peca('vidro', 'corpo', '#20384a', (-3.6, -3.6, 0), (7, 7, .2), (0, 24, 0), so_luz=True); return t.salvar(p, 'lupa')
+def desenho_cleber(k=1):
+    im = Image.new('RGBA', (60, 60)); d = ImageDraw.Draw(im); d.rectangle((18, 8, 42, 54), fill='#d9b48a'); d.rectangle((24, 30, 36, 54), fill='#f2e2c4'); d.rectangle((28, 0, 32, 8), fill='#a97a4e'); d.rectangle((18, 6, 42, 10), fill='#a97a4e')
+    for x in (15, 33): d.rectangle((x, 15, x + 12, 26), fill='#ffffff'); d.rectangle((x + 4, 18, x + 9, 24), fill='#15151c')
+    d.line((14, 9, 27, 15), fill='#5e3d20', width=4); d.line((46, 9, 33, 15), fill='#5e3d20', width=4); d.rectangle((26, 33, 34, 36), fill='#6e3a2a'); d.rectangle((8, 34, 17, 46), fill='#a97a4e'); d.rectangle((43, 34, 52, 46), fill='#a97a4e'); return im
+def cartaz(p):
+    """PROCURA-SE com a cara do Cléber"""
+    from PIL import ImageFont
+    from pathlib import Path
+    t = Tela(64); t.peca('tab', 'corpo', '#efe2bf', (-5, -7, -.15), (10, 14, .3), (0, 24, 0)); v = t.salvar(p, 'cartaz'); f = lambda k: ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), k)
+    im = Image.new('RGBA', (500, 700), '#f2e6c6'); d = ImageDraw.Draw(im); d.rectangle((12, 12, 488, 688), outline='#7a5a30', width=8); d.text((250, 82), 'PROCURA-SE', font=f(70), anchor='mm', fill='#b3202c'); d.rectangle((90, 140, 410, 470), fill='#bfe0ee', outline='#7a5a30', width=6); im.alpha_composite(desenho_cleber().resize((300, 300), 0), (100, 156)); d.text((250, 528), 'CLÉBER', font=f(76), anchor='mm', fill='#2c2118'); d.text((250, 596), 'RECOMPENSA:', font=f(38), anchor='mm', fill='#2c2118'); d.text((250, 646), '1 BISCOITO', font=f(48), anchor='mm', fill='#b3202c')
+    im.save(p / 'cartaz_f.png'); colar(v, 'f', 'cartaz_f.png', -5, -7, 10, 14, -.32, 'tab'); return v
+def pegada(p):
+    t = Tela(65); t.peca('tab', 'corpo', '#5a3f28', (-6, -7, 0), (12, 14, .2), (0, 24, 0), infla=-.09); v = t.salvar(p, 'pegada'); im = Image.new('RGBA', (120, 140)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((34, 20, 86, 96), 12, fill='#2c1d10'); d.rounded_rectangle((38, 104, 82, 132), 10, fill='#2c1d10'); [d.rectangle((42, y, 78, y + 5), fill='#5a3f28') for y in range(30, 92, 13)]; im.resize((720, 840), 0).save(p / 'pegada_f.png'); colar(v, 'f', 'pegada_f.png', -6, -7, 12, 14, -.12, 'tab'); return v
+def cordas(p):
+    """as voltas de corda de quem está amarrado na cadeira, com o nó"""
+    t = Tela(66); [t.peca(f'c{i}', 'corpo', '#c9a066' if i % 2 else '#b58b52', (-9, i * 2.3, -1), (18, 1.7, 2), (0, 24, 0), giro=(0, 0, (-3, 2, -1, 3)[i])) for i in range(4)]; t.peca('no', 'corpo', '#d8b27a', (-1.8, 1.6, -2.6), (3.6, 4, 2.4), (0, 24, 0)); t.peca('pt1', 'corpo', '#c9a066', (1, 4, -2.4), (1, 6, 1), (0, 24, 0), giro=(0, 0, -24)); t.peca('pt2', 'corpo', '#c9a066', (-2, 4, -2.4), (1, 6, 1), (0, 24, 0), giro=(0, 0, 22)); return t.salvar(p, 'cordas')
