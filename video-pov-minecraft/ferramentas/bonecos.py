@@ -650,3 +650,16 @@ def fuligem(p, v, nome):
             q = px[x, y]
             if q[3]: k = r.uniform(.13, .30); px[x, y] = (int(q[0] * k + 10), int(q[1] * k + 10), int(q[2] * k + 12), q[3])
     im.save(p / f'{nome}.png'); w = dict(v); w['textura'] = f'{nome}.png'; w['adesivos'] = [dict(a) for a in v.get('adesivos', [])]; return w
+
+def rei(p, skin):
+    """Rei Cinza: olhos acesos, coroa de carvão em pontas, ombreiras e capa em tiras ("capa", "ca0".."ca4")"""
+    t = Tela(80); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0))
+    for n, x in (('olD', -3), ('olE', 1)): t.peca(n, 'cabeca', '#ffffff', (0, 0, -.1), (2, 1, 1), (x, -4, -4), infla=-.02, brilha=True)
+    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#1a1a1e', (0, -.5, -.5), (2, 1, 1), (x, -4.6, -4), infla=-.1)
+    t.peca('boca', 'cabeca', '#0b0b0d', (-1.5, 0, -.08), (3, 1, 1), (0, -2, -4), infla=-.05)
+    t.peca('aro', 'cabeca', '#1c1c20', (-4.6, -9.2, -4.6), (9, 1.6, 9), infla=.05)
+    for i, (x, z, h, g) in enumerate(((-4.2, -4.2, 4, -9), (-1.9, -4.5, 6, -4), (.9, -4.5, 7, 3), (3.4, -4.2, 4, 10), (-4.4, 0, 5, -12), (3.6, 0, 5, 12), (-3.4, 3.4, 4, -8), (0, 3.6, 5, 0), (2.8, 3.4, 4, 8))): t.peca(f'co{i}', 'aro', '#26262b' if i % 2 else '#17171a', (-.5, -h, -.5), (1.2, h, 1.2), (x, -8.6, z), giro=(0, 0, g)); t.peca(f'cp{i}', f'co{i}', '#f2f2f6', (-.4, -h - .6, -.4), (1, 1, 1), infla=-.12, brilha=True)
+    for n, x, l in (('omD', -5.6, -1), ('omE', 5.6, 1)):
+        t.peca(n, 'corpo', '#55555c', (-3, -1.4, -3), (6, 3, 6), (x, .4, 0), giro=(0, 0, 10 * l)); t.peca(n + 'p', n, '#1c1c20', (-.8, -4.6, -.8), (1.6, 4, 1.6), (1.4 * l, -1, 0), giro=(0, 0, 28 * l)); t.peca(n + 'q', n, '#26262b', (-.6, -3.4, -.6), (1.2, 3, 1.2), (-1 * l, -1, 0), giro=(0, 0, 12 * l))
+    for i in range(5): t.peca(f'ca{i}', 'corpo', '#232327' if i % 2 else '#2f2f34', (-1.1, 0, 0), (2.3, 11, .5), (-4.4 + i * 2.2, .4, 2.6), giro=(9, 0, 0)); t.peca(f'cb{i}', f'ca{i}', '#6d6d74' if i % 2 else '#85858c', (-1.1, 0, 0), (2.3, 9 - (i * 3) % 4, .5), (0, 11, 0), giro=(5, 0, 0))
+    v = t.salvar(p, 'rei', 1.16); return v
