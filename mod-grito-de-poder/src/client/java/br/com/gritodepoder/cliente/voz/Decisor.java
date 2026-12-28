@@ -31,7 +31,7 @@ public final class Decisor {
         // De Muralha de Terra em diante as classes seguem a ordem dos poderes.
         for (int k = 8; k < EXPANSAO; k++) SOZINHOS[k] = Poder.values()[k - 2];
         for (int k = NOVOS; k < VERSOS; k++) SOZINHOS[k] = Poder.TODOS[Poder.HADOUKEN.ordinal() + k - NOVOS];
-        java.util.Arrays.fill(LIMIAR, 0.55F);
+        java.util.Arrays.fill(LIMIAR, 0.45F);
         LIMIAR[KAME] = 0.5F;
         // O grito final é comprido; exigir mais dele evita soltar no "ha" do meio de "ka-me-ha-me".
         LIMIAR[HA] = 0.7F;
