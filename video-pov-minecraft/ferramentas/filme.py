@@ -9,7 +9,7 @@ def feixes(ep, nome, lista, base=(0, -60, 8)):
         pe = {}
         for i, (a, b, o, d, g) in enumerate(lista):
             if not a <= t < b: pe[f'g{i}'] = pe[f'n{i}'] = NADA; continue
-            u = min(1, (t - a) / .10); s = 1 - suave(t, b - .18, b); p = d(t) if callable(d) else d; m = [o[j] + (p[j] - o[j]) * u for j in range(3)]; w = max(.01, g * s * (1 + .15 * S(t * 60))); pe[f'g{i}'] = risco(rel(o), rel(m), w); pe[f'n{i}'] = risco(rel(o), rel(m), w * 1.02 if k % 2 else w * .5)
+            u = min(1, (t - a) / .10); s = 1 - suave(t, b - .18, b); p = d(t) if callable(d) else d; m = [o[j] + (p[j] - o[j]) * u for j in range(3)]; w = max(.01, g * s * (1 + .15 * S(t * 60))); pe[f'g{i}'] = vara(rel(o), rel(m), w); pe[f'n{i}'] = vara(rel(o), rel(m), w * 1.25, w * .4)
         return parado(base, 0, pe, 1)
     ep.objeto(nome, V, f)
 def vira_cinza(ep, t, x, y, z, n=60, forca=.3):
@@ -51,7 +51,7 @@ def fogo(ep, nome, onde, tam, fase=0, tinge=None):
         s = tam(t)
         if not s or s[0] < .03: return None
         q = (k * 2 // 3 + fase) % 8; o = (q + 3) % 8; w, h = s; h *= 1 + .10 * S(t * 23 + fase); pe = {f'{j}_{i}': (E(1) if i == (q if j % 2 else o) else NADA) for j in range(6) for i in range(8)}
-        pe.update({f'e{j}': [0, j * 60 + t * 25, 0, 0, 24, 0, w, h, w] for j in range(6)}); return parado(onde(t), 0, pe, 1)
+        pe.update({f'e{j}': [0, j * 60 + t * 25, 0, 0, 0, 0, w, h, w] for j in range(6)}); return parado(onde(t), 0, pe, 1)
     ep.objeto(nome, dict(CHAMAS[k_], luz=15), f)
 def explosao_fogo(ep, nome, t0, p, dur=3.0, R=7.):
     """coluna de fogo no meio, dez colunas correndo pelo chão, anéis e chuva de brasa"""
@@ -64,3 +64,21 @@ def explosao_fogo(ep, nome, t0, p, dur=3.0, R=7.):
     for k in range(10): ep.ev(t0 + k * .03, *[f'particula {q} {x + r.uniform(-.5, .5):.2f} {y + r.uniform(.3, 1.8):.2f} {z + r.uniform(-.5, .5):.2f} {r.uniform(-.6, .6):.2f} {r.uniform(.02, .5):.2f} {r.uniform(-.6, .6):.2f}' for q in ['flame'] * 22 + ['large_smoke'] * 3 + ['lava'] * 2])
     a, c = math.floor(x), math.floor(z); L = ((0, 0), (4, 0), (-4, 0), (0, 4), (0, -4))
     ep.ev(t0, *[f'bloco {a + dx} {int(y) + 1} {c + dz} light[level=15]' for dx, dz in L]); ep.ev(t0 + dur * .7, *[f'bloco {a + dx} {int(y) + 1} {c + dz} light[level=9]' for dx, dz in L])
+def vara(a, b, g, h=None):
+    """barra de a até b (coordenadas em volta do ponto base), com a inclinação certa"""
+    d = [b[i] - a[i] for i in range(3)]; c = math.sqrt(sum(v * v for v in d)) + 1e-6
+    return peca_em(*[(a[i] + b[i]) / 2 for i in range(3)], g, c * 16 / 14, h or g, math.degrees(math.acos(max(-1, min(1, d[1] / c)))), math.degrees(math.atan2(-d[0], d[2])), 0)
+def cores_no_ceu(ep, nome, de, ate, cabeca, dirc=(.80, .50, .16), tam=1.):
+    """cabeca(t) -> onde está a ponta; o rastro sai na direção dirc, abrindo em nove fitas"""
+    V = dict(bonecos.rastro_de_cores(ep.saida), luz=15); P = 7
+    def f(t, k):
+        if not de <= t < ate: return None
+        pe = {}; L = 78 * tam
+        for c in range(9):
+            pts = []
+            for i in range(P + 1):
+                u = (i / P) ** 1.25; ab = (c - 4) * .95 * tam * u ** .8; on = 1.1 * tam * u * S(t * 1.3 + c * 1.1 + u * 5); pts.append((dirc[0] * L * u - ab * .55 + on * .3, dirc[1] * L * u + 9 * tam * u * u + ab * .8 + on, dirc[2] * L * u))
+            for i in range(P): u = i / P; pe[f'r{c}_{i}'] = vara(pts[i], pts[i + 1], tam * (5.2 if c == 0 else 3.4) * (1 - u) ** 1.1 * (.45 + .55 * min(1, u * 4 + .3)) + .15)
+        for i in range(3): g = tam * (3.2, 5.0, 7.2)[i] * (1 + .12 * S(t * 19 + i)); pe[f'k{i}'] = peca_em(0, 0, 0, g if i == 0 else .35 * tam, g if i != 1 else .35 * tam, g if i != 2 else .35 * tam, 0, 0, 45 * i + t * 30)
+        return parado(cabeca(t), 0, pe, 1)
+    ep.objeto(nome, V, f)

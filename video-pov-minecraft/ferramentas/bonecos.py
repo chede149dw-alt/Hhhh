@@ -685,4 +685,9 @@ def chama(p, nome='chama', quadros=8, tinge=None):
     return v
 def raios_luz(p, n=6):
     """barras acesas para feixes ("g0"...) e o miolo mais claro ("n0"...)"""
-    t = Tela(98); [(t.peca(f'g{i}', 'corpo', '#cfe6ff', (-1, -7, -1), (2, 14, 2), (0, 24, 0), brilha=True), t.peca(f'n{i}', 'corpo', '#ffffff', (-1, -7, -1), (2, 14, 2), (0, 24, 0), brilha=True)) for i in range(n)]; return t.salvar(p, 'raios_luz')
+    t = Tela(98); [(t.peca(f'g{i}', 'corpo', '#cfe6ff', (-1, -7, -1), (2, 14, 2), brilha=True), t.peca(f'n{i}', 'corpo', '#ffffff', (-1, -7, -1), (2, 14, 2), brilha=True)) for i in range(n)]; return t.salvar(p, 'raios_luz')
+CORES_DO_MUNDO = ('#ffffff', '#fff0b0', '#ffc24a', '#ff7a4a', '#ff5b8f', '#b46bff', '#5b8cff', '#53d8ff', '#7dffb0')
+def rastro_de_cores(p, partes=7):
+    """as cores roubadas atravessando o céu: r<cor>_<pedaço> e a cabeça acesa"""
+    t = Tela(99); [t.peca(f'r{c}_{i}', 'corpo', cor_, (-1, -7, -1), (2, 14, 2), brilha=True) for c, cor_ in enumerate(CORES_DO_MUNDO) for i in range(partes)]
+    [t.peca(f'k{i}', 'corpo', '#ffffff', (-2, -2, -2), (4, 4, 4), brilha=True) for i in range(3)]; return t.salvar(p, 'rastro')
