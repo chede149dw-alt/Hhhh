@@ -85,6 +85,19 @@ FALADO = {
     "caixao_de_areia": ["caixão de areia", "caxão dji areia", "caixão da areia", "caxãu de aréia", "funeral do deserto"],
     "kikoho": ["quicorrô", "quicorrôu", "quicórro", "quico rô", "kikohô", "quicôrrou"],
     "muralha_de_cristal": ["muralha de cristal", "muralha dji cristau", "muralha cristal", "muraia de cristal"],
+    "chifrada_solar": ["chifrada solar", "xifrada solár", "chifrada sola", "chífrada solar"],
+    "estouro_da_manada": ["estouro da manada", "istôro da manada", "estoro da manada", "estouro de manada"],
+    "espelho_partido": ["espelho partido", "ispêlhu partidu", "espelho partídu", "ispelho partido"],
+    "mare_de_prata": ["maré de prata", "maré dji prata", "maré prata", "a maré de prata"],
+    "rugido_do_meio_dia": ["rugido do meio-dia", "rujidu du mei dia", "rugido do meio dia", "rugido meio dia"],
+    "jardim_de_luz": ["jardim de luz", "jardím dji luis", "jardim de lúis", "jardim luz"],
+    "peso_do_mundo": ["peso do mundo", "pêzu du mundu", "o peso do mundo", "peso do mûndo"],
+    "ferrao_do_crepusculo": ["ferrão do crepúsculo", "ferrãu du crepúsculu", "ferrão crepúsculo", "ferrão do crepusco"],
+    "flecha_do_infinito": ["flecha do infinito", "flécha du infinitu", "flecha infinito", "fléxa do infinito"],
+    "salto_da_montanha": ["salto da montanha", "sáutu da montanha", "salto montanha", "salto da montânia"],
+    "rio_de_estrelas": ["rio de estrelas", "ríu dji istrelas", "rio das estrelas", "rio de estrela"],
+    "cardume_celeste": ["cardume celeste", "cardúmi celésti", "cardume do céu, celeste", "cardumi celeste"],
+    "ultima_estrela": ["última estrela", "úutima istrela", "a última estrela", "última istréla"],
     "armadura_aries": ["armadura de áries", "armadura dji áris", "armadura áries", "armadúra de áris"],
     "armadura_touro": ["armadura de touro", "armadura dji tôro", "armadura touro", "armadúra de tôro"],
     "armadura_gemeos": ["armadura de gêmeos", "armadura dji gêmius", "armadura gêmeos", "armadúra de gêmius"],
@@ -114,7 +127,8 @@ FALADO = {
 ANTIGOS = set(list(FALADO)[:list(FALADO).index("hadouken")])
 
 """Conversa de jogo com palavras parecidas com as dos poderes: nada aqui pode soltar golpe."""
-CONVERSA = """fiz uma armadura de ferro | armadura de diamante | armadura de couro | cadê a minha armadura | qual é o seu signo | sou de leão | tem um peixe no aquário | o touro correu | vem aqui, vem | olha a constelação | vidro de cristal | muralha da china
+CONVERSA = """que sol é esse | o carneiro me deu uma chifrada | olha a manada de vaca | quebrou o espelho | a maré subiu | prata e ouro | meio-dia eu almoço | meu jardim ficou bonito | que peso é esse | o fim do mundo | ferrão de abelha | flecha e arco | sobe a montanha | dá um salto aí | o rio secou | que estrela bonita | cardume de peixe | é a última vez | a última tocha
+fiz uma armadura de ferro | armadura de diamante | armadura de couro | cadê a minha armadura | qual é o seu signo | sou de leão | tem um peixe no aquário | o touro correu | vem aqui, vem | olha a constelação | vidro de cristal | muralha da china
 espectro no nether | punho machucado | a leitura é legal | leva o gado | o rei ganhou | chama a galera | essa roupa é negra | me dê uma espada | me dá sua picareta | faz força aí | cadê o cavalo | ele ficou com raiva | cala a boca | escala a montanha
 executa o comando | a aurora boreal | outra vez isso | outra coisa | que dimensão é essa | portal da outra dimensão do nether | explodiu tudo | que explosão foi essa | a galáxia é grande | corrente de ferro | prende na corrente | ave maria | feliz ano novo
 agulha e linha | que relâmpago | a tela é de plasma | e agora, e agora | ora bolas | ergue essa parede | levanta daí | sou craque | soltaram o cachorro | sessenta e quatro blocos | bate palma | quatro diamantes | escola primária | a flor de lótus
