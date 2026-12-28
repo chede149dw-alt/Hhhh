@@ -527,3 +527,42 @@ def caderno(p, escrito):
             for x, q in enumerate(l):
                 if q == '#': d.rectangle((75 + x * 50 - g, 330 + y * 50 - g, 124 + x * 50 + g, 379 + y * 50 + g), fill=c)
     im.save(p / 'caderno_capa.png'); colar(v, 'capa', 'caderno_capa.png', -5, -7, 10, 14, -.95, 'tab'); return v
+
+def vaca(p):
+    """a vaca do jogo; "cab" mexe a cabeça"""
+    t = Tela(53); t.im.paste(do_jogo('cow/cow'), (0, 208)); Y = 208
+    caixa(t, 'cab', 'corpo', (0, Y), (-4, -4, -6), (8, 8, 6), (0, 4, -8)); caixa(t, 'ch1', 'cab', (22, Y), (-5, -5, -4), (1, 3, 1)); caixa(t, 'ch2', 'cab', (22, Y), (4, -5, -4), (1, 3, 1))
+    caixa(t, 'tronco', 'corpo', (18, Y + 4), (-6, -10, -7), (12, 18, 10), (0, 5, 2), (90, 0, 0)); caixa(t, 'ubere', 'tronco', (52, Y), (-2, 2, -8), (4, 6, 1))
+    for n, x, z in (('p1', -4, 7), ('p2', 4, 7), ('p3', -4, -6), ('p4', 4, -6)): caixa(t, n, 'corpo', (0, Y + 16), (-2, 0, -2), (4, 12, 4), (x, 12, z))
+    return t.salvar(p, 'vaca')
+def cleber(p):
+    """o peixe do Juca, no balde, com cara de poucos amigos. "peixe" mexe ele; "sD"/"sE" são as sobrancelhas"""
+    t = Tela(54); F, F2 = '#d9b48a', '#a97a4e'
+    t.peca('balde', 'corpo', '#b9bec6', (-4, -7, -4), (8, 7, 8), (0, 24, 0)); t.peca('aro', 'balde', '#8d939c', (-4.4, -8, -4.4), (9, 1, 9), infla=-.05); t.peca('agua', 'balde', '#3f86e0', (-3.6, -7.6, -3.6), (7, 1, 7), infla=.05); t.peca('alcD', 'balde', '#7b818a', (-5, -7.6, -.5), (1, 4, 1), infla=-.1); t.peca('alcE', 'balde', '#7b818a', (4, -7.6, -.5), (1, 4, 1), infla=-.1)
+    t.peca('peixe', 'balde', F, (-2.5, -9, -2), (5, 9, 4), (0, -6.5, 0)); t.peca('barr', 'peixe', '#f2e2c4', (-1.5, -5, -2.2), (3, 5, 1), infla=-.05); t.peca('dorso', 'peixe', F2, (-2.6, -9.6, -1), (5, 1, 3), infla=.06); t.peca('crista', 'peixe', F2, (-.5, -11.2, -.5), (1, 3, 2))
+    for n, x in (('D', -2.7), ('E', .7)): t.peca('o' + n, 'peixe', '#ffffff', (x, -7.6, -2.5), (2, 2, 1), infla=.05); t.peca('pu' + n, 'o' + n, '#15151c', (x + (.7 if n == 'D' else .3), -6.9, -2.75), (1, 1, 1), infla=-.02); t.peca('s' + n, 'peixe', '#5e3d20', (-1.2, -.5, -.5), (2.4, 1, 1), (x + 1, -8.1, -2.6), infla=-.12)
+    t.peca('boca', 'peixe', '#6e3a2a', (-1, -4.7, -2.4), (2, 1, 1), infla=-.18)
+    for n, x in (('nD', -4.2), ('nE', 2.2)): t.peca(n, 'peixe', F2, (0 if x > 0 else 0, -.5, -.5), (2, 3, 1), (x, -4, 0), infla=-.05)
+    return t.salvar(p, 'cleber')
+def lista(p, n=22):
+    """folha das regras na mão ("fol") e a tira que corre pelo chão ("t0"...)"""
+    from PIL import ImageFont
+    from pathlib import Path
+    t = Tela(55); t.peca('fol', 'corpo', '#f6ecd2', (-5, -7, -.3), (10, 14, .6), (0, 24, 0)); t.peca('rolo', 'fol', '#d8c49a', (-5.6, -8, -1), (11, 2, 2))
+    for i in range(n): t.peca(f't{i}', 'corpo', '#f6ecd2', (-5, -7, -.2), (10, 14, .4), (0, 23.6, -i * 16.), giro=(90, 0, 0))
+    v = t.salvar(p, 'lista'); f = lambda k: ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), k); r = random.Random(6)
+    for nome, alt, topo in (('fol', 700, 1), ('tira', 800, 0)):
+        im = Image.new('RGBA', (500, alt)); d = ImageDraw.Draw(im); y = 60
+        if topo: d.text((250, 110), 'REGRAS', font=f(100), anchor='mm', fill='#b3202c'); y = 200
+        k = 1
+        while y < alt - 40:
+            d.text((62, y + 8), str(r.randint(3, 480) if not topo else k), font=f(34), anchor='mm', fill='#b3202c'); x = 110
+            while x < 430: w = r.randint(24, 84); d.rounded_rectangle((x, y, min(x + w, 450), y + 15), 7, fill='#4a3a2c'); x += w + 16
+            y += 58; k += 1
+        im.save(p / f'lista_{nome}.png')
+    colar(v, 'fold', 'lista_fol.png', -5, -7, 10, 14, -.45, 'fol')
+    for i in range(n): colar(v, f'd{i}', 'lista_tira.png', -5, -7, 10, 14, -.35, f't{i}')
+    return v
+def trena(p):
+    t = Tela(56); t.peca('caixa', 'corpo', '#e8442e', (-2.5, -5, -2), (5, 5, 4), (0, 24, 0)); t.peca('tampa', 'caixa', '#2c2f36', (-1.5, -4, -2.4), (3, 3, 1), infla=-.1); t.peca('fita', 'corpo', '#ffd21f', (-1, -.5, 0), (2, 1, 16), (0, 24, 0), infla=-.3)
+    return t.salvar(p, 'trena')
