@@ -25,7 +25,13 @@ public final class DesenhoPoderes {
     }
 
     static final Paleta AZUL = new Paleta(0x1560FF, 0x1478FF, 0x4FC0FF, 0xF2FCFF, 0x6FCBFF, Poder.KAMEHAMEHA.cor),
-            AMARELO = new Paleta(0xFF8A10, 0xFFA814, 0xFFDC4A, 0xFFFFF0, 0xFFE27A, Poder.FINAL_FLASH.cor);
+            AMARELO = new Paleta(0xFF8A10, 0xFFA814, 0xFFDC4A, 0xFFFFF0, 0xFFE27A, Poder.FINAL_FLASH.cor),
+            DOURADO = new Paleta(0xFFB000, 0xFFC820, 0xFFEE80, 0xFFFFF4, 0xFFF0A0, Poder.MASENKO.cor),
+            VERMELHO = new Paleta(0xD00018, 0xF01028, 0xFF6A5A, 0xFFF0E8, 0xFF8A80, Poder.GRAN_REY_CERO.cor);
+
+    private static Paleta paleta(Poder p) {
+        return p == Poder.FINAL_FLASH ? AMARELO : p == Poder.MASENKO ? DOURADO : p == Poder.GRAN_REY_CERO ? VERMELHO : AZUL;
+    }
 
     private DesenhoPoderes() {
     }
@@ -50,6 +56,7 @@ public final class DesenhoPoderes {
             lutador(b, v, p, pt, primeira);
         }
         for (Entity e : mundo.entitiesForRendering()) {
+            if (e instanceof br.com.gritodepoder.entidade.Kurama k) DesenhoGigante.energia(b, k, pt);
             if (e instanceof GolpeSolto g) DesenhoSoltos.desenhar(b, g, Efeitos.parado(g) ? 1 : pt);
         }
         Efeitos.desenhar(b, pt);
@@ -69,9 +76,11 @@ public final class DesenhoPoderes {
             b.orbe(Camada.LUZ, pes.add(0, 1, 0), 2.6 * aura, v.corAura == Poder.SUPER_SAIYAJIN ? 0xFFB020 : v.corAura.cor, v.corAura == Poder.BANKAI ? 0.08 : 0.22, 0);
         }
 
+        if (aura > 0.02F) CenasNovas.aura(b, v, p, pes, aura, primeira);
+
         if (v.apagando > 0) {
             float f = (v.apagando - pt) / VisaoLutador.TICKS_APAGANDO;
-            if (f > 0) feixe(b, maosNaFrente(pes, olho, olhar, primeira), olho.add(olhar.scale(v.alcanceApagando)), v.cargaApagando, f, 1, primeira, v.feixeApagando == Poder.FINAL_FLASH ? AMARELO : AZUL);
+            if (f > 0) feixe(b, maosNaFrente(pes, olho, olhar, primeira), olho.add(olhar.scale(v.alcanceApagando)), v.cargaApagando, f, 1, primeira, paleta(v.feixeApagando));
         }
         if (v.poder == null) return;
 
@@ -92,6 +101,10 @@ public final class DesenhoPoderes {
             case RASENGAN -> rasengan(b, maoDireita(p, pes, olho, olhar, pt, primeira), 0.27 * carga * (primeira ? 0.8 : 1));
             case CHIDORI -> chidori(b, v, maoDireita(p, pes, olho, olhar, pt, primeira), pes, carga, primeira);
             case SHINRA_TENSEI -> {
+            }
+            case MASENKO, GRAN_REY_CERO -> {
+                if (v.fase == Fase.CARREGANDO) CenasNovas.carga(b, v, p, pes, olho, olhar, pt, carga, primeira);
+                else feixe(b, maosNaFrente(pes, olho, olhar, primeira), olho.add(olhar.scale(v.alcance(pt))), carga, Math.min(1, (v.ticksFase + pt) / 4.0), 1.1, primeira, paleta(v.poder));
             }
             default -> Cargas.desenhar(b, v, p, pes, olho, olhar, pt, carga, primeira);
         }

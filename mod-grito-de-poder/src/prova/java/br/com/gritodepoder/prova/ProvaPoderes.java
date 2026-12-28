@@ -373,15 +373,341 @@ public class ProvaPoderes implements FabricGameTest {
         });
     }
 
+    private static void verso(ServerPlayer p, Poder poder, int n) {
+        voz(p, poder, n == 1 ? VozC2S.INICIAR : n == Poder.VERSOS ? VozC2S.SOLTAR : (byte) (VozC2S.VERSO + n), 1F);
+    }
+
+    private static boolean solto(GameTestHelper h) {
+        return !h.getLevel().getEntitiesOfClass(br.com.gritodepoder.entidade.GolpeSolto.class, h.getBounds().inflate(60)).isEmpty();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "feitico_ordem", timeoutTicks = 700)
+    public void feiticoSoSaiComOsVersosNaOrdem(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        chao(h);
+        // Só o nome não faz nada.
+        verso(p, Poder.TROVAO, 5);
+        h.runAtTickTime(30, () -> {
+            h.assertTrue(!solto(h), "só falar Trovão não pode soltar");
+            // Dois versos perdidos: também não.
+            verso(p, Poder.TROVAO, 1);
+            verso(p, Poder.TROVAO, 4);
+            verso(p, Poder.TROVAO, 5);
+        });
+        h.runAtTickTime(60, () -> h.assertTrue(!solto(h), "sem os versos do meio não pode soltar"));
+        // Parou de falar: se desfaz, e o ki fica inteiro.
+        h.runAtTickTime(260, () -> {
+            for (int n = 2; n <= 5; n++) verso(p, Poder.TROVAO, n);
+        });
+        h.runAtTickTime(290, () -> {
+            h.assertTrue(!solto(h), "o feitiço devia ter se desfeito");
+            h.assertTrue(Lutadores.ki(p) > 99, "feitiço desfeito não pode gastar ki, tem " + Lutadores.ki(p));
+            // Um verso que o microfone não pegou é perdoado.
+            for (int n : new int[]{1, 2, 4, 5}) verso(p, Poder.TROVAO, n);
+        });
+        h.runAtTickTime(320, () -> {
+            h.assertTrue(solto(h), "com quatro versos em ordem devia sair");
+            h.assertTrue(Lutadores.ki(p) < 20, "feitiço gasta todo o ki, sobrou " + Lutadores.ki(p));
+            h.getLevel().getEntitiesOfClass(br.com.gritodepoder.entidade.GolpeSolto.class, h.getBounds().inflate(60)).forEach(net.minecraft.world.entity.Entity::discard);
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "nuvem", timeoutTicks = 700)
+    public void nuvemPersegueEDepoisProcuraOutro(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        chao(h);
+        Husk e = alvo(h, 3, 5);
+        for (int n = 1; n <= 5; n++) verso(p, Poder.TROVAO, n);
+        Husk[] longe = new Husk[1];
+        // O alvo foge vinte blocos, e a nuvem vai atrás.
+        h.runAtTickTime(60, () -> {
+            h.assertTrue(solto(h), "a nuvem não apareceu");
+            if (e.isAlive()) e.teleportTo(e.getX() + 20, e.getY(), e.getZ());
+        });
+        h.runAtTickTime(260, () -> {
+            h.assertTrue(!e.isAlive(), "a nuvem não alcançou o alvo, vida " + e.getHealth());
+            longe[0] = alvo(h, 3, 7);
+            longe[0].teleportTo(longe[0].getX(), longe[0].getY(), longe[0].getZ() + 12);
+        });
+        h.runAtTickTime(480, () -> h.assertTrue(!longe[0].isAlive(), "a nuvem devia procurar o próximo inimigo"));
+        h.runAtTickTime(600, () -> {
+            h.assertTrue(!solto(h), "a nuvem devia ter ido embora");
+            h.assertTrue(p.getHealth() == p.getMaxHealth(), "a nuvem não fere quem chamou, vida " + p.getHealth());
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "abismo", timeoutTicks = 500)
+    public void abismoPuxaEAcabaComTudo(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        chao(h);
+        Husk e = h.spawn(EntityType.HUSK, new BlockPos(3, 2, 6));
+        e.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(60);
+        e.setHealth(60);
+        for (int n = 1; n <= 5; n++) verso(p, Poder.ABISMO, n);
+        h.runAtTickTime(300, () -> {
+            h.assertTrue(!e.isAlive(), "ninguém sobrevive ao abismo com 60 de vida, tem " + e.getHealth());
+            h.assertTrue(p.isAlive() && p.getHealth() == p.getMaxHealth(), "quem chamou não se fere");
+            h.assertTrue(!solto(h), "o abismo devia ter fechado");
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "defesas", timeoutTicks = 700)
+    public void instintoDesviaESusanooProtege(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        chao(h);
+        Husk e = alvo(h, 6, 7);
+        var fonte = h.getLevel().damageSources().mobAttack(e);
+        voz(p, Poder.INSTINTO_SUPERIOR, VozC2S.SOLTAR, 1F);
+        int[] levou = {0};
+        for (int i = 0; i < 20; i++) h.runAtTickTime(60 + i * 12, () -> {
+            p.setHealth(20);
+            p.invulnerableTime = 0;
+            p.hurt(fonte, 2);
+            if (p.getHealth() < 20) levou[0]++;
+        });
+        h.runAtTickTime(320, () -> {
+            h.assertTrue(levou[0] < 13, "devia ter desviado da maioria, levou " + levou[0] + " de 20");
+            Lutadores.liberar(p);
+            Lutadores.encherKi(p);
+            voz(p, Poder.SUSANOO, VozC2S.SOLTAR, 1F);
+        });
+        h.runAtTickTime(400, () -> {
+            p.setHealth(20);
+            p.invulnerableTime = 0;
+            p.hurt(fonte, 10);
+            h.assertTrue(p.getHealth() < 20 && p.getHealth() > 14, "o Susanoo segura mais da metade, ficou com " + p.getHealth());
+            fim(h, p);
+        });
+    }
+
+    /** Atira uma flecha do alvo no jogador e devolve quanto de vida ele tinha antes. */
+    private static net.minecraft.world.entity.projectile.Arrow flecha(GameTestHelper h, Husk de, ServerPlayer p) {
+        var f = new net.minecraft.world.entity.projectile.Arrow(h.getLevel(), de, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), null);
+        Vec3 onde = de.getEyePosition(), d = p.getEyePosition().add(0, -0.4, 0).subtract(onde).normalize();
+        f.setPos(onde.add(d.scale(0.8)));
+        f.setNoGravity(true);
+        f.shoot(d.x, d.y, d.z, 1.6F, 0);
+        h.getLevel().addFreshEntity(f);
+        return f;
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "escudos", timeoutTicks = 700)
+    public void escudosSeguramGolpeFlechaEMonstro(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        chao(h);
+        p.setXRot(0);
+        Husk e = alvo(h, 3, 5);
+        voz(p, Poder.ESCUDO_AEREO, VozC2S.SOLTAR, 1F);
+        h.runAtTickTime(30, () -> {
+            h.assertTrue(solto(h), "o escudo não apareceu");
+            p.invulnerableTime = 0;
+            p.hurt(h.getLevel().damageSources().mobAttack(e), 6);
+            h.assertTrue(p.getHealth() == 20, "o escudo devia segurar o golpe, vida " + p.getHealth());
+            flecha(h, e, p);
+        });
+        h.runAtTickTime(60, () -> {
+            h.assertTrue(p.getHealth() == 20, "o escudo devia segurar a flecha, vida " + p.getHealth());
+            // Pelas costas não tem escudo.
+            e.teleportTo(p.getX(), p.getY(), p.getZ() - 4);
+            p.invulnerableTime = 0;
+            p.hurt(h.getLevel().damageSources().mobAttack(e), 6);
+            h.assertTrue(p.getHealth() < 20, "pelas costas o golpe devia entrar");
+            // O próprio dono atira através dele.
+            e.teleportTo(p.getX(), p.getY(), p.getZ() + 5);
+            Lutadores.encherKi(p);
+            voz(p, Poder.HADOUKEN, VozC2S.SOLTAR, 1F);
+        });
+        h.runAtTickTime(130, () -> h.assertTrue(e.getHealth() < e.getMaxHealth(), "o golpe do dono devia atravessar o escudo dele"));
+        h.runAtTickTime(260, () -> {
+            h.assertTrue(!solto(h), "o escudo devia ter sumido em 10 segundos");
+            p.setHealth(20);
+            e.discard();
+            Lutadores.encherKi(p);
+            voz(p, Poder.ESCUDO_EM_AREA, VozC2S.SOLTAR, 1F);
+        });
+        Husk[] m = new Husk[1];
+        h.runAtTickTime(290, () -> {
+            // Um zumbi solto de verdade, querendo entrar.
+            m[0] = h.spawn(EntityType.HUSK, new BlockPos(3, 2, 7));
+            m[0].setTarget(p);
+            flecha(h, m[0], p);
+            p.invulnerableTime = 0;
+            p.hurt(h.getLevel().damageSources().mobAttack(m[0]), 6);
+        });
+        for (int i = 0; i < 20; i++) h.runAtTickTime(330 + i * 8, () -> h.assertTrue(m[0].distanceTo(p) > 3.5, "o monstro entrou na redoma, está a " + m[0].distanceTo(p)));
+        h.runAtTickTime(485, () -> h.assertTrue(p.getHealth() == 20, "dentro da redoma nada devia ferir, vida " + p.getHealth()));
+        h.runAtTickTime(540, () -> {
+            h.assertTrue(!solto(h), "a redoma devia ter sumido em 12 segundos");
+            fim(h, p);
+        });
+    }
+
+    private static br.com.gritodepoder.entidade.Invocado invocado(GameTestHelper h) {
+        var l = h.getLevel().getEntitiesOfClass(br.com.gritodepoder.entidade.Invocado.class, h.getBounds().inflate(60));
+        h.assertTrue(l.size() <= 1, "só pode ter uma invocação por vez, tem " + l.size());
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    private static void invocar(GameTestHelper h, Poder poder) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        // Chão grande: eles são enormes e pulam.
+        for (int x = -14; x <= 20; x++) for (int z = -14; z <= 24; z++) {
+            h.setBlock(x, 1, z, Blocks.OBSIDIAN);
+            // A sala de prova tem paredes invisíveis.
+            for (int y = 2; y <= 22; y++) h.setBlock(x, y, z, Blocks.AIR);
+        }
+        voz(p, poder, VozC2S.SOLTAR, 1F);
+        Husk[] e = new Husk[2];
+        h.runAtTickTime(60, () -> {
+            var m = invocado(h);
+            h.assertTrue(m != null, poder + " não apareceu");
+            h.assertTrue(m.distanceTo(p) < 12, "apareceu longe demais");
+            h.assertTrue(poder == Poder.MAHORAGA || m.getBbHeight() > 9, poder + " devia ser gigante, tem " + m.getBbHeight());
+            // O dono não consegue ferir a criatura.
+            m.hurt(h.getLevel().damageSources().playerAttack(p), 30);
+            h.assertTrue(m.getHealth() == m.getMaxHealth(), "o dono feriu a própria invocação");
+            for (int i = 0; i < 2; i++) {
+                e[i] = h.spawn(EntityType.HUSK, new BlockPos(i * 6, 2, 16));
+                e[i].getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(50);
+                e[i].setHealth(50);
+                e[i].setTarget(p);
+            }
+        });
+        h.runAtTickTime(560, () -> {
+            h.assertTrue(!e[0].isAlive() && !e[1].isAlive(), poder + " devia ter acabado com os dois, sobrou " + e[0].getHealth() + " e " + e[1].getHealth());
+            h.assertTrue(p.isAlive(), "o dono morreu");
+        });
+        h.runAtTickTime(20 * 60 + 80, () -> {
+            h.assertTrue(invocado(h) == null, poder + " devia ter ido embora depois de um minuto");
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "invoca_mahoraga", timeoutTicks = 1400)
+    public void mahoragaLutaPeloDono(GameTestHelper h) {
+        invocar(h, Poder.MAHORAGA);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "invoca_sapo", timeoutTicks = 1400)
+    public void mestreSapoLutaPeloDono(GameTestHelper h) {
+        invocar(h, Poder.MESTRE_SAPO);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "invoca_kurama", timeoutTicks = 1400)
+    public void kuramaLutaPeloDono(GameTestHelper h) {
+        invocar(h, Poder.KURAMA);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "adapta", timeoutTicks = 400)
+    public void mahoragaSeAdaptaETrocaDeInvocacao(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        chao(h);
+        voz(p, Poder.MAHORAGA, VozC2S.SOLTAR, 1F);
+        h.runAtTickTime(80, () -> {
+            Husk e = alvo(h, 6, 7);
+            var m = (br.com.gritodepoder.entidade.Mahoraga) invocado(h);
+            float[] perdeu = new float[4];
+            for (int i = 0; i < 4; i++) {
+                m.setHealth(200);
+                m.invulnerableTime = 0;
+                m.hurt(h.getLevel().damageSources().mobAttack(e), 30);
+                perdeu[i] = 200 - m.getHealth();
+            }
+            h.assertTrue(perdeu[0] > perdeu[1] && perdeu[1] > 0, "o segundo golpe igual devia doer menos: " + java.util.Arrays.toString(perdeu));
+            h.assertTrue(m.voltas() == 1, "a roda devia ter girado uma vez, girou " + m.voltas());
+            h.assertTrue(perdeu[3] == 0, "depois de se adaptar não devia doer: " + java.util.Arrays.toString(perdeu));
+            m.invulnerableTime = 0;
+            m.setHealth(200);
+            m.hurt(h.getLevel().damageSources().explosion(null, e), 30);
+            h.assertTrue(m.getHealth() < 200, "golpe de outro tipo ainda devia ferir");
+            e.discard();
+            Lutadores.encherKi(p);
+            voz(p, Poder.KURAMA, VozC2S.SOLTAR, 1F);
+        });
+        h.runAtTickTime(200, () -> {
+            var m = invocado(h);
+            h.assertTrue(m instanceof br.com.gritodepoder.entidade.Kurama, "chamar a Kurama devia trocar a invocação, veio " + m);
+            h.assertTrue(m.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND).consumesAction() && p.getVehicle() == m, "o dono devia conseguir montar");
+            m.discard();
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "portao", timeoutTicks = 1100)
+    public void oitavoPortaoDaForcaECobraCaro(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        chao(h);
+        voz(p, Poder.OITAVO_PORTAO, VozC2S.SOLTAR, 1F);
+        h.runAtTickTime(100, () -> {
+            var forca = p.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST);
+            h.assertTrue(forca != null && forca.getAmplifier() == 5, "devia estar com muita força: " + forca);
+            h.assertTrue(p.getHealth() == 20, "abrir o portão não fere, vida " + p.getHealth());
+        });
+        h.runAtTickTime(980, () -> {
+            h.assertTrue(p.isAlive() && p.getHealth() <= 4, "no fim devia sobrar quase nada, vida " + p.getHealth());
+            h.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "no fim devia estar fraco");
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "apoio", timeoutTicks = 300)
+    public void shamblesTrocaClaraoCegaPlusUltraCura(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        chao(h);
+        Husk e = alvo(h, 3, 6);
+        Vec3 eu = p.position(), ele = e.position();
+        voz(p, Poder.SHAMBLES, VozC2S.SOLTAR, 1F);
+        h.runAtTickTime(15, () -> {
+            h.assertTrue(p.position().distanceTo(ele) < 0.7 && e.position().distanceTo(eu) < 0.7, "deviam ter trocado de lugar");
+            p.teleportTo(h.getLevel(), eu.x, eu.y, eu.z, 0, 0);
+            e.teleportTo(ele.x, ele.y, ele.z);
+            Lutadores.liberar(p);
+        });
+        h.runAtTickTime(40, () -> voz(p, Poder.CLARAO_SOLAR, VozC2S.SOLTAR, 1F));
+        h.runAtTickTime(70, () -> {
+            h.assertTrue(e.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS), "o clarão devia cegar");
+            p.setHealth(4);
+            Lutadores.liberar(p);
+        });
+        h.runAtTickTime(80, () -> voz(p, Poder.PLUS_ULTRA, VozC2S.SOLTAR, 1F));
+        h.runAtTickTime(110, () -> {
+            h.assertTrue(p.getHealth() >= 16, "devia ter curado, vida " + p.getHealth());
+            fim(h, p);
+        });
+    }
+
     /** Cada golpe novo de ataque precisa ferir quem está na frente. */
     @GameTest(template = EMPTY_STRUCTURE, batch = "ataques", timeoutTicks = 3000)
     public void todosOsAtaquesFerem(GameTestHelper h) {
-        ServerPlayer p = jogador(h);
-        Poder[] quais = {Poder.TERREMOTO, Poder.METEORO, Poder.BOLA_DE_FOGO, Poder.AMATERASU, Poder.DRAGAO_DE_AGUA, Poder.TORNADO, Poder.KIRIN, Poder.FINAL_FLASH,
-                Poder.MAKANKOSAPPO, Poder.GETSUGA_TENSHOU, Poder.GOMU_GOMU, Poder.VAZIO_ROXO};
-        Vec3 pos = p.position();
-        // O jogador falso não carrega o mundo em volta; sem isto o meteoro fica parado no céu.
+        ferem(h, Poder.TERREMOTO, Poder.METEORO, Poder.BOLA_DE_FOGO, Poder.AMATERASU, Poder.DRAGAO_DE_AGUA, Poder.TORNADO, Poder.KIRIN, Poder.FINAL_FLASH,
+                Poder.MAKANKOSAPPO, Poder.GETSUGA_TENSHOU, Poder.GOMU_GOMU, Poder.VAZIO_ROXO);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "ataques2", timeoutTicks = 4200)
+    public void osAtaquesDaVersao02Ferem(GameTestHelper h) {
+        ferem(h, Poder.HADOUKEN, Poder.KIENZAN, Poder.BIG_BANG_ATTACK, Poder.MASENKO, Poder.TSUKUYOMI, Poder.CLONES_DAS_SOMBRAS, Poder.SOCO_SERIO, Poder.GRAN_REY_CERO,
+                Poder.SENBONZAKURA, Poder.SANTORYU, Poder.DIABLE_JAMBE, Poder.PUNHO_DE_FOGO,
+                Poder.DETROIT_SMASH, Poder.KOKUSEN, Poder.TECNICA_AZUL, Poder.PO_DE_DIAMANTE);
+    }
+
+    /** O jogador falso não carrega o mundo em volta; sem isto o meteoro fica parado no céu. */
+    private static void acordar(GameTestHelper h, ServerPlayer p) {
         for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) h.getLevel().setChunkForced(p.chunkPosition().x + x, p.chunkPosition().z + z, true);
+    }
+
+    private static void ferem(GameTestHelper h, Poder... quais) {
+        ServerPlayer p = jogador(h);
+        Vec3 pos = p.position();
+        acordar(h, p);
         for (int i = 0; i < quais.length; i++) {
             Poder poder = quais[i];
             int t = 1 + i * 200;
@@ -403,7 +729,7 @@ public class ProvaPoderes implements FabricGameTest {
     }
 
     /** Com a regra desligada, nada do que os golpes fazem pode mudar o cenário para sempre. */
-    @GameTest(template = EMPTY_STRUCTURE, batch = "respeita", timeoutTicks = 4000)
+    @GameTest(template = EMPTY_STRUCTURE, batch = "respeita", timeoutTicks = 7500)
     public void regraDesligadaDeixaTudoComoEstava(GameTestHelper h) {
         ServerPlayer p = jogador(h);
         var regra = h.getLevel().getGameRules().getRule(GritoDePoder.QUEBRAM_BLOCOS);
@@ -417,7 +743,8 @@ public class ProvaPoderes implements FabricGameTest {
             h.runAtTickTime(1 + 110 * i++, () -> {
                 Lutadores.encherKi(p);
                 p.teleportTo(h.getLevel(), pos.x, pos.y, pos.z, 0, 15);
-                if (poder == Poder.EXPANSAO_DE_DOMINIO) voz(p, poder, VozC2S.INICIAR, 1F);
+                if (poder == Poder.EXPANSAO_DE_DOMINIO || poder.feitico()) voz(p, poder, VozC2S.INICIAR, 1F);
+                if (poder.feitico()) for (int v = 2; v < Poder.VERSOS; v++) voz(p, poder, (byte) (VozC2S.VERSO + v), 1F);
                 voz(p, poder, VozC2S.SOLTAR, 1F);
             });
         }

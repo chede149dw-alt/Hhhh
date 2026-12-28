@@ -4,6 +4,9 @@ import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.Sons;
 import br.com.gritodepoder.cliente.fala.VozesPorPerto;
 import br.com.gritodepoder.cliente.render.CabeloSaiyajin;
+import br.com.gritodepoder.cliente.render.CorpoVermelho;
+import br.com.gritodepoder.cliente.render.DesenhoGigante;
+import br.com.gritodepoder.cliente.render.DesenhoMahoraga;
 import br.com.gritodepoder.cliente.render.DesenhoPoderes;
 import br.com.gritodepoder.cliente.render.Efeitos;
 import br.com.gritodepoder.cliente.render.Tremor;
@@ -19,6 +22,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
@@ -68,8 +72,15 @@ public class GritoDePoderCliente implements ClientModInitializer {
         WorldRenderEvents.AFTER_ENTITIES.register(DesenhoPoderes::blocos);
         HudRenderCallback.EVENT.register(Hud::desenhar);
         EntityRendererRegistry.register(GritoDePoder.GOLPE, NoopRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(DesenhoMahoraga.CAMADA, DesenhoMahoraga::criar);
+        EntityRendererRegistry.register(GritoDePoder.MAHORAGA, DesenhoMahoraga::new);
+        EntityRendererRegistry.register(GritoDePoder.MESTRE_SAPO, DesenhoGigante.Sapao::new);
+        EntityRendererRegistry.register(GritoDePoder.KURAMA, DesenhoGigante.Raposona::new);
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((tipo, renderer, registro, ctx) -> {
-            if (renderer instanceof PlayerRenderer pr) registro.register(new CabeloSaiyajin(pr));
+            if (renderer instanceof PlayerRenderer pr) {
+                registro.register(new CabeloSaiyajin(pr));
+                registro.register(new CorpoVermelho(pr));
+            }
         });
     }
 
@@ -122,7 +133,10 @@ public class GritoDePoderCliente implements ClientModInitializer {
                 case CHIDORI -> {
                     if (poderAntes != p) repetir(mc, e, Sons.RAIO, 1.2F, () -> v.poder == p, () -> 0.9 + 0.3 * v.carga(1F));
                 }
-                case FINAL_FLASH -> {
+                case TROVAO, ABISMO -> {
+                    if (f == Fase.CARREGANDO) repetir(mc, e, p == Poder.TROVAO ? Sons.RAIO : Sons.CARGA, 1.1F, () -> v.em(p, Fase.CARREGANDO), () -> 0.5 + 0.6 * v.carga(1F));
+                }
+                case FINAL_FLASH, MASENKO, GRAN_REY_CERO -> {
                     if (f == Fase.CARREGANDO) repetir(mc, e, Sons.CARGA, 1F, () -> v.em(p, f), () -> 0.9 + 0.7 * v.carga(1F));
                     else repetir(mc, e, Sons.FEIXE, 1.6F, () -> v.em(p, f), () -> 1.15);
                 }
@@ -164,7 +178,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
                 Tremor.manter(0.35F * carga * perto);
                 pedrinhas(mc, e, (int) (1 + 4 * carga), 2 + 3 * carga);
             }
-            case SUPER_SAIYAJIN, KAIOKEN, BANKAI -> {
+            case SUPER_SAIYAJIN, KAIOKEN, BANKAI, INSTINTO_SUPERIOR, SUSANOO, QUINTA_MARCHA, OITAVO_PORTAO -> {
                 Tremor.manter((0.2F + 0.8F * carga) * perto);
                 pedrinhas(mc, e, 5, 2.4);
             }

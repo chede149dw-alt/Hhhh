@@ -2,7 +2,7 @@
 
 Mod de Minecraft Java em que você solta poderes de anime **gritando o nome deles no microfone**.
 
-São **28 golpes**. Quanto mais alto o grito, mais forte a maioria deles sai.
+São **56 golpes e 2 feitiços**. Quanto mais alto o grito, mais forte a maioria deles sai.
 
 ### Os que têm duas partes
 
@@ -11,6 +11,17 @@ São **28 golpes**. Quanto mais alto o grito, mais forte a maioria deles sai.
 | **"Ka-me-ha-me..."** e depois **"HAAA!"** | Carrega a bola de energia enquanto você fala e solta o feixe. Continuar gritando segura o feixe. |
 | **"Genki Dama"** e depois **"VAI!"** | Junta uma esfera gigante em cima da cabeça e arremessa onde você está mirando. |
 | **"Expansão de Domínio"** e depois **"SANTUÁRIO!"** | Escurece o mundo em volta, ergue o santuário e corta tudo que estiver dentro. |
+
+### Feitiços
+
+São muito mais fortes, e bem mais difíceis de falar. Recite os versos **na ordem**; a tela mostra o próximo, e a cada verso o círculo mágico cresce.
+
+| Você recita | O que acontece |
+|---|---|
+| **"Por ordem do meu poder, / decifre as leis da natureza / e faça o meu inimigo temer / diante do raio. / TROVÃO!"** | Uma nuvem gigante persegue o alvo por 25 s soltando raios. Quando ele cai, ela procura o próximo inimigo. |
+| **"Eu chamo a escuridão / que existia antes das estrelas. / Devore a luz e devore o céu, / e não deixe nada de pé. / ABISMO!"** | Um buraco negro puxa tudo em volta por 11 s e termina numa explosão. |
+
+Um verso que o microfone perdeu é perdoado. Passou uns 9 s sem falar o próximo, o feitiço se desfaz sem gastar ki.
 
 ### Terra
 
@@ -52,6 +63,51 @@ São **28 golpes**. Quanto mais alto o grito, mais forte a maioria deles sai.
 | **"Vazio Roxo!"** | Junta o azul e o vermelho numa esfera que apaga tudo no caminho. |
 | **"Za Warudo!"** | Para o tempo em volta por 6 segundos. Só você anda. |
 
+### Anime, segunda leva
+
+| Você grita | O que acontece |
+|---|---|
+| **"Hadouken!"** | Bola de energia rápida. |
+| **"Kienzan!"** | Disco que corta tudo no caminho. |
+| **"Clarão Solar!"** | Cega e atordoa quem está na sua frente. |
+| **"Big Bang Attack!"** | Esfera com uma explosão grande. |
+| **"Masenko!"** | Feixe dourado rápido. |
+| **"Instinto Superior!"** | 60 s: você desvia sozinho da maioria dos golpes. |
+| **"Tsukuyomi!"** | Prende o alvo num pesadelo por 8 s. |
+| **"Susanoo!"** | 60 s dentro de um gigante de energia que segura a maior parte do dano. |
+| **"Clones das Sombras!"** | Clones com a sua skin atacam o alvo de todos os lados. |
+| **"Soco Sério!"** | Um soco só, que abre um corredor de quase 50 blocos. |
+| **"Gran Rey Cero!"** | Feixe vermelho gigante. |
+| **"Senbonzakura!"** | Uma nuvem de pétalas cortantes persegue o alvo. |
+| **"Quinta Marcha!"** | 60 s de pulos enormes, força e cura. |
+| **"Santoryu!"** | Avança cortando com três espadas. |
+| **"Diable Jambe!"** | Chute em chamas que joga longe. |
+| **"Punho de Fogo!"** | Um punho de fogo atravessa todo mundo. |
+| **"Shambles!"** | Troca de lugar com quem está na mira. |
+| **"Oitavo Portão!"** | 45 s todo vermelho, com muito mais força e velocidade. No fim, sobra quase nada de vida e o corpo fica fraco. |
+| **"Detroit Smash!"** | O vento do soco joga tudo para o alto. |
+| **"Plus Ultra!"** | Cura, devolve ki e dá força. |
+| **"Kokusen!"** | Soco de perto com raio negro. Às vezes sai com o dobro da força. |
+| **"Técnica Azul!"** | Puxa e esmaga tudo num ponto. |
+| **"Pó de Diamante!"** | Sopro de gelo que congela quem está na frente. |
+
+### Invocações
+
+Lutam do seu lado por 1 minuto, uma de cada vez. No sapo e na raposa dá para subir: clique com o botão direito (Shift desce). Eles derrubam folhas e troncos no caminho, e em lugar apertado aparecem menores.
+
+| Você grita | O que acontece |
+|---|---|
+| **"General Mahoraga!"** | Um gigante branco sai da sombra com a espada no braço. Cada golpe igual machuca ele menos; no terceiro a roda gira e aquele golpe não faz mais nada. |
+| **"Jutsu de Invocação: Mestre Sapo!"** | Um sapo de 13 blocos de altura, com casaco e espada, que pula em cima dos inimigos e puxa com a língua. |
+| **"Jutsu de Invocação: Kurama!"** | A raposa de nove caudas, com uns 20 blocos até a ponta das orelhas. Dá patadas e atira da boca uma esfera que explode longe. |
+
+### Defesa
+
+| Você grita | O que acontece |
+|---|---|
+| **"Escudo de Ataque Aéreo!"** | Um escudo parado no ar por 10 s. Se você mirar num inimigo longe, ele aparece na frente dele. |
+| **"Escudo em Área!"** | Uma redoma em volta de você por 12 s, que anda junto. Golpe, flecha e monstro não entram; os seus golpes saem. |
+
 Não precisa selecionar nada: é só gritar.
 
 ## Ki e tempo de espera
@@ -63,22 +119,27 @@ Não precisa selecionar nada: é só gritar.
 | Descanso | Golpes |
 |---|---|
 | 3 s | Gomu Gomu no Pistol |
-| 4 s | Teletransporte |
-| 5 s | Getsuga Tenshou |
-| 6 s | Bola de Fogo |
-| 8 s | Kamehameha, Estacas de Pedra |
-| 10 s | Rasengan, Chidori, Muralha de Terra, Makankosappo |
-| 12 s | Prisão de Terra |
-| 15 s | Shinra Tensei, Terremoto, Dragão de Água |
-| 20 s | Amaterasu, Era do Gelo, Tornado, Final Flash, Kaioken, Haki do Rei |
-| 25 s | Kirin |
+| 4 s | Teletransporte, Hadouken |
+| 5 s | Getsuga Tenshou, Shambles, Escudo de Ataque Aéreo |
+| 6 s | Bola de Fogo, Diable Jambe |
+| 8 s | Kamehameha, Estacas de Pedra, Kienzan, Masenko, Santoryu |
+| 10 s | Rasengan, Chidori, Muralha de Terra, Makankosappo, Punho de Fogo, Kokusen |
+| 12 s | Prisão de Terra, Pó de Diamante |
+| 15 s | Shinra Tensei, Terremoto, Dragão de Água, Clarão Solar, Big Bang Attack, Técnica Azul |
+| 18 s | Clones das Sombras, Detroit Smash |
+| 20 s | Amaterasu, Era do Gelo, Tornado, Final Flash, Kaioken, Haki do Rei, Senbonzakura |
+| 22 s | Gran Rey Cero |
+| 25 s | Kirin, Tsukuyomi, Escudo em Área |
 | 30 s | Genki Dama, Super Saiyajin, Meteoro, Bankai |
 | 40 s | Vazio Roxo, Za Warudo |
-| 60 s | Expansão de Domínio |
+| 60 s | Santuário, Instinto Superior, Susanoo, Soco Sério, Quinta Marcha, Plus Ultra |
+| 90 s | Mestre Sapo |
+| 120 s | Oitavo Portão, Kurama, General Mahoraga, Trovão |
+| 180 s | Abismo |
 
 ## Se um golpe não te entende
 
-Aperte **J** e depois **Ensinar minha voz**. Fale cada golpe 3 vezes, do seu jeito, com uma pausa entre elas. O mod passa a reconhecer a sua fala, até com sotaque. Tocar num nome ensina só ele. Depois de ensinar a Genki Dama ou a Expansão de Domínio, qualquer grito solta o golpe carregado. O Kamehameha não precisa ser ensinado: ele é ouvido sílaba por sílaba.
+Aperte **J** e depois **Ensinar minha voz**. Fale cada golpe 3 vezes, do seu jeito, com uma pausa entre elas. O mod passa a reconhecer a sua fala, até com sotaque. Tocar num nome ensina só ele. Depois de ensinar a Genki Dama ou a Expansão de Domínio, qualquer grito solta o golpe carregado. O Kamehameha não precisa ser ensinado: ele é ouvido sílaba por sílaba. Os feitiços também não, porque são ouvidos verso por verso.
 
 ## Chat de voz por proximidade
 
@@ -141,10 +202,11 @@ gradle runDemo -Pservidor=127.0.0.1:25565 -Pnome=Vegeta -Ppasta=vegeta
 ```
 
 - `src/main`: regras do jogo (servidor). `src/client`: voz, visual, telas.
-- `ferramentas/gerar_recursos.py`: sintetiza sons, textura e ícone.
+- `src/client/.../render/gigante`: o sapo e a raposa, esculpidos por código (`Argila` faz as formas, `Osso` dobra a pele).
+- `ferramentas/gerar_recursos.py`: sintetiza sons, texturas e ícone.
 - `ferramentas/voz`: treino do reconhecedor, em passos (`gerar`, `preparar`, `treinar`, `avaliar`, `exportar`). As gravações não ficam no repositório.
   Fala comum usada no treino: [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC-BY 4.0).
 
 A voz é comprimida com [Concentus](https://github.com/lostromb/concentus) (Opus em Java, licença BSD em `LICENCA-concentus.txt`).
 
-Projeto de fã, sem vínculo com os donos de Dragon Ball, Naruto, Bleach, One Piece, JoJo ou Jujutsu Kaisen.
+Projeto de fã, sem vínculo com os donos dos animes e jogos que inspiraram os golpes.

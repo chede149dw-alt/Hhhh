@@ -89,9 +89,9 @@ public final class Poses {
                 girar(m.leftArm, 0.2F, 0, -0.3F);
                 base(m, 0.3F);
             }
-            case METEORO, KIRIN -> {
+            case METEORO, KIRIN, TROVAO, ABISMO -> {
                 float s = preparo ? c : Math.max(0, 1 - t / 6);
-                if (v.poder == Poder.METEORO) bracos(m, -0.6F - 2.3F * s, 0, 0.25F, -0.6F - 2.3F * s, 0, -0.25F);
+                if (v.poder == Poder.METEORO || v.poder.feitico()) bracos(m, -0.6F - 2.3F * s, 0, 0.25F, -0.6F - 2.3F * s, 0, -0.25F);
                 else {
                     girar(m.rightArm, -0.5F - 2.5F * s + treme, 0, 0.05F);
                     girar(m.leftArm, 0.35F, 0, -0.35F);
@@ -120,7 +120,7 @@ public final class Poses {
                 else bracos(m, -0.55F, 0, 1.15F, -0.55F, 0, -1.15F);
                 base(m, 0.4F);
             }
-            case FINAL_FLASH -> {
+            case FINAL_FLASH, MASENKO, HADOUKEN, CLARAO_SOLAR, GRAN_REY_CERO -> {
                 if (preparo) {
                     float junta = Mth.clamp((c - 0.72F) / 0.28F, 0, 1);
                     bracos(m, frente * junta + treme, Mth.lerp(junta, 0, -0.22F + yr), Mth.lerp(junta, 1.5F, 0), frente * junta - treme, Mth.lerp(junta, 0, 0.22F + yr), Mth.lerp(junta, -1.5F, 0));
@@ -134,7 +134,7 @@ public final class Poses {
                 girar(m.leftArm, preparo ? -0.9F : 0.3F, preparo ? 0.8F : 0, preparo ? 0 : -0.3F);
                 base(m, 0.32F);
             }
-            case KAIOKEN, BANKAI -> {
+            case KAIOKEN, BANKAI, INSTINTO_SUPERIOR, SUSANOO, QUINTA_MARCHA, OITAVO_PORTAO, PLUS_ULTRA -> {
                 bracos(m, -0.35F + treme * 2, 0, 0.55F, -0.35F - treme * 2, 0, -0.55F);
                 if (v.poder == Poder.BANKAI) {
                     // Espada imaginária na vertical, mão esquerda segurando o punho.
@@ -144,7 +144,7 @@ public final class Poses {
                 base(m, 0.2F);
             }
             case TELETRANSPORTE -> girar(m.rightArm, -2.25F, -0.55F, 0);
-            case GETSUGA_TENSHOU -> {
+            case GETSUGA_TENSHOU, KIENZAN, SANTORYU -> {
                 float s = preparo ? c : 0;
                 if (preparo) bracos(m, -2.9F * s, -0.15F, 0, -2.7F * s, 0.35F, 0);
                 else bracos(m, -0.55F, -0.25F, 0, -0.6F, 0.45F, 0);
@@ -163,7 +163,7 @@ public final class Poses {
                 }
                 base(m, 0.45F);
             }
-            case HAKI_DO_REI -> {
+            case HAKI_DO_REI, TSUKUYOMI -> {
                 bracos(m, 0.12F, 0, 0.14F, 0.12F, 0, -0.14F);
                 base(m, 0.1F);
             }
@@ -182,10 +182,31 @@ public final class Poses {
                 else bracos(m, -0.3F, 0, 1.45F, -0.3F, 0, -1.45F);
                 base(m, 0.35F);
             }
-            case EXPANSAO_DE_DOMINIO -> {
+            case EXPANSAO_DE_DOMINIO, CLONES_DAS_SOMBRAS, SENBONZAKURA, MAHORAGA -> {
                 // Selo com as duas mãos na altura do peito.
                 bracos(m, -1.15F + treme, -0.72F, 0, -1.15F - treme, 0.72F, 0);
                 base(m, 0.12F);
+            }
+            case SOCO_SERIO, DETROIT_SMASH, KOKUSEN, PUNHO_DE_FOGO, BIG_BANG_ATTACK, PO_DE_DIAMANTE, SHAMBLES, TECNICA_AZUL -> {
+                // Puxa o braço e solta para a frente.
+                girar(m.rightArm, preparo ? 1.1F * c + treme : frente, preparo ? 0 : yr, preparo ? 0.2F : 0);
+                girar(m.leftArm, preparo ? -1.1F : 0.5F, preparo ? 0.2F : 0, preparo ? 0 : -0.3F);
+                base(m, 0.42F);
+            }
+            case ESCUDO_AEREO, ESCUDO_EM_AREA -> {
+                girar(m.leftArm, frente, 0.25F + yr, 0);
+                girar(m.rightArm, 0.3F, 0, 0.3F);
+                base(m, 0.35F);
+            }
+            case MESTRE_SAPO, KURAMA -> {
+                // Selo com as mãos e depois um tapa no chão.
+                float desce = preparo ? Mth.clamp((c - 0.6F) / 0.3F, 0, 1) : 1;
+                bracos(m, Mth.lerp(desce, -1.15F, -0.5F), Mth.lerp(desce, -0.72F, 0), 0, Mth.lerp(desce, -1.15F, -0.5F), Mth.lerp(desce, 0.72F, 0), 0);
+                base(m, 0.12F + 0.4F * desce);
+            }
+            case DIABLE_JAMBE -> {
+                if (!preparo) m.rightLeg.xRot = -1.7F * Math.max(0, 1 - t / 12);
+                bracos(m, 0.2F, 0, 0.8F, 0.2F, 0, -0.8F);
             }
             default -> {
             }

@@ -37,6 +37,38 @@ final class Golpes {
         TODOS.put(Poder.VAZIO_ROXO, new Golpe(36, 16, Anime::vazioRoxo).comeco(som(Sons.CONJURAR, 1.6F, 0.8F)));
         TODOS.put(Poder.ZA_WARUDO, new Golpe(14, 22, Anime::zaWarudo));
         TODOS.put(Poder.EXPANSAO_DE_DOMINIO, new Golpe(24, 30, Dominio::abrir).comeco(som(Sons.CONJURAR, 1.6F, 0.5F)));
+
+        TODOS.put(Poder.HADOUKEN, new Golpe(9, 10, Novos::hadouken).comeco(som(Sons.CONJURAR, 0.9F, 1.5F)));
+        TODOS.put(Poder.KIENZAN, new Golpe(14, 10, Novos::kienzan).comeco(som(Sons.CORTE, 1.2F, 0.7F)));
+        TODOS.put(Poder.CLARAO_SOLAR, new Golpe(9, 16, Novos::claraoSolar).comeco(som(Sons.CONJURAR, 1F, 1.7F)));
+        TODOS.put(Poder.BIG_BANG_ATTACK, new Golpe(18, 12, Novos::bigBang).comeco(som(Sons.CONJURAR, 1.4F, 0.9F)));
+        TODOS.put(Poder.MASENKO, new Golpe(14, 22, Novos::masenko));
+        TODOS.put(Poder.INSTINTO_SUPERIOR, new Golpe(24, 0, Anime::transformar).so((p, l) -> Anime.jaTransformado(l, Poder.INSTINTO_SUPERIOR)).comeco(som(Sons.TRANSFORMAR, 1.6F, 1.4F)));
+        TODOS.put(Poder.TSUKUYOMI, new Golpe(12, 14, Novos::tsukuyomi).so(Novos::precisaDeAlvo).comeco(som(Sons.CONJURAR, 1.2F, 0.5F)));
+        TODOS.put(Poder.SUSANOO, new Golpe(24, 0, Anime::transformar).so((p, l) -> Anime.jaTransformado(l, Poder.SUSANOO)).comeco(som(Sons.TRANSFORMAR, 1.6F, 0.7F)));
+        TODOS.put(Poder.CLONES_DAS_SOMBRAS, new Golpe(8, 30, Novos::clones).so(Novos::precisaDeAlvo).comeco(som(Sons.TELEPORTE, 1F, 0.8F)));
+        TODOS.put(Poder.SOCO_SERIO, new Golpe(30, 20, Novos::socoSerio).comeco(som(Sons.TERRA, 1.5F, 0.5F)));
+        TODOS.put(Poder.GRAN_REY_CERO, new Golpe(24, 40, Novos::cero).comeco(som(Sons.CONJURAR, 1.4F, 0.6F)));
+        TODOS.put(Poder.SENBONZAKURA, new Golpe(12, 14, Novos::senbonzakura).comeco(som(Sons.VENTO, 1.2F, 1.4F)));
+        TODOS.put(Poder.QUINTA_MARCHA, new Golpe(24, 0, Anime::transformar).so((p, l) -> Anime.jaTransformado(l, Poder.QUINTA_MARCHA)).comeco(som(Sons.ESTICAR, 1.6F, 0.8F)));
+        TODOS.put(Poder.SANTORYU, new Golpe(9, 10, Novos::santoryu).saindo(Novos::avancar));
+        TODOS.put(Poder.DIABLE_JAMBE, new Golpe(8, 12, Novos::diableJambe).comeco(som(Sons.FOGO, 1F, 1.3F)));
+        TODOS.put(Poder.PUNHO_DE_FOGO, new Golpe(14, 14, Novos::punhoDeFogo).comeco(som(Sons.FOGO, 1.2F, 0.9F)));
+        TODOS.put(Poder.SHAMBLES, new Golpe(6, 6, Novos::shambles).so(Novos::precisaDeAlvo));
+        TODOS.put(Poder.OITAVO_PORTAO, new Golpe(30, 0, Anime::transformar).so((p, l) -> Anime.jaTransformado(l, Poder.OITAVO_PORTAO)).comeco(som(Sons.TRANSFORMAR, 2F, 0.55F)));
+        // Tapa no chão e fumaça.
+        TODOS.put(Poder.MESTRE_SAPO, new Golpe(20, 16, Invocacao::chamar).comeco(som(Sons.CONJURAR, 1.4F, 0.9F)));
+        TODOS.put(Poder.KURAMA, new Golpe(26, 20, Invocacao::chamar).comeco(som(Sons.CONJURAR, 1.6F, 0.6F)));
+        TODOS.put(Poder.DETROIT_SMASH, new Golpe(20, 16, Novos::detroitSmash).comeco(som(Sons.VENTO, 1.4F, 0.7F)));
+        TODOS.put(Poder.PLUS_ULTRA, new Golpe(12, 16, Novos::plusUltra).comeco(som(Sons.TRANSFORMAR, 1.2F, 1.5F)));
+        TODOS.put(Poder.KOKUSEN, new Golpe(7, 12, Novos::kokusen).so(Novos::precisaDeAlvoPerto));
+        TODOS.put(Poder.TECNICA_AZUL, new Golpe(12, 40, Novos::azul).comeco(som(Sons.VAZIO, 1F, 1.5F)));
+        TODOS.put(Poder.PO_DE_DIAMANTE, new Golpe(12, 14, Novos::poDeDiamante).comeco(som(Sons.GELO, 1F, 1.5F)));
+
+        // Defesa tem que sair na hora.
+        TODOS.put(Poder.ESCUDO_AEREO, new Golpe(2, 8, Escudos::aereo));
+        TODOS.put(Poder.ESCUDO_EM_AREA, new Golpe(3, 10, Escudos::redoma));
+        TODOS.put(Poder.MAHORAGA, new Golpe(26, 20, Invocacao::chamar).comeco(som(Sons.CONJURAR, 1.6F, 0.4F)));
     }
 
     private Golpes() {

@@ -70,12 +70,56 @@ class ReconhecedorTest {
     void haSozinhoNaoSoltaNada() {
         Decisor d = new Decisor();
         List<Decisor.Evento> ev = new ArrayList<>();
-        float[] ha = new float[31];
+        float[] ha = new float[Decisor.CLASSES];
         ha[1] = 1;
         for (int i = 0; i < 20; i++) d.quadro(ha, null, ev::add);
         assertTrue(ev.isEmpty());
         Decisor e = new Decisor();
         for (int i = 0; i < 20; i++) e.quadro(ha, Poder.KAMEHAMEHA, ev::add);
         assertEquals(List.of(new Decisor.Evento(Tipo.DISPARO, Poder.KAMEHAMEHA)), ev);
+    }
+
+    /** Alimenta o Decisor com versos já reconhecidos, um a cada dois segundos. */
+    private static List<Decisor.Evento> recitar(int primeira, int... versos) {
+        Decisor d = new Decisor();
+        List<Decisor.Evento> ev = new ArrayList<>();
+        for (int v : versos) {
+            float[] c = new float[Decisor.CLASSES];
+            if (v > 0) c[primeira + v - 1] = 0.9F;
+            for (int i = 0; i < 20; i++) d.quadro(c, null, ev::add);
+            for (int i = 0; i < 80; i++) d.quadro(new float[Decisor.CLASSES], null, ev::add);
+        }
+        return ev;
+    }
+
+    private static boolean soltou(List<Decisor.Evento> ev, Poder p) {
+        return ev.stream().anyMatch(e -> e.tipo() == Tipo.DISPARO && e.poder() == p);
+    }
+
+    @Test
+    void feiticoPrecisaDosVersosNaOrdem() {
+        int trovao = Decisor.VERSOS, abismo = Decisor.VERSOS + Poder.VERSOS;
+        assertTrue(soltou(recitar(trovao, 1, 2, 3, 4, 5), Poder.TROVAO));
+        assertTrue(soltou(recitar(abismo, 1, 2, 3, 4, 5), Poder.ABISMO));
+        // Um verso que escapou é perdoado; dois não, e fora de ordem também não.
+        assertTrue(soltou(recitar(trovao, 1, 2, 4, 5), Poder.TROVAO));
+        assertTrue(!soltou(recitar(trovao, 1, 4, 5), Poder.TROVAO));
+        assertTrue(!soltou(recitar(trovao, 5), Poder.TROVAO));
+        assertTrue(!soltou(recitar(trovao, 2, 1, 5), Poder.TROVAO));
+        // Dez segundos calado e o feitiço se perde.
+        assertTrue(!soltou(recitar(trovao, 1, 2, 3, 0, 0, 0, 0, 0, 4, 5), Poder.TROVAO));
+    }
+
+    @Test
+    void cadaClasseNovaSoltaOPoderCerto() {
+        for (int k = Decisor.NOVOS; k < Decisor.VERSOS; k++) {
+            float[] c = new float[Decisor.CLASSES];
+            c[k] = 0.9F;
+            Decisor d = new Decisor();
+            List<Decisor.Evento> ev = new ArrayList<>();
+            for (int i = 0; i < 20; i++) d.quadro(c, null, ev::add);
+            assertEquals(List.of(new Decisor.Evento(Tipo.DISPARO, Poder.TODOS[Poder.HADOUKEN.ordinal() + k - Decisor.NOVOS])), ev);
+        }
+        assertEquals(Poder.MAHORAGA.ordinal(), Poder.HADOUKEN.ordinal() + Decisor.VERSOS - 1 - Decisor.NOVOS);
     }
 }

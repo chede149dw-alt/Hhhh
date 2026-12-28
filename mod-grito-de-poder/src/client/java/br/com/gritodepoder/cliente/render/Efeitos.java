@@ -42,14 +42,14 @@ public final class Efeitos {
                 case EfeitoS2C.EXPLOSAO -> 34;
                 case EfeitoS2C.ONDA -> 18;
                 case EfeitoS2C.TRANSFORMACAO -> 26;
-                default -> 16;
+                default -> CenasNovas.duracao(e.tipo());
             };
             this.semente = Double.doubleToLongBits(e.pos().x + e.pos().z * 7) ^ e.entidade();
         }
 
         /** Preso em alguém? Vai junto com a pessoa; TEMPO e DOMINIO guardam só quem os criou. */
         Vec3 onde(float pt) {
-            boolean junto = e.tipo() == EfeitoS2C.CHAMAS_NEGRAS || e.tipo() == EfeitoS2C.GELO || e.tipo() == EfeitoS2C.TONTO;
+            boolean junto = e.tipo() == EfeitoS2C.CHAMAS_NEGRAS || e.tipo() == EfeitoS2C.GELO || e.tipo() == EfeitoS2C.TONTO || e.tipo() == EfeitoS2C.TSUKUYOMI;
             Entity quem = junto && e.entidade() >= 0 && Minecraft.getInstance().level != null ? Minecraft.getInstance().level.getEntity(e.entidade()) : null;
             return quem == null ? e.pos() : e.tipo() == EfeitoS2C.GELO ? quem.position() : quem.getPosition(pt);
         }
@@ -70,7 +70,10 @@ public final class Efeitos {
             case EfeitoS2C.ONDA -> 2.2;
             case EfeitoS2C.TRANSFORMACAO, EfeitoS2C.HAKI, EfeitoS2C.DOMINIO -> 2.0;
             case EfeitoS2C.POEIRA, EfeitoS2C.ONDA_GELO, EfeitoS2C.TEMPO, EfeitoS2C.ESPLASH -> 1.3;
-            case EfeitoS2C.CORTE, EfeitoS2C.GELO, EfeitoS2C.TONTO, EfeitoS2C.CHAMAS_NEGRAS, EfeitoS2C.TELEPORTE, EfeitoS2C.KIRIN -> 0;
+            case EfeitoS2C.CORTE, EfeitoS2C.GELO, EfeitoS2C.TONTO, EfeitoS2C.CHAMAS_NEGRAS, EfeitoS2C.TELEPORTE, EfeitoS2C.KIRIN,
+                 EfeitoS2C.CLARAO, EfeitoS2C.CLONE, EfeitoS2C.TSUKUYOMI, EfeitoS2C.ARCO, EfeitoS2C.LINGUA, EfeitoS2C.BATE_ESCUDO -> 0;
+            case EfeitoS2C.SOMBRA, EfeitoS2C.FUMACA -> 1.6;
+            case EfeitoS2C.SOCO, EfeitoS2C.RAIO_NEGRO -> 2.4;
             default -> 1.0;
         };
         Tremor.somar((float) (forca * Math.max(0, 1 - dist / (28 + e.tamanho() * 3))));
@@ -134,13 +137,36 @@ public final class Efeitos {
             double f = Math.clamp(a.idade / 10.0, 0, 1) * Math.clamp((a.duracao - a.idade) / 8.0, 0, 1);
             return (int) (f * (dominio ? 0x58 : 0x48)) << 24 | (dominio ? 0x2A0004 : 0x6A6E92);
         }
+        // Debaixo da nuvem ou perto do abismo o dia escurece.
+        if (Minecraft.getInstance().level != null) for (Entity e : Minecraft.getInstance().level.entitiesForRendering()) {
+            if (!(e instanceof br.com.gritodepoder.entidade.GolpeSolto g) || g.tipo().ordinal() < br.com.gritodepoder.entidade.GolpeSolto.Tipo.NUVEM.ordinal()) continue;
+            double perto = Math.clamp(1.6 - camera.distanceTo(g.position()) / 40, 0, 1) * Math.clamp(g.tickCount / 40.0, 0, 1) * Math.clamp((g.tipo().vida - g.tickCount) / 15.0, 0, 1);
+            if (perto > 0.02) return (int) (perto * 0x60) << 24 | 0x08061A;
+        }
         return 0;
+    }
+
+    /** Uma cópia do jogador, com a mesma skin, correndo na direção do golpe. */
+    private static void clone(WorldRenderContext ctx, Ativo a, float pt) {
+        Minecraft mc = Minecraft.getInstance();
+        double t = a.idade + pt;
+        if (t < 2 || t > a.duracao - 1 || !(mc.level.getEntity(a.e.entidade()) instanceof Player p)) return;
+        Vec3 c = a.e.pos().add(a.e.dir().scale(t / a.duracao)).subtract(ctx.camera().getPosition());
+        PoseStack m = ctx.matrixStack() == null ? new PoseStack() : ctx.matrixStack();
+        float vira = (float) Math.toDegrees(Math.atan2(-a.e.dir().x, a.e.dir().z));
+        m.pushPose();
+        m.translate(c.x, c.y, c.z);
+        // O desenho da criatura já gira pelo corpo dela; aqui só entra a diferença.
+        m.mulPose(com.mojang.math.Axis.YP.rotationDegrees(p.yBodyRot - vira));
+        mc.getEntityRenderDispatcher().render(p, 0, 0, 0, p.getViewYRot(pt), pt, m, ctx.consumers(), 0xF000F0);
+        m.popPose();
     }
 
     /** O santuário é feito de blocos, então vai junto com as criaturas e não com o brilho. */
     static void blocos(WorldRenderContext ctx) {
         float pt = ctx.tickCounter().getGameTimeDeltaPartialTick(false);
         for (Ativo a : ATIVOS) {
+            if (a.e.tipo() == EfeitoS2C.CLONE && ctx.consumers() != null) clone(ctx, a, pt);
             if (a.e.tipo() != EfeitoS2C.DOMINIO || ctx.consumers() == null) continue;
             double t = a.idade + pt, subiu = 1 - Math.pow(1 - Math.clamp((t - 5) / 18, 0, 1), 3);
             Vec3 c = a.e.pos().subtract(ctx.camera().getPosition());
@@ -218,6 +244,9 @@ public final class Efeitos {
                     for (int i = 0; i < 5; i++) espiral(b, c, tam * abre, cor, some, i * 1.256 + f * 9);
                     b.orbe(Camada.LUZ, c, tam * 0.9 * some, 0xFFFFFF, some, 0.1);
                 }
+                case EfeitoS2C.CLARAO, EfeitoS2C.CLONE, EfeitoS2C.TSUKUYOMI, EfeitoS2C.ARCO, EfeitoS2C.SOCO, EfeitoS2C.AZUL, EfeitoS2C.RAIO_NEGRO, EfeitoS2C.LINGUA,
+                     EfeitoS2C.BATE_ESCUDO, EfeitoS2C.SOMBRA, EfeitoS2C.FUMACA ->
+                        CenasNovas.desenhar(b, a.e, c, a.idade + parcial, a.duracao, a.semente);
                 default -> CenasLongas.desenhar(b, a.e, c, a.idade + parcial, a.duracao, a.semente);
             }
         }

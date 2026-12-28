@@ -60,7 +60,9 @@ final class Hud {
     /** Golpes descansando, no canto de baixo à direita: o nome enche de cor conforme volta. */
     private static void esperas(GuiGraphics g, Minecraft mc, float pt) {
         var lista = Esperas.lista();
-        int larg = 118, x = g.guiWidth() - larg - 8;
+        int larg = 118;
+        for (Poder p : lista.subList(0, Math.min(6, lista.size()))) larg = Math.max(larg, mc.font.width(p.curto()) + 30);
+        int x = g.guiWidth() - larg - 8;
         // Em janela estreita sobe, para não cobrir a barra de itens.
         int y = g.guiHeight() - (x < g.guiWidth() / 2 + 98 ? 60 : 20);
         for (Poder p : lista.subList(0, Math.min(6, lista.size()))) {
@@ -68,7 +70,7 @@ final class Hud {
             int w = Math.round(larg * (1 - Esperas.resta(p, pt)));
             g.fillGradient(x, y, x + w, y + 11, 0xFF000000 | Brilho.escurecer(p.cor, 0.62), 0xFF000000 | Brilho.escurecer(p.cor, 0.38));
             g.fill(x, y + 10, x + w, y + 11, 0xFF000000 | p.cor);
-            g.drawString(mc.font, p.nome, x + 3, y + 2, 0xE8E8E8);
+            g.drawString(mc.font, p.curto(), x + 3, y + 2, 0xE8E8E8);
             String s = Integer.toString(Esperas.segundos(p));
             g.drawString(mc.font, s, x + larg - 3 - mc.font.width(s), y + 2, 0xFFFFFF);
             y -= 14;
@@ -107,7 +109,12 @@ final class Hud {
         Component dica = null;
         boolean segura = v.poder == Poder.KAMEHAMEHA || v.poder == Poder.GENKI_DAMA || v.poder == Poder.EXPANSAO_DE_DOMINIO;
         if (segura && v.fase == Fase.CARREGANDO) dica = Component.translatable("gritodepoder.dica." + v.poder.id);
-        else if (v.poder == Poder.RASENGAN) dica = Component.translatable("gritodepoder.dica.rasengan");
+        else if (v.poder.feitico() && v.fase == Fase.CARREGANDO) {
+            // A carga anda com os versos: mostra o próximo que falta dizer.
+            segura = true;
+            int proximo = Math.min(Poder.VERSOS, Math.round(v.carga(1F) * Poder.VERSOS + 0.2F) + 1);
+            dica = Component.literal("“").append(Component.translatable("gritodepoder.verso." + v.poder.id + "." + proximo)).append("”");
+        } else if (v.poder == Poder.RASENGAN) dica = Component.translatable("gritodepoder.dica.rasengan");
 
         float escala = 1.35F + 0.25F * v.volume;
         g.pose().pushPose();

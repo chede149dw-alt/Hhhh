@@ -350,7 +350,12 @@ public class Demo implements ClientModInitializer {
                 foto(30, "tela");
                 em(35, m -> m.setScreen(new TelaEnsinar()));
                 foto(45, "ensinar");
-                fim = 50;
+                em(50, m -> m.setScreen(new TelaVoz()));
+                em(55, m -> {
+                    for (int i = 0; i < 20; i++) m.screen.mouseScrolled(0, 0, 0, -1);
+                });
+                foto(60, "tela_fim");
+                fim = 65;
             }
             // Com -Pwav: ensina a voz na tela e depois fala os golpes de novo, já no mundo.
             case "ensinar" -> {
@@ -363,6 +368,105 @@ public class Demo implements ClientModInitializer {
                 foto(795, "ensinar_fim");
                 em(800, m -> m.setScreen(null));
                 fim = 1340;
+            }
+            case "novos1" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -3, -58, 4, 0.4, -58.6, 0.8);
+                golpe(30, Poder.HADOUKEN); foto(37, "n_hadouken1"); camera(39, -6, -57.5, 1, 0.5, -58.5, 6); foto(42, "n_hadouken2");
+                golpe(60, Poder.KIENZAN); foto(77, "n_kienzan");
+                camera(85, -8, -56, -1, 2, -58.5, 9); golpe(90, Poder.BIG_BANG_ATTACK); foto(111, "n_bigbang1"); foto(122, "n_bigbang2");
+                golpe(140, Poder.MASENKO); foto(161, "n_masenko");
+                golpe(190, Poder.GRAN_REY_CERO); foto(222, "n_cero");
+                camera(255, 0.5, -58, 9, 0.5, -58.5, 0); golpe(260, Poder.CLARAO_SOLAR); foto(272, "n_clarao1"); foto(279, "n_clarao2");
+                fim = 285;
+            }
+            case "novos2" -> {
+                cmd(mc, 27, "tick rate 5");
+                cmd(mc, 21, "kill @e[type=zombie]"); cmd(mc, 23, "summon husk 0.5 -60 9 {PersistenceRequired:1b,NoAI:1b,Health:20f,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:900}]}"); cmd(mc, 24, "data merge entity @e[type=husk,limit=1] {Health:900f}");
+                camera(20, -6, -57, 3, 0.5, -58, 8.5);
+                golpe(30, Poder.TSUKUYOMI); foto(60, "n_tsukuyomi");
+                golpe(215, Poder.CLONES_DAS_SOMBRAS); foto(234, "n_clones1"); foto(245, "n_clones2");
+                camera(290, -5, -56.5, 0, 1, -58, 6);
+                golpe(300, Poder.SENBONZAKURA); foto(340, "n_senbon");
+                golpe(500, Poder.SANTORYU); foto(511, "n_santoryu");
+                fim = 515;
+            }
+            case "novos3" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, 2.2, -58.2, 4.6, 0.5, -57.9, 0.5);
+                golpe(30, Poder.INSTINTO_SUPERIOR); foto(80, "n_instinto");
+                golpe(85, Poder.QUINTA_MARCHA); foto(135, "n_quinta");
+                camera(136, 5, -57, 8, 0.5, -57.6, 0.5);
+                golpe(140, Poder.SUSANOO); foto(190, "n_susanoo");
+                semCamera(192, CameraType.FIRST_PERSON); foto(200, "n_susanoo_dentro");
+                camera(205, -9, -56, -3, 1, -58.5, 8); golpe(210, Poder.DIABLE_JAMBE); foto(220, "n_diable");
+                cmd(mc, 225, "tp @s 0.5 -60 0.5 0 0"); golpe(230, Poder.PUNHO_DE_FOGO); foto(249, "n_punho");
+                fim = 260;
+            }
+            case "defesa" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -4.5, -57.5, 6, 0.5, -58.6, 1.5);
+                golpe(30, Poder.ESCUDO_AEREO); foto(50, "d_escudo1");
+                semCamera(52, CameraType.FIRST_PERSON); foto(60, "d_escudo2");
+                camera(65, -9, -56, 9, 0.5, -58.6, 0.5);
+                golpe(75, Poder.ESCUDO_EM_AREA); foto(100, "d_redoma1");
+                semCamera(102, CameraType.FIRST_PERSON); foto(110, "d_redoma2");
+                camera(112, 1.6, -58.4, 4.2, 0.5, -58.8, 0.5);
+                golpe(350, Poder.OITAVO_PORTAO); foto(362, "d_portao0"); foto(400, "d_portao1");
+                camera(402, -4, -57, 6, 0.5, -58, 0.5); foto(410, "d_portao2");
+                semCamera(412, CameraType.FIRST_PERSON); foto(420, "d_portao3");
+                fim = 425;
+            }
+            case "mahoraga", "mestre_sapo", "kurama" -> {
+                Poder f = Poder.porId(CENA);
+                boolean g = f != Poder.MAHORAGA;
+                cmd(mc, 27, "tick rate 6");
+                cmd(mc, 21, "kill @e[type=zombie]");
+                camera(20, g ? -17 : -5.5, g ? -50 : -57, g ? 28 : 12, 0.5, g ? -53 : -57.6, g ? 8 : 4);
+                golpe(30, f); foto(42, CENA + "0"); foto(62, CENA + "1"); foto(80, CENA + "2");
+                camera(100, g ? -7 : -2.2, g ? -48 : -56.6, g ? 30 : 10.5, 0.5, g ? -49 : -56.6, g ? 10 : 5.5); foto(108, CENA + "3");
+                camera(110, g ? 26 : 9, g ? -48 : -56.5, g ? -8 : 1, 0.5, g ? -53 : -57.5, g ? 8 : 6); foto(118, CENA + "4");
+                if (g) {
+                    em(121, m -> m.gameMode.interact(m.player, m.level.getEntitiesOfClass(br.com.gritodepoder.entidade.Invocado.class, m.player.getBoundingBox().inflate(30)).get(0), net.minecraft.world.InteractionHand.MAIN_HAND));
+                    semCamera(124, CameraType.FIRST_PERSON); foto(130, CENA + "_montado"); semCamera(131, CameraType.THIRD_PERSON_BACK); foto(137, CENA + "_costas");
+                }
+                cmd(mc, 138, "summon husk -3 -60 " + (g ? 40 : 18) + " {PersistenceRequired:1b,Health:20f}"); cmd(mc, 138, "summon husk 4 -60 " + (g ? 42 : 19) + " {PersistenceRequired:1b,Health:20f}");
+                camera(138, g ? -32 : -13, g ? -48 : -55, g ? 12 : 4, 1, g ? -54 : -58, g ? 26 : 11);
+                for (int i = 0; i < 12; i++) foto(146 + i * 8, CENA + "_luta" + i);
+                fim = 240;
+            }
+            case "novos4" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -7, -56.5, 0, 0.5, -58.5, 5);
+                cmd(mc, 25, "summon husk 0.5 -60 4 {NoAI:1b}");
+                golpe(30, Poder.KOKUSEN); foto(39, "n_kokusen1"); foto(44, "n_kokusen2");
+                camera(65, -12, -54, 0, 1, -58, 10);
+                golpe(70, Poder.TECNICA_AZUL); foto(110, "n_azul");
+                golpe(160, Poder.PO_DE_DIAMANTE); foto(178, "n_diamante");
+                golpe(200, Poder.DETROIT_SMASH); foto(226, "n_detroit");
+                golpe(260, Poder.SOCO_SERIO); foto(280, "n_soco0"); foto(294, "n_soco1"); foto(303, "n_soco2");
+                fim = 308;
+            }
+            case "trovao", "abismo" -> {
+                Poder f = Poder.porId(CENA);
+                cmd(mc, 27, "tick rate 6");
+                cmd(mc, 21, "kill @e[type=zombie]"); cmd(mc, 23, "summon husk 0.5 -60 20 {PersistenceRequired:1b}"); cmd(mc, 23, "summon husk 6 -60 24 {PersistenceRequired:1b}"); cmd(mc, 23, "summon husk -7 -60 17 {PersistenceRequired:1b}");
+                semCamera(28, CameraType.THIRD_PERSON_BACK);
+                em(30, m -> voz(m, f, VozC2S.INICIAR));
+                for (int n = 2; n < Poder.VERSOS; n++) {
+                    byte acao = (byte) (VozC2S.VERSO + n);
+                    em(30 + 35 * (n - 1), m -> voz(m, f, acao));
+                }
+                camera(50, -8, -57, -9, 0.5, -55, 1);
+                foto(62, CENA + "_verso1"); foto(100, CENA + "_verso3"); foto(160, CENA + "_verso4");
+                semCamera(162, CameraType.FIRST_PERSON); foto(168, CENA + "_dentro");
+                camera(170, -26, -52, -6, 0, -52, 16);
+                em(175, m -> voz(m, f, VozC2S.SOLTAR));
+                foto(215, CENA + "1"); foto(250, CENA + "2"); foto(300, CENA + "3");
+                semCamera(305, CameraType.FIRST_PERSON); foto(330, CENA + "4");
+                camera(340, -26, -52, -6, 0, -52, 16);
+                if (f == Poder.ABISMO) { foto(394, CENA + "5"); foto(400, CENA + "6"); foto(408, CENA + "7"); fim = 412; }
+                else { foto(360, CENA + "5"); fim = 365; }
             }
             default -> throw new IllegalArgumentException("Cena desconhecida: " + CENA);
         }

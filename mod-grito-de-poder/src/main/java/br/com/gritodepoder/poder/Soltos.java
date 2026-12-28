@@ -24,7 +24,7 @@ public final class Soltos {
     public static void tick(GolpeSolto g, ServerPlayer dono) {
         ServerLevel mundo = (ServerLevel) g.level();
         switch (g.tipo()) {
-            case GENKI_DAMA, METEORO, FOGO -> {
+            case GENKI_DAMA, METEORO, FOGO, HADOUKEN, BIG_BANG, BIJUU -> {
                 Vec3 onde = batida(g, dono, mundo, true);
                 if (onde != null) estourar(g, dono, mundo, onde);
             }
@@ -32,11 +32,17 @@ public final class Soltos {
             case TORNADO -> tornado(g, dono, mundo);
             case GETSUGA, GETSUGA_PRETO -> getsuga(g, dono, mundo);
             case VAZIO -> vazio(g, dono, mundo);
+            case KIENZAN -> Novos.disco(g, dono, mundo);
+            case PETALAS -> Novos.petalas(g, dono, mundo);
+            case PUNHO -> Novos.punho(g, dono, mundo);
+            case ESCUDO, REDOMA -> Escudos.tick(g, dono, mundo);
+            case NUVEM -> Feiticos.nuvem(g, dono, mundo);
+            case ABISMO -> Feiticos.abismo(g, dono, mundo);
         }
     }
 
     /** Onde o golpe encosta neste tick (chão, parede ou alguém), ou null se segue livre. */
-    private static Vec3 batida(GolpeSolto g, ServerPlayer dono, ServerLevel mundo, boolean gente) {
+    static Vec3 batida(GolpeSolto g, ServerPlayer dono, ServerLevel mundo, boolean gente) {
         Vec3 de = g.position(), para = de.add(g.getDeltaMovement());
         double raio = g.raio();
         // Afunda metade do raio no chão antes de estourar.
@@ -47,13 +53,13 @@ public final class Soltos {
         return null;
     }
 
-    private static Iterable<LivingEntity> perto(ServerLevel mundo, Vec3 c, double raio) {
+    static Iterable<LivingEntity> perto(ServerLevel mundo, Vec3 c, double raio) {
         return mundo.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(c, raio * 2, raio * 2, raio * 2),
                 e -> e.isAlive() && !e.isSpectator() && e.getBoundingBox().distanceToSqr(c) < raio * raio);
     }
 
     /** Dano que cai com a distância. */
-    private static void ferirEmVolta(GolpeSolto g, ServerPlayer dono, ServerLevel mundo, Vec3 c, double alcance, float dano) {
+    static void ferirEmVolta(GolpeSolto g, ServerPlayer dono, ServerLevel mundo, Vec3 c, double alcance, float dano) {
         for (LivingEntity e : perto(mundo, c, alcance)) {
             if (e == dono) continue;
             double d = Math.sqrt(e.getBoundingBox().distanceToSqr(c));
@@ -80,6 +86,24 @@ public final class Soltos {
                 Lutadores.explodir(dono, onde, 1.6F + 0.8F * r, 1F);
                 Mundo.incendiar(dono, onde, r * 2 + 1, 10);
                 Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, onde, r * 2.2F + 1.5F, Poder.BOLA_DE_FOGO.cor);
+            }
+            case HADOUKEN -> {
+                ferirEmVolta(g, dono, mundo, onde, 3, 14);
+                Lutadores.cratera(dono, onde, 1.1);
+                Lutadores.explodir(dono, onde, 1.6F, 0.9F);
+                Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, onde, 3F, Poder.HADOUKEN.cor);
+            }
+            case BIJUU -> {
+                ferirEmVolta(g, dono, mundo, onde, 11, 45);
+                Lutadores.cratera(dono, onde, 6.5);
+                Lutadores.explodir(dono, onde, 5F, 1.4F);
+                Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, onde, 16F, 0xA03CFF);
+            }
+            case BIG_BANG -> {
+                ferirEmVolta(g, dono, mundo, onde, 8, 28);
+                Lutadores.cratera(dono, onde, 4);
+                Lutadores.explodir(dono, onde, 4.5F, 1.4F);
+                Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, onde, 9F, Poder.BIG_BANG_ATTACK.cor);
             }
             default -> {
                 ferirEmVolta(g, dono, mundo, onde, r * 2.6 + 2, 14 + 9 * r);

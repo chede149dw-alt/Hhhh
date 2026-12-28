@@ -79,7 +79,11 @@ final class Anime {
     }
 
     static void transformar(ServerPlayer p, Lutador l) {
-        l.transformar(l.poder, 20 * 60);
+        l.transformar(l.poder, l.poder == Poder.OITAVO_PORTAO ? 20 * 45 : 20 * 60);
+        if (l.poder == Poder.OITAVO_PORTAO) {
+            Lutadores.efeito(p.serverLevel(), EfeitoS2C.SOCO, p.position(), new Vec3(0, 1, 0), 34F, Poder.OITAVO_PORTAO.cor);
+            Lutadores.tocar(p, Sons.EXPLOSAO, 3F, 0.8F);
+        }
         if (l.poder == Poder.KAIOKEN) Lutadores.tocar(p, Sons.ONDA, 2F, 1.3F);
         Lutadores.efeito(p.serverLevel(), EfeitoS2C.TRANSFORMACAO, p.position(), 7F, l.poder.cor);
         Lutadores.empurrar(p, p.position(), 5, 0.9, 0);

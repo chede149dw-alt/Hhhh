@@ -197,6 +197,65 @@ def sons_novos():
     salvar("dominio", sino * env(t, .006, 1.5) + 1.1 * varrer(27 + 60 * np.exp(-t * 2.5)) * env(t, .02, 1.2) + .35 * ruido(s, 60, 500, .3) * env(t, .5, 1.3) + .5 * ruido(s, 1500, 8000) * env(t, .002, .09), .97, 2.2)
 
 
+def mahoraga():
+    """Pele do general. Os cantos (u, v, largura, altura, fundo) são os mesmos de DesenhoMahoraga.criar()."""
+    r = np.random.default_rng(7)
+    t = np.zeros((64, 128, 4), np.uint8)
+
+    def caixa(u, v, l, a, f, cor, sombra=.75, pinta=None):
+        l, a, f = (int(np.ceil(q)) for q in (l, a, f))
+        for nome, x0, y0, w, h, luz in (("cima", u + f, v, l, f, 1.05), ("baixo", u + f + l, v, l, f, .55), ("dir", u, v + f, f, a, .82),
+                                       ("frente", u + f, v + f, l, a, 1), ("esq", u + f + l, v + f, f, a, .82), ("tras", u + 2 * f + l, v + f, l, a, .9)):
+            for y in range(h):
+                for x in range(w):
+                    if y0 + y >= 64 or x0 + x >= 128: continue
+                    c = np.array(cor, float) * luz * (1 - (1 - sombra) * (y / max(1, h - 1) if nome not in ("cima", "baixo") else 0)) + r.normal(0, 3)
+                    if pinta is not None:
+                        q = pinta(nome, x, y, w, h)
+                        if q is not None: c = np.array(q, float) * luz
+                    t[y0 + y, x0 + x] = [*np.clip(c, 0, 255), 255]
+
+    pele, vinco, preto, osso, ouro, aco = (226, 220, 206), (168, 156, 142), (30, 27, 32), (244, 240, 228), (214, 176, 84), (205, 214, 224)
+    caixa(0, 0, 6, 7, 6, pele, .85, lambda n, x, y, w, h: preto if n == "frente" and y == 2 and x in (1, 4) else vinco if n == "frente" and y == 0 else None)
+    # Boca: uma fileira de dentes.
+    caixa(26, 0, 4, 2, 5, pele, .9, lambda n, x, y, w, h: ((250, 248, 240) if x % 2 == 0 else (90, 30, 30)) if n in ("frente", "dir", "esq") and y == 0 else None)
+    for v in (0, 5): caixa(48, v, 8, 3, 1, osso, .8, lambda n, x, y, w, h: vinco if n in ("frente", "tras") and (x + y) % 3 == 0 else None)
+    caixa(72, 0, 3, 15, 3, (70, 62, 60), .6, lambda n, x, y, w, h: (40, 34, 36) if y % 3 == 2 else None)
+    caixa(84, 0, 3, 2, 3, ouro); caixa(84, 6, 8, 1, 1, ouro, .9); caixa(84, 9, 2, 2, 2, (240, 210, 120)); caixa(96, 9, 2, 2, 6, ouro, .85)
+    # Peito: risca do meio, embaixo dos peitorais e três marcas pretas.
+    caixa(0, 16, 11, 7, 6, pele, .86, lambda n, x, y, w, h: vinco if n == "frente" and (x == 5 or y == 4 and x not in (0, 10)) or n == "tras" and x == 5 else None)
+    caixa(0, 30, 8, 7, 5, pele, .8, lambda n, x, y, w, h: preto if y == h - 1 and n not in ("cima", "baixo") else vinco if n == "frente" and (x in (3, 4) and y < 5 and x == 3 or y in (1, 3)) else None)
+    caixa(36, 16, 5, 8, 5, pele, .84, lambda n, x, y, w, h: preto if y == 5 and n not in ("cima", "baixo") else vinco if n == "frente" and y == 2 else None)
+    caixa(36, 30, 4, 8, 4, pele, .8, lambda n, x, y, w, h: preto if y == 1 and n not in ("cima", "baixo") else (120, 108, 100) if y == h - 1 and x % 2 else None)
+    caixa(84, 18, 1, 19, 3, aco, .95, lambda n, x, y, w, h: (250, 252, 255) if n in ("dir", "esq") and x == 0 else (120, 130, 145) if n in ("dir", "esq") and x == w - 1 else None)
+    caixa(84, 42, 2, 2, 4, ouro)
+    # Calça preta com barra, e os pés de fora.
+    caixa(58, 16, 5, 9, 5, (44, 40, 48), .7, lambda n, x, y, w, h: ouro if y == 0 and n not in ("cima", "baixo") else (24, 21, 27) if x % 3 == 1 else None)
+    caixa(58, 32, 4, 4, 4, pele, .8); caixa(58, 42, 4, 2, 3, pele, .8, lambda n, x, y, w, h: vinco if n == "cima" and y == 0 and x % 2 else None)
+    return Image.fromarray(t, "RGBA")
+
+
+def grao():
+    """Grão dos gigantes, em cinza: três faixas de 64x64 que se repetem (pele, pano, pelo), cada uma com 16 linhas de sobra, e uma lisa."""
+    r = np.random.default_rng(4)
+    t = np.full((320, 64), 255.0)
+
+    def borrar(m, vert, lado):
+        for eixo, n in ((0, vert), (1, lado)):
+            m = sum(np.roll(m, k, eixo) for k in range(-n, n + 1)) / (2 * n + 1)
+        return (m - m.mean()) / m.std()
+
+    pele = borrar(r.normal(size=(64, 64)), 1, 1) * 9 + borrar(r.normal(size=(64, 64)), 4, 4) * 7 + r.normal(0, 5, (64, 64))
+    y, x = np.mgrid[0:64, 0:64]
+    pano = np.where((x + y) % 2 == 0, 5, -5) + borrar(r.normal(size=(64, 64)), 6, 1) * 6 + r.normal(0, 3, (64, 64))
+    pelo = borrar(r.normal(size=(64, 64)), 5, 0) * 14 + borrar(r.normal(size=(64, 64)), 3, 3) * 6
+    for i, m in enumerate((pele, pano, pelo)):
+        m = np.clip(232 + m, 150, 255)
+        t[i * 80:i * 80 + 80] = np.vstack([m, m[:16]])
+    c = t.round().astype(np.uint8)
+    return Image.fromarray(np.dstack([c, c, c, np.full_like(c, 255)]), "RGBA")
+
+
 def imagens():
     im = Image.new("RGB", (32, 32))
     for x in range(32):
@@ -206,6 +265,9 @@ def imagens():
             im.putpixel((x, y), (c, c, c))
     (RAIZ / "textures/entity").mkdir(parents=True, exist_ok=True)
     im.save(RAIZ / "textures/entity/cabelo.png")
+
+    mahoraga().save(RAIZ / "textures/entity/mahoraga.png")
+    grao().save(RAIZ / "textures/entity/grao.png")
 
     g = 256
     y, x = np.mgrid[0:g, 0:g].astype(float)

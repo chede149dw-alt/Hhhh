@@ -16,6 +16,7 @@ import java.util.List;
 public final class TelaEnsinar extends Screen {
     private static final List<Poder> LISTA = Ensinado.ENSINAVEIS;
     private final MotorVoz motor = GritoDePoderCliente.voz().motor();
+    private final ListaPoderes lista = new ListaPoderes(LISTA);
     private Poder atual, embaixo;
     /** Já ensinou este: espera um instante para o jogador ver, e passa ao próximo. */
     private int pausa;
@@ -49,6 +50,7 @@ public final class TelaEnsinar extends Screen {
         pausa = 0;
         aviso = 0;
         if (p == null) return;
+        lista.mostrar(p);
         motor.ensinado.esquecer(p);
         motor.ensinar(p);
     }
@@ -108,7 +110,7 @@ public final class TelaEnsinar extends Screen {
             g.pose().pushPose();
             g.pose().translate(width / 2F, 36, 0);
             g.pose().scale(2, 2, 1);
-            g.drawCenteredString(font, nome(atual), 0, 0, Brilho.clarear(atual.cor, 0.35));
+            g.drawCenteredString(font, ListaPoderes.nome(atual), 0, 0, Brilho.clarear(atual.cor, 0.35));
             g.pose().popPose();
             int feitas = motor.ensinado.gravadas(atual);
             for (int i = 0; i < Ensinado.REPETICOES; i++) {
@@ -120,22 +122,13 @@ public final class TelaEnsinar extends Screen {
             g.drawCenteredString(font, dica, width / 2, 75, aviso > 0 ? 0xFFB070 : 0xFFF3A0);
         }
 
-        int n = LISTA.size(), linhas = (n + 2) / 3, y = 94, alt = Math.min(14, Math.max(9, (height - 34 - y) / linhas));
-        g.fill(x - 5, y - 4, x + 319, y + linhas * alt + 1, 0xA0101018);
-        embaixo = null;
-        for (int i = 0; i < n; i++) {
-            Poder p = LISTA.get(i);
-            int cx = x + (i / linhas) * 106, cy = y + (i % linhas) * alt;
-            boolean emCima = mx >= cx && mx < cx + 104 && my >= cy - 1 && my < cy + alt - 1, pronto = motor.ensinado.ensinado(p);
-            if (emCima) embaixo = p;
-            if (p == atual) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0xFF000000 | Brilho.escurecer(p.cor, 0.45));
-            else if (emCima) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0x50FFFFFF);
-            g.drawString(font, font.plainSubstrByWidth(nome(p), 104), cx, cy, pronto ? 0x7CF08C : p == atual ? 0xFFFFFF : 0x9A9AA4);
-        }
+        embaixo = lista.desenhar(g, font, x, 94, height - 30, mx, my, atual,
+                p -> motor.ensinado.ensinado(p) ? 0x7CF08C : p == atual ? 0xFFFFFF : 0x9A9AA4);
     }
 
-    private static String nome(Poder p) {
-        return p == Poder.EXPANSAO_DE_DOMINIO ? "Expansão de Domínio" : p.nome;
+    @Override
+    public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        return lista.rolar(dy) || super.mouseScrolled(mx, my, dx, dy);
     }
 
     /** Tocar num nome ensina só ele, ou ensina de novo. */

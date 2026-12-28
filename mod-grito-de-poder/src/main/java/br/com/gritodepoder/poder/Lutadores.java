@@ -87,6 +87,10 @@ public final class Lutadores {
         de(p).liberarTudo();
     }
 
+    public static float ki(ServerPlayer p) {
+        return de(p).ki;
+    }
+
     /** Segundos que faltam para o golpe sair de novo. */
     public static int faltam(ServerPlayer p, Poder poder) {
         return de(p).faltam(poder);
@@ -104,7 +108,14 @@ public final class Lutadores {
 
         switch (voz.acao()) {
             case VozC2S.INICIAR -> iniciar(p, l, poder);
+            case VozC2S.VERSO + 2, VozC2S.VERSO + 3, VozC2S.VERSO + 4 -> Feiticos.verso(p, l, poder, voz.acao() - VozC2S.VERSO);
             case VozC2S.SOLTAR -> {
+                if (poder.feitico()) {
+                    // Sem dizer os versos não sai; só quem tem cheats pode pular (o comando e o toque na lista).
+                    if (l.poder != poder && p.hasPermissions(2)) iniciar(p, l, poder);
+                    Feiticos.ultimo(p, l, poder);
+                    return;
+                }
                 if (l.poder != poder) iniciar(p, l, poder);
                 if (l.poder == poder && l.fase == Fase.CARREGANDO) l.soltarLogo = true;
             }
@@ -129,7 +140,7 @@ public final class Lutadores {
             return;
         }
         switch (poder) {
-            case KAMEHAMEHA, GENKI_DAMA -> l.comecar(poder, Fase.CARREGANDO, Integer.MAX_VALUE);
+            case KAMEHAMEHA, GENKI_DAMA, TROVAO, ABISMO -> l.comecar(poder, Fase.CARREGANDO, Integer.MAX_VALUE);
             case RASENGAN -> {
                 pagar(p, l, poder, poder.custo);
                 l.comecar(poder, Fase.NA_MAO, 20 * 12);
@@ -163,7 +174,7 @@ public final class Lutadores {
         }
     }
 
-    private static void recusar(ServerPlayer p, String motivo) {
+    static void recusar(ServerPlayer p, String motivo) {
         recusar(p, Component.translatable(motivo));
     }
 
@@ -244,7 +255,8 @@ public final class Lutadores {
                     empurrar(p, p.position(), 5, 0.9, 0);
                 }
             }
-            case FINAL_FLASH -> {
+            case TROVAO, ABISMO -> Feiticos.tick(p, l);
+            case FINAL_FLASH, MASENKO, GRAN_REY_CERO -> {
                 if (l.fase == Fase.SOLTANDO) soltarFeixe(p, l);
                 else tickGolpe(p, l);
             }
@@ -470,7 +482,18 @@ public final class Lutadores {
             boolean saiyajin = l.aura == Poder.SUPER_SAIYAJIN, kaioken = l.aura == Poder.KAIOKEN;
             efeitoPocao(p, MobEffects.DAMAGE_BOOST, kaioken ? 2 : 1);
             efeitoPocao(p, MobEffects.MOVEMENT_SPEED, saiyajin ? 1 : 2);
-            efeitoPocao(p, MobEffects.JUMP, 1);
+            efeitoPocao(p, MobEffects.JUMP, l.aura == Poder.QUINTA_MARCHA ? 4 : 1);
+            if (l.aura == Poder.SUSANOO) {
+                // Armadura gigante: quase nada passa.
+                efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 2);
+                efeitoPocao(p, MobEffects.FIRE_RESISTANCE, 0);
+            }
+            if (l.aura == Poder.OITAVO_PORTAO) {
+                efeitoPocao(p, MobEffects.DAMAGE_BOOST, 5);
+                efeitoPocao(p, MobEffects.MOVEMENT_SPEED, 4);
+                efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 1);
+            }
+            if (l.aura == Poder.QUINTA_MARCHA) efeitoPocao(p, MobEffects.REGENERATION, 1);
             if (saiyajin) {
                 efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 0);
                 efeitoPocao(p, MobEffects.REGENERATION, 0);
@@ -479,12 +502,33 @@ public final class Lutadores {
             if (kaioken && l.transformado % 60 == 0 && !p.isCreative() && p.getHealth() > 4) p.setHealth(p.getHealth() - 1);
         }
         p.fallDistance = 0;
-        if (l.transformado == 0) l.destransformar();
+        if (l.transformado == 0) {
+            if (l.aura == Poder.OITAVO_PORTAO && !p.isCreative()) {
+                // O preço: sobra quase nada de vida e o corpo não responde por um tempo.
+                p.setHealth(Math.min(p.getHealth(), 2));
+                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 1));
+                lento(p, 2, 300);
+                recusar(p, "gritodepoder.portao_fim");
+            }
+            l.destransformar();
+        }
+    }
+
+    /** Instinto Superior: o corpo desvia sozinho da maioria dos golpes. Devolve true quando desviou. */
+    public static boolean desviou(ServerPlayer p, DamageSource fonte) {
+        Lutador l = TODOS.get(p.getUUID());
+        if (l == null || !l.com(Poder.INSTINTO_SUPERIOR) || fonte.getEntity() == null || fonte.getEntity() == p || p.getRandom().nextFloat() > 0.75F) return false;
+        Vec3 lado = Mira.frentePlana(p).yRot((float) (Math.PI / 2 * (p.getRandom().nextBoolean() ? 1 : -1)));
+        p.setDeltaMovement(p.getDeltaMovement().add(lado.scale(0.55)));
+        p.hurtMarked = true;
+        efeito(p.serverLevel(), EfeitoS2C.CLONE, p.position(), lado.scale(-0.4), 0, Poder.INSTINTO_SUPERIOR.cor, 10, p.getId());
+        tocar(p, Sons.TELEPORTE, 0.6F, 1.8F);
+        return true;
     }
 
     // ---------------------------------------------------------------- utilidades
 
-    private static void efeitoPocao(ServerPlayer p, Holder<MobEffect> efeito, int nivel) {
+    static void efeitoPocao(ServerPlayer p, Holder<MobEffect> efeito, int nivel) {
         p.addEffect(new MobEffectInstance(efeito, 45, nivel, true, false, false));
     }
 

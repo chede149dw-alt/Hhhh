@@ -32,6 +32,7 @@ final class DesenhoSoltos {
             case TORNADO -> tornado(b, c, r, Math.min(nasce, morre), g.getId());
             case GETSUGA -> meiaLua(b, c, v.normalize(), r, nasce * Math.min(1, morre * 2), 0x1E7BFF, 0x7FD8FF, 0xFFFFFF);
             case GETSUGA_PRETO -> meiaLua(b, c, v.normalize(), r, nasce * Math.min(1, morre * 2), 0xFF1828, 0x7A0010, 0x08000A);
+            case HADOUKEN, KIENZAN, BIG_BANG, PETALAS, PUNHO, BIJUU, ESCUDO, REDOMA, NUVEM, ABISMO -> CenasNovas.solto(b, g, c, espinha(b, g, pt), r, nasce, morre, g.tickCount + pt);
             case VAZIO -> vazio(b, c, r * nasce * (0.3 + 0.7 * morre), 1);
         }
     }

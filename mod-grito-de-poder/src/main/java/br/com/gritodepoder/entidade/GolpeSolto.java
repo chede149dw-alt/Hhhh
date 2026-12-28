@@ -23,7 +23,8 @@ import java.util.Set;
 /** Golpe que já saiu da mão e segue sozinho pelo mundo. O que cada um faz está em {@link Soltos}. */
 public class GolpeSolto extends Projectile {
     public enum Tipo {
-        GENKI_DAMA(160, 0), METEORO(120, 14), FOGO(80, 8), DRAGAO(140, 26), TORNADO(160, 0), GETSUGA(34, 0), GETSUGA_PRETO(40, 0), VAZIO(64, 0);
+        GENKI_DAMA(160, 0), METEORO(120, 14), FOGO(80, 8), DRAGAO(140, 26), TORNADO(160, 0), GETSUGA(34, 0), GETSUGA_PRETO(40, 0), VAZIO(64, 0),
+        HADOUKEN(50, 8), KIENZAN(50, 5), BIG_BANG(60, 8), PETALAS(20 * 9, 0), PUNHO(40, 14), BIJUU(80, 6), ESCUDO(20 * 10, 0), REDOMA(20 * 12, 0), NUVEM(20 * 25, 0), ABISMO(20 * 11, 0);
 
         /** Ticks até sumir sozinho. */
         public final int vida;
@@ -44,6 +45,7 @@ public class GolpeSolto extends Projectile {
     public float forca = 1F;
     public LivingEntity alvo;
     public Vec3 destino;
+    public int ultimoAviso = -9;
     public final Set<Integer> jaAcertados = new HashSet<>();
     /** Só no cliente: por onde passou, do mais antigo ao mais novo. */
     public final Deque<Vec3> rastro = new ArrayDeque<>();

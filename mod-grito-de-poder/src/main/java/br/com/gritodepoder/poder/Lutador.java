@@ -21,6 +21,9 @@ final class Lutador {
     int silencio;
     /** O jogador já gritou o final: solta assim que a carga mínima ficar pronta. */
     boolean soltarLogo;
+    /** Feitiço: quantos versos já foram ditos na ordem, e há quantos ticks foi o último. */
+    int versos, semVerso;
+    br.com.gritodepoder.entidade.Invocado invocado;
     /** Transformação ligada: Super Saiyajin, Kaioken ou Bankai. Uma troca a outra. */
     Poder aura;
     /** Ticks restantes da transformação. */
@@ -65,6 +68,8 @@ final class Lutador {
         alcance = 0;
         silencio = 0;
         soltarLogo = false;
+        versos = 1;
+        semVerso = 0;
         jaAcertados.clear();
         mudarFase(f, duracao);
     }
@@ -88,7 +93,7 @@ final class Lutador {
     }
 
     float forca() {
-        return transformado <= 0 ? 1F : aura == Poder.KAIOKEN ? 1.7F : 1.5F;
+        return transformado <= 0 ? 1F : aura == Poder.OITAVO_PORTAO ? 2.5F : aura == Poder.KAIOKEN ? 1.7F : aura == Poder.INSTINTO_SUPERIOR || aura == Poder.QUINTA_MARCHA ? 1.6F : 1.5F;
     }
 
     boolean com(Poder p) {

@@ -4,7 +4,7 @@ Recebe som em tempo real e, a cada 20 ms, dá a chance de cada golpe ter acabado
 A pasta preparada tem o clipes.pkl de preparar.py e os g_*.pkl de gerar.py.
 Uso: python treinar.py <pasta_preparada> <pasta_fleurs> <saida.npz> <minutos> [rede_anterior.npz]
 """
-import glob, os, pathlib, pickle, subprocess, sys, time, wave
+import glob, json, os, pathlib, pickle, subprocess, sys, time, wave
 from multiprocessing import Process, Queue
 import numpy as np
 from preparar import CLASSES, SR
@@ -70,7 +70,8 @@ def pessoas(prep):
         for c, _quem, texto, y in pickle.load(open(arq, "rb")):
             d = len(y) / SR
             if not c: conversa.append((y, [])); continue
-            if c == "kamehameha": ev = [("kame", d * .42), ("ha", d * .8)]
+            if c == "versos": ev = [(k, t) for k, t in json.loads(texto)]
+            elif c == "kamehameha": ev = [("kame", d * .42), ("ha", d * .8)]
             elif c == "kame": ev = [("kame", d * .5 if "ram" in texto or "râm" in texto else d - .06)]
             elif c == "ha": ev = [("ha", min(.2, d * .7))]
             else: ev = [({"expansao": "expansao_de_dominio"}.get(c, c), d - .06)]
@@ -129,7 +130,7 @@ def exemplo(rng, pos, neg, falas, sons, papos, conversa=()):
     if rng.random() < .15:
         f = falas[rng.integers(len(falas))]; m = min(len(f), n)
         x[:m] += f[:m] / (np.abs(f).max() + 1e-6) * 10 ** (rng.uniform(-32, -16) / 20)
-    x = x * 10 ** (rng.uniform(-28, 8) / 20)
+    x = x * 10 ** (rng.uniform(-42, 8) / 20)
     return np.clip(x, -1, 1).astype(np.float32), alvo, peso
 
 
@@ -147,7 +148,7 @@ def trabalhador(fila, semente, prep, fundo):
     p = np.array([5.0 if g == "kamehameha" else 1.0 for g in nomes]); p /= p.sum()
 
     gente, conversa = pessoas(prep)
-    todos = [k for k in gente for _ in range(3 if k == "kamehameha" else 1)]
+    todos = [k for k in gente for _ in range(3 if k in ("kamehameha", "versos") else 1)]
 
     class Pos:
         def __len__(s): return 1

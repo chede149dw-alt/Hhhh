@@ -143,8 +143,7 @@ final class Cargas {
                 }
                 if (!primeira) b.chamasEscuras(pes, 2.3, 0.7, 0x180004, cor, 0.85 * carga * some, v.entidade);
             }
-            default -> {
-            }
+            default -> CenasNovas.carga(b, v, p, pes, olho, olhar, pt, carga, primeira);
         }
     }
 

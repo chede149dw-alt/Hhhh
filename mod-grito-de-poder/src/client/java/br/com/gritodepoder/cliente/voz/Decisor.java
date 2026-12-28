@@ -6,12 +6,18 @@ import java.util.function.Consumer;
 
 /** Transforma as chances da rede em golpes. A ordem das classes é a de preparar.py. */
 public final class Decisor {
-    public enum Tipo {INICIO, DISPARO}
+    public enum Tipo {INICIO, VERSO, DISPARO}
 
-    public record Evento(Tipo tipo, Poder poder) {
+    /** @param verso qual verso do feitiço foi ouvido (1 a 5); 0 nos golpes comuns */
+    public record Evento(Tipo tipo, Poder poder, int verso) {
+        public Evento(Tipo tipo, Poder poder) {
+            this(tipo, poder, 0);
+        }
     }
 
-    private static final int KAME = 0, HA = 1, GENKI = 2, VAI = 7, EXPANSAO = 29, SANTUARIO = 30, CLASSES = 31;
+    private static final int KAME = 0, HA = 1, GENKI = 2, VAI = 7, EXPANSAO = 29, SANTUARIO = 30;
+    /** Onde começam os golpes da versão 0.2 e os versos dos feitiços, na ordem do treino. */
+    public static final int NOVOS = 31, VERSOS = 59, CLASSES = VERSOS + 2 * Poder.VERSOS;
     /** Golpes de um grito só, na posição da classe deles; as outras posições têm regra própria. */
     private static final Poder[] SOZINHOS = new Poder[CLASSES];
     private static final float[] LIMIAR = new float[CLASSES];
@@ -24,6 +30,7 @@ public final class Decisor {
         for (int k = 3; k <= 6; k++) SOZINHOS[k] = Poder.values()[k - 1];
         // De Muralha de Terra em diante as classes seguem a ordem dos poderes.
         for (int k = 8; k < EXPANSAO; k++) SOZINHOS[k] = Poder.values()[k - 2];
+        for (int k = NOVOS; k < VERSOS; k++) SOZINHOS[k] = Poder.TODOS[Poder.HADOUKEN.ordinal() + k - NOVOS];
         java.util.Arrays.fill(LIMIAR, 0.55F);
         LIMIAR[KAME] = 0.5F;
         // O grito final é comprido; exigir mais dele evita soltar no "ha" do meio de "ka-me-ha-me".
@@ -35,8 +42,20 @@ public final class Decisor {
         SEGUIDOS[HA] = 8;
     }
 
+    static {
+        // Depois do primeiro, o verso só vale na ordem certa, então dá para exigir menos dele.
+        for (int k = VERSOS; k < CLASSES; k++) {
+            boolean primeiro = (k - VERSOS) % Poder.VERSOS == 0;
+            LIMIAR[k] = primeiro ? 0.5F : 0.35F;
+            SEGUIDOS[k] = primeiro ? 6 : 4;
+        }
+    }
+
     /** O "HAAA", o "VAI" e o "Santuário" só contam até este tempo depois do começo do golpe. */
-    private static final int VALIDADE_KAME = 400, VALIDADE_GENKI = 1000, VALIDADE_EXPANSAO = 600;
+    private static final int VALIDADE_KAME = 400, VALIDADE_GENKI = 1000, VALIDADE_EXPANSAO = 600, VALIDADE_VERSO = 420;
+    /** Feitiço sendo recitado, quantos versos já foram e quando foi o último. */
+    private Poder feitico;
+    private int versos, ultimoVerso;
 
     private final int[] seguidos = new int[LIMIAR.length], liberadoEm = new int[LIMIAR.length];
     /** Um golpe que passou perto de valer: mostra ao jogador que ele foi ouvido, mas não entendido. */
@@ -52,7 +71,7 @@ public final class Decisor {
     /** O golpe que quase valeu e acabou de passar, ou null. Chamar depois de {@link #quadro}. */
     public Quase quase(float[] chances) {
         Quase melhor = null;
-        for (int k = 0; k < CLASSES; k++) {
+        for (int k = 0; k < VERSOS; k++) {
             if (chances[k] > LIMIAR_QUASE) {
                 perto[k]++;
                 pico[k] = Math.max(pico[k], chances[k]);
@@ -60,7 +79,7 @@ public final class Decisor {
             }
             // "HA" e "VAI" sozinhos são barulho comum, não um golpe mal ouvido.
             if (perto[k] >= 4 && k != HA && k != VAI && agora - ultimoEvento > 50 && (melhor == null || pico[k] * 100 > melhor.chance)) {
-                Poder p = k == KAME ? Poder.KAMEHAMEHA : k == GENKI ? Poder.GENKI_DAMA : k >= EXPANSAO ? Poder.EXPANSAO_DE_DOMINIO : SOZINHOS[k];
+                Poder p = k == KAME ? Poder.KAMEHAMEHA : k == GENKI ? Poder.GENKI_DAMA : k == EXPANSAO || k == SANTUARIO ? Poder.EXPANSAO_DE_DOMINIO : SOZINHOS[k];
                 melhor = new Quase(p, Math.round(pico[k] * 100));
             }
             perto[k] = 0;
@@ -71,9 +90,16 @@ public final class Decisor {
 
     /** @param carregando golpe que está carregando agora no jogo, ou null */
     public void quadro(float[] chances, Poder carregando, Consumer<Evento> saida) {
+        if (feitico != null && agora - ultimoVerso > VALIDADE_VERSO) feitico = null;
         for (int k = 0; k < LIMIAR.length; k++) {
             seguidos[k] = chances[k] > LIMIAR[k] ? seguidos[k] + 1 : 0;
             if (seguidos[k] != SEGUIDOS[k] || agora < liberadoEm[k]) continue;
+            if (k >= VERSOS) {
+                recitar(k, saida);
+                continue;
+            }
+            // No meio de um feitiço, uma palavra parecida com outro golpe não pode estragar tudo.
+            if (feitico != null && versos >= 2) continue;
             liberadoEm[k] = agora + DESCANSO;
             if (k != HA && k != VAI) ultimoEvento = agora;
             switch (k) {
@@ -108,5 +134,28 @@ public final class Decisor {
             }
         }
         agora++;
+    }
+
+    /** Os versos valem na ordem. Um pode ter escapado do microfone; dois, não. */
+    private void recitar(int k, Consumer<Evento> saida) {
+        Poder p = k < VERSOS + Poder.VERSOS ? Poder.TROVAO : Poder.ABISMO;
+        int n = (k - VERSOS) % Poder.VERSOS + 1;
+        if (n == 1) {
+            if (feitico == p && versos == 1) {
+                ultimoVerso = agora;
+                return;
+            }
+            // Começar outro feitiço (ou o mesmo) no meio de um já adiantado é engano do ouvido, não vontade.
+            if (feitico != null && versos >= 2) return;
+            feitico = p;
+            versos = 1;
+        } else {
+            if (feitico != p || n <= versos || n > versos + 2) return;
+            versos = n;
+        }
+        ultimoVerso = ultimoEvento = agora;
+        liberadoEm[k] = agora + DESCANSO;
+        saida.accept(new Evento(n == 1 ? Tipo.INICIO : n == Poder.VERSOS ? Tipo.DISPARO : Tipo.VERSO, p, n));
+        if (n == Poder.VERSOS) feitico = null;
     }
 }

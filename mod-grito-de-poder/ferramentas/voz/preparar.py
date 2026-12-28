@@ -15,7 +15,10 @@ from marcas import M, N, NOVOS
 SR = 16000
 FALAS, FLEURS, SAIDA = map(pathlib.Path, sys.argv[1:4]) if len(sys.argv) > 3 else (None,) * 3
 TESTE = ("jonas", "laila")
-CLASSES = ["kame", "ha", "genki_dama", "rasengan", "chidori", "shinra_tensei", "super_saiyajin", "vai"] + NOVOS
+# Golpes da versão 0.2 e os versos dos feitiços: só têm falas de gerar.py. Mesma ordem de pronuncias.py e do Decisor.
+from pronuncias import FALADO, ANTIGOS
+SO_SINTETICOS = [c for c in FALADO if c not in ANTIGOS]
+CLASSES = ["kame", "ha", "genki_dama", "rasengan", "chidori", "shinra_tensei", "super_saiyajin", "vai"] + NOVOS + SO_SINTETICOS
 # palavra -> posição em marcas.py
 SIMPLES = {"rasengan": 6, "chidori": 7, "shinra_tensei": 8, "super_saiyajin": 9, "genki_dama": 10, "vai": 11}
 

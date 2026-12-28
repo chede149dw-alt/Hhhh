@@ -9,6 +9,7 @@ import br.com.gritodepoder.rede.FalaC2S;
 import br.com.gritodepoder.rede.VozC2S;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 
 /** Liga a voz ao jogo: lê o que o motor ouviu e manda os golpes para o servidor. */
 public final class ControleVoz {
@@ -63,6 +64,13 @@ public final class ControleVoz {
         boolean valendo = jogando && !testando(mc) && ClientPlayNetworking.canSend(VozC2S.TYPE);
         Decisor.Evento e;
         while ((e = motor.eventos.poll()) != null) {
+            if (e.poder().feitico() && e.tipo() != Decisor.Tipo.DISPARO) {
+                ouvido = Component.translatable("gritodepoder.verso." + e.poder().id + "." + e.verso()).getString() + "...";
+                ultimo = e.poder();
+                ouvidoHa = 0;
+                if (valendo) enviar(e.poder(), e.tipo() == Decisor.Tipo.INICIO ? VozC2S.INICIAR : (byte) (VozC2S.VERSO + e.verso()));
+                continue;
+            }
             boolean solta = e.tipo() == Decisor.Tipo.DISPARO;
             ouvido = solta ? e.poder().nome + "!" : e.poder() == Poder.KAMEHAMEHA ? "Kame..." : e.poder() == Poder.EXPANSAO_DE_DOMINIO ? "Expansão de Domínio..." : e.poder().nome + "!";
             ultimo = e.poder();

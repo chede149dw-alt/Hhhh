@@ -14,13 +14,39 @@ SEGUIDOS = {"kame": 3, "ha": 8, "vai": 3}  # quadros de 20 ms
 SEGUIDOS_PADRAO, DESCANSO = 7, 40
 
 
-def eventos(prob):
-    """O mesmo que o jogo faz: chance alta por alguns quadros seguidos = golpe."""
+FEITICOS = {"trovao": [CLASSES.index(f"trovao_{i}") for i in range(1, 6)], "abismo": [CLASSES.index(f"abismo_{i}") for i in range(1, 6)]}
+VALIDADE_VERSO = 420
+for _f in FEITICOS:
+    for _i in range(1, 6):
+        LIMIAR[f"{_f}_{_i}"] = .5 if _i == 1 else .35
+        SEGUIDOS[f"{_f}_{_i}"] = 6 if _i == 1 else 4
+
+
+def eventos(prob, versos=False):
+    """O mesmo que o jogo faz (Decisor.java): chance alta por alguns quadros seguidos = golpe.
+
+    Feitiço só conta quando os versos vêm na ordem; com versos=True cada verso aceito também aparece na lista."""
     ev = []; seg = np.zeros(len(CLASSES), int); trava = np.zeros(len(CLASSES), int); kame = -10 ** 6
+    feit, foi, quando = None, 0, 0
     for q, linha in enumerate(prob):
+        if feit and q - quando > VALIDADE_VERSO: feit = None
         for k, c in enumerate(CLASSES):
             seg[k] = seg[k] + 1 if linha[k] > LIMIAR.get(c, PADRAO) else 0
             if seg[k] == SEGUIDOS.get(c, SEGUIDOS_PADRAO) and q >= trava[k]:
+                if c[:-2] in FEITICOS:
+                    f, n = c[:-2], int(c[-1])
+                    if n == 1:
+                        if feit == f and foi == 1: quando = q; continue
+                        if feit and foi >= 2: continue
+                        feit, foi = f, 1
+                    else:
+                        if feit != f or n <= foi or n > foi + 2: continue
+                        foi = n
+                    quando = q; trava[k] = q + DESCANSO
+                    if versos: ev.append(((q + 1) * .02, c))
+                    if n == 5: feit = None; ev.append(((q + 1) * .02, f))
+                    continue
+                if feit and foi >= 2: continue  # no meio de um feitiço nada mais sai
                 trava[k] = q + DESCANSO
                 if c == "ha" and q - kame > 400: continue  # HA só vale com Kamehameha carregando
                 if c == "vai": continue                     # idem para a Genki Dama; contado à parte

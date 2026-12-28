@@ -24,6 +24,10 @@ public final class TelaVoz extends Screen {
         super(Component.translatable("gritodepoder.tela.titulo"));
     }
 
+    /** Os feitiços primeiro: são os que ninguém descobriria sozinho. */
+    private final ListaPoderes lista = new ListaPoderes(java.util.Arrays.stream(Poder.TODOS)
+            .sorted(java.util.Comparator.comparing((Poder p) -> !p.feitico())).toList());
+
     @Override
     protected void init() {
         Config c = Config.get();
@@ -88,22 +92,26 @@ public final class TelaVoz extends Screen {
         g.drawCenteredString(font, linha, width / 2, 42, ouvindo ? 0xFFF3A0 : 0xFF9A9A);
 
         // Três colunas com os nomes: é exatamente isso que se grita. O que foi ouvido acende.
-        int n = Poder.TODOS.length, linhas = (n + 2) / 3, y = 108, alt = Math.min(14, Math.max(9, (height - 50 - y) / linhas));
-        g.fill(x - 5, y - 4, x + 319, y + linhas * alt + 1, 0xA0101018);
-        Poder agora = GritoDePoderCliente.voz().ultimo(), apontado = null;
-        tocavel = null;
-        for (int i = 0; i < n; i++) {
-            Poder p = Poder.TODOS[i];
-            int cx = x + (i / linhas) * 106, cy = y + (i % linhas) * alt;
-            boolean emCima = mx >= cx && mx < cx + 104 && my >= cy - 1 && my < cy + alt - 1;
-            if (emCima) apontado = tocavel = p;
-            if (p == agora) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0xFF000000 | Brilho.escurecer(p.cor, 0.45));
-            else if (emCima) g.fill(cx - 2, cy - 1, cx + 103, cy + 9, 0x50FFFFFF);
-            g.drawString(font, font.plainSubstrByWidth(p == Poder.EXPANSAO_DE_DOMINIO ? "Expansão de Domínio" : p.nome, 108), cx, cy, Esperas.segundos(p) > 0 ? Brilho.escurecer(p.cor, 0.5) : Brilho.clarear(p.cor, p == agora ? 0.7 : 0.25));
-        }
+        Poder agora = GritoDePoderCliente.voz().ultimo();
+        Poder apontado = tocavel = lista.desenhar(g, font, x, 108, height - 44, mx, my, agora,
+                p -> Esperas.segundos(p) > 0 ? Brilho.escurecer(p.cor, 0.5) : Brilho.clarear(p.cor, p == agora ? 0.7 : 0.25));
         Poder ajuda = apontado != null ? apontado : agora;
         Component dica = ajuda == null ? Component.translatable("gritodepoder.tela.aponte") : Component.translatable("gritodepoder.ajuda." + ajuda.id).append(Component.translatable("gritodepoder.tela.custo", ajuda.custo, ajuda.espera).withStyle(net.minecraft.ChatFormatting.GRAY));
-        g.drawCenteredString(font, dica, width / 2, height - 40, ajuda == null ? 0x909090 : 0xFFFFFF);
+        // O texto dos feitiços é comprido: quebra em linhas, por cima da lista.
+        var linhasDica = font.split(dica, 330);
+        if (linhasDica.size() > 1) {
+            int topo = height - 38 - 10 * (linhasDica.size() - 1);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            g.fill(width / 2 - 170, topo - 3, width / 2 + 170, height - 27, 0xF0101018);
+            for (int i = 0; i < linhasDica.size(); i++) g.drawCenteredString(font, linhasDica.get(i), width / 2, topo + i * 10, 0xFFFFFF);
+            g.pose().popPose();
+        } else g.drawCenteredString(font, dica, width / 2, height - 40, ajuda == null ? 0x909090 : 0xFFFFFF);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        return lista.rolar(dy) || super.mouseScrolled(mx, my, dx, dy);
     }
 
     /** Com cheats ligados, tocar no nome solta o golpe: serve para testar sem microfone, no celular por exemplo. */

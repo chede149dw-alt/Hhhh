@@ -6,7 +6,7 @@ Copie cada parte para o campo de mesmo nome.
 Grito de Poder
 
 ## Summary
-Grite o nome do poder no microfone e ele sai no jogo: Kamehameha, Rasengan, Muralha de Terra e mais 25. Shout anime powers (in Portuguese) into your mic!
+Grite o nome do poder no microfone e ele sai no jogo: Kamehameha, Hadouken, Susanoo e mais 55. Shout anime powers (in Portuguese) into your mic!
 
 ## Categorias
 Magic (principal) e Adventure and RPG
@@ -20,16 +20,26 @@ All Rights Reserved
 
 **Grite o nome do poder e ele sai de verdade no Minecraft.** Sem botão, sem comando e sem selecionar nada: é só falar no microfone.
 
-São **28 poderes** inspirados em animes e nos elementos. Quanto mais alto o grito, mais forte a maioria deles sai.
+São **56 poderes e 2 feitiços** inspirados em animes, jogos e nos elementos. Quanto mais alto o grito, mais forte a maioria deles sai.
+
+## 🌩️ Feitiços
+
+Difíceis de falar e absurdamente fortes. Recite os versos na ordem, e a tela mostra o próximo:
+
+- **Trovão:** "Por ordem do meu poder, decifre as leis da natureza e faça o meu inimigo temer diante do raio. TROVÃO!" Uma nuvem gigante persegue o inimigo soltando raios.
+- **Abismo:** "Eu chamo a escuridão que existia antes das estrelas. Devore a luz e devore o céu, e não deixe nada de pé. ABISMO!" Um buraco negro engole tudo.
 
 ## ⚡ Poderes
 
 - **Com duas partes:** "Ka-me-ha-me... HAAA!", "Genki Dama... VAI!" e "Expansão de Domínio... SANTUÁRIO!"
 - **Terra:** Muralha de Terra, Estacas de Pedra, Terremoto, Prisão de Terra, Meteoro
 - **Elementos:** Bola de Fogo, Amaterasu, Dragão de Água, Era do Gelo, Tornado, Kirin
-- **Ataques:** Rasengan, Chidori, Shinra Tensei, Final Flash, Makankosappo, Getsuga Tenshou, Gomu Gomu no Pistol, Vazio Roxo
-- **Transformações:** Super Saiyajin, Kaioken, Bankai
-- **Especiais:** Teletransporte, Haki do Rei, Za Warudo (para o tempo!)
+- **Ataques:** Rasengan, Chidori, Shinra Tensei, Final Flash, Makankosappo, Getsuga Tenshou, Gomu Gomu no Pistol, Vazio Roxo, Hadouken, Kienzan, Big Bang Attack, Masenko, Gran Rey Cero, Soco Sério, Detroit Smash, Kokusen, Diable Jambe, Punho de Fogo, Pó de Diamante, Técnica Azul
+- **Espadas:** Santoryu, Senbonzakura
+- **Invocações:** General Mahoraga, Mestre Sapo e Kurama lutam do seu lado por 1 minuto. O sapo e a raposa são gigantes, e dá para montar neles
+- **Defesa:** Escudo de Ataque Aéreo e Escudo em Área (uma redoma em volta de você)
+- **Transformações:** Super Saiyajin, Kaioken, Bankai, Instinto Superior, Susanoo, Quinta Marcha, Oitavo Portão
+- **Especiais:** Teletransporte, Haki do Rei, Za Warudo (para o tempo!), Clones das Sombras, Tsukuyomi, Shambles, Clarão Solar, Plus Ultra
 
 ## 🎓 Ensine a sua voz
 
@@ -68,9 +78,9 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 
 ## 🇺🇸 English
 
-**Shout the name of a power into your microphone and it happens in the game.** 28 powers inspired by anime and the elements: energy beams, earth walls, a water dragon, transformations, stopping time and more. Louder shouts make most of them stronger.
+**Shout the name of a power into your microphone and it happens in the game.** 56 powers and 2 spells inspired by anime, games and the elements: energy beams, earth walls, shadow clones, giant summons that fight for you, shields, transformations, stopping time and more. The spells are long chants: a giant storm cloud that hunts your enemy and a black hole. Louder shouts make most of them stronger.
 
-- Voice recognition is **offline** and runs on your own computer. Nothing is recorded.
+- Voice recognition is **offline** and runs on your own computer. No audio is recorded. If you use "Teach my voice", only measurements of how you say each power are saved on your computer, and one button deletes them. With voice chat on, your voice is sent only to nearby players.
 - Power names are recognized in **Brazilian Portuguese** pronunciation.
 - Each power costs **ki** and has its own cooldown.
 - Built-in **proximity voice chat** (48 blocks), sent through the normal Minecraft connection. You can turn it off with the J key.
@@ -83,9 +93,9 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 
 ## Arquivo
 
-- **File:** `grito-de-poder-0.1.2+1.21.1.jar`
-- **Display name:** Grito de Poder 0.1.2 (Fabric 1.21.1)
+- **File:** `grito-de-poder-0.2.0+1.21.1.jar`
+- **Display name:** Grito de Poder 0.2.0 (Fabric 1.21.1)
 - **Release type:** Beta
 - **Game version:** 1.21.1, Fabric, Java 21, Client e Server
 - **Related project:** Fabric API (Required dependency)
-- **Changelog:** Primeira versão pública: 28 poderes por voz, ki, tempo de espera e chat de voz por proximidade.
+- **Changelog:** Primeira versão pública: 56 poderes e 2 feitiços por voz, ki, tempo de espera e chat de voz por proximidade.

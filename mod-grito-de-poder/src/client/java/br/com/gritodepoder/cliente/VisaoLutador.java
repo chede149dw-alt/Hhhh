@@ -48,7 +48,7 @@ public final class VisaoLutador {
         transformacao = Poder.porIndice(e.aura());
         if (transformacao != null) corAura = transformacao;
         if (novo != poder || novaFase != fase) {
-            if ((poder == Poder.KAMEHAMEHA || poder == Poder.FINAL_FLASH) && fase == Fase.SOLTANDO) {
+            if ((poder == Poder.KAMEHAMEHA || poder == Poder.FINAL_FLASH || poder == Poder.MASENKO || poder == Poder.GRAN_REY_CERO) && fase == Fase.SOLTANDO) {
                 feixeApagando = poder;
                 apagando = TICKS_APAGANDO;
                 cargaApagando = carga;
@@ -76,7 +76,7 @@ public final class VisaoLutador {
         alcanceAnt = alcance;
         alcance = alcanceAlvo;
         auraAnt = aura;
-        boolean virando = poder == Poder.SUPER_SAIYAJIN || poder == Poder.KAIOKEN || poder == Poder.BANKAI;
+        boolean virando = poder != null && poder.transformacao();
         if (virando) corAura = poder;
         float alvo = virando ? 0.4F + 1.1F * carga : transformacao != null ? 1F : 0F;
         aura += (alvo - aura) * 0.2F;
