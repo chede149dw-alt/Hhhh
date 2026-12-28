@@ -11,7 +11,7 @@ E1_, E2_, E3_, E4_, V, G, RAIVA, FUGA, VOLTA = 16.9, 17.9, 18.9, 19.8, 20.8, 39.
 ep.hora = [(0, 12050), (76, 12420)]
 # ---- câmera
 ep.plano(0, E1_, [(0, (CX + .5, OL + .1, Z)), (3, (CX + .2, OL, Z)), (E1_, (CX - .1, OL, Z))], [(0, (MX, OL + .5, Z)), (3.0, (MX, OL - .1, Z)), (7.0, (MX, OL - .1, Z)), (7.6, (MX + .4, OL + 1.3, Z + .2)), (9.0, (MX + .4, OL + 1.4, Z - .3)), (9.7, (CX - 1.2, OL + .1, Z + 1.7)), (10.5, (CX - 1.2, OL + .1, Z + 1.7)), (11.0, (CX - 1.2, OL + .1, Z - 1.7)), (11.7, (CX - 1.2, OL + .1, Z - 1.7)), (12.3, (MX, OL - .12, Z)), (E1_, (MX, OL - .1, Z))], [(0, 66), (3.2, 54), (7, 46), (7.6, 58), (11.8, 56), (12.5, 48), (E1_, 38)])
-ep.plano(E1_, E2_, [(E1_, (MX + 1.35, OL - .1, Z + .1)), (E2_, (MX + 1.3, OL - .1, Z - .06))], (MX, OL - .14, Z), [(E1_, 26), (E2_, 23)])
+ep.plano(E1_, E2_, [(E1_, (MX + 1.35, OL - .1, Z + .1)), (E2_, (MX + 1.3, OL - .1, Z - .06))], (MX, OL - .02, Z), [(E1_, 27), (E2_, 24)])
 ep.plano(E2_, E3_, [(E2_, (MX + 1.35, OL - .5, Z - .12)), (E3_, (MX + 1.35, OL - .5, Z + .06))], (MX + .2, OL - .66, Z), [(E2_, 38), (E3_, 34)])
 ep.plano(E3_, E4_, [(E3_, (CX, OL, Z))], (CX - 2, OL + .8, Z), 46)
 ep.plano(E4_, V, [(E4_, (3.7, OL - .30, 1.55)), (V, (3.85, OL - .30, 1.55))], (4.75, OL - .28, 1.55), [(E4_, 44), (V, 36)])
@@ -23,7 +23,7 @@ ep.plano(VOLTA, 99, [(VOLTA, (CX - .1, OL, Z)), (76.4, (CX - .2, OL, Z))], [(VOL
 ep.mao(26.5, 27.5, 'ouvido'); ep.mao(31.2, 32.6, 'ouvido'); ep.mao(37.4, 39.2, 'duas'); ep.mao(64.9, 66.8, 'duas'); ep.mao(69.6, 71.0, 'segura'); ep.MAOS = dict(ep.MAOS, ouvido=lambda t: ([-128, 26, 0], [40, 0, 0])); ep.ev(69.95, 'item bracos mainhand minecraft:bread')
 for q in ((24.75, 1.5, 1.1), (29.75, 1.8, 1.1), (33.95, 2.4, .7), (39.95, 1.2, 5), (46.7, 1.6, 4), (55.55, 2.0, 4)): ep.tremor(*q)
 # ---- a Mel
-mel = ep.ator('mel', bonecos.moca(ep.saida, RAIZ / 'cenas/moca/skin.png'), calmo=2.8); mel.visual['luz'] = 13; mel.vivo = [(0, E3_), (V, 99)]
+mel = ep.ator('mel', bonecos.moca(ep.saida, RAIZ / 'cenas/moca/skin.png'), calmo=2.8); mel.visual['luz'] = 15; mel.vivo = [(0, E3_), (V, 99)]
 PT = [(-3.6, -3.6), (3.4, -3.6), (3.4, 3.4), (-3.6, 3.4)]; PER = sum(math.dist(PT[i], PT[(i + 1) % 4]) for i in range(4))
 def pista(d):
     d %= PER
@@ -67,7 +67,7 @@ ju.extra = do_juca; ep.simbolo('juca', 'excl', 41.6, 43.2); ep.simbolo('juca', '
 LQ = bonecos.leque(ep.saida); LQ['luz'] = 14
 def leq(t, k):
     if not (E4_ <= t < V or G <= t < RAIVA): return None
-    w = 1 if t < 41.5 else 0; return parado((4.05, Y + .92 + .05 * S(t * 9) * w, Z - .1), 90, dict(cabo=E(1, rx=(26 * S(t * 9) if w else 34 * math.exp(-(t - 41.5) * 5) * S(t * 30)) - 6)))
+    w = 1 if t < 41.5 else 0; return parado((4.05, Y + .66 - .56 * suave(t, 41.5, 41.85) + .05 * S(t * 9) * w, Z - .1), 90, dict(cabo=E(1, rx=(26 * S(t * 9) if w else 34 * math.exp(-(t - 41.5) * 5) * S(t * 30)) - 6)))
 ep.objeto('leque', LQ, leq)
 SC = bonecos.bolsa(ep.saida); SC['luz'] = 13; ep.objeto('saco', SC, lambda t, k: parado((4.3, Y, -.75), 110, dict(tampa=E(1, rx=138))) if E4_ <= t < V or G <= t < FUGA else None)
 ep.objeto('monte', bonecos.item_solto(ep.saida, 'monte', 'minecraft:pink_petals'), lambda t, k: parado((4.3, Y, -.75), 0, {f'g{i}': [70 + 40 * S(i * 2.1), i * 77, 0, 3.4 * S(i * 1.9), 24 - 16 * (.42 + .05 * (i % 4)), 3 * S(i * 2.7), .32, .32, .32] for i in range(16)}) if E4_ <= t < V or G <= t < FUGA else None)
@@ -88,11 +88,11 @@ ep.objeto('pao', bonecos.item_solto(ep.saida, 'pao', 'minecraft:bread'), lambda 
 forte = lambda t: 1 if t < 24.6 else 3 if (24.7 < t < 26.2 or 29.7 < t < 31.1) else 5 if 33.9 < t < 36.7 else 1.4 if t < 41.4 else .15
 for k in range(0, int(76.4 * QPS), 2):
     t = k / QPS; f = forte(t)
-    for _ in range(int(f) + (ep.r.random() < f % 1)): ep.ev(t, f'particula cherry_leaves {ep.r.uniform(1, 5.5):.2f} {OL + ep.r.uniform(-.2, 2.2):.2f} {ep.r.uniform(-2.2, 3.2):.2f} {-.12 - .10 * f:.2f} 0 {ep.r.uniform(-.05, .05):.2f}')
+    for _ in range(int(f) + (ep.r.random() < f % 1)): ep.ev(t, f'particula cherry_leaves {ep.r.choice([ep.r.uniform(-.6, .9), ep.r.uniform(2.6, 5.5)]):.2f} {OL + ep.r.uniform(-.2, 2.2):.2f} {ep.r.uniform(-2.2, 3.2):.2f} {-.12 - .10 * f:.2f} 0 {ep.r.uniform(-.05, .05):.2f}')
 for i in range(20): ep.ev(FUGA + .2 + i * .36, f'particula poof {pista(cj(FUGA + .2 + i * .36))[0]:.2f} {Y + .1} {pista(cj(FUGA + .2 + i * .36))[1]:.2f} 0 .02 0')
 x_, z_, _ = pista(cj(FT) + .6); ep.fumaca(FT + .05, x_, Y + .5, z_, 16, 'cloud', .6)
 for i in range(6): ep.ev(14.0 + i * .35, f'particula heart {MX + .1} {OL + .55} {Z + ep.r.uniform(-.6, .6):.2f} 0 0 0')
-ep.camadas = dict(cor='eq=gamma=1.10:saturation=1.16', brilho=.5, linhas=[[24.75, 26.0], [29.75, 31.0], [33.95, 36.5], [G + .05, G + .6], [47.3, FUGA], [FUGA, FUGA + .5], [59.3, 59.9]], clarao=[[E1_ - .03, .03, .25, .35], [E2_ - .03, .03, .25, .35], [E3_ - .03, .03, .25, .35]])
+ep.camadas = dict(cor='eq=gamma=1.17:saturation=1.16', brilho=.5, linhas=[[24.75, 26.0], [29.75, 31.0], [33.95, 36.5], [G + .05, G + .6], [47.3, FUGA], [FUGA, FUGA + .5], [59.3, 59.9]], clarao=[[E1_ - .03, .03, .25, .35], [E2_ - .03, .03, .25, .35], [E3_ - .03, .03, .25, .35]])
 # ---- cenário: prédio com terraço, a rua e a cidade embaixo
 m = Mundo(77, 12100); F, B_ = m.F, m.B; m.volta(0, 0); F(-28, -60, -28, 28, -40, 28, 'air'); F(-28, -61, -28, 28, -61, 28, 'grass_block')
 F(-6, -60, -6, 6, Y - 1, 6, 'white_terracotta'); F(-6, Y - 1, -6, 6, Y - 1, 6, 'smooth_sandstone'); [F(a, -60, b, a, Y - 1, b, 'stripped_spruce_log') for a in (-6, 6) for b in (-6, 6)]; [F(-6, y, z, -6, y + 1, z, 'glass') for y in (-59, -56) for z in (-3, 0, 3)]; [F(6, y, z, 6, y + 1, z, 'glass') for y in (-59, -56) for z in (-3, 0, 3)]
@@ -100,14 +100,14 @@ F(-5, Y - 1, -5, 5, Y - 1, 5, 'birch_planks'); F(-3, Y, -1, 3, Y, 2, 'pink_carpe
 F(-6, Y, -6, 6, Y, 6, 'air'); F(-6, Y, -6, 6, Y, -6, 'spruce_fence[east=true,west=true]'); F(-6, Y, 6, 6, Y, 6, 'spruce_fence[east=true,west=true]'); F(-6, Y, -6, -6, Y, 6, 'spruce_fence[north=true,south=true]'); F(6, Y, -6, 6, Y, 6, 'spruce_fence[north=true,south=true]'); F(-1, Y, -1, 1, Y, 2, 'pink_carpet'); F(-2, Y, 0, 2, Y, 1, 'white_carpet')
 for a, b in ((-6, -6), (-6, 6), (6, -6), (6, 6), (-6, 0), (0, -6), (0, 6)): B_(a, Y, b, 'stripped_spruce_log'); B_(a, Y + 1, b, 'lantern')
 F(5, Y, -5, 5, Y + 2, -3, 'white_terracotta'); F(4, Y, -5, 4, Y + 2, -5, 'white_terracotta'); F(4, Y + 3, -5, 5, Y + 3, -3, 'spruce_slab'); B_(4, Y, -4, 'spruce_door[facing=east,half=lower]'); B_(4, Y + 1, -4, 'spruce_door[facing=east,half=upper]'); B_(4, Y + 2, -4, 'white_terracotta'); B_(4, Y + 2, -3, 'white_terracotta'); B_(4, Y, -3, 'white_terracotta'); B_(4, Y + 1, -3, 'white_terracotta')
-for a, b in ((-5, 4), (-5, -4), (5, 5)):                       # cerejeiras em vaso
+for a, b in ((-5, 4), (-5, -4)):                       # cerejeiras em vaso
     B_(a, Y, b, 'barrel[facing=up]'); F(a, Y + 1, b, a, Y + 3, b, 'cherry_log'); [F(a - q, Y + 3 + y, b - q, a + q, Y + 3 + y, b + q, 'cherry_leaves[persistent=true] keep') for y, q in ((0, 1), (1, 1), (2, 0))]
 B_(4, Y, 1, 'spruce_slab[type=bottom]'); [B_(a, Y, b, c) for a, b, c in ((-5, 0, 'potted_pink_tulip'), (-5, 1, 'potted_allium'), (-5, -1, 'potted_cornflower'), (2, -5, 'potted_red_tulip'), (1, -5, 'flowering_azalea'), (-1, 5, 'potted_oxeye_daisy'), (2, 5, 'flowering_azalea'), (-2, -5, 'potted_azure_bluet'))]
 for a, b, l, p, h, par, tet, fr in ((-19, -10, 8, 6, 4, 'pink_terracotta', 'spruce_planks', -1), (-20, 3, 8, 7, 3, 'light_blue_terracotta', 'dark_oak_planks', -1), (-8, 13, 8, 6, 4, 'white_terracotta', 'oak_planks', -1), (3, 13, 8, 6, 3, 'yellow_terracotta', 'spruce_planks', -1), (11, -9, 7, 7, 4, 'white_terracotta', 'dark_oak_planks', 1), (12, 4, 7, 6, 3, 'pink_terracotta', 'oak_planks', -1), (-8, -20, 8, 6, 3, 'light_blue_terracotta', 'spruce_planks', 1), (3, -20, 8, 6, 4, 'yellow_terracotta', 'dark_oak_planks', 1)): m.casa(a, b, l, p, h, par, tet, frente=fr)
 F(-26, -61, -1, -7, -61, 1, 'stone_bricks'); F(7, -61, 0, 26, -61, 1, 'stone_bricks'); F(0, -61, 7, 1, -61, 26, 'stone_bricks'); [m.lampiao(a, b) for a, b in ((-10, -2), (-14, 2), (-20, -2), (-24, 2), (9, 2), (2, 9), (-2, 22))]
 livre = lambda x, z: abs(x) < 9 and abs(z) < 9 or (-21 < x < -10 and -12 < z < 12) or (-10 < x < 13 and 12 < abs(z) < 22) or (10 < x < 21 and -11 < z < 12) or abs(z) < 3
 m.floresta(livre, 300, 10, 62, 0, 0, ('cherry', 'cherry', 'oak', 'birch', 'cherry', 'spruce')); m.flores(lambda x, z: abs(x) < 7 and abs(z) < 7 or abs(z) < 3, 420, 26, 0, 0)
-ep.cenario = m.fim()
+B_(0, Y + 1, 0, 'light[level=15]'); B_(1, Y + 2, 0, 'light[level=15]'); ep.cenario = m.fim()
 # ---- som
 ambiente(som); doce(som, .2, 24.5, .046); vupt(som, 0, .02, 200, 900, 6)
 for t in (E1_, E2_, E3_): som.sino(t, (1568, 2349), .05, 2.4, 1.4)
@@ -122,4 +122,4 @@ arranha(som, 41.52); [som.sino(41.95 + i * .11, (2637,), .014, 20) for i in rang
 som.corda(RAIVA, 2.1, [nota(q - 12) for q in (0, 3, 6)], .12, .9, 1500); [som.tambor(RAIVA + .1 + i * .3, .4, 52) for i in range(7)]; som.batida(47.4, 1.0, 42, 1.3)
 alegre(som, FUGA, FT, .065, .125, 330, .1); [som.do_jogo(f'step/wood{1 + i % 6}', FUGA + .1 + i * .13, .09) for i in range(56)]; som.do_jogo('random/explode3', FT + .05, .14); som.batida(FT + .05, 1.0, 50, 1); som.do_jogo('liquid/splash', FT + .2, .1) if False else som.do_jogo('random/splash', FT + .2, .12)
 doce(som, 57.2, 63.9, .032); som.sino(59.35, (1760,), .04, 6); alegre(som, 64.6, 67.0, .035); [som.sino(67.4 + i * .11, (2637,), .014, 20) for i in range(4)]; som.batida(67.75, .5, 70, .5); som.do_jogo('random/pop', 69.4, .14); som.do_jogo('random/pop', 69.95, .1); alegre(som, 70.9, 76.2, .046)
-ep.legendas(); ep.grava('XLIGHT_R=1.10\nXLIGHT_G=1.02\nXLIGHT_B=1.00\n', eco=.22)
+ep.legendas(); ep.grava('XLIGHT_R=1.38\nXLIGHT_G=1.28\nXLIGHT_B=1.25\nTM_EXPOSURE=1.12\n', eco=.22)

@@ -24,7 +24,7 @@ ep.ev(0, 'item bracos mainhand minecraft:diamond'); ep.ev(2.9, 'item bracos main
 for q in ((26.75, 1.6, 5), (51.45, 1.8, 5), (55.95, 1.0, 5), (61.65, 1.2, 5), (62.85, .9, 6)): ep.tremor(*q)
 GESTOS.update(conta=lambda t: ([-78 - 16 * abs(S(t * 5)), -16, 0], [-54, 24, 0]), feliz=lambda t: ([-34, 0, 40 + 8 * S(t * 9)], [-34, 0, -40 - 8 * S(t * 9)]), chora=lambda t: ([-122 + 5 * S(t * 13), -26, 0], [-60, 20, 0]), bolo=lambda t: ([-58, -4, 0], [-58, 4, 0]))
 # ---- a Mel
-mel = ep.ator('mel', bonecos.moca(ep.saida, RAIZ / 'cenas/moca/skin.png'), calmo=3.0); mel.visual['luz'] = 14
+mel = ep.ator('mel', bonecos.moca(ep.saida, RAIZ / 'cenas/moca/skin.png'), calmo=3.0); mel.visual['luz'] = 15
 o = lambda l, f: (-f, 0, .5 + l)
 mel.onde = [(0, o(0, 1.6)), (16.6, o(0, 1.6)), (17.2, o(0, 2.4)), (23.0, o(0, 13.4)), (23.5, o(0, 13.9)), (25.1, o(0, 13.9)), (26.5, o(0, 2.1)), (26.75, o(0, 1.6)), (34.6, o(0, 1.6)), (35.8, o(0, 2.9)), (AB - .01, o(0, 2.9)), (AB, o(0, 1.9)), (PU - .01, o(0, 1.9)), (PU, o(.32, 2.2)), (70.3, o(.25, 2.0)), (70.7, o(.2, 2.4)), (MA - .01, o(0, 13)), (MA, (BX + .42, 0, .55)), (99, (BX + .42, 0, .5))]
 mel.giro = [(0, 270), (16.1, 270), (17.0, 90), (24.55, 90), (24.95, 270), (34.3, 270), (34.8, 90), (39.6, 90), (41.0, 270), (61.4, 270), (61.75, 225), (63.8, 225), (64.3, 270), (70.05, 270), (70.5, 90), (MA - .01, 90), (MA, 184), (99, 180)]
@@ -95,7 +95,7 @@ for i in range(230):
     t = i * .315; f = 3 if CL_ < t < PU else 1
     for _ in range(f): ep.ev(t, f'particula cherry_leaves {ep.r.uniform(-9, .5):.2f} {ep.r.uniform(-57.4, -55.8):.2f} {ep.r.uniform(-3, 4):.2f} 0 0 0')
 for i in range(12): ep.ev(MA + .5 + i * .5, f'particula heart {BX + ep.r.uniform(-1, 1):.2f} -57.7 .9 0 0 0') if i % 2 else None
-ep.camadas = dict(cor='eq=gamma=1.09:saturation=1.14', brilho=.4, linhas=[[26.6, 27.5], [51.45, 52.0], [61.6, 62.4]], preto=[72.35, 72.75], clarao=[[CL_ - .03, .03, .25, .35]])
+ep.camadas = dict(cor='eq=gamma=1.17:saturation=1.14', brilho=.4, linhas=[[26.6, 27.5], [51.45, 52.0], [61.6, 62.4]], preto=[72.35, 72.75], clarao=[[CL_ - .03, .03, .25, .35]])
 # ---- cenário: alameda de cerejeiras que dá num lago, com o sol se pondo no fim
 m = Mundo(101, 12050); F, B_ = m.F, m.B; m.volta(-8, 0, menos=(180,)); F(-40, -60, -13, 12, -44, 14, 'air'); F(-40, -61, -13, 12, -61, 14, 'grass_block')
 for a in range(-100, -40, 30): [F(a, y, -26, a + 29, y + 7, 27, 'air') for y in (-60, -52, -44)]
@@ -111,6 +111,7 @@ m.floresta(livre, 320, 15, 74, -14, 0, ('cherry', 'cherry', 'oak', 'birch', 'che
 for x, z in ((-5, 5), (-8, -5), (-14, 5), (-20, -5), (-25, 5), (-31, -5), (2, -5), (-32, 6)): m.P.append(f'place feature minecraft:cherry {x} -60 {z}')
 [F(x, -60, -1, x + 9, -56, 2, 'air') for x in range(-32, 8, 10)]
 for x in range(-60, -40, 3): m.P.append(f'setblock {x - m.r.randint(0, 2)} -60 {m.r.randint(-14, 15)} lily_pad')
+B_(0, -59, 0, 'light[level=15]'); B_(-1, -58, 0, 'light[level=15]')
 # o quarto
 b = int(BX); f_ = lambda x, y, z, x2, y2, z2, q: F(b + x, y, z, b + x2, y2, z2, q); g_ = lambda x, y, z, q: B_(b + x, y, z, q); f_(-9, -60, -9, 9, -48, 12, 'air'); f_(-9, -61, -9, 9, -61, 12, 'grass_block')
 f_(-4, -61, -5, 4, -61, 4, 'spruce_planks'); f_(-4, -60, -5, 4, -56, 4, 'white_terracotta hollow'); f_(-4, -60, -5, 4, -59, 4, 'birch_planks hollow'); f_(-3, -60, -4, 3, -57, 3, 'air'); f_(-4, -56, -5, 4, -56, 4, 'dark_oak_planks'); [f_(x, -57, -4, x, -57, 3, 'spruce_log[axis=z]') for x in (-3, 3)]
@@ -132,4 +133,4 @@ doce(som, 46.9, 51.3, .055); som.corda(46.9, 4.4, [nota(q + 12) for q in (0, 4, 
 som.do_jogo('random/chestopen', 51.42, .22); som.batida(51.47, .9, 55, 1); vupt(som, 51.42, .08); alegre(som, 51.8, 55.8, .05, .19, 330); arranha(som, 55.75); alegre(som, 57.2, 61.4, .05, .2, 294); som.do_jogo('random/splash', 58.7, .08); [som.sino(59.0 + i * .08, (z,), .05, 4) for i, z in enumerate((784, 988, 1175, 1568))]
 som.batida(61.62, .8, 52, 1); som.do_jogo('random/chestclosed', 62.86, .24); [som.sino(63.2 + i * .11, (2637,), .014, 20) for i in range(4)]; doce(som, 64.2, 72.3, .034); [som.do_jogo(f'step/grass{1 + i % 6}', 70.6 + i * .2, .07 * .88 ** i) for i in range(9)]
 som.do_jogo('mob/chicken/say2', 73.0, .09); alegre(som, 73.0, 79.4, .05); som.sino(72.9, (1047, 1568), .05, 3)
-ep.legendas(); ep.grava('XLIGHT_R=1.10\nXLIGHT_G=1.03\nXLIGHT_B=1.02\n', eco=.2)
+ep.legendas(); ep.grava('XLIGHT_R=1.38\nXLIGHT_G=1.28\nXLIGHT_B=1.25\nTM_EXPOSURE=1.12\n', eco=.2)

@@ -9,8 +9,8 @@ X, G = .5, 40.5; VA, PR, PG, BA, S3 = 24.9, 32.0, 35.1, 42.6, 69.3          # va
 OL = -58.72                                                             # quem filma está sentado e amarrado
 ep.hora = [(0, 18000), (VA - .01, 18000), (VA, 11200), (S3 - .01, 11500), (S3, 18000)]
 # ---- câmera
-ep.plano(0, VA, [(0, (X, OL, -1.25)), (VA, (X, OL, -1.2))], [(0, (X, -58.35, 1.6)), (4.0, (X, -58.3, 1.6)), (12.6, (X, -58.35, 1.6)), (16.6, (X, -58.35, 1.6)), (16.9, (X + 1.5, -58.1, 3.8)), (17.7, (X - .2, -57.7, 3.8)), (18.6, (X - 1.6, -58.1, 3.8)), (19.0, (X, -58.35, 1.6)), (VA, (X, -58.35, 1.6))],
-    [(0, 60), (1.2, 56), (3.6, 40), (4.3, 54), (7.2, 54), (10.3, 46), (12.8, 54), (15.6, 48), (16.9, 66), (18.6, 66), (19.1, 52), (23.4, 38), (VA, 36)])
+ep.plano(0, VA, [(0, (X, OL, -1.25)), (VA, (X, OL, -1.2))], [(0, (X, -59.55, -.35)), (.75, (X, -59.5, -.35)), (1.25, (X, -58.35, 1.6)), (4.0, (X, -58.3, 1.6)), (12.6, (X, -58.35, 1.6)), (16.6, (X, -58.35, 1.6)), (16.9, (X + 1.5, -58.1, 3.8)), (17.7, (X - .2, -57.7, 3.8)), (18.6, (X - 1.6, -58.1, 3.8)), (19.0, (X, -58.35, 1.6)), (VA, (X, -58.35, 1.6))],
+    [(0, 72), (.7, 70), (1.25, 56), (3.6, 40), (4.3, 54), (7.2, 54), (10.3, 46), (12.8, 54), (15.6, 48), (16.9, 66), (18.6, 66), (19.1, 52), (23.4, 38), (VA, 36)])
 ep.plano(VA, PR, [(VA, (G, OL, -1.5)), (PR, (G, OL, -1.4))], [(VA, (G + .15, -58.6, 2)), (27.9, (G + .15, -58.6, 2)), (28.2, (G + .75, -58.8, 2)), (29.3, (G + .75, -58.8, 2)), (29.6, (G - .2, -58.5, 1.4)), (31.6, (G - .2, -58.5, 1.4)), (PR, (G + .75, -58.8, 2))], [(VA, 66), (28.0, 62), (28.3, 46), (29.3, 34), (29.6, 54), (31.3, 44), (PR, 44)])
 ep.plano(PR, PG, [(PR, (G, OL, -1.4)), (PG, (G, OL, -1.4))], [(PR, (G - .9, -59.5, 1.2)), (32.6, (G - .9, -59.5, 1.2)), (33.0, (G - .4, -58.9, 1.4)), (34.4, (G - .4, -58.7, 1.5)), (PG, (G + 1.2, -58.0, 3))], [(PR, 44), (32.6, 40), (33.0, 66), (PG, 66)])
 ep.plano(PG, BA, [(PG, (G, OL, -1.3)), (BA, (G, OL, -1.3))], [(PG, (G, -59.3, .8)), (36.3, (G, -59.4, .6)), (37.0, (G, -59.7, .35)), (38.6, (G, -59.7, .35)), (39.2, (G, -58.4, 1.4)), (41.2, (G, -58.5, 1.4)), (41.6, (G, -59.65, .5)), (BA, (G, -59.4, .7))], [(PG, 60), (36.9, 46), (38.6, 38), (39.3, 52), (41.4, 44), (BA, 52)])
@@ -21,7 +21,7 @@ for q in ((.5, .8, 6), (33.05, 1.2, 5), (53.4, .5, 4), (56.1, 1.6, 5), (69.35, .
 # cordas: ficam na frente de quem filma o vídeo inteiro
 KD = bonecos.cordas(ep.saida); KD['luz'] = 11
 def corda(t, k):
-    c = ep.camera(t, k)[0]; g = math.radians(c[3]); s_ = math.radians(0); return parado((c[0] - math.sin(g) * .42, OL - .43 + .012 * S(t * 1.9), c[2] + math.cos(g) * .42), c[3] + 180, {n['nome']: E(1) for n in KD['pecas']})
+    c = ep.camera(t, k)[0]; g = math.radians(c[3]); s_ = math.radians(0); return parado((c[0] - math.sin(g) * .52, OL - .60 + .012 * S(t * 1.9), c[2] + math.cos(g) * .52), c[3] + 180, {n['nome']: E(1) for n in KD['pecas']})
 ep.objeto('corda', KD, corda)
 # ---- o Juca detetive
 ju = ep.ator('juca', bonecos.juca_novo(ep.saida, RAIZ / 'cenas/poderes/juca-skin.png', True), fase=.6); ju.visual['luz'] = 12
@@ -43,7 +43,7 @@ CV = bonecos.cleber(ep.saida); CV['luz'] = 13
 def balde(t, k):
     if t < BA: return None
     if t >= S3: p, g = (X - 1.05, -59.0, 1.35), 172
-    else: p = vetor(t, [(BA, (G + .42, -59.55, 1.22)), (46.0, (G + .42, -59.55, 1.22)), (46.5, (G, -59.15, .98)), (99, (G, -59.15, .98))]); g = 180 + (20 * S((t - 56.2) * 9) if 56.2 < t < 58.6 else 0)
+    else: p = vetor(t, [(BA, (G + .42, -59.55, 1.22)), (46.0, (G + .42, -59.55, 1.22)), (46.5, (G, -59.27, .98)), (99, (G, -59.27, .98))]); g = 180 + (20 * S((t - 56.2) * 9) if 56.2 < t < 58.6 else 0)
     if t >= 56 and t < 58.6: p = [p[0], p[1] + .12 * abs(S((t - 56) * math.pi * 7 / 2.4)), p[2]]
     sobe = suave(t, 53.2, 54.9) if t < S3 else 1; pis = .12 if int(t * 10) % 31 == 0 else 1
     return parado(p, g, dict(peixe=E(1, dy=9.6 * (1 - sobe), rz=4 * S(t * 2.1), ry=5 * S(t * 1.6)), sD=E(1, rz=24), sE=E(1, rz=-24), oD=E(pis, sx=1), oE=E(pis, sx=1), nD=E(1, rz=20 * S(t * 5)), nE=E(1, rz=-20 * S(t * 5))))
@@ -75,7 +75,7 @@ for i, (x, y, z, g) in enumerate(((G + 2.5, -58.2, 3.9, 180), (G - 2.5, -58.3, 3
 luz_ = lambda t, n: ep.ev(t, f'bloco 0 -58 0 ' + (f'light[level={n}]' if n else 'air')); luz_(.45, 14); luz_(.55, 3); luz_(.68, 14); luz_(S3, 3); luz_(S3 + .15, 14); luz_(78.1, 0)
 for i in range(26): ep.ev(14.3 + i * .09, f'particula splash {X + (-1) ** i * .16:.2f} -58.35 1.35 {(-1) ** i * .12:.2f} .25 -.05')
 for i in range(12): ep.ev(19.0 + i * .18, f'particula splash {X + (-1) ** i * .16:.2f} -58.4 1.5 {(-1) ** i * .1:.2f} .2 -.05')
-ep.fumaca(33.3, G - .9, -59.6, 1.2, 10, 'poof', .4); ep.ev(33.3, *[f'particula white_smoke {G - .9 + ep.r.uniform(-.4, .4):.2f} -59.4 {1.2 + ep.r.uniform(-.3, .3):.2f} 0 .06 0' for _ in range(8)])
+ep.fumaca(33.3, G - .9, -59.8, 1.4, 4, 'poof', .3)
 for i in range(20): ep.ev(53.3 + i * .07, f'particula splash {G + ep.r.uniform(-.2, .2):.2f} -58.7 .98 0 .15 0')
 for i in range(9): ep.ev(56.2 + i * .3, f'particula heart {G + ep.r.uniform(-.6, .6):.2f} -57.8 1.2 0 0 0')
 for i in range(16): ep.ev(PR + .1 + i * .07, f'particula wax_off {G - .9 + ep.r.uniform(-.2, .2):.2f} -59.6 .95 0 .05 0')
@@ -93,7 +93,7 @@ livre = lambda x, z: (-11 < x < 12 and -11 < z < 12) or (20 < x < 60 and -14 < z
 m.floresta(livre, 320, 14, 66, 28, 2); m.flores(lambda x, z: abs(x - g) < 3 and z < 9 or -2 < z < 4 or z > 6 and abs(x - g) < 15, 420, 17, g, 2)
 for x, z, a in ((g - 9, 3, 'cherry'), (g + 9, 4, 'cherry'), (g + 14, -4, 'oak')): m.P.append(f'place feature minecraft:{a} {x} -60 {z}')
 F(g - 1, -60, -4, g + 1, -57, 3, 'air'); [F(x, -60, 4, x, -57, 4, 'oak_log') for x in (g - 3, g + 2)]
-ep.cenario = m.fim()
+B_(g, -59, 0, 'light[level=15]'); B_(g + 1, -57, 0, 'light[level=15]'); B_(g - 1, -58, 0, 'light[level=13]'); ep.cenario = m.fim()
 # ---- som
 def noir(a, b, v=.05):
     n = (0, 3, 7, 10, 12, 10, 7, 3); base = 98
@@ -107,4 +107,4 @@ noir(PG, 39.0, .05); som.sino(37.0, (1319, 1976), .04, 4); alegre(som, 39.3, 41.
 for i, q in enumerate((0, 3, 7, 3, 5, 8, 12, 8)): som.sino(46.3 + i * .48, (nota(q + 12),), .035, 3, 1.2)
 som.corda(51.6, 3.4, [nota(q - 12) for q in (0, 1, 6, 7)], .10, 3.0, 1500); [som.tambor(51.8 + i * .4, .2 + i * .04, 50) for i in range(8)]; som.do_jogo('liquid/swim2', 53.3, .10); som.batida(54.95, 1.1, 46, 1.2); som.corda(55.95, 3.2, [nota(q) for q in (0, 4, 7, 12, 16)], .09, .2, 3000); doce(som, 56.0, 59.5, .045); arranha(som, 59.55)
 [som.sino(60.4 + i * .11, (2637,), .016, 20) for i in range(4)]; alegre(som, 62.0, 64.6, .03, .25, 220); som.batida(65.0, .9, 46, 1.2); noir(65.0, S3 - .1, .06); som.do_jogo('random/click', S3, .16); som.do_jogo('random/click', S3 + .15, .12); som.batida(S3 + .02, .8, 50, 1.2); noir(S3 + .2, 73.9, .05); som.do_jogo('mob/cow/say2', 70.2, .06); som.do_jogo('mob/chicken/say1', 71.7, .12); som.sino(72.2, (1568, 1661), .05, 3); alegre(som, 74.2, 78.0, .045); som.do_jogo('random/click', 78.1, .16); som.do_jogo('mob/chicken/say3', 78.25, .10)
-ep.legendas(); ep.grava('XLIGHT_R=1.10\nXLIGHT_G=1.02\nXLIGHT_B=1.00\nTM_EXPOSURE=1.12\n', eco=.24)
+ep.legendas(); ep.grava('XLIGHT_R=1.22\nXLIGHT_G=1.16\nXLIGHT_B=1.14\nTM_EXPOSURE=1.12\n', eco=.24)
