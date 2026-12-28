@@ -5,6 +5,7 @@ import br.com.gritodepoder.entidade.Invocado;
 import br.com.gritodepoder.entidade.Kurama;
 import br.com.gritodepoder.entidade.Mahoraga;
 import br.com.gritodepoder.entidade.MestreSapo;
+import br.com.gritodepoder.entidade.SoldadoSombra;
 import br.com.gritodepoder.fala.ChatDeVoz;
 import br.com.gritodepoder.poder.Escudos;
 import br.com.gritodepoder.poder.Lutadores;
@@ -74,6 +75,8 @@ public class GritoDePoder implements ModInitializer {
     public static final EntityType<MestreSapo> MESTRE_SAPO = invocado("mestre_sapo", EntityType.Builder.<MestreSapo>of(MestreSapo::new, MobCategory.MISC).sized(7F, 10F).eyeHeight(9.4F).passengerAttachments(new Vec3(0, 12, 3.2)));
     public static final EntityType<Kurama> KURAMA = invocado("kurama", EntityType.Builder.<Kurama>of(Kurama::new, MobCategory.MISC).sized(6.5F, 11F).eyeHeight(10.4F).passengerAttachments(new Vec3(0, 16.9, 8.2)));
 
+    public static final EntityType<SoldadoSombra> SOLDADO = invocado("soldado_sombra", EntityType.Builder.<SoldadoSombra>of(SoldadoSombra::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.7F));
+
     private static <T extends Invocado> EntityType<T> invocado(String nome, EntityType.Builder<T> b) {
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, id(nome), b.clientTrackingRange(10).fireImmune().noSave().noSummon().build(nome));
     }
@@ -85,6 +88,7 @@ public class GritoDePoder implements ModInitializer {
     @Override
     public void onInitialize() {
         Sons.registrar();
+        FabricDefaultAttributeRegistry.register(SOLDADO, Invocado.atributos(40, 0.34, 9).add(Attributes.STEP_HEIGHT, 1.2));
         FabricDefaultAttributeRegistry.register(MAHORAGA, Invocado.atributos(300, 0.37, 20));
         FabricDefaultAttributeRegistry.register(MESTRE_SAPO, Invocado.atributos(320, 0.4, 24).add(Attributes.STEP_HEIGHT, 4));
         FabricDefaultAttributeRegistry.register(KURAMA, Invocado.atributos(400, 0.46, 30).add(Attributes.STEP_HEIGHT, 4));

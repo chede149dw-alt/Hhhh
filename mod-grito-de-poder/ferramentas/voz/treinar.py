@@ -134,6 +134,9 @@ def exemplo(rng, pos, neg, falas, sons, papos, conversa=()):
     return np.clip(x, -1, 1).astype(np.float32), alvo, peso
 
 
+GENTE = None  # preenchido antes de criar os trabalhadores: todos usam a mesma memória
+
+
 def trabalhador(fila, semente, prep, fundo):
     os.nice(5)
     rng = np.random.default_rng(semente)
@@ -147,7 +150,7 @@ def trabalhador(fila, semente, prep, fundo):
     nomes = sorted({g for g, _ in grupos})
     p = np.array([5.0 if g == "kamehameha" else 1.0 for g in nomes]); p /= p.sum()
 
-    gente, conversa = pessoas(prep)
+    gente, conversa = GENTE
     todos = [k for k in gente for _ in range(3 if k in ("kamehameha", "versos") else 1)]
 
     class Pos:
@@ -224,6 +227,7 @@ def perda(p, x, y, w, chave):
 if __name__ == "__main__":
     import optax
     prep, fundo, saida, minutos = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
+    GENTE = pessoas(prep)
     fila = Queue(12)
     ts = [Process(target=trabalhador, args=(fila, 10 + i, prep, fundo), daemon=True) for i in range(3)]
     [t.start() for t in ts]

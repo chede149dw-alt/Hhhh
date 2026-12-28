@@ -69,6 +69,29 @@ final class Golpes {
         TODOS.put(Poder.ESCUDO_AEREO, new Golpe(2, 8, Escudos::aereo));
         TODOS.put(Poder.ESCUDO_EM_AREA, new Golpe(3, 10, Escudos::redoma));
         TODOS.put(Poder.MAHORAGA, new Golpe(26, 20, Invocacao::chamar).comeco(som(Sons.CONJURAR, 1.6F, 0.4F)));
+
+        TODOS.put(Poder.SHORYUKEN, new Golpe(6, 14, Estrelas::shoryuken).saindo(Estrelas::subindo));
+        TODOS.put(Poder.LEIGAN, new Golpe(12, 10, Estrelas::leigan).comeco(som(Sons.CONJURAR, 1F, 1.6F)));
+        TODOS.put(Poder.CHAMAS_NEGRAS, new Golpe(22, 18, Estrelas::chamasNegras).comeco(som(Sons.FOGO, 1.4F, 0.6F)));
+        TODOS.put(Poder.FORCA_PEGASO, new Golpe(14, 42, Estrelas::forcaPegaso).saindo(Estrelas::socosDeLuz).comeco(som(Sons.CONJURAR, 1.2F, 1.4F)));
+        TODOS.put(Poder.COLERA_DO_DRAGAO, new Golpe(14, 18, Estrelas::coleraDoDragao).comeco(som(Sons.AGUA, 1.2F, 1.2F)));
+        TODOS.put(Poder.EXCALIBUR, new Golpe(12, 12, Estrelas::excalibur).comeco(som(Sons.CORTE, 1.2F, 1.5F)));
+        TODOS.put(Poder.EXECUCAO_AURORA, new Golpe(24, 34, Estrelas::execucaoAurora).comeco(som(Sons.GELO, 1.2F, 1.4F)));
+        TODOS.put(Poder.OUTRA_DIMENSAO, new Golpe(14, 18, Estrelas::outraDimensao).so(Novos::precisaDeAlvo).comeco(som(Sons.VAZIO, 1.2F, 1.4F)));
+        TODOS.put(Poder.EXPLOSAO_GALACTICA, new Golpe(20, 30, Estrelas::explosaoGalactica).comeco(som(Sons.CONJURAR, 1.6F, 0.6F)));
+        TODOS.put(Poder.CORRENTE_DE_ANDROMEDA, new Golpe(10, 30, Estrelas::corrente).so(Novos::precisaDeAlvo));
+        TODOS.put(Poder.AVE_FENIX, new Golpe(14, 14, Estrelas::aveFenix).comeco(som(Sons.FOGO, 1.2F, 1.3F)));
+        TODOS.put(Poder.AGULHA_ESCARLATE, new Golpe(10, 48, Estrelas::agulha).so(Novos::precisaDeAlvo));
+        TODOS.put(Poder.RELAMPAGO_DE_PLASMA, new Golpe(12, 42, Estrelas::plasma).comeco(som(Sons.RAIO, 1.2F, 1.4F)));
+        TODOS.put(Poder.PUNHOS_ESPECTRAIS, new Golpe(10, 42, Golpe.NADA).saindo(Estrelas::punhosEspectrais).comeco(som(Sons.HAKI, 1F, 1.6F)));
+        TODOS.put(Poder.ERGA_SE, new Golpe(18, 18, Estrelas::ergaSe).comeco(som(Sons.CONJURAR, 1.4F, 0.4F)));
+        TODOS.put(Poder.ZOLTRAAK, new Golpe(6, 10, Estrelas::zoltraak));
+        TODOS.put(Poder.SESSENTA_E_QUATRO_PALMAS, new Golpe(10, 66, Estrelas::palmas).so(Novos::precisaDeAlvoPerto));
+        TODOS.put(Poder.LOTUS_PRIMARIA, new Golpe(6, 40, Estrelas::lotus).so(Novos::precisaDeAlvoPerto));
+        TODOS.put(Poder.CAIXAO_DE_AREIA, new Golpe(12, 46, Estrelas::caixaoDeAreia).so(Novos::precisaDeAlvo).comeco(som(Sons.TERRA, 1F, 1.5F)));
+        TODOS.put(Poder.KIKOHO, new Golpe(16, 18, Estrelas::kikoho).comeco(som(Sons.CONJURAR, 1.4F, 1.2F)));
+        TODOS.put(Poder.MURALHA_DE_CRISTAL, new Golpe(3, 14, Escudos::cristal));
+        for (Constelacao c : Constelacao.values()) TODOS.put(c.poder, new Golpe(40, 0, Estrelas::vestir).so((p, l) -> Anime.jaTransformado(l, c.poder)).comeco(som(Sons.CONJURAR, 2F, 1.2F)));
     }
 
     private Golpes() {

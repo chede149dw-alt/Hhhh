@@ -13,7 +13,21 @@ import java.util.List;
  */
 public final class Osso {
     /** Materiais: cada um tem a sua faixa na textura de grão. */
-    public static final byte PELE = 0, PANO = 1, PELO = 2, LUZ = 3;
+    public static final byte PELE = 0, PANO = 1, PELO = 2, LUZ = 3, METAL = 4;
+
+    /** Linha da textura de grão de cada material; o metal é liso como a luz. */
+    public static int faixa(byte material) {
+        return material == METAL ? 3 : material;
+    }
+
+    /** Reflexo no metal: a cor clareia onde a normal fica entre a luz de cima e quem olha. Recebe a normal e o canto visto da câmera. */
+    public static int polir(int cor, float nx, float ny, float nz, float x, float y, float z) {
+        float d = (float) Math.sqrt(x * x + y * y + z * z), hx = 0.25F - x / d, hy = 0.95F - y / d, hz = 0.2F - z / d, h = (float) Math.sqrt(hx * hx + hy * hy + hz * hz);
+        float e = Math.max(0, (nx * hx + ny * hy + nz * hz) / h), borda = 1 - Math.abs(nx * x + ny * y + nz * z) / d;
+        e *= e;
+        e *= e;
+        return Argila.misturar(cor, 0xFFF8DC, Math.min(0.85F, 0.75F * e * e * e + 0.3F * borda * borda * borda));
+    }
 
     public final Vector3f pivo;
     public final List<Osso> filhos = new ArrayList<>();

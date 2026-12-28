@@ -6,7 +6,8 @@ import java.util.function.Consumer;
 
 /** Transforma as chances da rede em golpes. A ordem das classes é a de preparar.py. */
 public final class Decisor {
-    public enum Tipo {INICIO, VERSO, DISPARO}
+    /** CHAMADO: ouviu "Venha a mim, minha constelação protetora" e espera o nome da armadura. */
+    public enum Tipo {INICIO, VERSO, DISPARO, CHAMADO}
 
     /** @param verso qual verso do feitiço foi ouvido (1 a 5); 0 nos golpes comuns */
     public record Evento(Tipo tipo, Poder poder, int verso) {
@@ -17,9 +18,10 @@ public final class Decisor {
 
     private static final int KAME = 0, HA = 1, GENKI = 2, VAI = 7, EXPANSAO = 29, SANTUARIO = 30;
     /** Onde começam os golpes da versão 0.2 e os versos dos feitiços, na ordem do treino. */
-    public static final int NOVOS = 31, VERSOS = 59, CLASSES = VERSOS + 2 * Poder.VERSOS;
+    public static final int NOVOS = 31, CONSTELACAO = 92, VERSOS = 93, CLASSES = VERSOS + 2 * Poder.VERSOS;
     /** Golpes de um grito só, na posição da classe deles; as outras posições têm regra própria. */
     private static final Poder[] SOZINHOS = new Poder[CLASSES];
+    private static final boolean[] SOZINHO_ARMADURA = new boolean[CLASSES];
     private static final float[] LIMIAR = new float[CLASSES];
     /** Quadros de 20 ms seguidos para valer. Conversa comum às vezes dá um pico de 100 ms; grito de verdade dura bem mais. */
     private static final int[] SEGUIDOS = new int[CLASSES];
@@ -30,7 +32,8 @@ public final class Decisor {
         for (int k = 3; k <= 6; k++) SOZINHOS[k] = Poder.values()[k - 1];
         // De Muralha de Terra em diante as classes seguem a ordem dos poderes.
         for (int k = 8; k < EXPANSAO; k++) SOZINHOS[k] = Poder.values()[k - 2];
-        for (int k = NOVOS; k < VERSOS; k++) SOZINHOS[k] = Poder.TODOS[Poder.HADOUKEN.ordinal() + k - NOVOS];
+        for (int k = NOVOS; k < CONSTELACAO; k++) SOZINHOS[k] = Poder.TODOS[Poder.HADOUKEN.ordinal() + k - NOVOS];
+        for (int k = 0; k < CLASSES; k++) SOZINHO_ARMADURA[k] = SOZINHOS[k] != null && SOZINHOS[k].armadura();
         java.util.Arrays.fill(LIMIAR, 0.45F);
         LIMIAR[KAME] = 0.5F;
         // O grito final é comprido; exigir mais dele evita soltar no "ha" do meio de "ka-me-ha-me".
@@ -52,9 +55,10 @@ public final class Decisor {
     }
 
     /** O "HAAA", o "VAI" e o "Santuário" só contam até este tempo depois do começo do golpe. */
-    private static final int VALIDADE_KAME = 400, VALIDADE_GENKI = 1000, VALIDADE_EXPANSAO = 600, VALIDADE_VERSO = 420;
+    private static final int VALIDADE_KAME = 400, VALIDADE_GENKI = 1000, VALIDADE_EXPANSAO = 600, VALIDADE_VERSO = 420, VALIDADE_CHAMADO = 420;
     /** Feitiço sendo recitado, quantos versos já foram e quando foi o último. */
     private Poder feitico;
+    private int ultimoChamado = Integer.MIN_VALUE / 2;
     private int versos, ultimoVerso;
 
     private final int[] seguidos = new int[LIMIAR.length], liberadoEm = new int[LIMIAR.length];
@@ -78,7 +82,7 @@ public final class Decisor {
                 continue;
             }
             // "HA" e "VAI" sozinhos são barulho comum, não um golpe mal ouvido.
-            if (perto[k] >= 4 && k != HA && k != VAI && agora - ultimoEvento > 50 && (melhor == null || pico[k] * 100 > melhor.chance)) {
+            if (perto[k] >= 4 && k != HA && k != VAI && k != CONSTELACAO && !SOZINHO_ARMADURA[k] && agora - ultimoEvento > 50 && (melhor == null || pico[k] * 100 > melhor.chance)) {
                 Poder p = k == KAME ? Poder.KAMEHAMEHA : k == GENKI ? Poder.GENKI_DAMA : k == EXPANSAO || k == SANTUARIO ? Poder.EXPANSAO_DE_DOMINIO : SOZINHOS[k];
                 melhor = new Quase(p, Math.round(pico[k] * 100));
             }
@@ -130,7 +134,18 @@ public final class Decisor {
                     ultimaExpansao = Integer.MIN_VALUE / 2;
                     saida.accept(new Evento(Tipo.DISPARO, Poder.EXPANSAO_DE_DOMINIO));
                 }
-                default -> saida.accept(new Evento(Tipo.DISPARO, SOZINHOS[k]));
+                case CONSTELACAO -> {
+                    ultimoChamado = agora;
+                    saida.accept(new Evento(Tipo.CHAMADO, Poder.ARMADURA_ARIES));
+                }
+                default -> {
+                    // O nome da armadura só vale logo depois do chamado: "armadura de peixes" solto é conversa.
+                    if (SOZINHO_ARMADURA[k]) {
+                        if (agora - ultimoChamado > VALIDADE_CHAMADO) continue;
+                        ultimoChamado = Integer.MIN_VALUE / 2;
+                    }
+                    saida.accept(new Evento(Tipo.DISPARO, SOZINHOS[k]));
+                }
             }
         }
         agora++;

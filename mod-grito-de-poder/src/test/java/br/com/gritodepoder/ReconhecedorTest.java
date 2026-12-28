@@ -112,14 +112,24 @@ class ReconhecedorTest {
 
     @Test
     void cadaClasseNovaSoltaOPoderCerto() {
-        for (int k = Decisor.NOVOS; k < Decisor.VERSOS; k++) {
+        for (int k = Decisor.NOVOS; k < Decisor.CONSTELACAO; k++) {
+            Poder p = Poder.TODOS[Poder.HADOUKEN.ordinal() + k - Decisor.NOVOS];
             float[] c = new float[Decisor.CLASSES];
             c[k] = 0.9F;
             Decisor d = new Decisor();
             List<Decisor.Evento> ev = new ArrayList<>();
             for (int i = 0; i < 20; i++) d.quadro(c, null, ev::add);
-            assertEquals(List.of(new Decisor.Evento(Tipo.DISPARO, Poder.TODOS[Poder.HADOUKEN.ordinal() + k - Decisor.NOVOS])), ev);
+            if (p.armadura()) {
+                assertEquals(List.of(), ev, "armadura sem chamado não vem: " + p);
+                for (int i = 0; i < 60; i++) d.quadro(new float[Decisor.CLASSES], null, ev::add);
+                float[] chama = new float[Decisor.CLASSES];
+                chama[Decisor.CONSTELACAO] = 0.9F;
+                for (int i = 0; i < 20; i++) d.quadro(chama, null, ev::add);
+                for (int i = 0; i < 20; i++) d.quadro(c, null, ev::add);
+                assertEquals(Tipo.CHAMADO, ev.remove(0).tipo());
+            }
+            assertEquals(List.of(new Decisor.Evento(Tipo.DISPARO, p)), ev);
         }
-        assertEquals(Poder.MAHORAGA.ordinal(), Poder.HADOUKEN.ordinal() + Decisor.VERSOS - 1 - Decisor.NOVOS);
+        assertEquals(Poder.ARMADURA_PEIXES.ordinal(), Poder.HADOUKEN.ordinal() + Decisor.CONSTELACAO - 1 - Decisor.NOVOS);
     }
 }

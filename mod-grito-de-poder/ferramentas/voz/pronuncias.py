@@ -64,6 +64,41 @@ FALADO = {
     "escudo_aereo": ["escudo de ataque aéreo", "escudo dji ataqui aéreo", "escudo de ataque aério", "iscudo djataqui aéreo", "escudo de ataque a éreo"],
     "escudo_em_area": ["escudo em área", "iscudo em ária", "escudo em área", "escudo enhária", "escudo em á rea"],
     "mahoraga": ["general mahoraga", "mahoraga", "maoraga", "general maôraga", "marroraga", "general divino mahoraga", "general marroraga"],
+    "shoryuken": ["xoriúquen", "xôriu quem", "xoriúqui", "xóriuquen", "choriúquen", "xoriuquêm"],
+    "leigan": ["leigã", "lêigan", "rêigan", "leigám", "lei gã", "reigã"],
+    "chamas_negras": ["chamas negras mortais", "xâmas négras mortáis", "chama negra mortal", "xamas negras mortais"],
+    "forca_pegaso": ["me dê sua força, pégaso", "mi dê sua força pégaso", "me dá sua força pégaso", "me dê a sua força, pégazo", "me dê força pégaso"],
+    "colera_do_dragao": ["cólera do dragão", "cólera du dragão", "a cólera do dragão", "cólera dragão"],
+    "excalibur": ["ecscálibur", "iscálibur", "escalibúr", "ecscalíbur", "écscalibur", "escalíbur"],
+    "execucao_aurora": ["execução aurora", "ezecução auróra", "execussão aurora", "ezecução da aurora"],
+    "outra_dimensao": ["outra dimensão", "ôtra dimensão", "outra djimensão", "ôtra dimensãu"],
+    "explosao_galactica": ["explosão galáctica", "isplosão galática", "explosão galática", "isplosão galátchica"],
+    "corrente_de_andromeda": ["corrente de andrômeda", "correnti dji andrômeda", "corrente andrômeda", "corrente da andrômeda", "correntes de andrômeda"],
+    "ave_fenix": ["ave fênix", "ávi fênis", "ave fênis", "ávi fênics", "ave fênicis"],
+    "agulha_escarlate": ["agulha escarlate", "agúlha iscarlátchi", "agulha escarláti", "agulha iscarlate"],
+    "relampago_de_plasma": ["relâmpago de plasma", "relâmpagu dji plásma", "relâmpago plasma", "relâmpo de plasma"],
+    "punhos_espectrais": ["punhos espectrais", "púnhus ispectráis", "punho espectral", "punhos ispectrais", "punhos espectral"],
+    "erga_se": ["érga-si", "erga-se", "érga se", "érgassi", "ergam-se", "érgam si"],
+    "zoltraak": ["zoltráqui", "zoltraque", "zóltrac", "zoltrác", "zou tráqui"],
+    "sessenta_e_quatro_palmas": ["sessenta e quatro palmas", "sessenta i quatro pálmas", "oito trigramas, sessenta e quatro palmas", "sessentiquatro palmas", "oito trigramas sessenta e quatro golpes"],
+    "lotus_primaria": ["lótus primária", "lótus primaria", "lótu primária", "lótus primáriu", "a lótus primária"],
+    "caixao_de_areia": ["caixão de areia", "caxão dji areia", "caixão da areia", "caxãu de aréia", "funeral do deserto"],
+    "kikoho": ["quicorrô", "quicorrôu", "quicórro", "quico rô", "kikohô", "quicôrrou"],
+    "muralha_de_cristal": ["muralha de cristal", "muralha dji cristau", "muralha cristal", "muraia de cristal"],
+    "armadura_aries": ["armadura de áries", "armadura dji áris", "armadura áries", "armadúra de áris"],
+    "armadura_touro": ["armadura de touro", "armadura dji tôro", "armadura touro", "armadúra de tôro"],
+    "armadura_gemeos": ["armadura de gêmeos", "armadura dji gêmius", "armadura gêmeos", "armadúra de gêmius"],
+    "armadura_cancer": ["armadura de câncer", "armadura dji câncê", "armadura câncer", "armadúra de câncê"],
+    "armadura_leao": ["armadura de leão", "armadura dji leãu", "armadura leão", "armadúra de leãu"],
+    "armadura_virgem": ["armadura de virgem", "armadura dji vírgi", "armadura virgem", "armadúra de vírgi"],
+    "armadura_libra": ["armadura de libra", "armadura dji líbra", "armadura libra", "armadúra de líbra"],
+    "armadura_escorpiao": ["armadura de escorpião", "armadura dji iscorpião", "armadura escorpião", "armadúra de iscorpião"],
+    "armadura_sagitario": ["armadura de sagitário", "armadura dji sagitáriu", "armadura sagitário", "armadúra de sagitáriu"],
+    "armadura_capricornio": ["armadura de capricórnio", "armadura dji capricórniu", "armadura capricórnio", "armadúra de capricórniu"],
+    "armadura_aquario": ["armadura de aquário", "armadura dji aquáriu", "armadura aquário", "armadúra de aquáriu"],
+    "armadura_peixes": ["armadura de peixes", "armadura dji pêxis", "armadura peixes", "armadúra de pêxis"],
+    # o chamado: sem ele nenhuma armadura vem
+    "constelacao": ["venha a mim, minha constelação protetora", "venha a mim minha constelação protetora", "vem a mim, minha constelação protetora", "venha mim, minha costelação protetora", "minha constelação protetora"],
     # versos dos feitiços, na ordem
     "trovao_1": ["por ordem do meu poder", "pela ordem do meu poder", "por órdi do meu podê"],
     "trovao_2": ["decifre as leis da natureza", "e decifre as leis da natureza", "dessifri as lei da natureza", "decifra as leis da natureza"],
@@ -79,7 +114,11 @@ FALADO = {
 ANTIGOS = set(list(FALADO)[:list(FALADO).index("hadouken")])
 
 """Conversa de jogo com palavras parecidas com as dos poderes: nada aqui pode soltar golpe."""
-CONVERSA = """abre o portão da fazenda | fecha o portão | é o oitavo que eu mato | tem um sapo no pântano | olha o sapo ali | mestre, me ajuda aqui | jutsu de invocação
+CONVERSA = """fiz uma armadura de ferro | armadura de diamante | armadura de couro | cadê a minha armadura | qual é o seu signo | sou de leão | tem um peixe no aquário | o touro correu | vem aqui, vem | olha a constelação | vidro de cristal | muralha da china
+espectro no nether | punho machucado | a leitura é legal | leva o gado | o rei ganhou | chama a galera | essa roupa é negra | me dê uma espada | me dá sua picareta | faz força aí | cadê o cavalo | ele ficou com raiva | cala a boca | escala a montanha
+executa o comando | a aurora boreal | outra vez isso | outra coisa | que dimensão é essa | portal da outra dimensão do nether | explodiu tudo | que explosão foi essa | a galáxia é grande | corrente de ferro | prende na corrente | ave maria | feliz ano novo
+agulha e linha | que relâmpago | a tela é de plasma | e agora, e agora | ora bolas | ergue essa parede | levanta daí | sou craque | soltaram o cachorro | sessenta e quatro blocos | bate palma | quatro diamantes | escola primária | a flor de lótus
+caixa de areia | caixão do vampiro | castelo de areia | quico e chaves | que corrida | churrasco hoje | o chuveiro quebrou | abre o portão da fazenda | fecha o portão | é o oitavo que eu mato | tem um sapo no pântano | olha o sapo ali | mestre, me ajuda aqui | jutsu de invocação
 o meu mestre falou | eu durmo na cama | que cama é essa | cadê o meu escudo | faz um escudo aí | segura com o escudo | escudo de ferro | esse escudo é bom demais | a área tá limpa | que área é essa | sai dessa área | ataque aéreo
 o general mandou atacar | em geral eu jogo assim | agora eu morei | pega o escudo na área do baú | fala galera, beleza? | corre que tem um creeper atrás de você | pega a picareta aí | eu caí na lava de novo | quem foi que caiu | caiu quem
 me dá um pouco de pedra | tem terra demais no meu inventário | cadê a muralha da vila | acabou a comida, me passa um pão | o rei mandou construir uma casa

@@ -397,6 +397,10 @@ final class CenasNovas {
             case SUPER_SAIYAJIN -> {
             }
             default -> {
+                if (v.poder.armadura()) {
+                    if (preparo) CenasEstrelas.chamado(b, v, p, pes, pt, carga, primeira);
+                    return;
+                }
                 if (some <= 0) return;
                 // Energia juntando na mão, na cor do golpe.
                 boolean duas = v.poder == Poder.HADOUKEN || v.poder == Poder.MASENKO || v.poder == Poder.CLARAO_SOLAR;

@@ -25,8 +25,9 @@ import net.minecraft.world.phys.Vec3;
 /** Põe na tela as criaturas esculpidas (pacote gigante). A malha é uma só para todas da mesma espécie; a pose é refeita a cada quadro. */
 public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<T> {
     private static final ResourceLocation GRAO = GritoDePoder.id("textures/entity/grao.png");
-    private final float[] p = new float[4 * 8];
-    private int canto;
+    private static final float[] p = new float[4 * 8];
+    private static final int[] tom = new int[4];
+    private static int canto;
 
     protected DesenhoGigante(EntityRendererProvider.Context c) {
         super(c);
@@ -54,9 +55,16 @@ public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<
         m.popPose();
         VertexConsumer vc = telas.getBuffer(RenderType.entityCutout(GRAO));
         int machucado = LivingEntityRenderer.getOverlayCoords(e, 0);
+        emitir(raiz, null, vc, luz, machucado, true);
+        super.render(e, yaw, pt, m, telas, luz);
+    }
+
+    /** Manda a malha para a tela. Com {@code cortar}, face virada para o outro lado fica de fora: é metade do modelo. */
+    static void emitir(Osso raiz, org.joml.Matrix4f onde, VertexConsumer vc, int luz, int machucado, boolean cortar) {
+        if (onde != null) raiz.armar(onde);
         canto = 0;
         raiz.percorrer((x, y, z, nx, ny, nz, u, v, cor, material) -> {
-            int i = canto++ * 8;
+            int i = canto * 8;
             p[i] = x;
             p[i + 1] = y;
             p[i + 2] = z;
@@ -65,16 +73,17 @@ public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<
             p[i + 5] = nz;
             p[i + 6] = u;
             p[i + 7] = v;
-            if (canto < 4) return;
+            tom[canto] = cor;
+            if (++canto < 4) return;
             canto = 0;
-            // Face virada para o outro lado não vai para a placa de vídeo: é metade do modelo.
             float ax = p[16] - p[0], ay = p[17] - p[1], az = p[18] - p[2], bx = p[24] - p[8], by = p[25] - p[9], bz = p[26] - p[10];
-            if ((ay * bz - az * by) * p[0] + (az * bx - ax * bz) * p[1] + (ax * by - ay * bx) * p[2] >= 0) return;
+            if (cortar && (ay * bz - az * by) * p[0] + (az * bx - ax * bz) * p[1] + (ax * by - ay * bx) * p[2] >= 0) return;
             int claro = material == Osso.LUZ ? LightTexture.FULL_BRIGHT : luz;
-            for (int k = 0; k < 32; k += 8)
-                vc.addVertex(p[k], p[k + 1], p[k + 2], 0xFF000000 | cor, p[k + 6], (material * 80 + p[k + 7] * 64) / 320F, machucado, claro, p[k + 3], p[k + 4], p[k + 5]);
+            for (int k = 0; k < 32; k += 8) {
+                int c = material == Osso.METAL ? Osso.polir(cor, p[k + 3], p[k + 4], p[k + 5], p[k], p[k + 1], p[k + 2]) : tom[k >> 3];
+                vc.addVertex(p[k], p[k + 1], p[k + 2], 0xFF000000 | c, p[k + 6], (Osso.faixa(material) * 80 + p[k + 7] * 64) / 320F, machucado, claro, p[k + 3], p[k + 4], p[k + 5]);
+            }
         });
-        super.render(e, yaw, pt, m, telas, luz);
     }
 
     public static final class Sapao extends DesenhoGigante<MestreSapo> {

@@ -4,7 +4,9 @@ import br.com.gritodepoder.GritoDePoder;
 import br.com.gritodepoder.Sons;
 import br.com.gritodepoder.cliente.fala.VozesPorPerto;
 import br.com.gritodepoder.cliente.render.CabeloSaiyajin;
+import br.com.gritodepoder.cliente.render.CamadaArmadura;
 import br.com.gritodepoder.cliente.render.CorpoVermelho;
+import br.com.gritodepoder.cliente.render.DesenhoSoldado;
 import br.com.gritodepoder.cliente.render.DesenhoGigante;
 import br.com.gritodepoder.cliente.render.DesenhoMahoraga;
 import br.com.gritodepoder.cliente.render.DesenhoPoderes;
@@ -73,6 +75,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
         HudRenderCallback.EVENT.register(Hud::desenhar);
         EntityRendererRegistry.register(GritoDePoder.GOLPE, NoopRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(DesenhoMahoraga.CAMADA, DesenhoMahoraga::criar);
+        EntityRendererRegistry.register(GritoDePoder.SOLDADO, DesenhoSoldado::new);
         EntityRendererRegistry.register(GritoDePoder.MAHORAGA, DesenhoMahoraga::new);
         EntityRendererRegistry.register(GritoDePoder.MESTRE_SAPO, DesenhoGigante.Sapao::new);
         EntityRendererRegistry.register(GritoDePoder.KURAMA, DesenhoGigante.Raposona::new);
@@ -80,12 +83,34 @@ public class GritoDePoderCliente implements ClientModInitializer {
             if (renderer instanceof PlayerRenderer pr) {
                 registro.register(new CabeloSaiyajin(pr));
                 registro.register(new CorpoVermelho(pr));
+                registro.register(new CamadaArmadura(pr));
             }
         });
     }
 
     private static KeyMapping tecla(String nome, int codigo) {
         return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.gritodepoder." + nome, codigo, "key.categories.gritodepoder"));
+    }
+
+    /** Câmera que estava antes de a armadura chegar, ou null. */
+    private static net.minecraft.client.CameraType cameraAntes;
+
+    public static boolean assistindo() {
+        return cameraAntes != null;
+    }
+
+    /** Em primeira pessoa não daria para ver a armadura vestindo: a câmera vai para a frente e depois volta. */
+    private static void assistir(Minecraft mc) {
+        VisaoLutador v = Visoes.de(mc.player.getId());
+        boolean chamando = v != null && v.poder != null && v.poder.armadura(), vestindo = v != null && v.transformacao != null && v.transformacao.armadura() && v.vestindo < br.com.gritodepoder.poder.Constelacao.VESTIR + 22;
+        if ((chamando || vestindo) && cameraAntes == null && mc.options.getCameraType().isFirstPerson()) {
+            cameraAntes = mc.options.getCameraType();
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        } else if (!chamando && !vestindo && cameraAntes != null) {
+            // Se a pessoa mexeu na câmera no meio, fica como ela deixou.
+            if (mc.options.getCameraType() == net.minecraft.client.CameraType.THIRD_PERSON_FRONT) mc.options.setCameraType(cameraAntes);
+            cameraAntes = null;
+        }
     }
 
     private static void tick(Minecraft mc) {
@@ -103,6 +128,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
         Visoes.tick(mc.player.getId());
         Efeitos.tick();
         Esperas.tick();
+        assistir(mc);
         Tremor.tick();
         for (VisaoLutador v : Visoes.todas()) {
             Entity e = mc.level.getEntity(v.entidade);

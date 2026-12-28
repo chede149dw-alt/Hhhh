@@ -476,30 +476,36 @@ public final class Lutadores {
 
     // ---------------------------------------------------------------- transformações
 
+    private static void poderes(ServerPlayer p, Lutador l) {
+        boolean saiyajin = l.aura == Poder.SUPER_SAIYAJIN, kaioken = l.aura == Poder.KAIOKEN;
+        efeitoPocao(p, MobEffects.DAMAGE_BOOST, kaioken ? 2 : 1);
+        efeitoPocao(p, MobEffects.MOVEMENT_SPEED, saiyajin ? 1 : 2);
+        efeitoPocao(p, MobEffects.JUMP, l.aura == Poder.QUINTA_MARCHA ? 4 : 1);
+        if (l.aura == Poder.SUSANOO) {
+            // Armadura gigante: quase nada passa.
+            efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 2);
+            efeitoPocao(p, MobEffects.FIRE_RESISTANCE, 0);
+        }
+        if (l.aura == Poder.OITAVO_PORTAO) {
+            efeitoPocao(p, MobEffects.DAMAGE_BOOST, 5);
+            efeitoPocao(p, MobEffects.MOVEMENT_SPEED, 4);
+            efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 1);
+        }
+        if (l.aura == Poder.QUINTA_MARCHA) efeitoPocao(p, MobEffects.REGENERATION, 1);
+        if (saiyajin) {
+            efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 0);
+            efeitoPocao(p, MobEffects.REGENERATION, 0);
+        }
+        // Kaioken é mais forte, mas o corpo paga: meio coração a cada 3 segundos, sem nunca matar.
+        if (kaioken && l.transformado % 60 == 0 && !p.isCreative() && p.getHealth() > 4) p.setHealth(p.getHealth() - 1);
+    }
+
     private static void tickTransformado(ServerPlayer p, Lutador l) {
         l.transformado--;
         if (l.transformado % 20 == 0) {
-            boolean saiyajin = l.aura == Poder.SUPER_SAIYAJIN, kaioken = l.aura == Poder.KAIOKEN;
-            efeitoPocao(p, MobEffects.DAMAGE_BOOST, kaioken ? 2 : 1);
-            efeitoPocao(p, MobEffects.MOVEMENT_SPEED, saiyajin ? 1 : 2);
-            efeitoPocao(p, MobEffects.JUMP, l.aura == Poder.QUINTA_MARCHA ? 4 : 1);
-            if (l.aura == Poder.SUSANOO) {
-                // Armadura gigante: quase nada passa.
-                efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 2);
-                efeitoPocao(p, MobEffects.FIRE_RESISTANCE, 0);
-            }
-            if (l.aura == Poder.OITAVO_PORTAO) {
-                efeitoPocao(p, MobEffects.DAMAGE_BOOST, 5);
-                efeitoPocao(p, MobEffects.MOVEMENT_SPEED, 4);
-                efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 1);
-            }
-            if (l.aura == Poder.QUINTA_MARCHA) efeitoPocao(p, MobEffects.REGENERATION, 1);
-            if (saiyajin) {
-                efeitoPocao(p, MobEffects.DAMAGE_RESISTANCE, 0);
-                efeitoPocao(p, MobEffects.REGENERATION, 0);
-            }
-            // Kaioken é mais forte, mas o corpo paga: meio coração a cada 3 segundos, sem nunca matar.
-            if (kaioken && l.transformado % 60 == 0 && !p.isCreative() && p.getHealth() > 4) p.setHealth(p.getHealth() - 1);
+            Constelacao c = Constelacao.de(l.aura);
+            if (c != null) for (Constelacao.Dom d : c.dons) efeitoPocao(p, d.efeito(), d.nivel());
+            else poderes(p, l);
         }
         p.fallDistance = 0;
         if (l.transformado == 0) {

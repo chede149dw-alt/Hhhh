@@ -22,12 +22,16 @@ final class DesenhoSoltos {
                 cauda(b, espinha(b, g, pt), r * 0.95, 0xFF5A10, 0xFFB030);
                 bolaDeFogo(b, c, r * nasce);
             }
-            case DRAGAO -> {
+            case LEIGAN, FENIX, EXCALIBUR, CRISTAL -> CenasEstrelas.solto(b, g, c, espinha(b, g, pt), r, nasce, morre);
+            case DRAGAO, DRAGAO_NEGRO -> {
+                boolean negro = g.tipo() == GolpeSolto.Tipo.DRAGAO_NEGRO;
+                Dragao.Cores cores = negro ? CenasEstrelas.NEGRO : Dragao.AGUA;
+                if (negro) cauda(b, espinha(b, g, pt), r * 1.7, 0x6A20C0, 0x12041E);
                 Vec3[] p = espinha(b, g, pt);
                 if (p.length > 1) ondular(b, p, r);
                 Vec3 dir = p.length > 1 && p[0].distanceTo(p[1]) > 0.05 ? p[0].subtract(p[1]).normalize() : v.normalize();
-                Dragao.corpo(b, p, r, Dragao.AGUA, 1);
-                Dragao.cabeca(b, p[0].add(dir.scale(r * 0.4)), dir, r, Dragao.AGUA, 0.5 + 0.4 * Math.sin(b.t * 5));
+                Dragao.corpo(b, p, r, cores, 1);
+                Dragao.cabeca(b, p[0].add(dir.scale(r * 0.4)), dir, r, cores, 0.5 + 0.4 * Math.sin(b.t * 5));
             }
             case TORNADO -> tornado(b, c, r, Math.min(nasce, morre), g.getId());
             case GETSUGA -> meiaLua(b, c, v.normalize(), r, nasce * Math.min(1, morre * 2), 0x1E7BFF, 0x7FD8FF, 0xFFFFFF);

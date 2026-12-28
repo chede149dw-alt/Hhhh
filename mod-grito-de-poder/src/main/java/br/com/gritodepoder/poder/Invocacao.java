@@ -39,7 +39,7 @@ public final class Invocacao {
     }
 
     private static int cor(Invocado m) {
-        return (m instanceof MestreSapo ? Poder.MESTRE_SAPO : m instanceof Kurama ? Poder.KURAMA : Poder.MAHORAGA).cor;
+        return (m instanceof br.com.gritodepoder.entidade.SoldadoSombra ? Poder.ERGA_SE : m instanceof MestreSapo ? Poder.MESTRE_SAPO : m instanceof Kurama ? Poder.KURAMA : Poder.MAHORAGA).cor;
     }
 
     /** Uma invocação por vez: chamar outra manda a anterior embora. */
@@ -94,7 +94,7 @@ public final class Invocacao {
 
     public static void despedir(Invocado m) {
         if (!(m.level() instanceof ServerLevel mundo)) return;
-        Lutadores.efeito(mundo, m instanceof Mahoraga ? EfeitoS2C.SOMBRA : EfeitoS2C.FUMACA, m.position(), Vec3.ZERO, m instanceof Mahoraga ? 3.5F : 11F * m.getScale(), cor(m), 40, -1);
+        Lutadores.efeito(mundo, !(m instanceof MestreSapo || m instanceof Kurama) ? EfeitoS2C.SOMBRA : EfeitoS2C.FUMACA, m.position(), Vec3.ZERO, m.getBbHeight() < 3 ? 1.2F : m instanceof Mahoraga ? 3.5F : 11F * m.getScale(), cor(m), 40, -1);
         Lutadores.tocarEm(mundo, m.position(), Sons.VAZIO, 2F, 0.7F);
         m.ejectPassengers();
         m.discard();
@@ -140,7 +140,7 @@ public final class Invocacao {
         double r = m.raioDaQueda();
         for (LivingEntity e : mundo.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(r, 1, r), e -> podeFerir(m, dono, e, m.getTarget())))
             bater(m, e, m.danoDaQueda(), new Vec3(0, 0.7, 0));
-        Mundo.arrancar(dono, m.position(), (int) r, 12, 0.6);
+        if (r > 2) Mundo.arrancar(dono, m.position(), (int) r, 12, 0.6);
         Lutadores.efeito(mundo, EfeitoS2C.ONDA, m.position().add(0, 0.2, 0), (float) r + 2, cor(m));
         Lutadores.tocarEm(mundo, m.position(), Sons.EXPLOSAO, 1.6F, 1.3F);
     }

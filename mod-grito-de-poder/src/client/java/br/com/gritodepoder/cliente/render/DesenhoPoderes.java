@@ -97,13 +97,16 @@ public final class DesenhoPoderes {
         float carga = v.carga(pt);
 
         float aura = v.aura(pt);
-        if (aura > 0.02F && !primeira) {
+        if (v.transformacao != null && v.transformacao.armadura()) CenasEstrelas.vestindo(b, v, p, pes, pt, primeira);
+        boolean armado = v.corAura.armadura();
+        if (aura > 0.02F && !primeira && (!armado || v.vestindo > br.com.gritodepoder.poder.Constelacao.VESTIR && v.transformacao != null)) {
+            if (armado) aura *= 0.35F;
             if (v.corAura == Poder.BANKAI) b.chamasEscuras(pes, p.getBbHeight() * 1.4, 0.62, 0x0A0008, Poder.BANKAI.cor, aura, v.entidade);
             else b.aura(pes, p.getBbHeight() * 1.45, 0.62, v.corAura.cor, aura, v.entidade);
             b.orbe(Camada.LUZ, pes.add(0, 1, 0), 2.6 * aura, v.corAura == Poder.SUPER_SAIYAJIN ? 0xFFB020 : v.corAura.cor, v.corAura == Poder.BANKAI ? 0.08 : 0.22, 0);
         }
 
-        if (aura > 0.02F) CenasNovas.aura(b, v, p, pes, aura, primeira);
+        if (aura > 0.02F && !armado) CenasNovas.aura(b, v, p, pes, aura, primeira);
 
         if (v.apagando > 0) {
             float f = (v.apagando - pt) / VisaoLutador.TICKS_APAGANDO;

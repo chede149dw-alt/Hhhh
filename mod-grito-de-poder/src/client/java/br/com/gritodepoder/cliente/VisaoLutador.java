@@ -19,6 +19,8 @@ public final class VisaoLutador {
     public float ki = 100, volume;
     public int ticksFase;
     public int semNoticias;
+    /** Ticks desde que a transformação atual começou. */
+    public int vestindo;
 
     private float cargaAnt, carga, cargaAlvo;
     private float alcanceAnt, alcance, alcanceAlvo;
@@ -45,7 +47,9 @@ public final class VisaoLutador {
         semNoticias = 0;
         ki = e.ki();
         volume = e.volume();
+        Poder antes = transformacao;
         transformacao = Poder.porIndice(e.aura());
+        if (transformacao != antes) vestindo = 0;
         if (transformacao != null) corAura = transformacao;
         if (novo != poder || novaFase != fase) {
             if ((poder == Poder.KAMEHAMEHA || poder == Poder.FINAL_FLASH || poder == Poder.MASENKO || poder == Poder.GRAN_REY_CERO) && fase == Fase.SOLTANDO) {
@@ -70,6 +74,7 @@ public final class VisaoLutador {
     void tick() {
         semNoticias++;
         ticksFase++;
+        vestindo++;
         if (apagando > 0) apagando--;
         cargaAnt = carga;
         carga = cargaAlvo;

@@ -235,6 +235,20 @@ def mahoraga():
     return Image.fromarray(t, "RGBA")
 
 
+def soldado():
+    """Corpo de boneco 64x64: armadura de sombra com veios de luz e uma fenda no lugar dos olhos."""
+    r = np.random.default_rng(12)
+    t = np.zeros((64, 64, 4), np.uint8)
+    t[:32, :64] = [16, 12, 30, 255]; t[16:48, 16:56] = [16, 12, 30, 255]; t[16:64, 0:64] = [16, 12, 30, 255]
+    t[..., :3] = np.clip(t[..., :3] + r.normal(0, 4, (64, 64, 1)), 0, 255)
+    for u in (4, 8, 20, 24, 28, 32, 36, 40, 44, 48): t[20:32:3, u] = [70, 44, 150, 255]
+    t[20:26, 21:27] = [30, 22, 60, 255]; t[22:24, 23:25] = [150, 110, 255, 255]
+    t[31, :56] = [90, 60, 190, 255]
+    t[12, 9:15] = [190, 160, 255, 255]; t[12, 11:13] = [16, 12, 30, 255]; t[8, 8:16] = [60, 40, 120, 255]
+    t[:16, 32:64] = 0
+    return Image.fromarray(t, "RGBA")
+
+
 def grao():
     """Grão dos gigantes, em cinza: três faixas de 64x64 que se repetem (pele, pano, pelo), cada uma com 16 linhas de sobra, e uma lisa."""
     r = np.random.default_rng(4)
@@ -267,6 +281,7 @@ def imagens():
     im.save(RAIZ / "textures/entity/cabelo.png")
 
     mahoraga().save(RAIZ / "textures/entity/mahoraga.png")
+    soldado().save(RAIZ / "textures/entity/soldado_sombra.png")
     grao().save(RAIZ / "textures/entity/grao.png")
 
     g = 256

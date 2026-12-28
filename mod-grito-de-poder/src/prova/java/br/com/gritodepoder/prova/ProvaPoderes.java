@@ -701,6 +701,78 @@ public class ProvaPoderes implements FabricGameTest {
                 Poder.DETROIT_SMASH, Poder.KOKUSEN, Poder.TECNICA_AZUL, Poder.PO_DE_DIAMANTE);
     }
 
+    @GameTest(template = EMPTY_STRUCTURE, batch = "ataques3", timeoutTicks = 4400)
+    public void osAtaquesDaVersao03Ferem(GameTestHelper h) {
+        ferem(h, Poder.SHORYUKEN, Poder.LEIGAN, Poder.CHAMAS_NEGRAS, Poder.FORCA_PEGASO, Poder.COLERA_DO_DRAGAO, Poder.EXCALIBUR, Poder.EXECUCAO_AURORA, Poder.OUTRA_DIMENSAO, Poder.EXPLOSAO_GALACTICA,
+                Poder.CORRENTE_DE_ANDROMEDA, Poder.AVE_FENIX, Poder.AGULHA_ESCARLATE, Poder.RELAMPAGO_DE_PLASMA, Poder.PUNHOS_ESPECTRAIS, Poder.ZOLTRAAK, Poder.SESSENTA_E_QUATRO_PALMAS, Poder.LOTUS_PRIMARIA,
+                Poder.CAIXAO_DE_AREIA, Poder.KIKOHO);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "cristal", timeoutTicks = 500)
+    public void muralhaDeCristalDevolveAFlecha(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        chao(h);
+        Husk e = alvo(h, 3, 7);
+        voz(p, Poder.MURALHA_DE_CRISTAL, VozC2S.SOLTAR, 1F);
+        h.runAtTickTime(20, () -> {
+            h.assertTrue(solto(h), "a muralha não apareceu");
+            flecha(h, e, p);
+        });
+        h.runAtTickTime(70, () -> {
+            h.assertTrue(p.getHealth() == 20, "a flecha passou, vida " + p.getHealth());
+            h.assertTrue(e.getHealth() < e.getMaxHealth(), "a flecha devia ter voltado em quem atirou");
+        });
+        h.runAtTickTime(320, () -> {
+            h.assertTrue(!solto(h), "a muralha devia ter sumido");
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "sombras", timeoutTicks = 1500)
+    public void sombrasLutamPeloDonoESomem(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        acordar(h, p);
+        for (int x = -10; x <= 16; x++) for (int z = -10; z <= 18; z++) {
+            h.setBlock(x, 1, z, Blocks.OBSIDIAN);
+            for (int y = 2; y <= 10; y++) h.setBlock(x, y, z, Blocks.AIR);
+        }
+        voz(p, Poder.ERGA_SE, VozC2S.SOLTAR, 1F);
+        Husk[] e = new Husk[2];
+        h.runAtTickTime(70, () -> {
+            h.assertTrue(h.getLevel().getEntitiesOfClass(br.com.gritodepoder.entidade.SoldadoSombra.class, h.getBounds().inflate(40)).size() == 6, "deviam ser seis");
+            for (int i = 0; i < 2; i++) e[i] = h.spawn(EntityType.HUSK, new BlockPos(2 + i * 3, 2, 12));
+        });
+        h.runAtTickTime(400, () -> h.assertTrue(!e[0].isAlive() && !e[1].isAlive(), "as sombras deviam ter vencido, sobrou " + e[0].getHealth() + " e " + e[1].getHealth()));
+        h.runAtTickTime(1300, () -> {
+            h.assertTrue(h.getLevel().getEntitiesOfClass(br.com.gritodepoder.entidade.SoldadoSombra.class, h.getBounds().inflate(40)).isEmpty(), "deviam ter ido embora");
+            fim(h, p);
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "armaduras", timeoutTicks = 2200)
+    public void armaduraVesteTrocaEAcaba(GameTestHelper h) {
+        ServerPlayer p = jogador(h);
+        chao(h);
+        voz(p, Poder.ARMADURA_ARIES, VozC2S.SOLTAR, 1F);
+        h.runAtTickTime(100, () -> {
+            var f = p.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST);
+            h.assertTrue(f != null && f.getAmplifier() == 3, "Áries devia dar força 4: " + f);
+            Lutadores.encherKi(p);
+            voz(p, Poder.ARMADURA_TOURO, VozC2S.SOLTAR, 1F);
+        });
+        h.runAtTickTime(240, () -> {
+            var r = p.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+            h.assertTrue(r != null && r.getAmplifier() == 2, "Touro devia proteger: " + r);
+        });
+        // O jogador falso não gasta poção: tira tudo e vê se a armadura põe de novo.
+        h.runAtTickTime(1990, () -> p.removeAllEffects());
+        h.runAtTickTime(2060, () -> {
+            h.assertTrue(!p.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "a armadura devia ter acabado em 90 segundos");
+            fim(h, p);
+        });
+    }
+
     /** O jogador falso não carrega o mundo em volta; sem isto o meteoro fica parado no céu. */
     private static void acordar(GameTestHelper h, ServerPlayer p) {
         for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) h.getLevel().setChunkForced(p.chunkPosition().x + x, p.chunkPosition().z + z, true);
@@ -731,7 +803,7 @@ public class ProvaPoderes implements FabricGameTest {
     }
 
     /** Com a regra desligada, nada do que os golpes fazem pode mudar o cenário para sempre. */
-    @GameTest(template = EMPTY_STRUCTURE, batch = "respeita", timeoutTicks = 7500)
+    @GameTest(template = EMPTY_STRUCTURE, batch = "respeita", timeoutTicks = 11500)
     public void regraDesligadaDeixaTudoComoEstava(GameTestHelper h) {
         ServerPlayer p = jogador(h);
         var regra = h.getLevel().getGameRules().getRule(GritoDePoder.QUEBRAM_BLOCOS);

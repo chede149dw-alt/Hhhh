@@ -24,7 +24,9 @@ import java.util.Set;
 public class GolpeSolto extends Projectile {
     public enum Tipo {
         GENKI_DAMA(160, 0), METEORO(120, 14), FOGO(80, 8), DRAGAO(140, 26), TORNADO(160, 0), GETSUGA(34, 0), GETSUGA_PRETO(40, 0), VAZIO(64, 0),
-        HADOUKEN(50, 8), KIENZAN(50, 5), BIG_BANG(60, 8), PETALAS(20 * 9, 0), PUNHO(40, 14), BIJUU(80, 6), ESCUDO(20 * 10, 0), REDOMA(20 * 12, 0), NUVEM(20 * 25, 0), ABISMO(20 * 11, 0);
+        HADOUKEN(50, 8), KIENZAN(50, 5), BIG_BANG(60, 8), PETALAS(20 * 9, 0), PUNHO(40, 14), BIJUU(80, 6),
+        DRAGAO_NEGRO(140, 30), FENIX(44, 14), LEIGAN(40, 9), EXCALIBUR(34, 0),
+        ESCUDO(20 * 10, 0), REDOMA(20 * 12, 0), CRISTAL(20 * 14, 0), NUVEM(20 * 25, 0), ABISMO(20 * 11, 0);
 
         /** Ticks até sumir sozinho. */
         public final int vida;

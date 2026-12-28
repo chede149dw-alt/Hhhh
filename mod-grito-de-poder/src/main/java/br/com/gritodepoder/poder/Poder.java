@@ -64,6 +64,41 @@ public enum Poder {
     ESCUDO_EM_AREA("escudo_em_area", "Escudo em Área", 30, 25, 0x7CFFC4),
     MAHORAGA("mahoraga", "General Mahoraga", 80, 120, 0xF2EBD6),
 
+    SHORYUKEN("shoryuken", "Shoryuken", 18, 7, 0xFF7A24),
+    LEIGAN("leigan", "Leigan", 20, 7, 0x5CC8FF),
+    CHAMAS_NEGRAS("chamas_negras", "Chamas Negras Mortais", 55, 30, 0x5A1E8C),
+    FORCA_PEGASO("forca_pegaso", "Me Dê Sua Força, Pégaso", 32, 12, 0x9CD4FF),
+    COLERA_DO_DRAGAO("colera_do_dragao", "Cólera do Dragão", 34, 15, 0x3CE07A),
+    EXCALIBUR("excalibur", "Excalibur", 30, 12, 0xFFE07A),
+    EXECUCAO_AURORA("execucao_aurora", "Execução Aurora", 48, 25, 0xA8F4FF),
+    OUTRA_DIMENSAO("outra_dimensao", "Outra Dimensão", 45, 25, 0x7A4CFF),
+    EXPLOSAO_GALACTICA("explosao_galactica", "Explosão Galáctica", 60, 35, 0xFFC46A),
+    CORRENTE_DE_ANDROMEDA("corrente_de_andromeda", "Corrente de Andrômeda", 28, 14, 0xF0B8E0),
+    AVE_FENIX("ave_fenix", "Ave Fênix", 36, 14, 0xFF6A1A),
+    AGULHA_ESCARLATE("agulha_escarlate", "Agulha Escarlate", 32, 14, 0xFF1E3C),
+    RELAMPAGO_DE_PLASMA("relampago_de_plasma", "Relâmpago de Plasma", 36, 16, 0xFFE84A),
+    PUNHOS_ESPECTRAIS("punhos_espectrais", "Punhos Espectrais", 34, 15, 0xA86CFF),
+    ERGA_SE("erga_se", "Erga-se", 50, 70, 0x6A3CFF),
+    ZOLTRAAK("zoltraak", "Zoltraak", 16, 4, 0xC8B4FF),
+    SESSENTA_E_QUATRO_PALMAS("sessenta_e_quatro_palmas", "Sessenta e Quatro Palmas", 34, 16, 0x7CC8FF),
+    LOTUS_PRIMARIA("lotus_primaria", "Lótus Primária", 28, 14, 0xB8F07A),
+    CAIXAO_DE_AREIA("caixao_de_areia", "Caixão de Areia", 34, 16, 0xD8B06A),
+    KIKOHO("kikoho", "Kikoho", 50, 20, 0xFFF0A0),
+
+    MURALHA_DE_CRISTAL("muralha_de_cristal", "Muralha de Cristal", 30, 22, 0xC8F0FF),
+    ARMADURA_ARIES("armadura_aries", "Armadura de Áries", 50, 60, 0xFF6A3C),
+    ARMADURA_TOURO("armadura_touro", "Armadura de Touro", 50, 60, 0x8FD45A),
+    ARMADURA_GEMEOS("armadura_gemeos", "Armadura de Gêmeos", 50, 60, 0xFFE36A),
+    ARMADURA_CANCER("armadura_cancer", "Armadura de Câncer", 50, 60, 0x6AD8F0),
+    ARMADURA_LEAO("armadura_leao", "Armadura de Leão", 50, 60, 0xFFB02E),
+    ARMADURA_VIRGEM("armadura_virgem", "Armadura de Virgem", 50, 60, 0xE8C8FF),
+    ARMADURA_LIBRA("armadura_libra", "Armadura de Libra", 50, 60, 0x8CF0D0),
+    ARMADURA_ESCORPIAO("armadura_escorpiao", "Armadura de Escorpião", 50, 60, 0xE0305A),
+    ARMADURA_SAGITARIO("armadura_sagitario", "Armadura de Sagitário", 50, 60, 0xB07CFF),
+    ARMADURA_CAPRICORNIO("armadura_capricornio", "Armadura de Capricórnio", 50, 60, 0xC09A70),
+    ARMADURA_AQUARIO("armadura_aquario", "Armadura de Aquário", 50, 60, 0x4C9CFF),
+    ARMADURA_PEIXES("armadura_peixes", "Armadura de Peixes", 50, 60, 0xFF8AC8),
+
     TROVAO("trovao", "Trovão", 100, 120, 0xB9A6FF),
     ABISMO("abismo", "Abismo", 100, 180, 0x7A2BFF);
 
@@ -93,6 +128,11 @@ public enum Poder {
         return nome.substring(nome.indexOf(": ") < 0 ? 0 : nome.indexOf(": ") + 2);
     }
 
+    /** As doze armaduras das constelações. */
+    public boolean armadura() {
+        return ordinal() >= ARMADURA_ARIES.ordinal() && ordinal() <= ARMADURA_PEIXES.ordinal();
+    }
+
     public boolean feitico() {
         return this == TROVAO || this == ABISMO;
     }
@@ -101,7 +141,7 @@ public enum Poder {
     public boolean transformacao() {
         return switch (this) {
             case SUPER_SAIYAJIN, KAIOKEN, BANKAI, INSTINTO_SUPERIOR, SUSANOO, QUINTA_MARCHA, OITAVO_PORTAO -> true;
-            default -> false;
+            default -> armadura();
         };
     }
 

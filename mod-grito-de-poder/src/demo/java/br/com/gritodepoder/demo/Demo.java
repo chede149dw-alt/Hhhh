@@ -435,6 +435,54 @@ public class Demo implements ClientModInitializer {
                 for (int i = 0; i < 12; i++) foto(146 + i * 8, CENA + "_luta" + i);
                 fim = 240;
             }
+            case "armadura" -> {
+                cmd(mc, 27, "tick rate 6");
+                cmd(mc, 21, "kill @e[type=zombie]");
+                camera(20, 2.5, -58.5, 13, 0.5, -51, 0.5);
+                golpe(30, Poder.ARMADURA_LEAO);
+                foto(42, "a_ceu1"); foto(52, "a_ceu2"); foto(66, "a_ceu3");
+                foto(76, "a_cai1"); foto(82, "a_cai2"); foto(86, "a_bate");
+                camera(88, 1.2, -57.6, 8.5, 0.5, -56.9, 0.5);
+                foto(92, "a_forma1"); foto(100, "a_forma2"); foto(112, "a_vem1"); foto(122, "a_vem2"); foto(134, "a_vem3"); foto(148, "a_fim"); 
+                camera(165, 1.6, -58, 4, 0.5, -58.8, 0.5); foto(172, "a_leao");
+                camera(174, -2.4, -58, -2.6, 0.5, -58.8, 0.5); foto(180, "a_leao_costas");
+                Poder[] outras = {Poder.ARMADURA_ARIES, Poder.ARMADURA_TOURO, Poder.ARMADURA_GEMEOS, Poder.ARMADURA_CANCER, Poder.ARMADURA_ESCORPIAO, Poder.ARMADURA_SAGITARIO};
+                camera(182, 1.6, -58, 4, 0.5, -58.8, 0.5);
+                for (int i = 0; i < outras.length; i++) {
+                    golpe(185 + i * 150, outras[i]);
+                    foto(185 + i * 150 + 140, "a_" + outras[i].id);
+                }
+                fim = 185 + outras.length * 150;
+            }
+            case "armadura2" -> {
+                cmd(mc, 27, "tick rate 5");
+                cmd(mc, 21, "kill @e[type=zombie]");
+                semCamera(20, CameraType.FIRST_PERSON);
+                golpe(30, Poder.ARMADURA_SAGITARIO);
+                int[] q = {40, 55, 68, 76, 81, 86, 94, 104, 116, 128, 146, 175};
+                for (int i = 0; i < q.length; i++) foto(q[i], "b_" + (i < 10 ? "0" : "") + i);
+                fim = 180;
+            }
+            case "estrelas1" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -9, -55.5, 0, 0.5, -58, 6);
+                cmd(mc, 21, "kill @e[type=zombie]");
+                cmd(mc, 22, "summon husk 0.5 -60 8 {NoAI:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:generic.max_health\",base:900}]}"); cmd(mc, 23, "data merge entity @e[type=husk,limit=1] {Health:900f}");
+                Poder[] l = {Poder.LEIGAN, Poder.CHAMAS_NEGRAS, Poder.FORCA_PEGASO, Poder.COLERA_DO_DRAGAO, Poder.EXCALIBUR, Poder.EXECUCAO_AURORA, Poder.EXPLOSAO_GALACTICA, Poder.CORRENTE_DE_ANDROMEDA, Poder.AVE_FENIX, Poder.AGULHA_ESCARLATE};
+                int[] em = {17, 32, 30, 28, 18, 34, 48, 26, 20, 34};
+                for (int i = 0; i < l.length; i++) { cmd(mc, 25 + i * 70, "tp @e[type=husk] 0.5 -60 8"); golpe(30 + i * 70, l[i]); foto(30 + i * 70 + em[i], "e_" + l[i].id); }
+                fim = 30 + l.length * 70;
+            }
+            case "estrelas2" -> {
+                cmd(mc, 27, "tick rate 5");
+                camera(20, -8, -56, 0, 0.5, -58, 4.5);
+                cmd(mc, 21, "kill @e[type=zombie]");
+                cmd(mc, 22, "summon husk 0.5 -60 6 {NoAI:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:generic.max_health\",base:900}]}"); cmd(mc, 23, "data merge entity @e[type=husk,limit=1] {Health:900f}");
+                Poder[] l = {Poder.SHORYUKEN, Poder.RELAMPAGO_DE_PLASMA, Poder.PUNHOS_ESPECTRAIS, Poder.ZOLTRAAK, Poder.SESSENTA_E_QUATRO_PALMAS, Poder.LOTUS_PRIMARIA, Poder.CAIXAO_DE_AREIA, Poder.OUTRA_DIMENSAO, Poder.MURALHA_DE_CRISTAL, Poder.ERGA_SE, Poder.KIKOHO};
+                int[] em = {12, 34, 30, 9, 40, 20, 40, 34, 30, 60, 22};
+                for (int i = 0; i < l.length; i++) { cmd(mc, 25 + i * 90, "tp @e[type=husk] 0.5 -60 5.5"); cmd(mc, 25 + i * 90, "tp @s 0.5 -60 0.5 0 0"); golpe(30 + i * 90, l[i]); foto(30 + i * 90 + em[i], "e_" + l[i].id); }
+                fim = 30 + l.length * 90;
+            }
             case "novos4" -> {
                 cmd(mc, 27, "tick rate 5");
                 camera(20, -7, -56.5, 0, 0.5, -58.5, 5);

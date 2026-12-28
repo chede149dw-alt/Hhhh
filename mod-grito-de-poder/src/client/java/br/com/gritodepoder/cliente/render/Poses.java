@@ -120,7 +120,7 @@ public final class Poses {
                 else bracos(m, -0.55F, 0, 1.15F, -0.55F, 0, -1.15F);
                 base(m, 0.4F);
             }
-            case FINAL_FLASH, MASENKO, HADOUKEN, CLARAO_SOLAR, GRAN_REY_CERO -> {
+            case FINAL_FLASH, MASENKO, HADOUKEN, CLARAO_SOLAR, GRAN_REY_CERO, EXECUCAO_AURORA, EXPLOSAO_GALACTICA, KIKOHO, CHAMAS_NEGRAS, AVE_FENIX -> {
                 if (preparo) {
                     float junta = Mth.clamp((c - 0.72F) / 0.28F, 0, 1);
                     bracos(m, frente * junta + treme, Mth.lerp(junta, 0, -0.22F + yr), Mth.lerp(junta, 1.5F, 0), frente * junta - treme, Mth.lerp(junta, 0, 0.22F + yr), Mth.lerp(junta, -1.5F, 0));
@@ -144,7 +144,7 @@ public final class Poses {
                 base(m, 0.2F);
             }
             case TELETRANSPORTE -> girar(m.rightArm, -2.25F, -0.55F, 0);
-            case GETSUGA_TENSHOU, KIENZAN, SANTORYU -> {
+            case GETSUGA_TENSHOU, KIENZAN, SANTORYU, EXCALIBUR -> {
                 float s = preparo ? c : 0;
                 if (preparo) bracos(m, -2.9F * s, -0.15F, 0, -2.7F * s, 0.35F, 0);
                 else bracos(m, -0.55F, -0.25F, 0, -0.6F, 0.45F, 0);
@@ -187,13 +187,27 @@ public final class Poses {
                 bracos(m, -1.15F + treme, -0.72F, 0, -1.15F - treme, 0.72F, 0);
                 base(m, 0.12F);
             }
-            case SOCO_SERIO, DETROIT_SMASH, KOKUSEN, PUNHO_DE_FOGO, BIG_BANG_ATTACK, PO_DE_DIAMANTE, SHAMBLES, TECNICA_AZUL -> {
+            case SOCO_SERIO, DETROIT_SMASH, KOKUSEN, PUNHO_DE_FOGO, BIG_BANG_ATTACK, PO_DE_DIAMANTE, SHAMBLES, TECNICA_AZUL, FORCA_PEGASO, PUNHOS_ESPECTRAIS, RELAMPAGO_DE_PLASMA, SESSENTA_E_QUATRO_PALMAS, COLERA_DO_DRAGAO, LOTUS_PRIMARIA, CAIXAO_DE_AREIA, CORRENTE_DE_ANDROMEDA, OUTRA_DIMENSAO -> {
                 // Puxa o braço e solta para a frente.
                 girar(m.rightArm, preparo ? 1.1F * c + treme : frente, preparo ? 0 : yr, preparo ? 0.2F : 0);
                 girar(m.leftArm, preparo ? -1.1F : 0.5F, preparo ? 0.2F : 0, preparo ? 0 : -0.3F);
                 base(m, 0.42F);
             }
-            case ESCUDO_AEREO, ESCUDO_EM_AREA -> {
+            case LEIGAN, AGULHA_ESCARLATE, ZOLTRAAK -> {
+                girar(m.rightArm, frente, yr, 0);
+                girar(m.leftArm, -0.9F, 0.75F, 0);
+                base(m, 0.3F);
+            }
+            case SHORYUKEN -> {
+                girar(m.rightArm, preparo ? 0.9F * c : -3.05F, 0, preparo ? 0.3F : 0);
+                girar(m.leftArm, 0.5F, 0, -0.2F);
+                base(m, 0.3F);
+            }
+            case ERGA_SE -> {
+                float ergue = preparo ? c : 1;
+                bracos(m, -1.5F * ergue, 0, 0.5F, 0.1F, 0, -0.15F);
+            }
+            case ESCUDO_AEREO, ESCUDO_EM_AREA, MURALHA_DE_CRISTAL -> {
                 girar(m.leftArm, frente, 0.25F + yr, 0);
                 girar(m.rightArm, 0.3F, 0, 0.3F);
                 base(m, 0.35F);
@@ -209,6 +223,7 @@ public final class Poses {
                 bracos(m, 0.2F, 0, 0.8F, 0.2F, 0, -0.8F);
             }
             default -> {
+                if (v.poder.armadura()) bracos(m, -2.75F * c, -0.25F, 0.1F, -2.75F * c, 0.25F, -0.1F);
             }
         }
     }

@@ -17,7 +17,8 @@ public record EfeitoS2C(byte tipo, Vec3 pos, Vec3 dir, float tamanho, int cor, i
     public static final byte EXPLOSAO = 0, ONDA = 1, ESPIRAL = 2, TRANSFORMACAO = 3,
             POEIRA = 4, CHAMAS_NEGRAS = 5, GELO = 6, ESPLASH = 7, KIRIN = 8, TELEPORTE = 9, HAKI = 10,
             TEMPO = 11, DOMINIO = 12, CORTE = 13, ONDA_GELO = 14, TONTO = 15,
-            CLARAO = 16, CLONE = 17, TSUKUYOMI = 18, ARCO = 19, SOCO = 20, AZUL = 21, RAIO_NEGRO = 22, LINGUA = 23, BATE_ESCUDO = 24, SOMBRA = 25, FUMACA = 26;
+            CLARAO = 16, CLONE = 17, TSUKUYOMI = 18, ARCO = 19, SOCO = 20, AZUL = 21, RAIO_NEGRO = 22, LINGUA = 23, BATE_ESCUDO = 24, SOMBRA = 25, FUMACA = 26,
+            FEIXE = 27, CORRENTES = 28, DIMENSAO = 29, GALAXIA = 30, SUBIDA = 31, RAJADA = 32, AREIA = 33, TRIGRAMA = 34, DRAGAO_SOBE = 35, QUADRADO = 36;
 
     public static final Type<EfeitoS2C> TYPE = new Type<>(GritoDePoder.id("efeito"));
     public static final StreamCodec<RegistryFriendlyByteBuf, EfeitoS2C> CODEC =

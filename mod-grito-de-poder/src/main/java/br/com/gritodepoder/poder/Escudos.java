@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Defesa: um escudo parado no ar e uma redoma em volta do dono. Seguram golpe, flecha, explosão e gente mal-intencionada. */
 public final class Escudos {
-    private static final float LADO = 2.4F, REDOMA = 5F;
+    private static final float LADO = 2.4F, REDOMA = 5F, CRISTAL = 4F;
 
     private Escudos() {
     }
@@ -42,11 +42,23 @@ public final class Escudos {
         Lutadores.tocar(p, Sons.IMPACTO, 1.6F, 1.2F);
     }
 
+    /** Parede de cristal: maior que o escudo, e o que bate nela volta com mais força. */
+    static void cristal(ServerPlayer p, Lutador l) {
+        Vec3 f = Mira.frentePlana(p);
+        abrir(p, l, GolpeSolto.Tipo.CRISTAL, p.position().add(f.scale(3)).add(0, 2.4, 0), CRISTAL);
+        Lutadores.tocar(p, Sons.GELO, 2F, 1.8F);
+        Lutadores.tocar(p, Sons.CONJURAR, 2F, 1.8F);
+    }
+
+    private static int cor(GolpeSolto g) {
+        return (g.tipo() == GolpeSolto.Tipo.REDOMA ? Poder.ESCUDO_EM_AREA : g.tipo() == GolpeSolto.Tipo.CRISTAL ? Poder.MURALHA_DE_CRISTAL : Poder.ESCUDO_AEREO).cor;
+    }
+
     private static void abrir(ServerPlayer p, Lutador l, GolpeSolto.Tipo tipo, Vec3 onde, float raio) {
         GolpeSolto g = new GolpeSolto(p.level(), p, tipo, onde, Vec3.ZERO, raio, l.forca());
         // O lado para onde o escudo olha vai junto no pacote de criação.
         g.setYRot(p.getYRot());
-        g.setXRot(p.getXRot());
+        g.setXRot(tipo == GolpeSolto.Tipo.CRISTAL ? 0 : p.getXRot());
         p.level().addFreshEntity(g);
     }
 
@@ -89,7 +101,7 @@ public final class Escudos {
     }
 
     private static void rebater(GolpeSolto g, Projectile pr, ServerPlayer dono, ServerLevel mundo, Vec3 c, double r, boolean redoma) {
-        if (pr instanceof GolpeSolto s && (s.tipo() == GolpeSolto.Tipo.ESCUDO || s.tipo() == GolpeSolto.Tipo.REDOMA || s.tipo() == GolpeSolto.Tipo.NUVEM || s.tipo() == GolpeSolto.Tipo.ABISMO)) return;
+        if (pr instanceof GolpeSolto s && (s.tipo() == GolpeSolto.Tipo.ESCUDO || s.tipo() == GolpeSolto.Tipo.REDOMA || s.tipo() == GolpeSolto.Tipo.CRISTAL || s.tipo() == GolpeSolto.Tipo.NUVEM || s.tipo() == GolpeSolto.Tipo.ABISMO)) return;
         if (pr instanceof AbstractArrow && pr.getDeltaMovement().lengthSqr() < 0.01) return;
         Vec3 v = pr.getDeltaMovement(), aqui = pr.position(), n, bate;
         double folga = pr instanceof GolpeSolto s ? s.raio() : 0.3;
@@ -111,11 +123,13 @@ public final class Escudos {
         double entra = v.dot(n);
         if (entra >= 0) return;
         if (pr instanceof GolpeSolto s) {
-            Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, bate, 2F + s.raio(), g.tipo() == GolpeSolto.Tipo.REDOMA ? Poder.ESCUDO_EM_AREA.cor : Poder.ESCUDO_AEREO.cor);
+            Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, bate, 2F + s.raio(), cor(g));
             pr.discard();
         } else {
             pr.setPos(bate.add(n.scale(0.4)));
-            pr.setDeltaMovement(v.subtract(n.scale(2 * entra)).scale(0.6));
+            pr.setDeltaMovement(v.subtract(n.scale(2 * entra)).scale(g.tipo() == GolpeSolto.Tipo.CRISTAL ? 1.4 : 0.6));
+            // Refletido, o tiro passa a ser de quem ergueu a parede.
+            if (g.tipo() == GolpeSolto.Tipo.CRISTAL) pr.setOwner(dono);
             pr.hurtMarked = true;
             pr.hasImpulse = true;
         }
@@ -125,7 +139,7 @@ public final class Escudos {
     private static void avisar(ServerLevel mundo, GolpeSolto g, Vec3 onde, Vec3 n) {
         if (g.tickCount - g.ultimoAviso < 4) return;
         g.ultimoAviso = g.tickCount;
-        Lutadores.efeito(mundo, EfeitoS2C.BATE_ESCUDO, onde, n, 1.6F, g.tipo() == GolpeSolto.Tipo.REDOMA ? Poder.ESCUDO_EM_AREA.cor : Poder.ESCUDO_AEREO.cor);
+        Lutadores.efeito(mundo, EfeitoS2C.BATE_ESCUDO, onde, n, 1.6F, cor(g));
         Lutadores.tocarEm(mundo, onde, Sons.IMPACTO, 1.2F, 1.9F);
     }
 
@@ -135,7 +149,7 @@ public final class Escudos {
         Vec3 meio = alvo.getBoundingBox().getCenter();
         Vec3 de = fonte.getEntity() != null ? fonte.getEntity().getEyePosition() : fonte.getSourcePosition();
         if (de == null || fonte.getEntity() == alvo) return false;
-        for (GolpeSolto g : mundo.getEntitiesOfClass(GolpeSolto.class, alvo.getBoundingBox().inflate(48), g -> g.tipo() == GolpeSolto.Tipo.ESCUDO || g.tipo() == GolpeSolto.Tipo.REDOMA)) {
+        for (GolpeSolto g : mundo.getEntitiesOfClass(GolpeSolto.class, alvo.getBoundingBox().inflate(48), g -> g.tipo() == GolpeSolto.Tipo.ESCUDO || g.tipo() == GolpeSolto.Tipo.REDOMA || g.tipo() == GolpeSolto.Tipo.CRISTAL)) {
             if (g.getOwner() == fonte.getEntity() && fonte.getEntity() != null) continue;
             Vec3 c = g.position();
             double r = g.raio();

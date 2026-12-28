@@ -54,6 +54,10 @@ public abstract class Invocado extends PathfinderMob {
         return dono != null && level().getPlayerByUUID(dono) instanceof ServerPlayer p ? p : null;
     }
 
+    public boolean meuDono(ServerPlayer p) {
+        return ehDono(p);
+    }
+
     protected boolean ehDono(Entity e) {
         return e != null && e.getUUID().equals(dono);
     }
@@ -118,7 +122,7 @@ public abstract class Invocado extends PathfinderMob {
         Entity rumo = getTarget() != null && getTarget().isAlive() ? getTarget() : montado ? null : p;
         if (preso > 12 && rumo != null && !parado()) {
             Vec3 r = rumo.position().subtract(position()), h = new Vec3(r.x, 0, r.z).normalize();
-            saltar(h.x * 0.5, 1.55, h.z * 0.5);
+            saltar(h.x * 0.5, getBbHeight() > 3 ? 1.55 : 0.75, h.z * 0.5);
             return;
         }
         if (alvo == null || !alvo.isAlive()) return;

@@ -31,13 +31,13 @@ final class Novos {
         return Mira.alguem(p, 7) == null ? "gritodepoder.sem_alvo" : null;
     }
 
-    private static List<LivingEntity> gente(ServerPlayer p, Vec3 c, double raio) {
+    static List<LivingEntity> gente(ServerPlayer p, Vec3 c, double raio) {
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, AABB.ofSize(c, raio * 2, raio * 2, raio * 2),
                 e -> e != p && e.isAlive() && !e.isSpectator() && e.getBoundingBox().distanceToSqr(c) < raio * raio);
     }
 
     /** Quem está num cone à frente. {@code abre} é o cosseno da metade do ângulo. */
-    private static List<LivingEntity> cone(ServerPlayer p, double longe, double abre) {
+    static List<LivingEntity> cone(ServerPlayer p, double longe, double abre) {
         Vec3 olho = p.getEyePosition(), dir = p.getLookAngle();
         List<LivingEntity> l = gente(p, olho, longe);
         l.removeIf(e -> {
@@ -47,12 +47,12 @@ final class Novos {
         return l;
     }
 
-    private static void jogar(Entity e, Vec3 v) {
+    static void jogar(Entity e, Vec3 v) {
         e.setDeltaMovement(v);
         e.hurtMarked = true;
     }
 
-    private static GolpeSolto atirar(ServerPlayer p, Lutador l, GolpeSolto.Tipo tipo, double longe, double veloz, float raio, SoundEvent som, float tom) {
+    static GolpeSolto atirar(ServerPlayer p, Lutador l, GolpeSolto.Tipo tipo, double longe, double veloz, float raio, SoundEvent som, float tom) {
         Vec3 dir = p.getLookAngle();
         GolpeSolto g = new GolpeSolto(p.level(), p, tipo, p.getEyePosition().add(dir.scale(longe)).add(0, -0.2, 0), dir.scale(veloz), raio, l.forca());
         p.level().addFreshEntity(g);

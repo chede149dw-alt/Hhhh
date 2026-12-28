@@ -24,18 +24,18 @@ public final class Soltos {
     public static void tick(GolpeSolto g, ServerPlayer dono) {
         ServerLevel mundo = (ServerLevel) g.level();
         switch (g.tipo()) {
-            case GENKI_DAMA, METEORO, FOGO, HADOUKEN, BIG_BANG, BIJUU -> {
+            case GENKI_DAMA, METEORO, FOGO, HADOUKEN, BIG_BANG, BIJUU, LEIGAN -> {
                 Vec3 onde = batida(g, dono, mundo, true);
                 if (onde != null) estourar(g, dono, mundo, onde);
             }
-            case DRAGAO -> dragao(g, dono, mundo);
+            case DRAGAO, DRAGAO_NEGRO -> dragao(g, dono, mundo);
             case TORNADO -> tornado(g, dono, mundo);
-            case GETSUGA, GETSUGA_PRETO -> getsuga(g, dono, mundo);
+            case GETSUGA, GETSUGA_PRETO, EXCALIBUR -> getsuga(g, dono, mundo);
             case VAZIO -> vazio(g, dono, mundo);
             case KIENZAN -> Novos.disco(g, dono, mundo);
             case PETALAS -> Novos.petalas(g, dono, mundo);
-            case PUNHO -> Novos.punho(g, dono, mundo);
-            case ESCUDO, REDOMA -> Escudos.tick(g, dono, mundo);
+            case PUNHO, FENIX -> Novos.punho(g, dono, mundo);
+            case ESCUDO, REDOMA, CRISTAL -> Escudos.tick(g, dono, mundo);
             case NUVEM -> Feiticos.nuvem(g, dono, mundo);
             case ABISMO -> Feiticos.abismo(g, dono, mundo);
         }
@@ -93,6 +93,12 @@ public final class Soltos {
                 Lutadores.explodir(dono, onde, 1.6F, 0.9F);
                 Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, onde, 3F, Poder.HADOUKEN.cor);
             }
+            case LEIGAN -> {
+                ferirEmVolta(g, dono, mundo, onde, 4, 24);
+                Lutadores.cratera(dono, onde, 1.8);
+                Lutadores.explodir(dono, onde, 2.2F, 1.1F);
+                Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, onde, 4.5F, Poder.LEIGAN.cor);
+            }
             case BIJUU -> {
                 ferirEmVolta(g, dono, mundo, onde, 11, 45);
                 Lutadores.cratera(dono, onde, 6.5);
@@ -116,6 +122,7 @@ public final class Soltos {
     }
 
     private static void dragao(GolpeSolto g, ServerPlayer dono, ServerLevel mundo) {
+        boolean negro = g.tipo() == GolpeSolto.Tipo.DRAGAO_NEGRO;
         Vec3 aqui = g.position();
         Vec3 alvo = g.alvo != null && g.alvo.isAlive() ? g.alvo.getBoundingBox().getCenter() : g.destino == null ? aqui.add(g.getDeltaMovement()) : g.destino;
         Vec3 falta = alvo.subtract(aqui);
@@ -127,7 +134,8 @@ public final class Soltos {
         for (LivingEntity e : perto(mundo, aqui, g.raio() + 0.6)) {
             if (e == dono || !g.jaAcertados.add(e.getId())) continue;
             Lutadores.ferir(dono, e, 17F * g.forca);
-            e.clearFire();
+            if (negro) e.igniteForSeconds(10);
+            else e.clearFire();
             e.setDeltaMovement(v.x * 1.3, 0.55, v.z * 1.3);
             e.hurtMarked = true;
         }
@@ -137,6 +145,14 @@ public final class Soltos {
             if (e == dono) continue;
             if (g.jaAcertados.add(e.getId())) Lutadores.ferir(dono, e, 9F * g.forca);
             Lutadores.lento(e, 1, 60);
+        }
+        if (negro) {
+            Lutadores.cratera(dono, aqui, 3);
+            Lutadores.explodir(dono, aqui, 4F, 1.2F);
+            Mundo.incendiar(dono, aqui, 6, 20);
+            Lutadores.efeito(mundo, EfeitoS2C.EXPLOSAO, aqui, 9F, Poder.CHAMAS_NEGRAS.cor);
+            g.discard();
+            return;
         }
         for (BlockPos b : BlockPos.betweenClosed(BlockPos.containing(aqui).offset(-5, -3, -5), BlockPos.containing(aqui).offset(5, 3, 5)))
             if (mundo.getBlockState(b).getBlock() instanceof BaseFireBlock && mundo.mayInteract(dono, b)) mundo.setBlock(b.immutable(), Blocks.AIR.defaultBlockState(), 3);
@@ -177,10 +193,10 @@ public final class Soltos {
             if (e == dono || !e.isAlive() || g.jaAcertados.contains(e.getId())) continue;
             if (Lutadores.distanciaAoSegmento(e.getBoundingBox().getCenter(), aqui, aqui.add(v)) > r + e.getBbWidth() * 0.5) continue;
             g.jaAcertados.add(e.getId());
-            Lutadores.ferir(dono, e, (g.tipo() == GolpeSolto.Tipo.GETSUGA_PRETO ? 17F : 13F) * g.forca);
+            Lutadores.ferir(dono, e, (g.tipo() == GolpeSolto.Tipo.GETSUGA_PRETO ? 17F : g.tipo() == GolpeSolto.Tipo.EXCALIBUR ? 24F : 13F) * g.forca);
             e.setDeltaMovement(dir.x * 0.9, 0.3, dir.z * 0.9);
             e.hurtMarked = true;
-            Lutadores.efeito(mundo, EfeitoS2C.CORTE, e.getBoundingBox().getCenter(), 3F, Poder.GETSUGA_TENSHOU.cor);
+            Lutadores.efeito(mundo, EfeitoS2C.CORTE, e.getBoundingBox().getCenter(), 3F, g.tipo() == GolpeSolto.Tipo.EXCALIBUR ? Poder.EXCALIBUR.cor : Poder.GETSUGA_TENSHOU.cor);
         }
         // O corte é em pé: fino na largura e comprido na altura.
         for (double passo = 0; passo < v.length(); passo += 0.85) {

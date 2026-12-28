@@ -64,6 +64,12 @@ public final class ControleVoz {
         boolean valendo = jogando && !testando(mc) && ClientPlayNetworking.canSend(VozC2S.TYPE);
         Decisor.Evento e;
         while ((e = motor.eventos.poll()) != null) {
+            if (e.tipo() == Decisor.Tipo.CHAMADO) {
+                ouvido = Component.translatable("gritodepoder.chamado").getString();
+                ultimo = e.poder();
+                ouvidoHa = 0;
+                continue;
+            }
             if (e.poder().feitico() && e.tipo() != Decisor.Tipo.DISPARO) {
                 ouvido = Component.translatable("gritodepoder.verso." + e.poder().id + "." + e.verso()).getString() + "...";
                 ultimo = e.poder();

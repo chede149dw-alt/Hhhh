@@ -22,7 +22,7 @@ import java.util.Map;
 public final class Ensinado {
     public static final int REPETICOES = 3;
     /** Os golpes que dá para ensinar. O Kamehameha sai em sílabas e os feitiços em versos, então ficam só com a rede. */
-    public static final List<Poder> ENSINAVEIS = Arrays.stream(Poder.TODOS).filter(p -> p != Poder.KAMEHAMEHA && !p.feitico()).toList();
+    public static final List<Poder> ENSINAVEIS = Arrays.stream(Poder.TODOS).filter(p -> !p.armadura() && p != Poder.KAMEHAMEHA && !p.feitico()).toList();
     private static final int MELS = 40, CEP = 13, DIM = 2 * (CEP + 1);
     /** Quanto cada medida costuma variar; saiu das falas de treino. */
     private static final float[] ESCALA = {6.895F, 3.421F, 3.224F, 2.238F, 1.834F, 1.748F, 1.454F, 1.421F, 1.283F, 1.250F, 1.354F, 1.143F, 1.180F, 0.908F,

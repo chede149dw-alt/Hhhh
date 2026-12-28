@@ -42,14 +42,14 @@ public final class Efeitos {
                 case EfeitoS2C.EXPLOSAO -> 34;
                 case EfeitoS2C.ONDA -> 18;
                 case EfeitoS2C.TRANSFORMACAO -> 26;
-                default -> CenasNovas.duracao(e.tipo());
+                default -> e.tipo() >= EfeitoS2C.FEIXE ? CenasEstrelas.duracao(e.tipo()) : CenasNovas.duracao(e.tipo());
             };
             this.semente = Double.doubleToLongBits(e.pos().x + e.pos().z * 7) ^ e.entidade();
         }
 
         /** Preso em alguém? Vai junto com a pessoa; TEMPO e DOMINIO guardam só quem os criou. */
         Vec3 onde(float pt) {
-            boolean junto = e.tipo() == EfeitoS2C.CHAMAS_NEGRAS || e.tipo() == EfeitoS2C.GELO || e.tipo() == EfeitoS2C.TONTO || e.tipo() == EfeitoS2C.TSUKUYOMI;
+            boolean junto = e.tipo() == EfeitoS2C.CHAMAS_NEGRAS || e.tipo() == EfeitoS2C.GELO || e.tipo() == EfeitoS2C.TONTO || e.tipo() == EfeitoS2C.TSUKUYOMI || e.tipo() == EfeitoS2C.AREIA;
             Entity quem = junto && e.entidade() >= 0 && Minecraft.getInstance().level != null ? Minecraft.getInstance().level.getEntity(e.entidade()) : null;
             return quem == null ? e.pos() : e.tipo() == EfeitoS2C.GELO ? quem.position() : quem.getPosition(pt);
         }
@@ -71,7 +71,8 @@ public final class Efeitos {
             case EfeitoS2C.TRANSFORMACAO, EfeitoS2C.HAKI, EfeitoS2C.DOMINIO -> 2.0;
             case EfeitoS2C.POEIRA, EfeitoS2C.ONDA_GELO, EfeitoS2C.TEMPO, EfeitoS2C.ESPLASH -> 1.3;
             case EfeitoS2C.CORTE, EfeitoS2C.GELO, EfeitoS2C.TONTO, EfeitoS2C.CHAMAS_NEGRAS, EfeitoS2C.TELEPORTE, EfeitoS2C.KIRIN,
-                 EfeitoS2C.CLARAO, EfeitoS2C.CLONE, EfeitoS2C.TSUKUYOMI, EfeitoS2C.ARCO, EfeitoS2C.LINGUA, EfeitoS2C.BATE_ESCUDO -> 0;
+                 EfeitoS2C.CLARAO, EfeitoS2C.CLONE, EfeitoS2C.TSUKUYOMI, EfeitoS2C.ARCO, EfeitoS2C.LINGUA, EfeitoS2C.BATE_ESCUDO,
+                 EfeitoS2C.FEIXE, EfeitoS2C.CORRENTES, EfeitoS2C.DIMENSAO, EfeitoS2C.RAJADA, EfeitoS2C.AREIA, EfeitoS2C.TRIGRAMA -> 0;
             case EfeitoS2C.SOMBRA, EfeitoS2C.FUMACA -> 1.6;
             case EfeitoS2C.SOCO, EfeitoS2C.RAIO_NEGRO -> 2.4;
             default -> 1.0;
@@ -247,6 +248,8 @@ public final class Efeitos {
                 case EfeitoS2C.CLARAO, EfeitoS2C.CLONE, EfeitoS2C.TSUKUYOMI, EfeitoS2C.ARCO, EfeitoS2C.SOCO, EfeitoS2C.AZUL, EfeitoS2C.RAIO_NEGRO, EfeitoS2C.LINGUA,
                      EfeitoS2C.BATE_ESCUDO, EfeitoS2C.SOMBRA, EfeitoS2C.FUMACA ->
                         CenasNovas.desenhar(b, a.e, c, a.idade + parcial, a.duracao, a.semente);
+                case EfeitoS2C.FEIXE, EfeitoS2C.CORRENTES, EfeitoS2C.DIMENSAO, EfeitoS2C.GALAXIA, EfeitoS2C.SUBIDA, EfeitoS2C.RAJADA, EfeitoS2C.AREIA, EfeitoS2C.TRIGRAMA,
+                     EfeitoS2C.DRAGAO_SOBE, EfeitoS2C.QUADRADO -> CenasEstrelas.desenhar(b, a.e, c, a.idade + parcial, a.duracao, a.semente);
                 default -> CenasLongas.desenhar(b, a.e, c, a.idade + parcial, a.duracao, a.semente);
             }
         }
