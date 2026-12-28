@@ -1,0 +1,87 @@
+# Página do mod no CurseForge
+
+Copie cada parte para o campo de mesmo nome.
+
+## Name
+Grito de Poder
+
+## Summary
+Grite o nome do poder no microfone e ele sai no jogo: Kamehameha, Rasengan, Muralha de Terra e mais 25. Shout anime powers (in Portuguese) into your mic!
+
+## Categorias
+Magic (principal) e Adventure and RPG
+
+## License
+All Rights Reserved
+
+## Description
+
+# 🎤 Grito de Poder
+
+**Grite o nome do poder e ele sai de verdade no Minecraft.** Sem botão, sem comando e sem selecionar nada: é só falar no microfone.
+
+São **28 poderes** inspirados em animes e nos elementos. Quanto mais alto o grito, mais forte a maioria deles sai.
+
+## ⚡ Poderes
+
+- **Com duas partes:** "Ka-me-ha-me... HAAA!", "Genki Dama... VAI!" e "Expansão de Domínio... SANTUÁRIO!"
+- **Terra:** Muralha de Terra, Estacas de Pedra, Terremoto, Prisão de Terra, Meteoro
+- **Elementos:** Bola de Fogo, Amaterasu, Dragão de Água, Era do Gelo, Tornado, Kirin
+- **Ataques:** Rasengan, Chidori, Shinra Tensei, Final Flash, Makankosappo, Getsuga Tenshou, Gomu Gomu no Pistol, Vazio Roxo
+- **Transformações:** Super Saiyajin, Kaioken, Bankai
+- **Especiais:** Teletransporte, Haki do Rei, Za Warudo (para o tempo!)
+
+## 🔋 Ki e espera
+
+Cada poder gasta **ki** e precisa descansar antes de sair de novo. A contagem aparece na tela.
+
+## 🗣️ Chat de voz por proximidade
+
+Jogando com amigos, vocês se escutam pelo próprio mod. De perto a voz chega limpa; de longe fica baixa e abafada, até sumir a 48 blocos.
+
+## 📦 Como instalar
+
+1. Minecraft **Java 1.21.1** com **Fabric**. Não funciona no Forge, no NeoForge nem no Bedrock.
+2. Instale também o **Fabric API**.
+3. No jogo, aperte **J** para escolher e testar o microfone. Com cheats ligados, clicar no nome do poder solta ele sem microfone.
+
+Para jogar com amigos, o servidor e todos os jogadores precisam do mod. Use fone de ouvido, para o som do jogo não entrar no microfone.
+
+**Teclas:** J (microfone e lista de poderes), H (liga e desliga o microfone), R (segurar para falar, se você escolher esse modo).
+
+**Para proteger construções:** `/gamerule poderesQuebramBlocos false`. **Para desligar o chat de voz no servidor:** `/gamerule chatDeVoz false`.
+
+## 🔒 Seu microfone
+
+O reconhecimento de voz roda no seu computador, sem internet, e nada é gravado. Com o chat de voz ligado, a sua voz vai pela conexão do Minecraft só para quem está perto. Dá para desligar no J.
+
+## ⚠️ Bom saber
+
+- Os poderes são reconhecidos **em português do Brasil**.
+- É uma versão inicial. Se algum poder não te entender ou sair sem querer, conta nos comentários qual foi.
+
+---
+
+## 🇺🇸 English
+
+**Shout the name of a power into your microphone and it happens in the game.** 28 powers inspired by anime and the elements: energy beams, earth walls, a water dragon, transformations, stopping time and more. Louder shouts make most of them stronger.
+
+- Voice recognition is **offline** and runs on your own computer. Nothing is recorded.
+- Power names are recognized in **Brazilian Portuguese** pronunciation.
+- Each power costs **ki** and has its own cooldown.
+- Built-in **proximity voice chat** (48 blocks), sent through the normal Minecraft connection. You can turn it off with the J key.
+- Needs **Minecraft Java 1.21.1**, **Fabric** and **Fabric API**, on the server and on every client.
+- Press **J** to pick and test your microphone. With cheats on, click a power's name to use it without a mic.
+
+---
+
+*Mod de fã, gratuito e sem ligação com os donos dos animes citados nem com a Mojang ou a Microsoft. O código e os efeitos foram feitos com ajuda de inteligência artificial (Claude), a partir das ideias e dos pedidos do autor. / Free fan-made mod, not affiliated with the owners of the anime mentioned, Mojang or Microsoft. Code and effects were made with AI (Claude) from the author's ideas and requests.*
+
+## Arquivo
+
+- **File:** `grito-de-poder-0.1.1+1.21.1.jar`
+- **Display name:** Grito de Poder 0.1.1 (Fabric 1.21.1)
+- **Release type:** Beta
+- **Game version:** 1.21.1, Fabric, Java 21, Client e Server
+- **Related project:** Fabric API (Required dependency)
+- **Changelog:** Primeira versão pública: 28 poderes por voz, ki, tempo de espera e chat de voz por proximidade.
