@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Junta quadros + título fixo + som. Uso: finalizar.py <pasta da cena> <saida.mp4> "linha 1" "linha 2" """
-import subprocess, sys
+import os, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 pasta, saida, *linhas = sys.argv[1:]; pasta = Path(pasta)
@@ -38,7 +38,7 @@ if (pasta / 'legenda.ass').exists(): filtro += f"[{base}]ass={pasta / 'legenda.a
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pasta / 'som.wav', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,pan=stereo|c0=c0|c1=c0', pasta / 'som_pronto.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30', '-i', assar(pasta, cam) / '%05d.png', '-i', pasta / 'titulo.png', '-i', pasta / 'som_pronto.wav', *extra,
     '-filter_complex', filtro + f'[{base}][1]overlay=format=auto,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
-    '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+    '-map', '[v]', '-map', '2:a', *(['-force_key_frames', os.environ['CORTES']] if os.environ.get('CORTES') else []), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-t', str(len(list((pasta / 'quadros').glob('*.png'))) / 30), '-movflags', '+faststart', saida], check=True)
 
 # confere: imagem e som inteiros e no lugar
