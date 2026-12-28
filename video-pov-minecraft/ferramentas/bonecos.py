@@ -549,7 +549,7 @@ def lista(p, n=22):
     from PIL import ImageFont
     from pathlib import Path
     t = Tela(55); t.peca('fol', 'corpo', '#f6ecd2', (-5, -7, -.3), (10, 14, .6), (0, 24, 0)); t.peca('rolo', 'fol', '#d8c49a', (-5.6, -8, -1), (11, 2, 2))
-    for i in range(n): t.peca(f't{i}', 'corpo', '#f6ecd2', (-5, -7, -.2), (10, 14, .4), (0, 23.6, -i * 16.), giro=(90, 0, 0))
+    for i in range(n): t.peca(f't{i}', 'corpo', '#f6ecd2', (-5, -7, -.2), (10, 14, .4), (0, 23.6, -i * 16.), giro=(-90, 0, 0))
     v = t.salvar(p, 'lista'); f = lambda k: ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), k); r = random.Random(6)
     for nome, alt, topo in (('fol', 700, 1), ('tira', 800, 0)):
         im = Image.new('RGBA', (500, alt)); d = ImageDraw.Draw(im); y = 60
