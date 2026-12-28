@@ -12,6 +12,8 @@
 
 ---
 
+**Duração:** do 7 em diante, cada vídeo tem entre 1:10 e 1:40 (pedido do dono do canal). Depois do 10, a turma parte para aventuras e vídeos descontraídos.
+
 ## 1. Ela me cobra TODO dia (só a Mel, uns 60 s)
 **Abertura:** 6 da manhã. Você abre os olhos e a Mel está em pé do lado da sua cama.
 

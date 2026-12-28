@@ -566,3 +566,29 @@ def lista(p, n=22):
 def trena(p):
     t = Tela(56); t.peca('caixa', 'corpo', '#e8442e', (-2.5, -5, -2), (5, 5, 4), (0, 24, 0)); t.peca('tampa', 'caixa', '#2c2f36', (-1.5, -4, -2.4), (3, 3, 1), infla=-.1); t.peca('fita', 'corpo', '#ffd21f', (-1, -.5, 0), (2, 1, 14), (0, 24, 0), infla=-.3)
     return t.salvar(p, 'trena')
+
+def vulto(p):
+    """sombra comprida de olhos brancos; "olD"/"olE" abrem os olhos"""
+    t = Tela(57)
+    for parte in t.CAIXAS: t.tudo(parte, '#0b0b10', .25)
+    for n, x in (('olD', -3), ('olE', 1)): t.peca(n, 'cabeca', '#ffffff', (0, -1, -.3), (2, 2, 1), (x, -4, -4), infla=-.02, brilha=True)
+    t.peca('riso', 'cabeca', '#ffffff', (-2.5, -.5, -.3), (5, 1, 1), (0, -1.4, -4), infla=-.2, brilha=True); v = t.salvar(p, 'vulto', 1.22); v['fino'] = True; return v
+def bau(p):
+    t = Tela(58); t.im.paste(do_jogo('chest/normal'), (0, 192)); Y = 192
+    caixa(t, 'fundo', 'corpo', (0, Y + 19), (-7, -10, -7), (14, 10, 14), (0, 24, 0), (0, 0, 0)); caixa(t, 'tampa', 'corpo', (0, Y), (-7, -5, -14), (14, 5, 14), (0, 14, 7)); caixa(t, 'trava', 'tampa', (0, Y), (-1, -2, -15), (2, 4, 1)); return t.salvar(p, 'bau')
+def retrato_medo(p):
+    """foto velha de família: "fa" três pessoas, "fb" aparece mais uma atrás, "fc" ela está bem na frente"""
+    t = Tela(59); t.peca('tab', 'corpo', '#3a2616', (-9, -7.5, -.4), (18, 14, .8), (0, 24, 0)); t.peca('tac', 'tab', '#3a2616', (-9, 4.6, -.4), (18, 5, .8)); v = t.salvar(p, 'retrato_medo'); r = random.Random(9)
+    pes = []
+    for n in ('wide/steve', 'slim/alex', 'wide/zuri'): do_jogo('player/' + n).save(p / 'tmp_skin.png'); pes.append(de_frente(p / 'tmp_skin.png', 'slim' in n))
+    vu = Image.new('RGBA', (16, 32)); d = ImageDraw.Draw(vu); [d.rectangle(q, fill=(6, 6, 8, 255)) for q in ((4, 0, 11, 7), (4, 8, 11, 19), (1, 8, 3, 21), (12, 8, 14, 21), (4, 20, 7, 31), (8, 20, 11, 31))]; [d.rectangle(q, fill=(255, 255, 255, 255)) for q in ((5, 3, 6, 4), (9, 3, 10, 4))]
+    for nome in 'abc':
+        im = Image.new('RGBA', (72, 76), '#6a5a48'); d = ImageDraw.Draw(im); d.rectangle((0, 58, 72, 76), fill='#4a3c30'); d.rectangle((6, 6, 24, 34), fill='#8d7c66'); d.rectangle((14, 6, 15, 34), fill='#5c4c3c'); d.rectangle((6, 19, 24, 20), fill='#5c4c3c')
+        if nome == 'b': im.alpha_composite(vu.resize((24, 48), 0), (45, 6))
+        for q, x in zip(pes, (4, 25, 46)): im.alpha_composite(q.resize((20, 40), 0), (x, 27))
+        if nome == 'c': im.alpha_composite(vu.resize((52, 104), 0), (10, 6))
+        g = im.convert('L'); px = im.load()
+        for y in range(76):
+            for x in range(72): l = g.getpixel((x, y)) * r.uniform(.92, 1.06) * (1 - .4 * ((x - 36) ** 2 / 1296 + (y - 38) ** 2 / 1444) * .8); px[x, y] = (min(255, int(l * 1.05)), min(255, int(l * .9)), min(255, int(l * .66)), 255)
+        q = Image.new('RGBA', (80, 84), '#7a5a22'); q.paste(im, (4, 4)); q.resize((800, 840), 0).save(p / f'medo_{nome}.png'); colar(v, 'f' + nome, f'medo_{nome}.png', -9, -7.5, 18, 17.5, -.6 - .02 * 'abc'.index(nome), 'tab')
+    return v

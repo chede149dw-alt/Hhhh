@@ -64,7 +64,7 @@ class Ator:
 
 class Episodio:
     def __init__(s, nome, saida, dur, semente=4):
-        s.nome, s.saida, s.dur = nome, Path(saida), dur; s.saida.mkdir(parents=True, exist_ok=True); s.N = int(dur * QPS); s.som = Som(dur, semente); s.V = RAIZ / f'cenas/{nome}/vozes'; s.falas, s.atores, s.objetos, s.planos, s.evs, s.maos, s.simb, s.treme = [], {}, {}, [], [], [], [], []; s.r = random.Random(semente); s.hora = [(0, 3500)]; s.cenario = []; s.camadas = {}
+        s.nome, s.saida, s.dur = nome, Path(saida), dur; s.saida.mkdir(parents=True, exist_ok=True); s.N = int(dur * QPS); s.som = Som(dur, semente); s.V = RAIZ / f'cenas/{nome}/vozes'; s.falas, s.atores, s.objetos, s.planos, s.evs, s.maos, s.simb, s.treme = [], {}, {}, [], [], [], [], []; s.r = random.Random(semente); s.hora = [(0, 3500)]; s.cenario = []; s.camadas = {}; s.ml = {}
     # ---- falas
     def fala(s, quem, t, arq, de, ate, vol=.125, eco=.12): s.falas.append((quem, t, arq, de, ate)); s.som.fala(quem, t, s.V / f'{arq}.mp3', de, ate, vol, eco)
     def legendas(s, trocas={}):

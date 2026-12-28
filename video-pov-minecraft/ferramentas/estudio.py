@@ -10,7 +10,7 @@ def ler(arq, de=0, ate=None):
     return np.frombuffer(subprocess.run(c, check=True, capture_output=True).stdout, np.float32).copy()
 def jogo(n): h = nomes[f'minecraft/sounds/{n}.ogg']['hash']; return ler(indice.parent.parent / 'objects' / h[:2] / h)
 def pontas(x, s=.012): n = int(s * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
-def nivelar(x, a=.12): return x * a / np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))
+def nivelar(x, a=.12): f = x[np.abs(x) > .01]; f = f if len(f) > 200 else x; return x * min(40, a / (np.sqrt(np.mean(f ** 2)) + 1e-9))      # som muito baixinho não vira erro
 def passa(x, tipo, f, o=2): return sosfilt(butter(o, f, tipo, fs=SR, output='sos'), x)
 def macio(e, n): j = np.hanning(n); return np.convolve(e, j / j.sum(), 'same')
 nota = lambda q: 110 * 2 ** (q / 12)
@@ -39,7 +39,7 @@ class Som:
     def fecha(s, saida, eco=.36, sala=.24, dur_sala=1.1, abaixa=.5):
         imp = s.g.normal(0, 1, int(dur_sala * SR)) * np.exp(-np.arange(int(dur_sala * SR)) / (sala * SR)); imp /= np.sqrt((imp ** 2).sum())
         mix = s.seco + passa(fftconvolve(s.sala, imp)[:len(s.seco)], 'low', 4200) * eco; voz = sum(s.trilhas.values()); dentro = np.sqrt(np.convolve(voz ** 2, np.ones(4800) / 4800, 'same'))
-        mix = ((mix - voz) * (1 - abaixa * np.clip(dentro / .06, 0, 1)) + voz * 1.2)[:int(s.dur * SR)]; mix = np.tanh(pontas(mix, .03) * 1.45) * .85
+        mix = ((mix - voz) * (1 - abaixa * np.clip(dentro / .06, 0, 1)) + voz * 1.2)[:int(s.dur * SR)]; mix = np.tanh(pontas(mix, .03) * 1.45) * .85; assert np.isfinite(mix).all(), 'som com defeito'
         with wave.open(str(saida), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 
 def suave(t, a, b): u = min(1, max(0, (t - a) / (b - a))); return u * u * u * (u * (6 * u - 15) + 10)

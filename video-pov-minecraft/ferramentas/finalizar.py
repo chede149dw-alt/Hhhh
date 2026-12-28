@@ -17,7 +17,8 @@ import json
 cam = json.loads((pasta / 'camadas.json').read_text()) if (pasta / 'camadas.json').exists() else {}
 from efeitos_quadro import assar
 extra, filtro, base = [], '', '0'
-if 'preto' in cam: filtro += f"[{base}]drawbox=c=black:t=fill:enable='between(t,{cam['preto'][0]},{cam['preto'][1]})'[p];"; base = 'p'
+for n in ('preto', 'preto2'):
+    if n in cam: filtro += f"[{base}]drawbox=c=black:t=fill:enable='between(t,{cam[n][0]},{cam[n][1]})'[{n}];"; base = n
 # "cor": filtro do ffmpeg para clarear ou corrigir a cor da cena
 if 'cor' in cam: filtro += f"[{base}]{cam['cor']}[k];"; base = 'k'
 # "brilho": força = halo em volta do que é muito claro
