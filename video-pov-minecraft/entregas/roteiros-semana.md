@@ -264,3 +264,5 @@
 - **Juca:** Regra quarenta e oito: o Cléber é o PADRINHO.
 
 **Pergunta final (Mel):** Quer a segunda temporada? Segue e comenta!
+
+**Final do 10 (pedido do dono do canal):** na manhã seguinte você pergunta "Então... esse é o FINAL?" e a Mel responde "Que final, seu BOBO! Isso aqui... é só o COMEÇO!", e só depois vem a pergunta para o público.

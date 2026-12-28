@@ -32,5 +32,5 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 
 - `ferramentas/episodios/<nome>.py <pasta>` monta a cena; o motor é `ferramentas/episodio.py`, o cenário `ferramentas/cenario.py` e as lutas `ferramentas/luta.py`.
 - Depois: `SHADER=1 ferramentas/filmar.sh <pasta>` grava e `ferramentas/finalizar.py <pasta> <saida.mp4> ""` monta. A montagem já compara o som do vídeo com o original (`conferir_som.py`) e avisa se faltar algum pedaço.
-- Prontos: cobra, bolo, biscoito, ciume, caderno, regras. Faltam os roteiros 7 a 10. Roteiros em `entregas/roteiros-semana.md`.
+- Prontos: cobra, bolo, biscoito, ciume, caderno, regras, casa. Faltam os roteiros 7 a 10. Roteiros em `entregas/roteiros-semana.md`.
 - O personagem de quem filma se chama **Shed**.
