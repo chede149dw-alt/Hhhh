@@ -6,4 +6,4 @@ A gente carregou o baú junto pelo corredor inteiro. Só que o Juca já estava l
 
 🔥 Você voltava pra buscar o lanche do Juca?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

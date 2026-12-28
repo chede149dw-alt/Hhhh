@@ -6,4 +6,4 @@ Saí por dez minutos. Quando voltei, tinha uma flor GIGANTE na minha sala com um
 
 🔥 Era ciúme ou era o vento?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

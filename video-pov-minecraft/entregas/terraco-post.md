@@ -6,4 +6,4 @@ Só que toda vez que ela chegava na parte importante, passava um TREM. E nem tem
 
 🔥 O que você acha que ela ia falar?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

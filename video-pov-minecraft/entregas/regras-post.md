@@ -6,4 +6,4 @@ Eu tentei dar oi, e ele saiu de dentro de uma VACA. Só que ele esqueceu de uma 
 
 🔥 Qual foi a regra que o Juca esqueceu?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

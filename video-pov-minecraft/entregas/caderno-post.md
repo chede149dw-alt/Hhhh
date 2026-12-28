@@ -6,4 +6,4 @@ O pior foi quando ele me reconheceu do CADERNO dela... e o caderno caiu bem na m
 
 🔥 Eu finjo que não ouvi ou pergunto do caderno?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

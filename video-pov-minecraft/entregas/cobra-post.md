@@ -6,4 +6,4 @@ Aí eu olhei dentro da bolsa dela e tinha uns QUINHENTOS 😳
 
 🔥 Você pagava logo ou deixava ela voltar amanhã?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

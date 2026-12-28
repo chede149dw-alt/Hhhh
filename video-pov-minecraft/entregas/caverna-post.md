@@ -6,4 +6,4 @@ Até os monstros ficaram com pena. O Creeper parou a luta e foi arrumar o invent
 
 🔥 E o seu inventário, é arrumado ou igual ao do Juca?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

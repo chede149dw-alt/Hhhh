@@ -6,4 +6,4 @@ A gente lutou, explodiu tudo… e só no final eu descobri o que ele queria tant
 
 🔥 E você, salvava o mundo ou consertava?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

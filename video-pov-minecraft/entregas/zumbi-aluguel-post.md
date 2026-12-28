@@ -6,4 +6,4 @@ Dinheiro eu não tinha. Mas eu tinha OUTRA coisa pra mostrar… 😳
 
 🔥 Você pagava o aluguel ou soltava um Kamehameha?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #Kamehameha #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

@@ -6,4 +6,4 @@ Aí eu contei que tinha os dez diamantes desde o PRIMEIRO dia. E a gente não es
 
 🔥 Quer mais aventura com a gente?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

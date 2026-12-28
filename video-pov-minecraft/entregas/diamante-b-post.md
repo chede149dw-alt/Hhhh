@@ -6,4 +6,4 @@ Eu até falei que amizade vale mais que diamante. Aí a mochila do Juca abriu �
 
 🔥 Você contava pro amigo ou ficava quietinho?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

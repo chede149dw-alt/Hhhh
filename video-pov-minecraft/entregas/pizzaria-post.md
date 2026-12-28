@@ -6,4 +6,4 @@ Aí eu entrei na sala dos fundos e tinha um boneco caído no chão… com a MINH
 
 🔥 Você entrava na pizzaria ou corria quando visse o braço roxo?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #Terror #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

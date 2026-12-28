@@ -6,4 +6,4 @@ Aí eu dei a primeira mordida e descobri que o recheio era de PEDRA 😳
 
 🔥 Você falava a verdade ou comia tudo?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

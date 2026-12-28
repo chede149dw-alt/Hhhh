@@ -6,4 +6,4 @@ Ele achou a pegada do culpado, seguiu todas as pistas... e estava com o balde na
 
 🔥 Quem pegou o biscoito?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

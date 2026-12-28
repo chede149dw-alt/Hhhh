@@ -6,4 +6,4 @@ Mas aí ele passa o dia inteiro fazendo uma casa na árvore de surpresa pra voc�
 
 🔥 Você tem um amigo assim? Marca ele aqui!
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

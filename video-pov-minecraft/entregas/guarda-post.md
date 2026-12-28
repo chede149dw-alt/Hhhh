@@ -6,4 +6,4 @@ Adivinha quem apareceu na minha porta perguntando quanto custava pra morar lá �
 
 🔥 Você pagava os dez diamantes ou fazia a sua própria vila?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

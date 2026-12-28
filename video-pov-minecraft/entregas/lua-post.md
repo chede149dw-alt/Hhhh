@@ -6,4 +6,4 @@ Eu falei que era uma cenoura. Mas o Seu Zé viu TUDO… e ela resolveu acordar o
 
 🔥 Você contava a verdade ou botava a culpa no Seu Zé?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #AnoNovo #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

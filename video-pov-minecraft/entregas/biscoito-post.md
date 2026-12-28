@@ -6,4 +6,4 @@ Só que enquanto a gente lutava, alguém MUITO mais forte chegou na mesa 😳
 
 🔥 Quem ganha essa luta: eu, o Juca ou a galinha?
 
-#Minecraft #MinecraftBrasil #AnimeMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer

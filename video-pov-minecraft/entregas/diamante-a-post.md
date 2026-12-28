@@ -6,4 +6,4 @@ A gente brigou, brigou, brigou… e ninguém viu quem estava passando bem devaga
 
 🔥 Você dividia o diamante com o amigo ou ficava quietinho?
 
-#Minecraft #MinecraftBrasil #PovMinecraft #HumorGamer #ReelsBrasil
+#minecraft #animação #animation #MinecraftBrasil #HumorGamer
