@@ -45,21 +45,21 @@ mel.cor = [(0, 0), (14.6, .1), (15.1, .7), (17, .5), (D_, .2), (28.7, .35), (31,
 mel.feliz = [(8.5, 10.0), (29.75, 30.4), (38.0, 40.1), (41.6, 42.9), (47.2, 48.3)]; mel.pulos = [(40.75, 41.1, .12, 1), (15.0, 15.25, .06, 1)]; mel.folego = [(0, 1), (10, 1), (10.4, 2.4), (12, 1), (15.5, 2.6), (D_, 1), (37, 1.8)]
 for q in (('veia', .7, A - .05), ('veia', 5.9, 7.6), ('veia', 10.3, 11.9), ('excl', 14.95, 15.7), ('veia', 15.9, 19.8), ('excl', 30.85, 32.0), ('cora', 40.9, 42.9)): ep.simbolo('mel', *q)
 # xícara, flor no cabelo
-XV = bonecos.caneca(ep.saida); XV['luz'] = 14; ep.objeto('xicara', XV, lambda t, k: parado((-2.02 + .012 * S(t * 60) * suave(t, 5.6, 6.9), -58.98 + .03 * S(t * 2), -.72), 90, {n: E(1) for n in ('copo', 'cafe', 'faixa')}) if A <= t < 6.9 else None)
+XV = bonecos.caneca(ep.saida); XV['luz'] = 14; ep.objeto('xicara', XV, lambda t, k: parado((-2.02 + .012 * S(t * 60) * suave(t, 5.6, 6.9), -58.98 + .03 * S(t * 2), -.72), 90, dict(copo=E(.74), cafe=E(1), faixa=E(1))) if A <= t < 6.9 else None)
 estilhacos(ep, 'cacos', 'minecraft:quartz', [(6.9, (-2.0, -58.85, -.72), .35), (10.55, (-4.6, -58.0, -1.6), .5), (R1, (-4.6, -58.2, .6), .6)], 14, .28)
 def no_cabelo(t, k):
     if t < D_: return None
     r = mel.quadro(ep, t, k); g = math.radians(r['giro']); a = math.radians(r['cabeca'][2]); x, y = -.27, .37; x, y = x * math.cos(a) + y * math.sin(a), -x * math.sin(a) * -1 + y * math.cos(a)
-    return parado((r['p'][0] - x * math.cos(g), r['p'][1] + 1.5 + y, r['p'][2] - x * math.sin(g)), r['giro'], dict(g0=[0, 0, 24, 0, 24, -4.3, .3, .3, .3]))
-ep.objeto('nocabelo', bonecos.item_solto(ep.saida, 'nocabelo', 'minecraft:pink_tulip'), no_cabelo)
+    return parado((r['p'][0] - x * math.cos(g), r['p'][1] + 1.5 + y, r['p'][2] - x * math.sin(g)), r['giro'], dict(g0=[0, 0, 24, 0, 24, -4.35, .4, .4, .4]))
+ep.objeto('nocabelo', bonecos.item_solto(ep.saida, 'nocabelo', 'minecraft:poppy'), no_cabelo)
 # aura de raiva e raios
 aura(ep, 'raiva', '#ff2e4a', '#7a0a1c', lambda t: (M1[0], -60, M1[2]), lambda t: ch(t, (10.1, 0), (10.3, .7), (11.6, 0), (15.7, 0), (16.6, .9), (R1, 1.4), (20.6, .8), (D_, .6)) if 10 < t < D_ else 0)
 RV = bonecos.energia(ep.saida, 'raio', '#d9d2ff', '#6a5ae0')
 def raio(t, k):
     h = next((h for h in (R1, R1 + .18, R2, R2 + .16) if h <= t < h + .12), None)
     if h is None: return None
-    r = random.Random(int(h * 100) + k // 2); x, z = (-4.0, 1.3) if h < 18.5 else (-3.9, -2.9); P = [(r.uniform(-.7, .7) * min(1, i / 2), 11 * i / 8, r.uniform(-.7, .7) * min(1, i / 2)) for i in range(9)]; pe = {q['nome']: NADA for q in RV['pecas']}
-    for i, (a, b) in enumerate(zip(P, P[1:])): pe[f'l{i * 2}'] = risco(a, b, 2.4); pe[f'l{i * 2 + 1}'] = risco(a, b, 5)
+    r = random.Random(int(h * 100) + k // 2); x, z = (-3.9, .12) if h < 18.5 else (-3.9, -2.0); P = [(r.uniform(-.7, .7) * min(1, i / 2), 11 * i / 8, r.uniform(-.7, .7) * min(1, i / 2)) for i in range(9)]; pe = {q['nome']: NADA for q in RV['pecas']}
+    for i, (a, b) in enumerate(zip(P, P[1:])): pe[f'l{i * 2}'] = risco(a, b, .8); pe[f'l{i * 2 + 1}'] = risco(a, b, 1.9)
     return parado((x, -60, z), 0, pe, 1)
 ep.objeto('raio', RV, raio)
 # avalanche na porta
@@ -68,7 +68,7 @@ estilhacos(ep, 'av1', 'minecraft:poppy', [(22.75, (G, -58.9, -4.6), .8)], 22, .7
 ep.objeto('gigante', bonecos.item_solto(ep.saida, 'gigante', 'minecraft:poppy'), lambda t, k: parado((G - .35, -60, 2.35), 180, dict(g0=[0, 0, 2.5 * S(t * 1.6), 0, 24 - 16 * 2.0, 0, 3.6, 3.6, 3.6])) if t >= C else None)
 PV = bonecos.placa(ep.saida, 'bilhete', dict(a=[('A MINHA', '#ffffff', 190), ('É MAIOR', '#ff9ac0', 200)]), larg=14, alt=9); PV['luz'] = 14; ep.objeto('bilhete', PV, lambda t, k: parado((G - .35, -59.22, 1.5), 180, {**{f'a{i}': E(1) for i in range(5)}, 'tab': E(1, rx=-12)}) if t >= C else None)
 # ---- efeitos
-ep.fumaca(6.9, -2.0, -58.85, -.72, 5, 'poof', .15); ep.fumaca(10.55, -4.7, -58, -1.6, 12, 'poof', .5); ep.fumaca(R1, -4, -59.6, 1.3, 14, 'cloud', .4); ep.fumaca(R2, -3.9, -59.6, -2.9, 14, 'cloud', .4); ep.fumaca(R2 + .1, -.35, -58.6, -1.1, 6, 'smoke', .12)
+ep.fumaca(6.9, -2.0, -58.85, -.72, 3, 'poof', .15); ep.fumaca(10.55, -4.7, -58, -1.6, 12, 'poof', .5); ep.fumaca(R1, -4, -59.6, .12, 8, 'cloud', .4); ep.fumaca(R2, -3.9, -59.6, -2.0, 8, 'cloud', .4); ep.fumaca(R2 + .1, -.35, -58.6, -1.1, 6, 'smoke', .12)
 for i in range(16): ep.ev(R2 + .2 + i * .13, f'particula smoke {-.35 + ep.r.uniform(-.05, .05):.2f} -58.55 -1.15 0 .03 0')
 ep.ev(10.55, *[f'bloco -5 {y} {z} {b}' for y, z, b in ((-58, -2, 'cracked_stone_bricks'), (-57, -2, 'cobblestone'), (-58, -1, 'cobblestone'), (-59, -2, 'cobblestone'), (-58, -3, 'cracked_stone_bricks'), (-57, -1, 'cracked_stone_bricks'))]); ep.ev(R1, *[f'bloco -5 {y} {z} {b}' for y, z, b in ((-58, 0, 'cobblestone'), (-57, 0, 'cracked_stone_bricks'), (-59, 0, 'cobblestone'), (-59, -1, 'cracked_stone_bricks'))])
 ep.ev(22.7, f'bloco 60 -60 -4 spruce_door[facing=south,half=lower,open=true]', f'bloco 60 -59 -4 spruce_door[facing=south,half=upper,open=true]')
@@ -76,10 +76,11 @@ for i in range(40): ep.ev(22.75 + i * .02, f'particula cherry_leaves {G + ep.r.u
 for i in range(110): ep.ev(C + i * .22, f'particula cherry_leaves {G + ep.r.uniform(-3, 3):.2f} -56.8 {ep.r.uniform(-1.5, 3):.2f} 0 0 0')
 for i in range(6): ep.ev(41 + i * .25, f'particula heart {G + 1.05 + ep.r.uniform(-.5, .5):.2f} -57.8 .1 0 0 0')
 for i in range(8): ep.ev(37.9 + i * .22, f'particula poof {G + 1.05 + ep.r.uniform(-.2, .2):.2f} -58.0 .1 0 .06 0')
-ep.camadas = dict(brilho=.3, clarao=[[R1, .03, .22, .6], [R2, .03, .25, .75]], linhas=[[10.3, 11.1], [17.9, 19.3]])
+ep.camadas = dict(cor='eq=gamma=1.16:saturation=1.10', brilho=.3, clarao=[[R1, .03, .22, .6], [R2, .03, .25, .75]], linhas=[[10.3, 11.1], [17.9, 19.3]])
 # ---- cenário 1: o jardim
 m = Mundo(21, 5600); F, B_ = m.F, m.B; m.volta(0, 0); F(-16, -60, -14, 16, -46, 24, 'air'); F(-16, -61, -14, 16, -61, 24, 'grass_block')
 m.casa(-12, -5, 7, 8, 3, 'white_terracotta', 'dark_oak_planks', frente=1); F(-5, -59, 1, -5, -58, 2, 'glass'); B_(-4, -58, -3, 'wall_torch[facing=east]'); [B_(-4, -60, z, b) for z, b in ((-4, 'barrel[facing=up]'), (1, 'flowering_azalea'), (2, 'azalea'), (-3, 'potted_fern'))]; B_(-4, -59, -4, 'potted_red_tulip')
+[B_(-4, -60, z, b) for z, b in ((-2, 'flowering_azalea'), (-1, 'potted_allium'), (0, 'barrel[facing=up]'))]; B_(-4, -59, 0, 'potted_pink_tulip'); [B_(-4, y, z, 'vine[west=true]') for y, z in ((-57, 1), (-58, 1), (-57, 0), (-57, -3), (-59, 1))]; [B_(-4, -57, z, 'spruce_trapdoor[facing=east,half=top]') for z in (-2, -1)]; [B_(-4, -56, z, b) for z, b in ((-2, 'potted_red_tulip'), (-1, 'potted_cornflower'))]; F(-5, -60, -5, -5, -60, 3, 'stone_bricks'); [F(-5, -60, z, -5, -57, z, 'oak_log') for z in (-3, 1)]
 F(-3, -61, -2, 1, -61, 1, 'dirt_path'); F(0, -61, 2, 1, -61, 12, 'dirt_path'); [B_(x, -60, 5, b) for x, b in ((1, 'flowering_azalea_leaves[persistent=true]'), (2, 'azalea_leaves[persistent=true]'), (3, 'flowering_azalea_leaves[persistent=true]'), (4, 'azalea_leaves[persistent=true]'))]; [B_(x, -60, 5, 'flowering_azalea_leaves[persistent=true]') for x in (-1, -2, -3)]
 B_(3, -60, 1, 'spruce_fence'); B_(3, -59, 1, 'white_carpet'); m.lampiao(-2, 3); m.lampiao(5, 3); F(3, -61, 9, 8, -61, 13, 'water'); F(3, -62, 9, 8, -62, 13, 'sand'); B_(5, -60, 11, 'lily_pad'); m.casa(-8, 15, 7, 6, 3, 'pink_terracotta', 'spruce_planks'); m.casa(5, 17, 7, 6, 3, 'light_blue_terracotta', 'oak_planks')
 livre = lambda x, z: (-15 < x < 13 and -9 < z < 25) or abs(x - 60) < 16 and -26 < z < 14
@@ -103,11 +104,12 @@ for x in range(f - 3, f + 4):
         else: B_(x, y, z, r.choice(BAIXAS))
 for x in range(f - 3, f + 4):
     for z in range(-3, 5):
-        if r.random() < .6: B_(x, -56, z, r.choice(['flowering_azalea_leaves[persistent=true]', 'cherry_leaves[persistent=true]'])); r.random() < .3 and B_(x, -57, z, 'spore_blossom')
+        if r.random() < (.75 if abs(x - f) == 3 or z in (-3, 4) else .22): B_(x, -56, z, r.choice(['flowering_azalea_leaves[persistent=true]', 'cherry_leaves[persistent=true]'])); r.random() < .3 and B_(x, -57, z, 'spore_blossom')
 for y in range(-59, -56):
     for z in range(-2, 4):
         for x in (f - 4, f + 4): r.random() < .5 and B_(x, y, z, r.choice(['flowering_azalea_leaves[persistent=true]', 'cherry_leaves[persistent=true]']))
     for x in range(f - 3, f + 4): r.random() < .5 and B_(x, y, 5, 'flowering_azalea_leaves[persistent=true]')
+F(f - 2, -55, -2, f + 2, -51, 3, 'air'); F(f - 2, -55, -2, f + 2, -55, 3, 'glass'); [B_(x, -58, z, 'light[level=15]') for x, z in ((f, 0), (f + 2, -1), (f - 2, 0))]
 [B_(f + a, y, b, 'light[level=14]') for a, y, b in ((0, -57, -2), (2, -57, 0), (-2, -57, 1))]; F(f - 1, -59, 2, f, -57, 2, 'air')
 m.floresta(lambda x, z: livre(x, z) or x < 30, 160, 17, 50, f, -6); m.flores(lambda x, z: abs(x - f) < 2 or z > -6, 260, 12, f, -14)
 for x, z, a in ((f - 8, -7, 'cherry'), (f + 8, -6, 'cherry')): m.P.append(f'place feature minecraft:{a} {x} -60 {z}')
