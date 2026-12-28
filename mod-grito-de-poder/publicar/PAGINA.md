@@ -71,6 +71,7 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 
 ## ⚠️ Bom saber
 
+- Funciona com shaders (Iris + Sodium).
 - Os poderes são reconhecidos **em português do Brasil**.
 - É uma versão inicial. Se algum poder não te entender ou sair sem querer, conta nos comentários qual foi.
 
@@ -93,8 +94,8 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 
 ## Arquivo
 
-- **File:** `grito-de-poder-0.2.0+1.21.1.jar`
-- **Display name:** Grito de Poder 0.2.0 (Fabric 1.21.1)
+- **File:** `grito-de-poder-0.2.1+1.21.1.jar`
+- **Display name:** Grito de Poder 0.2.1 (Fabric 1.21.1)
 - **Release type:** Beta
 - **Game version:** 1.21.1, Fabric, Java 21, Client e Server
 - **Related project:** Fabric API (Required dependency)

@@ -162,6 +162,8 @@ Use fone de ouvido: sem ele, o seu microfone pode escutar o grito do amigo na ca
 
 Para jogar com amigos, o servidor e todos os jogadores precisam do mod.
 
+Funciona com shaders: testado com Iris 1.8.14, Sodium 0.8.13 e Complementary Reimagined.
+
 ### No celular (Android, experimental)
 
 O mod é de Minecraft **Java**: não funciona no Minecraft da Play Store (Bedrock). No Android dá para rodar o Java com um aplicativo como o [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) ou o [Amethyst](https://github.com/AngelAuraMC/Amethyst-Android), com a sua conta do Minecraft Java:

@@ -7,6 +7,8 @@ import br.com.gritodepoder.entidade.GolpeSolto;
 import br.com.gritodepoder.poder.Fase;
 import br.com.gritodepoder.poder.Lutadores;
 import br.com.gritodepoder.poder.Poder;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.VertexSorting;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -14,6 +16,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 
 /** Desenha os golpes de todos os lutadores que estão por perto. */
 public final class DesenhoPoderes {
@@ -32,6 +35,9 @@ public final class DesenhoPoderes {
     private static Paleta paleta(Poder p) {
         return p == Poder.FINAL_FLASH ? AMARELO : p == Poder.MASENKO ? DOURADO : p == Poder.GRAN_REY_CERO ? VERMELHO : AZUL;
     }
+
+    private static final Matrix4f vista = new Matrix4f(), projecao = new Matrix4f();
+    private static Brilho guardado;
 
     private DesenhoPoderes() {
     }
@@ -60,7 +66,28 @@ public final class DesenhoPoderes {
             if (e instanceof GolpeSolto g) DesenhoSoltos.desenhar(b, g, Efeitos.parado(g) ? 1 : pt);
         }
         Efeitos.desenhar(b, pt);
+        if (Sombreador.ligado()) {
+            // O pacote de shader trataria a energia como um bloco iluminado, e ela perderia a cor.
+            guardado = b;
+            vista.set(RenderSystem.getModelViewMatrix());
+            projecao.set(RenderSystem.getProjectionMatrix());
+        } else b.desenhar();
+    }
+
+    public static void depoisDoShader() {
+        if (guardado == null) return;
+        Brilho b = guardado;
+        guardado = null;
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+        Matrix4f antes = new Matrix4f(RenderSystem.getProjectionMatrix());
+        VertexSorting ordem = RenderSystem.getVertexSorting();
+        RenderSystem.getModelViewStack().pushMatrix().set(vista);
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.setProjectionMatrix(projecao, ordem);
         b.desenhar();
+        RenderSystem.setProjectionMatrix(antes, ordem);
+        RenderSystem.getModelViewStack().popMatrix();
+        RenderSystem.applyModelViewMatrix();
     }
 
     private static void lutador(Brilho b, VisaoLutador v, Player p, float pt, boolean primeira) {
