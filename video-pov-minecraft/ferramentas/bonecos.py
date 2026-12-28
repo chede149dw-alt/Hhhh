@@ -564,5 +564,5 @@ def lista(p, n=22):
     for i in range(n): colar(v, f'd{i}', 'lista_tira.png', -5, -7, 10, 14, -.35, f't{i}')
     return v
 def trena(p):
-    t = Tela(56); t.peca('caixa', 'corpo', '#e8442e', (-2.5, -5, -2), (5, 5, 4), (0, 24, 0)); t.peca('tampa', 'caixa', '#2c2f36', (-1.5, -4, -2.4), (3, 3, 1), infla=-.1); t.peca('fita', 'corpo', '#ffd21f', (-1, -.5, 0), (2, 1, 16), (0, 24, 0), infla=-.3)
+    t = Tela(56); t.peca('caixa', 'corpo', '#e8442e', (-2.5, -5, -2), (5, 5, 4), (0, 24, 0)); t.peca('tampa', 'caixa', '#2c2f36', (-1.5, -4, -2.4), (3, 3, 1), infla=-.1); t.peca('fita', 'corpo', '#ffd21f', (-1, -.5, 0), (2, 1, 14), (0, 24, 0), infla=-.3)
     return t.salvar(p, 'trena')
