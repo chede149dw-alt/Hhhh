@@ -564,6 +564,8 @@ public class ProvaPoderes implements FabricGameTest {
             // A sala de prova tem paredes invisíveis.
             for (int y = 2; y <= 22; y++) h.setBlock(x, y, z, Blocks.AIR);
         }
+        // Um muro da altura do gigante no caminho.
+        if (poder != Poder.MAHORAGA) for (int x = -14; x <= 20; x++) for (int y = 2; y <= 10; y++) h.setBlock(x, y, 14, Blocks.OBSIDIAN);
         voz(p, poder, VozC2S.SOLTAR, 1F);
         Husk[] e = new Husk[2];
         h.runAtTickTime(60, () -> {
@@ -575,7 +577,7 @@ public class ProvaPoderes implements FabricGameTest {
             m.hurt(h.getLevel().damageSources().playerAttack(p), 30);
             h.assertTrue(m.getHealth() == m.getMaxHealth(), "o dono feriu a própria invocação");
             for (int i = 0; i < 2; i++) {
-                e[i] = h.spawn(EntityType.HUSK, new BlockPos(i * 6, 2, 16));
+                e[i] = h.spawn(EntityType.HUSK, new BlockPos(i * 6, 2, 21));
                 e[i].getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(50);
                 e[i].setHealth(50);
                 e[i].setTarget(p);

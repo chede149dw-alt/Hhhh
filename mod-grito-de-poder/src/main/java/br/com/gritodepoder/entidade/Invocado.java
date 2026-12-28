@@ -33,6 +33,7 @@ public abstract class Invocado extends PathfinderMob {
     private UUID dono;
     private int proximoSalto = 60;
     private boolean noAr;
+    private double rumoX, rumoZ;
 
     protected Invocado(EntityType<? extends Invocado> tipo, Level mundo) {
         super(tipo, mundo);
@@ -104,6 +105,10 @@ public abstract class Invocado extends PathfinderMob {
             if (onGround() || isInWater()) {
                 noAr = false;
                 Invocacao.pisar(this, p);
+            } else {
+                // Encostar num muro zera o impulso; assim ele passa por cima quando chega à altura.
+                setDeltaMovement(rumoX, getDeltaMovement().y, rumoZ);
+                hasImpulse = true;
             }
             return;
         }
@@ -113,7 +118,7 @@ public abstract class Invocado extends PathfinderMob {
         Entity rumo = getTarget() != null && getTarget().isAlive() ? getTarget() : montado ? null : p;
         if (preso > 12 && rumo != null && !parado()) {
             Vec3 r = rumo.position().subtract(position()), h = new Vec3(r.x, 0, r.z).normalize();
-            saltar(h.x * 0.85, 1.5, h.z * 0.85);
+            saltar(h.x * 0.5, 1.55, h.z * 0.5);
             return;
         }
         if (alvo == null || !alvo.isAlive()) return;
@@ -137,11 +142,13 @@ public abstract class Invocado extends PathfinderMob {
         }
         // Salto em arco que cai em cima do alvo.
         double voo = 9 + longe * 0.45;
-        saltar(d.x / voo * 1.25, 0.045 * voo, d.z / voo * 1.25);
+        saltar(d.x / voo, 0.045 * voo, d.z / voo);
         proximoSalto = descansoDoSalto();
     }
 
     private void saltar(double x, double y, double z) {
+        rumoX = x;
+        rumoZ = z;
         setDeltaMovement(x, y, z);
         hasImpulse = true;
         setOnGround(false);
