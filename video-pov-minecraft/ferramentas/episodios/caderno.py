@@ -50,7 +50,7 @@ def voa(i, esc, item, nome):
         p = vetor(t, [(a - .28, (X + .75, -57.9, 1.1)), (a, (X + .7, -57.95, 1.0)), (a + .22, (X - .34, -58.4, .98)), (a + .5, (X - .75, -58.7 if i < 2 else -58.2, .75 if i < 2 else 1.6)), (a + .95, (X - 1.1, -59.9 if i < 2 else -59.2, .6 if i < 2 else 3))]); u = max(0, t - a)
         return parado(p, 0, dict(g0=[u * 500, 20, 40 + u * 700, 0, 24, 0, *esc]))
     ep.objeto(nome, bonecos.item_solto(ep.saida, nome, item), f)
-voa(0, (.95, .55, .6), 'minecraft:white_wool', 'trav1'); voa(1, (.95, .55, .6), 'minecraft:pink_wool', 'trav2'); voa(2, (1.5, 1.5, 1.5), 'minecraft:red_bed', 'cama')
+voa(0, (.95, .55, .6), 'minecraft:white_wool', 'trav1'); voa(1, (.95, .55, .6), 'minecraft:pink_wool', 'trav2'); voa(2, (1.7, 1.7, 1.7), 'minecraft:bookshelf', 'estante')
 # retrato, placa da casa e o caderno
 RT = bonecos.retrato(ep.saida, 'retrato', RAIZ / 'cenas/moca/skin.png', RAIZ / 'cenas/poderes/juca-skin.png', 'cod'); RT['luz'] = 14; ep.objeto('retrato', RT, lambda t, k: parado((X, -58.0, 7.93), 180, dict(foto=E(1), tab=E(1, rz=2.5))))
 PC_ = bonecos.placa(ep.saida, 'pcasa', dict(a=[('CASA DO JUCA', '#ffffff', 200)]), larg=17, alt=5); PC_['luz'] = 14; ep.objeto('pcasa', PC_, lambda t, k: parado((X, -57.55, -.12), 180, {f'a{i}': E(1) for i in range(5)}))
