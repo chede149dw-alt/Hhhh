@@ -21,7 +21,7 @@ def pinta(x):
     if imp:
         a = np.asarray(im.convert('L')).astype(np.float32); a = np.clip((a - 118) * 2.6 + 128, 0, 255); a = 255 - a if imp == 1 else a; im = Image.fromarray(a.astype(np.uint8)).convert('RGB')
     if linhas: im = im.convert('RGBA'); im.alpha_composite(riscos(k * 14 // QPS % 3)); im = im.convert('RGB')
-    im.save(saida, compress_level=1)
+    im.convert(Image.open(arq).mode).save(saida, compress_level=1)      # mesmo formato do original
 def assar(pasta, cam):
     ent, fila = pasta / 'quadros', []
     if not any(q in cam for q in ('linhas', 'impacto', 'lembranca')): return ent
