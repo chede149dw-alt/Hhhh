@@ -2,7 +2,7 @@
 
 Uma aldeã me deu uma flor e eu fui mostrar pra Mel. Ela disse "legal". Aí a xícara quebrou, a parede rachou e começou a cair RAIO.
 
-Quando eu cheguei em casa, tinha uma flor gigante na minha sala com um bilhete 😳
+Saí por dez minutos. Quando voltei, tinha uma flor GIGANTE na minha sala com um bilhete 😳
 
 🔥 Era ciúme ou era o vento?
 

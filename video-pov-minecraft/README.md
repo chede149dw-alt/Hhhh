@@ -27,3 +27,10 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 - `ferramentas/estudio.py`: som, contas de movimento, rosto, mão e câmera para as próximas cenas.
 - `ferramentas/guarda.py <pasta>`: "A guarda do portão", em primeira pessoa. Rosto que troca (`moca`, `voce_novo`), corado em `adesivos`, placas, aldeões e legenda palavra por palavra (`legenda.py`).
 - `camadas.json`: `clarao` (tela branca) e `brilho` (halo nas partes claras) são aplicados por `finalizar.py`.
+
+## Vídeos da semana (primeira pessoa, com Mel e Juca)
+
+- `ferramentas/episodios/<nome>.py <pasta>` monta a cena; o motor é `ferramentas/episodio.py`, o cenário `ferramentas/cenario.py` e as lutas `ferramentas/luta.py`.
+- Depois: `SHADER=1 ferramentas/filmar.sh <pasta>` grava e `ferramentas/finalizar.py <pasta> <saida.mp4> ""` monta. A montagem já compara o som do vídeo com o original (`conferir_som.py`) e avisa se faltar algum pedaço.
+- Prontos: cobra, bolo, biscoito, ciume, caderno. `regras` (6) tem vozes e cena, falta conferir e gravar. Roteiros em `entregas/roteiros-semana.md`.
+- O personagem de quem filma se chama **Shed**.
