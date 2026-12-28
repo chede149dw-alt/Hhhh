@@ -12,14 +12,14 @@ ep.hora = [(0, 5600), (15.6, 5600), (17.2, 13400), (D_ - .01, 13500), (D_, 5200)
 # ---- câmera
 ep.plano(0, A, [(0, (.5, -58.35, -.9)), (A, (.5, -58.38, -.95))], [(0, (.55, -58.65, 1.4)), (1.7, (.55, -58.6, 1.4)), (A, (.2, -58.5, 1.4))], [(0, 56), (1.0, 50), (A, 44)])
 ep.plano(A, D_, [(A, (.4, -58.38, -.95)), (7, (.3, -58.38, -.95)), (12.3, (.2, -58.38, -.95)), (15, (-.1, -58.38, -.95)), (15.6, (.1, -58.38, -.95)), (20, (.35, -58.38, -.95)), (D_, (.35, -58.38, -.95))],
-    [(A, (-1.2, -58.4, .6)), (2.75, (-2.7, -58.45, -.9)), (3.6, (-1.0, -58.75, -.95)), (4.6, (-1.0, -58.75, -.95)), (5.1, (-2.7, -58.45, -.95)), (6.75, (-2.7, -58.45, -.95)), (7.0, (-2.3, -58.8, -.85)), (7.7, (-2.3, -58.8, -.85)), (8.1, (-2.7, -58.4, -.95)), (11.2, (-2.7, -58.4, -.95)), (11.45, (-4.9, -57.9, -1.6)), (12.1, (-4.9, -57.9, -1.6)), (12.5, (-2.7, -58.4, -.95)), (19.5, (-2.7, -58.35, -.95)), (19.9, (-.75, -58.8, -.95)), (D_, (-.75, -58.8, -.95))],
+    [(A, (-1.2, -58.4, .6)), (2.75, (-2.7, -58.45, -.9)), (3.6, (-1.0, -58.75, -.95)), (4.6, (-1.0, -58.75, -.95)), (5.1, (-2.7, -58.45, -.95)), (6.75, (-2.7, -58.45, -.95)), (7.0, (-2.3, -58.8, -.85)), (7.7, (-2.3, -58.8, -.85)), (8.1, (-2.7, -58.4, -.95)), (11.2, (-2.7, -58.4, -.95)), (11.45, (-4.9, -57.9, -1.6)), (12.1, (-4.9, -57.9, -1.6)), (12.5, (-2.7, -58.4, -.95)), (19.5, (-2.7, -58.35, -.95)), (19.9, (-1.6, -58.52, -.9)), (20.9, (-1.6, -58.52, -.9)), (21.4, (-2.7, -58.4, -.95)), (D_, (-2.7, -58.4, -.95))],
     [(A, 62), (3, 52), (5.2, 46), (6.7, 40), (7.0, 44), (8.1, 48), (10.2, 40), (10.4, 52), (11.4, 54), (12.6, 48), (15, 36), (15.6, 56), (19.5, 60), (20, 54), (D_, 48)])
 ep.plano(D_, C, [(D_, (G, -58.38, -8.2)), (22.5, (G, -58.38, -6.6)), (C, (G, -58.3, -6.9))], (G, -58.75, -4), [(D_, 56), (C, 64)])
 ep.plano(C, 60, [(C, (G, -58.3, -3.2)), (26.2, (G, -58.35, -2.2)), (41.9, (G, -58.38, -2.1)), (60, (G, -58.38, -1.9))],
-    [(C, (G - 2.4, -58.6, .5)), (24.7, (G + 1.8, -58.0, .8)), (25.5, (G + 1.6, -58.0, .8)), (26.2, (G + 1.05, -58.45, .1)), (30.2, (G + 1.05, -58.45, .1)), (30.8, (G - .35, -57.9, 2.2)), (32.6, (G - .35, -57.6, 2.2)), (34.2, (G - .35, -58.85, 1.5)), (37.0, (G - .35, -58.8, 1.5)), (37.6, (G + 1.05, -58.45, .1)), (40.4, (G + 1.05, -58.5, .1)), (40.9, (G + .9, -58.65, .0)), (42.6, (G + 1.05, -58.45, .1)), (60, (G + 1.05, -58.42, .1))],
+    [(C, (G - 2.4, -58.6, .5)), (24.7, (G + 1.8, -58.0, .8)), (25.5, (G + 1.6, -58.0, .8)), (26.2, (G + 1.05, -58.45, .1)), (30.2, (G + 1.05, -58.45, .1)), (30.8, (G - .35, -57.9, 2.2)), (32.6, (G - .35, -58.0, 2.2)), (34.2, (G - .35, -59.05, 1.5)), (37.0, (G - .35, -59.0, 1.5)), (37.6, (G + 1.05, -58.45, .1)), (40.4, (G + 1.05, -58.5, .1)), (40.9, (G + .9, -58.65, .0)), (42.6, (G + 1.05, -58.45, .1)), (60, (G + 1.05, -58.42, .1))],
     [(C, 68), (25.5, 66), (26.4, 50), (30.2, 44), (30.9, 66), (32.6, 66), (34.3, 46), (37.0, 40), (37.7, 48), (40, 36), (41, 52), (43, 50), (48, 42)])
-ep.mao(.9, A, 'segura'); ep.mao(A, 5.0, 'mostra'); ep.mao(12.6, 15.0, 'aponta'); ep.mao(19.6, D_ - .1, 'mostra'); ep.mao(22.2, 22.9, 'aponta'); ep.mao(40.3, 41.7, 'mostra')
-ep.MAOS = dict(ep.MAOS, mostra=lambda t: ([-78 + 3 * S(t * 3), -16, 0], [40, 0, 0]))
+ep.mao(.9, A, 'segura'); ep.mao(A, 5.0, 'mostra'); ep.mao(12.6, 15.0, 'aponta'); ep.mao(19.6, 21.2, 'queimada'); ep.mao(22.2, 22.9, 'aponta'); ep.mao(40.3, 41.7, 'mostra')
+ep.MAOS = dict(ep.MAOS, mostra=lambda t: ([-78 + 3 * S(t * 3), -16, 0], [40, 0, 0]), queimada=lambda t: ([-58 + 3 * S(t * 9), 4, 0], [40, 0, 0]))
 ep.ev(1.35, 'item bracos mainhand minecraft:poppy'); ep.ev(5.6, 'item bracos mainhand minecraft:air'); ep.ev(17.0, 'item bracos mainhand minecraft:poppy'); ep.ev(R2 + .02, 'item bracos mainhand minecraft:dead_bush'); ep.ev(D_, 'item bracos mainhand minecraft:air'); ep.ev(39.9, 'item bracos mainhand minecraft:poppy'); ep.ev(41.35, 'item bracos mainhand minecraft:air')
 for q in ((6.9, .8, 7), (10.55, 2.6, 4), (R1, 2.2, 4), (R2, 3.2, 4), (22.75, 2.0, 4)): ep.tremor(*q)
 # ---- a aldeã
@@ -49,11 +49,11 @@ XV = bonecos.caneca(ep.saida); XV['luz'] = 14; ep.objeto('xicara', XV, lambda t,
 estilhacos(ep, 'cacos', 'minecraft:quartz', [(6.9, (-2.0, -58.85, -.72), .35), (10.55, (-4.6, -58.0, -1.6), .5), (R1, (-4.6, -58.2, .6), .6)], 14, .28)
 def no_cabelo(t, k):
     if t < D_: return None
-    r = mel.quadro(ep, t, k); g = math.radians(r['giro']); a = math.radians(r['cabeca'][2]); x, y = -.27, .37; x, y = x * math.cos(a) + y * math.sin(a), -x * math.sin(a) * -1 + y * math.cos(a)
+    r = mel.quadro(ep, t + DESL, k); g = math.radians(r['giro']); a = math.radians(r['cabeca'][2]); x, y = -.27, .37; x, y = x * math.cos(a) + y * math.sin(a), -x * math.sin(a) * -1 + y * math.cos(a)
     return parado((r['p'][0] - x * math.cos(g), r['p'][1] + 1.5 + y, r['p'][2] - x * math.sin(g)), r['giro'], dict(g0=[0, 0, 24, 0, 24, -4.35, .4, .4, .4]))
 ep.objeto('nocabelo', bonecos.item_solto(ep.saida, 'nocabelo', 'minecraft:poppy'), no_cabelo)
 # aura de raiva e raios
-aura(ep, 'raiva', '#ff2e4a', '#7a0a1c', lambda t: (M1[0], -60, M1[2]), lambda t: ch(t, (10.1, 0), (10.3, .7), (11.6, 0), (15.7, 0), (16.6, .9), (R1, 1.4), (20.6, .8), (D_, .6)) if 10 < t < D_ else 0)
+aura(ep, 'raiva', '#ff2e4a', '#7a0a1c', lambda t: (M1[0], -60, M1[2]), lambda t: ch(t, (10.1, 0), (10.3, .7), (11.6, 0), (15.7, 0), (16.6, .9), (R1, 1.4), (20.6, .8), (21.4, 0)) if 10 < t < D_ else 0)
 RV = bonecos.energia(ep.saida, 'raio', '#d9d2ff', '#6a5ae0')
 def raio(t, k):
     h = next((h for h in (R1, R1 + .18, R2, R2 + .16) if h <= t < h + .12), None)
@@ -68,8 +68,8 @@ estilhacos(ep, 'av1', 'minecraft:poppy', [(22.75, (G, -58.9, -4.6), .8)], 22, .7
 ep.objeto('gigante', bonecos.item_solto(ep.saida, 'gigante', 'minecraft:poppy'), lambda t, k: parado((G - .35, -60, 2.35), 180, dict(g0=[0, 0, 2.5 * S(t * 1.6), 0, 24 - 16 * 2.0, 0, 3.6, 3.6, 3.6])) if t >= C else None)
 PV = bonecos.placa(ep.saida, 'bilhete', dict(a=[('A MINHA', '#ffffff', 190), ('É MAIOR', '#ff9ac0', 200)]), larg=14, alt=9); PV['luz'] = 14; ep.objeto('bilhete', PV, lambda t, k: parado((G - .35, -59.22, 1.5), 180, {**{f'a{i}': E(1) for i in range(5)}, 'tab': E(1, rx=-12)}) if t >= C else None)
 # ---- efeitos
-ep.fumaca(6.9, -2.0, -58.85, -.72, 3, 'poof', .15); ep.fumaca(10.55, -4.7, -58, -1.6, 12, 'poof', .5); ep.fumaca(R1, -4, -59.6, .12, 8, 'cloud', .4); ep.fumaca(R2, -3.9, -59.6, -2.0, 8, 'cloud', .4); ep.fumaca(R2 + .1, -.35, -58.6, -1.1, 6, 'smoke', .12)
-for i in range(16): ep.ev(R2 + .2 + i * .13, f'particula smoke {-.35 + ep.r.uniform(-.05, .05):.2f} -58.55 -1.15 0 .03 0')
+ep.fumaca(6.9, -2.15, -59.0, -.5, 2, 'poof', .1); ep.fumaca(10.55, -4.7, -58, -1.6, 12, 'poof', .5); ep.fumaca(R1, -4, -59.6, .12, 8, 'cloud', .4); ep.fumaca(R2, -3.9, -59.6, -2.0, 8, 'cloud', .4); None
+for i in range(7): ep.ev(R2 + .3 + i * .28, 'particula smoke -.55 -59.0 -.62 0 .015 0')
 ep.ev(10.55, *[f'bloco -5 {y} {z} {b}' for y, z, b in ((-58, -2, 'cracked_stone_bricks'), (-57, -2, 'cobblestone'), (-58, -1, 'cobblestone'), (-59, -2, 'cobblestone'), (-58, -3, 'cracked_stone_bricks'), (-57, -1, 'cracked_stone_bricks'))]); ep.ev(R1, *[f'bloco -5 {y} {z} {b}' for y, z, b in ((-58, 0, 'cobblestone'), (-57, 0, 'cracked_stone_bricks'), (-59, 0, 'cobblestone'), (-59, -1, 'cracked_stone_bricks'))])
 ep.ev(22.7, f'bloco 60 -60 -4 spruce_door[facing=south,half=lower,open=true]', f'bloco 60 -59 -4 spruce_door[facing=south,half=upper,open=true]')
 for i in range(40): ep.ev(22.75 + i * .02, f'particula cherry_leaves {G + ep.r.uniform(-.8, .8):.2f} {ep.r.uniform(-59.5, -57.8):.2f} {ep.r.uniform(-5.4, -4.6):.2f} 0 0 -.1')
@@ -123,4 +123,45 @@ for h in (R1, R2): som.do_jogo('ambient/weather/thunder' + ('1' if h == R1 else 
 som.do_jogo('random/fizz', R2 + .1, .08); arranha(som, 21.1)
 som.do_jogo('random/door_open', 22.68, .14); [som.do_jogo(f'step/grass{1 + i % 6}', 22.75 + i * .07, .12) for i in range(12)]; som.batida(22.78, .7, 60, .8)
 alegre(som, C + .1, 28.8, .045, .25, 294); som.do_jogo('entity/wind_charge/wind_burst1', 29.7, .03); alegre(som, 30.9, 37.3, .04, .25, 247); som.sino(34.4, (1047, 1568), .05, 4); doce(som, 37.6, 43.0, .034); som.do_jogo('random/fizz', 37.95, .05); som.do_jogo('random/pop', 41.35, .12); alegre(som, 43.2, 48.4, .048)
+# ---- o pedaço do meio: ele sai, e a Mel tem dez minutos
+Q0, DESL = 21.55, 12.6; ep.abre(Q0, DESL); FORA, POE = 26.5, 30.35; ks = lambda l, n: sorted([k for k in l if not Q0 <= k[0] < Q0 + DESL - .02] + n, key=lambda k: k[0])
+ep.fala('eu', 22.0, 'x', 0, 3.3); ep.fala('mel', 25.0 - .35, 'n', 0, 3.62) if False else ep.fala('mel', 24.9 - .1, 'n', .05, .98); ep.fala('mel', 25.75, 'n', 1.05, 3.62)
+FORA = 28.55; POE = 31.9; ep.abre(28.5, 3.3); DESL += 3.3; ep.fala('mel', POE, 'n', 4.25, 7.25)
+FIM = Q0 + DESL
+ep.hora = ks(ep.hora, [(Q0, 13400), (22.6, 13000), (24.2, 5600), (FORA - .01, 5600), (FORA, 1500), (FIM - .02, 5150)])
+i = next(i for i, p in enumerate(ep.planos) if p[0] == A); a, b, c, m_, f_, g_ = ep.planos[i]; cam = lambda l, v: [k for k in l if k[0] <= Q0] + [(FORA, v)]
+ep.planos[i] = (a, FORA, cam(c, (.35, -58.38, -.95)), [k for k in m_ if k[0] <= Q0] + [(22.3, (-2.7, -58.4, -.95)), (FORA, (-2.7, -58.4, -.95))], [k for k in f_ if k[0] < Q0] + [(Q0, 52), (24.6, 50), (27.6, 38), (FORA, 36)], g_)
+ep.planos.insert(i + 1, (FORA, FIM, [(FORA, (G, -58.25, -12.6)), (POE, (G, -58.3, -12.0)), (FIM, (G, -58.35, -10.6))], [(FORA, (G, -58.75, -5)), (FIM, (G, -58.75, -5))], [(FORA, 60), (POE, 54), (FIM, 48)], .6))
+ep.maos = [q for q in ep.maos if not Q0 <= q[0] < FIM]; ep.mao(22.2, 24.6, 'duas'); ep.ev(Q0, 'item bracos mainhand minecraft:air')
+PASSA = [(FORA + .15 + i * .78, (1, -1)[i % 2]) for i in range(4)]; on_, gi_, ge_ = [(Q0, M1), (FORA - .01, M1)], [(Q0, 270), (FORA - .01, 270)], [(22.0, 24.6, 'costas'), (24.8, 28.4, 'acena')]
+for t0, l in PASSA:
+    fora = (G + 4.6 * l, 0, -6.9); on_ += [(t0, fora), (t0 + .24, (G + .2 * l, 0, -5.7)), (t0 + .38, (G, 0, -2.6)), (t0 + .42, (G, 0, -2.6)), (t0 + .56, (G - .2 * l, 0, -5.7)), (t0 + .77, (G - 4.6 * l, 0, -6.9))]; gi_ += [(t0, 90 * l + (0 if l > 0 else 360)), (t0 + .20, 70 * l + (0 if l > 0 else 360)), (t0 + .30, 0 if l > 0 else 360), (t0 + .40, 0 if l > 0 else 360), (t0 + .46, 180), (t0 + .54, 180), (t0 + .60, 90 * l + (0 if l > 0 else 360)), (t0 + .77, 90 * l + (0 if l > 0 else 360))]; ge_ += [(t0, t0 + .36, 'carrega'), (t0 + .46, t0 + .7, 'corre')]
+EMP = [POE + .55, POE + 1.45, POE + 2.35]                   # três empurrões, no ritmo do "entra"
+on_ += [(POE - .25, (G + 3.0, 0, -8.4)), (POE + .1, (G + .55, 0, -7.6))]; gi_ += [(POE - .25, 60), (POE + .1, 8)]
+for e in EMP: on_ += [(e - .25, (G + .55, 0, -7.7)), (e, (G + .5, 0, -6.9)), (e + .25, (G + .55, 0, -7.4))]
+on_ += [(FIM - 1.15, (G + .5, 0, -6.2)), (FIM - .75, (G + .4, 0, -5.9)), (FIM - .4, (G + 1.2, 0, -6.6)), (FIM - .02, (G + 4.6, 0, -7.4))]; gi_ += [(EMP[2] + .3, 8), (EMP[2] + .55, 178), (FIM - .55, 184), (FIM - .3, 270), (FIM - .02, 270)]
+ge_ += [(POE, EMP[2] + .2, 'zumbi'), (EMP[2] + .55, FIM - .5, 'dedinhos'), (FIM - .4, FIM - .02, 'corre')]
+mel.onde, mel.giro = ks(mel.onde, on_), ks(mel.giro, gi_); mel.gestos = [q for q in mel.gestos if not Q0 - .3 <= q[0] < FIM - .02] + ge_; mel.gestos = [(x, min(y, Q0) if x < Q0 else y, n) for x, y, n in mel.gestos]
+mel.bravo = ks(mel.bravo, [(Q0, .8), (22.3, 0), (POE, 0), (POE + .3, .8), (EMP[2] + .3, 0), (FIM - .03, 0)]); mel.cor = ks(mel.cor, [(Q0, .5), (24, .35), (FIM - .03, .2)]); mel.espanto = ks(mel.espanto, [(Q0, .2), (22.4, .4), (24.6, .1), (FIM - .03, .3)]); mel.olha = ks(mel.olha, [(Q0, (0, 0)), (24.8, (4, 0)), (28.3, (0, 0)), (POE, (0, 0)), (FIM - .03, (0, 0))]); mel.inclina = ks(mel.inclina, [(Q0, 0), (22.6, -9), (24.8, 11), (27.6, -8), (FORA, 0), (FIM - .03, 0)])
+mel.feliz += [(25.0, 25.7), (27.2, 28.3), (EMP[2] + .7, FIM - .5)]; mel.folego = ks(mel.folego, [(Q0, 1.6), (FORA, 2.4), (FIM - .03, 1)]); mel.triste = ks(mel.triste, [(Q0, 0), (FIM - .03, 0)]); mel.simb = None
+ep.simb = [q if not (q[0] == 'mel' and q[2] < Q0 < q[3]) else (*q[:3], Q0, *q[4:]) for q in ep.simb]; ep.simbolo('mel', 'veia', POE + .4, EMP[2] + .2); ep.simbolo('mel', 'cora', 27.3, 28.4)
+for n, (item, dx, dy) in enumerate((('poppy', -.25, .05), ('cornflower', .2, .2), ('allium', 0, .42), ('oxeye_daisy', -.12, .62), ('pink_tulip', .3, .5))):
+    def braçada(t, k, dx=dx, dy=dy):
+        p = next((p for p in PASSA if p[0] - .01 <= t < p[0] + .39), None)
+        if not p: return None
+        o = vetor(t, mel.onde); g = math.radians(vetor(t, mel.giro)); return parado((o[0] - math.sin(g) * .55 + math.cos(g) * dx, -59.15 + dy, o[2] + math.cos(g) * .55 + math.sin(g) * dx), 0, dict(g0=[0, 30 * dx * 10, 40 * dx, 0, 24, 0, .75, .75, .75]))
+    ep.objeto(f'bra{n}', bonecos.item_solto(ep.saida, f'bra{n}', 'minecraft:' + item), braçada)
+def empurra(t, k):
+    if not POE - .25 <= t < EMP[2] + .12: return None
+    z = vetor(t, [(POE - .25, -7.2), (POE + .1, -6.1)] + [x for i, e in enumerate(EMP[:2]) for x in ((e - .03, -6.1 + .3 * i), (e + .1, -5.8 + .3 * i))] + [(EMP[2] - .03, -5.5), (EMP[2] + .12, -4.0)]); u = math.exp(-min((t - e) for e in EMP if t >= e) * 9) if t >= EMP[0] else 0; esm = 1 - .45 * suave(t, EMP[2] - .03, EMP[2] + .1)
+    return parado((G + (3.0 * (1 - suave(t, POE - .25, POE + .1))), -60, z), 180, dict(g0=[6 * u, 0, 5 * S(t * 9) + 14 * u * S(t * 40), 0, 24 - 16 * 1.45, 0, 2.7 * esm * (1 + .12 * u), 2.7 * (1 - .10 * u), 2.7]))
+ep.objeto('empurrada', bonecos.item_solto(ep.saida, 'empurrada', 'minecraft:poppy'), empurra)
+DZ = bonecos.placa(ep.saida, 'dez', dict(a=[('10 MINUTOS', '#ffd21f', 185), ('DEPOIS', '#ffffff', 175)]), larg=24, alt=12); DZ['luz'] = 14; ep.objeto('dez', DZ, lambda t, k: parado((G, -59.62 - 1.2 * suave(t, POE - .7, POE - .35) + .12 * abs(S((t - FORA) * 9)) * math.exp(-(t - FORA) * 5), -9.6), 180, {f'a{i}': E(1) for i in range(5)}) if FORA <= t < POE - .3 else None)
+pt = lambda t, o: ep.ev(t, *[f'bloco 60 {y} -4 spruce_door[facing=south,half={h},open={o}]' for y, h in ((-60, 'lower'), (-59, 'upper'))]); pt(FORA - .3, 'true'); pt(EMP[2] + .42, 'false')
+for t0, l in PASSA: [ep.fumaca(t0 + d, G + x * l, -59.85, z, 4, 'poof', .25) for d, x, z in ((.05, 3.4, -6.7), (.2, .8, -5.9), (.62, -1.2, -6.1), (.72, -3.4, -6.7))]; ep.ev(t0 + .2, *[f'particula cherry_leaves {G + ep.r.uniform(-1, 1):.2f} -58.6 {ep.r.uniform(-6.2, -5.2):.2f} 0 0 0' for _ in range(6)])
+for e in EMP: ep.fumaca(e, G, -59.7, -5.0, 6, 'poof', .4); ep.tremor(e, .5, 7)
+ep.fumaca(EMP[2] + .1, G, -59, -4.6, 12, 'poof', .5)
+alegre(som, 24.7, 28.4, .045, .25, 294); alegre(som, FORA, POE - .1, .06, .1, 392); arranha(som, FORA - .06); [som.do_jogo(f'step/grass{1 + i % 6}', FORA + .15 + i * .098, .09) for i in range(32)]; [vupt(som, t0 + d, .035) for t0, _ in PASSA for d in (.02, .44)]; som.sino(FORA + .05, (880, 1320), .05, 4)
+[(som.batida(e, .6, 66, .5), som.do_jogo('dig/wood' + str(1 + i), e, .2)) for i, e in enumerate(EMP)]; [som.tambor(POE + .1 + i * .225, .2, 60) for i in range(10)]; som.do_jogo('random/pop', EMP[2] + .1, .22); som.do_jogo('random/door_close', EMP[2] + .42, .16); som.sino(EMP[2] + .75, (1568, 2093), .05, 4)
+ep.camadas['clarao'] = [[R1, .03, .22, .6], [R2, .03, .25, .75]]
 ep.legendas({'"A': '"A', 'era': 'Era'}); ep.grava('XLIGHT_R=1.00\nXLIGHT_G=1.05\nXLIGHT_B=1.12\n', eco=.2)
