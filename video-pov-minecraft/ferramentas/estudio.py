@@ -65,8 +65,8 @@ def rosto(t, env, ml, q, k, bravo=0, espanto=0, triste=0, fecha=0, fase=0, boca=
     return dict(boca=E(max(repouso, e * boca, .8 * espanto), sx=.85 + .3 * min(1, e)), dentes=E(.01 if e < .25 and bravo < .9 else 1), palpD=E(o), palpE=E(o), sobD=E(1, rz=22 * bravo - 20 * triste, dy=.35 * bravo - .4 * l - .7 * espanto), sobE=E(1, rz=-22 * bravo + 20 * triste, dy=.35 * bravo - .4 * l - .7 * espanto))
 def mao(a, lado=1):
     """onde está a mão (1 = direita, -1 = esquerda) de um ator com esta pose"""
-    g = math.radians(a['giro']); f, r = (-math.sin(g), math.cos(g)), (-math.cos(g), -math.sin(g)); b = a['direito'] if lado > 0 else a['esquerdo']; rx = math.radians(b[0]); fr = -math.sin(rx) * .66; ld = lado * (.34 + .0) + math.sin(math.radians(b[2])) * .6
-    return [a['p'][0] + f[0] * fr + r[0] * ld, a['p'][1] + 1.375 - math.cos(rx) * .66, a['p'][2] + f[1] * fr + r[1] * ld]
+    g = math.radians(a['giro']); f, r = (-math.sin(g), math.cos(g)), (-math.cos(g), -math.sin(g)); b = a['direito'] if lado > 0 else a['esquerdo']; rx, ry, rz = map(math.radians, b); z = 10.5 * math.sin(rx); y = 10.5 * math.cos(rx); x = -lado * math.cos(ry) + z * math.sin(ry); fr = -(z * math.cos(ry) + lado * math.sin(ry)) / 16; ld = -(-5 * lado + x * math.cos(rz) - y * math.sin(rz)) / 16
+    return [a['p'][0] + f[0] * fr + r[0] * ld, a['p'][1] + 1.375 - (x * math.sin(rz) + y * math.cos(rz)) / 16, a['p'][2] + f[1] * fr + r[1] * ld]
 def camera_de(planos, treme=lambda t: 0, passo=.012):
     def camera(t):
         for i, (a, b, c0, c1, m0, m1, fov) in enumerate(planos):

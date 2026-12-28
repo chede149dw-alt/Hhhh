@@ -5,14 +5,21 @@ Um episódio só declara o que acontece e quando; piscada, respiração, boca, b
 import sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from estudio import *
-import bonecos, legenda
+import bisect, bonecos, legenda
 RAIZ = Path(__file__).resolve().parent.parent
 CORES = dict(shed=('#c22f2f', .8), iris=('#3b57c9', .8), agente=('#2a2a30', .8), nada=('#444444', .8), mel=('#7a3fb0', .83), eu=('#c22f2f', .72), juca=('#1f7a4a', .83))
 on = lambda c: E(1) if c else NADA
 def vetor(t, ks):
     """ks = [(tempo, valor ou tupla)], com passagem suave"""
-    if not isinstance(ks[0][1], (tuple, list)): return ch(t, *ks)
-    return [ch(t, *[(a, v[i]) for a, v in ks]) for i in range(len(ks[0][1]))]
+    n = isinstance(ks[0][1], (tuple, list)); v = (lambda i: ks[i][1]) if n else (lambda i: (ks[i][1],)); i = bisect.bisect_right(ks, t, key=lambda q: q[0]) - 1
+    if i < 0 or i >= len(ks) - 1: r = list(v(max(0, min(i, len(ks) - 1))))
+    else:       # pontos em sequência (trilha de corrida, câmera andando) passam direto, sem frear em cada um
+        T = lambda j: ks[j + 1][0] - ks[j][0] if 0 <= j < len(ks) - 1 else -1; h = T(i); a, b = v(i), v(i + 1); par = lambda j: 0 < T(j) <= .45 and abs(T(j) - h) < .002
+        if h <= .45 and (par(i - 1) or par(i + 1)):
+            u = (t - ks[i][0]) / h; m0 = [(y - x) / 2 for x, y in zip(v(i - 1), b)] if par(i - 1) else [y - x for x, y in zip(a, b)]; m1 = [(y - x) / 2 for x, y in zip(a, v(i + 2))] if par(i + 1) else [y - x for x, y in zip(a, b)]
+            r = [(1 + 2 * u) * (1 - u) ** 2 * x + u * (1 - u) ** 2 * p + u * u * (3 - 2 * u) * y + u * u * (u - 1) * q for x, y, p, q in zip(a, b, m0, m1)]
+        else: u = suave(t, ks[i][0], ks[i + 1][0]); r = [x + (y - x) * u for x, y in zip(a, b)]
+    return r if n else r[0]
 def ar(u, cheia=.40, solta=.92): u %= 1; return suave(u, 0, cheia) * (1 - suave(u, cheia + .06, solta))
 
 # gestos: tempo desde o início -> (braço direito, braço esquerdo) em graus [frente, giro, lado]
@@ -35,7 +42,12 @@ class Ator:
     def prepara(s, ep):
         r = random.Random(len(s.nome) + int(s.fase * 10)); t = .8 + s.fase; s.pisca = []
         while t < ep.dur: s.pisca.append(round(t * QPS)); t += r.uniform(1.7, 3.9); r.random() < .22 and s.pisca.append(round((t + .24) * QPS))
+        s.passo, s.vel = [s.fase * 2.3], []      # fase da passada: só anda pra frente, sem pular quando a velocidade muda
+        for k in range(ep.N + 2): v = s.rapidez(ep, k / QPS); s.vel.append(v); s.passo.append(s.passo[-1] + (8 + 7 * suave(v, 1.5, 5.5)) / QPS)
         for k in range(ep.N + 1): s.ar.append(s.ar[-1] + vetor(k / QPS, s.folego) / QPS / s.calmo)
+    def rapidez(s, ep, t):
+        if any(abs(t - c) < .06 for c in ep.cortes): return 0
+        x0, _, z0 = vetor(t - .04, s.onde); x1, _, z1 = vetor(t + .04, s.onde); v = math.hypot(x1 - x0, z1 - z0) / .08; return 0 if v > 12 else v
     def braco(s, t, fala):
         g = GESTOS['solto'](t + s.fase); d, e = list(g[0]), list(g[1])
         if fala > .02:      # quem fala mexe as mãos, sem repetir igual
@@ -47,14 +59,15 @@ class Ator:
     def quadro(s, ep, t, k):
         if not any(a <= t < b for a, b in s.vivo): return SUMIDO
         q = s.voz or s.nome; tem = q in ep.env; b = ep.env[q][k] if tem else 0; m = ep.lento[q][k] if tem else 0; l = ep.ml[q][k] if tem else 0; f = s.fase * 3
-        x, y, z = vetor(t, s.onde); x0, _, z0 = vetor(t - .04, s.onde); x1, _, z1 = vetor(t + .04, s.onde); v = math.hypot(x1 - x0, z1 - z0) / .08; v = 0 if v > 12 or any(abs(t - c) < .06 for c in ep.cortes) else v; p = t * (10 if v < 2.5 else 15); per = min(1, v / 1.6) * (30 if v < 2.5 else 44) * S(p) if s.andar else 0
-        y += abs(S(p)) * .05 * min(1, v)
+        x, y, z = vetor(t, s.onde); v = s.vel[k]; p = s.passo[k]; cor = suave(v, 1.5, 5.5); per = suave(v, 0, 1.6) * (30 + 18 * cor) * S(p) if s.andar else 0
+        y += (.05 + .06 * cor) * (1 - abs(S(p))) * suave(v, 0, 1.6)
         for a, b_, alt, n in s.pulos:
             if a <= t < b_: y += abs(S((t - a) * math.pi * n / (b_ - a))) * alt
         fech = any(j <= k < j + 3 for j in s.pisca) or any(a <= t < b_ for a, b_ in s.feliz); fech = fech and not any(a <= t < b_ for a, b_ in s.sem_piscar); ver, br, es, tr = (vetor(t, c) for c in (s.cor, s.bravo, s.espanto, s.triste))
         pe = dict(fechD=on(fech), fechE=on(fech), corF=E(1, sx=ver * fech), corA=E(1, sx=ver * (not fech)), gota=E(1, sx=.005), boca=E(min(1.3, max(.3, 1.6 * b, .9 * es * (b < .15))), dy=-.5 * min(1, b), sx=.8 + .35 * min(1, b)),
                   sobD=E(1, rz=24 * br - 16 * tr, dy=.35 * br - .7 * es - .3 * l), sobE=E(1, rz=-24 * br + 16 * tr, dy=.35 * br - .7 * es - .3 * l))
         rx, ry = vetor(t, s.olha); cab = [rx + l * 3 + ruido(t, f + 1) * 1.6 - 3, ry + ruido(t, f + 2) * 3, vetor(t, s.inclina) + S(t * 6.4 + f) * l * 5 + 3 * S(t * .9 + f)]; d, e = s.braco(t, l)
+        if any(a <= t < b_ and n == 'corre2' for a, b_, n in s.gestos): w = suave(v, .5, 3); d, e = [-62 * S(p) * w, 0, 8], [62 * S(p) * w, 0, -8]
         if v > .8 and s.andar and not any(a - .1 < t < b_ + .1 for a, b_, _ in s.gestos): d[0] -= per * .8; e[0] += per * .8
         r = dict(p=[x, -60 + y, z], giro=vetor(t, s.giro), cabeca=cab, direito=d, esquerdo=e, pernas=[per, -per], brilho=0, pecas=pe, respira=ar(s.ar[k]))
         for a, b_, tb in s.tomba:
