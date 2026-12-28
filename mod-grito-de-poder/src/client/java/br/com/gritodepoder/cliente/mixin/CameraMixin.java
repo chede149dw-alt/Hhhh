@@ -37,7 +37,7 @@ public abstract class CameraMixin {
     /** Montado num gigante, a câmera de fora se afasta para ele caber na tela. */
     @ModifyArg(method = "setup", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getMaxZoom(F)F"))
     private float gritodepoder$afastar(float d) {
-        return entity != null && entity.getVehicle() instanceof Invocado i ? d + (i instanceof Kurama ? 9 : 14) * i.getScale() : gritodepoder$sacrificio() ? d + 7 : d;
+        return entity != null && entity.getVehicle() instanceof Invocado i ? d + (i instanceof br.com.gritodepoder.entidade.RaposaBoreal ? 0.5F : i instanceof Kurama ? 9 : 14) * i.getScale() : gritodepoder$sacrificio() ? d + 7 : d;
     }
 
     private boolean gritodepoder$sacrificio() {

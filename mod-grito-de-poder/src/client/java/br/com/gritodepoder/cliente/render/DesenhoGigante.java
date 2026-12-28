@@ -81,9 +81,12 @@ public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<
             float ax = p[16] - p[0], ay = p[17] - p[1], az = p[18] - p[2], bx = p[24] - p[8], by = p[25] - p[9], bz = p[26] - p[10];
             if (cortar && (ay * bz - az * by) * p[0] + (az * bx - ax * bz) * p[1] + (ax * by - ay * bx) * p[2] >= 0) return;
             int claro = material == Osso.LUZ ? LightTexture.FULL_BRIGHT : luz;
+            // Cristal deixa a luz entrar por todo lado: a normal da iluminação pende para cima, e o lado de baixo não apaga.
+            float sobe = material == Osso.CRISTAL ? 0.75F : 0;
             for (int k = 0; k < 32; k += 8) {
-                int c = material == Osso.METAL ? Osso.polir(cor, p[k + 3], p[k + 4], p[k + 5], p[k], p[k + 1], p[k + 2]) : tom[k >> 3];
-                vc.addVertex(p[k], p[k + 1], p[k + 2], 0xFF000000 | c, p[k + 6], (Osso.faixa(material) * 80 + p[k + 7] * 64) / 320F, machucado, claro, p[k + 3], p[k + 4], p[k + 5]);
+                int c = material == Osso.METAL ? Osso.polir(tom[k >> 3], p[k + 3], p[k + 4], p[k + 5], p[k], p[k + 1], p[k + 2])
+                        : material == Osso.CRISTAL ? Osso.lapidar(tom[k >> 3], p[k + 3], p[k + 4], p[k + 5], p[k], p[k + 1], p[k + 2], 0.25F) : tom[k >> 3];
+                vc.addVertex(p[k], p[k + 1], p[k + 2], 0xFF000000 | c, p[k + 6], (Osso.faixa(material) * 80 + p[k + 7] * 64) / 400F, machucado, claro, p[k + 3] * (1 - sobe), p[k + 4] * (1 - sobe) + sobe, p[k + 5] * (1 - sobe));
             }
         });
     }
@@ -119,6 +122,7 @@ public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<
     }
 
     public static final class Cristalina extends DesenhoGigante<RaposaBoreal> {
+        private static final java.util.concurrent.CompletableFuture<Boreal> PRONTA = java.util.concurrent.CompletableFuture.supplyAsync(Boreal::new);
         private Boreal boreal;
 
         public Cristalina(EntityRendererProvider.Context c) {
@@ -127,7 +131,8 @@ public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<
 
         @Override
         protected Osso posar(RaposaBoreal e, float t, float pt, float passo, float anda, float voo, float lado, float alto) {
-            if (boreal == null) boreal = new Boreal();
+            // Fica pronta em segundo plano, para o jogo não engasgar na primeira vez.
+            if (boreal == null) boreal = PRONTA.join();
             boreal.posar(t, passo, anda, voo, e.golpe(pt, 26), e.sopro(), lado, alto);
             return boreal.raiz;
         }
@@ -150,11 +155,11 @@ public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<
             double abre = k - 1;
             // No salto o corpo empina e a cauda desce junto.
             double voo = Mth.lerp(pt, e.vooAntes, e.voo);
-            Vec3 raiz = pes.add(f.scale(-(8.4 + 0.4 * voo) * s)).add(l.scale(abre * 1.8 * s)).add(0, (11.2 - 3.4 * voo) * s, 0);
+            Vec3 raiz = pes.add(f.scale(-(12.6 + 1.8 * voo) * s)).add(l.scale(abre * 6.6 * s)).add(0, ((k == 1 ? 15.6 : 13.6) - 5.2 * voo) * s, 0);
             Vec3 antes = null, topoAntes = null;
             for (int i = 0; i <= q; i++) {
-                double h = i / (double) q, onda = Math.sin(h * 7 - b.t * 1.9 + k * 1.8), alto = (0.5 + 4.2 * Math.sin(Math.PI * Math.min(1, h * 1.15 + 0.06))) * s;
-                Vec3 p = raiz.add(f.scale(-h * 15 * s)).add(l.scale((abre * h * 6.5 + onda * 1.7 * h) * s)).add(0, (3.4 * h - 1.2 * h * h + 0.9 * h * Math.cos(h * 5 - b.t * 1.4 + k)) * s, 0), topo = p.add(l.scale(0.5 * onda * s)).add(0, alto, 0);
+                double h = i / (double) q, onda = Math.sin(h * 7 - b.t * 1.9 + k * 1.8), alto = (0.3 + 3.4 * Math.sin(Math.PI * Math.min(1, h * 1.15 + 0.06))) * s;
+                Vec3 p = raiz.add(f.scale(-h * 15 * s)).add(l.scale((abre * h * 4.5 + onda * 1.7 * h) * s)).add(0, (3.4 * h - 1.2 * h * h + 0.9 * h * Math.cos(h * 5 - b.t * 1.4 + k)) * s, 0), topo = p.add(l.scale(0.5 * onda * s)).add(0, alto, 0);
                 if (antes != null) {
                     double a1 = 0.85 * (1 - (h - 1.0 / q)), a2 = 0.85 * (1 - h), pisca = 0.75 + 0.25 * Math.sin(i * 1.9 + b.t * 5);
                     int cor = Brilho.misturar(0x3CFFB4, 0x9A5CFF, Mth.clamp(h * 1.1 + 0.15 * onda, 0, 1));

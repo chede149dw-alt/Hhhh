@@ -76,7 +76,7 @@ public class GritoDePoder implements ModInitializer {
     public static final EntityType<MestreSapo> MESTRE_SAPO = invocado("mestre_sapo", EntityType.Builder.<MestreSapo>of(MestreSapo::new, MobCategory.MISC).sized(7F, 10F).eyeHeight(9.4F).passengerAttachments(new Vec3(0, 12, 3.2)));
     public static final EntityType<Kurama> KURAMA = invocado("kurama", EntityType.Builder.<Kurama>of(Kurama::new, MobCategory.MISC).sized(6.5F, 11F).eyeHeight(10.4F).passengerAttachments(new Vec3(0, 16.9, 8.2)));
 
-    public static final EntityType<RaposaBoreal> RAPOSA_BOREAL = invocado("raposa_boreal", EntityType.Builder.<RaposaBoreal>of(RaposaBoreal::new, MobCategory.MISC).sized(4.4F, 10.4F).eyeHeight(10F).passengerAttachments(new Vec3(0, 10.1, -0.4)));
+    public static final EntityType<RaposaBoreal> RAPOSA_BOREAL = invocado("raposa_boreal", EntityType.Builder.<RaposaBoreal>of(RaposaBoreal::new, MobCategory.MISC).sized(4.8F, 10.4F).eyeHeight(10F).passengerAttachments(new Vec3(0, 10.9, 0.6)));
     public static final EntityType<SoldadoSombra> SOLDADO = invocado("soldado_sombra", EntityType.Builder.<SoldadoSombra>of(SoldadoSombra::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.7F));
 
     private static <T extends Invocado> EntityType<T> invocado(String nome, EntityType.Builder<T> b) {

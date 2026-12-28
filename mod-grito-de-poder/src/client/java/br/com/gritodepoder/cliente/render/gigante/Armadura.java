@@ -33,6 +33,8 @@ public final class Armadura {
             braco(peca[BRACO_D + i], s);
             perna(peca[PERNA_D + i], s);
         }
+        // Sombra nas frestas entre as placas.
+        for (Osso o : peca) o.assar(2.6F, 1.1F);
     }
 
     /** Ouro polido: um degradê com um risco de brilho e a beirada clara. */

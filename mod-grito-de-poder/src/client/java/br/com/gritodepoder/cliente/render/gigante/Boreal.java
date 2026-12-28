@@ -6,101 +6,213 @@ import static br.com.gritodepoder.cliente.render.gigante.Argila.*;
 import static br.com.gritodepoder.cliente.render.gigante.Osso.*;
 
 /**
- * Raposa Boreal: esguia como um cervo, lapidada em cristal, com crina de lascas, uma estrela na testa e três caudas.
- * O corpo é facetado; as caudas são só a raiz de cristal, e o véu de aurora que sai delas é desenhado à parte.
+ * Raposa Boreal: corpo de gelo azul que acende por dentro, coberto por fileiras de lâminas de cristal como se fosse pelo.
+ * Peito e rosto quase brancos, patas de noite, uma gema em cada ombro e na testa, e três caudas cheias de penas de cristal.
  */
 public final class Boreal {
-    private static final int GELO = 0x86D6FF, FUNDO = 0x2450B4, CLARO = 0xE4FAFF, VIOLETA = 0x8A5CFF, VERDE = 0x34F0B0;
+    private static final int NOITE = 0x17246E, AZUL = 0x3E92EC, GELO = 0xA4E4FF, NEVE = 0xF2FCFF, VERDE = 0x2CEBB2, VIOLETA = 0x8C5CFF;
+    private static final int GOMOS = 5;
+    private static final float GOMO = 2.3F;
     public final Osso raiz = new Osso(0, 0, 0), corpo, pescoco, cabeca, queixo;
-    public final Osso[] coxa = new Osso[4], canela = new Osso[4], cauda = new Osso[3], orelha = new Osso[2];
+    public final Osso[] coxa = new Osso[4], canela = new Osso[4], pata = new Osso[4], orelha = new Osso[2];
+    public final Osso[][] cauda = new Osso[3][GOMOS];
     private final Argila a = new Argila(61);
 
-    private static final float[][] TRONCO = {{0, 8.2F, -5.2F, 0.7F, 0.8F}, {0, 8.3F, -4.2F, 1.5F, 1.7F}, {0, 8.4F, -2, 1.45F, 1.6F}, {0, 8.3F, 0.4F, 1.55F, 1.9F}, {0, 8.6F, 2.6F, 1.7F, 2.3F}, {0, 9.4F, 4, 1.2F, 1.6F}};
-    private static final float[][] GOLA = {{0, 9, 3.4F, 1.25F, 1.5F}, {0, 11, 4.6F, 0.95F, 1.15F}, {0, 13, 5.3F, 0.8F, 0.95F}, {0, 14.3F, 5.9F, 0.85F, 0.9F}};
-    private static final float[][] CARA = {{0, 14.7F, 5, 0.6F, 0.6F}, {0, 14.9F, 5.8F, 1.2F, 1.1F}, {0, 14.8F, 7, 1.15F, 1}, {0, 14.35F, 8.2F, 0.74F, 0.68F}, {0, 14.05F, 9.3F, 0.5F, 0.46F}, {0, 13.95F, 9.8F, 0.26F, 0.26F}};
+    private static final float[][] TRONCO = {{0, 7.6F, -6, 0.8F, 0.9F}, {0, 7.8F, -5, 1.9F, 2}, {0, 7.9F, -2.8F, 2, 2.1F}, {0, 8, -0.4F, 1.9F, 2.15F}, {0, 8.2F, 2, 2.3F, 2.6F}, {0, 8.9F, 3.8F, 2, 2.4F}, {0, 9.8F, 4.9F, 1.4F, 1.7F}};
+    private static final float[][] GOLA = {{0, 8.6F, 3.6F, 1.9F, 2}, {0, 10.2F, 4.9F, 1.6F, 1.75F}, {0, 11.8F, 5.8F, 1.35F, 1.45F}, {0, 13, 6.5F, 1.2F, 1.3F}};
+    private static final float[][] CARA = {{0, 13.5F, 5, 0.9F, 0.9F}, {0, 13.9F, 5.9F, 1.95F, 1.65F}, {0, 13.8F, 7.2F, 2, 1.6F}, {0, 13.3F, 8.5F, 1.35F, 1.1F}, {0, 12.95F, 9.8F, 0.75F, 0.66F}, {0, 12.85F, 10.7F, 0.46F, 0.42F}, {0, 12.85F, 11, 0.2F, 0.2F}};
+    private static final Relevo FEICAO = (u, v) -> {
+        float lado = Math.min(Math.abs(u - 0.12F), Math.abs(u - 0.38F));
+        return 1 + 0.07F * suave(1 - lado / 0.07F) * morro(v, 0.4F, 0.1F) - 0.09F * suave(1 - lado / 0.08F) * morro(v, 0.5F, 0.08F) - 0.05F * morro(u, 0.25F, 0.05F) * morro(v, 0.45F, 0.2F)
+                + 0.08F * morro(v, 0.3F, 0.13F) * (morro(u, 0.03F, 0.12F) + morro(u, 0.47F, 0.12F));
+    };
 
-    /** Cor que muda com a altura e com a face, como luz entrando num prisma. */
-    private Tinta cristal() {
-        return (u, v, p) -> {
-            float m = mancha(p, 0.8F, 5), h = entre(1, 14, p.y);
-            int c = misturar(misturar(FUNDO, GELO, h), VIOLETA, entre(0.55F, 0.9F, m) * 0.6F);
-            return misturar(misturar(c, VERDE, entre(0.7F, 1, mancha(p, 0.6F, 9)) * 0.5F), CLARO, entre(0.75F, 1, a.entreAcaso(0, 1)) * 0.7F);
-        };
+    /** Um degradê só no corpo inteiro: patas de noite, dorso azul, frente de neve; manchas largas de verde e violeta por dentro. */
+    private static int gelo(Vector3f p) {
+        float alto = entre(0.5F, 8.5F, p.y), frente = entre(1.5F, 6.5F, p.z + 0.35F * (p.y - 8)), m = mancha(p, 0.32F, 71), n = mancha(p, 0.4F, 72);
+        int c = misturar(NOITE, AZUL, alto);
+        c = misturar(c, VIOLETA, entre(0.55F, 0.8F, m) * 0.55F * alto);
+        c = misturar(c, VERDE, entre(0.6F, 0.85F, n) * 0.5F * alto);
+        c = misturar(c, GELO, entre(8.2F, 10.4F, p.y) * 0.45F);
+        return misturar(c, NEVE, frente * entre(5, 9, p.y) * 0.8F);
     }
 
-    private void lasca(Osso o, Vector3f base, Vector3f ponta, float larg) {
-        Vector3f m = new Vector3f(base).lerp(ponta, 0.35F), d = new Vector3f(ponta).sub(base).normalize();
-        a.tubo(o, METAL, 5, 3, new float[][]{{base.x, base.y, base.z, larg * 0.7F, larg * 0.6F}, {m.x, m.y, m.z, larg, larg * 0.8F}, {ponta.x, ponta.y, ponta.z, 0.01F, 0.01F}}, Math.abs(d.y) > 0.8F ? FRENTE : CIMA, 2, null,
-                (u, v, p) -> misturar(misturar(FUNDO, GELO, v * 1.4F), v > 0.6F ? CLARO : VERDE, 0.35F * v));
+    private static Tinta pele() {
+        return (u, v, p) -> gelo(p);
     }
 
-    private void veio(Osso o, float larg, float[]... k) {
-        float[][] q = new float[k.length][];
-        for (int i = 0; i < k.length; i++) q[i] = new float[]{k[i][0], k[i][1], k[i][2], larg, larg};
-        a.tubo(o, LUZ, 4, k.length * 4, q, v(0.3F, 1, 0.2F).normalize(), 2, null, (u, v, p) -> misturar(VERDE, 0xC8B0FF, v));
+    /** Lâmina de pelo de cristal: raiz funda e ponta que acende. */
+    private void mecha(Osso o, Vector3f base, Vector3f ponta, Vector3f fora, float arco, float larg, int brilho) {
+        int c = gelo(base);
+        a.lamina(o, CRISTAL, base, ponta, fora, arco, larg, 4, (u, v, p) -> v < 0.75F ? misturar(vezes(c, 0.8F), misturar(c, GELO, 0.5F), v * 1.3F) : misturar(c, brilho, 0.85F));
+    }
+
+    private void gema(Osso o, Vector3f p, Vector3f fora, float r) {
+        a.facetado = true;
+        a.bola(o, CRISTAL, p.x, p.y, p.z, r * 1.25F, r * 1.25F, r * 1.25F, 7, 5, 2, null, lisa(NEVE));
+        Vector3f q = new Vector3f(p).fma(r * 0.45F, fora);
+        a.bola(o, LUZ, q.x, q.y, q.z, r, r, r, 6, 5, 2, null, (u, v, x) -> misturar(VERDE, 0xFFFFFF, v));
+        a.facetado = false;
+    }
+
+    /** Fileiras desencontradas de lâminas, todas penteadas para trás, deixando a barriga à mostra. */
+    private void pelagem(Osso o, float[][] k, Vector3f cima, Relevo r, float de, float ate, int fileiras, int porVolta, float comp, float larg, Vector3f pente, float barriga) {
+        for (int l = 0; l < fileiras; l++) {
+            float v = de + (ate - de) * l / Math.max(1, fileiras - 1);
+            for (int i = 0; i < porVolta; i++) {
+                float u = (i + (l % 2) * 0.5F) / porVolta;
+                if (barriga > 0 && morro(u, 0.75F, barriga) > 0) continue;
+                Vector3f b = naPele(k, cima, 2, r, u, v);
+                float[] c = chave(k, v);
+                Vector3f fora = new Vector3f(b).sub(c[0], c[1], c[2]).normalize();
+                float t = comp * a.entreAcaso(0.8F, 1.2F);
+                mecha(o, b.fma(-0.12F, fora), new Vector3f(b).fma(0.3F * t, fora).fma(t, pente), fora, 0.1F * t, larg * a.entreAcaso(0.85F, 1.15F), i % 3 == 0 ? VERDE : i % 3 == 1 ? NEVE : 0xC8B4FF);
+            }
+        }
     }
 
     public Boreal() {
-        a.facetado = true;
-        a.grao = 0.04F;
-        corpo = raiz.filho(0, 8.4F, 0);
-        Relevo r = (u, v) -> 1 + 0.09F * (float) Math.sin(u * 31 + v * 23);
-        a.tubo(corpo, METAL, 9, 11, TRONCO, CIMA, 2, r, cristal());
-        pescoco = corpo.filho(0, 9.4F, 3.6F);
-        a.tubo(pescoco, METAL, 8, 7, GOLA, FRENTE, 2, r, cristal());
-        cabeca = pescoco.filho(0, 14.3F, 5.9F);
-        a.tubo(cabeca, METAL, 9, 12, CARA, CIMA, 2, null, cristal());
-        queixo = cabeca.filho(0, 14, 7);
-        a.tubo(queixo, METAL, 6, 5, new float[][]{{0, 13.85F, 6.9F, 0.6F, 0.25F}, {0, 13.65F, 8.2F, 0.46F, 0.2F}, {0, 13.6F, 9.3F, 0.18F, 0.1F}}, CIMA, 2, null, (u, v, p) -> misturar(FUNDO, GELO, v));
-        a.bola(cabeca, METAL, 0, 14.16F, 9.85F, 0.24F, 0.2F, 0.2F, 7, 5, 2, null, lisa(0x16285C));
-        for (int i = 0; i < 2; i++) {
-            float s = i == 0 ? -1 : 1;
-            // Olho sem pupila, comprido, com o rabo subindo para a têmpora.
-            a.tubo(cabeca, LUZ, 6, 8, new float[][]{{s * 0.62F, 14.75F, 8.05F, 0.02F, 0.02F}, {s * 0.98F, 14.98F, 7.35F, 0.13F, 0.2F}, {s * 1.24F, 15.4F, 6.3F, 0.02F, 0.02F}}, CIMA, 2, null, lisa(0xE8FFF6));
-            orelha[i] = cabeca.filho(s * 0.7F, 15.6F, 5.6F);
-            lasca(orelha[i], v(s * 0.65F, 15.4F, 5.6F), v(s * 2.1F, 19.2F, 3.2F), 0.62F);
-            lasca(orelha[i], v(s * 0.95F, 15.3F, 5.1F), v(s * 2.6F, 17.2F, 2.6F), 0.42F);
-            veio(orelha[i], 0.05F, new float[]{s * 0.8F, 15.9F, 5.85F}, new float[]{s * 1.4F, 17.4F, 5}, new float[]{s * 1.95F, 18.8F, 3.7F});
-            veio(corpo, 0.07F, new float[]{s * 1.05F, 9.7F, 3.2F}, new float[]{s * 1.6F, 9.1F, 1}, new float[]{s * 1.42F, 8.9F, -1.6F}, new float[]{s * 1.5F, 8.7F, -4});
+        a.grao = 0.025F;
+        corpo = raiz.filho(0, 7.9F, 0);
+        a.tubo(corpo, CRISTAL, 26, 26, TRONCO, CIMA, 2, null, pele());
+        pelagem(corpo, TRONCO, CIMA, null, 0.9F, 0.14F, 11, 15, 1.5F, 0.42F, v(0, 0.06F, -1).normalize(), 0.13F);
+        pescoco = corpo.filho(0, 9, 3.8F);
+        a.tubo(pescoco, CRISTAL, 22, 14, GOLA, FRENTE, 2, null, pele());
+        // Gola farta, mais comprida no peito.
+        for (int l = 0; l < 7; l++) {
+            float v = 0.92F - 0.13F * l;
+            for (int i = 0; i < 17; i++) {
+                float u = (i + (l % 2) * 0.5F) / 17, peito = morro(u, 0.25F, 0.3F), t = a.entreAcaso(1.7F, 2.3F) * (1 + 0.35F * peito);
+                Vector3f b = naPele(GOLA, FRENTE, 2, null, u, v);
+                float[] c = chave(GOLA, v);
+                Vector3f fora = new Vector3f(b).sub(c[0], c[1], c[2]).normalize();
+                mecha(pescoco, b.fma(-0.15F, fora), new Vector3f(b).fma(0.42F * t, fora).add(0, -0.72F * t, -0.45F * t * (1 - 1.1F * peito)), fora, 0.16F * t, 0.44F, i % 2 == 0 ? NEVE : VERDE);
+            }
         }
-        // Estrela na testa.
-        for (int i = 0; i < 4; i++) {
-            float g = i * (float) Math.PI / 2, l = i % 2 == 0 ? 0.75F : 0.42F;
-            a.tufo(cabeca, LUZ, v(0, 15.75F, 6.6F), v((i % 2 == 0 ? 0 : 1) * (i == 1 ? l : -l), 15.75F + (i == 0 ? l * 0.5F : i == 2 ? -l * 0.25F : 0), 6.6F + (i == 0 ? -l : i == 2 ? l : 0)), v(0, 0.05F, 0), 0.13F, 0.13F, 2, lisa(CLARO));
-        }
-        // Crina de lascas, das orelhas ao meio das costas.
-        for (int i = 0; i < 15; i++) {
-            float t = i / 14F, l = 2.6F - 1.5F * t;
-            Vector3f b = t < 0.6F ? naPele(GOLA, FRENTE, 2, null, 0.75F, 0.95F - t * 1.5F) : v(0, 10.4F - (t - 0.6F) * 1.5F, 2.4F - (t - 0.6F) * 11);
-            Osso o = t < 0.6F ? pescoco : corpo;
-            for (int s = -1; s <= 1; s++) lasca(o, v(b.x + s * 0.4F, b.y - 0.2F * Math.abs(s), b.z), v(b.x + s * (0.9F + 0.3F * a.entreAcaso(0, 1)), b.y + l * (s == 0 ? 0.75F : 0.45F), b.z - l * (0.7F + 0.4F * a.entreAcaso(0, 1))), 0.36F);
-        }
-        for (int i = 0; i < 9; i++) {
-            float x = (i % 3 - 1) * 0.6F, y = 10 - 0.75F * (i / 3);
-            lasca(corpo, v(x, y, 4 - 0.25F * (i / 3)), v(x * 1.7F, y - 1.9F, 4.9F - 0.3F * (i / 3)), 0.34F);
-        }
-        pernas();
-        for (int i = 0; i < 3; i++) {
-            float x = (i - 1) * 0.55F;
-            cauda[i] = corpo.filho(x, 8.7F, -5);
-            a.tubo(cauda[i], METAL, 7, 6, new float[][]{{x, 8.7F, -4.7F, 0.4F, 0.4F}, {x * 1.3F, 8.9F, -6.4F, 0.62F, 0.62F}, {x * 1.6F, 9.2F, -8.4F, 0.42F, 0.42F}, {x * 1.8F, 9.6F, -10.4F, 0.02F, 0.02F}}, CIMA, 2, null, (u, v, p) -> misturar(GELO, v > 0.5F ? VERDE : VIOLETA, 0.5F));
-            for (int k = 0; k < 5; k++) lasca(cauda[i], v(x * 1.3F, 8.9F, -5.8F - k * 0.55F), v(x * 1.3F + (float) Math.cos(k * 2.3F) * 0.9F, 8.9F + (float) Math.sin(k * 2.3F) * 0.9F, -7.9F - k * 0.6F), 0.24F);
-        }
+        cabeca = pescoco.filho(0, 13, 6.4F);
+        queixo = cabeca.filho(0, 13.1F, 7.6F);
+        rosto();
+        for (int i = 0; i < 4; i++) perna(i);
+        for (int i = 0; i < 3; i++) rabo(i);
+        raiz.assar(2.4F, 1.5F);
     }
 
-    private void pernas() {
-        for (int i = 0; i < 4; i++) {
-            float s = i % 2 == 0 ? -1 : 1, z = i < 2 ? 2.9F : -3.6F;
-            boolean tras = i >= 2;
-            coxa[i] = corpo.filho(s * 1.2F, 8.4F, z);
-            float jz = tras ? z - 0.9F : z + 0.2F;
-            canela[i] = coxa[i].filho(s * 1.5F, 4.4F, jz);
-            a.tubo(coxa[i], METAL, 7, 5, tras ? new float[][]{{s * 1.1F, 8.9F, z, 0.8F, 1.3F}, {s * 1.45F, 7, z + 0.5F, 0.72F, 1.1F}, {s * 1.5F, 5.6F, z + 0.2F, 0.5F, 0.62F}, {s * 1.5F, 4.3F, jz, 0.36F, 0.42F}}
-                    : new float[][]{{s * 1.1F, 9, z, 0.7F, 1.05F}, {s * 1.4F, 7.2F, z - 0.1F, 0.6F, 0.8F}, {s * 1.5F, 4.3F, jz, 0.34F, 0.4F}}, FRENTE, 2, null, cristal());
-            a.tubo(canela[i], METAL, 6, 6, new float[][]{{s * 1.5F, 4.6F, jz, 0.36F, 0.42F}, {s * 1.5F, 2.6F, jz + (tras ? 0.35F : 0), 0.28F, 0.32F}, {s * 1.5F, 0.9F, jz + (tras ? 0.6F : 0.1F), 0.3F, 0.36F}, {s * 1.5F, 0.35F, jz + (tras ? 1 : 0.5F), 0.46F, 0.34F}}, FRENTE, 2, null, cristal());
-            for (int k = -1; k <= 1; k++) lasca(canela[i], v(s * 1.5F + k * 0.25F, 0.4F, jz + (tras ? 1.1F : 0.6F)), v(s * 1.5F + k * 0.42F, 0.05F, jz + (tras ? 2.1F : 1.6F)), 0.17F);
-            lasca(canela[i], v(s * 1.6F, 3.9F, jz - 0.2F), v(s * 2, 5.4F, jz - 1.7F), 0.24F);
-            veio(canela[i], 0.045F, new float[]{s * 1.72F, 4.4F, jz + 0.1F}, new float[]{s * 1.74F, 2.6F, jz + (tras ? 0.35F : 0)}, new float[]{s * 1.74F, 1, jz + (tras ? 0.6F : 0.1F)});
+    private void rosto() {
+        a.tubo(cabeca, CRISTAL, 40, 34, CARA, CIMA, 2.1F, FEICAO, (u, v, p) -> {
+            // Máscara azul da testa ao focinho; bochechas e queixo de neve.
+            float mascara = morro(u, 0.25F, 0.2F) * entre(0.95F, 0.6F, v);
+            int c = misturar(NEVE, AZUL, mascara * 0.95F);
+            if (v > 0.55F && u > 0.62F && u < 0.88F) return 0x2A3A86;
+            return misturar(c, GELO, 0.25F + 0.2F * mancha(p, 1.2F, 4));
+        });
+        a.bola(cabeca, METAL, 0, 13.02F, 10.88F, 0.36F, 0.27F, 0.26F, 10, 7, 2.4F, null, lisa(0x101A4C));
+        a.tubo(queixo, CRISTAL, 16, 10, new float[][]{{0, 12.65F, 7.4F, 1.1F, 0.45F}, {0, 12.45F, 8.8F, 0.8F, 0.34F}, {0, 12.4F, 9.9F, 0.42F, 0.24F}, {0, 12.45F, 10.4F, 0.12F, 0.12F}}, CIMA, 2, null, lisa(NEVE));
+        for (int s = -1; s <= 1; s += 2) {
+            Vector3f o = naPele(CARA, CIMA, 2.1F, FEICAO, s > 0 ? 0.115F : 0.385F, 0.51F), fora = v(s * 0.72F, 0.36F, 0.6F).normalize(), l = v(0.62F, 0.34F * s, -s * 0.72F);
+            l.fma(-l.dot(fora), fora).normalize();
+            Vector3f alto = fora.cross(l, new Vector3f()).normalize(), c = new Vector3f(o).fma(-0.1F, fora);
+            // Contorno escuro, íris verde acesa e pupila em fenda.
+            for (int k = 0; k < 2; k++) {
+                int camada = k;
+                float larg = k == 0 ? 0.74F : 0.56F, h = k == 0 ? 0.44F : 0.31F;
+                a.folha(cabeca, k == 0 ? METAL : LUZ, 16, 10, (u, v) -> {
+                    float x = 1 - 2 * u, y = 1 - 2 * v, q = (float) Math.sqrt(Math.max(0, 1 - x * x));
+                    return new Vector3f(c).fma(x * larg, l).fma(y * q * h, alto).fma(0.13F + 0.05F * camada + 0.14F * (float) Math.sqrt(Math.max(0, 1 - x * x * 0.8F - y * y * 0.6F)), fora);
+                }, 0.04F, (u, v, p) -> {
+                    if (camada == 0) return 0x0E1748;
+                    float x = (1 - 2 * u) * larg, y = (1 - 2 * v) * h;
+                    if (Math.abs(x) < 0.055F) return 0x06122E;
+                    if (Math.hypot(x + 0.16F, y - 0.12F) < 0.07F) return 0xFFFFFF;
+                    return misturar(0xD8FFF0, VERDE, entre(0.05F, 0.5F, (float) Math.hypot(x, y * 1.5F)));
+                }, lisa(0x0E1748));
+            }
+            // Bochecha em leque.
+            for (int f = 0; f < 3; f++) for (int i = 0; i < 6; i++) {
+                float u = (s > 0 ? 0.1F - i * 0.045F : 0.4F + i * 0.045F) + 1, t = a.entreAcaso(1.3F, 1.8F) * (1 - 0.06F * i);
+                Vector3f b = naPele(CARA, CIMA, 2.1F, FEICAO, u % 1, 0.34F - 0.08F * f);
+                mecha(cabeca, v(b.x - s * 0.15F, b.y, b.z), v(b.x + s * 0.62F * t, b.y - 0.34F * t + 0.06F * i, b.z - 0.72F * t), v(s, 0.1F, 0.3F).normalize(), 0.14F * t, 0.36F, i % 2 == 0 ? NEVE : VERDE);
+            }
+            int i = s < 0 ? 0 : 1;
+            orelha[i] = cabeca.filho(s * 1.05F, 15.1F, 6.1F);
+            Vector3f base = v(s * 1.15F, 14.9F, 6.2F), ponta = v(s * 2.15F, 18.6F, 5.1F), eixo = new Vector3f(ponta).sub(base), abre = v(1, 0.25F * -s, s * 0.45F).normalize(), fundo = eixo.cross(abre, new Vector3f()).normalize();
+            if (fundo.z > 0) fundo.negate();
+            Forma f = (u, v) -> {
+                float x = 1 - 2 * u, q = 1.15F * (1 - (float) Math.pow(v, 1.5)) + 0.01F;
+                return new Vector3f(base).fma(v, eixo).fma(x * q, abre).fma((1 - x * x) * q * 0.6F, fundo);
+            };
+            // Por dentro a luz atravessa: rosa-violeta perto da raiz, verde na ponta.
+            a.folha(orelha[i], CRISTAL, 12, 16, f, 0.14F, (u, v, p) -> u < 0.14F || u > 0.86F ? NEVE : misturar(0xB47CFF, VERDE, v), (u, v, p) -> misturar(AZUL, v > 0.7F ? NOITE : GELO, 0.4F + 0.4F * v));
+            for (int k = 0; k < 6; k++) {
+                float x = k % 2 == 0 ? 0.45F : -0.45F, h = 0.04F + 0.07F * k;
+                Vector3f b = f.em(0.5F - x * 0.6F, h);
+                mecha(orelha[i], b, new Vector3f(b).fma(0.3F, eixo).fma(-0.4F, fundo).fma(-x * 0.5F, abre), new Vector3f(fundo).negate(), 0.1F, 0.22F, NEVE);
+            }
+        }
+        for (int i = 0; i < 9; i++) {
+            float x = (i - 4) * 0.24F;
+            mecha(cabeca, v(x, 15.35F - 0.03F * (i - 4) * (i - 4), 6.4F), v(x * 1.9F, 16.1F, 5 - 0.5F * a.entreAcaso(0, 1)), v(0, 1, 0.3F).normalize(), 0.25F, 0.27F, i % 2 == 0 ? NEVE : VERDE);
+        }
+        // Nuca coberta, para quem vai montado.
+        for (int l = 0; l < 4; l++) for (int i = 0; i < 12; i++) {
+            float u = (i + (l % 2) * 0.5F) / 12, v = 0.3F - 0.075F * l, t = a.entreAcaso(1.2F, 1.6F);
+            if (morro(u, 0.75F, 0.16F) > 0) continue;
+            Vector3f b = naPele(CARA, CIMA, 2.1F, FEICAO, u, v);
+            float[] c = chave(CARA, v);
+            Vector3f fora = new Vector3f(b).sub(c[0], c[1], c[2]).normalize();
+            mecha(cabeca, b.fma(-0.1F, fora), new Vector3f(b).fma(0.35F * t, fora).add(0, -0.25F * t, -0.85F * t), fora, 0.13F * t, 0.42F, i % 2 == 0 ? NEVE : VERDE);
+        }
+        gema(cabeca, v(0, 15.28F, 7.25F), v(0, 0.75F, 0.66F), 0.3F);
+    }
+
+    private void perna(int i) {
+        float s = i % 2 == 0 ? -1 : 1;
+        boolean tras = i >= 2;
+        float z = tras ? -4.2F : 3;
+        coxa[i] = corpo.filho(s * 1.5F, 7.8F, z);
+        canela[i] = coxa[i].filho(s * 1.85F, tras ? 4.6F : 4.4F, tras ? z + 0.9F : z - 0.15F);
+        pata[i] = canela[i].filho(s * 1.85F, tras ? 2.3F : 1.1F, tras ? z - 1 : z + 0.1F);
+        Vector3f x = v(1, 0, 0);
+        float[][] k = tras ? new float[][]{{s * 1.2F, 8.6F, z - 0.2F, 1.7F, 1.1F}, {s * 1.75F, 7, z + 0.3F, 1.75F, 1.15F}, {s * 1.9F, 5.6F, z + 0.9F, 1.15F, 0.9F}, {s * 1.85F, 4.5F, z + 0.6F, 0.82F, 0.72F}, {s * 1.85F, 3.2F, z - 0.6F, 0.55F, 0.52F}, {s * 1.85F, 2.2F, z - 0.95F, 0.48F, 0.48F}, {s * 1.85F, 1, z - 0.5F, 0.5F, 0.55F}, {s * 1.85F, 0.5F, z + 0.1F, 0.42F, 0.72F}}
+                : new float[][]{{s * 1.3F, 8.9F, z, 1.5F, 1}, {s * 1.75F, 7.4F, z + 0.1F, 1.35F, 0.98F}, {s * 1.9F, 5.8F, z - 0.1F, 0.9F, 0.78F}, {s * 1.85F, 4.4F, z - 0.15F, 0.66F, 0.62F}, {s * 1.85F, 2.8F, z, 0.54F, 0.52F}, {s * 1.85F, 1.6F, z + 0.1F, 0.5F, 0.52F}, {s * 1.85F, 0.9F, z + 0.35F, 0.52F, 0.6F}, {s * 1.85F, 0.48F, z + 0.9F, 0.42F, 0.74F}};
+        a.membro(new Osso[]{coxa[i], canela[i], pata[i]}, new float[]{3 / 7F, 5 / 7F}, 0.12F, CRISTAL, 18, 35, k, x, 2, null, pele());
+        // Pelo na coxa e na parte de trás da perna.
+        for (int l = 0; l < 4; l++) for (int j = 0; j < 5; j++) {
+            Vector3f b = naPele(k, x, 2, null, s > 0 ? 0.1F + 0.075F * j + 0.03F * (l % 2) : 0.9F - 0.075F * j - 0.03F * (l % 2), 0.07F + 0.085F * l), fora = v(s, 0.05F, 0);
+            float t = a.entreAcaso(1.1F, 1.5F);
+            mecha(coxa[i], v(b.x - s * 0.1F, b.y, b.z), v(b.x + s * 0.22F * t, b.y - 0.85F * t, b.z - 0.6F * t), fora, 0.13F * t, 0.4F, j % 2 == 0 ? NEVE : VERDE);
+        }
+        for (int l = 0; l < 4; l++) {
+            float y = (tras ? 4.4F : 4.8F) - 0.55F * l, zz = (tras ? z - 0.15F - 0.4F * l : z - 0.65F);
+            mecha(canela[i], v(s * 1.85F, y, zz), v(s * (1.95F + 0.1F * (l % 2)), y - 0.5F, zz - 1.35F + 0.12F * l), v(s * 0.3F, 0.8F, -0.4F).normalize(), 0.1F, 0.3F, VERDE);
+        }
+        float pz = tras ? z + 0.35F : z + 1.05F;
+        for (int d = -1; d <= 1; d++) {
+            float dx = s * 1.85F + d * 0.42F;
+            a.tubo(pata[i], CRISTAL, 9, 6, new float[][]{{dx, 0.52F, pz - 0.3F, 0.3F, 0.3F}, {dx + d * 0.08F, 0.5F, pz + 0.35F, 0.32F, 0.34F}, {dx + d * 0.1F, 0.26F, pz + 0.85F, 0.2F, 0.2F}}, CIMA, 2, null, lisa(NOITE));
+            a.tufo(pata[i], LUZ, v(dx + d * 0.1F, 0.32F, pz + 0.75F), v(dx + d * 0.14F, 0.05F, pz + 1.35F), v(0, 0.12F, 0), 0.11F, 0.12F, 3, (u, v, p) -> misturar(VERDE, 0xFFFFFF, v));
+        }
+        if (!tras) gema(coxa[i], v(s * 2.5F, 8.1F, z + 0.1F), v(s, 0.1F, 0), 0.42F);
+    }
+
+    private void rabo(int n) {
+        // Cheia como a de uma raposa: fina na raiz, gorda no meio, com três camadas de penas de cristal.
+        float x = (n - 1) * 0.5F, y = 8.2F, z = -5.4F;
+        float[] grossa = {0.55F, 0.95F, 1.25F, 1.2F, 0.8F, 0.05F}, juntas = new float[GOMOS - 1];
+        float[][] k = new float[GOMOS + 1][];
+        for (int g = 0; g <= GOMOS; g++) {
+            if (g < GOMOS) cauda[n][g] = (g == 0 ? corpo : cauda[n][g - 1]).filho(x, y, z - g * GOMO);
+            if (g > 0 && g < GOMOS) juntas[g - 1] = (float) g / GOMOS;
+            k[g] = new float[]{x, y, z - g * GOMO, grossa[g], grossa[g]};
+        }
+        int fim = n == 1 ? VERDE : VIOLETA;
+        a.membro(cauda[n], juntas, 0.5F / GOMOS, CRISTAL, 14, GOMOS * 5, k, CIMA, 2, null, (u, v, p) -> misturar(misturar(AZUL, GELO, v), fim, entre(0.45F, 1, v) * 0.8F));
+        for (int g = 0; g < GOMOS; g++) for (int l = 0; l < 2; l++) {
+            int volta = g < 1 ? 7 : 10;
+            for (int i = 0; i < volta; i++) {
+                float q = (i + (l + g) % 2 * 0.5F) * 6.283F / volta, c = (float) Math.cos(q), s = (float) Math.sin(q), v = (g + l * 0.5F) / GOMOS, w = chave(k, v)[3], t = a.entreAcaso(2, 2.7F) * (0.8F + 0.06F * g), onde = z - (g + l * 0.5F) * GOMO;
+                int cor = misturar(misturar(AZUL, GELO, 0.3F + 0.5F * v), fim, entre(0.3F, 0.9F, v) * 0.75F), brilho = i % 2 == 0 ? NEVE : fim;
+                a.lamina(cauda[n][g], CRISTAL, v(x + c * w * 0.9F, y + s * w * 0.9F, onde), v(x + c * (w + 0.26F * t), y + s * (w + 0.26F * t), onde - t), v(c, s, 0), 0.1F * t, 0.44F, 4, (u, e, p) -> e < 0.75F ? misturar(vezes(cor, 0.8F), cor, e) : misturar(cor, brilho, 0.8F));
+            }
         }
     }
 
@@ -108,34 +220,48 @@ public final class Boreal {
     public void posar(float t, float passo, float anda, float voo, float golpe, float sopro, float olhaLado, float olhaAlto) {
         raiz.parado();
         float p = passo * 0.42F, respira = (float) Math.sin(t * 0.07F);
-        corpo.y = 0.08F * respira + 0.3F * anda * Math.abs((float) Math.sin(p)) + 0.3F * voo;
-        corpo.rx = -0.3F * voo + 0.03F * anda * (float) Math.sin(p * 2);
-        pescoco.rx = 0.05F * respira + 0.12F * anda + 0.2F * voo - 0.35F * sopro;
-        pescoco.ry = olhaLado * 0.5F;
-        cabeca.ry = olhaLado * 0.5F;
-        cabeca.rx = olhaAlto + 0.15F - 0.05F * anda + 0.45F * sopro;
-        queixo.rx = 0.05F + 0.65F * sopro;
-        for (int i = 0; i < 2; i++) orelha[i].rx = -0.1F * anda - 0.35F * voo - 0.3F * sopro + 0.05F * (float) Math.sin(t * 0.11F + i * 2);
+        corpo.y = 0.08F * respira + 0.25F * anda * (float) Math.sin(p * 2) + 0.3F * voo;
+        corpo.rx = -0.26F * voo + 0.04F * anda * (float) Math.sin(p * 2 + 0.8F);
+        corpo.rz = 0.025F * anda * (float) Math.sin(p);
+        pescoco.rx = 0.03F * respira + 0.14F * anda + 0.2F * voo - 0.3F * sopro;
+        pescoco.ry = olhaLado * 0.45F;
+        cabeca.ry = olhaLado * 0.55F;
+        cabeca.rx = olhaAlto + 0.06F - 0.08F * anda + 0.36F * sopro;
+        cabeca.rz = 0.05F * (float) Math.sin(t * 0.023F) * (1 - anda);
+        queixo.rx = 0.03F + 0.6F * sopro;
+        for (int i = 0; i < 2; i++) {
+            orelha[i].rx = -0.15F * anda - 0.45F * voo - 0.35F * sopro;
+            orelha[i].rz = (i == 0 ? 1 : -1) * 0.3F * Math.max(0, 1 - Math.abs((t + i * 53) % 120 - 5) / 4);
+        }
         for (int i = 0; i < 4; i++) {
-            // Trote: patas cruzadas juntas.
             double f = p + (i == 0 || i == 3 ? 0 : Math.PI);
-            coxa[i].rx = -0.6F * anda * (float) Math.sin(f) + (i < 2 ? -0.9F : 0.95F) * voo;
-            canela[i].rx = 0.75F * anda * (float) Math.max(0, Math.cos(f)) + (i < 2 ? 1.1F : 0.5F) * voo;
+            boolean tras = i >= 2;
+            coxa[i].rx = -0.62F * anda * (float) Math.sin(f) + (tras ? 0.85F : -0.95F) * voo;
+            canela[i].rx = (tras ? 0.35F : 0.8F) * anda * (float) Math.max(0, Math.cos(f)) + (tras ? 0.35F : 0.9F) * voo;
+            pata[i].rx = -0.45F * (coxa[i].rx + canela[i].rx);
         }
         if (golpe > 0) {
             // Empina e bate com as duas patas da frente.
-            float sobe = entre(0, 0.35F, golpe), desce = entre(0.38F, 0.55F, golpe), g = sobe - desce;
+            float g = entre(0, 0.35F, golpe) - entre(0.38F, 0.55F, golpe);
             corpo.rx -= 0.55F * g;
-            corpo.y += 0.9F * g;
+            corpo.y += 0.7F * g;
             for (int i = 0; i < 2; i++) {
-                coxa[i].rx -= 1.3F * g;
-                canela[i].rx += 1.2F * g;
+                coxa[i].rx -= 1.2F * g;
+                canela[i].rx += 1.1F * g;
                 coxa[i + 2].rx += 0.5F * g;
             }
+            queixo.rx = Math.max(queixo.rx, 0.4F * g);
         }
-        for (int i = 0; i < 3; i++) {
-            cauda[i].ry = -(i - 1) * 0.42F + 0.14F * (float) Math.sin(t * 0.06F + i * 1.7F);
-            cauda[i].rx = 0.5F + (i == 1 ? 0.22F : 0) + 0.1F * (float) Math.cos(t * 0.05F + i) - 0.25F * anda;
+        for (int n = 0; n < 3; n++) for (int g = 0; g < GOMOS; g++) {
+            float onda = (float) Math.sin(t * 0.055F + n * 1.9F - g * 0.7F), sobe = (float) Math.cos(t * 0.045F + n * 1.3F - g * 0.6F);
+            Osso o = cauda[n][g];
+            if (g == 0) {
+                o.ry = -(n - 1) * 0.55F + 0.08F * onda;
+                o.rx = 0.42F + (n == 1 ? 0.28F : 0) + 0.06F * sobe - 0.3F * anda - 0.2F * voo;
+            } else {
+                o.rx = (g < 3 ? 0.2F : -0.24F) + 0.07F * sobe;
+                o.ry = 0.1F * onda;
+            }
         }
     }
 }

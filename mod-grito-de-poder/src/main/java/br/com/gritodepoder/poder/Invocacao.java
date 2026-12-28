@@ -163,7 +163,7 @@ public final class Invocacao {
     }
 
     public static Vec3 boca(RaposaBoreal m, float giro, Vec3 pes) {
-        return pes.add(Vec3.directionFromRotation(0, giro).scale(10.2 * m.getScale())).add(0, 13.2 * m.getScale(), 0);
+        return pes.add(Vec3.directionFromRotation(0, giro).scale(11.8 * m.getScale())).add(0, 12.3 * m.getScale(), 0);
     }
 
     /** Sopro de aurora: três faixas de luz que congelam quem estiver no caminho. */

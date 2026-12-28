@@ -252,7 +252,7 @@ def soldado():
 def grao():
     """Grão dos gigantes, em cinza: três faixas de 64x64 que se repetem (pele, pano, pelo), cada uma com 16 linhas de sobra, e uma lisa."""
     r = np.random.default_rng(4)
-    t = np.full((320, 64), 255.0)
+    t = np.full((400, 64), 255.0)
 
     def borrar(m, vert, lado):
         for eixo, n in ((0, vert), (1, lado)):
@@ -266,6 +266,15 @@ def grao():
     for i, m in enumerate((pele, pano, pelo)):
         m = np.clip(232 + m, 150, 255)
         t[i * 80:i * 80 + 80] = np.vstack([m, m[:16]])
+    # Gelo: nuvens presas lá dentro, trincas finas claras e um pontilhado de bolhas.
+    gelo = 226 + borrar(r.normal(size=(64, 64)), 6, 6) * 9 + borrar(r.normal(size=(64, 64)), 2, 2) * 4
+    for _ in range(26):
+        a, b, g = r.integers(0, 64), r.integers(0, 64), r.uniform(0, np.pi)
+        for k in range(int(r.integers(6, 26))):
+            gelo[int(a + k * np.sin(g)) % 64, int(b + k * np.cos(g)) % 64] += r.uniform(16, 34)
+    gelo[r.integers(0, 64, 40), r.integers(0, 64, 40)] += 26
+    gelo = np.clip(gelo, 165, 255)
+    t[320:400] = np.vstack([gelo, gelo[:16]])
     c = t.round().astype(np.uint8)
     return Image.fromarray(np.dstack([c, c, c, np.full_like(c, 255)]), "RGBA")
 
