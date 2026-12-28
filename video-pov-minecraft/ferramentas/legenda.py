@@ -11,3 +11,11 @@ def escrever(pasta, palavras, estilos):
         forte = p.isupper() and len(p.strip('.,!?…')) > 1; e = min(122 if forte else 100, int(100 * 13 / max(1, len(p))) if len(p) > 11 else 999)
         l.append(f'Dialogue: 0,{tempo(a)},{tempo(b)},{q},{{\\pos(540,{int(1920 * estilos[q][1])})\\fscx{int(e * .7)}\\fscy{int(e * .7)}\\t(0,70,\\fscx{int(e * 1.08)}\\fscy{int(e * 1.08)})\\t(70,130,\\fscx{e}\\fscy{e})}}{p}')
     (Path(pasta) / 'legenda.ass').write_text('\n'.join(l) + '\n')
+def filme(pasta, falas, cores, letreiros=()):
+    """legenda de cinema, frase por frase, embaixo; letreiros = [(início, fim, texto, tamanho, y, cor)]"""
+    l = ['[Script Info]', 'PlayResX: 1920', 'PlayResY: 1080', 'WrapStyle: 0', '', '[V4+ Styles]', 'Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV', 'Style: titulo,Poppins ExtraBold,120,&H00FFFFFF,&H00101014,&H80000000,0,1,5,4,5,60,60,0']
+    for q, c in cores.items(): l.append(f'Style: {q},Poppins ExtraBold,62,&H00FFFFFF,{cor(c)},&H80000000,0,1,5,2,2,160,160,96')
+    l += ['', '[Events]', 'Format: Layer, Start, End, Style, MarginL, MarginR, MarginV, Effect, Text']
+    for q, a, b, t in falas: l.append(f'Dialogue: 0,{tempo(a)},{tempo(b)},{q},0,0,0,,{{\\fad(60,90)}}{t}')
+    for a, b, t, k, y, c in letreiros: l.append(f'Dialogue: 1,{tempo(a)},{tempo(b)},titulo,0,0,0,,{{\\an5\\pos(960,{y})\\fs{k}\\1c{cor(c)}\\fad(350,450)\\fsp2\\t(\\fsp10)}}{t}')
+    (Path(pasta) / 'legenda.ass').write_text('\n'.join(l) + '\n')

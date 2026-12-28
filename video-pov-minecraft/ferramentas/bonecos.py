@@ -663,3 +663,26 @@ def rei(p, skin):
         t.peca(n, 'corpo', '#55555c', (-3, -1.4, -3), (6, 3, 6), (x, .4, 0), giro=(0, 0, 10 * l)); t.peca(n + 'p', n, '#1c1c20', (-.8, -4.6, -.8), (1.6, 4, 1.6), (1.4 * l, -1, 0), giro=(0, 0, 28 * l)); t.peca(n + 'q', n, '#26262b', (-.6, -3.4, -.6), (1.2, 3, 1.2), (-1 * l, -1, 0), giro=(0, 0, 12 * l))
     for i in range(5): t.peca(f'ca{i}', 'corpo', '#232327' if i % 2 else '#2f2f34', (-1.1, 0, 0), (2.3, 11, .5), (-4.4 + i * 2.2, .4, 2.6), giro=(9, 0, 0)); t.peca(f'cb{i}', f'ca{i}', '#6d6d74' if i % 2 else '#85858c', (-1.1, 0, 0), (2.3, 9 - (i * 3) % 4, .5), (0, 11, 0), giro=(5, 0, 0))
     v = t.salvar(p, 'rei', 1.16); return v
+def gente(p, skin, nome, olhos=None, boca=None):
+    """qualquer skin (64x32, 64x64 ou 128x128) vira personagem; olhos = [(coluna, linha, largura, altura, cor da pálpebra)], boca = (linha, cor)"""
+    im = Image.open(skin).convert('RGBA'); q = im.resize((64, 64 * im.height // im.width), 0) if im.width != 64 else im; base = Image.new('RGBA', (64, 64)); base.paste(q, (0, 0))
+    if q.height == 32: base.paste(q.crop((0, 16, 16, 32)), (16, 48)); base.paste(q.crop((40, 16, 56, 32)), (32, 48))
+    t = Tela(90 + len(nome)); t.im.paste(base, (0, 0))
+    for n, o in zip(('fechD', 'fechE'), olhos or ()): c, l, w, h, cor_ = o; t.peca(n, 'cabeca', cor_, (0, 0, -.55), (w, h, 1), (c - 4, l - 8, -4), infla=.02)
+    if boca: t.peca('boca', 'cabeca', boca[1], (-1, 0, -.6), (2, 1, 1), (0, boca[0] - 8, -4), infla=-.02)
+    v = t.salvar(p, nome); v['fino'] = q.height == 64 and base.crop((54, 20, 56, 32)).getextrema()[3][1] == 0; return v
+def chama(p, nome='chama', quadros=8, tinge=None):
+    """fogo do jogo em 3D: seis folhas em volta do eixo, com a animação original. No roteiro, a folha j do quadro f é "j_f"; o pé fica em y=0"""
+    from pathlib import Path
+    t = Tela(97)
+    for j in range(6): t.peca(f'e{j}', 'corpo', '#ff8a2a', (-.5, -.5, -.5), (1, 1, 1), (0, 24, 0), giro=(0, j * 60, 0), infla=-.49)
+    v = t.salvar(p, nome); im = bloco_do_jogo('fire_0'); n = im.height // 16
+    for f in range(quadros):
+        q = im.crop((0, 16 * (f * n // quadros), 16, 16 * (f * n // quadros) + 16))
+        if tinge: g = q.convert('L'); q = Image.merge('RGBA', [g.point(lambda x, k=k: min(255, int(x * k))) for k in tinge] + [q.getchannel('A')])
+        q.resize((256, 256), 0).save(p / f'{nome}_{f}.png')
+        for j in range(6): colar(v, f'{j}_{f}', f'{nome}_{f}.png', -8, -16, 16, 16, -3.5, f'e{j}')
+    return v
+def raios_luz(p, n=6):
+    """barras acesas para feixes ("g0"...) e o miolo mais claro ("n0"...)"""
+    t = Tela(98); [(t.peca(f'g{i}', 'corpo', '#cfe6ff', (-1, -7, -1), (2, 14, 2), (0, 24, 0), brilha=True), t.peca(f'n{i}', 'corpo', '#ffffff', (-1, -7, -1), (2, 14, 2), (0, 24, 0), brilha=True)) for i in range(n)]; return t.salvar(p, 'raios_luz')

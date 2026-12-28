@@ -7,7 +7,7 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from estudio import *
 import bonecos, legenda
 RAIZ = Path(__file__).resolve().parent.parent
-CORES = dict(mel=('#7a3fb0', .83), eu=('#c22f2f', .72), juca=('#1f7a4a', .83))
+CORES = dict(shed=('#c22f2f', .8), iris=('#3b57c9', .8), agente=('#2a2a30', .8), nada=('#444444', .8), mel=('#7a3fb0', .83), eu=('#c22f2f', .72), juca=('#1f7a4a', .83))
 on = lambda c: E(1) if c else NADA
 def vetor(t, ks):
     """ks = [(tempo, valor ou tupla)], com passagem suave"""
