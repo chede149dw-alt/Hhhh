@@ -182,7 +182,7 @@ public final class Poses {
                 else bracos(m, -0.3F, 0, 1.45F, -0.3F, 0, -1.45F);
                 base(m, 0.35F);
             }
-            case EXPANSAO_DE_DOMINIO, CLONES_DAS_SOMBRAS, SENBONZAKURA, MAHORAGA -> {
+            case EXPANSAO_DE_DOMINIO, CLONES_DAS_SOMBRAS, SENBONZAKURA, MAHORAGA, RAPOSA_BOREAL -> {
                 // Selo com as duas mãos na altura do peito.
                 bracos(m, -1.15F + treme, -0.72F, 0, -1.15F - treme, 0.72F, 0);
                 base(m, 0.12F);

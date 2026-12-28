@@ -24,6 +24,8 @@ public final class Argila {
     private final Random acaso;
     /** Quanto cada face varia de tom. */
     public float grao = 0.05F;
+    /** Pedra lapidada: cada face com a sua própria luz, sem arredondar. */
+    public boolean facetado;
 
     public Argila(long semente) {
         acaso = new Random(semente);
@@ -131,7 +133,13 @@ public final class Argila {
                 uv[2] = uv[4] = u1 - fu;
                 uv[1] = uv[3] = v0 - fv;
                 uv[5] = uv[7] = v1 - fv;
-                o.face(new Vector3f[]{g[i][j], g[i][k], g[i + 1][k], g[i + 1][j]}, new Vector3f[]{n[i][j], n[i][k], n[i + 1][k], n[i + 1][j]}, uv, cor, mat);
+                Vector3f[] nn = {n[i][j], n[i][k], n[i + 1][k], n[i + 1][j]};
+                if (facetado) {
+                    Vector3f x = g[i + 1][k].sub(g[i][j], new Vector3f()).cross(g[i + 1][j].sub(g[i][k], new Vector3f()));
+                    if (x.lengthSquared() > 1e-12F) x.normalize();
+                    nn = new Vector3f[]{x, x, x, x};
+                }
+                o.face(new Vector3f[]{g[i][j], g[i][k], g[i + 1][k], g[i + 1][j]}, nn, uv, cor, mat);
                 if (cortes != null) for (int q = 0; q < 4; q++) o.pesar(q, peso(cortes, qual, i + (q >> 1), mole));
             }
             anda += passo;

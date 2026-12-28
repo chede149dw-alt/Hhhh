@@ -98,6 +98,7 @@ FALADO = {
     "rio_de_estrelas": ["rio de estrelas", "ríu dji istrelas", "rio das estrelas", "rio de estrela"],
     "cardume_celeste": ["cardume celeste", "cardúmi celésti", "cardume do céu, celeste", "cardumi celeste"],
     "ultima_estrela": ["última estrela", "úutima istrela", "a última estrela", "última istréla"],
+    "raposa_boreal": ["raposa boreal", "rapôza boreau", "raposa boreau", "raposa bôreal", "a raposa boreal"],
     "armadura_aries": ["armadura de áries", "armadura dji áris", "armadura áries", "armadúra de áris"],
     "armadura_touro": ["armadura de touro", "armadura dji tôro", "armadura touro", "armadúra de tôro"],
     "armadura_gemeos": ["armadura de gêmeos", "armadura dji gêmius", "armadura gêmeos", "armadúra de gêmius"],
@@ -127,7 +128,8 @@ FALADO = {
 ANTIGOS = set(list(FALADO)[:list(FALADO).index("hadouken")])
 
 """Conversa de jogo com palavras parecidas com as dos poderes: nada aqui pode soltar golpe."""
-CONVERSA = """que sol é esse | o carneiro me deu uma chifrada | olha a manada de vaca | quebrou o espelho | a maré subiu | prata e ouro | meio-dia eu almoço | meu jardim ficou bonito | que peso é esse | o fim do mundo | ferrão de abelha | flecha e arco | sobe a montanha | dá um salto aí | o rio secou | que estrela bonita | cardume de peixe | é a última vez | a última tocha
+CONVERSA = """tem uma raposa na neve | a raposa roubou a galinha | que frio boreal | bora real
+que sol é esse | o carneiro me deu uma chifrada | olha a manada de vaca | quebrou o espelho | a maré subiu | prata e ouro | meio-dia eu almoço | meu jardim ficou bonito | que peso é esse | o fim do mundo | ferrão de abelha | flecha e arco | sobe a montanha | dá um salto aí | o rio secou | que estrela bonita | cardume de peixe | é a última vez | a última tocha
 fiz uma armadura de ferro | armadura de diamante | armadura de couro | cadê a minha armadura | qual é o seu signo | sou de leão | tem um peixe no aquário | o touro correu | vem aqui, vem | olha a constelação | vidro de cristal | muralha da china
 espectro no nether | punho machucado | a leitura é legal | leva o gado | o rei ganhou | chama a galera | essa roupa é negra | me dê uma espada | me dá sua picareta | faz força aí | cadê o cavalo | ele ficou com raiva | cala a boca | escala a montanha
 executa o comando | a aurora boreal | outra vez isso | outra coisa | que dimensão é essa | portal da outra dimensão do nether | explodiu tudo | que explosão foi essa | a galáxia é grande | corrente de ferro | prende na corrente | ave maria | feliz ano novo

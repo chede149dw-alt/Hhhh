@@ -75,6 +75,7 @@ public class GritoDePoderCliente implements ClientModInitializer {
         HudRenderCallback.EVENT.register(Hud::desenhar);
         EntityRendererRegistry.register(GritoDePoder.GOLPE, NoopRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(DesenhoMahoraga.CAMADA, DesenhoMahoraga::criar);
+        EntityRendererRegistry.register(GritoDePoder.RAPOSA_BOREAL, DesenhoGigante.Cristalina::new);
         EntityRendererRegistry.register(GritoDePoder.SOLDADO, DesenhoSoldado::new);
         EntityRendererRegistry.register(GritoDePoder.MAHORAGA, DesenhoMahoraga::new);
         EntityRendererRegistry.register(GritoDePoder.MESTRE_SAPO, DesenhoGigante.Sapao::new);

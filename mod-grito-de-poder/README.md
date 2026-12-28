@@ -2,7 +2,7 @@
 
 Mod de Minecraft Java em que você solta poderes de anime **gritando o nome deles no microfone**.
 
-São **90 golpes, 12 armaduras e 2 feitiços**. Quanto mais alto o grito, mais forte a maioria deles sai.
+São **91 golpes, 12 armaduras e 2 feitiços**. Quanto mais alto o grito, mais forte a maioria deles sai.
 
 ### Os que têm duas partes
 
@@ -162,6 +162,7 @@ Lutam do seu lado por 1 minuto, uma de cada vez. No sapo e na raposa dá para su
 | Você grita | O que acontece |
 |---|---|
 | **"General Mahoraga!"** | Um gigante branco sai da sombra com a espada no braço. Cada golpe igual machuca ele menos; no terceiro a roda gira e aquele golpe não faz mais nada. |
+| **"Raposa Boreal!"** | Uma raposa gigante de cristal com três caudas de aurora. Empina, salta, sopra uma aurora que congela e cura você enquanto está por perto. Dá para montar. |
 | **"Jutsu de Invocação: Mestre Sapo!"** | Um sapo de 13 blocos de altura, com casaco e espada, que pula em cima dos inimigos e puxa com a língua. |
 | **"Jutsu de Invocação: Kurama!"** | A raposa de nove caudas, com uns 20 blocos até a ponta das orelhas. Dá patadas e atira da boca uma esfera que explode longe. |
 

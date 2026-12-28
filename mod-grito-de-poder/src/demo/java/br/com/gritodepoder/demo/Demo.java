@@ -417,7 +417,7 @@ public class Demo implements ClientModInitializer {
                 semCamera(412, CameraType.FIRST_PERSON); foto(420, "d_portao3");
                 fim = 425;
             }
-            case "mahoraga", "mestre_sapo", "kurama" -> {
+            case "mahoraga", "mestre_sapo", "kurama", "raposa_boreal" -> {
                 Poder f = Poder.porId(CENA);
                 boolean g = f != Poder.MAHORAGA;
                 cmd(mc, 27, "tick rate 6");

@@ -99,6 +99,7 @@ public enum Poder {
     RIO_DE_ESTRELAS("rio_de_estrelas", "Rio de Estrelas", 36, 16, 0x6CA8FF),
     CARDUME_CELESTE("cardume_celeste", "Cardume Celeste", 38, 18, 0xFF9CD0),
     ULTIMA_ESTRELA("ultima_estrela", "Última Estrela", 100, 600, 0x8CB8FF),
+    RAPOSA_BOREAL("raposa_boreal", "Raposa Boreal", 70, 100, 0x5CF0C8),
     ARMADURA_ARIES("armadura_aries", "Armadura de Áries", 50, 60, 0xFF6A3C),
     ARMADURA_TOURO("armadura_touro", "Armadura de Touro", 50, 60, 0x8FD45A),
     ARMADURA_GEMEOS("armadura_gemeos", "Armadura de Gêmeos", 50, 60, 0xFFE36A),

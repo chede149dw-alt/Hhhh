@@ -62,6 +62,7 @@ public final class DesenhoPoderes {
             lutador(b, v, p, pt, primeira);
         }
         for (Entity e : mundo.entitiesForRendering()) {
+            if (e instanceof br.com.gritodepoder.entidade.RaposaBoreal r) DesenhoGigante.aurora(b, r, pt);
             if (e instanceof br.com.gritodepoder.entidade.Kurama k) DesenhoGigante.energia(b, k, pt);
             if (e instanceof GolpeSolto g) DesenhoSoltos.desenhar(b, g, Efeitos.parado(g) ? 1 : pt);
         }

@@ -7,6 +7,7 @@ import br.com.gritodepoder.entidade.Invocado;
 import br.com.gritodepoder.entidade.Kurama;
 import br.com.gritodepoder.entidade.Mahoraga;
 import br.com.gritodepoder.entidade.MestreSapo;
+import br.com.gritodepoder.entidade.RaposaBoreal;
 import br.com.gritodepoder.rede.EfeitoS2C;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -34,12 +35,13 @@ public final class Invocacao {
         return switch (p) {
             case MESTRE_SAPO -> GritoDePoder.MESTRE_SAPO;
             case KURAMA -> GritoDePoder.KURAMA;
+            case RAPOSA_BOREAL -> GritoDePoder.RAPOSA_BOREAL;
             default -> GritoDePoder.MAHORAGA;
         };
     }
 
     private static int cor(Invocado m) {
-        return (m instanceof br.com.gritodepoder.entidade.SoldadoSombra ? Poder.ERGA_SE : m instanceof MestreSapo ? Poder.MESTRE_SAPO : m instanceof Kurama ? Poder.KURAMA : Poder.MAHORAGA).cor;
+        return (m instanceof RaposaBoreal ? Poder.RAPOSA_BOREAL : m instanceof br.com.gritodepoder.entidade.SoldadoSombra ? Poder.ERGA_SE : m instanceof MestreSapo ? Poder.MESTRE_SAPO : m instanceof Kurama ? Poder.KURAMA : Poder.MAHORAGA).cor;
     }
 
     /** Uma invocação por vez: chamar outra manda a anterior embora. */
@@ -68,7 +70,7 @@ public final class Invocacao {
         mundo.addFreshEntity(m);
         l.invocado = m;
         boolean sombra = m instanceof Mahoraga;
-        Lutadores.efeito(mundo, sombra ? EfeitoS2C.SOMBRA : EfeitoS2C.FUMACA, onde, Vec3.ZERO, sombra ? 4.5F : 11F * m.getScale(), cor(m), sombra ? 60 : 50, -1);
+        Lutadores.efeito(mundo, sombra ? EfeitoS2C.SOMBRA : m instanceof RaposaBoreal ? EfeitoS2C.ONDA_GELO : EfeitoS2C.FUMACA, onde, Vec3.ZERO, sombra ? 4.5F : 11F * m.getScale(), cor(m), sombra ? 60 : 50, -1);
         Lutadores.tocarEm(mundo, onde, sombra ? Sons.DOMINIO : Sons.EXPLOSAO, 4F, sombra ? 0.7F : 1.2F);
         Lutadores.tocarEm(mundo, onde, Sons.TERREMOTO, 3F, 0.7F);
     }
@@ -94,7 +96,7 @@ public final class Invocacao {
 
     public static void despedir(Invocado m) {
         if (!(m.level() instanceof ServerLevel mundo)) return;
-        Lutadores.efeito(mundo, !(m instanceof MestreSapo || m instanceof Kurama) ? EfeitoS2C.SOMBRA : EfeitoS2C.FUMACA, m.position(), Vec3.ZERO, m.getBbHeight() < 3 ? 1.2F : m instanceof Mahoraga ? 3.5F : 11F * m.getScale(), cor(m), 40, -1);
+        Lutadores.efeito(mundo, m instanceof RaposaBoreal ? EfeitoS2C.ONDA_GELO : !(m instanceof MestreSapo || m instanceof Kurama) ? EfeitoS2C.SOMBRA : EfeitoS2C.FUMACA, m.position(), Vec3.ZERO, m.getBbHeight() < 3 ? 1.2F : m instanceof Mahoraga ? 3.5F : 11F * m.getScale(), cor(m), 40, -1);
         Lutadores.tocarEm(mundo, m.position(), Sons.VAZIO, 2F, 0.7F);
         m.ejectPassengers();
         m.discard();
@@ -158,6 +160,28 @@ public final class Invocacao {
     /** Onde a esfera se forma, na frente do focinho. */
     public static Vec3 boca(Kurama m, float giro, Vec3 pes) {
         return pes.add(Vec3.directionFromRotation(0, giro).scale(16.2 * m.getScale())).add(0, 13 * m.getScale(), 0);
+    }
+
+    public static Vec3 boca(RaposaBoreal m, float giro, Vec3 pes) {
+        return pes.add(Vec3.directionFromRotation(0, giro).scale(10.2 * m.getScale())).add(0, 13.2 * m.getScale(), 0);
+    }
+
+    /** Sopro de aurora: três faixas de luz que congelam quem estiver no caminho. */
+    public static void aurora(RaposaBoreal m, ServerPlayer dono, LivingEntity alvo) {
+        ServerLevel mundo = dono.serverLevel();
+        Vec3 de = boca(m, m.yBodyRot, m.position()), ate = alvo.getBoundingBox().getCenter(), dir = ate.subtract(de).normalize(), lado = dir.cross(new Vec3(0, 1, 0)).normalize();
+        ate = ate.add(dir.scale(4));
+        int[] cores = {0x5CF0C8, 0xE4FFF8, 0x9A7CFF};
+        for (int i = 0; i < 3; i++) Lutadores.efeito(mundo, EfeitoS2C.FEIXE, de, ate.add(lado.scale((i - 1) * 2.2)).subtract(de), (i == 1 ? 1.1F : 0.7F) * m.getScale() + 0.2F, cores[i], 26, -1);
+        for (LivingEntity e : mundo.getEntitiesOfClass(LivingEntity.class, new AABB(de, ate).inflate(3), e -> podeFerir(m, dono, e, alvo))) {
+            if (Lutadores.distanciaAoSegmento(e.getBoundingBox().getCenter(), de, ate) > 2.6 + e.getBbWidth() * 0.5) continue;
+            bater(m, e, 26, Vec3.ZERO);
+            if (!e.isAlive()) continue;
+            Parados.congelar(e, 50);
+            Lutadores.efeito(mundo, EfeitoS2C.GELO, e.position(), new Vec3(e.getBbWidth(), e.getBbHeight(), 0), 1F, 0x5CF0C8, 50, e.getId());
+        }
+        Lutadores.tocarEm(mundo, de, Sons.GELO, 4F, 1.1F);
+        Lutadores.tocarEm(mundo, de, Sons.FEIXE_INICIO, 3F, 1.8F);
     }
 
     public static void juntar(Kurama m) {

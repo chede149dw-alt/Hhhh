@@ -608,6 +608,11 @@ public class ProvaPoderes implements FabricGameTest {
         invocar(h, Poder.KURAMA);
     }
 
+    @GameTest(template = EMPTY_STRUCTURE, batch = "invoca_boreal", timeoutTicks = 1400)
+    public void raposaBorealLutaPeloDono(GameTestHelper h) {
+        invocar(h, Poder.RAPOSA_BOREAL);
+    }
+
     @GameTest(template = EMPTY_STRUCTURE, batch = "adapta", timeoutTicks = 400)
     public void mahoragaSeAdaptaETrocaDeInvocacao(GameTestHelper h) {
         ServerPlayer p = jogador(h);

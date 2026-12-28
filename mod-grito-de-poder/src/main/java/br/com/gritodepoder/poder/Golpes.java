@@ -104,6 +104,7 @@ final class Golpes {
         TODOS.put(Poder.RIO_DE_ESTRELAS, new Golpe(14, 46, Signos::rio).comeco(som(Sons.AGUA, 1.2F, 1.7F)));
         TODOS.put(Poder.CARDUME_CELESTE, new Golpe(12, 14, Signos::cardume).comeco(som(Sons.AGUA, 1F, 1.9F)));
         TODOS.put(Poder.ULTIMA_ESTRELA, new Golpe(40, 136, Signos::ultimaEstrela).so(Signos::precisaDeAlvoJunto).comeco(som(Sons.DOMINIO, 2F, 0.6F)));
+        TODOS.put(Poder.RAPOSA_BOREAL, new Golpe(26, 20, Invocacao::chamar).comeco(som(Sons.GELO, 1.6F, 1.3F)));
         for (Constelacao c : Constelacao.values()) TODOS.put(c.poder, new Golpe(40, 0, Estrelas::vestir).so((p, l) -> Anime.jaTransformado(l, c.poder)).comeco(som(Sons.CONJURAR, 2F, 1.2F)));
     }
 

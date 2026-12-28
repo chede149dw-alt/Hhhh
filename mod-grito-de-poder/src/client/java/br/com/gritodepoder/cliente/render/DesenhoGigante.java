@@ -1,12 +1,14 @@
 package br.com.gritodepoder.cliente.render;
 
 import br.com.gritodepoder.GritoDePoder;
+import br.com.gritodepoder.cliente.render.gigante.Boreal;
 import br.com.gritodepoder.cliente.render.gigante.Osso;
 import br.com.gritodepoder.cliente.render.gigante.Raposa;
 import br.com.gritodepoder.cliente.render.gigante.Sapo;
 import br.com.gritodepoder.entidade.Invocado;
 import br.com.gritodepoder.entidade.Kurama;
 import br.com.gritodepoder.entidade.MestreSapo;
+import br.com.gritodepoder.entidade.RaposaBoreal;
 import br.com.gritodepoder.poder.Invocacao;
 import br.com.gritodepoder.poder.Poder;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -114,6 +116,66 @@ public abstract class DesenhoGigante<T extends Invocado> extends EntityRenderer<
             raposa.posar(t, passo, anda, voo, e.golpe(pt, 22), e.esfera(), lado, alto);
             return raposa.raiz;
         }
+    }
+
+    public static final class Cristalina extends DesenhoGigante<RaposaBoreal> {
+        private Boreal boreal;
+
+        public Cristalina(EntityRendererProvider.Context c) {
+            super(c);
+        }
+
+        @Override
+        protected Osso posar(RaposaBoreal e, float t, float pt, float passo, float anda, float voo, float lado, float alto) {
+            if (boreal == null) boreal = new Boreal();
+            boreal.posar(t, passo, anda, voo, e.golpe(pt, 26), e.sopro(), lado, alto);
+            return boreal.raiz;
+        }
+
+        /** Cristal guarda luz: nunca fica preto no escuro. */
+        @Override
+        protected int getBlockLightLevel(RaposaBoreal e, net.minecraft.core.BlockPos p) {
+            return Math.max(11, super.getBlockLightLevel(e, p));
+        }
+    }
+
+    /** Véus de aurora saindo das três caudas, pó de luz em volta e o sopro juntando na boca. */
+    static void aurora(Brilho b, RaposaBoreal e, float pt) {
+        double t = e.tickCount + pt, s = e.getScale() * Mth.clamp((t - 6) / 14, 0, 1);
+        if (s <= 0) return;
+        float giro = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
+        Vec3 pes = e.getPosition(pt).subtract(b.camera), f = Vec3.directionFromRotation(0, giro), l = new Vec3(f.z, 0, -f.x);
+        final int q = 26;
+        for (int k = 0; k < 3; k++) {
+            double abre = k - 1;
+            // No salto o corpo empina e a cauda desce junto.
+            double voo = Mth.lerp(pt, e.vooAntes, e.voo);
+            Vec3 raiz = pes.add(f.scale(-(8.4 + 0.4 * voo) * s)).add(l.scale(abre * 1.8 * s)).add(0, (11.2 - 3.4 * voo) * s, 0);
+            Vec3 antes = null, topoAntes = null;
+            for (int i = 0; i <= q; i++) {
+                double h = i / (double) q, onda = Math.sin(h * 7 - b.t * 1.9 + k * 1.8), alto = (0.5 + 4.2 * Math.sin(Math.PI * Math.min(1, h * 1.15 + 0.06))) * s;
+                Vec3 p = raiz.add(f.scale(-h * 15 * s)).add(l.scale((abre * h * 6.5 + onda * 1.7 * h) * s)).add(0, (3.4 * h - 1.2 * h * h + 0.9 * h * Math.cos(h * 5 - b.t * 1.4 + k)) * s, 0), topo = p.add(l.scale(0.5 * onda * s)).add(0, alto, 0);
+                if (antes != null) {
+                    double a1 = 0.85 * (1 - (h - 1.0 / q)), a2 = 0.85 * (1 - h), pisca = 0.75 + 0.25 * Math.sin(i * 1.9 + b.t * 5);
+                    int cor = Brilho.misturar(0x3CFFB4, 0x9A5CFF, Mth.clamp(h * 1.1 + 0.15 * onda, 0, 1));
+                    b.quad(Brilho.Camada.LUZ, antes, a1 * pisca, p, a2 * pisca, topo, 0, topoAntes, 0, cor);
+                    b.quad(Brilho.Camada.COR, antes, 0.4 * a1, p, 0.4 * a2, topo, 0, topoAntes, 0, cor);
+                    b.fita(Brilho.Camada.LUZ, new Vec3[]{antes, p}, new double[]{0.22 * s, 0.22 * s}, 0xE8FFF6, new double[]{a1, a2}, 0.2);
+                }
+                antes = p;
+                topoAntes = topo;
+            }
+        }
+        for (int i = 0; i < 40; i++) {
+            double h = (b.t * 0.16 + i * 0.618) % 1, g = i * 2.399 + b.t * 0.25, d = (3 + 3.5 * ((i * 0.377) % 1)) * s;
+            b.orbe(Brilho.Camada.LUZ, pes.add(Math.cos(g) * d, 13 * h * s, Math.sin(g) * d), 0.16 * s, i % 2 == 0 ? 0x8CFFDC : 0xC8B0FF, Math.sin(Math.PI * h), 0.3);
+        }
+        double sopro = e.sopro();
+        if (sopro <= 0) return;
+        Vec3 boca = Invocacao.boca(e, giro, pes);
+        b.sucao(boca, 7 * s, 40, 0x7CFFD8, 0.9, 1.5, 0.12 * s);
+        b.orbe(Brilho.Camada.LUZ, boca, 3 * sopro * s, 0x5CF0C8, 0.8, 0);
+        b.orbe(Brilho.Camada.COR, boca, 0.6 * sopro * s, 0xFFFFFF, 1, 0.5);
     }
 
     /** Energia que escapa do corpo e a esfera preta juntando na boca. */

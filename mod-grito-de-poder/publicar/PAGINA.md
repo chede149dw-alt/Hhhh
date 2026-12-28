@@ -6,7 +6,7 @@ Copie cada parte para o campo de mesmo nome.
 Grito de Poder
 
 ## Summary
-Grite o nome do poder no microfone e ele sai no jogo: Kamehameha, Hadouken, Susanoo e mais 101. Shout anime powers (in Portuguese) into your mic!
+Grite o nome do poder no microfone e ele sai no jogo: Kamehameha, Hadouken, Susanoo e mais 102. Shout anime powers (in Portuguese) into your mic!
 
 ## Categorias
 Magic (principal) e Adventure and RPG
@@ -20,7 +20,7 @@ All Rights Reserved
 
 **Grite o nome do poder e ele sai de verdade no Minecraft.** Sem botão, sem comando e sem selecionar nada: é só falar no microfone.
 
-São **90 poderes, 12 armaduras e 2 feitiços** inspirados em animes, jogos e nos elementos. Quanto mais alto o grito, mais forte a maioria deles sai.
+São **91 poderes, 12 armaduras e 2 feitiços** inspirados em animes, jogos e nos elementos. Quanto mais alto o grito, mais forte a maioria deles sai.
 
 ## 🌩️ Feitiços
 
@@ -42,7 +42,7 @@ Fale "Venha a mim, minha constelação protetora... Armadura de Leão!" O céu s
 - **Elementos:** Bola de Fogo, Amaterasu, Dragão de Água, Era do Gelo, Tornado, Kirin
 - **Ataques:** Rasengan, Chidori, Shinra Tensei, Final Flash, Makankosappo, Getsuga Tenshou, Gomu Gomu no Pistol, Vazio Roxo, Hadouken, Kienzan, Big Bang Attack, Masenko, Gran Rey Cero, Soco Sério, Detroit Smash, Kokusen, Diable Jambe, Punho de Fogo, Pó de Diamante, Técnica Azul
 - **Espadas:** Santoryu, Senbonzakura
-- **Invocações:** General Mahoraga, Mestre Sapo e Kurama lutam do seu lado por 1 minuto. O sapo e a raposa são gigantes, e dá para montar neles
+- **Invocações:** a Raposa Boreal, gigante de cristal com caudas de aurora; General Mahoraga, Mestre Sapo e Kurama lutam do seu lado por 1 minuto. O sapo e a raposa são gigantes, e dá para montar neles
 - **Mais golpes:** Shoryuken, Leigan, Chamas Negras Mortais, Me Dê Sua Força, Pégaso, Cólera do Dragão, Excalibur, Execução Aurora, Outra Dimensão, Explosão Galáctica, Corrente de Andrômeda, Ave Fênix, Agulha Escarlate, Relâmpago de Plasma, Punhos Espectrais, Erga-se, Zoltraak, Sessenta e Quatro Palmas, Lótus Primária, Caixão de Areia, Kikoho
 - **Defesa:** Muralha de Cristal (devolve o que bate nela), Escudo de Ataque Aéreo e Escudo em Área (uma redoma em volta de você)
 - **Transformações:** Super Saiyajin, Kaioken, Bankai, Instinto Superior, Susanoo, Quinta Marcha, Oitavo Portão
@@ -86,7 +86,7 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 
 ## 🇺🇸 English
 
-**Shout the name of a power into your microphone and it happens in the game.** 90 powers, 12 constellation armors and 2 spells inspired by anime, games and the elements: energy beams, earth walls, shadow clones, giant summons that fight for you, shields, transformations, stopping time and more. The spells are long chants: a giant storm cloud that hunts your enemy and a black hole. Louder shouts make most of them stronger.
+**Shout the name of a power into your microphone and it happens in the game.** 91 powers, 12 constellation armors and 2 spells inspired by anime, games and the elements: energy beams, earth walls, shadow clones, giant summons that fight for you, shields, transformations, stopping time and more. The spells are long chants: a giant storm cloud that hunts your enemy and a black hole. Louder shouts make most of them stronger.
 
 - Voice recognition is **offline** and runs on your own computer. No audio is recorded. If you use "Teach my voice", only measurements of how you say each power are saved on your computer, and one button deletes them. With voice chat on, your voice is sent only to nearby players.
 - Power names are recognized in **Brazilian Portuguese** pronunciation.
@@ -106,4 +106,4 @@ O reconhecimento de voz roda no seu computador, sem internet, e nenhum som é gr
 - **Release type:** Beta
 - **Game version:** 1.21.1, Fabric, Java 21, Client e Server
 - **Related project:** Fabric API (Required dependency)
-- **Changelog:** Primeira versão pública: 90 poderes, 12 armaduras e 2 feitiços por voz, ki, tempo de espera e chat de voz por proximidade.
+- **Changelog:** Primeira versão pública: 91 poderes, 12 armaduras e 2 feitiços por voz, ki, tempo de espera e chat de voz por proximidade.
