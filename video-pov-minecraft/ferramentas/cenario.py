@@ -42,4 +42,21 @@ class Mundo:
         for i in range((p + 3) // 2): s.F(x - 1, -59 + h + i, z - 1 + i, x + l + 1, -59 + h + i, z + p + 1 - i, teto)
         s.F(x + l - 1, -59 + h, z + p - 1, x + l - 1, -56 + h + p // 2, z + p - 1, 'bricks'); s.B(x + l - 1, -55 + h + p // 2, z + p - 1, 'campfire[lit=true]')
     def lampiao(s, x, z, alt=2, y=-60): s.F(x, y, z, x, y + alt - 1, z, 'oak_fence'); s.B(x, y + alt, z, 'lantern')
+    def predio(s, x, z, l, p, h, par, lado=1, cipo=22):
+        """prédio em ruínas: janelas vazias, andares, topo arrancado, pedra velha e cipó"""
+        r, F, y0 = s.r, s.F, -60; F(x, y0, z, x + l, y0 + h, z + p, f'{par} hollow')
+        for y in range(y0 + 1, y0 + h - 1, 4):
+            for a in range(x + 1, x + l, 3): [F(a, y, c, a, y + 1, c, 'air' if r.random() < .78 else 'gray_stained_glass') for c in (z, z + p)]
+            for a in range(z + 1, z + p, 3): [F(c, y, a, c, y + 1, a, 'air' if r.random() < .75 else 'gray_stained_glass') for c in (x, x + l)]
+            F(x + 1, y + 2, z + 1, x + l - 1, y + 2, z + p - 1, 'stone_slab')
+        for _ in range(h * 5): a, c = r.randint(x, x + l), r.randint(z, z + p); y = y0 + h - int(abs(r.gauss(0, h * .28))); F(a, y, c, a + r.randint(0, 2), y + r.randint(1, 5), c + r.randint(0, 2), 'air')
+        for _ in range(l * p): a, c, y = r.randint(x, x + l), r.randint(z, z + p), y0 + r.randint(0, h); s.P.append(f'execute if block {a} {y} {c} {par} run setblock {a} {y} {c} ' + r.choice(['cobblestone', 'cracked_stone_bricks', 'andesite', 'mossy_cobblestone', 'tuff']))
+        for _ in range(cipo): a, y, q = r.randint(x, x + l), y0 + r.randint(3, h), r.randint(1, 5); [s.se_ar(a, y - i, z - 1, 'vine[south=true]') for i in range(q)]; c = r.randint(z, z + p); [s.se_ar(x + l + 1, y - i, c, 'vine[west=true]') for i in range(q)]; [s.se_ar(x - 1, y - i, c, 'vine[east=true]') for i in range(q)]
+    def entulho(s, x, z, x2, z2, n, livre=lambda x, z: False):
+        """chão quebrado de cinza e pedra, com destroços soltos"""
+        r = s.r
+        for _ in range(n): a, c = r.randint(x, x2), r.randint(z, z2); s.B(a, -61, c, r.choice(['gravel', 'coarse_dirt', 'cobblestone', 'gray_concrete_powder', 'andesite', 'light_gray_concrete_powder', 'tuff']))
+        for _ in range(n // 7):
+            a, c = r.randint(x, x2), r.randint(z, z2)
+            if not livre(a, c): s.se_ar(a, -60, c, r.choice(['cobblestone', 'stone_brick_stairs[facing=west]', 'cobblestone_slab', 'dead_bush', 'cobblestone_wall', 'gravel', 'iron_bars', 'mossy_cobblestone_slab', 'dead_bush']))
     def fim(s): return s.P + ['gamemode spectator @a', 'kill @e[type=item]']

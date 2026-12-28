@@ -29,6 +29,15 @@ class Skin:
                     a, b = x + s.r.randrange(w), y + s.r.randrange(y0, 12)
                     q = s.im.getpixel((a, b))
                     if q[3]: k = f * s.r.uniform(.6, 1.2); s.im.putpixel((a, b), tuple(int(m * (1 - k) + z * k) for m, z in zip(q[:3], H(c)[:3])) + (255,))
+    def tinge(s, partes, c, y0=0, y1=12, claro=120):
+        """troca a cor de todo tecido claro, guardando as dobras"""
+        for p in partes:
+            for l in ('dir', 'frente', 'esq', 'tras'):
+                x, w = s.x0(p, l); y = s.C[p][1] + s.C[p][4]
+                for i in range(w):
+                    for j in range(y0, y1):
+                        q = s.im.getpixel((x + i, y + j)); m = sum(q[:3]) / 3
+                        if q[3] and m > claro: s.im.putpixel((x + i, y + j), tom(H(c), (m / 210) ** 1.4))
     def salva(s, n): s.im.save(O / f'{n}.png'); return O / f'{n}.png'
 # ---- Shed: cachecol queimado, faixa no braço, brasas na mão direita, joelho rasgado
 def shed():
@@ -47,9 +56,10 @@ def juca():
     s = Skin(R / 'cenas/poderes/juca-skin.png', False, 5); PELE = '#d2b6ae'
     fino = s.im.crop((54, 20, 56, 32)).getextrema()[3][1] == 0
     if fino: s = Skin(R / 'cenas/poderes/juca-skin.png', True, 5)
+    s.tinge(('corpo', 'bd', 'be'), '#7f93ad', claro=130)
     s.sujeira(('corpo', 'bd', 'be'), 16, '#6b5a44', .5); s.sujeira(('pd', 'pe'), 8, '#77654d', .4)
     s.faixa('cabelo', 1, 3, '#3a2c20', var=.04); s.px('cabelo', 'frente', [(1, 1), (2, 1), (5, 1), (6, 1), (1, 2), (2, 2), (5, 2), (6, 2)], '#4fb7ea'); s.px('cabelo', 'frente', [(1, 1), (5, 1)], '#d6f3ff', 0); s.px('cabelo', 'frente', [(0, 1), (3, 1), (4, 1), (7, 1), (0, 2), (3, 2), (4, 2), (7, 2)], '#c79a3e')
-    s.px('corpo', 'frente', [(1, 7), (2, 7), (2, 8), (5, 10), (6, 10), (6, 11)], PELE); s.px('corpo', 'frente', [(1, 6), (3, 8), (4, 10)], '#8d8172'); s.px('corpo', 'tras', [(2, 9), (3, 9), (3, 10)], PELE)
+    s.px('corpo', 'frente', [(1, 7), (2, 7), (2, 8), (5, 10), (6, 10), (6, 11)], '#3d4a5e'); s.px('corpo', 'frente', [(1, 6), (3, 8), (4, 10)], '#8d8172'); s.px('corpo', 'tras', [(2, 9), (3, 9), (3, 10)], '#3d4a5e')
     s.px('casaco', 'frente', [(4, 4), (5, 4), (4, 5), (5, 5)], '#3f7fb5'); s.px('casaco', 'frente', [(3, 4), (6, 5), (4, 6), (5, 3)], '#f0e6cf')               # remendo costurado
     s.px('casaco', 'frente', [(0, 1), (1, 2), (2, 3), (3, 7), (4, 7), (5, 8), (6, 9), (7, 9)], '#5b3d22'); s.px('casaco', 'tras', [(7 - i, 1 + i) for i in range(8)], '#5b3d22')
     for l in ('esq',): s.px('casaco', l, [(1, 8), (2, 8), (1, 9), (2, 9), (1, 10), (2, 10)], '#2f8fd8'); s.px('casaco', l, [(1, 7), (2, 7)], '#c9ced6'); s.px('casaco', l, [(1, 8)], '#a8e0ff', 0)
@@ -60,6 +70,7 @@ def juca():
 # ---- Mel: manto cor de barro, ombreira de pedra, tiras de couro, cristal no cabelo, calça comprida remendada
 def mel():
     s = Skin(R / 'cenas/moca/skin.png', True, 7); V1, V2, V3 = '#a5673a', '#7a4826', '#c98a55'
+    s.tinge(('corpo', 'casaco'), '#3f6f73', claro=128); s.tinge(('bd', 'be', 'bd2', 'be2'), '#3f6f73', 0, 10, 128)
     s.sujeira(('corpo', 'bd', 'be'), 9, '#6b5a44', .4)
     for l in ('dir', 'frente', 'esq', 'tras'):
         w = s.x0('casaco', l)[1]
