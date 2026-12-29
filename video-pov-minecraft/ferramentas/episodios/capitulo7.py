@@ -11,7 +11,8 @@ D = 2.0      # altura do estrado
 # ================= câmera
 pl(0, A1, [(0, (X - 3.4, -58.9, 5.5)), (A1, (X - 2.2, -57.4, 6.6))], [(0, (X + .2, -56.0, 15)), (A1, (X, -55.6, 15))], [(0, 62), (A1, 54)], .6)
 pl(A1, A2, [(A1, (X + 1.7, -57.2, 9.0)), (A2, (X + 1.2, -56.8, 9.3))], [(A1, (X, -56.4, 12)), (A2, (X, -56.0, 12))], [(A1, 54), (A2, 42)], .5)
-pl(A2, A3, [(A2, (X + 3.4, -58.8, -4.0)), (9.0, (X + 2.6, -58.5, -5.2)), (A3, (X + 1.7, -58.0, -6.6))], [(A2, (X, -57.0, -18)), (9.0, (X, -56.4, -14)), (A3, (X, -56.6, -11))], [(A2, 64), (A3, 56)], 1.3)
+pl(A2, 9.0, [(A2, (X + 3.4, -58.8, -4.0)), (9.0, (X + 2.6, -58.5, -5.2))], [(A2, (X, -57.0, -18)), (9.0, (X, -56.4, -15))], [(A2, 64), (9.0, 58)], 1.3)
+pl(9.0, A3, [(9.0, (X + 2.3, -54.9, -13.6)), (10.0, (X + 1.9, -55.0, -10.6)), (A3, (X + 1.6, -56.4, -7.0))], [(9.0, (X, -55.4, -18.8)), (10.0, (X, -55.7, -15.4)), (A3, (X, -57.0, -11.6))], [(9.0, 56), (A3, 50)], .8)      # a Mel surfando, de perto
 pl(A3, A4, [(A3, (X + 9.5, -56.0, -4.0)), (A4, (X + 8.0, -55.2, -2.0))], [(A3, (X, -58.6, -3.4)), (A4, (X - 1, -58.6, -1.4))], [(A3, 62), (A4, 56)], 1.2)
 pl(A4, A5, [(A4, (-7.6, -58.8, -2.8)), (A5, (-7.2, -58.6, -2.6))], (-5.0, -58.6, .2), [(A4, 54), (A5, 46)], .8)
 pl(A5, A5b, [(A5, (X - 5.2, -58.6, .8)), (A5b, (X - 4.6, -57.2, .2))], [(A5, (X, -58.0, 5.0)), (A5b, (X, -57.0, 6.0))], [(A5, 62), (A5b, 58)], 1.1)
@@ -23,7 +24,7 @@ pl(A7, A8, [(A7, (6.9, -58.9, -2.6)), (33.0, (6.8, -59.3, -2.2)), (A8, (6.0, -59
 pl(A8, A9, [(A8, (5.0, -59.3, -1.0)), (A9, (5.1, -59.2, -.6))], [(A8, (6.6, -58.9, 1.5)), (38.0, (6.2, -59.1, 1.7)), (A9, (6.2, -59.05, 1.7))], [(A8, 56), (A9, 42)], .5)
 pl(A9, A10, [(A9, (5.2, -59.0, -.9)), (45.6, (4.7, -58.9, -2.2)), (A10, (3.6, -58.4, -5.6))], [(A9, (6.2, -58.9, 1.7)), (45.6, (6.2, -58.4, 1.7)), (A10, (6.2, -57.0, 1.7))], [(A9, 44), (45.6, 56), (A10, 70)], .9)
 pl(A10, A11, [(A10, (7.6, -57.4, -8.6)), (A11, (7.0, -56.6, -9.2))], [(A10, (4.6, -56.6, 3)), (49.6, (2.6, -56.4, 6)), (A11, (1.0, -56.8, 10))], [(A10, 66), (A11, 60)], 1.4)
-pl(A11, A12, [(A11, (4.5, -58.7, -.6)), (A12, (4.7, -58.6, -.4))], (6.2, -58.4, 1.7), [(A11, 54), (A12, 46)], .5)
+pl(A11, A12, [(A11, (7.5, -58.6, -1.6)), (A12, (7.3, -58.55, -1.2))], (5.75, -58.5, 1.5), [(A11, 54), (A12, 46)], .5)
 pl(A12, A13, [(A12, (X - 2.8, -58.6, 3.4)), (A13, (X - 3.8, -58.8, 1.8))], [(A12, (X, -55.6, 11)), (A13, (X, -54.8, 11))], [(A12, 56), (A13, 68)], 1.5)
 pl(A13, A13b, [(A13, (X + .9, -59.5, -2.2)), (A13b, (X + .7, -59.5, -1.6))], (X, -59.4, 1.6), [(A13, 44), (A13b, 32)], .5)
 pl(A13b, A14, [(A13b, (X - 4.6, -58.8, -8.2)), (A14, (X - 6.0, -57.4, -9.6))], [(A13b, (X, -57.4, 3)), (A14, (X, -54.0, 6))], [(A13b, 60), (A14, 76)], 1.4)
@@ -35,7 +36,7 @@ pl(A17, A17b, [(A17, (X + 6.8, -56.4, -1.4)), (A17b, (X + 5.6, -54.6, -3.6))], [
 pl(A17b, BR, [(A17b, (X - 1.8, -57.4, 9.2)), (BR, (X - 1.1, -57.0, 9.9))], [(A17b, (X, -56.2, 12)), (BR, (X, -55.9, 12))], [(A17b, 56), (BR, 36)], 1.4)
 pl(BR, C1, [(BR, (X, -58.6, -9)), (C1, (X, -58.2, -14))], [(BR, (X, -55.4, 12)), (C1, (X, -46, 12))], [(BR, 60), (C1, 74)], 1.6)
 pl(C1, C2, [(C1, (X, -46, -34.6)), (C2, (X + 2, -41, -36.6))], [(C1, (X, -40, 0)), (92.2, (X, -36, 0)), (C2, (X, -41, 0))], [(C1, 62), (C2, 70)], .4)
-pl(C2, C3, [(C2, (X + 1.9, -59.3, -42.6)), (C3, (X + .5, -59.1, -43.6))], [(C2, (X + 1, -58.8, -36)), (C3, (X + .6, -58.4, -36))], [(C2, 50), (C3, 58)], .3)
+pl(C2, C3, [(C2, (X + 1.9, -58.75, -42.6)), (C3, (X + .5, -58.3, -43.6))], [(C2, (X + 1, -58.8, -36)), (C3, (X + .6, -58.2, -36))], [(C2, 50), (C3, 58)], .3)
 pl(C3, C4, [(C3, (X + 1.7, -58.0, 8.8)), (C4, (X + 1.25, -57.7, 9.5))], (X, -57.25, 12.0), [(C3, 48), (C4, 34)], .4)
 pl(C4, FIM + .3, [(C4, (X - 2.9, -57.1, 11.9)), (FIM + .3, (X - 3.7, -56.8, 12.2))], [(C4, (X, -57.1, 11.0)), (FIM + .3, (X, -57.0, 10.8))], [(C4, 50), (FIM + .3, 56)], .4)
 pl(FIM + .3, 999, (0, 40, 20), (0, 60, 21), 60, .1)
@@ -101,7 +102,7 @@ def so_peixe(t, k):
     if t < A12 or A16 <= t < BR + 2.4: p = (6.2 - .95, -58.9 + .10 * S(t * 2), 1.7 - .5) if t < A12 else (X + 2.6, -58.9 + .10 * S(t * 2), 2.4); return parado(p, 170 if t < A12 else 0, dict(q, peixe=E(1)))
 # o balde do modelo some, fica só o peixe
 SV = dict(bonecos.cleber(ep.saida)); im_ = [dict(x) for x in SV['pecas']]; SV['pecas'] = [dict(x, tam=[.02, .02, .02]) if x['nome'] in ('balde', 'aro', 'agua', 'alcD', 'alcE') else x for x in im_]; SV['luz'] = 15; ep.objeto('peixe', SV, so_peixe)
-ep.objeto('bolha', dict(bonecos.item_solto(ep.saida, 'bolha', 'minecraft:light_blue_stained_glass'), luz=15), lambda t, k: (lambda p: parado(p, t * 40, dict(g0=peca_em(0, 0, 0, 1.9, 1.9, 1.9, 10 * S(t * 2), 0, 10 * S(t * 1.7)), g1=peca_em(0, 0, 0, 1.6, 1.6, 1.6, 45, t * 30, 45)), .6))((5.25, -58.75 + .10 * S(t * 2), 1.2) if t < A12 else (X + 2.6, -58.75 + .10 * S(t * 2), 2.4)) if 48.2 <= t < A12 or A16 <= t < BR + 2.4 else None)
+ep.objeto('bolha', dict(bonecos.item_solto(ep.saida, 'bolha', 'minecraft:light_blue_stained_glass'), luz=15), lambda t, k: (lambda p: parado(p, t * 40, (lambda q: dict(g0=peca_em(0, 0, 0, 1.9 * q, 1.9 * q, 1.9 * q, 10 * S(t * 2), 0, 10 * S(t * 1.7)), g1=peca_em(0, 0, 0, 1.6 * q, 1.6 * q, 1.6 * q, 45, t * 30, 45)))(.74 if t < A12 else 1), .6))((5.25, -58.75 + .10 * S(t * 2), 1.2) if t < A12 else (X + 2.6, -58.75 + .10 * S(t * 2), 2.4)) if 48.2 <= t < A12 or A16 <= t < BR + 2.4 else None)
 GV = bonecos.galinha(ep.saida); GV['luz'] = 15
 def galinha(t, k):
     if not (A13 <= t < A14 or A16 <= t < BR + 2.4 or C4 <= t): return None
@@ -162,14 +163,15 @@ fogo(ep, 'jatoF', lambda t: (lambda b, u: (X + (b[0] - X) * u, -58.9 + (b[1] + 5
 cores_no_ceu(ep, 'volta', BR, C1, lambda t: (X, -56 + 60 * suave(t, BR - .5, C1 + .6), 12 - 2 * (t - BR)), dirc=(.04, -.95, .12), tam=.75); cores_no_ceu(ep, 'ceu', C1, C2 + .1, lambda t: vetor(t, [(C1 - 1.0, (X, -30, 14)), (C2 + 1.0, (-46, 40, 60))]), dirc=(.62, -.62, -.45), tam=1.5)
 aura(ep, 'estouro', '#ffffff', '#ffd457', lambda t: (X, -58, 12), lambda t: ch(t, (BR, 0), (BR + .12, 2.4), (C1, .8)) if BR < t < C1 else 0, ondas=[BR + .05, BR + .35, BR + .7, BR + 1.2], tam=2.0, raios=True); aura(ep, 'verde', '#d8ffb0', '#58c832', lambda t: (X + .6, -60, -36), lambda t: 0, ondas=[C1 + .4, C1 + 1.0, C2 + .3, C2 + 1.3], tam=3.4, raios=False)
 FL = [(PD.randint(-14, 15), PD.randint(-46, -24)) for _ in range(330)]
-for i, (x, z) in enumerate(FL): ep.ev(C1 + .5 + min(4.6, .30 * math.dist((x, z), (1, -36))) * .9, f'bloco {x} -61 {z} grass_block', f'bloco {x} -60 {z} ' + PD.choice(['poppy', 'dandelion', 'cornflower', 'allium', 'short_grass', 'short_grass', 'oxeye_daisy', 'pink_tulip', 'azure_bluet']))
+for i, (x, z) in enumerate(FL): f_ = PD.choice(['poppy', 'dandelion', 'cornflower', 'allium', 'short_grass', 'short_grass', 'oxeye_daisy', 'pink_tulip', 'azure_bluet']); ep.ev(C1 + .5 + min(4.6, .30 * math.dist((x, z), (1, -36))) * .9, f'bloco {x} -61 {z} grass_block', *([] if abs(x - 1.7) < 2.2 and -46 <= z <= -41 else [f'bloco {x} -60 {z} {f_}']))      # sem flor colada na câmera
 for d in range(0, 26): ep.ev(C1 + .3 + d * .16, *[f'bloco {x} -61 {z} grass_block' for x in range(-24, 26) for z in range(-60, -21) if d <= math.dist((x, z), (1, -36)) < d + 1 and not (abs(x - .5) < 2)])
 ep.ev(BR + .1, *[f'bloco {x} -39 {z} air' for x in range(-12, 14) for z in range(-6, 20)], *[f'bloco {x} -40 {z} air' for x in range(-12, 14) for z in range(-6, 20)]); ep.ev(C1 - .1, *[f'bloco {x} -57 {z} light[level=14]' for x in (-6, 0, 7) for z in (4, 12)])
 for k in range(int(C1 * QPS), int(FIM * QPS), 2): t = k / QPS; ep.ev(t, *[f'particula {q} {(X if t > C3 else X + 2) + ep.r.uniform(-6, 6):.2f} {ep.r.uniform(-58, -54) if t > C3 else ep.r.uniform(-60, -56):.2f} {(11 if t > C3 else -37) + ep.r.uniform(-5, 4):.2f} 0 .02 0' for q in ('cherry_leaves', 'end_rod' if k % 8 == 0 else 'glow')])
 cinza(ep, 0, BR, X, 6, 10, 10, 6, (-60, -50)); brasas(ep, A14b, BR, X, 6, 5, 6, 2)
 ep.simbolo('juca', 'excl', 52.8, 53.6)
+BRANCO = '|colorchannelmixer=rr={}:gg={}:bb={}'      # as lanternas azuis deixavam o fogo verde e a pele verde
 ep.camadas = dict(cor='', brilho=.6, crf=24, linhas=[[A2 + .3, A2 + .8], [24.4, 24.9], [32.4, 32.8], [48.2, 48.7], [CORTE_COR, CORTE_COR + .5], [A17 + .2, A17 + .7]], clarao=[[1.55, .06, .4, .5], [A2 + .28, .05, .4, .4], [24.42, .04, .3, .4], [50.55, .05, .5, .5], [CORTE_COR - .05, .06, .6, .8], [BR - .25, .30, 2.0, 1.0]], pretos=[[C1 - .1, C1, .08, .5], [C3 - .4, C3 + .05, .35, .6], [FIM - .5, FIM + 4.6, .5, .3]],
-    cores=[cor_(0, A9, 1.42, .74), cor_(A9, A12, 1.42, 1.0), cor_(A12, A14b, 1.42, .66), cor_(A14b, BR, 1.40, 1.05), cor_(BR, C1, 1.25, 1.2), cor_(C1, C3, 1.12, 1.22), cor_(C3, 999, 1.18, 1.16)])
+    cores=[cor_(0, A9, 1.42, .78, BRANCO.format(1.2, .97, .93)), cor_(A9, A12, 1.42, 1.0, BRANCO.format(1.2, .97, .97)), cor_(A12, A14b, 1.42, .70, BRANCO.format(1.2, .97, .93)), cor_(A14b, BR, 1.40, 1.12, BRANCO.format(1.5, .90, .82)), cor_(BR, C1, 1.25, 1.2), cor_(C1, C3, 1.12, 1.22), cor_(C3, 999, 1.18, 1.16)])
 # ================= cenário
 m = Mundo(217, 13600); r = m.r; F, B_ = m.F, m.B
 for z0 in (-70, -30, 10, 50): F(-75, -61, z0, 0, -61, z0 + 39, 'gray_concrete_powder'); F(1, -61, z0, 75, -61, z0 + 39, 'gray_concrete_powder')
