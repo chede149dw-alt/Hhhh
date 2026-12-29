@@ -876,6 +876,214 @@
     "sinopartido:guarda": 1
    },
    "model": "sinopartido:item/baluarte_juramentado_guarda_t3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.04
+   },
+   "model": "sinopartido:item/baluarte_forma_casca"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.04,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_casca_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.09000000000000001
+   },
+   "model": "sinopartido:item/baluarte_forma_braseiro"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.09000000000000001,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_braseiro_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.13999999999999999
+   },
+   "model": "sinopartido:item/baluarte_forma_geada"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.13999999999999999,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_geada_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.19
+   },
+   "model": "sinopartido:item/baluarte_forma_coral"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.19,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_coral_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.24
+   },
+   "model": "sinopartido:item/baluarte_forma_tear"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.24,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_tear_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.29
+   },
+   "model": "sinopartido:item/baluarte_forma_ossada"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.29,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_ossada_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.33999999999999997
+   },
+   "model": "sinopartido:item/baluarte_forma_colmeia"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.33999999999999997,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_colmeia_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.39
+   },
+   "model": "sinopartido:item/baluarte_forma_trovao"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.39,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_trovao_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.44
+   },
+   "model": "sinopartido:item/baluarte_forma_prisma"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.44,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_prisma_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.49
+   },
+   "model": "sinopartido:item/baluarte_forma_vazio"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.49,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_vazio_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.54
+   },
+   "model": "sinopartido:item/baluarte_forma_abismo"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.54,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_abismo_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.59
+   },
+   "model": "sinopartido:item/baluarte_forma_solar"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.59,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_solar_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.64
+   },
+   "model": "sinopartido:item/baluarte_forma_fera"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.64,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_fera_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.69
+   },
+   "model": "sinopartido:item/baluarte_forma_tita"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.69,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_tita_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.74
+   },
+   "model": "sinopartido:item/baluarte_forma_rachada"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.74,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_rachada_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.79
+   },
+   "model": "sinopartido:item/baluarte_forma_aureola"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.79,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/baluarte_forma_aureola_guarda"
   }
  ]
 }

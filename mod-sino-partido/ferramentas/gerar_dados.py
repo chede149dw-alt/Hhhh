@@ -37,6 +37,20 @@ g(f'{A}/models/item/baluarte_juramentado.json', dict(textures=dict(t=N + 'item/b
 for t in range(4): tx = N + 'item/baluarte_juramentado' + (f'_t{t}' if t else ''); g(f'{A}/models/item/baluarte_juramentado_t{t}.json', dict(textures=dict(t=tx, particle=tx), gui_light='front', elements=el, display=b))
 for t in (1, 2, 3): tx = f'{N}item/baluarte_juramentado_t{t}'; g(f'{A}/models/item/baluarte_juramentado_guarda_t{t}.json', dict(parent=N + 'item/baluarte_juramentado_guarda', textures=dict(t=tx, particle=tx)))
 g(f'{A}/models/item/baluarte_juramentado_guarda.json', dict(textures=dict(t=N + 'item/baluarte_juramentado', particle=N + 'item/baluarte_juramentado'), gui_light='front', elements=el, display={**b, 'thirdperson_righthand': mao([45, 135, 0], [2.5, 3, -2], 1), 'firstperson_righthand': mao([0, 180, 4], [-5.5, -2.6, -2], .72), 'firstperson_lefthand': mao([0, 180, -4], [-5.5, -2.6, -2], .72)}))
+# formas secretas: entram por último na lista, então vencem a têmpera
+FO = 'casca braseiro geada coral tear ossada colmeia trovao prisma vazio abismo solar fera tita rachada aureola'.split()
+for base in ('lamina', 'lanca', 'arco', 'baluarte'):
+    arq = f'{A}/models/item/{base}_juramentad' + ('a' if base in ('lamina', 'lanca') else 'o'); m = json.load(open(arq + '.json')); raiz = N + 'item/' + os.path.basename(arq)
+    for i, fo in enumerate(FO):
+        tx = f'{N}item/{base}_forma_{fo}'; pr = {N + 'forma': (i + 1) / 20 - .01}
+        if base == 'arco':
+            for k, extra in enumerate(({}, {N + 'puxando': 1}, {N + 'puxando': 1, N + 'puxada': .6}, {N + 'puxando': 1, N + 'puxada': .95})):
+                g(f'{A}/models/item/{base}_forma_{fo}_{k}.json', dict(parent='item/generated', textures=dict(layer0=tx + (f'_{k}' if k else '')), display=arco)); m['overrides'].append(dict(predicate={**pr, **extra}, model=f'{N}item/{base}_forma_{fo}_{k}'))
+        else:
+            chave = dict(t=tx, particle=tx) if base == 'baluarte' else dict(layer0=tx)
+            for suf, pai, extra in (('', raiz + '_t0', {}), ('_guarda', raiz + '_guarda', {N + 'guarda': 1})):
+                g(f'{A}/models/item/{base}_forma_{fo}{suf}.json', dict(parent=pai, textures=chave)); m['overrides'].append(dict(predicate={**pr, **extra}, model=f'{N}item/{base}_forma_{fo}{suf}'))
+    g(arq + '.json', m)
 # ------------------------------------------------------------------ partículas, sons
 g(f'{A}/particles/brilho.json', dict(textures=[N + 'brilho'])); g(f'{A}/particles/runa.json', dict(textures=[f'{N}runa_{i}' for i in range(4)]))
 g(f'{A}/sounds.json', {s: dict(subtitle=f'subtitles.sinopartido.{s}', sounds=[dict(name=N + s, stream=False, **({'attenuation_distance': 48} if s in ('badalada', 'rugido') else {}))]) for s in 'badalada aparo conjura fenda rugido esquiva nivel corrente'.split()})
@@ -46,10 +60,10 @@ def rolo(i, w): return it('pergaminho', w, fn=[dict(function='minecraft:set_comp
 def cofre(n, a, b, e): g(f'{D}/loot_table/{n}.json', dict(type='minecraft:chest', pools=[dict(rolls=dict(type='minecraft:uniform', min=a, max=b), entries=e)]))
 cofre('casa', 2, 4, [it('minecraft:bread', 6, 1, 4), it('dobrao', 6, 1, 5), it('minecraft:apple', 4, 1, 3), it('minecraft:book', 2), it('elixir_vida', 2), it('minecraft:string', 3, 1, 4)])
 cofre('forja', 3, 5, [it('minecraft:iron_ingot', 8, 1, 5), it('sonante_bruto', 6, 1, 4), it('dobrao', 5, 2, 8), it('lingote_sonante', 3, 1, 2), it('minecraft:coal', 6, 2, 8), it('minecraft:shield', 1)])
-cofre('torre', 3, 5, [it('estilhaco_veio', 7, 2, 6), it('elixir_mana', 6, 1, 2), it('minecraft:lapis_lazuli', 5, 2, 8), rolo(7, 3), rolo(8, 2), rolo(10, 2), it('minecraft:experience_bottle', 3, 1, 3)])
+cofre('torre', 3, 5, [it('estilhaco_veio', 7, 2, 6), it('elixir_mana', 6, 1, 2), it('minecraft:lapis_lazuli', 5, 2, 8), rolo(7, 3), rolo(8, 2), rolo(10, 2), rolo(19, 2), rolo(20, 2), rolo(21, 1), it('minecraft:experience_bottle', 3, 1, 3)])
 cofre('tesouro_real', 4, 7, [it('dobrao', 10, 8, 24), it('minecraft:diamond', 3, 1, 3), it('minecraft:gold_ingot', 6, 2, 8), it('lingote_sonante', 5, 2, 5), it('minecraft:golden_apple', 2), rolo(9, 1), rolo(12, 1), it('elixir_vida', 4, 1, 3)])
 cofre('caravana', 3, 5, [it('dobrao', 9, 4, 14), it('minecraft:chain', 5, 1, 4), it('minecraft:iron_ingot', 4, 1, 4), it('elixir_vida', 4, 1, 2), it('minecraft:cooked_beef', 4, 1, 4), rolo(11, 1)])
-cofre('santuario', 4, 6, [it('estilhaco_veio', 8, 3, 9), it('essencia_da_fenda', 6, 2, 5), it('elixir_mana', 5, 1, 3), rolo(9, 2), rolo(11, 2), rolo(12, 2), it('runa_veio', 1), it('runa_brasa', 1), it('fragmento_do_sino', 1)])
+cofre('santuario', 4, 6, [it('estilhaco_veio', 8, 3, 9), it('essencia_da_fenda', 6, 2, 5), it('elixir_mana', 5, 1, 3), rolo(9, 2), rolo(11, 2), rolo(12, 2), rolo(22, 2), rolo(23, 2), it('runa_veio', 1), it('runa_brasa', 1), it('fragmento_do_sino', 1)])
 cofre('mercado', 4, 6, [it('coroa', 6, 1, 2), it('essencia_da_fenda', 6, 2, 6), it('elixir_furia', 4), it('unguento', 4, 1, 2), it('ferro_cadente', 2), it('corneta_da_fenda', 2), it('runa_penumbra', 1), rolo(10, 2), rolo(11, 2)])
 def bloco(n, pool): g(f'{D}/loot_table/blocks/{n}.json', dict(type='minecraft:block', pools=[dict(rolls=1, entries=[pool])]))
 seda = [dict(condition='minecraft:match_tool', predicate=dict(predicates={'minecraft:enchantments': [dict(enchantments='minecraft:silk_touch', levels=dict(min=1))]}))]

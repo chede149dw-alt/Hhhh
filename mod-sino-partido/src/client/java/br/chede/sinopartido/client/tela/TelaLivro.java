@@ -18,6 +18,7 @@ import net.minecraft.util.Mth;
 /** Livro do Juramentado: atributos, feitiços, reinos, chefes e guia. */
 public class TelaLivro extends Screen {
     private static final String[] ABAS = {"heroi", "feiticos", "missoes", "reinos", "guia"};
+    private java.util.List<FormattedCharSequence> dica;
     public int aba; private double rola; private int fimTexto;
     public TelaLivro() { super(Component.translatable("tela.sinopartido.livro")); }
     @Override public boolean isPauseScreen() { return false; }
@@ -25,7 +26,7 @@ public class TelaLivro extends Screen {
 
     private static final int W = 340, H = 206;
     private int x() { return width / 2 - W / 2; } private int y() { return Math.max(24, height / 2 - H / 2 + 6); }
-    private static Component tr(String k, Object... a) { return Component.translatable(k, a); }
+    private static MutableComponent tr(String k, Object... a) { return Component.translatable(k, a); }
 
     @Override public void render(GuiGraphics g, int mx, int my, float p) {
         super.render(g, mx, my, p);
@@ -33,6 +34,7 @@ public class TelaLivro extends Screen {
         for (int i = 0; i < 5; i++) { int ax = x + 4 + i * 67; boolean s = i == aba; Ui.painel(g, ax, y - 17, 64, 18); Component c = tr("tela.sinopartido.aba." + ABAS[i]); if (s) g.fill(ax + 1, y - 16, ax + 63, y - 14, Ui.TURQUESA); g.drawString(font, c, ax + 32 - font.width(c) / 2, y - 11, s ? Ui.TURQUESA : Ui.dentro(mx, my, ax, y - 17, 64, 17) ? Ui.OURO : Ui.APAGADO); }
         Ui.painel(g, x, y, W, H);
         switch (aba) { case 0 -> heroi(g, x, y, mx, my); case 1 -> feiticos(g, x, y, mx, my); case 2 -> missoes(g, x, y); case 3 -> reinos(g, x, y); default -> guia(g, x, y); }
+        if (dica != null) { g.renderTooltip(font, dica, mx, my); dica = null; }
     }
 
     private void heroi(GuiGraphics g, int x, int y, int mx, int my) {
@@ -64,11 +66,11 @@ public class TelaLivro extends Screen {
     private void feiticos(GuiGraphics g, int x, int y, int mx, int my) {
         Dados d = Estado.dados; pequeno(g, tr("tela.sinopartido.dica_voz", SinoPartidoClient.FALAR.getTranslatedKeyMessage(), SinoPartidoClient.LANCAR.getTranslatedKeyMessage(), SinoPartidoClient.RODA.getTranslatedKeyMessage()), x + 8, y + 7, W - 16, Ui.TURQUESA);
         for (Feitico f : Feitico.values()) {
-            int i = f.ordinal(), fx = x + 8 + (i % 2) * 164, fy = y + 26 + (i / 2) * 25; boolean s = d.sabe(i), em = Ui.dentro(mx, my, fx, fy, 160, 23);
-            Ui.painel(g, fx, fy, 160, 23); if (i == Estado.feiticoAtual) Ui.moldura(g, fx, fy, 160, 23, 0xFF000000 | f.cor); Ui.icone(g, "feitico_" + f.id, fx + 2, fy + 2, 19); if (!s) g.fill(fx + 2, fy + 2, fx + 21, fy + 21, 0xC0101420);
-            g.drawString(font, s ? Component.literal("« " + f.palavras + " »") : f.nome(), fx + 25, fy + 3, s ? 0xFF000000 | f.cor : Ui.APAGADO);
-            pequeno(g, s ? (f.veio > 0 ? tr("tela.sinopartido.custo_veio", f.veio) : tr("tela.sinopartido.custo_mana", f.mana)) : f.porNivel ? tr("tela.sinopartido.no_nivel", f.nivel) : tr("tela.sinopartido.no_pergaminho", f.nivel), fx + 25, fy + 13, 130, Ui.APAGADO);
-            if (em) { g.renderTooltip(font, font.split(f.descricao(), 180), mx, my); }
+            int i = f.ordinal(), fx = x + 7 + (i % 3) * 109, fy = y + 27 + (i / 3) * 22; boolean s = d.sabe(i), em = Ui.dentro(mx, my, fx, fy, 107, 21);
+            Ui.painel(g, fx, fy, 107, 21); if (i == Estado.feiticoAtual) Ui.moldura(g, fx, fy, 107, 21, 0xFF000000 | f.cor); Ui.icone(g, "feitico_" + f.id, fx + 2, fy + 2, 17); if (!s) g.fill(fx + 2, fy + 2, fx + 19, fy + 19, 0xC0101420);
+            pequeno(g, s ? Component.literal(f.palavras) : f.nome(), fx + 22, fy + 3, 84, s ? 0xFF000000 | f.cor : Ui.APAGADO);
+            pequeno(g, s ? tr("tela.sinopartido.feitico_nivel", d.nivelFeitico(i), f.veio > 0 ? f.veio : f.mana, tr(f.veio > 0 ? "tela.sinopartido.veio" : "tela.sinopartido.mana")) : f.porNivel ? tr("tela.sinopartido.no_nivel_curto", f.nivel) : tr("tela.sinopartido.no_pergaminho", f.nivel), fx + 22, fy + 12, 84, Ui.APAGADO);
+            if (em) { var t = new java.util.ArrayList<>(font.split(f.descricao(), 180)); if (s && d.nivelFeitico(i) < 5) t.addAll(font.split(tr("tela.sinopartido.feitico_usos", d.usos[i], Dados.degrau(d.nivelFeitico(i))).withStyle(net.minecraft.ChatFormatting.GRAY), 180)); dica = t; }
         }
     }
 
@@ -95,7 +97,7 @@ public class TelaLivro extends Screen {
 
     private void guia(GuiGraphics g, int x, int y) {
         g.enableScissor(x + 4, y + 4, x + W - 4, y + H - 4); int ty = y + 10 - (int) rola, y0 = ty;
-        for (int i = 0; i < 15; i++) {
+        for (int i = 0; i < 18; i++) {
             g.drawString(font, tr("guia.sinopartido." + i + ".t"), x + 12, ty, Ui.OURO); ty += 12;
             for (FormattedCharSequence s : font.split(tr("guia.sinopartido." + i, SinoPartidoClient.FALAR.getTranslatedKeyMessage(), SinoPartidoClient.ESQUIVA.getTranslatedKeyMessage(), SinoPartidoClient.RODA.getTranslatedKeyMessage()), W - 30)) { g.drawString(font, s, x + 12, ty, Ui.TEXTO); ty += 10; } ty += 7;
         }
@@ -108,7 +110,7 @@ public class TelaLivro extends Screen {
         for (int i = 0; i < 5; i++) if (Ui.dentro(mx, my, x + 4 + i * 67, y - 17, 64, 17)) { aba = i; rola = 0; return true; }
         if (aba == 0 && Estado.dados.nivel >= br.chede.sinopartido.core.Caminho.NIVEL && Estado.dados.caminho == br.chede.sinopartido.core.Caminho.NENHUM) { var ops = br.chede.sinopartido.core.Caminho.opcoes(Estado.dados.juramento); for (int i = 0; i < ops.length; i++) if (Ui.dentro(mx, my, x + 108, y + 121 + i * 40, 224, 37)) { SinoPartidoClient.enviar(Rede.CAMINHO, ops[i].ordinal(), 0, 0); return true; } }
         if (aba == 0) for (int i = 0; i < 4; i++) if (Ui.dentro(mx, my, x + 194, y + 35 + i * 17, 14, 13)) { SinoPartidoClient.enviar(Rede.ATRIBUTO, i, 0, 0); return true; }
-        if (aba == 1) for (Feitico f : Feitico.values()) if (Estado.dados.sabe(f.ordinal()) && Ui.dentro(mx, my, x + 8 + (f.ordinal() % 2) * 164, y + 26 + (f.ordinal() / 2) * 25, 160, 23)) { Estado.feiticoAtual = f.ordinal(); return true; }
+        if (aba == 1) for (Feitico f : Feitico.values()) if (Estado.dados.sabe(f.ordinal()) && Ui.dentro(mx, my, x + 7 + (f.ordinal() % 3) * 109, y + 27 + (f.ordinal() / 3) * 22, 107, 21)) { Estado.feiticoAtual = f.ordinal(); return true; }
         return super.mouseClicked(mx, my, b);
     }
     @Override public boolean keyPressed(int k, int s, int m) { if (SinoPartidoClient.LIVRO.matches(k, s)) { onClose(); return true; } return super.keyPressed(k, s, m); }

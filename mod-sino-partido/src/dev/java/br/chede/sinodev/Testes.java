@@ -175,4 +175,36 @@ public class Testes implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 60) public void oncaCresce(GameTestHelper h) {
         ServerPlayer p = heroi(h, Juramento.GUERREIRO); Onca o = Registros.ONCA.create(h.getLevel()); o.moveTo(p.position()); o.tame(p); o.crescer(0); h.getLevel().addFreshEntity(o); float v = o.getMaxHealth(); h.assertFalse(o.adulta(), "filhote"); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COOKED_BEEF, 20)); for (int i = 0; i < 13; i++) o.mobInteract(p, InteractionHand.MAIN_HAND); h.assertTrue(o.adulta() && o.getMaxHealth() > v * 2, "adulta: " + o.crescida()); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); o.mobInteract(p, InteractionHand.MAIN_HAND); h.assertTrue(p.getVehicle() == o, "monta"); p.stopRiding(); o.discard(); fim(p); h.succeed();
     }
+
+    // ================================================================ versão 1.2
+    @GameTest(template = EMPTY_STRUCTURE) public void formasSecretas(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); d.nivel = 30; ItemStack rel = p.getMainHandItem(); Set<net.minecraft.world.item.Item> mats = new HashSet<>();
+        ItemStack lixo = new ItemStack(Items.DIRT, 64); br.chede.sinopartido.combate.Formas.oferecer(p, d, lixo); h.assertTrue(lixo.getCount() == 64 && d.formas == 0, "material errado não some");
+        ItemStack pouco = new ItemStack(Items.BONE, 5); br.chede.sinopartido.combate.Formas.oferecer(p, d, pouco); h.assertTrue(pouco.getCount() == 5, "pouco não some");
+        for (Forma f : Forma.values()) {
+            h.assertTrue(mats.add(f.item()), "material repetido " + f); ItemStack m = new ItemStack(f.item(), f.quanto);
+            if (f == Forma.RACHADA || f == Forma.AUREOLA) { br.chede.sinopartido.combate.Formas.oferecer(p, d, m); h.assertFalse(d.descobriu(f), "condição de " + f); if (f == Forma.RACHADA) d.rachadura = 60; else d.libertos = 3; }
+            br.chede.sinopartido.combate.Formas.oferecer(p, d, m); h.assertTrue(d.descobriu(f) && m.isEmpty() && Forma.de(rel) == f, "despertar " + f);
+            Zombie z = zumbi(h, 3.5, 3.5); d.forma = f; d.rachadura = 0; p.setHealth(p.getMaxHealth()); for (int i = 0; i < 60; i++) { if (!z.isAlive()) { z.discard(); z = zumbi(h, 3.5, 3.5); } br.chede.sinopartido.combate.Formas.acertar(p, d, z, 1, i % 3 == 2); } z.discard();
+            h.assertTrue(p.isAlive(), "forma " + f + " matou o dono"); h.assertTrue(d.dominio[f.ordinal()] > 50, "domínio " + f); for (int i = 0; i < 60; i++) br.chede.sinopartido.combate.Formas.dominar(p, d, 1); h.assertTrue(d.dominou(f), "dominou " + f);
+        }
+        Dados e = Dados.ler(d.salvar()); h.assertTrue(e.formas == d.formas && e.dominou(Forma.TITA), "salva"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void arvoreDeTalentos(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUARDIAO); Dados d = Progresso.de(p); d.nivel = 60; h.assertTrue(Arvore.livres(d) == 30, "pontos"); Progresso.talento(p, d, 1); h.assertTrue(d.arvore[1] == 0, "exige o anterior"); Progresso.talento(p, d, Arvore.CORPO * 6 + 5); h.assertTrue(Arvore.nivel(d, Arvore.CORPO, 5) == 0, "ápice fechado");
+        Progresso.aplicarAtributos(p, d); float v = p.getMaxHealth(); for (int n = 0; n < 5; n++) for (int k = 0; k < 4; k++) Progresso.talento(p, d, Arvore.CORPO * 6 + n); h.assertTrue(Arvore.noRamo(d, Arvore.CORPO) == 15 && p.getMaxHealth() > v, "limite 3 e efeito"); Progresso.talento(p, d, Arvore.CORPO * 6 + 5); h.assertTrue(Arvore.nivel(d, Arvore.CORPO, 5) == 1, "ápice");
+        int m = d.manaMax(); Progresso.talento(p, d, Arvore.MAGIA * 6); h.assertTrue(d.manaMax() == m + 12, "mana"); while (Arvore.livres(d) > 0) { int antes = Arvore.livres(d); for (int i = 0; i < 24; i++) Progresso.talento(p, d, i); if (antes == Arvore.livres(d)) break; } h.assertTrue(Arvore.gastos(d) <= 30, "não estoura");
+        p.invulnerableTime = 0; p.hurt(p.damageSources().magic(), 9999); h.assertTrue(p.isAlive() && d.ultimaMuralha > 0, "última muralha"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void feiticoCresce(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.ARQUEIRO); Dados d = Progresso.de(p); h.assertTrue(d.nivelFeitico(0) == 1, "começa no 1"); for (int i = 0; i < 11; i++) { d.mana = 100; d.recargaFeitico[0] = 0; Conjuracao.conjurar(p, d, 0, false); } h.assertTrue(d.nivelFeitico(0) == 2 && d.recargaFeitico[0] < Feitico.CHAMA.recarga, "nível 2 com recarga menor"); d.usos[0] = 999; h.assertTrue(d.nivelFeitico(0) == 5, "máximo 5");
+        Set<String> ids = new HashSet<>(); for (Feitico f : Feitico.values()) h.assertTrue(ids.add(f.palavras), "frase repetida"); h.assertTrue(Feitico.values().length <= 31, "cabe nos bits"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void comecoGuiado(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); int di = Carteira.total(p); h.assertTrue(d.tutorial == 0, "passo 0"); Tutorial.marcar(p, Tutorial.REINO); h.assertTrue(d.tutorial == 0, "não pula"); for (int i = 0; i < 6; i++) Tutorial.marcar(p, i); h.assertTrue(d.tutorial == Tutorial.FIM && Carteira.total(p) == di + 65, "fim e prêmio: " + (Carteira.total(p) - di)); Tutorial.marcar(p, 5); h.assertTrue(Carteira.total(p) == di + 65, "não repete");
+        CompoundTag t = new CompoundTag(); t.putInt("nivel", 12); h.assertTrue(Dados.ler(t).tutorial == Tutorial.FIM, "veterano não vê o começo"); fim(p); h.succeed();
+    }
 }

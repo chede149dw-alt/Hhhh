@@ -37,7 +37,7 @@ public final class Rede {
         @Override public Type<Acao> type() { return TIPO; }
     }
 
-    public static final int ESCOLHER = 0, ESQUIVA = 1, HABILIDADE = 2, FEITICO = 3, ATRIBUTO = 4, RESPOSTA = 5, ABANDONAR_MISSAO = 6, SUPREMA = 7, ECO = 8, CAMINHO = 9, DUPLA = 10;
+    public static final int ESCOLHER = 0, ESQUIVA = 1, HABILIDADE = 2, FEITICO = 3, ATRIBUTO = 4, RESPOSTA = 5, ABANDONAR_MISSAO = 6, SUPREMA = 7, ECO = 8, CAMINHO = 9, DUPLA = 10, RELICARIO = 11, TALENTO = 12;
 
     public static void registrarTipos() {
         PayloadTypeRegistry.playS2C().register(Estado.TIPO, Estado.CODEC);
@@ -61,6 +61,8 @@ public final class Rede {
             case ABANDONAR_MISSAO -> { d.missao = null; d.sujo = true; }
             case SUPREMA -> br.chede.sinopartido.combate.Supremas.usar(j, d);
             case ECO -> br.chede.sinopartido.combate.Supremas.eco(j, d);
+            case TALENTO -> Progresso.talento(j, d, p.a);
+            case RELICARIO -> { if (br.chede.sinopartido.combate.Formas.reliquia(j, d).isEmpty()) j.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.sinopartido.precisa_reliquia"), true); else j.openMenu(new net.minecraft.world.SimpleMenuProvider((id, i, q) -> new br.chede.sinopartido.entidade.MenuRelicario(id, i), net.minecraft.network.chat.Component.translatable("tela.sinopartido.relicario"))); }
             case DUPLA -> br.chede.sinopartido.magia.Dupla.conjurar(j, d, p.a, p.b == 1);
             case CAMINHO -> Progresso.escolherCaminho(j, d, p.a);
             default -> { }

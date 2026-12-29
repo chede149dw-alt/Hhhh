@@ -1,0 +1,7 @@
+{
+ "parent": "sinopartido:item/baluarte_juramentado_t0",
+ "textures": {
+  "t": "sinopartido:item/baluarte_forma_abismo",
+  "particle": "sinopartido:item/baluarte_forma_abismo"
+ }
+}

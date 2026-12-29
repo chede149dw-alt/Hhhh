@@ -98,6 +98,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     public int resgate() { return 10 + nivel() * 5 + soma() * 3; }
 
     // ---------------------------------------------------------------- ficha
+    private int alma(int no) { return dono() instanceof ServerPlayer j ? Arvore.nivel(Progresso.de(j), Arvore.ALMA, no) : 0; }
     private int soma() { int[] t = ficha().getIntArray("t"); int n = 0; for (int x : t) n += x; return n; }
     public CompoundTag ficha() { return entityData.get(FICHA); }
     /** Avaliação do talento, de D a S. */
@@ -106,7 +107,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     public boolean sabe(br.chede.sinopartido.magia.Feitico f) { return (feiticos() & f.bit()) != 0; }
     public int vagasDeFeitico() { CompoundTag f = ficha(); int[] a = f.getIntArray("a"); return Math.min(5, 1 + nivel() / 10 + (a.length == 4 ? a[3] / 5 : 0) + (f.getInt("tr") == Traco.ERUDITO.ordinal() ? 1 : 0)); }
     public float poderMagico() { return 0.7f + nivel() * 0.02f + (talento[3] + treino[3]) * 0.05f; }
-    public void afinidade(int n) { lealdade = Math.min(100, lealdade + n); publicar(); }
+    public void afinidade(int n) { lealdade = Math.min(100, lealdade + n + alma(4)); publicar(); }
     private void publicar() {
         CompoundTag f = new CompoundTag(); f.putIntArray("t", talento.clone()); f.putIntArray("a", treino.clone()); f.putInt("p", pontos); f.putInt("f", feiticos); f.putInt("tr", traco.ordinal()); f.putInt("l", lealdade); f.putInt("x", xp); f.putInt("m", modo);
         entityData.set(FICHA, f);
@@ -168,7 +169,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
         var ops = new java.util.ArrayList<br.chede.sinopartido.magia.Feitico>(); for (var f : ENSINAVEIS) if (sabe(f) && f != br.chede.sinopartido.magia.Feitico.AGUA_CALMA) ops.add(f);
         if (!cura && (getTarget() == null || ops.isEmpty() || distanceToSqr(getTarget()) > 196 || !hasLineOfSight(getTarget()))) return;
         var f = cura ? br.chede.sinopartido.magia.Feitico.AGUA_CALMA : ops.get(random.nextInt(ops.size()));
-        lancar(f, poderMagico()); recargaMagia = (int) ((110 + f.recarga / 3) * (traco == Traco.SERENO ? 0.7 : 1));
+        lancar(f, poderMagico() * (1 + alma(0) * 0.12f)); recargaMagia = (int) ((110 + f.recarga / 3) * (traco == Traco.SERENO ? 0.7 : 1));
     }
 
     // ---------------------------------------------------------------- audição
@@ -291,7 +292,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     }
 
     /** Usa sempre a arma equipada: o dano dela entra pelo atributo. */
-    private void golpear(LivingEntity v) { doHurtTarget(v); if (traco == Traco.CORAJOSO && getHealth() < getMaxHealth() * 0.4f) Combate.ferir(this, v, 3 + nivel() * 0.2f); if (traco == Traco.SORTUDO && !v.isAlive() && random.nextInt(3) == 0) spawnAtLocation(new ItemStack(Registros.DOBRAO, 1 + random.nextInt(3))); }
+    private void golpear(LivingEntity v) { doHurtTarget(v); if (alma(0) > 0) Combate.ferir(this, v, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * alma(0) * 0.12f); if (traco == Traco.CORAJOSO && getHealth() < getMaxHealth() * 0.4f) Combate.ferir(this, v, 3 + nivel() * 0.2f); if (traco == Traco.SORTUDO && !v.isAlive() && random.nextInt(3) == 0) spawnAtLocation(new ItemStack(Registros.DOBRAO, 1 + random.nextInt(3))); }
 
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
@@ -305,7 +306,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
         if (p != null && modo == SEGUIR && distanceToSqr(p) > 28 * 28 && p.onGround()) { teleportTo(p.getX() + random.nextDouble() - 0.5, p.getY(), p.getZ() + random.nextDouble() - 0.5); getNavigation().stop(); setTarget(null); }
         if (tickCount % 8 == 0) alvo(p);
         pensarMagia(p);
-        if (tickCount % 60 == 0 && getTarget() == null) heal(1 + nivel() * 0.1f);
+        if (tickCount % 60 == 0 && getTarget() == null) heal((1 + nivel() * 0.1f) * (1 + alma(1) * 0.5f));
         if (papel() == Papel.CURA && tickCount % 90 == 0) {
             LivingEntity q = p != null && p.getHealth() < p.getMaxHealth() * 0.75f && distanceToSqr(p) < 144 ? p : null;
             if (q == null) for (Companheiro c : level().getEntitiesOfClass(Companheiro.class, getBoundingBox().inflate(10), c -> !c.ferido() && c.getHealth() < c.getMaxHealth() * 0.7f)) { q = c; break; }
@@ -408,7 +409,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
         }
         if (donoId() == null) {
             if (o == 1) {
-                if (meus(j) >= Config.ATUAL.maximoDeCompanheiros) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.cheio", Config.ATUAL.maximoDeCompanheiros)).op(0, "sair")); return; }
+                if (meus(j) >= Config.ATUAL.maximoDeCompanheiros + Arvore.nivel(Progresso.de(j), Arvore.ALMA, Arvore.APICE)) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.cheio", Config.ATUAL.maximoDeCompanheiros)).op(0, "sair")); return; }
                 entityData.set(DONO, Optional.of(j.getUUID())); modo = SEGUIR;
                 j.sendSystemMessage(Component.translatable("msg.sinopartido.companheiro", getName()).withStyle(ChatFormatting.GREEN));
                 Fx.coluna((ServerLevel) level(), position(), 2, 0xF2D35B, 40);
@@ -452,7 +453,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
 
     @Override public void die(DamageSource s) {
         if (!level().isClientSide && !s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            setHealth(1); entityData.set(FERIDO, true); tempoFerido = 20 * 45; setTarget(null); getNavigation().stop(); removeAllEffects();
+            setHealth(1); entityData.set(FERIDO, true); tempoFerido = 20 * (45 - alma(1) * 8); setTarget(null); getNavigation().stop(); removeAllEffects();
             if (dono() instanceof ServerPlayer j) j.sendSystemMessage(Component.translatable("msg.sinopartido.ferido", getName()).withStyle(ChatFormatting.RED));
             return;
         }

@@ -21,9 +21,11 @@ public class TelaRoda extends Screen {
     @Override public void render(GuiGraphics g, int mx, int my, float p) {
         super.render(g, mx, my, p);
         int cx = width / 2, cy = height / 2, n = sei.size(); float r = Math.min(86, height * .34f); double dx = mx - cx, dy = my - cy;
-        alvo = n > 0 && dx * dx + dy * dy > 400 ? Math.floorMod((int) Math.round((Math.atan2(dy, dx) + Math.PI / 2) / (Math.PI * 2) * n), n) : -1;
+        // até 14 feitiços num anel; acima disso, um anel de fora e outro de dentro
+        int fora = n <= 14 ? n : (n * 3 + 4) / 5; float r2 = r * .56f; if (n > 14) r = Math.min(104, height * .41f); double dist = Math.sqrt(dx * dx + dy * dy), giro = (Math.atan2(dy, dx) + Math.PI / 2) / (Math.PI * 2);
+        alvo = n == 0 || dist < 18 ? -1 : n > 14 && dist < (r + r2) / 2 ? fora + Math.floorMod((int) Math.round(giro * (n - fora)), n - fora) : Math.floorMod((int) Math.round(giro * fora), fora);
         for (int i = 0; i < n; i++) {
-            Feitico f = sei.get(i); double a = i * Math.PI * 2 / n - Math.PI / 2; int x = (int) (cx + Math.cos(a) * r) - 15, y = (int) (cy + Math.sin(a) * r) - 15; boolean em = i == alvo;
+            Feitico f = sei.get(i); boolean den = i >= fora; int q = den ? n - fora : fora, k = den ? i - fora : i; float ra = den ? r2 : r; double a = k * Math.PI * 2 / q - Math.PI / 2; int x = (int) (cx + Math.cos(a) * ra) - 15, y = (int) (cy + Math.sin(a) * ra) - 15; boolean em = i == alvo;
             Ui.painel(g, x, y, 30, 30); if (em) Ui.moldura(g, x - 1, y - 1, 32, 32, 0xFF000000 | f.cor); Ui.icone(g, "feitico_" + f.id, x + 3, y + 3, 24);
             if (Estado.dados.recargaFeitico[f.ordinal()] > 0 || Estado.dados.mana < f.mana || Estado.dados.veio < f.veio) g.fill(x + 2, y + 2, x + 28, y + 28, 0xA0101420);
         }

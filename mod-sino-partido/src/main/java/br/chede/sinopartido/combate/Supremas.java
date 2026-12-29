@@ -34,7 +34,7 @@ public final class Supremas {
         ItemStack s = j.getMainHandItem();
         if (s.getItem() != Registros.RELIQUIAS.get(d.juramento) || Tempera.de(s) < Tempera.CADENTE) { j.displayClientMessage(Component.translatable("msg.sinopartido.precisa_cadente"), true); return; }
         if (d.recargaSuprema > 0) { j.displayClientMessage(Component.translatable("msg.sinopartido.suprema_espera", d.recargaSuprema / 20 + 1), true); return; }
-        d.recargaSuprema = RECARGA; d.sujo = true;
+        d.recargaSuprema = (int) (RECARGA * (1 - br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, 4) * 0.12)); d.sujo = true;
         ServerLevel l = j.serverLevel(); float base = Combate.danoBase(j);
         Combate.som(j, Registros.SOM_BADALADA, 1.2f, 1.6f); Fx.anel(l, j.position().add(0, 0.2, 0), 2, OURO, 50);
         switch (d.juramento) {

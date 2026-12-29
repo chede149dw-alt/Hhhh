@@ -35,6 +35,7 @@ public class BussolaItem extends Item {
         TagKey<Structure> tag = TagKey.create(Registries.STRUCTURE, ModMundo.TAGS_BUSSOLA[modo]);
         BlockPos p = w.findNearestMapStructure(tag, j.blockPosition(), 60, false);
         j.getCooldowns().addCooldown(this, 60);
+        if (j instanceof net.minecraft.server.level.ServerPlayer sj) br.chede.sinopartido.core.Tutorial.marcar(sj, br.chede.sinopartido.core.Tutorial.BUSSOLA);
         if (p == null) { j.displayClientMessage(Component.translatable("bussola.sinopartido.nada"), true); return InteractionResultHolder.consume(s); }
         double dx = p.getX() - j.getX(), dz = p.getZ() - j.getZ();
         int dist = (int) Math.sqrt(dx * dx + dz * dz);

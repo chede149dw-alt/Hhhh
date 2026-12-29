@@ -44,6 +44,10 @@ public final class Combate {
 
     public static void iniciar() {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, f, q) -> !(e instanceof ServerPlayer j) || interno || defender(j, f, q));
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((v, f, antes, q, bloqueado) -> {
+            Boolean perfeita = f.getDirectEntity() == null ? null : br.chede.sinopartido.item.ReliquiaArco.FLECHAS.remove(f.getDirectEntity());
+            if (perfeita != null && f.getEntity() instanceof ServerPlayer j && v.isAlive()) { Dados d = Progresso.de(j); if (perfeita) br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.COMBO); Formas.acertar(j, d, v, q * 0.6f, perfeita); }
+        });
         AttackEntityCallback.EVENT.register((p, mundo, mao, alvo, hit) -> {
             if (p.isSpectator() || !(p.getMainHandItem().getItem() instanceof ReliquiaItem r)) return InteractionResult.PASS;
             if (!(p instanceof ServerPlayer j)) return InteractionResult.PASS;
@@ -60,8 +64,11 @@ public final class Combate {
     // ---------------------------------------------------------------- ataque
     private static void golpe(ServerPlayer j, Dados d, LivingEntity alvo, ItemStack arma) {
         if (j.getAttackStrengthScale(0.5f) < 0.8f || !inimigo(j, alvo)) return;
-        if (d.vigor < 4) { d.combo = 0; return; }
-        d.vigor -= 4; d.combo++; d.comboTempo = 34; d.sujo = true;
+        float custoGolpe = 4 - br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, 2);
+        if (d.vigor < custoGolpe) { d.combo = 0; return; }
+        d.vigor -= custoGolpe; d.combo++; d.comboTempo = 34 + br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, 2) * 5 + (Formas.tem(d, br.chede.sinopartido.core.Forma.PRISMA) ? 10 : 0); d.sujo = true;
+        if (j.getRandom().nextFloat() < br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, 3) * 0.07f) { ferir(j, alvo, danoBase(j) * 0.7f); Fx.nuvem(j.serverLevel(), ParticleTypes.CRIT, alvo.getBoundingBox().getCenter(), 14, 0.3, 0.35); }
+        Formas.acertar(j, d, alvo, danoBase(j), d.combo >= 3);
         ServerLevel l = j.serverLevel();
         Vec3 olho = j.getEyePosition(), dir = j.getLookAngle();
         aplicarRuna(j, alvo, arma, 4);
@@ -73,7 +80,9 @@ public final class Combate {
             return;
         }
         d.combo = 0; d.comboTempo = 0;
-        float dano = danoBase(j) * 0.6f;
+        float dano = danoBase(j) * 0.6f * (1 + br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, 0) * 0.12f);
+        br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.COMBO);
+        if (br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, br.chede.sinopartido.core.Arvore.APICE) > 0) { Vec3 onde = alvo.position(); br.chede.sinopartido.magia.Agenda.em(l, 8, () -> { Fx.corte(l, onde.add(0, 1.2, 0), dir, 3, Math.PI, 0.2, 0xFFE0A0); for (LivingEntity v : perto(j, onde, 3)) ferir(j, v, dano * 0.7f); som(j, net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 0.8f, 1.3f); }); }
         switch (d.juramento) {
             case GUERREIRO -> { // giro amplo
                 Fx.corte(l, olho, dir, 3.4, 2.2, 0.1, 0xFFB070);
@@ -139,7 +148,7 @@ public final class Combate {
         if (new Vec3(para.x, 0, para.z).normalize().dot(Vec3.directionFromRotation(0, j.getYRot())) < 0.1) return true;
         ServerLevel l = j.serverLevel();
         Vec3 frente = j.getEyePosition().add(j.getLookAngle().scale(0.9));
-        int janela = JANELA_APARO + (d.juramento == Juramento.GUARDIAO ? 3 : 0);
+        int janela = JANELA_APARO + (d.juramento == Juramento.GUARDIAO ? 3 : 0) + br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.CORPO, 2);
         if (j.getTicksUsingItem() <= janela) { // aparo perfeito
             d.vigor = Math.min(d.vigorMax(), d.vigor + 25); d.combo = 2; d.comboTempo = 40; d.sujo = true;
             if (d.caminho == br.chede.sinopartido.core.Caminho.DUELISTA) d.proximoForte = 60;
@@ -172,11 +181,14 @@ public final class Combate {
         return false;
     }
 
+    private static float custoEsquiva(Dados d) { return CUSTO_ESQUIVA - br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.CORPO, 3) * 4; }
+
     public static void esquivar(ServerPlayer j, Dados d, float angulo) {
-        if (d.esquivaRecarga > 0 || d.semVigor > 0 || d.vigor < CUSTO_ESQUIVA || j.isPassenger() || j.isInWater()) return;
-        d.vigor -= CUSTO_ESQUIVA; d.esquiva = TICKS_ESQUIVA; d.esquivaRecarga = 14; d.sujo = true;
+        if (d.esquivaRecarga > 0 || d.semVigor > 0 || d.vigor < custoEsquiva(d) || j.isPassenger() || j.isInWater()) return;
+        d.vigor -= custoEsquiva(d); br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.ESQUIVA); d.esquiva = TICKS_ESQUIVA; d.esquivaRecarga = 14; d.sujo = true;
         j.stopUsingItem();
-        Vec3 v = Vec3.directionFromRotation(0, angulo).scale(j.onGround() ? 0.95 : 0.6);
+        Vec3 v = Vec3.directionFromRotation(0, angulo).scale((j.onGround() ? 0.95 : 0.6) * (Formas.tem(d, br.chede.sinopartido.core.Forma.VAZIO) ? 1.35 : 1));
+        if (d.forma == br.chede.sinopartido.core.Forma.VAZIO) Fx.nuvem(j.serverLevel(), ParticleTypes.REVERSE_PORTAL, j.position().add(0, 1, 0), 30, 0.4, 0.05);
         impulso(j, new Vec3(v.x, j.onGround() ? 0.18 : j.getDeltaMovement().y, v.z));
         som(j, Registros.SOM_ESQUIVA, 0.7f, 1f);
         Fx.nuvem(j.serverLevel(), ParticleTypes.CLOUD, j.position().add(0, 0.1, 0), 6, 0.2, 0.02);

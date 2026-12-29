@@ -30,9 +30,15 @@ public class Dados {
     public Caminho caminho = Caminho.NENHUM;
     public float rachadura;                // preço do Eco Rachado, 0 a 100
     public int arenas;
+    public int formas;                     // bits das formas descobertas
+    public int[] dominio = new int[16];
+    public int[] arvore = new int[Arvore.RAMOS * Arvore.NOS];
+    public int[] usos = new int[32];       // vezes que cada feitiço foi lançado
+    public int tutorial;
 
     // --- estado que não precisa ser salvo ---
     public int[] recargaHab = new int[3];
+    public Forma forma; public int ultimaMuralha;
     public int recargaSuprema, recargaDupla, eco, proximoForte, conjunto;
     public int[] recargaFeitico = new int[32];
     public int combo, comboTempo, esquiva, esquivaRecarga, guardaTempo, semVigor, provocar;
@@ -41,10 +47,16 @@ public class Dados {
     public boolean sujo = true;
 
     public int xpProximo() { return 40 + nivel * 22 + nivel * nivel * 3; }
-    public int manaMax() { return Math.max(1, juramento.mana) + espirito * 8 + nivel * 2; }
-    public int vigorMax() { return Math.max(100, juramento.vigor) + destreza * 4; }
+    public int manaMax() { return Math.max(1, juramento.mana) + espirito * 8 + nivel * 2 + Arvore.nivel(this, Arvore.MAGIA, 0) * 12 + (dominou(Forma.PRISMA) ? 15 : 0); }
+    public int vigorMax() { return Math.max(100, juramento.vigor) + destreza * 4 + (dominou(Forma.FERA) ? 15 : 0); }
     public float poderFisico() { return 1f + forca * 0.05f + nivel * 0.02f; }
-    public float poderMagico() { return 1f + espirito * 0.06f + nivel * 0.025f; }
+    public float poderMagico() { return 1f + espirito * 0.06f + nivel * 0.025f + Arvore.nivel(this, Arvore.MAGIA, 2) * 0.06f; }
+    public boolean descobriu(Forma f) { return (formas & f.bit()) != 0; }
+    public boolean dominou(Forma f) { return dominio[f.ordinal()] >= Forma.MESTRE; }
+    private static final int[] DEGRAUS = {10, 35, 90, 200};
+    /** Nível do feitiço, de 1 a 5, conforme o uso. */
+    public int nivelFeitico(int i) { int n = 1; for (int x : DEGRAUS) if (usos[i] >= x) n++; return n; }
+    public static int degrau(int nivel) { return nivel >= 5 ? DEGRAUS[3] : DEGRAUS[nivel - 1]; }
     public boolean temJuramento() { return juramento != Juramento.NENHUM; }
     public boolean sabe(int bit) { return (feiticos & (1 << bit)) != 0; }
 
@@ -58,7 +70,7 @@ public class Dados {
         t.putInt("badaladas", badaladas); t.putInt("libertos", libertos); t.putInt("missoes", missoesFeitas);
         if (missao != null) t.put("missao", missao.salvar());
         if (missaoReal != null) t.put("missaoReal", missaoReal.salvar());
-        t.putIntArray("campanha", campanha.clone()); t.putInt("caminho", caminho.ordinal()); t.putFloat("rachadura", rachadura); t.putInt("arenas", arenas);
+        t.putIntArray("campanha", campanha.clone()); t.putInt("caminho", caminho.ordinal()); t.putFloat("rachadura", rachadura); t.putInt("arenas", arenas); t.putInt("formas", formas); t.putIntArray("dominio", dominio.clone()); t.putIntArray("arvore", arvore.clone()); t.putIntArray("usos", usos.clone()); t.putInt("tutorial", tutorial);
         return t;
     }
 
@@ -74,6 +86,7 @@ public class Dados {
         d.badaladas = t.getInt("badaladas"); d.libertos = t.getInt("libertos"); d.missoesFeitas = t.getInt("missoes");
         d.missao = Missao.ler(t.getCompound("missao")); d.missaoReal = Missao.ler(t.getCompound("missaoReal"));
         d.campanha = Arrays.copyOf(t.getIntArray("campanha"), 4); d.caminho = Caminho.de(t.getInt("caminho")); d.rachadura = t.getFloat("rachadura"); d.arenas = t.getInt("arenas");
+        d.formas = t.getInt("formas"); d.dominio = Arrays.copyOf(t.getIntArray("dominio"), 16); d.arvore = Arrays.copyOf(t.getIntArray("arvore"), Arvore.RAMOS * Arvore.NOS); d.usos = Arrays.copyOf(t.getIntArray("usos"), 32); d.tutorial = t.contains("tutorial") || d.nivel < 4 ? t.getInt("tutorial") : Tutorial.FIM;
         return d;
     }
 

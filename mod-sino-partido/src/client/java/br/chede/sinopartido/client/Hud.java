@@ -65,6 +65,11 @@ public final class Hud {
         if (d.eco > 0) { int a = (int) (60 + 40 * Mth.sin(mc.level.getGameTime() * .3f)); g.fillGradient(0, 0, L, 26, a << 24 | 0xB02A4A, 0xB02A4A); g.fillGradient(0, A - 26, L, A, 0xB02A4A, a << 24 | 0xB02A4A); }
         if (d.rachadura > 0) { Ui.icone(g, "eco", 6, 53 + (L / 2 - 91 < 154 ? 22 : 0), 14); barra(g, 23, 58 + (L / 2 - 91 < 154 ? 22 : 0), 60, 4, d.rachadura / 100, 0xFFE05070, 0xFF7A1C34, "", f); }
 
+        if (d.tutorial < br.chede.sinopartido.core.Tutorial.FIM) { // começo guiado
+            int ty = 56 + (L / 2 - 91 < 154 ? 22 : 0) + (d.rachadura > 0 ? 14 : 0); Component t = Component.translatable("tutorial.sinopartido." + d.tutorial, SinoPartidoClient.FALAR.getTranslatedKeyMessage(), SinoPartidoClient.ESQUIVA.getTranslatedKeyMessage(), SinoPartidoClient.RODA.getTranslatedKeyMessage());
+            var ls = f.split(t, 170); Ui.painel(g, 6, ty, 142, 16 + ls.size() * 8); g.pose().pushPose(); g.pose().translate(12, ty + 5, 0); g.pose().scale(.8f, .8f, 1); g.drawString(f, Component.translatable("tutorial.sinopartido.passo", d.tutorial + 1, 6), 0, 0, 0xFF5FF0D0); for (int i = 0; i < ls.size(); i++) g.drawString(f, ls.get(i), 0, 11 + i * 10, 0xFFE8E0C8); g.pose().popPose();
+        }
+
         // ------------------------------------------------ combo
         if (d.combo > 0 && d.juramento != Juramento.ARQUEIRO) for (int i = 0; i < 3; i++) { int cx = L / 2 - 11 + i * 8, cy = A / 2 + 13; g.fill(cx, cy, cx + 6, cy + 3, 0xA0101420); if (i < d.combo) g.fill(cx + 1, cy + 1, cx + 5, cy + 2, 0xFF000000 | d.juramento.cor); }
 

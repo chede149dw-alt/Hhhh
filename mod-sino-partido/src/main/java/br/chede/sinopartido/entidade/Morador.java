@@ -319,7 +319,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         if (cliente != null && cliente != j) { dizer(j, "ocupado"); return; }
         MerchantOffers o = getOffers();
         if (level().getGameTime() > reabastece) { o.forEach(MerchantOffer::resetUses); reabastece = level().getGameTime() + 12000; }
-        int rep = Progresso.de(j).reputacao[reino().ordinal()];
+        int rep = Math.min(130, Progresso.de(j).reputacao[reino().ordinal()] + Arvore.nivel(Progresso.de(j), Arvore.ALMA, 3) * 12);
         for (MerchantOffer m : o) { m.resetSpecialPriceDiff(); if (m.getBaseCostA().is(Registros.DOBRAO)) m.addToSpecialPriceDiff(-Math.round(m.getBaseCostA().getCount() * rep / 100f * 0.35f)); }
         setTradingPlayer(j);
         openTradingScreen(j, getDisplayName(), 1);

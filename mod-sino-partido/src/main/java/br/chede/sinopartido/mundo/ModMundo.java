@@ -81,6 +81,7 @@ public final class ModMundo {
         if (j.level().dimension() != Level.OVERWORLD) return;
         Reino r = reinoEm(j.serverLevel(), j.blockPosition());
         String agora = r == null ? "" : r.id, antes = ONDE.put(j.getUUID(), agora);
+        if (r != null) br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.REINO);
         if (r != null && !agora.equals(antes)) Rede.enviar(j, "titulo", Horda.titulo("reino.sinopartido." + r.id, "reino.sinopartido." + r.id + ".lema", r.cor, 0));
     }
 }

@@ -61,13 +61,15 @@ public class ReliquiaArco extends ReliquiaItem {
         Arrow f = new Arrow(j.level(), j, new ItemStack(Items.ARROW), arco);
         f.pickup = AbstractArrow.Pickup.DISALLOWED;
         f.shootFromRotation(j, j.getXRot() + sobe, j.getYRot() + giro, 0, vel, 0.4f);
-        f.setBaseDamage((2.2 + d.nivel * 0.05) * d.poderFisico() * mult * br.chede.sinopartido.core.Tempera.arco(arco) * (d.proximoForte > 0 ? 2 : 1) * (d.eco > 0 ? 1.5f : 1));
+        f.setBaseDamage((2.2 + d.nivel * 0.05) * d.poderFisico() * mult * br.chede.sinopartido.core.Tempera.arco(arco) * (1 + br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, 0) * 0.06) * (d.proximoForte > 0 ? 2 : 1) * (d.eco > 0 ? 1.5f : 1));
         d.proximoForte = 0;
         if (d.caminho == br.chede.sinopartido.core.Caminho.FALCOEIRO) f.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 160));
         if (brilho) { f.setCritArrow(true); f.setGlowingTag(true); }
         if (arco.getOrDefault(Registros.RUNA, 0) == 1) f.igniteForSeconds(100);
-        j.level().addFreshEntity(f);
+        FLECHAS.put(f, brilho); j.level().addFreshEntity(f);
     }
+    /** Flechas juramentadas em voo: levam o efeito da forma até o alvo; true = tiro perfeito. */
+    public static final java.util.Map<net.minecraft.world.entity.Entity, Boolean> FLECHAS = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
     public static void cair(ServerPlayer j, Vec3 de, float dano) {
         Arrow f = new Arrow(j.level(), de.x, de.y, de.z, new ItemStack(Items.ARROW), null);

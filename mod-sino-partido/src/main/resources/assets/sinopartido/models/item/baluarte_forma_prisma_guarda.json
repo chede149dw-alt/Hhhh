@@ -1,0 +1,7 @@
+{
+ "parent": "sinopartido:item/baluarte_juramentado_guarda",
+ "textures": {
+  "t": "sinopartido:item/baluarte_forma_prisma",
+  "particle": "sinopartido:item/baluarte_forma_prisma"
+ }
+}

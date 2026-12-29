@@ -1,0 +1,6 @@
+{
+ "parent": "sinopartido:item/lanca_juramentada_t0",
+ "textures": {
+  "layer0": "sinopartido:item/lanca_forma_coral"
+ }
+}

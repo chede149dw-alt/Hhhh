@@ -34,7 +34,7 @@ public final class Habilidades {
         if (d.nivel < NIVEL[i]) { j.displayClientMessage(Component.translatable("msg.sinopartido.precisa_nivel", NIVEL[i]), true); return; }
         if (j.getMainHandItem().getItem() != Registros.RELIQUIAS.get(d.juramento)) { j.displayClientMessage(Component.translatable("msg.sinopartido.precisa_reliquia"), true); return; }
         if (d.vigor < VIGOR[c][i]) { j.displayClientMessage(Component.translatable("msg.sinopartido.sem_vigor"), true); return; }
-        d.vigor -= VIGOR[c][i]; d.recargaHab[i] = RECARGA[c][i] / (i == 1 && d.caminho == br.chede.sinopartido.core.Caminho.AURORA ? 2 : 1); d.sujo = true;
+        d.vigor -= VIGOR[c][i]; d.recargaHab[i] = RECARGA[c][i] / (i == 1 && d.caminho == br.chede.sinopartido.core.Caminho.AURORA ? 2 : 1); d.recargaHab[i] = (int) (d.recargaHab[i] * (1 - br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.ARMA, 1) * 0.08)); d.sujo = true;
         switch (d.juramento) {
             case GUERREIRO -> guerreiro(j, d, i);
             case ARQUEIRO -> arqueiro(j, d, i);

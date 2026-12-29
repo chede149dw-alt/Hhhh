@@ -189,6 +189,470 @@
     "sinopartido:puxada": 0.95
    },
    "model": "sinopartido:item/arco_juramentado_t3_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.04
+   },
+   "model": "sinopartido:item/arco_forma_casca_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.04,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_casca_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.04,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_casca_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.04,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_casca_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.09000000000000001
+   },
+   "model": "sinopartido:item/arco_forma_braseiro_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.09000000000000001,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_braseiro_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.09000000000000001,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_braseiro_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.09000000000000001,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_braseiro_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.13999999999999999
+   },
+   "model": "sinopartido:item/arco_forma_geada_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.13999999999999999,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_geada_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.13999999999999999,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_geada_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.13999999999999999,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_geada_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.19
+   },
+   "model": "sinopartido:item/arco_forma_coral_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.19,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_coral_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.19,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_coral_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.19,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_coral_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.24
+   },
+   "model": "sinopartido:item/arco_forma_tear_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.24,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_tear_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.24,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_tear_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.24,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_tear_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.29
+   },
+   "model": "sinopartido:item/arco_forma_ossada_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.29,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_ossada_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.29,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_ossada_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.29,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_ossada_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.33999999999999997
+   },
+   "model": "sinopartido:item/arco_forma_colmeia_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.33999999999999997,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_colmeia_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.33999999999999997,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_colmeia_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.33999999999999997,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_colmeia_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.39
+   },
+   "model": "sinopartido:item/arco_forma_trovao_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.39,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_trovao_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.39,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_trovao_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.39,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_trovao_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.44
+   },
+   "model": "sinopartido:item/arco_forma_prisma_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.44,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_prisma_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.44,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_prisma_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.44,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_prisma_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.49
+   },
+   "model": "sinopartido:item/arco_forma_vazio_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.49,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_vazio_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.49,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_vazio_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.49,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_vazio_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.54
+   },
+   "model": "sinopartido:item/arco_forma_abismo_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.54,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_abismo_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.54,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_abismo_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.54,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_abismo_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.59
+   },
+   "model": "sinopartido:item/arco_forma_solar_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.59,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_solar_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.59,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_solar_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.59,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_solar_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.64
+   },
+   "model": "sinopartido:item/arco_forma_fera_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.64,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_fera_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.64,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_fera_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.64,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_fera_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.69
+   },
+   "model": "sinopartido:item/arco_forma_tita_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.69,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_tita_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.69,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_tita_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.69,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_tita_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.74
+   },
+   "model": "sinopartido:item/arco_forma_rachada_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.74,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_rachada_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.74,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_rachada_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.74,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_rachada_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.79
+   },
+   "model": "sinopartido:item/arco_forma_aureola_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.79,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_forma_aureola_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.79,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_forma_aureola_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:forma": 0.79,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_forma_aureola_3"
   }
  ]
 }

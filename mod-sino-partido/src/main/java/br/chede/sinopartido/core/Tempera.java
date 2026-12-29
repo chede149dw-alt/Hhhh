@@ -39,6 +39,8 @@ public final class Tempera {
     public static Component nome(ItemStack s, Juramento j) {
         int t = de(s), r = refino(s);
         Component n = t == 0 ? Component.translatable(s.getItem().getDescriptionId()) : Component.translatable("reliquia." + SinoPartido.ID + "." + j.id + "." + t);
+        Forma f = Forma.de(s);
+        if (f != null) n = n.copy().append(" · ").append(f.nome());
         return r == 0 ? n : n.copy().append(" +" + r);
     }
 }

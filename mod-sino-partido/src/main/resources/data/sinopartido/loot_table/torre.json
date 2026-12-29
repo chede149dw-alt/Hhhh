@@ -94,6 +94,45 @@
     },
     {
      "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 19
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 20
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 21
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
      "name": "minecraft:experience_bottle",
      "weight": 3,
      "functions": [

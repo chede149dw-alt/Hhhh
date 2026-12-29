@@ -7,7 +7,7 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 ## Instalar
 
 1. Instale o [Fabric Loader](https://fabricmc.net/use/installer/) para a versão **1.21.1**.
-2. Coloque na pasta `mods` o `sino-partido-1.1.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
+2. Coloque na pasta `mods` o `sino-partido-1.2.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
 3. Entre num mundo **novo**, para as cidades poderem gerar. Em multijogador, o servidor e todos os jogadores precisam do mod.
 
 ## O que tem
@@ -17,7 +17,7 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 | Juramentos | Guerreiro, Arqueiro, Lanceiro e Guardião, cada um com relíquia própria, combo e 3 habilidades |
 | Espécies | Humano, Guará, Tatum, Arari e Jacarin, com dons e aparência próprios |
 | Combate | combo de 3 golpes, defesa, aparo perfeito, esquiva com invulnerabilidade, vigor, tiro perfeito |
-| Magia | 14 feitiços, lançados **falando no microfone** ou pela roda |
+| Magia | 24 feitiços, lançados **falando no microfone** ou pela roda |
 | Veios do dragão | linhas de energia no mundo que recuperam mana e pagam as magias mais fortes |
 | Reinos | Valmória, Kessendra, Ormhald e Igaraúna: cidades com castelo, guilda, ferreiro, mago, estalagem e feira |
 | Trocas | moeda (dobrão), lojas por reino e preços que caem com a reputação |
@@ -42,6 +42,15 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 | Segundo Juramento | 8 caminhos no nível 20 |
 | Mundo | sua própria vila com plantas de construção, Onça-Brasa e a dimensão Avesso |
 
+### Novidades da 1.2
+
+| Sistema | Resumo |
+|---|---|
+| Relicário (**O**) | 16 formas secretas para cada arma, descobertas ao oferecer materiais; dominar uma forma dá um dom permanente |
+| Árvore de Talentos (**Y**) | 4 ramos, 24 talentos e um ápice por ramo |
+| Feitiços | 24 no total (10 novos), que sobem até o nível 5 com o uso |
+| Começo guiado | 6 passos com recompensa para quem está chegando |
+
 ## Controles
 
 | Tecla | Ação |
@@ -59,7 +68,7 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 
 ## Feitiços
 
-`chama acesa` · `água calma` · `vento cortante` · `raiz funda` · `onda forte` · `estrela viva` · `chuva de fogo` · `asas do vento` · `terra firme` · `toque do sino` · `manto da noite` · `fome da sombra` · `pulso do mundo` · `dragão antigo`
+`chama acesa` · `água calma` · `vento cortante` · `raiz funda` · `onda forte` · `estrela viva` · `chuva de fogo` · `asas do vento` · `terra firme` · `toque do sino` · `manto da noite` · `fome da sombra` · `pulso do mundo` · `dragão antigo` · `lua cheia` · `passo leve` · `casca dura` · `sangue quente` · `raio azul` · `folha limpa` · `olho fechado` · `areia movediça` · `lobo da mata` · `caminho de casa`
 
 A voz é reconhecida no próprio computador, sem internet, e o microfone só abre com a tecla apertada.
 
@@ -74,7 +83,7 @@ A voz é reconhecida no próprio computador, sem internet, e o microfone só abr
 ## Desenvolver
 
 ```bash
-gradle build                                   # gera build/libs/sino-partido-1.1.0.jar
+gradle build                                   # gera build/libs/sino-partido-1.2.0.jar
 ferramentas/jogar.sh testes                    # testes automáticos dentro do jogo
 ferramentas/jogar.sh ui,bichos,povos           # joga sozinho e tira fotos (Linux com Xvfb)
 gradle jogoReal -Proteiro=testes               # os mesmos testes no jar final

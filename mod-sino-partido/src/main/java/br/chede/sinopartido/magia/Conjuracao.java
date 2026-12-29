@@ -29,6 +29,10 @@ import java.util.List;
 /** Executa os feitiços no servidor. Conjurar falando dá 25% a mais de poder. */
 public final class Conjuracao {
     private Conjuracao() {}
+    private static final String ESPIRITO = "sino_espirito";
+    private static final java.util.Set<java.util.UUID> ESPIRITOS = new java.util.HashSet<>();
+    /** Espíritos que sobraram de um mundo fechado antes da hora se desfazem ao carregar. */
+    public static void iniciar() { net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, l) -> { if (e.getTags().contains(ESPIRITO) && !ESPIRITOS.contains(e.getUUID())) e.discard(); }); }
 
     public static boolean conjurar(ServerPlayer j, Dados d, int qual, boolean voz) {
         if (qual < 0 || qual >= Feitico.values().length) return false;
@@ -37,16 +41,19 @@ public final class Conjuracao {
         if (d.recargaFeitico[qual] > 0) return aviso(j, Component.translatable("msg.sinopartido.recarregando", f.nome(), d.recargaFeitico[qual] / 20 + 1));
         if (f.veio > 0 && d.veio < f.veio) return aviso(j, Component.translatable("msg.sinopartido.sem_veio", f.veio));
         if (d.mana < f.mana) return aviso(j, Component.translatable("msg.sinopartido.sem_mana"));
-        d.mana -= f.mana; d.veio -= f.veio; d.recargaFeitico[qual] = f.recarga; d.sujo = true;
+        d.mana -= f.mana; d.veio -= f.veio; int nf = d.nivelFeitico(qual); d.recargaFeitico[qual] = (int) (f.recarga * (1 - (nf - 1) * 0.06) * (1 - br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.MAGIA, 3) * 0.07)); d.usos[qual]++; d.sujo = true;
+        if (d.nivelFeitico(qual) > nf) { j.sendSystemMessage(Component.translatable("msg.sinopartido.feitico_subiu", f.nome(), nf + 1).withColor(f.cor)); Combate.som(j, Registros.SOM_NIVEL, 0.6f, 1.5f); }
+        br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.MAGIA);
         float p = d.poderMagico() * (voz ? 1.25f : 1f);
         ServerLevel l = j.serverLevel();
-        p *= coro(j, l, f);
+        p *= coro(j, l, f) * (1 + (nf - 1) * 0.12f);
         Fx.anel(l, j.position().add(0, 0.1, 0), 1.3, f.cor, 28);
         Fx.nuvem(l, Registros.NOTA, j.position().add(0, 0.5, 0), voz ? 14 : 6, 0.9, 0.02);
         Combate.som(j, Registros.SOM_CONJURA, 0.9f, 0.9f + (f.ordinal() % 5) * 0.08f);
         j.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         if (voz) j.displayClientMessage(Component.literal("« " + f.palavras + " »").withColor(f.cor), true);
         efeito(j, d, l, f, p);
+        if (br.chede.sinopartido.core.Arvore.nivel(d, br.chede.sinopartido.core.Arvore.MAGIA, br.chede.sinopartido.core.Arvore.APICE) > 0 && f.recarga <= 600 && j.getRandom().nextInt(4) == 0) { float pp = p * 0.6f; Agenda.em(l, 12, () -> { if (j.isAlive()) { Fx.anel(l, j.position().add(0, 0.2, 0), 1.8, 0xFFFFFF, 30); efeito(j, d, l, f, pp); } }); }
         return true;
     }
 
@@ -144,6 +151,18 @@ public final class Conjuracao {
                     Fx.coluna(l, e.position(), 5, f.cor, 70);
                 });
             }
+            case LUA_CHEIA -> { j.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1200)); for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(j.blockPosition()).inflate(32), e -> e instanceof net.minecraft.world.entity.monster.Enemy)) e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300), j); Fx.anel(l, j.position().add(0, 3, 0), 1.6, f.cor, 40); }
+            case PASSO_LEVE -> aliados(j, 10).forEach(e -> { e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, (int) (300 * p), 1)); e.addEffect(new MobEffectInstance(MobEffects.JUMP, (int) (300 * p), 1)); Fx.onda(l, e.position().add(0, 0.1, 0), 0.2, f.cor, 24); });
+            case CASCA_DURA -> aliados(j, 10).forEach(e -> { e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, (int) (240 * p), 1)); Fx.coluna(l, e.position(), 2, f.cor, 34); });
+            case SANGUE_QUENTE -> aliados(j, 10).forEach(e -> { e.addEffect(new MobEffectInstance(Registros.FURIA, (int) (240 * p), 1)); Fx.coluna(l, e.position(), 2.4, f.cor, 34); });
+            case FOLHA_LIMPA -> aliados(j, 10).forEach(e -> { for (var x : List.copyOf(e.getActiveEffects())) if (!x.getEffect().value().isBeneficial()) e.removeEffect(x.getEffect()); e.clearFire(); e.heal(2 * p); Fx.coluna(l, e.position(), 2, f.cor, 28); });
+            case OLHO_FECHADO -> { Vec3 c = Habilidades.mira(j, 24); Fx.nuvem(l, ParticleTypes.LARGE_SMOKE, c.add(0, 1, 0), 60, 2.4, 0.02); for (LivingEntity e : Combate.perto(j, c, 6)) { Combate.ferirMagico(j, j, e, 2 * p); e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 160), j); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1), j); if (e instanceof Mob m && e.getMaxHealth() < 150) { m.setTarget(null); m.addEffect(new MobEffectInstance(Registros.ATORDOADO, 40), j); } } }
+            case AREIA_MOVEDICA -> { Vec3 c = Habilidades.mira(j, 24); for (int t = 0; t < 120; t += 6) { int k = t; Agenda.em(l, 1 + t, () -> { Fx.anel(l, c.add(0, 0.15, 0), 5 - k % 30 * 0.15, f.cor, 40); for (LivingEntity e : Combate.perto(j, c, 5.5)) { Vec3 v = c.subtract(e.position()).multiply(1, 0, 1); if (v.length() > 0.6) e.setDeltaMovement(e.getDeltaMovement().add(v.normalize().scale(0.12))); e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 3), j); if (k % 24 == 0) Combate.ferirMagico(j, j, e, 2.5f * p); } }); } }
+            case RAIO_AZUL -> { Vec3 de = olho.add(0, -0.3, 0); var v = Combate.emLinha(j, 22, 1.2); LivingEntity a = v.stream().min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(j))).orElse(null); Combate.som(j, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.7f, 1.6f); if (a == null) { Fx.linha(l, de, olho.add(dir.scale(18)), f.cor, 50); break; }
+                java.util.Set<Integer> ja = new java.util.HashSet<>(); for (int k = 0; k < 5 && a != null; k++) { ja.add(a.getId()); Vec3 ate = a.getBoundingBox().getCenter(); Fx.linha(l, de, ate, f.cor, 34); Fx.nuvem(l, ParticleTypes.ELECTRIC_SPARK, ate, 14, 0.3, 0.2); Combate.ferirMagico(j, j, a, 9 * p * (1 - k * 0.12f)); de = ate; LivingEntity x = a; a = Combate.perto(j, x.position(), 7).stream().filter(e -> !ja.contains(e.getId())).findFirst().orElse(null); } }
+            case LOBO_DA_MATA -> { for (int k = 0; k < 2; k++) { var w = net.minecraft.world.entity.EntityType.WOLF.create(l); if (w == null) continue; Vec3 q = j.position().add(k == 0 ? 1.2 : -1.2, 0, 0.6); w.moveTo(q.x, q.y, q.z, j.getYRot(), 0); w.tame(j); w.addTag(ESPIRITO); w.setCustomName(Component.translatable("msg.sinopartido.espirito")); w.addEffect(new MobEffectInstance(MobEffects.GLOWING, 800)); w.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 800, (int) p)); w.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 800, 1)); ESPIRITOS.add(w.getUUID()); l.addFreshEntity(w); Fx.coluna(l, q, 2, f.cor, 40); Agenda.em(l, 700, () -> { if (w.isAlive()) { Fx.nuvem(l, Fx.cor(f.cor), w.position().add(0, 0.6, 0), 30, 0.4, 0.05); w.discard(); } ESPIRITOS.remove(w.getUUID()); }); } }
+            case CAMINHO_DE_CASA -> { Vec3 parado = j.position(); for (int t = 0; t < 100; t += 5) { int k = t; Agenda.em(l, 1 + t, () -> { if (j.position().distanceToSqr(parado) < 1) Fx.anel(l, j.position().add(0, k * 0.02, 0), 1.3, f.cor, 24); }); }
+                Agenda.em(l, 102, () -> { if (!j.isAlive() || j.serverLevel() != l) return; if (j.position().distanceToSqr(parado) > 1.5) { j.displayClientMessage(Component.translatable("msg.sinopartido.casa_moveu"), true); return; } j.changeDimension(j.findRespawnPositionAndUseSpawnBlock(true, net.minecraft.world.level.portal.DimensionTransition.PLAY_PORTAL_SOUND)); }); }
             case DRAGAO_ANTIGO -> dragao(j, l, f, p);
         }
     }

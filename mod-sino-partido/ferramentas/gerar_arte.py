@@ -102,6 +102,17 @@ def icones():
     t = novo('feitico_fome_da_sombra'); t.pol([(2, 7), (30, 7), (27, 16), (22, 25), (16, 29), (10, 25), (5, 16)], '#5a2480'); [t.pol([(x, 8), (x + 4.4, 8), (x + 2.2, 16)], '#f0e4ff') for x in (5, 11, 17, 23)]; [t.pol([(x, 26 - abs(x - 14) * .5), (x + 4, 26 - abs(x - 14) * .5), (x + 2, 19)], '#f0e4ff') for x in (10, 14, 18)]
     t = novo('feitico_pulso_do_mundo'); t.pol(gota(16, 19, 10), '#1f8f80'); t.lin([(16, 6), (14, 14), (19, 18), (13, 24), (17, 28)], 2.4, TURQ, liso=True); t.lin([(19, 18), (23, 17)], 2, TURQ, liso=True); t.lin([(14, 14), (10, 17)], 2, TURQ, liso=True)
     t = novo('feitico_dragao_antigo'); t.pol([(3, 18), (12, 11), (11, 4), (17, 9), (24, 3), (24, 11), (29, 16), (25, 28), (17, 29), (15, 23), (5, 24), (8, 20)], '#1f9f98'); t.pol([(14, 13), (20, 12), (18, 16)], '#ffe36b', liso=True, k=1.2); [t.pol([(x, 23), (x + 2.4, 23), (x + 1, 27)], '#f0ead0') for x in (6, 10)]
+    t = novo('feitico_lua_cheia'); t.elip(16, 16, 12, 12, '#e8eeff'); [t.elip(x, y, r, r, '#b8c4e8', liso=True) for x, y, r in ((12, 12, 2.6), (20, 18, 3.2), (13, 21, 1.8))]
+    t = novo('feitico_passo_leve'); t.pol([(10, 4), (18, 4), (18, 16), (28, 21), (28, 26), (8, 26), (8, 12)], '#7fcfb4'); [t.lin([(1, y), (7, y)], 2, '#e8fff6', liso=True) for y in (9, 15, 21)]; t.lin([(8, 28), (28, 28)], 2.4, '#e8fff6')
+    t = novo('feitico_casca_dura'); escudo(t, 16, 15.5, 1.0, '#8a6a42', '#5a4028'); [t.lin([(16, 6), (16, 25)], 1.6, '#d8b878', liso=True), t.lin([(10, 12), (22, 12)], 1.6, '#d8b878', liso=True), t.lin([(10, 19), (22, 19)], 1.6, '#d8b878', liso=True)]
+    t = novo('feitico_sangue_quente'); t.pol(gota(16, 19, 10), '#c82a2a'); chama(t, 16, 20, .6)
+    t = novo('feitico_raio_azul'); t.pol([(19, 1), (7, 18), (15, 18), (11, 31), (26, 12), (17, 12)], '#6aa8ff'); t.lin([(17, 5), (12, 16)], 1.6, '#f0f8ff', liso=True)
+    t = novo('feitico_folha_limpa'); t.pol([(5, 27), (5, 14), (13, 5), (27, 4), (27, 17), (18, 26)], '#7fc84a'); t.lin([(5, 28), (24, 8)], 2, '#e0ffc0', liso=True)
+    t = novo('feitico_olho_fechado'); t.arco(16, 10, 12, 20, 160, 3.4, '#8a78c8'); [t.lin([(16 + a, 22 - abs(a) * .28), (16 + a * 1.3, 28 - abs(a) * .3)], 2, '#c8b8f0') for a in (-9, -4.5, 0, 4.5, 9)]
+    t = novo('feitico_areia_movedica'); [t.arco(16, 16, r, a, a + 250, 3, c) for r, a, c in ((13, 20, '#d8b878'), (8.5, 200, '#b8925a'), (4, 60, '#8a6a3a'))]
+    t = novo('feitico_lobo_da_mata'); t.pol([(6, 3), (12, 9), (20, 9), (26, 3), (27, 16), (20, 24), (18, 29), (14, 29), (12, 24), (5, 16)], '#d2702f'); [t.pol([(16 + s * 3, 15), (16 + s * 8, 12), (16 + s * 7, 16)], '#ffe36b', liso=True) for s in (-1, 1)]; t.elip(16, 26, 2, 1.6, '#1c1418', liso=True)
+    t = novo('feitico_caminho_de_casa'); t.pol([(3, 15), (16, 3), (29, 15)], '#c9584a'); t.pol([(7, 15), (25, 15), (25, 28), (7, 28)], '#f2d8a0'); t.pol([(13, 19), (19, 19), (19, 28), (13, 28)], '#7a4a30')
+    for i, f in enumerate((lambda t: espada(t, 6, 27, 27, 5, 6), lambda t: (t.pol([(16, 28), (4, 15), (6, 6), (13, 5), (16, 9), (19, 5), (26, 6), (28, 15)], '#7bc64a')), lambda t: t.pol(estrela(16, 16, 14, 5, 5), '#4fa8f0'), lambda t: (t.elip(11, 11, 5, 5, '#f0a0c0'), t.elip(22, 11, 5, 5, '#f0a0c0'), t.pol([(4, 28), (6, 18), (15, 18), (16, 22), (18, 18), (27, 18), (29, 28)], '#f0a0c0')))): t = novo(f'ramo_{i}'); f(t)
     # chefes
     t = novo('chefe_vorgrun'); t.pol([(7, 12), (10, 5), (22, 5), (25, 12), (24, 27), (16, 30), (8, 27)], '#5a6070'); [t.pol([(16 + s * a, b) for a, b in ((8, 11), (15, 9), (14, 1), (11, 6), (8, 7))], '#e0d4b4') for s in (-1, 1)]; t.pol([(9, 14), (23, 14), (23, 17), (18, 18), (18, 27), (14, 27), (14, 18), (9, 17)], '#14101a', liso=True); [t.lin([(x, 15.4), (x + 3, 15.4)], 2, '#ffb050', liso=True) for x in (10, 19)]; t.lin([(8, 11), (24, 11)], 2.4, OURO)
     t = novo('chefe_boiuna'); t.pol([(16, 2), (26, 7), (29, 16), (24, 24), (19, 30), (13, 30), (8, 24), (3, 16), (6, 7)], '#1f4a3e'); [t.pol([(16 + s * a, b) for a, b in ((4, 14), (10, 10), (10, 15))], '#46f098', liso=True) for s in (-1, 1)]; t.lin([(11, 25), (21, 25)], 1.4, '#0a1512', liso=True); [t.pol([(x, 25), (x + 2.6, 25), (x + 1.3, 30)], '#f0ead0') for x in (10.5, 19)]
@@ -154,6 +165,64 @@ def relicas(g, D):
         else: z.pol(estrela(16, 16, 15, 4, 8), '#ffd98a'); z.elip(16, 16, 5, 5, '#262c5c'); z.pol(estrela(16, 16, 4, 1.4, 4), '#fff4d0', liso=True)
         z = Image.fromarray(z.contorno().a); d = Image.fromarray(a[:40, :32]); d.paste(z, (0, 4), z); a[:40, :32] = np.asarray(d); Image.fromarray(a).save(f'{D}/baluarte_juramentado_t{k}.png')
 
+# cor da lâmina, cor escura, brilho, estilo da lâmina, estilo da lança, símbolo do escudo
+FORMAS = {'casca': ('#8a6a42', '#4a3420', '#9fd05a', 0, 0), 'braseiro': ('#c84a24', '#5a1c14', '#ffc24a', 1, 1), 'geada': ('#a8e0f8', '#4a7a9a', '#ffffff', 2, 2), 'coral': ('#3fb8a8', '#1f5a5a', '#ff9a8a', 3, 3),
+          'tear': ('#d8d0e4', '#5a4a6a', '#ff7ad0', 4, 0), 'ossada': ('#e4d8b8', '#7a6a50', '#a8f0c0', 5, 1), 'colmeia': ('#e8a828', '#5a3a14', '#fff0a0', 6, 2), 'trovao': ('#c87a4a', '#5a3a30', '#8ac8ff', 1, 3),
+          'prisma': ('#b888f0', '#5a3a8a', '#ffe0ff', 2, 2), 'vazio': ('#2f5a58', '#142a2c', '#8affd0', 3, 1), 'abismo': ('#1a3a4a', '#0c1c28', '#2fd8f0', 4, 3), 'solar': ('#f8c83a', '#a8641a', '#fffbe0', 0, 2),
+          'fera': ('#d8842e', '#4a2414', '#f4ecd0', 5, 1), 'tita': ('#b88a34', '#4a3818', '#5ff0d0', 6, 3), 'rachada': ('#6a1c30', '#2a0c18', '#ff4a6a', 5, 1), 'aureola': ('#fff4d0', '#c8a45a', '#8fd8ff', 0, 2)}
+# perfis (distância, metade da largura) da guarda à ponta
+LAMINAS = [[(8, 2.6), (22, 3), (30, 2.2), (36, 0)], [(8, 2), (12, 4), (16, 2.2), (21, 4.4), (26, 2), (30, 3), (37, 0)], [(8, 2.4), (14, 1.8), (20, 3.4), (25, 1.6), (30, 2.8), (37, 0)], [(8, 1.6), (16, 2.6), (24, 4.6), (31, 3.6), (36, 0)],
+           [(8, 1.4), (20, 1.8), (30, 1.4), (38, 0)], [(8, 3.2), (11, 1.8), (15, 3.6), (18, 2), (22, 3.6), (25, 2), (29, 3.2), (36, 0)], [(8, 3.6), (20, 4.4), (30, 4.8), (34, 2.6), (36, 0)]]
+def simbolo(t, n, b, c):
+    x = y = 16
+    if n == 'casca': t.pol([(16, 4), (24, 12), (22, 24), (16, 28), (10, 24), (8, 12)], b); t.lin([(16, 6), (16, 27)], 1.6, c, liso=True)
+    elif n == 'braseiro': chama(t, 16, 17, 1.05)
+    elif n == 'geada': [t.lin([(16 + math.cos(rad(a)) * 12, 16 + math.sin(rad(a)) * 12), (16 - math.cos(rad(a)) * 12, 16 - math.sin(rad(a)) * 12)], 2.4, b, liso=True) for a in (0, 60, 120)]
+    elif n == 'coral': [t.lin(p, 3, b) for p in ([(16, 28), (16, 14), (11, 6)], [(16, 20), (23, 12), (23, 5)], [(16, 24), (8, 18), (7, 12)])]
+    elif n == 'tear': [t.arco(16, 16, r, 0, 360, 1.4, b, liso=True) for r in (5, 9, 13)]; [t.lin([(16 + math.cos(rad(a)) * 13, 16 + math.sin(rad(a)) * 13), (16 - math.cos(rad(a)) * 13, 16 - math.sin(rad(a)) * 13)], 1.2, b, liso=True) for a in (0, 45, 90, 135)]
+    elif n == 'ossada': t.elip(16, 13, 9, 8.4, b); t.pol([(11, 18), (21, 18), (20, 27), (12, 27)], b); [t.elip(u, 13, 2.4, 2.8, '#241a20', liso=True) for u in (12.4, 19.6)]
+    elif n == 'colmeia': [t.pol([(u + math.cos(rad(a)) * 5, v + math.sin(rad(a)) * 5) for a in range(30, 390, 60)], b) for u, v in ((11, 11), (21, 11), (16, 20))]
+    elif n == 'trovao': t.pol([(18, 2), (8, 18), (15, 18), (12, 30), (24, 12), (17, 12)], b)
+    elif n == 'prisma': t.pol([(16, 2), (27, 24), (5, 24)], b); t.pol([(16, 9), (21, 20), (11, 20)], c)
+    elif n == 'vazio': [t.arco(16, 16, r, a, a + 230, 2.6, b, liso=True) for r, a in ((12, 0), (7.5, 150))]; t.elip(16, 16, 2.4, 2.4, '#ffffff', liso=True)
+    elif n == 'abismo': t.elip(16, 16, 13, 7, b); t.elip(16, 16, 4, 6, '#06121a', liso=True)
+    elif n == 'solar': t.pol(estrela(16, 16, 14, 7, 10), b); t.elip(16, 16, 6, 6, '#ffe27a')
+    elif n == 'fera': t.elip(16, 21, 7, 5.6, b); [t.elip(u, v, 2.8, 3.4, b) for u, v in ((7, 13), (13, 8), (19, 8), (25, 13))]
+    elif n == 'tita': sino(t, 16, 16, 1.15, '#f0c060')
+    elif n == 'rachada': t.pol([(16, 28), (5, 15), (7, 7), (13, 6), (16, 10), (19, 6), (25, 7), (27, 15)], b); t.lin([(16, 9), (13, 15), (18, 19), (15, 27)], 2, '#240810', liso=True)
+    else: t.arco(16, 16, 12, 0, 360, 3, '#ffd98a'); t.pol(estrela(16, 16, 7, 2.6, 4), b)
+
+def formas(g, D):
+    u = .7071
+    for f, (c, e, b, st, hl) in FORMAS.items():
+        def lam(t):
+            n = lambda d, w: (4 + d * u - w * u, 28 - d * u - w * u); P = LAMINAS[st]
+            t.lin([(3, 29), (8, 24)], 2.6, e); t.elip(3, 29, 2.2, 2.2, b); t.pol([n(d, w) for d, w in P] + [n(d, -w) for d, w in P[::-1]], c)
+            t.lin([n(10, 0), n(31, 0)], 1.4, b, liso=True, k=1.1); t.lin([n(7, 5.6), n(8.5, 0), n(7, -5.6)], 2.8, e); t.elip(*n(7.4, 0), 2.4, 2.4, b)
+            if f in ('tita', 'rachada', 'aureola'): t.pol(estrela(*n(26, 0), 3.6, 1.2, 4), '#ffffff', liso=True)
+        g(f'lamina_forma_{f}', lam, 32)
+        def lan(t):
+            t.lin([(2, 30), (21, 11)], 2.4, e)
+            if hl == 0: t.pol([(31, 1), (27, 13), (21, 13), (19, 5)], c)
+            elif hl == 1: [t.pol(p, c) for p in ([(31, 1), (26, 10), (22, 6)], [(27, 15), (22, 14), (22, 10)], [(17, 5), (18, 10), (22, 10)])]; t.elip(21, 11, 3, 3, c)
+            elif hl == 2: t.pol([(31, 1), (29, 9), (24, 11), (26, 16), (20, 12), (16, 6), (21, 8), (23, 3)], c)
+            else: t.pol([(30, 2), (24, 12), (20, 8)], c); t.arco(20, 12, 7, 200, 430, 3, c)
+            t.lin([(23, 9), (28, 4)], 1.4, b, liso=True); t.elip(20, 12, 2.2, 2.2, b); t.lin([(9, 23), (12, 20)], 3, b)
+        g(f'lanca_forma_{f}', lan, 32)
+        for q in range(4):
+            def arc(t):
+                t.arco(12, 12, 15, -38 + q * 2, 128 - q * 2, 4, c); pa = [(12 + 15 * math.cos(rad(z)), 12 + 15 * math.sin(rad(z))) for z in (-36, 126)]; md = (sum(z[0] for z in pa) / 2 - q * 2.1, sum(z[1] for z in pa) / 2 - q * 2.1)
+                for k, z in enumerate((-8, 22, 68, 98) if st in (1, 5, 2) else (22, 68) if st in (3, 6) else ()): x0, y0 = 12 + 16 * math.cos(rad(z)), 12 + 16 * math.sin(rad(z)); t.pol([(x0 - 2, y0 + 1), (x0 + 3.6 * math.cos(rad(z)), y0 + 3.6 * math.sin(rad(z))), (x0 + 1, y0 - 2)], b if st != 5 else c)
+                t.lin([pa[0], md, pa[1]], 1, b, liso=True); t.elip(22.6, 22.6, 3.2, 3.2, b); [t.elip(*z, 2.4, 2.4, e) for z in pa]
+                if q: flecha(t, md[0], md[1], md[0] + 17, md[1] + 17, c, b)
+            g(f'arco_forma_{f}' + (f'_{q}' if q else ''), arc, 32)
+        a = np.zeros((64, 64, 4), np.uint8); r = np.random.default_rng(len(f) * 31 + st)
+        def reg(x, y, w, h, m): i, _ = face(m, w / 2, h / 2, 'frente', r); a[y:y + i.shape[0], x:x + i.shape[1]] = i
+        tipo = {'casca': 'madeira', 'geada': 'cristal', 'prisma': 'cristal', 'ossada': 'osso', 'fera': 'pelo', 'colmeia': 'quitina', 'coral': 'escama', 'vazio': 'pedra', 'tear': 'pano'}.get(f, 'metal')
+        reg(0, 0, 32, 40, Mat(e if f not in ('aureola', 'geada') else e, tipo)); reg(32, 0, 32, 40, Mat('#4a3a34', 'madeira')); reg(0, 40, 32, 8, Mat(c, tipo)); reg(32, 40, 16, 16, Mat(c, tipo)); reg(48, 40, 16, 16, Mat(b, 'brilho')); reg(0, 48, 32, 8, Mat(c, 'metal'))
+        z = Tela(32); simbolo(z, f, b, c); z = Image.fromarray(z.contorno().a); d = Image.fromarray(a[:40, :32]); d.paste(z, (0, 4), z); a[:40, :32] = np.asarray(d); Image.fromarray(a).save(f'{D}/baluarte_forma_{f}.png')
+        z = Tela(32); z.elip(16, 16, 15, 15, e); simbolo(z, f, b, c); z.contorno().salvar(f"{pasta('gui')}/forma_{f}.png")
+
 def itens():
     D = pasta('item')
     def g(n, f, t=16): x = Tela(t); f(x); x.contorno().salvar(f'{D}/{n}.png')
@@ -170,7 +239,7 @@ def itens():
             if k: flecha(t, m[0], m[1], m[0] + 17, m[1] + 17, '#c8ffc8', '#8be08b')
         return f
     g('arco_juramentado', arco(0), 32); [g(f'arco_juramentado_{k}', arco(k), 32) for k in (1, 2, 3)]
-    relicas(g, D)
+    relicas(g, D); formas(g, D)
     g('ferro_cadente', lambda t: (t.pol([(5, 22), (4, 12), (11, 4), (22, 5), (28, 14), (25, 25), (14, 28)], '#3a3f66'), t.pol(estrela(16, 16, 8, 3, 4), '#ffd98a'), t.elip(9, 11, 1.8, 1.8, '#8fb8ff', liso=True), t.elip(23, 21, 1.8, 1.8, '#8fb8ff', liso=True)))
     g('lingote_cadente', lambda t: (t.pol([(3, 20), (12, 9), (29, 9), (29, 14), (20, 26), (3, 26)], '#343a68'), t.pol([(3, 20), (12, 9), (29, 9), (20, 20)], '#5a64a8'), t.pol(estrela(16, 14.6, 5, 1.8, 4), '#ffe9b0', liso=True)))
     g('coroa', lambda t: (t.elip(16, 16, 14, 14, '#e8e0f0'), t.elip(16, 16, 10.4, 10.4, '#8a6fc0'), t.pol([(9, 21), (8, 11), (12, 15), (16, 9), (20, 15), (24, 11), (23, 21)], '#ffe08a')))

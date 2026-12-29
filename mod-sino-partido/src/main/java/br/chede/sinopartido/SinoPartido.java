@@ -26,6 +26,7 @@ public class SinoPartido implements ModInitializer {
         ModMundo.iniciar();
         Progresso.iniciar();
         Combate.iniciar();
+        br.chede.sinopartido.magia.Conjuracao.iniciar();
         Horda.iniciar();
         br.chede.sinopartido.mundo.Eventos.iniciar();
         br.chede.sinopartido.mundo.Arena.iniciar();

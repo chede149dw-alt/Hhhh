@@ -65,6 +65,8 @@ public class ReliquiaItem extends Item {
         t.add(Component.translatable("dica.sinopartido.golpe." + juramento.id).withStyle(ChatFormatting.GRAY));
         int q = br.chede.sinopartido.core.Tempera.de(s);
         t.add(Component.translatable("dica.sinopartido.tempera." + q).withColor(new int[]{0x9AA0B0, 0xE0A850, 0x5FF0D0, 0xFFD98A}[q]));
+        var fo = br.chede.sinopartido.core.Forma.de(s);
+        if (fo != null) t.add(fo.efeito().copy().withColor(fo.cor));
         int r = s.getOrDefault(Registros.RUNA, 0);
         t.add(r == 0 ? Component.translatable("dica.sinopartido.sem_runa").withStyle(ChatFormatting.DARK_GRAY)
                 : Component.translatable("dica.sinopartido.runa." + r).withStyle(ChatFormatting.LIGHT_PURPLE));

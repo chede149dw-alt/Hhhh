@@ -27,7 +27,17 @@ public enum Feitico {
     MANTO_DA_NOITE("manto_da_noite", "manto da noite", "penumbra", 0x6A4FB0, 30, 0, 400, 10, false),
     FOME_DA_SOMBRA("fome_da_sombra", "fome da sombra", "penumbra", 0x8E3FC0, 32, 0, 200, 15, false),
     PULSO_DO_MUNDO("pulso_do_mundo", "pulso do mundo", "veio", 0x4FF0C8, 0, 50, 900, 10, false),
-    DRAGAO_ANTIGO("dragao_antigo", "dragão antigo", "veio", 0x2FE0D0, 0, 90, 1200, 20, false);
+    DRAGAO_ANTIGO("dragao_antigo", "dragão antigo", "veio", 0x2FE0D0, 0, 90, 1200, 20, false),
+    LUA_CHEIA("lua_cheia", "lua cheia", "eco", 0xDCE6FF, 14, 0, 300, 2, true),
+    PASSO_LEVE("passo_leve", "passo leve", "vento", 0xB8F0D8, 18, 0, 400, 4, true),
+    CASCA_DURA("casca_dura", "casca dura", "raiz", 0xA88A5A, 26, 0, 500, 7, true),
+    SANGUE_QUENTE("sangue_quente", "sangue quente", "brasa", 0xE8503A, 32, 0, 600, 11, true),
+    RAIO_AZUL("raio_azul", "raio azul", "vento", 0x6AA8FF, 36, 0, 120, 16, true),
+    FOLHA_LIMPA("folha_limpa", "folha limpa", "raiz", 0xA8E07A, 20, 0, 300, 5, false),
+    OLHO_FECHADO("olho_fechado", "olho fechado", "penumbra", 0x5A4A8A, 28, 0, 400, 8, false),
+    AREIA_MOVEDICA("areia_movedica", "areia movediça", "raiz", 0xD8B878, 34, 0, 360, 14, false),
+    LOBO_DA_MATA("lobo_da_mata", "lobo da mata", "veio", 0xE08A3A, 50, 0, 1200, 12, false),
+    CAMINHO_DE_CASA("caminho_de_casa", "caminho de casa", "eco", 0xF2D8A0, 40, 0, 6000, 10, false);
 
     public final String id, palavras, escola;
     public final int cor, mana, veio, recarga, nivel;

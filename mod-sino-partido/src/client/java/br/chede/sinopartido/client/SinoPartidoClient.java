@@ -30,7 +30,7 @@ import org.lwjgl.glfw.GLFW;
 public class SinoPartidoClient implements ClientModInitializer {
     private static final String CAT = "key.categories.sinopartido";
     public static final KeyMapping FALAR = tecla("falar", GLFW.GLFW_KEY_V), RODA = tecla("roda", GLFW.GLFW_KEY_B), LANCAR = tecla("lancar", GLFW.GLFW_KEY_C), ESQUIVA = tecla("esquiva", GLFW.GLFW_KEY_LEFT_ALT),
-            HAB1 = tecla("hab1", GLFW.GLFW_KEY_R), HAB2 = tecla("hab2", GLFW.GLFW_KEY_G), HAB3 = tecla("hab3", GLFW.GLFW_KEY_H), LIVRO = tecla("livro", GLFW.GLFW_KEY_K), SUPREMA = tecla("suprema", GLFW.GLFW_KEY_J), DUPLA = tecla("dupla", GLFW.GLFW_KEY_U), ECO = tecla("eco", GLFW.GLFW_KEY_N);
+            HAB1 = tecla("hab1", GLFW.GLFW_KEY_R), HAB2 = tecla("hab2", GLFW.GLFW_KEY_G), HAB3 = tecla("hab3", GLFW.GLFW_KEY_H), LIVRO = tecla("livro", GLFW.GLFW_KEY_K), SUPREMA = tecla("suprema", GLFW.GLFW_KEY_J), DUPLA = tecla("dupla", GLFW.GLFW_KEY_U), ECO = tecla("eco", GLFW.GLFW_KEY_N), RELICARIO = tecla("relicario", GLFW.GLFW_KEY_O), ARVORE = tecla("arvore", GLFW.GLFW_KEY_Y);
     public static final KeyMapping[] HABS = {HAB1, HAB2, HAB3};
 
     private static KeyMapping tecla(String n, int k) { return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.sinopartido." + n, InputConstants.Type.KEYSYM, k, CAT)); }
@@ -45,6 +45,8 @@ public class SinoPartidoClient implements ClientModInitializer {
         ParticleFactoryRegistry.getInstance().register(Registros.NOTA, Particulas.Runa::new);
         ItemProperties.register(Registros.ARCO, SinoPartido.id("puxando"), (s, l, e, i) -> e != null && e.isUsingItem() && e.getUseItem() == s ? 1 : 0);
         ItemProperties.register(Registros.ARCO, SinoPartido.id("puxada"), (s, l, e, i) -> e == null || e.getUseItem() != s ? 0 : (s.getUseDuration(e) - e.getUseItemRemainingTicks()) / 20f);
+        net.minecraft.client.gui.screens.MenuScreens.register(Registros.MENU_RELICARIO, TelaRelicario::new);
+        for (Item r : Registros.RELIQUIAS.values()) ItemProperties.register(r, SinoPartido.id("forma"), (s, l, e, i) -> s.getOrDefault(Registros.FORMA, 0) / 20f);
         net.minecraft.client.gui.screens.MenuScreens.register(Registros.MENU_COMPANHEIRO, TelaCompanheiro::new);
         for (Item r : Registros.RELIQUIAS.values()) ItemProperties.register(r, SinoPartido.id("tempera"), (s, l, e, i) -> br.chede.sinopartido.core.Tempera.de(s) / 3f);
         for (Item r : Registros.RELIQUIAS.values()) ItemProperties.register(r, SinoPartido.id("guarda"), (s, l, e, i) -> e != null && e.isUsingItem() && e.getUseItem() == s ? 1 : 0);
@@ -83,6 +85,8 @@ public class SinoPartidoClient implements ClientModInitializer {
         if (d.recargaSuprema > 0) d.recargaSuprema--; if (d.recargaDupla > 0) d.recargaDupla--;
         while (SUPREMA.consumeClick()) enviar(Rede.SUPREMA, 0, 0, 0);
         while (DUPLA.consumeClick()) enviar(Rede.DUPLA, Estado.feiticoAtual, 0, 0);
+        while (RELICARIO.consumeClick()) enviar(Rede.RELICARIO, 0, 0, 0);
+        while (ARVORE.consumeClick()) if (d.temJuramento()) mc.setScreen(new TelaArvore());
         while (ECO.consumeClick()) enviar(Rede.ECO, 0, 0, 0);
         while (LANCAR.consumeClick()) enviar(Rede.FEITICO, Estado.feiticoAtual, 0, 0);
         while (LIVRO.consumeClick()) if (d.temJuramento()) mc.setScreen(new TelaLivro());

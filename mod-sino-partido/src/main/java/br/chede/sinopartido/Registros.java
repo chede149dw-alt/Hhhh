@@ -46,6 +46,7 @@ public final class Registros {
     public static final DataComponentType<Integer> RUNA = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("runa"),
             DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DataComponentType<Integer> TEMPERA = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("tempera"), DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+    public static final DataComponentType<Integer> FORMA = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("forma"), DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DataComponentType<Integer> REFINO = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("refino"), DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DataComponentType<Integer> FEITICO = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("feitico"),
             DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
@@ -176,6 +177,7 @@ public final class Registros {
     public static final EntityType<Companheiro> COMPANHEIRO = entidade("companheiro", EntityType.Builder.<Companheiro>of(Companheiro::new, MobCategory.MISC).sized(0.6f, 1.9f).clientTrackingRange(10));
     public static final EntityType<Tatuacu> TATUACU = entidade("tatuacu", EntityType.Builder.<Tatuacu>of(Tatuacu::new, MobCategory.MISC).sized(1.5f, 1.4f).passengerAttachments(1.35f).clientTrackingRange(10));
     public static final EntityType<Onca> ONCA = entidade("onca_brasa", EntityType.Builder.<Onca>of(Onca::new, MobCategory.MISC).sized(1.2f, 1.3f).passengerAttachments(1.2f).fireImmune().clientTrackingRange(10));
+    public static final net.minecraft.world.inventory.MenuType<MenuRelicario> MENU_RELICARIO = Registry.register(BuiltInRegistries.MENU, SinoPartido.id("relicario"), new net.minecraft.world.inventory.MenuType<>(MenuRelicario::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
     public static final net.minecraft.world.inventory.MenuType<MenuCompanheiro> MENU_COMPANHEIRO = Registry.register(BuiltInRegistries.MENU, SinoPartido.id("companheiro"), new net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType<>(MenuCompanheiro::new, ByteBufCodecs.VAR_INT));
     public static final EntityType<Projetil> PROJETIL = entidade("projetil", EntityType.Builder.<Projetil>of(Projetil::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(2));
     public static final EntityType<Fenda> FENDA = entidade("fenda", EntityType.Builder.<Fenda>of(Fenda::new, MobCategory.MISC).sized(1.6f, 3.2f).fireImmune().clientTrackingRange(12));

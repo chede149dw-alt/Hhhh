@@ -1,0 +1,6 @@
+{
+ "parent": "sinopartido:item/lamina_juramentada_t0",
+ "textures": {
+  "layer0": "sinopartido:item/lamina_forma_solar"
+ }
+}

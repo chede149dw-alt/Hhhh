@@ -73,7 +73,7 @@ if __name__ == '__main__':
     for l in ('pt_br', 'pt_pt', 'en_us'): json.dump(T, open(f'{A}/{l}.json', 'w'), ensure_ascii=False, indent=1)
     import re, glob
     R = os.path.join(A, '..', '..', '..', '..', '..'); fontes = ''.join(open(f).read() for f in glob.glob(f'{R}/**/*.java', recursive=True)); falta = set()
-    for k in re.findall(r'"((?:msg|horda|voz|hud|tela|dica|bussola|missao|arena|evento|traco|ensino|caminho|campanha)\.sinopartido\.[a-z0-9_.]*[a-z0-9])"', fontes): 
+    for k in re.findall(r'"((?:msg|horda|voz|hud|tela|dica|bussola|missao|arena|evento|traco|ensino|caminho|campanha|tutorial)\.sinopartido\.[a-z0-9_.]*[a-z0-9])"', fontes): 
         if k not in T: falta.add(k)
     for k in re.findall(r'(?:\.op\(\d+(?: \+ i)?|dizer\(j), "([a-z_.]+)"', fontes): 
         if 'fala.sinopartido.' + k not in T: falta.add('fala ' + k)

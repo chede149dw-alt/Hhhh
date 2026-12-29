@@ -94,6 +94,32 @@
     },
     {
      "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 22
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 23
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
      "name": "sinopartido:runa_veio",
      "weight": 1,
      "functions": []
