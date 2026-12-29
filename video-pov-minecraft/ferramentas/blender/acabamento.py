@@ -6,14 +6,19 @@ import numpy as np
 from PIL import Image, ImageFilter
 P, CRU, L1, L2 = Path(sys.argv[1]), Path(sys.argv[1]) / sys.argv[2], sys.argv[3], sys.argv[4]; (P / 'quadros').mkdir(exist_ok=True); PAL = json.loads((P / 'palpebra.json').read_text()) if (P / 'palpebra.json').exists() else []
 with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z, z.open('assets/minecraft/textures/font/ascii.png') as f: FT = np.array(Image.open(f).convert('RGBA'))[..., 3] > 100
+with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z:       # letras com acento moram em outra folha, 9 x 12
+    with z.open('assets/minecraft/textures/font/accented.png') as f: FA = np.array(Image.open(f).convert('RGBA'))[..., 3] > 100
+    AC = next(p['chars'] for p in json.loads(z.read('assets/minecraft/font/include/default.json'))['providers'] if 'accented' in p.get('file', '')); AC = {c: (i, j) for i, l in enumerate(AC) for j, c in enumerate(l)}
 def texto(t, cor, k):
     """desenha com a fonte do jogo, sombra e contorno"""
     ls = []
     for c in t:
-        if c == ' ': ls.append(np.zeros((8, 4), bool)); continue
-        n = c.encode('cp437', 'replace')[0]; g = FT[n // 16 * 8:n // 16 * 8 + 8, n % 16 * 8:n % 16 * 8 + 8]; w = np.nonzero(g.any(0))[0].max() + 1; ls.append(np.pad(g[:, :w], ((0, 0), (0, 1))))
+        if c == ' ': ls.append(np.zeros((12, 4), bool)); continue
+        if c in AC: i, j = AC[c]; g = FA[i * 12:i * 12 + 12, j * 9:j * 9 + 9]
+        else: n = ord(c); g = np.pad(FT[n // 16 * 8:n // 16 * 8 + 8, n % 16 * 8:n % 16 * 8 + 8], ((3, 1), (0, 0)))
+        w = np.nonzero(g.any(0))[0].max() + 1; ls.append(np.pad(g[:, :w], ((0, 0), (0, 1))))
     m = np.concatenate(ls, 1); m = np.pad(m, 2); a = Image.fromarray((m * 255).astype('uint8')).resize((m.shape[1] * k, m.shape[0] * k), 0); o = Image.new('RGBA', a.size); s = Image.new('L', a.size); s.paste(a, (k // 2 + 1, k // 2 + 1)); bo = a.filter(ImageFilter.MaxFilter(2 * (k // 3) + 1)); o.paste((20, 14, 30, 255), (0, 0), bo); o.paste((20, 14, 30, 255), (0, 0), s); o.paste((*cor, 255), (0, 0), a); return o
-A, B = texto(L1, (255, 255, 255), 8), texto(L2, (255, 214, 40), 15); TT = Image.new('RGBA', (1080, A.height + B.height)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 10), B)
+A, B = texto(L1, (255, 255, 255), 8), texto(L2, (255, 214, 40), 15); TT = Image.new('RGBA', (1080, A.height + B.height - 40)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 50), B)
 YY, XX = np.mgrid[0:1920, 0:1080]; CURV = ((XX - 540) / 540.) ** 2 * 170
 def fecha(t):
     for (a, x), (b, y) in zip(PAL, PAL[1:]):

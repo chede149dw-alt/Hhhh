@@ -19,3 +19,10 @@ def filme(pasta, falas, cores, letreiros=()):
     for q, a, b, t in falas: l.append(f'Dialogue: 0,{tempo(a)},{tempo(b)},{q},0,0,0,,{{\\fad(60,90)}}{t}')
     for a, b, t, k, y, c in letreiros: l.append(f'Dialogue: 1,{tempo(a)},{tempo(b)},titulo,0,0,0,,{{\\an5\\pos(960,{y})\\fs{k}\\1c{cor(c)}\\fad(350,450)\\fsp2\\t(\\fsp10)}}{t}')
     (Path(pasta) / 'legenda.ass').write_text('\n'.join(l) + '\n')
+def pedacos(ws, maximo=17):
+    """parte a frase [[palavra, início, fim], ...] em pedaços que cabem grandes na tela"""
+    r = [[]]
+    for w in ws:
+        if r[-1] and (len(' '.join(x[0] for x in r[-1])) + 1 + len(w[0]) > maximo or r[-1][-1][0].endswith('...')): r.append([])
+        r[-1].append(w)
+    return [(g[0][1], r[i + 1][0][1] if i + 1 < len(r) else g[-1][2] + .3, ' '.join(x[0] for x in g)) for i, g in enumerate(r)]

@@ -15,10 +15,10 @@ ep.hora = [(0, 2300), (99, 2300)]; H = lambda x, y, z: (x, y - 60, z)
 SENTA, PE = H(.5, 1.66, 2.0), H(.5, 1.70, 2.75)
 CAM = [(0, H(.5, 1.6, 1.9)), (BUM, H(.5, 1.6, 1.95)), (BUM + .22, H(.5, 1.66, 1.72)), (1.2, SENTA), (KAME - .1, SENTA), (KAME + .6, PE), (APAGA, PE), (46.6, H(.5, 1.68, 2.8)), (99, PE)]
 Z_ = 5.0
-ALVO = [(0, H(.5, 1.25, 8)), (BUM, H(.5, 1.3, 8)), (BUM + .15, H(.55, 1.7, 8)), (.8, H(.5, 1.2, 6)), (4.4, H(.5, 1.3, 5.2)), (5.6, H(.5, 1.3, 5.6)), (6.3, H(.3, 1.35, 8)), (7.2, H(.4, 1.15, 6)), (7.9, H(.5, .35, 5.2)), (9.0, H(.5, .02, 3.6)), (10.9, H(.5, .02, 3.6)), (11.6, H(.5, 1.2, 5)), (18.6, H(.5, 1.3, 5)), (20.9, H(.5, 1.3, 5)), (22.4, H(.5, 1.3, 5)), (24.4, H(.6, 1.3, 7)), (26.2, H(.3, 1.05, 9.5)), (27.6, H(-.4, 1.0, 8.2)), (28.6, H(-1.5, .9, 6.6)), (29.3, H(-1.0, .85, 6.6)), (29.8, H(.1, .75, 6)), (30.6, H(.3, .7, 4)), (31.0, H(-.6, .75, 4.6)),
+ALVO = [(0, H(.5, 1.25, 8)), (BUM, H(.5, 1.3, 8)), (BUM + .15, H(.55, 1.7, 8)), (.8, H(.5, 1.2, 6)), (4.4, H(.5, 1.3, 5.2)), (5.6, H(.5, 1.3, 5.6)), (6.3, H(.3, 1.35, 8)), (7.2, H(.4, 1.15, 6)), (8.0, H(.5, .55, 6.4)), (8.9, H(.5, .1, 5.6)), (9.6, H(.5, .02, 5.2)), (11.0, H(.5, .02, 4.0)), (12.6, H(.5, .02, 3.9)), (13.2, H(.5, 1.25, 5)), (18.6, H(.5, 1.3, 5)), (20.9, H(.5, 1.3, 5)), (22.4, H(.5, 1.3, 5)), (24.4, H(.6, 1.3, 7)), (26.2, H(.3, 1.05, 9.5)), (27.6, H(-.4, 1.0, 8.2)), (28.6, H(-1.5, .9, 6.6)), (29.3, H(-1.0, .85, 6.6)), (29.8, H(.1, .75, 6)), (30.6, H(.3, .7, 4)), (31.0, H(-.6, .75, 4.6)),
         (31.7, H(.2, 1.05, 8)), (32.6, H(.25, 1.2, 8.5)), (35.8, H(.2, 1.3, 6.6)), (36.5, H(.95, 1.3, 4.7)), (39.4, H(.85, 1.3, 4.8)), (INCHA + .2, H(.2, 1.2, 6.6)), (KAME, H(.2, 1.2, 6.6)), (KAME + .7, H(.4, 1.15, 6)), (44, H(.45, .95, 5.0)), (APAGA, H(.48, .85, 4.8)), (47.0, H(.5, 1.0, 4.8)), (47.7, H(.7, 1.35, 5)), (50.4, H(.7, 1.35, 5)), (BATE_B + .1, H(2.0, .8, 6.5)), (51.7, H(1.8, 1.0, 6.0)), (PAPEL, H(.6, .95, 3.6)), (53.4, H(.5, .80, 3.42)), (57.2, H(.5, .80, 3.42)), (58.0, H(.6, 1.3, 5)), (62.5, H(.6, 1.35, 5)),
-        (63.6, H(.2, 1.1, 8)), (65.6, H(.6, 1.05, 9)), (66.6, H(.5, 1.0, 6.6)), (DA, H(.5, .95, 4.4)), (DA + .5, H(.5, .85, 4.0)), (68.3, H(.5, 1.0, 5.4)), (TUM + .15, H(.4, 1.3, 7)), (70.0, H(.6, 2.6, 7)), (TETO, H(.5, 3.4, 7)), (72.2, H(.5, 4.6, 8)), (73.0, H(.5, 4.35, 8)), (76.9, H(.5, 4.2, 8)), (77.8, H(.9, 1.35, 8.5)), (99, H(.9, 1.4, 8.5))]
-FOV = [(0, 74), (BUM + .2, 88), (1.3, 76), (2.6, 72), (4.6, 74), (6.4, 66), (7.4, 78), (9.0, 70), (10.8, 60), (11.7, 72), (18.8, 70), (20.8, 60), (21.7, 76), (24.5, 82), (27.0, 74), (28.6, 66), (29.6, 80), (31, 80), (32.6, 70), (34.0, 58), (36.0, 56), (36.6, 72), (39.3, 64), (INCHA + .3, 62), (40.9, 78), (KAME + .6, 84), (45.4, 90), (APAGA + .1, 82), (47.6, 74), (50.2, 62), (51.0, 80), (PAPEL, 78), (53.6, 70), (57.0, 56), (58.0, 72), (59.5, 60), (59.9, 74), (62.4, 60), (FOGE, 84), (66, 72), (68.5, 74), (TETO, 84), (72.6, 88), (76.6, 80), (77.8, 60), (80.6, 54), (99, 54)]
+        (63.6, H(.2, 1.1, 8)), (65.6, H(.6, 1.05, 9)), (66.6, H(.5, 1.0, 6.6)), (DA, H(.5, .95, 4.4)), (DA + .5, H(.5, .85, 4.0)), (68.3, H(.5, 1.0, 5.4)), (TUM + .15, H(.4, 1.3, 7)), (70.0, H(.6, 2.6, 7)), (TETO, H(.5, 3.4, 7)), (72.2, H(.5, 4.6, 8)), (73.0, H(.5, 4.35, 8)), (76.9, H(.5, 4.2, 8)), (77.8, H(.8, 1.75, 8.5)), (99, H(.8, 1.85, 8.5))]
+FOV = [(0, 74), (BUM + .2, 88), (1.3, 76), (2.6, 72), (4.6, 74), (6.4, 66), (7.4, 78), (9.0, 64), (10.8, 52), (12.4, 50), (13.2, 72), (18.8, 70), (20.8, 60), (21.7, 76), (24.5, 82), (27.0, 74), (28.6, 66), (29.6, 80), (31, 80), (32.6, 70), (34.0, 58), (36.0, 56), (36.6, 72), (39.3, 64), (INCHA + .3, 62), (40.9, 78), (KAME + .6, 84), (45.4, 90), (APAGA + .1, 82), (47.6, 74), (50.2, 62), (51.0, 80), (PAPEL, 78), (53.6, 70), (57.0, 56), (58.0, 72), (59.5, 60), (59.9, 74), (62.4, 60), (FOGE, 84), (66, 72), (68.5, 74), (TETO, 84), (72.6, 88), (76.6, 80), (77.8, 74), (80.6, 66), (99, 66)]
 ep.plano(0, 99, CAM, ALVO, FOV, .75)
 for q in ((BUM, 4.6, 3.6), (.95, 1.0, 8), (INCHA + 1.0, 1.2, 6), (BATE_B + .12, 1.1, 7), (TUM, 2.4, 5), (TUM + .7, 3.0, 5), (TUM + 1.4, 3.6, 5), (TETO, 3.2, 2.2), (73.0, 1.6, 1.2), (75.3, 1.8, 1.3)): ep.tremor(*q)
 # ---------------- a família zumbi
@@ -26,10 +26,7 @@ def base_zumbi(sem, roupa=None, calca=None):
     t = bonecos.Tela(sem); im = bonecos.do_jogo('zombie/zombie'); bonecos.espelha(im, (40, 16), (32, 48), 4, 12, 4); bonecos.espelha(im, (0, 16), (16, 48), 4, 12, 4); t.im.paste(im, (0, 0))
     if roupa: t.tudo('corpo', roupa); [t.pinta(p, roupa, 0, 8) for p in ('direito', 'esquerdo')]; [t.pinta(p, roupa, lados=('cima',)) for p in ('direito', 'esquerdo')]
     if calca: [t.pinta(p, calca, 0, 9) for p in ('pdireita', 'pesquerda')]
-    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', '#5d8245', (0, 0, -.12), (2, 1, 1), (x, -4, -4), infla=.02)
-    for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', '#2c4420', (0, -.5, -.4), (2, 1, 1), (x, -4.6, -4), infla=-.12)
-    for n, x in (('luzD', -2.9), ('luzE', 1.1)): t.peca(n, 'cabeca', '#f4fff0', (0, 0, -.05), (.7, .7, .6), (x, -3.95, -4))
-    t.peca('boca', 'cabeca', '#241010', (-1.5, 0, -.15), (3, 1, 1), (0, -2, -4), infla=-.02); t.peca('dentes', 'boca', '#d9d3a8', (-1, 0, -.22), (1, 1, 1), infla=-.25)
+    # cara original do jogo, sem boca nem sobrancelha: quem fala só balança a cabeça
     return t
 t = base_zumbi(71)
 t.peca('gravata', 'corpo', '#b3202c', (-1, 0, -2.5), (2, 2, 1)); t.peca('gravata2', 'gravata', '#c22f2f', (-.9, 2, -2.45), (1.8, 6, .8)); t.peca('gola', 'corpo', '#e9e6dc', (-3, -.3, -2.35), (6, 1, 1), infla=-.05); t.peca('bolso', 'corpo', '#23a08f', (1.2, 3, -2.3), (2, 2, 1), infla=-.1); t.peca('caneta', 'bolso', '#ffd21f', (1.4, 2.0, -2.45), (.5, 2, .7))
@@ -50,7 +47,7 @@ GESTOS.update(prancheta=lambda t: ([-20 + 8 * S(t * 3), 0, 6], [-62 + 2 * S(t * 
               beng=lambda t: ([-26 + 7 * S(t * 7), 0, 6], [-10, 0, -8]), colo_v=lambda t: ([-44 + 2 * S(t * 2), -12, 0], [-40, 12, 0]), beng_alto=lambda t: ([-150 + 14 * S(t * 15), 0, 8], [-120 + 10 * S(t * 13), 0, -12]), redea=lambda t: ([-62 + 8 * S(t * 17), -8, 0], [-62 + 8 * S(t * 17 + 1), 8, 0]), pega_pao=lambda t: ([-120 + 20 * S(t * 12), 0, 0], [-62, 8, 0]), janela_=lambda t: ([-128, 0, 6], [-112, 0, -6]))
 # o zumbi
 z = ep.ator('zumbi', ZV, fase=.3); C = (.5, 0, Z_)
-z.onde = [(0, (.5, 0, 11.6)), (.42, (.5, 0, 11.4)), (.95, (.5, 0, 6.2)), (1.7, (.5, 0, 5.3)), (2.4, C), (6.9, C), (7.3, (.5, 0, 5.5)), (11.3, (.5, 0, 5.5)), (12.0, C), (23.6, C), (24.4, (1.35, 0, 5.5)), (33.0, (1.35, 0, 5.5)), (33.6, (1.45, 0, 5.2)), (35.7, (1.45, 0, 5.2)), (36.4, (1.10, 0, 4.45)), (39.7, (1.10, 0, 4.45)), (INCHA + .5, (1.5, 0, 5.3)), (KAME + .8, (1.5, 0, 5.3)), (KAME + 1.5, (.2, 0, 7.0)), (KAME + 1.9, (-.75, 0, 7.5)), (46.5, (-.75, 0, 7.5)), (47.4, (.7, 0, Z_ + .2)), (62.7, (.7, 0, Z_ + .2)), (63.4, (.9, 0, 7.2)), (63.9, (.9, 0, 9.4)), (64.4, (.9, 0, 11.6)), (65.0, (2.8, 0, 14)), (65.6, (6.5, 0, 15)), (ESPIA - .3, (6.5, 0, 15)), (ESPIA - .29, (2.75, 0, 11.5)), (ESPIA + .35, (1.42, 0, 11.2)), (99, (1.42, 0, 11.2))]
+z.onde = [(0, (.5, 0, 11.6)), (.42, (.5, 0, 11.4)), (.95, (.5, 0, 6.2)), (1.7, (.5, 0, 5.3)), (2.4, C), (6.7, C), (7.35, (.5, 0, 7.1)), (11.2, (.5, 0, 7.1)), (12.3, C), (23.6, C), (24.4, (1.35, 0, 5.5)), (33.0, (1.35, 0, 5.5)), (33.6, (1.45, 0, 5.2)), (35.7, (1.45, 0, 5.2)), (36.4, (1.10, 0, 4.45)), (39.7, (1.10, 0, 4.45)), (INCHA + .5, (1.5, 0, 5.3)), (KAME + .8, (1.5, 0, 5.3)), (KAME + 1.5, (.2, 0, 7.0)), (KAME + 1.9, (-.75, 0, 7.5)), (46.5, (-.75, 0, 7.5)), (47.4, (.7, 0, Z_ + .2)), (62.7, (.7, 0, Z_ + .2)), (63.4, (.9, 0, 7.2)), (63.9, (.9, 0, 9.4)), (64.4, (.9, 0, 11.6)), (65.0, (2.8, 0, 14)), (65.6, (6.5, 0, 15)), (ESPIA - .3, (6.5, 0, 15)), (ESPIA - .29, (2.75, 0, 11.5)), (ESPIA + .35, (1.42, 0, 11.2)), (99, (1.42, 0, 11.2))]
 z.giro = [(0, 180), (5.5, 180), (6.0, 160), (6.9, 180), (23.4, 180), (23.9, 325), (26.0, 330), (26.6, 150), (31.4, 140), (32.0, 60), (33.6, 100), (35.7, 120), (36.4, 172), (39.6, 172), (39.9, 80), (KAME + .7, 100), (KAME + 1.0, 60), (KAME + 1.8, 60), (KAME + 2.1, 195), (46.5, 195), (46.8, 240), (47.4, 180), (50.6, 180), (51.1, 250), (52.4, 230), (53.2, 190), (62.7, 180), (63.0, 90), (63.25, 0), (64.4, 0), (64.8, 300), (65.6, 280), (ESPIA - .3, 280), (ESPIA - .29, 90), (ESPIA + .3, 110), (ESPIA + .7, 172), (99, 172)]
 z.olha = [(0, (0, 0)), (4.6, (0, 0)), (5.7, (-4, 50)), (6.8, (0, 40)), (7.2, (0, 0)), (8.9, (22, 0)), (11.0, (24, 0)), (11.6, (0, 0)), (18.4, (4, 0)), (19.4, (22, -26)), (21.2, (20, -24)), (21.6, (0, 0)), (33.2, (0, 20)), (36.4, (0, 0)), (37.2, (2, 40)), (38.0, (4, -8)), (39.6, (2, 0)), (47.4, (2, 0)), (53.6, (6, 6)), (57.6, (4, 20)), (58.6, (0, -34)), (59.6, (0, 30)), (60.6, (6, 0)), (62.0, (2, -44)), (62.7, (0, -44)), (ESPIA + .7, (0, 0)), (99, (0, 0))]
 z.inclina = [(0, 0), (1.5, 8), (3, -6), (5, 7), (8, -5), (13, 6), (15, -8), (17, 4), (19.4, 12), (21.4, 10), (22, -7), (24.4, 6), (36.4, 12), (39.4, -4), (47.4, -9), (50.4, 8), (58, 0), (60, 9), (62, -6), (ESPIA + .4, -14), (80, 10), (99, -8)]
@@ -60,7 +57,7 @@ z.feliz = [(1.2, 2.2), (19.8, 21.0), (23.2, 24.2), (48.9, 50.4), (80.2, 82.8)]; 
 def pisca(pe, luz=True):
     f = pe.get('fechD', NADA); pe['luzD'] = pe['luzE'] = NADA if f is not NADA and f[7] > .5 else E(1)
 def z_extra(t, k, r):
-    p = r['pecas']; pisca(p); p['dentes'] = E(1); some = 57.95 < t < ESPIA + 2.7 or t > 15.1 and t < 21.3 and False
+    p = r['pecas']; l = ep.ml['zumbi'][k]; m_ = ep.lento['zumbi'][k]; c = r['cabeca']; r['cabeca'] = [c[0] + 9 * m_ * S(t * 10.5) - 5 * l, c[1] + 11 * l * S(t * 4.7), c[2] + 9 * l * S(t * 6.8)] some = 57.95 < t < ESPIA + 2.7 or t > 15.1 and t < 21.3 and False
     p['tabua'] = p['folha'] = p['presilha'] = E(1)
     if KAME + 1.5 < t < 46.6: u = suave(t, KAME + 1.5, KAME + 1.9) * (1 - suave(t, 46.3, 46.6)); r['p'][1] -= .42 * u; r['pernas'] = [-70 * u, 50 * u]; r['tomba'] = [-12 * u, 0, 0, 0, 0, 0]
     if 36.2 < t < 39.7: r['tomba'] = [-13 * suave(t, 36.2, 36.6) * (1 - suave(t, 39.3, 39.7)), 0, 0, 0, 0, 0]
@@ -104,12 +101,10 @@ GV = bonecos.galinha(SA); GV['luz'] = -1; ep.objeto('galinha', GV, gal)
 t = bonecos.Tela(74); im = bonecos.do_jogo('creeper/creeper'); t.im.paste(im, (0, 208)); Y = 208; cx = bonecos.caixa
 cx(t, 'tronco', 'corpo', (16, Y + 16), (-4, 0, -2), (8, 12, 4), (0, 6, 0)); cx(t, 'cara', 'corpo', (0, Y), (-4, -8, -4), (8, 8, 8), (0, 6, 0))
 for n, x, zz in (('pa', -2, 4), ('pb', 2, 4), ('pc', -2, -4), ('pd', 2, -4)): cx(t, n, 'corpo', (0, Y + 16), (-2, 0, -2), (4, 6, 4), (x, 18, zz))
-for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cara', '#1d4a16', (0, -.5, -.4), (2, 1, 1), (x, -6.8, -4), infla=-.12)
-for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cara', '#58b34a', (0, 0, -.12), (2, 2, 1), (x, -6, -4), infla=.02); t.peca('luz' + n[-1], 'cara', '#ffffff', (0, 0, -.16), (.8, .8, .6), (x + .1, -5.9, -4))
-t.peca('boca', 'cara', '#050505', (-1, 0, -.2), (2, 2, 1), (0, -3.4, -4), infla=.03); t.peca('gravB', 'tronco', '#d8263c', (-2.6, .3, -2.8), (2, 2, 1)); t.peca('gravC', 'tronco', '#d8263c', (.6, .3, -2.8), (2, 2, 1)); t.peca('gravM', 'tronco', '#8c1424', (-.7, .6, -3.0), (1.4, 1.4, 1))
+t.peca('gravB', 'tronco', '#d8263c', (-2.6, .3, -2.8), (2, 2, 1)); t.peca('gravC', 'tronco', '#d8263c', (.6, .3, -2.8), (2, 2, 1)); t.peca('gravM', 'tronco', '#8c1424', (-.7, .6, -3.0), (1.4, 1.4, 1))
 t.peca('cone', 'cara', '#ffd21f', (-1.5, -3, -1.5), (3, 3, 3), (2.6, -8, 2.4), giro=(0, 0, 14)); t.peca('cone2', 'cone', '#ff5b8f', (-1, -5, -1), (2, 2, 2))
 KV = t.salvar(SA, 'cunhado'); KV['luz'] = -1
-KP = [(CREE, (.4, 0, 13.5)), (CREE + .9, (.4, 0, 11.6)), (34.0, (.15, 0, 6.9)), (KAME + .2, (.15, 0, 6.9)), (KAME + 1.0, (1.5, 0, 8.3)), (65.0, (1.5, 0, 8.3)), (65.5, (.8, 0, 9.4)), (VOLTA, (.75, 0, 9.7)), (66.05, (.75, 0, 9.7)), (67.05, (.5, 0, 4.25)), (68.0, (.5, 0, 4.25)), (68.5, (.6, 0, 7.0)), (68.95, (.6, 0, 11)), (69.6, (-3, 0, 16)), (99, (-3, 0, 16))]
+KP = [(CREE, (.4, 0, 13.5)), (CREE + .9, (.4, 0, 11.6)), (34.0, (.15, 0, 6.9)), (KAME + .2, (.15, 0, 6.9)), (KAME + 1.0, (1.5, 0, 8.3)), (65.0, (1.5, 0, 8.3)), (65.5, (.8, 0, 9.4)), (VOLTA, (.75, 0, 9.7)), (66.05, (.75, 0, 9.7)), (67.05, (.5, 0, 4.9)), (68.0, (.5, 0, 4.9)), (68.5, (.6, 0, 7.0)), (68.95, (.6, 0, 11)), (69.6, (-3, 0, 16)), (99, (-3, 0, 16))]
 KG = [(0, 180), (34, 180), (KAME + .2, 180), (KAME + .5, 300), (KAME + 1.2, 175), (64.9, 175), (65.1, 20), (VOLTA, 10), (66.1, 180), (68.0, 180), (68.25, 0), (69.0, 20), (69.6, 60), (99, 60)]
 fase_c = [0.]
 for k in range(ep.N + 5): a, b_ = vetor(k / QPS - .04, KP), vetor(k / QPS + .04, KP); fase_c.append(fase_c[-1] + math.hypot(b_[0] - a[0], b_[2] - a[2]) / .08 / QPS * 6.2)
@@ -119,11 +114,11 @@ def cun(t, k):
     p = vetor(t, KP); a, c = vetor(t - .04, KP), vetor(t + .04, KP); ve = math.hypot(c[0] - a[0], c[2] - a[2]) / .08; f = min(1, ve / 1.2); per = 30 * S(fase_c[k]) * f; inc = max(0, ch(t, (0, 0), (INCHA, 0), (INCHA + .75, 1), (INCHA + .95, 1), (INCHA + 1.1, -.15), (INCHA + 1.3, 0), (99, 0))); q = 1 + .22 * inc; tr = .6 * S(t * 60) * inc; pis = E(1) if (t * 1.0) % 2.9 < .12 or INCHA + 1.0 < t < INCHA + 1.35 or 48.6 < t < 50 else NADA; es = suave(t, 34.0, 34.4) * (1 - suave(t, 39, 39.4)) + (INCHA < t < INCHA + 1) + (t > 57)
     r = parado((p[0], -60 + .03 * abs(S(fase_c[k])) * f, p[2]), vetor(t, KG) + tr * 4, dict(tronco=E(1 + .018 * S(t * 2.2), sx=1 + .22 * inc, sz=1 + .22 * inc), cara=E(q, sx=q, sz=q, rx=-3 + 3 * S(t * 1.3) - 10 * inc, rz=4 * S(t * 1.1)), pa=E(1, rx=per), pb=E(1, rx=-per), pc=E(1, rx=-per), pd=E(1, rx=per), fechD=pis, fechE=pis, luzD=NADA if pis is not NADA else E(1), luzE=NADA if pis is not NADA else E(1), sobD=E(1, dy=-.6 * min(1, es), rz=-12 * min(1, es)), sobE=E(1, dy=-.6 * min(1, es), rz=12 * min(1, es)), boca=E(.7 + .5 * min(1, es), sx=1 + .35 * inc), gravB=E(1), gravC=E(1), gravM=E(1), cone=E(1), cone2=E(1)))
     u = reverencia(t)
-    if u > .01: r['tomba'] = [-34 * u, 0, 0, 0, 0, 0]
+    if u > .01: r['tomba'] = [-26 * u, 0, 0, 0, 0, 0]
     return r
 ep.objeto('cunhado', KV, cun)
 # o bolo: na cabeça do creeper, depois nas mãos do Shed
-BO = bonecos.bolo(SA, SKIN); BO['luz'] = -1
+BO = bonecos.bolo(SA, SKIN); BO['luz'] = 14
 im = Image.open(SA / 'bolo.png').convert('RGBA'); lu = Image.open(SA / 'bolo_luz.png').convert('RGBA'); livre = [(100, 128 + 20 * i) for i in range(3)]
 for (x, y), c in zip(livre, ('#ff8fb8', '#ffffff', '#ffb52e')):
     [im.putpixel((x + i, y + q), bonecos.hexa(c)) for i in range(16) for q in range(12)]
@@ -135,10 +130,10 @@ def bolo(t, k):
     if not CREE < t < DUR: return None
     p = vetor(t, KP); g = vetor(t, KG); inc = max(0, ch(t, (0, 0), (INCHA, 0), (INCHA + .75, 1), (INCHA + .95, 1), (INCHA + 1.1, -.15), (INCHA + 1.3, 0), (99, 0))); alto = 1.625 + .15 * inc + .03 * S(t * 2.2) * .3; acesa = t < TETO + .5; a = (p[0], -60 + alto + .03 * abs(S(fase_c[k])), p[2]); q = .62
     w = suave(t, DA, DA + .35)
-    if w > 0: m_ = MAO_B(t); a0 = (.5, -60 + 1.38, 3.35); u = w; a = tuple(x + (y - x) * u for x, y in zip(a0, m_)); a = (a[0], a[1] + .28 * math.sin(math.pi * u), a[2]); g = 180
-    elif reverencia(t) > .01: u = reverencia(t); a = (a[0], a[1] - (alto - 1.38) * u, a[2] - .90 * u)
+    if w > 0: m_ = MAO_B(t); a0 = (.5, -60 + 1.42, 4.05); u = w; a = tuple(x + (y - x) * u for x, y in zip(a0, m_)); a = (a[0], a[1] + .28 * math.sin(math.pi * u), a[2]); g = 180
+    elif reverencia(t) > .01: u = reverencia(t); a = (a[0], a[1] - (alto - 1.42) * u, a[2] - .85 * u)
     chm = (1 + .25 * S(t * 23) + .15 * S(t * 37)) * (1 + 1.2 * inc) * acesa; r = parado(a, g, dict(vela=E(1), risca=E(1), pavio=E(1), fogo=E(max(.01, chm), sx=max(.01, .8 + .2 * S(t * 31)) * acesa, rz=10 * S(t * 9)) if acesa else NADA, eixo=E(1), fundo=E(1), frente=E(1), canto=E(1)), 1 if acesa else 0); return r
-BO['tamanho'] = .62; ep.objeto('bolo', BO, bolo)
+BO['tamanho'] = .70; ep.objeto('bolo', BO, bolo)
 # ---------------- tábuas do buraco: seguram, tremem e voam
 def solto(nome, item, f, brilha=False): vis = bonecos.item_solto(SA, nome, 'minecraft:' + item); vis['apagado'] = not brilha; ep.objeto(nome, vis, f)
 g_ = random.Random(12); TB = []
@@ -175,8 +170,8 @@ def conta(t, k):
     if not LISTA + .32 < t < 63.6: return None
     u = suave(t, LISTA + .32, LISTA + 1.75) * NT; pe = {}
     for i in range(NT): s_ = min(1, max(0, u - i)); pe[f't{i}'] = E(1) if s_ > .02 else NADA; pe[f'd{i}'] = [0, 0, 0, 0, 0, 0, 1 if s_ > .5 else .005, 1, 1]
-    q = 1 - .7 * u / NT; pe['rolo'] = [u * 200, 0, 0, 0, .9 - q, -u * 8 + 4, 1, q, q]; return parado((.5, -59.985, 5.15 - .35), 180, pe)
-LV['tamanho'] = 1.0; ep.objeto('conta', LV, conta)
+    q = 1 - .7 * u / NT; pe['rolo'] = [u * 200, 0, 0, 0, .9 - q, -u * 8 + 4, 1, q, q]; return parado((.5, -59.985, 6.75), 180, pe)
+LV['tamanho'] = .90; ep.objeto('conta', LV, conta)
 # ---------------- baú que tomba e o papel da casa
 def bau(t, k):
     u = 0 if t < BATE_B else min(1, (t - BATE_B) / .32) ** 2; v_ = t - BATE_B - .32; ba = 6 * math.exp(-v_ * 7) * abs(S(v_ * 14)) if v_ > 0 else 0; r = parado((3.4 - .55 * u, -60 + .44 * math.sin(math.pi * min(1, u)) * .5, 6.35), 90, dict(tampa=E(1, rx=-(8 + 70 * suave(t, BATE_B + .1, BATE_B + .5))) if t > BATE_B else E(1), fundo=E(1), trava=E(1))); r['tomba'] = [-(80 * u - ba), 0, 0, 0, .0, .0]; return r
@@ -191,15 +186,15 @@ def papel(t, k):
     c = ep.camera(t, k)[0]; m_ = (c[0], c[1] + 1.62 - .66, c[2] + .68); u = suave(t, BATE_B + .3, PAPEL)
     w = suave(t, 57.4, 58.1); s_ = suave(t, 66.0, 66.5)
     p = (3.0 + (m_[0] - 3.0) * u, -59.3 + (m_[1] + 59.3) * u + 1.0 * math.sin(math.pi * u), 6.3 + (m_[2] - 6.3) * u); p = (p[0], p[1] - .22 * w - .9 * s_, p[2]); g = 180 + (1 - u) * 620
-    r = parado((p[0], p[1], p[2]), g, dict(fol=E(1), des=[0, 0, 0, 0, 0, 0, 1, 1, 1])); r['tomba'] = [(-34 - 20 * w) * u + 60 * S(t * 9) * (1 - u), 0, 30 * S(t * 7) * (1 - u), 0, 0, 0]; return r
+    r = parado((p[0], p[1], p[2]), g, dict(fol=E(1), des=[0, 0, 0, 0, 0, 0, 1, 1, 1])); r['tomba'] = [(46 - 8 * w) * u + 60 * S(t * 9) * (1 - u), 0, 30 * S(t * 7) * (1 - u), 0, 0, 0]; return r
 PV['tamanho'] = .62; ep.objeto('papel', PV, papel)
 # ---------------- o pão
 def pao(t, k):
     q = BEBE + 2.05
     if t > BEBE + 5.2: return None
     c = ep.camera(t, k)[0]
-    if t < q: return parado((c[0] + .16, c[1] + 1.62 - .60, c[2] + .74), 0, dict(g0=[0, 0, 0, 0, 24, 0, .5, .5, .5]) if False else dict(g0=peca_em(0, 0, 0, .55, .55, .55, -10, 180, 10 + 3 * S(t * 2))))
-    x, zz, *_ = bb_pos(t); g = math.radians(bb_giro(t)); h = .47 + .75 + .10 * abs(S(t * 17)); u = suave(t, q, q + .15); a = (c[0] + .16, c[1] + 1.62 - .60, c[2] + .74); b_ = (x - math.sin(g) * .2, -60 + h, zz + math.cos(g) * .2); return parado(tuple(m + (n - m) * u for m, n in zip(a, b_)), 0, dict(g0=peca_em(0, 0, 0, .55, .55, .55, 0, bb_giro(t) + 90, 10)))
+    if t < q: return parado((c[0], c[1] + 1.62 - .52, c[2] + .80), 0, dict(g0=[0, 0, 0, 0, 24, 0, .5, .5, .5]) if False else dict(g0=peca_em(0, 0, 0, .34, .34, .34, -30, 180, 45 + 3 * S(t * 2))))
+    x, zz, *_ = bb_pos(t); g = math.radians(bb_giro(t)); h = .47 + .75 + .10 * abs(S(t * 17)); u = suave(t, q, q + .15); a = (c[0], c[1] + 1.62 - .52, c[2] + .80); b_ = (x - math.sin(g) * .2, -60 + h, zz + math.cos(g) * .2); return parado(tuple(m + (n - m) * u for m, n in zip(a, b_)), 0, dict(g0=peca_em(0, 0, 0, .34, .34, .34, 0, bb_giro(t) + 90, 10)))
 solto('pao', 'bread', pao)
 # ---------------- Kamehameha que falha
 OR = bonecos.energia(SA, 'orbe', '#49c8ff', '#1c5cff')
@@ -207,7 +202,7 @@ def forca(t): return 0 if not KAME + 1.35 < t < APAGA + .32 else suave(t, KAME +
 def orbe(t, k):
     f = forca(t)
     if f < .02: return None
-    c = ep.camera(t, k)[0]; p = (c[0], c[1] + 1.62 - .52, c[2] + .95); q = .25 + 1.0 * f; pu = 1 + .07 * S(t * 31); pe = {n: NADA for n in ('n', 'm', 'f', 'p0', 'p1')}; pe.update({f'o{i}': peca_em(0, 0, 0, q * s_ * pu, q * s_ * pu, q * s_ * pu, t * w, t * w * 1.3 + i * 30, 0) for i, (s_, w) in enumerate(((.62, 90), (.60, -120), (.68, 70), (.80, -50)))}); pe.update({f's{i}': NADA for i in range(18)}); pe.update({f'a{i}': NADA for i in range(20)}); r_ = random.Random(k // 2)
+    c = ep.camera(t, k)[0]; p = (c[0], c[1] + 1.62 - .52, c[2] + .95); q = .25 + 1.0 * f; pu = 1 + .07 * S(t * 31); pe = {n: NADA for n in ('n', 'm', 'f', 'p0', 'p1')}; pe.update({f'o{i}': peca_em(0, 0, 0, q * s_ * pu, q * s_ * pu, q * s_ * pu, t * w, t * w * 1.3 + i * 30, 0) for i, (s_, w) in enumerate(((.62, 160), (.54, -220), (.56, 190), (.58, -170)))}); pe.update({f's{i}': NADA for i in range(18)}); pe.update({f'a{i}': NADA for i in range(20)}); r_ = random.Random(k // 2)
     for i in range(24):
         a, e = r_.uniform(0, 6.28), r_.uniform(-1, 1); R0, R1 = .16 * q, (.3 + .5 * r_.random()) * q; h = math.sqrt(1 - e * e); pe[f'l{i}'] = risco((math.cos(a) * h * R0, e * R0, math.sin(a) * h * R0), (math.cos(a) * h * R1, e * R1, math.sin(a) * h * R1), .10) if i < 16 else NADA
     return parado(p, 0, pe, 1)
@@ -229,8 +224,6 @@ t.im.alpha_composite(ol.crop((112, 30, 176, 62)), (0, 224))
 cx(t, 'cab', 'corpo', (0, 224), (-8, -8, -10), (16, 16, 16), (0, 8, 0)); cx(t, 'focinho', 'cab', (0, 200), (-6, -1, -24), (12, 5, 16)); cx(t, 'queixo', 'cab', (0, 180), (-6, 0, -16), (12, 4, 16), (0, 4, -8))
 for n, x in (('esD', -5), ('esE', 3)): cx(t, n, 'cab', (108, 188), (x, -12, -4), (2, 4, 6)); cx(t, 'na' + n, 'cab', (108, 180), (x, -3, -22), (2, 2, 4))
 for i in range(6): cx(t, f'pes{i}', 'cab', (64, 200), (-5, -5, 0), (10, 10, 10), (0, 1 + i * 1.5, 7 + i * 9.5))
-t.peca('oc1', 'cab', '#f3d27a', (-6.6, -4.4, -10.9), (5.6, .8, 1)); t.peca('oc2', 'cab', '#f3d27a', (1, -4.4, -10.9), (5.6, .8, 1)); t.peca('oc3', 'cab', '#f3d27a', (-6.6, .4, -10.9), (5.6, .8, 1)); t.peca('oc4', 'cab', '#f3d27a', (1, .4, -10.9), (5.6, .8, 1)); t.peca('oc5', 'cab', '#f3d27a', (-1.2, -3, -10.9), (2.4, .8, 1))
-for i, x in enumerate((-6.6, -1.6, 1, 6)): t.peca(f'oh{i}', 'cab', '#f3d27a', (x, -4.4, -10.9), (.7, 5.4, 1))
 DV = t.salvar(SA, 'dragao', 3.6); DV['luz'] = 14
 def dra(t, k):
     if t < TETO + .1: return None
@@ -241,7 +234,7 @@ t = bonecos.Tela(78)
 for l, x in (('D', -30), ('E', 30)):
     t.peca('pul' + l, 'corpo', '#17151b', (-9, -4, -2), (18, 6, 8), (x, 6, 4))
     for i in range(3): t.peca(f'de{l}{i}', 'pul' + l, '#211e27', (-2.2, -1, -9), (4.4, 4.4, 9), (-6 + i * 6, -2, -1), giro=(16, 0, 0)); t.peca(f'un{l}{i}', f'de{l}{i}', '#d9d4e4', (-1.2, 0, -4), (2.4, 7, 2.6), (0, 1.6, -8), giro=(-18, 0, 0))
-t.peca('pra', 'corpo', '#8a5a30', (-10, -13, -1), (20, 14, 1.6), (17, 14, -8), giro=(8, 0, 6)); t.peca('pra2', 'pra', '#8a5a30', (-10, 1, -1), (20, 13, 1.6)); t.peca('fo', 'pra', '#f6ecd2', (-8.8, -11, -1.5), (17.6, 12, 1)); t.peca('fo2', 'pra', '#f6ecd2', (-8.8, 1, -1.5), (17.6, 11.5, 1)); t.peca('cli', 'pra', '#b9bfc4', (-4, -14.4, -2.2), (8, 3, 2.6))
+t.peca('pra', 'corpo', '#8a5a30', (-10, -13, -1), (20, 14, 1.6), (11, 14, -8), giro=(8, 0, 6)); t.peca('pra2', 'pra', '#8a5a30', (-10, 1, -1), (20, 13, 1.6)); t.peca('fo', 'pra', '#f6ecd2', (-8.8, -11, -1.5), (17.6, 12, 1)); t.peca('fo2', 'pra', '#f6ecd2', (-8.8, 1, -1.5), (17.6, 11.5, 1)); t.peca('cli', 'pra', '#b9bfc4', (-4, -14.4, -2.2), (8, 3, 2.6))
 GA = t.salvar(SA, 'garras', 1.35); GA['luz'] = 14
 im = Image.new('RGBA', (900, 1200)); d = ImageDraw.Draw(im); d.text((450, 260), 'IPTU', font=FL(330), anchor='mm', fill='#6a1fb0'); d.text((450, 520), '3 MESES', font=FL(170), anchor='mm', fill='#2a2018'); d.text((450, 700), 'ATRASADO', font=FL(150), anchor='mm', fill='#2a2018'); d.rounded_rectangle((90, 850, 810, 1080), 30, outline='#c22f2f', width=24); d.text((450, 965), 'PAGA!', font=FL(180), anchor='mm', fill='#c22f2f'); im.save(SA / 'iptu.png'); bonecos.colar(GA, 'ip', 'iptu.png', -8.8, -11, 17.6, 23.5, -1.75, 'pra')
 def garra(t, k):
@@ -251,7 +244,7 @@ ep.objeto('garras', GA, garra)
 # ---------------- o corpo de quem filma
 def parte(nome, cortes): t = bonecos.Tela(47); im = Image.open(SKIN).convert('RGBA'); [t.im.paste(im.crop(c), c[:2]) for c in cortes]; vv = t.salvar(SA, nome); vv['luz'] = -1; return vv
 CORPO = parte('eu_corpo', ((16, 16, 40, 32), (16, 32, 40, 48), (40, 16, 56, 32), (40, 32, 56, 48), (32, 48, 48, 64), (48, 48, 64, 64))); PERNAS = parte('eu_pernas', ((0, 16, 16, 32), (0, 32, 16, 48), (16, 48, 32, 64), (0, 48, 16, 64)))
-BR = dict(solto=lambda t: ([-34, 0, 4], [-34, 0, -4]), pao=lambda t: ([-66 + 2 * S(t * 2), -14, 0], [-66 + 2 * S(t * 2 + 1), 14, 0]), susto=lambda t: ([-108 + 4 * S(t * 23), -8, 0], [-108 + 4 * S(t * 25), 8, 0]), aponta=lambda t: ([-88 + 3 * S(t * 5), -4, 0], [-44, 6, 0]), aponta2=lambda t: ([-84 + 7 * abs(S(t * 7)), -2, 0], [-44, 6, 0]), rende=lambda t: ([-100 + 3 * S(t * 7), 4, 10], [-100 + 3 * S(t * 7 + 1), -4, -10]), carga=lambda t: ([-70 + 2 * S(t * 41), -20, 0], [-70 + 2 * S(t * 43), 20, 0]), abana=lambda t: ([-74 + 16 * S(t * 16), -14, 0], [-74 + 16 * S(t * 16 + 2), 14, 0]), papel=lambda t: ([-64 + 1.5 * S(t * 2), -15, 0], [-64 + 1.5 * S(t * 2 + 1), 15, 0]), papel_b=lambda t: ([-52, -15, 0], [-52, 15, 0]), bolo=lambda t: ([-56 + 1.5 * S(t * 2), -8, 0], [-56 + 1.5 * S(t * 2 + 1), 8, 0]))
+BR = dict(solto=lambda t: ([-34, 0, 4], [-34, 0, -4]), pao=lambda t: ([-74 + 2 * S(t * 2), -22, 0], [-74 + 2 * S(t * 2 + 1), 22, 0]), susto=lambda t: ([-108 + 4 * S(t * 23), -8, 0], [-108 + 4 * S(t * 25), 8, 0]), aponta=lambda t: ([-88 + 3 * S(t * 5), -4, 0], [-44, 6, 0]), aponta2=lambda t: ([-84 + 7 * abs(S(t * 7)), -2, 0], [-44, 6, 0]), rende=lambda t: ([-100 + 3 * S(t * 7), 4, 10], [-100 + 3 * S(t * 7 + 1), -4, -10]), carga=lambda t: ([-70 + 2 * S(t * 41), -20, 0], [-70 + 2 * S(t * 43), 20, 0]), abana=lambda t: ([-74 + 16 * S(t * 16), -14, 0], [-74 + 16 * S(t * 16 + 2), 14, 0]), papel=lambda t: ([-64 + 1.5 * S(t * 2), -15, 0], [-64 + 1.5 * S(t * 2 + 1), 15, 0]), papel_b=lambda t: ([-52, -15, 0], [-52, 15, 0]), bolo=lambda t: ([-56 + 1.5 * S(t * 2), -8, 0], [-56 + 1.5 * S(t * 2 + 1), 8, 0]))
 BG = [(-1, BUM, 'pao'), (BUM + .02, 1.2, 'susto'), (1.5, 13.0, 'pao'), (2.7, 4.1, 'aponta'), (13.4, 15.0, 'rende'), (15.3, 16.6, 'pao'), (16.8, 18.4, 'aponta2'), (18.8, BEBE + 2.0, 'pao'), (BEBE + 2.15, BEBE + 3.6, 'rende'), (34.2, 36.0, 'aponta'), (INCHA + .2, KAME, 'susto'), (KAME + .7, APAGA + .1, 'carga'), (46.6, 48.4, 'abana'), (PAPEL - .5, 57.6, 'papel'), (57.8, 66.0, 'papel_b'), (59.8, 61.6, 'aponta2'), (DA - .3, 99, 'bolo')]
 def bracos_eu(t):
     d, e = BR['solto'](t); d, e = list(d), list(e)
@@ -275,19 +268,19 @@ for y in range(-60, -56):
         for zz in range(0, 11):
             if x in (-4, 4) or zz in (0, 10): B_(x, y, zz, parede(x, y, zz))
 for x in range(-3, 4):
-    for zz in range(1, 10): B_(x, -61, zz, r.choice(['spruce_planks'] * 7 + ['stripped_spruce_wood', 'dark_oak_planks', 'coarse_dirt', 'packed_mud', 'spruce_planks']))
+    for zz in range(1, 10): B_(x, -61, zz, r.choice(['oak_planks'] * 7 + ['stripped_oak_wood', 'spruce_planks', 'oak_planks', 'packed_mud', 'birch_planks']))
 for x, zz in ((-4, 0), (4, 0), (-4, 10), (4, 10), (-4, 5), (4, 5)): F(x, -60, zz, x, -57, zz, 'stripped_spruce_log')
 F(-4, -56, 0, 4, -56, 10, 'dark_oak_planks'); [F(-3, -57, zz, 3, -57, zz, 'stripped_spruce_log[axis=x]') for zz in (2, 6)]
 # buraco irregular na frente, chamuscado
 HO = [(x, y) for x in (-1, 0, 1) for y in (-60, -59, -58)] + [(0, -57), (1, -57)]; [B_(x, y, 10, 'air') for x, y in HO]
 for x, y, b_ in ((-2, -58, 'blackstone'), (2, -59, 'blackstone'), (2, -58, 'coal_block'), (-1, -57, 'blackstone'), (2, -57, 'blackstone'), (-2, -60, 'mossy_cobblestone')): B_(x, y, 10, b_)
 # janelas: a da direita joga sol no chão
-for zz in (3, 7): F(4, -59, zz, 4, -58, zz + 1, 'glass_pane[north=true,south=true]')
+for a, b_ in ((2, 4), (6, 9)): F(4, -59, a, 4, -57, b_, 'glass_pane[north=true,south=true]')
 F(-4, -59, 3, -4, -58, 4, 'glass_pane[north=true,south=true]')
 # móveis e tralha (tudo encostado nas paredes; o meio fica livre)
 for a in ((-3, -60, 5, 'hay_block'), (-3, -60, 6, 'hay_block'), (-3, -60, 7, 'hay_block'), (-2, -60, 5, 'hay_block') if False else (-3, -59, 7, 'white_carpet'), (-3, -59, 6, 'red_carpet'), (-3, -59, 5, 'red_carpet'), (-3, -60, 9, 'barrel[facing=up]'), (-3, -59, 9, 'potted_dead_bush'), (-3, -60, 8, 'bookshelf'), (-3, -59, 8, 'candle[candles=3,lit=true]'), (-3, -60, 4, 'crafting_table'), (-3, -59, 4, 'potted_red_mushroom'), (-3, -60, 3, 'furnace[facing=east,lit=true]'), (-3, -59, 3, 'potted_fern'), (3, -60, 9, 'composter'), (3, -59, 9, 'fern'), (3, -60, 8, 'hay_block') if False else (3, -60, 9, 'barrel[facing=up]'), (3, -60, 5, 'jukebox'), (3, -59, 5, 'potted_oxeye_daisy'), (3, -60, 4, 'barrel[facing=west]'), (3, -59, 4, 'lantern'), (3, -60, 3, 'smoker[facing=west,lit=true]'), (3, -59, 9, 'potted_brown_mushroom')): B_(*a)
-for x, y, zz, b_ in ((-3, -57, 9, 'cobweb'), (3, -57, 9, 'cobweb'), (-3, -57, 3, 'cobweb'), (3, -57, 3, 'cobweb'), (-2, -57, 9, 'hanging_roots'), (2, -57, 7, 'hanging_roots'), (-1, -57, 7, 'hanging_roots'), (-2, -57, 5, 'hanging_roots'), (1, -57, 4, 'hanging_roots'), (-3, -58, 8, 'wall_torch[facing=east]'), (3, -58, 9, 'wall_torch[facing=west]'), (-1, -57, 5, 'redstone_lamp[lit=true]'), (2, -57, 5, 'redstone_lamp[lit=true]'), (0, -57, 8, 'redstone_lamp[lit=true]')): B_(x, y, zz, b_)
-F(-1, -60, 4, 2, -60, 8, 'brown_carpet'); F(0, -60, 5, 1, -60, 7, 'orange_carpet')
+for x, y, zz, b_ in ((-3, -57, 9, 'cobweb'), (3, -57, 9, 'cobweb'), (-3, -57, 3, 'cobweb'), (3, -57, 3, 'cobweb'), (-2, -57, 9, 'hanging_roots'), (3, -57, 7, 'hanging_roots'), (-1, -57, 7, 'hanging_roots'), (-3, -57, 5, 'hanging_roots'), (-3, -58, 8, 'wall_torch[facing=east]'), (3, -58, 9, 'wall_torch[facing=west]'), (-2, -57, 7, 'redstone_lamp[lit=true]'), (2, -57, 8, 'redstone_lamp[lit=true]'), (0, -57, 9, 'redstone_lamp[lit=true]'), (0, -57, 3, 'light[level=12]'), (0, -57, 7, 'light[level=12]')): B_(x, y, zz, b_)
+F(-1, -60, 4, 2, -60, 8, 'white_carpet'); F(-1, -60, 5, 2, -60, 7, 'orange_carpet'); F(-1, -60, 6, 2, -60, 6, 'yellow_carpet')
 # goteira: balde de verdade embaixo do furo
 B_(2, -60, 8, 'water_cauldron[level=3]'); B_(2, -56, 8, 'air')
 # lá fora: caminho queimado do Kamehameha, cerquinha, horta, árvores
@@ -310,19 +303,19 @@ for i in range(int(DUR * 2.2)): ep.ev(i / 2.2, f'particula dripping_water 2.5 -5
 for i in range(5): ep.ev(INCHA + .1 + i * .18, f'particula smoke {.15 + R.uniform(-.3, .3):.2f} -58.2 {6.7 + R.uniform(-.2, .2):.2f} 0 .05 0')
 ep.fumaca(INCHA + 1.1, .15, -57.9, 6.6, 7, 'poof', .2)
 # as luzes da casa piscam junto e apagam
-LZ = ((-1, 5), (2, 5), (0, 8)); est = True
+LZ = ((-2, 7), (2, 8), (0, 9)); est = True
 for k in range(int((KAME + 2.6) * QPS), int((APAGA + .3) * QPS), 3):
     t_ = k / QPS; novo = R.random() < (.55 if t_ < 45.4 else .3)
     if novo != est: est = novo; [bl(t_, x, -57, zz, f'redstone_lamp[lit={str(novo).lower()}]') for x, zz in LZ]
-[bl(APAGA + .3, x, -57, zz, 'redstone_lamp[lit=false]') for x, zz in LZ]; bl(APAGA + .3, 3, -59, 4, 'lantern[hanging=false]') if False else None
-c_ = (.5, -58.85, 3.7); ep.fumaca(APAGA + .25, *c_, 10, 'smoke', .12); ep.fumaca(APAGA + .5, *c_, 8, 'smoke', .1); ep.fumaca(APAGA + .3, *c_, 5, 'poof', .1)
+[bl(APAGA + .3, x, -57, zz, 'redstone_lamp[lit=false]') for x, zz in LZ]; [bl(APAGA + .3, 0, -57, zz, 'light[level=6]') for zz in (3, 7)]; bl(APAGA + .3, 3, -59, 4, 'lantern[hanging=false]') if False else None
+[ep.ev(APAGA + .25 + i * .09, f'particula smoke {.5 + R.uniform(-.05, .05):.2f} -58.85 {4.1 + R.uniform(-.05, .05):.2f} 0 .05 .01') for i in range(9)]
 ep.fumaca(BATE_B + .35, 3.0, -59.6, 6.4, 14, 'poof', .4); ep.ev(BATE_B + .3, *[f'particula item_slime {R.uniform(2.6, 3.2):.2f} -59.4 {R.uniform(6, 6.8):.2f} {R.uniform(-.1, 0):.2f} .1 0' for _ in range(4)] if False else [])
 for a, x, zz in ((63.1, -1.4, 6.5), (63.45, -.4, 8), (63.4, .9, 7.2), (63.9, .9, 9.4), (64.4, 1.3, 9.8), (65.4, .9, 9.2), (68.4, .6, 6.4), (68.8, .6, 9.6)): ep.fumaca(a, x, -59.8, zz, 9, 'poof', .3)
 for q in (TUM, TUM + .7, TUM + 1.4): ep.ev(q, *[f'particula {p} {R.uniform(-3, 4):.2f} -56.2 {R.uniform(3, 9.5):.2f} 0 -.05 0' for p in ['white_ash'] * 14 + ['poof'] * 7])
 for y in (-56, -57):
     for x in range(-3, 4):
         for zz in range(3 if y == -56 else 5, 11 if y == -56 else 10):
-            if y == -56 or zz == 6 or (x, zz) in LZ or (x, zz) in ((2, 7), (-1, 7), (-2, 5), (1, 4), (-2, 9)): bl(TETO, x, y, zz, 'air')
+            if y == -56 or zz == 6 or (x, zz) in LZ or (x, zz) in ((3, 7), (-1, 7), (-3, 5), (-2, 9), (-3, 9), (3, 9)): bl(TETO, x, y, zz, 'air')
 ep.ev(TETO, *[f'particula {q} {R.uniform(-3, 4):.2f} {R.uniform(-57, -56):.2f} {R.uniform(3, 10):.2f} {R.uniform(-.08, .08):.2f} {R.uniform(-.1, .12):.2f} {R.uniform(-.08, .08):.2f}' for q in ['poof'] * 46 + ['cloud'] * 16])
 for i in range(14): ep.ev(73.1 + i * .3, f'particula dragon_breath {.5 + R.uniform(-1.0, 1.0):.2f} {-56.6 + R.uniform(-.3, .3):.2f} {6.6 + R.uniform(-.5, .5):.2f} {R.uniform(-.03, .03):.2f} -.03 -.05')
 ep.fumaca(TETO + .5, .5, -58.4, 3.6, 4, 'smoke', .06)
@@ -356,12 +349,11 @@ P_ = {a: json.loads((ep.V / f'{a}.json').read_text()) for a in 'zed'}; pal = []
 for q, t, a, de, ate, *_ in FALAS:
     ws = [[w.replace('...Que', 'Que').replace('...Vó.', 'VÓ...'), t + x - de, t + min(y, ate) - de] for w, x, y in P_[a] if de - .06 <= (x + y) / 2 < ate]
     if q == 'eu' and t != KAME:
-        g = [ws] if len(ws) <= 6 else [ws[:1], ws[1:]]
-        for h in g: pal.append((q, h[0][1], h[-1][2] + (.3 if h is g[-1] else 0), ' '.join(w[0] for w in h)))
+        pal += [(q, x, y, f) for x, y, f in legenda.pedacos(ws)]
         continue
     j_ = []
     for w, x, y in ws:
         if j_ and (len(j_[-1][0]) == 1 or j_[-1][2] - j_[-1][1] < .12 and j_[-1][0][-1] not in '.!?,'): j_[-1] = [j_[-1][0] + ' ' + w, j_[-1][1], y]
         else: j_.append([w, x, y])
     for i, (w, x, y) in enumerate(j_): pal.append((q, max(0, x), j_[i + 1][1] if i + 1 < len(j_) and j_[i + 1][1] - y < .5 else min(y + .18, ep.dur), w))
-legenda.escrever(SA, pal, {q: CORES.get(q) for q in ('zumbi', 'eu', 'dragao')}); ep.grava('XLIGHT_R=1.18\nXLIGHT_G=1.12\nXLIGHT_B=1.10\nTM_EXPOSURE=1.08\n', eco=.18)
+legenda.escrever(SA, pal, {q: CORES.get(q) for q in ('zumbi', 'eu', 'dragao')}); ep.grava('XLIGHT_R=1.18\nXLIGHT_G=1.12\nXLIGHT_B=1.10\nTM_EXPOSURE=1.30\n', eco=.18)

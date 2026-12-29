@@ -197,7 +197,7 @@ dia = dict(sol=4.3, cor=(1.0, .91, .74), ceu=(2.3, 2.25, 2.2), topo=(.16, .42, .
 cfg = dict(sala=[-3, -60, 1, 5, -56, 10], sol=SOLD, lampadas=LAMP, estados=[dict(dia, t=1), dict(dia, t=9.5), dict(dia, t=30), dict(noite, t=54), dict(manha, t=60), dict(manha, t=76)], pesos=[(0, [1, 0, 0, 0, 0, 0]), (PA + .7, [1, 0, 0, 0, 0, 0]), (PA + .75, [0, 1, 0, 0, 0, 0]), (JAN + .2, [0, 1, 0, 0, 0, 0]), (JAN + 1.1, [0, 0, 1, 0, 0, 0]), (NOITE, [0, 0, 1, 0, 0, 0]), (NOITE + 1.6, [0, 0, 0, 1, 0, 0]), (DORME + .5, [0, 0, 0, 1, 0, 0]), (DORME + .55, [0, 0, 0, 0, 1, 0]), (BUM, [0, 0, 0, 0, 1, 0]), (BUM + .03, [0, 0, 0, 0, 0, 1])],
            raios=[dict(a=[1, -59, 10], b=[4, -56, 10], comp=9, janelas=[(0, JAN + .4)]), dict(a=[5, -59, 4], b=[5, -56, 7], comp=8, janelas=[(0, NOITE + .4), (DORME, 99)]), dict(a=[1, -60, 10], b=[4, -57, 10], comp=10, janelas=[(BUM + .1, 99)])])
 (SA / 'luz.json').write_text(json.dumps(cfg))
-(SA / 'palpebra.json').write_text(json.dumps([(0, 1), (.32, .12), (.5, .3), (.75, 0), (55.6, 0), (56.1, .55), (56.5, .2), (DORME, 1), (ACORDA - .15, 1), (ACORDA + .25, .35), (ACORDA + .45, .7), (ACORDA + 1.0, 0)]))
+(SA / 'palpebra.json').write_text(json.dumps([(0, .5), (.32, .12), (.5, .3), (.75, 0), (55.6, 0), (56.1, .55), (56.5, .2), (DORME, 1), (ACORDA - .15, 1), (ACORDA + .25, .35), (ACORDA + .45, .7), (ACORDA + 1.0, 0)]))
 ep.camadas = dict(cor='eq=gamma=1.04:saturation=1.06:contrast=1.03', brilho=.42, linhas=[[PA, PA + .45], [42.1, 42.8], [BUM, BUM + .5], [24.5, 24.9]])
 # ---------------- som
 ambiente(som); j = som.do_jogo
@@ -217,11 +217,12 @@ for t in (TOC, TOC + .25, TOC + .5): j('dig/wood1', t, .22); som.batida(t, .3, 9
 alegre(som, 63.0, 67.2, .05, .2, 330); [som.tambor(t, .3, 60) for t in (68.6, 69.3)]; som.corda(68.2, 2.4, [nota(q - 24) for q in (0, 1, 6)], .11, .9, 700); som.batida(69.95, 1.0, 40, 1.0); j('mob/irongolem/throw', 70.4, .18)
 for t in (70.75, 71.35, 71.95, 72.5): som.batida(t, 1.0, 38, .8); j('mob/irongolem/walk' + str(1 + int(t * 3) % 4), t, .2)
 [som.pizz(71.0 + i * .1, 392 + 50 * (i % 5), .05) for i in range(18)]; j('random/explode1', BUM, .22); som.batida(BUM, 1.6, 34, 1.8); j('dig/stone3', BUM + .1, .2); j('dig/wood2', BUM + .3, .16); j('dig/stone1', BUM + .7, .08); alegre(som, 75.2, 79.2, .046); som.sino(77.5, (1046, 1568), .04, 4)
+[som.pizz(9.9 + i * .22, f, .045) for i, f in enumerate((262, 294, 330, 294, 349))]; [som.pizz(43.9 + i * .28, f, .055) for i, f in enumerate((330, 294, 262, 294, 330, 392, 349, 330, 294))]; som.tambor(45.4, .16, 90)
 # legenda: a Mel e o Juca, palavra por palavra; o Shed, a frase inteira
 P_ = {a: json.loads((ep.V / f'{a}.json').read_text()) for a in 'mej'}; pal = []
 for q, t, a, de, ate, *_ in FALAS:
     ws = [[w.replace('...Veio', 'Veio').replace('...Roberto.', 'ROBERTO...'), t + x - de, t + min(y, ate) - de] for w, x, y in P_[a] if de - .05 <= x < ate]
-    if q == 'eu': pal.append((q, ws[0][1], ws[-1][2] + .3, ' '.join(w[0] for w in ws))); continue
+    if q == 'eu': pal += [(q, x, y, f) for x, y, f in legenda.pedacos(ws)]; continue
     j_ = []
     for w, x, y in ws:
         if j_ and (len(j_[-1][0]) == 1 or j_[-1][2] - j_[-1][1] < .12 and j_[-1][0][-1] not in '.!?,'): j_[-1] = [j_[-1][0] + ' ' + w, j_[-1][1], y]
