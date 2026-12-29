@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:bloco_sonante",
+     "weight": 1,
+     "functions": []
+    }
+   ]
+  }
+ ]
+}

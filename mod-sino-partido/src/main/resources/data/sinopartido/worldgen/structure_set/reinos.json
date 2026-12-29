@@ -1,0 +1,26 @@
+{
+ "structures": [
+  {
+   "structure": "sinopartido:reino_valmoria",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:reino_kessendra",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:reino_ormhald",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:reino_igarauna",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 34,
+  "separation": 18,
+  "salt": 74210331
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "block/cube_bottom_top",
+ "textures": {
+  "top": "sinopartido:block/olho_veio_topo",
+  "bottom": "block/polished_deepslate",
+  "side": "sinopartido:block/olho_veio_lado"
+ }
+}

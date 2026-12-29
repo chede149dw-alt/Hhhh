@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "sinopartido",
+  "version": "${version}",
+  "name": "O Sino Partido",
+  "description": "RPG de fantasia original: quatro juramentos, magia conjurada por voz, reinos, veios do dragão, companheiros, chefes e hordas que crescem com você.",
+  "authors": ["Chede"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/sinopartido/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["br.chede.sinopartido.SinoPartido"],
+    "client": ["br.chede.sinopartido.client.SinoPartidoClient"]
+  },
+  "mixins": ["sinopartido.mixins.json", {"config": "sinopartido.client.mixins.json", "environment": "client"}],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

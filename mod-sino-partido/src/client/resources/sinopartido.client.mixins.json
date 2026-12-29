@@ -1,0 +1,1 @@
+{"required":true,"package":"br.chede.sinopartido.client.mixin","compatibilityLevel":"JAVA_21","client":["GameRendererMixin","PlayerRendererMixin"],"injectors":{"defaultRequire":1}}

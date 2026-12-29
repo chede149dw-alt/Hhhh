@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"sinodev","version":"0.0.0","name":"Sino Partido - testes","environment":"*","entrypoints":{"client":["br.chede.sinodev.Fotos"],"fabric-gametest":["br.chede.sinodev.Testes"]},"depends":{"sinopartido":"*"}}

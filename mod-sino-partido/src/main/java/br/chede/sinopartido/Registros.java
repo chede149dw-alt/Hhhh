@@ -1,0 +1,175 @@
+package br.chede.sinopartido;
+
+import br.chede.sinopartido.bloco.*;
+import br.chede.sinopartido.core.Juramento;
+import br.chede.sinopartido.entidade.*;
+import br.chede.sinopartido.item.*;
+import br.chede.sinopartido.magia.Feitico;
+import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+
+/** Todos os registros do mod num lugar só. */
+public final class Registros {
+    private Registros() {}
+
+    // ---------------------------------------------------------------- componentes de item
+    public static final DataComponentType<Integer> RUNA = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("runa"),
+            DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+    public static final DataComponentType<Integer> FEITICO = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("feitico"),
+            DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    // ---------------------------------------------------------------- partículas
+    public static final ParticleType<ColorParticleOption> BRILHO = Registry.register(BuiltInRegistries.PARTICLE_TYPE, SinoPartido.id("brilho"),
+            FabricParticleTypes.complex(true, ColorParticleOption::codec, ColorParticleOption::streamCodec));
+    public static final SimpleParticleType NOTA = Registry.register(BuiltInRegistries.PARTICLE_TYPE, SinoPartido.id("runa"), FabricParticleTypes.simple(true));
+
+    // ---------------------------------------------------------------- sons
+    public static final SoundEvent SOM_BADALADA = som("badalada");
+    public static final SoundEvent SOM_APARO = som("aparo");
+    public static final SoundEvent SOM_CONJURA = som("conjura");
+    public static final SoundEvent SOM_FENDA = som("fenda");
+    public static final SoundEvent SOM_RUGIDO = som("rugido");
+    public static final SoundEvent SOM_ESQUIVA = som("esquiva");
+    public static final SoundEvent SOM_NIVEL = som("nivel");
+    public static final SoundEvent SOM_CORRENTE = som("corrente");
+
+    private static SoundEvent som(String n) {
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, SinoPartido.id(n), SoundEvent.createVariableRangeEvent(SinoPartido.id(n)));
+    }
+
+    // ---------------------------------------------------------------- efeitos
+    public static final Holder<MobEffect> ATORDOADO = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, SinoPartido.id("atordoado"), Efeitos.atordoado());
+    public static final Holder<MobEffect> ENRAIZADO = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, SinoPartido.id("enraizado"), Efeitos.enraizado());
+    public static final Holder<MobEffect> FURIA = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, SinoPartido.id("furia"), Efeitos.furia());
+
+    // ---------------------------------------------------------------- blocos
+    public static final Map<String, Block> BLOCOS = new LinkedHashMap<>();
+    public static final Block MINERIO_SONANTE = bloco("minerio_sonante", new DropExperienceBlock(UniformInt.of(2, 5), BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).requiresCorrectToolForDrops()));
+    public static final Block MINERIO_SONANTE_ARDOSIA = bloco("minerio_sonante_ardosia", new DropExperienceBlock(UniformInt.of(2, 5), BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE).strength(4.5f, 3f).requiresCorrectToolForDrops()));
+    public static final Block BLOCO_SONANTE = bloco("bloco_sonante", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(5f, 6f).requiresCorrectToolForDrops()));
+    public static final Block ROCHA_VEIO = bloco("rocha_veio", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2.5f, 6f).lightLevel(s -> 7).requiresCorrectToolForDrops()));
+    public static final Block CRISTAL_VEIO = bloco("cristal_veio", new CristalVeio(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).sound(SoundType.AMETHYST_CLUSTER).strength(0.8f).lightLevel(s -> 11).noOcclusion().noCollission()));
+    public static final Block OLHO_VEIO = bloco("olho_veio", new OlhoVeio(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).sound(SoundType.AMETHYST).strength(-1f, 3600000f).lightLevel(s -> 15)));
+    public static final Block ALTAR_SINO = bloco("altar_sino", new AltarSino(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.NETHERITE_BLOCK).strength(-1f, 3600000f).lightLevel(s -> 6).noOcclusion()));
+    public static final Block TIJOLO_REINO = bloco("tijolo_entalhado", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(2f, 6f).requiresCorrectToolForDrops()));
+
+    private static <T extends Block> T bloco(String n, T b) {
+        Registry.register(BuiltInRegistries.BLOCK, SinoPartido.id(n), b);
+        Registry.register(BuiltInRegistries.ITEM, SinoPartido.id(n), new BlockItem(b, new Item.Properties()));
+        BLOCOS.put(n, b);
+        return b;
+    }
+
+    // ---------------------------------------------------------------- itens
+    public static final Map<String, Item> ITENS = new LinkedHashMap<>();
+    public static final Map<Juramento, Item> RELIQUIAS = new EnumMap<>(Juramento.class);
+    public static final Item LAMINA = reliquia("lamina_juramentada", Juramento.GUERREIRO, new ReliquiaItem(Juramento.GUERREIRO, 7, -2.4f, 0));
+    public static final Item ARCO = reliquia("arco_juramentado", Juramento.ARQUEIRO, new ReliquiaArco());
+    public static final Item LANCA = reliquia("lanca_juramentada", Juramento.LANCEIRO, new ReliquiaItem(Juramento.LANCEIRO, 6, -2.6f, 1.75));
+    public static final Item BALUARTE = reliquia("baluarte_juramentado", Juramento.GUARDIAO, new ReliquiaItem(Juramento.GUARDIAO, 5, -2.5f, 0));
+
+    public static final Item DOBRAO = item("dobrao", new Item(new Item.Properties().stacksTo(64)));
+    public static final Item SONANTE_BRUTO = item("sonante_bruto", new Item(new Item.Properties()));
+    public static final Item LINGOTE_SONANTE = item("lingote_sonante", new Item(new Item.Properties()));
+    public static final Item ESTILHACO_VEIO = item("estilhaco_veio", new Item(new Item.Properties()));
+    public static final Item ESSENCIA = item("essencia_da_fenda", new Item(new Item.Properties()));
+    public static final Item FRAGMENTO = item("fragmento_do_sino", new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16)));
+    public static final Item PERGAMINHO = item("pergaminho", new PergaminhoItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final Item RUNA_BRASA = item("runa_brasa", new RunaItem(1));
+    public static final Item RUNA_MARE = item("runa_mare", new RunaItem(2));
+    public static final Item RUNA_PENUMBRA = item("runa_penumbra", new RunaItem(3));
+    public static final Item RUNA_VEIO = item("runa_veio", new RunaItem(4));
+    public static final Item POCAO_VIDA = item("elixir_vida", new ElixirItem(0));
+    public static final Item POCAO_MANA = item("elixir_mana", new ElixirItem(1));
+    public static final Item BUSSOLA = item("bussola_dos_reinos", new BussolaItem(new Item.Properties().stacksTo(1)));
+    public static final Item APITO = item("apito_tatuacu", new ApitoItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    public static final Holder<ArmorMaterial> MAT_SONANTE = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, SinoPartido.id("sonante"), new ArmorMaterial(
+            Map.of(ArmorItem.Type.HELMET, 3, ArmorItem.Type.CHESTPLATE, 8, ArmorItem.Type.LEGGINGS, 6, ArmorItem.Type.BOOTS, 3, ArmorItem.Type.BODY, 9),
+            16, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(LINGOTE_SONANTE),
+            List.of(new ArmorMaterial.Layer(SinoPartido.id("sonante"))), 1.5f, 0.05f));
+    public static final Item ELMO = item("elmo_sonante", new ArmorItem(MAT_SONANTE, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(28))));
+    public static final Item PEITORAL = item("peitoral_sonante", new ArmorItem(MAT_SONANTE, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(28))));
+    public static final Item CALCA = item("calca_sonante", new ArmorItem(MAT_SONANTE, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(28))));
+    public static final Item BOTAS = item("botas_sonante", new ArmorItem(MAT_SONANTE, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(28))));
+
+    private static <T extends Item> T item(String n, T i) {
+        Registry.register(BuiltInRegistries.ITEM, SinoPartido.id(n), i);
+        ITENS.put(n, i);
+        return i;
+    }
+
+    private static Item reliquia(String n, Juramento j, Item i) { RELIQUIAS.put(j, i); return item(n, i); }
+
+    // ---------------------------------------------------------------- entidades
+    public static final Map<TipoMonstro, EntityType<Monstro>> MONSTROS = new EnumMap<>(TipoMonstro.class);
+    public static final Map<TipoChefe, EntityType<Chefe>> CHEFES = new EnumMap<>(TipoChefe.class);
+    static {
+        for (TipoMonstro t : TipoMonstro.values()) {
+            EntityType<Monstro> e = entidade(t.id, EntityType.Builder.<Monstro>of((tipo, l) -> new Monstro(tipo, l, t), MobCategory.MONSTER).sized(t.largura, t.altura).clientTrackingRange(10));
+            MONSTROS.put(t, e);
+            FabricDefaultAttributeRegistry.register(e, Monstro.atributos(t));
+        }
+        for (TipoChefe t : TipoChefe.values()) {
+            EntityType<Chefe> e = entidade(t.id, EntityType.Builder.<Chefe>of((tipo, l) -> new Chefe(tipo, l, t), MobCategory.MONSTER).sized(t.largura, t.altura).fireImmune().clientTrackingRange(16));
+            CHEFES.put(t, e);
+            FabricDefaultAttributeRegistry.register(e, Chefe.atributos(t));
+        }
+    }
+    public static final EntityType<Morador> MORADOR = entidade("morador", EntityType.Builder.<Morador>of(Morador::new, MobCategory.MISC).sized(0.6f, 1.9f).clientTrackingRange(10));
+    public static final EntityType<Companheiro> COMPANHEIRO = entidade("companheiro", EntityType.Builder.<Companheiro>of(Companheiro::new, MobCategory.MISC).sized(0.6f, 1.9f).clientTrackingRange(10));
+    public static final EntityType<Tatuacu> TATUACU = entidade("tatuacu", EntityType.Builder.<Tatuacu>of(Tatuacu::new, MobCategory.MISC).sized(1.5f, 1.4f).passengerAttachments(1.35f).clientTrackingRange(10));
+    public static final EntityType<Projetil> PROJETIL = entidade("projetil", EntityType.Builder.<Projetil>of(Projetil::new, MobCategory.MISC).sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(2));
+    public static final EntityType<Fenda> FENDA = entidade("fenda", EntityType.Builder.<Fenda>of(Fenda::new, MobCategory.MISC).sized(1.6f, 3.2f).fireImmune().clientTrackingRange(12));
+
+    private static <T extends Entity> EntityType<T> entidade(String n, EntityType.Builder<T> b) {
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, SinoPartido.id(n), b.build(n));
+    }
+
+    public static void iniciar() {
+        FabricDefaultAttributeRegistry.register(MORADOR, Morador.atributos());
+        FabricDefaultAttributeRegistry.register(COMPANHEIRO, Companheiro.atributos());
+        FabricDefaultAttributeRegistry.register(TATUACU, Tatuacu.atributos());
+        TipoMonstro[] tm = TipoMonstro.values();
+        for (TipoMonstro t : tm) item("ovo_" + t.id, new SpawnEggItem(MONSTROS.get(t), t.cor1, t.cor2, new Item.Properties()));
+        for (TipoChefe t : TipoChefe.values()) item("ovo_" + t.id, new SpawnEggItem(CHEFES.get(t), t.cor1, t.cor2, new Item.Properties()));
+
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, SinoPartido.id("geral"), FabricItemGroup.builder()
+                .icon(() -> new ItemStack(FRAGMENTO)).title(Component.translatable("itemGroup.sinopartido"))
+                .displayItems((p, o) -> {
+                    ITENS.forEach((n, i) -> { if (i != PERGAMINHO) o.accept(i); });
+                    for (Feitico f : Feitico.values()) o.accept(PergaminhoItem.de(f));
+                    BLOCOS.values().forEach(o::accept);
+                }).build());
+    }
+}

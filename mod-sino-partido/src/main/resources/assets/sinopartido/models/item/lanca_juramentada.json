@@ -1,0 +1,84 @@
+{
+ "parent": "item/handheld",
+ "textures": {
+  "layer0": "sinopartido:item/lanca_juramentada"
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    55
+   ],
+   "translation": [
+    0,
+    8,
+    0.5
+   ],
+   "scale": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -55
+   ],
+   "translation": [
+    0,
+    8,
+    0.5
+   ],
+   "scale": [
+    1.75,
+    1.75,
+    1.75
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    25
+   ],
+   "translation": [
+    1.13,
+    3.2,
+    -1.2
+   ],
+   "scale": [
+    0.9800000000000001,
+    0.9800000000000001,
+    0.9800000000000001
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -25
+   ],
+   "translation": [
+    1.13,
+    3.2,
+    -1.2
+   ],
+   "scale": [
+    0.9800000000000001,
+    0.9800000000000001,
+    0.9800000000000001
+   ]
+  }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/lanca_juramentada_guarda"
+  }
+ ]
+}

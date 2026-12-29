@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "sinopartido:reino_valmoria",
+  "sinopartido:reino_kessendra",
+  "sinopartido:reino_ormhald",
+  "sinopartido:reino_igarauna"
+ ]
+}

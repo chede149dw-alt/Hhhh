@@ -1,0 +1,116 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 4,
+    "max": 6
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:estilhaco_veio",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:essencia_da_fenda",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:elixir_mana",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 9
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 11
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:runa_veio",
+     "weight": 1,
+     "functions": []
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:runa_brasa",
+     "weight": 1,
+     "functions": []
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:fragmento_do_sino",
+     "weight": 1,
+     "functions": []
+    }
+   ]
+  }
+ ]
+}

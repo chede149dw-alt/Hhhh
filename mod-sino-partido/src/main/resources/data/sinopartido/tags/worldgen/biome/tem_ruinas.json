@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "#sinopartido:tem_valmoria",
+  "#sinopartido:tem_kessendra",
+  "#sinopartido:tem_ormhald",
+  "#sinopartido:tem_igarauna",
+  "minecraft:windswept_hills",
+  "minecraft:stony_peaks"
+ ]
+}

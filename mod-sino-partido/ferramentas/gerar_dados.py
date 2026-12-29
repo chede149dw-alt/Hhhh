@@ -1,0 +1,83 @@
+"""Modelos de item/bloco, receitas, tesouros, tags e geração de mundo. Uso: python3 ferramentas/gerar_dados.py"""
+import json, os
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources'); A, D, N = f'{R}/assets/sinopartido', f'{R}/data/sinopartido', 'sinopartido:'
+def g(p, o): os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(o, open(p, 'w'), ensure_ascii=False, indent=1)
+# ------------------------------------------------------------------ modelos de bloco
+for b in ('minerio_sonante', 'minerio_sonante_ardosia', 'bloco_sonante', 'rocha_veio', 'tijolo_entalhado'): g(f'{A}/models/block/{b}.json', dict(parent='block/cube_all', textures=dict(all=f'{N}block/{b}')))
+g(f'{A}/models/block/olho_veio.json', dict(parent='block/cube_bottom_top', textures=dict(top=N + 'block/olho_veio_topo', bottom='block/polished_deepslate', side=N + 'block/olho_veio_lado')))
+g(f'{A}/models/block/cristal_veio.json', dict(parent='block/cross', textures=dict(cross=N + 'block/cristal_veio')))
+f = lambda t, uv=None: dict(texture=t, **({'uv': uv} if uv else {}))
+def cubo(a, b, lado, topo='#topo', baixo='#base'): return {'from': a, 'to': b, 'faces': dict(north=f(lado), south=f(lado), east=f(lado), west=f(lado), up=f(topo), down=f(baixo))}
+g(f'{A}/models/block/altar_sino.json', dict(parent='block/block', textures=dict(particle=N + 'block/altar_sino_lado', lado=N + 'block/altar_sino_lado', topo=N + 'block/altar_sino_topo', base='block/polished_deepslate'), elements=[cubo([1, 0, 1], [15, 3, 15], '#base', '#base'), cubo([3, 3, 3], [13, 10, 13], '#lado', '#base'), cubo([1, 10, 1], [15, 14, 15], '#lado')]))
+for b in ('minerio_sonante', 'minerio_sonante_ardosia', 'bloco_sonante', 'rocha_veio', 'tijolo_entalhado', 'olho_veio', 'cristal_veio', 'altar_sino'):
+    g(f'{A}/blockstates/{b}.json', dict(variants={'': dict(model=f'{N}block/{b}')}))
+    g(f'{A}/models/item/{b}.json', dict(parent=f'{N}block/{b}') if b != 'cristal_veio' else dict(parent='item/generated', textures=dict(layer0=N + 'block/cristal_veio')))
+# ------------------------------------------------------------------ modelos de item
+for i in 'dobrao sonante_bruto lingote_sonante estilhaco_veio essencia_da_fenda fragmento_do_sino pergaminho runa_brasa runa_mare runa_penumbra runa_veio bussola_dos_reinos apito_tatuacu elmo_sonante peitoral_sonante calca_sonante botas_sonante'.split() + ['elixir_vida', 'elixir_mana']: g(f'{A}/models/item/{i}.json', dict(parent='item/generated', textures=dict(layer0=f'{N}item/{i}')))
+for m in 'rastejo estilhaco lamparino corneteiro badalo vorgrun boiuna zuarana ignaroc'.split(): g(f'{A}/models/item/ovo_{m}.json', dict(parent='item/template_spawn_egg'))
+def mao(rot, tr, s): return dict(rotation=rot, translation=tr, scale=[s, s, s])
+def arma(n, esc, ty, guarda):
+    base = dict(thirdperson_righthand=mao([0, -90, 55], [0, ty, .5], esc), thirdperson_lefthand=mao([0, 90, -55], [0, ty, .5], esc), firstperson_righthand=mao([0, -90, 25], [1.13, 3.2, -1.2], esc * .56), firstperson_lefthand=mao([0, 90, -25], [1.13, 3.2, -1.2], esc * .56))
+    g(f'{A}/models/item/{n}.json', dict(parent='item/handheld', textures=dict(layer0=f'{N}item/{n}'), display=base, overrides=[dict(predicate={N + 'guarda': 1}, model=f'{N}item/{n}_guarda')]))
+    g(f'{A}/models/item/{n}_guarda.json', dict(parent='item/handheld', textures=dict(layer0=f'{N}item/{n}'), display={**base, 'thirdperson_righthand': mao([-40, -60, 5], [2, ty, 1], esc), 'firstperson_righthand': mao([-8, -18, 62], [-4.5, 3.4, -.5], esc * .6), 'firstperson_lefthand': mao([-8, 18, -62], [-4.5, 3.4, -.5], esc * .6)}))
+arma('lamina_juramentada', 1.15, 6, True); arma('lanca_juramentada', 1.75, 8, True)
+tp = mao([-80, 260, -40], [-1, -2, 2.5], 1.05); arco = dict(thirdperson_righthand=tp, thirdperson_lefthand=mao([-80, -280, 40], [-1, -2, 2.5], 1.05), firstperson_righthand=mao([0, -90, 25], [1.13, 3.2, 0], .66), firstperson_lefthand=mao([0, 90, -25], [1.13, 3.2, 0], .66))
+g(f'{A}/models/item/arco_juramentado.json', dict(parent='item/generated', textures=dict(layer0=N + 'item/arco_juramentado'), display=arco, overrides=[dict(predicate={N + 'puxando': 1}, model=N + 'item/arco_juramentado_1'), dict(predicate={N + 'puxando': 1, N + 'puxada': .6}, model=N + 'item/arco_juramentado_2'), dict(predicate={N + 'puxando': 1, N + 'puxada': .95}, model=N + 'item/arco_juramentado_3')]))
+for k in (1, 2, 3): g(f'{A}/models/item/arco_juramentado_{k}.json', dict(parent=N + 'item/arco_juramentado', textures=dict(layer0=f'{N}item/arco_juramentado_{k}')))
+def pl(a, b, fr, co, la): return {'from': a, 'to': b, 'faces': dict(north=fr, south=co, east=la, west=la, up=la, down=la)}
+FR, CO, LT, OU, LUZ = f('#t', [0, 0, 8, 10]), f('#t', [8, 0, 16, 10]), f('#t', [0, 10, 8, 12]), f('#t', [8, 10, 12, 14]), f('#t', [12, 10, 16, 14])
+el = [pl([1, 0, 7], [15, 18, 8.4], FR, CO, LT), pl([3, -3, 7], [13, 0, 8.4], OU, CO, LT), pl([3, 18, 7], [13, 20, 8.4], OU, CO, LT), pl([0, 1, 6.6], [1.4, 17, 8.6], OU, OU, LT), pl([14.6, 1, 6.6], [16, 17, 8.6], OU, OU, LT), pl([1.4, 16.6, 6.6], [14.6, 18, 8.6], OU, OU, LT), pl([1.4, 0, 6.6], [14.6, 1.4, 8.6], OU, OU, LT), pl([7, 17.4, 6.2], [9, 19.4, 7], LUZ, LUZ, LUZ), pl([7, -2, 6.2], [9, 0, 7], LUZ, LUZ, LUZ), pl([7, 5, 8.4], [9, 12, 11], CO, CO, CO)]
+b = dict(gui=mao([10, 160, 0], [0, -.4, 0], .8), ground=mao([0, 0, 0], [0, 3, 0], .5), fixed=mao([0, 180, 0], [0, 0, 0], 1), head=mao([0, 0, 0], [0, 0, 0], 1), thirdperson_righthand=mao([0, 90, 0], [0, 1, -1.5], 1), thirdperson_lefthand=mao([0, 90, 0], [0, 1, 1.5], 1), firstperson_righthand=mao([4, 172, 4], [2, -1, -2], .78), firstperson_lefthand=mao([4, 188, -4], [2, -1, -2], .78))
+g(f'{A}/models/item/baluarte_juramentado.json', dict(textures=dict(t=N + 'item/baluarte_juramentado', particle=N + 'item/baluarte_juramentado'), gui_light='front', elements=el, display=b, overrides=[dict(predicate={N + 'guarda': 1}, model=N + 'item/baluarte_juramentado_guarda')]))
+g(f'{A}/models/item/baluarte_juramentado_guarda.json', dict(textures=dict(t=N + 'item/baluarte_juramentado', particle=N + 'item/baluarte_juramentado'), gui_light='front', elements=el, display={**b, 'thirdperson_righthand': mao([45, 135, 0], [2.5, 3, -2], 1), 'firstperson_righthand': mao([0, 180, 4], [-5.5, -2.6, -2], .72), 'firstperson_lefthand': mao([0, 180, -4], [-5.5, -2.6, -2], .72)}))
+# ------------------------------------------------------------------ partículas, sons
+g(f'{A}/particles/brilho.json', dict(textures=[N + 'brilho'])); g(f'{A}/particles/runa.json', dict(textures=[f'{N}runa_{i}' for i in range(4)]))
+g(f'{A}/sounds.json', {s: dict(subtitle=f'subtitles.sinopartido.{s}', sounds=[dict(name=N + s, stream=False, **({'attenuation_distance': 48} if s in ('badalada', 'rugido') else {}))]) for s in 'badalada aparo conjura fenda rugido esquiva nivel corrente'.split()})
+# ------------------------------------------------------------------ tesouros
+def it(n, w=1, a=1, b=1, fn=()): return dict(type='minecraft:item', name=n if ':' in n else N + n, weight=w, functions=([dict(function='minecraft:set_count', count=dict(type='minecraft:uniform', min=a, max=b))] if b > 1 else []) + list(fn))
+def rolo(i, w): return it('pergaminho', w, fn=[dict(function='minecraft:set_components', components={N + 'feitico': i})])
+def cofre(n, a, b, e): g(f'{D}/loot_table/{n}.json', dict(type='minecraft:chest', pools=[dict(rolls=dict(type='minecraft:uniform', min=a, max=b), entries=e)]))
+cofre('casa', 2, 4, [it('minecraft:bread', 6, 1, 4), it('dobrao', 6, 1, 5), it('minecraft:apple', 4, 1, 3), it('minecraft:book', 2), it('elixir_vida', 2), it('minecraft:string', 3, 1, 4)])
+cofre('forja', 3, 5, [it('minecraft:iron_ingot', 8, 1, 5), it('sonante_bruto', 6, 1, 4), it('dobrao', 5, 2, 8), it('lingote_sonante', 3, 1, 2), it('minecraft:coal', 6, 2, 8), it('minecraft:shield', 1)])
+cofre('torre', 3, 5, [it('estilhaco_veio', 7, 2, 6), it('elixir_mana', 6, 1, 2), it('minecraft:lapis_lazuli', 5, 2, 8), rolo(7, 3), rolo(8, 2), rolo(10, 2), it('minecraft:experience_bottle', 3, 1, 3)])
+cofre('tesouro_real', 4, 7, [it('dobrao', 10, 8, 24), it('minecraft:diamond', 3, 1, 3), it('minecraft:gold_ingot', 6, 2, 8), it('lingote_sonante', 5, 2, 5), it('minecraft:golden_apple', 2), rolo(9, 1), rolo(12, 1), it('elixir_vida', 4, 1, 3)])
+cofre('caravana', 3, 5, [it('dobrao', 9, 4, 14), it('minecraft:chain', 5, 1, 4), it('minecraft:iron_ingot', 4, 1, 4), it('elixir_vida', 4, 1, 2), it('minecraft:cooked_beef', 4, 1, 4), rolo(11, 1)])
+cofre('santuario', 4, 6, [it('estilhaco_veio', 8, 3, 9), it('essencia_da_fenda', 6, 2, 5), it('elixir_mana', 5, 1, 3), rolo(9, 2), rolo(11, 2), rolo(12, 2), it('runa_veio', 1), it('runa_brasa', 1), it('fragmento_do_sino', 1)])
+def bloco(n, pool): g(f'{D}/loot_table/blocks/{n}.json', dict(type='minecraft:block', pools=[dict(rolls=1, entries=[pool])]))
+seda = [dict(condition='minecraft:match_tool', predicate=dict(predicates={'minecraft:enchantments': [dict(enchantments='minecraft:silk_touch', levels=dict(min=1))]}))]
+fort = dict(function='minecraft:apply_bonus', enchantment='minecraft:fortune', formula='minecraft:ore_drops')
+for n in ('minerio_sonante', 'minerio_sonante_ardosia'): bloco(n, dict(type='minecraft:alternatives', children=[dict(type='minecraft:item', name=N + n, conditions=seda), it('sonante_bruto', fn=[fort])]))
+bloco('cristal_veio', dict(type='minecraft:alternatives', children=[dict(type='minecraft:item', name=N + 'cristal_veio', conditions=seda), it('estilhaco_veio', 1, 1, 3, [fort])]))
+for n in ('bloco_sonante', 'rocha_veio', 'tijolo_entalhado', 'olho_veio', 'altar_sino'): bloco(n, it(n))
+# ------------------------------------------------------------------ receitas
+def forma(n, pad, k, c=1): g(f'{D}/recipe/{n}.json', dict(type='minecraft:crafting_shaped', category='misc', pattern=pad, key={a: dict(item=b if ':' in b else N + b) for a, b in k.items()}, result=dict(id=N + n if ':' not in n else n, count=c)))
+def solta(arq, ing, n, c=1): g(f'{D}/recipe/{arq}.json', dict(type='minecraft:crafting_shapeless', category='misc', ingredients=[dict(item=i if ':' in i else N + i) for i in ing], result=dict(id=N + n, count=c)))
+for t, tm in (('smelting', 200), ('blasting', 100)): g(f'{D}/recipe/lingote_sonante_{t}.json', dict(type='minecraft:' + t, category='misc', ingredient=[dict(item=N + i) for i in ('sonante_bruto', 'minerio_sonante', 'minerio_sonante_ardosia')], result=dict(id=N + 'lingote_sonante'), experience=1.0, cookingtime=tm))
+L = dict(L='lingote_sonante')
+forma('elmo_sonante', ['LLL', 'L L'], L); forma('peitoral_sonante', ['L L', 'LLL', 'LLL'], L); forma('calca_sonante', ['LLL', 'L L', 'L L'], L); forma('botas_sonante', ['L L', 'L L'], L); forma('bloco_sonante', ['LLL', 'LLL', 'LLL'], L)
+solta('lingote_de_bloco', ['bloco_sonante'], 'lingote_sonante', 9); forma('tijolo_entalhado', ['SS', 'SS'], dict(S='minecraft:smooth_stone'), 4)
+solta('elixir_vida', ['minecraft:glass_bottle', 'minecraft:sweet_berries', 'essencia_da_fenda'], 'elixir_vida'); solta('elixir_mana', ['minecraft:glass_bottle', 'minecraft:lapis_lazuli', 'estilhaco_veio'], 'elixir_mana')
+forma('bussola_dos_reinos', [' E ', 'ECE', ' E '], dict(E='estilhaco_veio', C='minecraft:compass'))
+for r, i in (('brasa', 'minecraft:blaze_powder'), ('mare', 'minecraft:prismarine_crystals'), ('penumbra', 'minecraft:echo_shard'), ('veio', 'cristal_veio')): forma('runa_' + r, ['EIE', 'IFI', 'EIE'], dict(E='estilhaco_veio', I=i, F='fragmento_do_sino'))
+solta('dobrao', ['lingote_sonante'], 'dobrao', 5)
+# ------------------------------------------------------------------ tags
+def tag(p, v, ns=D): g(f'{ns}/tags/{p}.json', dict(replace=False, values=v))
+M = f'{R}/data/minecraft'
+tag('block/mineable/pickaxe', [N + i for i in ('minerio_sonante', 'minerio_sonante_ardosia', 'bloco_sonante', 'rocha_veio', 'cristal_veio', 'tijolo_entalhado')], M); tag('block/needs_iron_tool', [N + 'minerio_sonante', N + 'minerio_sonante_ardosia'], M)
+for t, v in (('swords', ['lamina_juramentada', 'lanca_juramentada', 'baluarte_juramentado']), ('head_armor', ['elmo_sonante']), ('chest_armor', ['peitoral_sonante']), ('leg_armor', ['calca_sonante']), ('foot_armor', ['botas_sonante']), ('trimmable_armor', ['elmo_sonante', 'peitoral_sonante', 'calca_sonante', 'botas_sonante']), ('enchantable/bow', ['arco_juramentado'])): tag('item/' + t, [N + i for i in v], M)
+RE = ('valmoria', 'kessendra', 'ormhald', 'igarauna')
+tag('worldgen/structure/reinos', [f'{N}reino_{r}' for r in RE]); tag('worldgen/structure/caravanas', [N + 'caravana']); tag('worldgen/structure/santuarios', [N + 'santuario'])
+B = dict(valmoria='plains sunflower_plains meadow forest flower_forest birch_forest old_growth_birch_forest cherry_grove', kessendra='desert savanna savanna_plateau badlands', ormhald='snowy_plains taiga snowy_taiga old_growth_pine_taiga old_growth_spruce_taiga grove', igarauna='jungle sparse_jungle bamboo_jungle swamp dark_forest')
+for r, b in B.items(): tag(f'worldgen/biome/tem_{r}', ['minecraft:' + x for x in b.split()])
+tag('worldgen/biome/tem_ruinas', [f'#{N}tem_{r}' for r in RE] + ['minecraft:windswept_hills', 'minecraft:stony_peaks'])
+# ------------------------------------------------------------------ geração de mundo
+def est(n, lugar, bio, ada, reino=None): g(f'{D}/worldgen/structure/{n}.json', dict(type=N + 'lugar', biomes=f'#{N}{bio}', step='surface_structures', spawn_overrides=dict(monster=dict(bounding_box='full', spawns=[])), terrain_adaptation=ada, lugar=lugar, **({'reino': reino} if reino else {})))
+for r in RE: est('reino_' + r, 'cidade', 'tem_' + r, 'beard_box', r)
+est('caravana', 'caravana', 'tem_ruinas', 'beard_thin'); est('santuario', 'santuario', 'tem_ruinas', 'beard_thin')
+def conj(n, s, esp, sep, sal, ex=None): g(f'{D}/worldgen/structure_set/{n}.json', dict(structures=[dict(structure=N + i, weight=1) for i in s], placement=dict(type='minecraft:random_spread', spacing=esp, separation=sep, salt=sal, **({'exclusion_zone': dict(other_set=N + ex, chunk_count=7)} if ex else {}))))
+conj('reinos', ['reino_' + r for r in RE], 34, 18, 74210331); conj('caravanas', ['caravana'], 20, 9, 51920477, 'reinos'); conj('santuarios', ['santuario'], 26, 11, 90331127, 'reinos')
+def alvo(t, b): return dict(target=dict(predicate_type='minecraft:tag_match', tag='minecraft:' + t), state=dict(Name=N + b))
+g(f'{D}/worldgen/configured_feature/minerio_sonante.json', dict(type='minecraft:ore', config=dict(size=7, discard_chance_on_air_exposure=0.1, targets=[alvo('stone_ore_replaceables', 'minerio_sonante'), alvo('deepslate_ore_replaceables', 'minerio_sonante_ardosia')])))
+g(f'{D}/worldgen/placed_feature/minerio_sonante.json', dict(feature=N + 'minerio_sonante', placement=[dict(type='minecraft:count', count=7), dict(type='minecraft:in_square'), dict(type='minecraft:height_range', height=dict(type='minecraft:trapezoid', min_inclusive=dict(absolute=-40), max_inclusive=dict(absolute=56))), dict(type='minecraft:biome')]))
+g(f'{D}/worldgen/configured_feature/veio.json', dict(type=N + 'veio', config={})); g(f'{D}/worldgen/placed_feature/veio.json', dict(feature=N + 'veio', placement=[dict(type='minecraft:biome')]))
+print('ok')

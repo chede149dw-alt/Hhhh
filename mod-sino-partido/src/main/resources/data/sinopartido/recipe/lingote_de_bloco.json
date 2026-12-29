@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "sinopartido:bloco_sonante"
+  }
+ ],
+ "result": {
+  "id": "sinopartido:lingote_sonante",
+  "count": 9
+ }
+}

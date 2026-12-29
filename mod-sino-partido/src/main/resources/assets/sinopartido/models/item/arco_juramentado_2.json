@@ -1,0 +1,6 @@
+{
+ "parent": "sinopartido:item/arco_juramentado",
+ "textures": {
+  "layer0": "sinopartido:item/arco_juramentado_2"
+ }
+}

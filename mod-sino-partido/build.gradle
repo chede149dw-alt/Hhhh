@@ -1,0 +1,71 @@
+plugins { id 'fabric-loom' version '1.11.8' }
+version = project.mod_version
+group = project.maven_group
+base { archivesName = 'sino-partido' }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods { sinopartido { sourceSet sourceSets.main; sourceSet sourceSets.client } }
+    mixin { defaultRefmapName = 'sinopartido.refmap.json' }
+}
+
+// Ferramentas de teste: nunca entram no jar final.
+sourceSets {
+    dev {
+        compileClasspath += main.compileClasspath + main.output + client.compileClasspath + client.output
+        runtimeClasspath += main.runtimeClasspath + main.output + client.runtimeClasspath + client.output
+    }
+}
+loom {
+    mods { sinodev { sourceSet sourceSets.dev } }
+    runs {
+        fotos { client(); name = 'Fotos'; source sourceSets.dev; runDir = 'run/fotos'; vmArg '-Dsino.fotos=true'; vmArg '-Dfabric-api.gametest.command=true'; vmArg '-Xmx3G'
+            if (project.hasProperty('roteiro')) vmArg "-Dsino.roteiro=${project.property('roteiro')}"; programArgs '--width', '1280', '--height', '720', '--username', 'Chede' }
+    }
+}
+
+repositories {
+    maven { url = 'https://maven-central.storage.googleapis.com/maven2/' }
+    mavenCentral()
+}
+
+dependencies {
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Voz offline (Apache 2.0). O JNA já vem com o Minecraft.
+    clientImplementation('com.alphacephei:vosk:0.3.45') { transitive = false }
+    include('com.alphacephei:vosk:0.3.45') { transitive = false }
+}
+
+def modeloVoz = layout.buildDirectory.file('voz/modelo-pt.zip')
+tasks.register('baixarModeloDeVoz') {
+    outputs.file modeloVoz
+    doLast {
+        def f = modeloVoz.get().asFile
+        if (!f.exists()) { f.parentFile.mkdirs(); new URI('https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip').toURL().withInputStream { i -> f.withOutputStream { it << i } } }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+processClientResources { dependsOn 'baixarModeloDeVoz'; from(modeloVoz) { into 'assets/sinopartido/voz' } }
+
+// Joga com o jar final, já remapeado, como na máquina de quem instala o mod.
+tasks.register('devJar', Jar) { from sourceSets.dev.output; archiveClassifier = 'dev-testes'; destinationDirectory = layout.buildDirectory.dir('dev') }
+tasks.register('remapDevJar', net.fabricmc.loom.task.RemapJarTask) { dependsOn 'devJar'; inputFile = tasks.devJar.archiveFile; archiveClassifier = 'dev-remapeado'; destinationDirectory = layout.buildDirectory.dir('dev'); sourceNamespace = 'named'; targetNamespace = 'intermediary'; classpath.from sourceSets.dev.compileClasspath }
+tasks.register('jogoReal', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    dependsOn 'remapDevJar'
+    mods.from tasks.named('remapDevJar')
+    jvmArgs.addAll '-Dsino.fotos=true', "-Dsino.roteiro=${project.findProperty('roteiro') ?: 'voz'}", '-Dfabric-api.gametest.command=true'
+    runDir = file('run/real')
+    useXVFB = false
+}
+
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+jar { from('LICENCAS.md') }

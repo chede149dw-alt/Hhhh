@@ -1,0 +1,8 @@
+{
+ "feature": "sinopartido:veio",
+ "placement": [
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

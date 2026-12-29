@@ -1,0 +1,228 @@
+package br.chede.sinopartido.horda;
+
+import br.chede.sinopartido.Registros;
+import br.chede.sinopartido.core.*;
+import br.chede.sinopartido.entidade.*;
+import br.chede.sinopartido.rede.Rede;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.saveddata.SavedData;
+
+import java.util.*;
+
+/**
+ * As badaladas. De tempos em tempos o sino toca e abre fendas perto dos juramentados.
+ * Quantidade, nível e tipos crescem com o número da badalada e com o nível do grupo.
+ */
+public final class Horda {
+    private Horda() {}
+
+    public static class Estado extends SavedData {
+        public int numero;
+        public int faltam = intervalo();
+        static Estado ler(CompoundTag t, HolderLookup.Provider p) { Estado e = new Estado(); e.numero = t.getInt("numero"); e.faltam = t.getInt("faltam"); return e; }
+        @Override public CompoundTag save(CompoundTag t, HolderLookup.Provider p) { t.putInt("numero", numero); t.putInt("faltam", faltam); return t; }
+    }
+
+    private static final Map<UUID, Criatura> VIVOS = new HashMap<>();
+    private static final List<Fenda> FENDAS = new ArrayList<>();
+    private static boolean ativa;
+    private static int onda, ondas, pausa, total, mortes, tempo, nivelHorda;
+    private static ServerBossEvent barra;
+
+    public static int intervalo() { return Math.max(1200, (int) (Config.ATUAL.diasEntreBadaladas * 24000)); }
+    public static Estado estado(MinecraftServer s) { return s.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Estado::new, Estado::ler, null), "sinopartido_horda"); }
+    public static boolean ativa() { return ativa; }
+    public static int restantes() { int n = VIVOS.size(); for (Fenda f : FENDAS) n += f.fila.size(); return n; }
+    public static boolean contem(Criatura c) { return ativa && VIVOS.containsKey(c.getUUID()); }
+    public static void registrar(Criatura c) { VIVOS.put(c.getUUID(), c); }
+
+    public static void iniciar() {
+        ServerTickEvents.END_SERVER_TICK.register(Horda::tick);
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> limpar());
+        ServerLivingEntityEvents.AFTER_DEATH.register((m, f) -> { if (ativa && m instanceof ServerPlayer) mortes++; });
+    }
+
+    private static void limpar() {
+        ativa = false; VIVOS.clear(); FENDAS.clear();
+        if (barra != null) { barra.removeAllPlayers(); barra = null; }
+    }
+
+    private static List<ServerPlayer> participantes(MinecraftServer s) {
+        List<ServerPlayer> r = new ArrayList<>();
+        for (ServerPlayer j : s.overworld().players()) if (Progresso.de(j).temJuramento() && !j.isSpectator()) r.add(j);
+        return r;
+    }
+
+    private static void tick(MinecraftServer s) {
+        List<ServerPlayer> js = participantes(s);
+        Estado e = estado(s);
+        if (ativa) { if (js.isEmpty()) { if (++tempo > 2400) encerrar(s, false); } else andar(s, e, js); }
+        else if (!js.isEmpty() && s.overworld().getDifficulty() != Difficulty.PEACEFUL) {
+            e.faltam--; e.setDirty();
+            if (e.faltam == 6000 || e.faltam == 1200) for (ServerPlayer j : js) j.sendSystemMessage(Component.translatable("msg.sinopartido.aviso_horda", e.faltam / 1200).withStyle(ChatFormatting.GOLD));
+            if (e.faltam <= 100 && e.faltam % 40 == 0) badalar(s, 0.7f);
+            if (e.faltam <= 0) comecar(s);
+        }
+        if (s.getTickCount() % 20 == 0) {
+            CompoundTag t = new CompoundTag();
+            t.putInt("faltam", e.faltam); t.putInt("numero", e.numero); t.putBoolean("ativa", ativa); t.putInt("onda", onda); t.putInt("ondas", ondas); t.putInt("restam", restantes());
+            for (ServerPlayer j : s.getPlayerList().getPlayers()) Rede.enviar(j, "horda", t);
+        }
+    }
+
+    private static void badalar(MinecraftServer s, float tom) {
+        for (ServerPlayer j : s.overworld().players()) j.playNotifySound(Registros.SOM_BADALADA, SoundSource.AMBIENT, 1.4f, tom);
+    }
+
+    public static void comecar(MinecraftServer s) {
+        if (ativa) return;
+        List<ServerPlayer> js = participantes(s);
+        if (js.isEmpty()) return;
+        limpar();
+        Estado e = estado(s);
+        e.numero++; e.faltam = intervalo(); e.setDirty();
+        ativa = true; onda = 0; pausa = 60; mortes = 0; tempo = 0;
+        ondas = Math.min(7, 2 + (e.numero + 1) / 2);
+        double media = js.stream().mapToInt(j -> Progresso.de(j).nivel).average().orElse(1);
+        nivelHorda = Math.max(1, (int) Math.round(media * 0.75 + e.numero * 0.6 * Config.ATUAL.dificuldadeDasHordas));
+        barra = new ServerBossEvent(Component.translatable("horda.sinopartido.barra", e.numero, 0, ondas), BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.PROGRESS);
+        barra.setDarkenScreen(true);
+        badalar(s, 0.55f);
+        CompoundTag t = titulo("horda.sinopartido.titulo", "horda.sinopartido.sub", 0x5FF0D0, e.numero);
+        for (ServerPlayer j : js) Rede.enviar(j, "titulo", t);
+    }
+
+    public static CompoundTag titulo(String a, String b, int cor, int n) {
+        CompoundTag t = new CompoundTag(); t.putString("a", a); t.putString("b", b); t.putInt("cor", cor); t.putInt("n", n); return t;
+    }
+
+    private static void andar(MinecraftServer s, Estado e, List<ServerPlayer> js) {
+        tempo++;
+        if (tempo % 10 == 0) {
+            VIVOS.values().removeIf(c -> !c.isAlive() || c.isRemoved());
+            FENDAS.removeIf(f -> f.isRemoved());
+            for (ServerPlayer j : js) barra.addPlayer(j);
+            int r = restantes();
+            barra.setProgress(total == 0 ? 1 : Math.clamp(r / (float) total, 0f, 1f));
+            barra.setName(Component.translatable("horda.sinopartido.barra", e.numero, Math.max(1, onda), ondas));
+            for (Criatura c : VIVOS.values()) if (r <= 3) c.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 40, 0, false, false));
+        }
+        if (mortes >= js.size() * 3 || tempo > 20 * 60 * 14) { encerrar(s, false); return; }
+        if (pausa > 0) { if (--pausa == 0) { if (onda >= ondas) encerrar(s, true); else abrir(s, e, js); } return; }
+        if (tempo % 10 == 0 && VIVOS.isEmpty() && FENDAS.isEmpty()) pausa = onda >= ondas ? 20 : 120;
+    }
+
+    private static void abrir(MinecraftServer s, Estado e, List<ServerPlayer> js) {
+        onda++; total = 0;
+        ServerLevel l = s.overworld();
+        badalar(s, 0.8f + onda * 0.05f);
+        List<ServerPlayer> soltos = new ArrayList<>(js);
+        while (!soltos.isEmpty()) {
+            ServerPlayer c = soltos.removeFirst();
+            int grupo = 1;
+            for (Iterator<ServerPlayer> it = soltos.iterator(); it.hasNext(); ) if (it.next().distanceToSqr(c) < 48 * 48) { it.remove(); grupo++; }
+            int n = quantos(e.numero, onda, grupo);
+            int f = Math.clamp(n / 5 + 1, 2, 5);
+            List<TipoMonstro> lista = sortear(l.random, e.numero, onda, n);
+            for (int i = 0; i < f; i++) {
+                BlockPos p = lugar(l, c.blockPosition(), l.random, i * Math.PI * 2 / f);
+                Fenda x = Registros.FENDA.create(l);
+                if (x == null) continue;
+                x.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, l.random.nextFloat() * 360, 0);
+                x.nivel = nivelHorda;
+                for (int k = i; k < lista.size(); k += f) x.fila.add(lista.get(k));
+                l.addFreshEntity(x); FENDAS.add(x);
+                x.playSound(Registros.SOM_FENDA, 2f, 0.8f);
+            }
+            total += n;
+            if (onda == ondas && e.numero % 3 == 0) {
+                TipoChefe t = TipoChefe.values()[(e.numero / 3 - 1) % 4];
+                BlockPos p = lugar(l, c.blockPosition(), l.random, l.random.nextDouble() * 6);
+                Chefe b = invocarChefe(l, t, p, nivelHorda);
+                if (b != null) { b.daHorda = true; registrar(b); b.setTarget(c); total++; }
+            }
+        }
+        for (ServerPlayer j : js) j.displayClientMessage(Component.translatable("horda.sinopartido.onda", onda, ondas).withStyle(ChatFormatting.AQUA), true);
+    }
+
+    /** Fórmula de crescimento: mais monstros a cada badalada, a cada onda e por jogador a mais. */
+    public static int quantos(int numero, int onda, int grupo) {
+        double n = (4 + numero * 1.4 + onda * 1.8) * Config.ATUAL.dificuldadeDasHordas * (1 + 0.5 * (grupo - 1));
+        return (int) Math.clamp(Math.round(n), 3L, Math.max(3, Config.ATUAL.maximoDeMonstrosPorOnda * (1 + (grupo - 1) / 2)));
+    }
+
+    public static List<TipoMonstro> sortear(RandomSource r, int numero, int onda, int n) {
+        List<TipoMonstro> saco = new ArrayList<>(List.of(TipoMonstro.RASTEJO, TipoMonstro.RASTEJO, TipoMonstro.RASTEJO));
+        if (numero >= 2 || onda >= 2) { saco.add(TipoMonstro.ESTILHACO); saco.add(TipoMonstro.ESTILHACO); }
+        if (numero >= 2) saco.add(TipoMonstro.LAMPARINO);
+        if (numero >= 4) { saco.remove(0); saco.add(TipoMonstro.LAMPARINO); saco.add(TipoMonstro.BADALO); }
+        if (numero >= 7) { saco.remove(0); saco.add(TipoMonstro.BADALO); }
+        List<TipoMonstro> v = new ArrayList<>();
+        if (numero >= 3) { v.add(TipoMonstro.CORNETEIRO); if (onda >= 2) v.add(TipoMonstro.BADALO); }
+        while (v.size() < n) v.add(saco.get(r.nextInt(saco.size())));
+        return v;
+    }
+
+    private static BlockPos lugar(ServerLevel l, BlockPos c, RandomSource r, double ang) {
+        BlockPos melhor = c;
+        for (int t = 0; t < 12; t++) {
+            double a = ang + r.nextDouble() * 0.9, d = 15 + r.nextDouble() * 9 - t * 0.6;
+            BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d)));
+            if (Math.abs(p.getY() - c.getY()) <= 10 && l.getFluidState(p.below()).isEmpty()) return p;
+            // em cavernas ou construções fechadas: procura chão perto da altura do jogador
+            for (int y = 4; y > -5; y--) { BlockPos q = new BlockPos(p.getX(), c.getY() + y, p.getZ()); if (l.isEmptyBlock(q) && l.isEmptyBlock(q.above()) && l.getBlockState(q.below()).isSolidRender(l, q.below())) return q; }
+            melhor = p;
+        }
+        return melhor;
+    }
+
+    public static Chefe invocarChefe(ServerLevel l, TipoChefe t, BlockPos p, int nivel) {
+        Chefe b = Registros.CHEFES.get(t).create(l);
+        if (b == null) return null;
+        b.moveTo(p.getX() + 0.5, p.getY() + (t.voa ? 6 : 0.1), p.getZ() + 0.5, 0, 0);
+        b.definirNivel(nivel);
+        l.addFreshEntity(b);
+        b.playSound(Registros.SOM_RUGIDO, 3f, 0.7f);
+        CompoundTag x = titulo("entity.sinopartido." + t.id, "chefe.sinopartido." + t.id + ".sub", t.cor2, nivel);
+        for (ServerPlayer j : l.players()) if (j.blockPosition().distSqr(p) < 80 * 80) Rede.enviar(j, "titulo", x);
+        return b;
+    }
+
+    public static void encerrar(MinecraftServer s, boolean venceu) {
+        if (!ativa) return;
+        Estado e = estado(s);
+        for (Criatura c : new ArrayList<>(VIVOS.values())) if (c.isAlive()) c.discard();
+        for (Fenda f : FENDAS) f.discard();
+        for (ServerPlayer j : participantes(s)) {
+            Dados d = Progresso.de(j);
+            if (venceu) {
+                d.badaladas++;
+                Progresso.ganharXp(j, 60 + e.numero * 25);
+                j.getInventory().placeItemBackInInventory(new ItemStack(Registros.DOBRAO, Math.min(64, 10 + e.numero * 3)));
+                j.getInventory().placeItemBackInInventory(new ItemStack(Registros.ESSENCIA, Math.min(16, 2 + e.numero)));
+                for (int i = 0; i < 4; i++) d.reputacao[i] = Math.min(100, d.reputacao[i] + 2);
+            } else for (int i = 0; i < 4; i++) d.reputacao[i] = Math.max(-100, d.reputacao[i] - 3);
+            d.sujo = true;
+            Rede.enviar(j, "titulo", titulo(venceu ? "horda.sinopartido.vitoria" : "horda.sinopartido.derrota", venceu ? "horda.sinopartido.vitoria.sub" : "horda.sinopartido.derrota.sub", venceu ? 0xF2D35B : 0xC04040, e.numero));
+        }
+        limpar();
+    }
+}

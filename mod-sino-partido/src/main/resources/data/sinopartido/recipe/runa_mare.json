@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EIE",
+  "IFI",
+  "EIE"
+ ],
+ "key": {
+  "E": {
+   "item": "sinopartido:estilhaco_veio"
+  },
+  "I": {
+   "item": "minecraft:prismarine_crystals"
+  },
+  "F": {
+   "item": "sinopartido:fragmento_do_sino"
+  }
+ },
+ "result": {
+  "id": "sinopartido:runa_mare",
+  "count": 1
+ }
+}

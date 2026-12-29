@@ -1,0 +1,1 @@
+{"required":true,"package":"br.chede.sinopartido.mixin","compatibilityLevel":"JAVA_21","mixins":["ConfiguredFeatureMixin"],"injectors":{"defaultRequire":1}}

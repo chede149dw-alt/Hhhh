@@ -1,0 +1,76 @@
+{
+ "badalada": {
+  "subtitle": "subtitles.sinopartido.badalada",
+  "sounds": [
+   {
+    "name": "sinopartido:badalada",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "aparo": {
+  "subtitle": "subtitles.sinopartido.aparo",
+  "sounds": [
+   {
+    "name": "sinopartido:aparo",
+    "stream": false
+   }
+  ]
+ },
+ "conjura": {
+  "subtitle": "subtitles.sinopartido.conjura",
+  "sounds": [
+   {
+    "name": "sinopartido:conjura",
+    "stream": false
+   }
+  ]
+ },
+ "fenda": {
+  "subtitle": "subtitles.sinopartido.fenda",
+  "sounds": [
+   {
+    "name": "sinopartido:fenda",
+    "stream": false
+   }
+  ]
+ },
+ "rugido": {
+  "subtitle": "subtitles.sinopartido.rugido",
+  "sounds": [
+   {
+    "name": "sinopartido:rugido",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "esquiva": {
+  "subtitle": "subtitles.sinopartido.esquiva",
+  "sounds": [
+   {
+    "name": "sinopartido:esquiva",
+    "stream": false
+   }
+  ]
+ },
+ "nivel": {
+  "subtitle": "subtitles.sinopartido.nivel",
+  "sounds": [
+   {
+    "name": "sinopartido:nivel",
+    "stream": false
+   }
+  ]
+ },
+ "corrente": {
+  "subtitle": "subtitles.sinopartido.corrente",
+  "sounds": [
+   {
+    "name": "sinopartido:corrente",
+    "stream": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "structures": [
+  {
+   "structure": "sinopartido:santuario",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 26,
+  "separation": 11,
+  "salt": 90331127,
+  "exclusion_zone": {
+   "other_set": "sinopartido:reinos",
+   "chunk_count": 7
+  }
+ }
+}

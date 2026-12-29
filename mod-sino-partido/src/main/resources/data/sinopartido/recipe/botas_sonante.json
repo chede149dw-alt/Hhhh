@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L L",
+  "L L"
+ ],
+ "key": {
+  "L": {
+   "item": "sinopartido:lingote_sonante"
+  }
+ },
+ "result": {
+  "id": "sinopartido:botas_sonante",
+  "count": 1
+ }
+}

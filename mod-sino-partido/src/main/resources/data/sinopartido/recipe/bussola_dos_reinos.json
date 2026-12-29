@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " E ",
+  "ECE",
+  " E "
+ ],
+ "key": {
+  "E": {
+   "item": "sinopartido:estilhaco_veio"
+  },
+  "C": {
+   "item": "minecraft:compass"
+  }
+ },
+ "result": {
+  "id": "sinopartido:bussola_dos_reinos",
+  "count": 1
+ }
+}

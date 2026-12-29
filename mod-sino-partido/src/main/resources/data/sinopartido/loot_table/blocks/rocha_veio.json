@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:rocha_veio",
+     "weight": 1,
+     "functions": []
+    }
+   ]
+  }
+ ]
+}

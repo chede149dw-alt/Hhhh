@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "sinopartido:lamina_juramentada",
+  "sinopartido:lanca_juramentada",
+  "sinopartido:baluarte_juramentado"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "sinopartido:elmo_sonante",
+  "sinopartido:peitoral_sonante",
+  "sinopartido:calca_sonante",
+  "sinopartido:botas_sonante"
+ ]
+}

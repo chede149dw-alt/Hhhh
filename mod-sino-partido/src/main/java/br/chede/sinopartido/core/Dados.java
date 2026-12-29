@@ -1,0 +1,85 @@
+package br.chede.sinopartido.core;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.nbt.CompoundTag;
+
+import java.util.Arrays;
+
+/** Tudo que o mod guarda sobre um jogador. Salvo no mundo e espelhado no cliente. */
+public class Dados {
+    public static final int NIVEL_MAX = 60;
+    public static final Codec<Dados> CODEC = CompoundTag.CODEC.xmap(Dados::ler, Dados::salvar);
+
+    public Juramento juramento = Juramento.NENHUM;
+    public Especie especie = Especie.HUMANO;
+    public int nivel = 1;
+    public int xp;
+    public int pontos;
+    public int forca, vitalidade, destreza, espirito;
+    public float mana = 80, vigor = 100, veio;
+    public int feiticos;           // bits de Feitico
+    public int fragmentos;         // bits dos chefes vencidos
+    public int[] reputacao = new int[4];
+    public int[] premios = new int[4];   // recompensas reais já recebidas por reino
+    public int badaladas;          // hordas vencidas
+    public int libertos;           // cativos libertados
+    public Missao missao;
+    public int missoesFeitas;
+
+    // --- estado que não precisa ser salvo ---
+    public int[] recargaHab = new int[3];
+    public int[] recargaFeitico = new int[32];
+    public int combo, comboTempo, esquiva, esquivaRecarga, guardaTempo, semVigor, provocar;
+    public float veioAqui;
+    public long olhoLiberado;
+    public boolean sujo = true;
+
+    public int xpProximo() { return 40 + nivel * 22 + nivel * nivel * 3; }
+    public int manaMax() { return Math.max(1, juramento.mana) + espirito * 8 + nivel * 2; }
+    public int vigorMax() { return Math.max(100, juramento.vigor) + destreza * 4; }
+    public float poderFisico() { return 1f + forca * 0.05f + nivel * 0.02f; }
+    public float poderMagico() { return 1f + espirito * 0.06f + nivel * 0.025f; }
+    public boolean temJuramento() { return juramento != Juramento.NENHUM; }
+    public boolean sabe(int bit) { return (feiticos & (1 << bit)) != 0; }
+
+    public CompoundTag salvar() {
+        CompoundTag t = new CompoundTag();
+        t.putInt("juramento", juramento.ordinal()); t.putInt("especie", especie.ordinal());
+        t.putInt("nivel", nivel); t.putInt("xp", xp); t.putInt("pontos", pontos);
+        t.putInt("forca", forca); t.putInt("vitalidade", vitalidade); t.putInt("destreza", destreza); t.putInt("espirito", espirito);
+        t.putFloat("mana", mana); t.putFloat("vigor", vigor); t.putFloat("veio", veio);
+        t.putInt("feiticos", feiticos); t.putInt("fragmentos", fragmentos); t.putIntArray("reputacao", reputacao.clone()); t.putIntArray("premios", premios.clone());
+        t.putInt("badaladas", badaladas); t.putInt("libertos", libertos); t.putInt("missoes", missoesFeitas);
+        if (missao != null) t.put("missao", missao.salvar());
+        return t;
+    }
+
+    public static Dados ler(CompoundTag t) {
+        Dados d = new Dados();
+        d.juramento = Juramento.de(t.getInt("juramento")); d.especie = Especie.de(t.getInt("especie"));
+        d.nivel = Math.max(1, t.getInt("nivel")); d.xp = t.getInt("xp"); d.pontos = t.getInt("pontos");
+        d.forca = t.getInt("forca"); d.vitalidade = t.getInt("vitalidade"); d.destreza = t.getInt("destreza"); d.espirito = t.getInt("espirito");
+        d.mana = t.getFloat("mana"); d.vigor = t.getFloat("vigor"); d.veio = t.getFloat("veio");
+        d.feiticos = t.getInt("feiticos"); d.fragmentos = t.getInt("fragmentos");
+        d.reputacao = Arrays.copyOf(t.getIntArray("reputacao"), 4);
+        d.premios = Arrays.copyOf(t.getIntArray("premios"), 4);
+        d.badaladas = t.getInt("badaladas"); d.libertos = t.getInt("libertos"); d.missoesFeitas = t.getInt("missoes");
+        d.missao = Missao.ler(t.getCompound("missao"));
+        return d;
+    }
+
+    /** Pacote para o cliente: o que é salvo mais recargas, combo e força do veio local. */
+    public CompoundTag paraCliente() {
+        CompoundTag t = salvar();
+        t.putIntArray("rh", recargaHab.clone()); t.putIntArray("rf", recargaFeitico.clone());
+        t.putInt("combo", combo); t.putFloat("veioAqui", veioAqui); t.putInt("semVigor", semVigor);
+        return t;
+    }
+
+    public static Dados doServidor(CompoundTag t) {
+        Dados d = ler(t);
+        d.recargaHab = Arrays.copyOf(t.getIntArray("rh"), 3); d.recargaFeitico = Arrays.copyOf(t.getIntArray("rf"), 32);
+        d.combo = t.getInt("combo"); d.veioAqui = t.getFloat("veioAqui"); d.semVigor = t.getInt("semVigor");
+        return d;
+    }
+}
