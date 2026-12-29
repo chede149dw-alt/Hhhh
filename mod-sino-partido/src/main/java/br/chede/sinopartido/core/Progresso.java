@@ -113,15 +113,16 @@ public final class Progresso {
         for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 32 * 32) ganharXp(o, xp / 2);
         Dados d = de(j);
         marcar(j, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
+        if (morto instanceof br.chede.sinopartido.entidade.Criatura c && c.elite() > 0) marcar(j, Missao.ELITE, "-");
         if (morto instanceof Chefe) for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 80 * 80) marcar(o, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
     }
 
     /** Avança o contrato e o capítulo real que combinem com o que acabou de acontecer. */
     public static void marcar(ServerPlayer j, int tipo, String alvo) {
         Dados d = de(j);
-        for (Missao m : new Missao[]{d.missao, d.missaoReal}) if (m != null && m.tipo == tipo && !m.entrega && m.feito < m.total && (m.alvo.equals("-") || m.alvo.equals(alvo))) {
+        for (Missao m : new Missao[]{d.missao, d.missaoReal, d.missaoHistoria, d.missaoPessoal}) if (m != null && m.tipo == tipo && !m.entrega && m.feito < m.total && (m.alvo.equals("-") || m.alvo.equals(alvo))) {
             m.feito++; d.sujo = true;
-            if (m.feito >= m.total) j.displayClientMessage(Component.translatable(m.capitulo > 0 ? "msg.sinopartido.missao_real_pronta" : "msg.sinopartido.missao_pronta", Reino.de(m.reino).nome()).withStyle(ChatFormatting.GOLD), false);
+            if (m.feito >= m.total) j.displayClientMessage(Component.translatable(m.capitulo >= 100 ? "msg.sinopartido.missao_volte" : m.capitulo > 0 ? "msg.sinopartido.missao_real_pronta" : "msg.sinopartido.missao_pronta", m.capitulo >= 200 && m.capitulo < 300 ? Historia.procurar(d).nome() : m.capitulo >= 100 && m.capitulo < 200 ? Personagem.de(m.reino).nome() : m.capitulo >= 300 ? Component.translatable("msg.sinopartido.seu_mestre") : Reino.de(m.reino).nome()).withStyle(ChatFormatting.GOLD), false);
         }
     }
 
@@ -185,9 +186,9 @@ public final class Progresso {
     // ---------------------------------------------------------------- atributos do corpo
     public static void aplicarAtributos(ServerPlayer j, Dados d) {
         boolean ok = d.temJuramento();
-        mod(j, Attributes.MAX_HEALTH, "vida", ok ? d.juramento.vida + d.especie.vida + d.vitalidade * 1.0 + d.nivel * 0.5 + (d.conjunto == 3 ? 8 : 0) + Arvore.nivel(d, Arvore.CORPO, 0) * 2 + (d.dominou(Forma.CASCA) ? 4 : 0) + (d.dominou(Forma.TITA) ? 6 : 0) + (d.forma == Forma.TITA ? 6 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.MAX_HEALTH, "vida", ok ? d.juramento.vida + d.especie.vida + d.vitalidade * 1.0 + d.nivel * 0.5 + (d.conjunto == 3 ? 8 : 0) + Arvore.nivel(d, Arvore.CORPO, 0) * 2 + (d.dominou(Forma.CASCA) ? 4 : 0) + (d.dominou(Forma.TITA) ? 6 : 0) + (d.forma == Forma.TITA ? 6 : 0) + (d.fim == 1 ? 10 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.MAX_HEALTH, "rachadura", ok ? -d.rachadura * 0.004 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        mod(j, Attributes.ATTACK_DAMAGE, "eco", ok && d.eco > 0 ? 0.5 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        mod(j, Attributes.ATTACK_DAMAGE, "eco", ok ? (d.eco > 0 ? 0.5 : 0) + (d.fim == 2 ? 0.1 : 0) : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         mod(j, Attributes.ARMOR, "armadura", ok ? d.especie.armadura + d.vitalidade * 0.2 + Arvore.nivel(d, Arvore.CORPO, 4) * 1.5 + (d.forma == Forma.CASCA ? 5 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.ATTACK_DAMAGE, "forca", ok ? d.poderFisico() - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         mod(j, Attributes.ATTACK_DAMAGE, "especie_dano", ok ? d.especie.dano : 0, AttributeModifier.Operation.ADD_VALUE);

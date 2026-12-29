@@ -44,13 +44,14 @@ public final class Renderizadores {
 
     public static void iniciar() {
         for (TipoMonstro t : TipoMonstro.values()) { camada(t.id); EntityRendererRegistry.register(Registros.MONSTROS.get(t), c -> new Bicho<>(c, t.id, t.largura * .55f, 1f)); }
-        for (TipoChefe t : TipoChefe.values()) { camada(t.id); float e = switch (t) { case VORGRUN -> 1.45f; case BOIUNA -> 1.35f; case ZUARANA -> 1.35f; case IGNAROC -> 1.6f; case MAPINGUARI -> 1.75f; }; EntityRendererRegistry.register(Registros.CHEFES.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, e)); }
+        for (TipoChefe t : TipoChefe.values()) { camada(t.id); float e = switch (t) { case VORGRUN -> 1.45f; case BOIUNA -> 1.35f; case ZUARANA -> 1.35f; case IGNAROC -> 1.6f; case MAPINGUARI -> 1.75f; case BADALADOR -> 1.7f; }; EntityRendererRegistry.register(Registros.CHEFES.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, e)); }
         camada("onca_brasa"); EntityRendererRegistry.register(Registros.ONCA, c -> new Bicho<>(c, "onca_brasa", .6f, 1.15f));
         camada("tatuacu"); camada("sino_ceu");
         EntityRendererRegistry.register(Registros.TATUACU, c -> new Bicho<>(c, "tatuacu", .9f, 1.1f));
         for (Especie e : Especie.values()) { camada("povo_" + e.id + "_0"); camada("povo_" + e.id + "_1"); if (e != Especie.HUMANO) camada("adorno_" + e.id); }
         EntityRendererRegistry.register(Registros.MORADOR, Povo<Morador>::new);
         EntityRendererRegistry.register(Registros.COMPANHEIRO, Povo<Companheiro>::new);
+        EntityRendererRegistry.register(Registros.RIVAL, Povo<Rival>::new);
         EntityRendererRegistry.register(Registros.PROJETIL, ProjetilRenderer::new);
         EntityRendererRegistry.register(Registros.FENDA, FendaRenderer::new);
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((tipo, r, reg, ctx) -> { if (r instanceof PlayerRenderer p) reg.register(new Adorno(p, ctx)); });
@@ -91,18 +92,18 @@ public final class Renderizadores {
             addLayer(new HumanoidArmorLayer<>(this, new HumanoidArmorModel<>(c.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)), new HumanoidArmorModel<>(c.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), c.getModelManager()));
             addLayer(new ItemInHandLayer<>(this, c.getItemInHandRenderer()));
         }
-        private static Especie esp(Mob e) { return e instanceof Morador m ? m.povo() : ((Companheiro) e).especie(); }
-        private static int var(Mob e) { return Math.floorMod(e instanceof Morador m ? m.variacao() : ((Companheiro) e).variacao(), 2); }
-        @Override public ResourceLocation getTextureLocation(T e) { return tex("povo_" + esp(e).id + "_" + var(e) + "_" + (e instanceof Morador m ? m.oficio().id() : ((Companheiro) e).cativo() ? "cativo" : "viajante")); }
+        private static Especie esp(Mob e) { if (e instanceof Rival) return Especie.GUARA; return e instanceof Morador m ? m.povo() : ((Companheiro) e).especie(); }
+        private static int var(Mob e) { if (e instanceof Rival) return 0; return Math.floorMod(e instanceof Morador m ? m.variacao() : ((Companheiro) e).variacao(), 2); }
+        @Override public ResourceLocation getTextureLocation(T e) { var q = e instanceof Morador m ? m.pers() : e instanceof Companheiro c ? c.pers() : e instanceof Rival ? br.chede.sinopartido.core.Personagem.JACIARA : null; if (q != null) return tex("pers_" + q.id()); return tex("povo_" + esp(e).id + "_" + var(e) + "_" + (e instanceof Morador m ? m.oficio().id() : ((Companheiro) e).cativo() ? "cativo" : "viajante")); }
         @Override public void render(T e, float y, float parc, PoseStack p, MultiBufferSource b, int luz) { model = corpos[esp(e).ordinal() * 2 + var(e)]; super.render(e, y, parc, p, b, luz); }
         @Override protected void scale(T e, PoseStack p, float parc) { float k = switch (esp(e)) { case TATUM -> .9f; case JACARIN -> 1.02f; case GUARA -> .98f; default -> .94f; }; p.scale(k, k, k); if (e instanceof Companheiro c && c.ferido()) p.translate(0, .62f, 0); }
         @Override public boolean shouldRender(T e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) { return super.shouldRender(e, f, x, y, z); }
         @Override protected void renderNameTag(T e, net.minecraft.network.chat.Component n, PoseStack p, MultiBufferSource b, int luz, float parc) {
-            if (e instanceof Morador m && !e.hasCustomName()) n = m.balao() > 0 ? net.minecraft.network.chat.Component.translatable("balao.sinopartido." + m.balao()) : net.minecraft.network.chat.Component.literal("!").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD);
+            if (e instanceof Morador m && m.pers() != null && m.balao() == 0) n = m.pers().nome(); else if (e instanceof Morador m && !e.hasCustomName()) n = m.balao() > 0 ? net.minecraft.network.chat.Component.translatable("balao.sinopartido." + m.balao()) : net.minecraft.network.chat.Component.literal("!").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD);
             super.renderNameTag(e, n, p, b, luz, parc);
         }
         @Override protected boolean shouldShowName(T e) {
-            if (e instanceof Morador m && (m.balao() > 0 || m.pede()) && Minecraft.getInstance().player != null && e.distanceToSqr(Minecraft.getInstance().player) < 256) return true; return super.shouldShowName(e) || e.hasCustomName() && e.distanceToSqr(Minecraft.getInstance().player) < 100; }
+            if (e instanceof Morador m && (m.balao() > 0 || m.pede() || m.pers() != null) && Minecraft.getInstance().player != null && e.distanceToSqr(Minecraft.getInstance().player) < 256) return true; return super.shouldShowName(e) || e.hasCustomName() && e.distanceToSqr(Minecraft.getInstance().player) < 100; }
     }
 
     // ---------------------------------------------------------------- traços da espécie no jogador

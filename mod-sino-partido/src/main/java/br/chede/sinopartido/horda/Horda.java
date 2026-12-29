@@ -119,7 +119,7 @@ public final class Horda {
         if (js.isEmpty()) return;
         limpar();
         Estado e = estado(s);
-        e.numero++; e.faltam = intervalo(); e.setDirty();
+        e.numero++; e.faltam = (int) (intervalo() * (js.stream().anyMatch(j -> Progresso.de(j).fim == 1) ? 1.5 : 1)); e.setDirty();
         tema = Tema.da(e.numero); cerco = br.chede.sinopartido.mundo.ModMundo.reinoEm(s.overworld(), js.getFirst().blockPosition());
         ativa = true; onda = 0; pausa = 60; mortes = 0; tempo = 0;
         ondas = Math.min(7, 2 + (e.numero + 1) / 2);
@@ -247,7 +247,7 @@ public final class Horda {
         for (ServerPlayer j : participantes(s)) {
             Dados d = Progresso.de(j);
             if (venceu) {
-                d.badaladas++; Progresso.marcar(j, Missao.BADALADA, "");
+                d.badaladas++; if (d.fim == 2) Carteira.dar(j, 20 + e.numero * 3); Progresso.marcar(j, Missao.BADALADA, "");
                 if (cerco != null) { d.reputacao[cerco.ordinal()] = Math.min(100, d.reputacao[cerco.ordinal()] + 12); Carteira.dar(j, 20 + e.numero * 4); j.sendSystemMessage(Component.translatable("msg.sinopartido.cerco_vencido", cerco.nome(), 20 + e.numero * 4).withStyle(ChatFormatting.GOLD)); }
                 Progresso.ganharXp(j, 60 + e.numero * 25);
                 j.getInventory().placeItemBackInInventory(new ItemStack(Registros.DOBRAO, Math.min(64, 10 + e.numero * 3)));

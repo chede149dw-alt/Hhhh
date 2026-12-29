@@ -91,6 +91,7 @@ public final class Eventos {
         ServerLevel l = j.serverLevel(); BlockPos c = ModMundo.centroDaCidade(l, j.blockPosition()); Reino r = c == null ? null : ModMundo.reinoEm(l, j.blockPosition());
         if (r == null) return;
         List<Morador> v = l.getEntitiesOfClass(Morador.class, new AABB(c).inflate(42, 30, 42)); long civis = v.stream().filter(m -> m.oficio() == Morador.Oficio.CIDADAO).count(), guardas = v.stream().filter(m -> m.oficio() == Morador.Oficio.GUARDA).count();
+        elenco(j, l, c, r, v);
         Morador.Oficio falta = null;
         for (Morador.Oficio o : new Morador.Oficio[]{Morador.Oficio.ARMEIRO, Morador.Oficio.ARENA, Morador.Oficio.REI, Morador.Oficio.GUILDA, Morador.Oficio.FERREIRO, Morador.Oficio.MAGO, Morador.Oficio.ESTALAJADEIRO}) if (v.stream().noneMatch(m -> m.oficio() == o)) { falta = o; break; }
         if (falta == null && civis >= 18 && guardas >= 9 || !l.isLoaded(c) || v.isEmpty()) return;
@@ -100,6 +101,20 @@ public final class Eventos {
         m.configurar(falta != null ? falta : guardas < 9 ? Morador.Oficio.GUARDA : Morador.Oficio.CIDADAO, l.random.nextInt(3) == 0 ? Especie.de(l.random.nextInt(5)) : r.povo, r, l.random.nextInt(2));
         m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 180, 0); m.restrictTo(p, 6); l.addFreshEntity(m);
     }
+    /** Garante que as pessoas da história e os companheiros únicos deste reino estejam na cidade. */
+    private static void elenco(ServerPlayer j, ServerLevel l, BlockPos c, Reino r, List<Morador> v) {
+        Dados d = Progresso.de(j);
+        for (Personagem p : Personagem.values()) {
+            if (p.reino != null && p.reino != r || p == Personagem.JACIARA && d.historia < 7 || p.companheiro() && (d.recrutados & p.bit()) != 0) continue;
+            boolean tem = p.companheiro() ? !l.getEntitiesOfClass(Companheiro.class, new AABB(c).inflate(60, 40, 60), k -> k.pers() == p).isEmpty() : v.stream().anyMatch(m -> m.pers() == p); if (tem) continue;
+            BlockPos q = c.offset(p.x, p == Personagem.EDITE ? 1 : 0, p.z); if (!l.isLoaded(q)) continue; if (!l.noCollision(Registros.MORADOR.getSpawnAABB(q.getX() + 0.5, q.getY(), q.getZ() + 0.5))) q = c.offset(p.ordinal() % 5 - 2, 0, 18 + p.ordinal() % 4);
+            if (p.companheiro()) { Companheiro k = Registros.COMPANHEIRO.create(l); if (k == null) continue; k.encarnar(p, Math.max(3, d.nivel * 3 / 4)); k.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, 0, 0); l.addFreshEntity(k); k.postar(q); continue; }
+            // a rainha e o mestre da guilda ocupam o lugar do ofício genérico
+            if (p == Personagem.EDITE || p == Personagem.TOME) v.stream().filter(m -> m.pers() == null && m.oficio() == (p == Personagem.EDITE ? Morador.Oficio.REI : Morador.Oficio.GUILDA)).forEach(net.minecraft.world.entity.Entity::discard);
+            Morador m = Registros.MORADOR.create(l); if (m == null) continue; m.encarnar(p, r); m.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, 0, 0); m.restrictTo(q, 3); l.addFreshEntity(m); v.add(m);
+        }
+    }
+
     /** Onde cada ofício trabalha, em relação ao centro da cidade. */
     public static int[] posto(Morador.Oficio o) { return switch (o) { case ARMEIRO -> new int[]{7, -8}; case ARENA -> new int[]{-7, 20}; case REI -> new int[]{0, -28}; case GUILDA -> new int[]{9, -3}; case FERREIRO -> new int[]{-12, 9}; case MAGO -> new int[]{-9, -5}; default -> new int[]{9, 9}; }; }
 

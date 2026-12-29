@@ -67,6 +67,8 @@ G = [('Primeiros passos', 'Use a Bússola dos Reinos para achar uma cidade. Lá 
  ('Companheiros', 'Nas caravanas de grilhões, pague o resgate ou vença os carcereiros. Quem é solto pode seguir com você: luta, ganha nível e aceita armas, armaduras e comida. Companheiros caem feridos, mas não morrem.'), ('Reinos e reputação', 'Contratos, doações e vitórias aumentam a reputação, que baixa preços e libera presentes do soberano, entre eles o apito da montaria Tatuaçu.'), ('Runas e metal sonante', 'Runas mudam os golpes da relíquia e vêm de chefes, ferreiros e santuários. O minério sonante, no subsolo, vira a armadura Sonante.')]
 from textos_novos import novos
 G += novos(b, T)
+from textos_historia import historia
+G += historia(b, T)
 for i, (t, d) in enumerate(G): T[f'guia.sinopartido.{i}.t'] = t; T[f'guia.sinopartido.{i}'] = d
 if __name__ == '__main__':
     os.makedirs(A, exist_ok=True)

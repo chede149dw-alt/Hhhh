@@ -8,7 +8,8 @@ public enum TipoChefe {
     BOIUNA("boiuna", 2.4f, 3.0f, 380, 12, 0.30, false, 0x10261F, 0x46E08A, new Golpe[]{Golpe.MORDIDA, Golpe.INVESTIDA, Golpe.PROJETEIS}, new Golpe[]{Golpe.SOPRO, Golpe.ONDA}),
     ZUARANA("zuarana", 2.2f, 3.4f, 420, 11, 0.32, true, 0x2B1B12, 0xFFC02E, new Golpe[]{Golpe.PROJETEIS, Golpe.MERGULHO, Golpe.INVOCAR}, new Golpe[]{Golpe.CHUVA, Golpe.MORDIDA}),
     IGNAROC("ignaroc", 4.2f, 4.2f, 680, 15, 0.30, true, 0x1F2A38, 0x39E6D0, new Golpe[]{Golpe.SOPRO, Golpe.MERGULHO, Golpe.MORDIDA}, new Golpe[]{Golpe.CHUVA, Golpe.INVOCAR, Golpe.PROJETEIS}),
-    MAPINGUARI("mapinguari", 3.4f, 6.2f, 900, 17, 0.25, false, 0x4A2E1E, 0xFF5A3A, new Golpe[]{Golpe.ESMAGAR, Golpe.ONDA, Golpe.SOPRO}, new Golpe[]{Golpe.INVESTIDA, Golpe.CHUVA, Golpe.INVOCAR});
+    MAPINGUARI("mapinguari", 3.4f, 6.2f, 900, 17, 0.25, false, 0x4A2E1E, 0xFF5A3A, new Golpe[]{Golpe.ESMAGAR, Golpe.ONDA, Golpe.SOPRO}, new Golpe[]{Golpe.INVESTIDA, Golpe.CHUVA, Golpe.INVOCAR}),
+    BADALADOR("badalador", 3.6f, 6.0f, 1200, 19, 0.24, true, 0x2A2436, 0xFFE27A, new Golpe[]{Golpe.CHUVA, Golpe.PROJETEIS, Golpe.ONDA}, new Golpe[]{Golpe.MERGULHO, Golpe.INVOCAR, Golpe.SOPRO});
 
     /** Os quatro primeiros são os arautos do sino; o Mapinguari é um titã à parte. */
     public static final int ARAUTOS = 4;

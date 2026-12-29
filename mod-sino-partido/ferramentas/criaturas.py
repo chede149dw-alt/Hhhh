@@ -247,6 +247,20 @@ def chefes():
         for k in range(4): m.c('ante_' + n, -5 + k * 2.8, 20, -8, 2, 3, 7, os)
         m.p('perna_' + n, piv=(6.5 * s, 9, 0)).c('perna_' + n, -4.5, -2, -5, 9, 11, 10, pe2).c('perna_' + n, -5.4, 8, -5, 10.8, 7, 14, pe).c('perna_' + n, -4.6, 12, 7, 9.2, 3, 4, os)
     L.append(m)
+    # -------------------------------------------------- O BADALADOR: o que mora dentro do sino
+    bz, bz2, ch, br, vz = Mat('#8a6a3a', 'metal'), Mat('#5c4628', 'metal'), Mat('#4a4654', 'metal'), Mat('#ffe27a', 'brilho', emite=True), Mat('#1c1830', 'veia', cor2='#ffd060')
+    m = Modelo('badalador', 256)
+    rach = lambda i, e: [px(i, e, i.shape[1] * .4 + math.sin(a * .7) * 4 + a * .25, a, 2, 1, '#ffe27a', True) for a in range(i.shape[0])]
+    m.p('sino', piv=(0, -8, 0))
+    for k, (w, y, h) in enumerate(((34, 0, 5), (30, -7, 7), (27, -16, 9), (24, -24, 8), (18, -30, 6), (10, -34, 4))): m.c('sino', -w / 2, y, -w / 2, w, h, w, bz if k % 2 else bz2, frente=rach, esq=rach)
+    m.c('sino', -3, -40, -3, 6, 6, 6, ch).p('dentro', 'sino', (0, 4, 0)).c('dentro', -12, 0, -12, 24, 5, 24, vz)
+    m.p('olho', 'sino', (0, -12, -14)).c('olho', -6, -5, -1.4, 12, 10, 2, Mat('#120e1c', 'liso'), frente=lambda i, e: (px(i, e, 3, 4, 18, 12, '#ffe27a', True), px(i, e, 10, 4, 4, 12, '#120e1c'), px(i, e, 5, 5, 3, 3, '#ffffff', True)))
+    m.p('lingua', 'dentro', (0, 5, 0)).c('lingua', -1.5, 0, -1.5, 3, 14, 3, ch).c('lingua', -4.5, 13, -4.5, 9, 9, 9, br)
+    for n, (x, z) in dict(fd=(-10, -8), fe=(10, -8), td=(-10, 8), te=(10, 8)).items():
+        g2 = -1 if 'd' in n[1] else 1; m.p('corr_' + n, 'dentro', (x, 4, z), (0, 0, -16 * g2)); m.c('corr_' + n, -1, 0, -1, 2, 11, 2, ch).p('corr2_' + n, 'corr_' + n, (0, 11, 0), (0, 0, 10 * g2)).c('corr2_' + n, -1, 0, -1, 2, 10, 2, ch).c('corr2_' + n, -3.5, 9, -3.5, 7, 6, 7, vz).c('corr2_' + n, -1, 14, -1, 2, 5, 2, Mat('#e0d4b4', 'osso'))
+        for q in range(3): m.c('corr2_' + n, -3 + q * 2.4, 14, -4.5, 1.2, 4, 1.2, Mat('#e0d4b4', 'osso'))
+    for i, (x, y, z, w, ro) in enumerate(((22, -20, 4, 5, 30), (-23, -12, -6, 6, 60), (18, -34, -10, 4, 15), (-16, -36, 8, 5, 80))): m.p(f'caco{i}', 'sino', (x, y, z), (ro, ro * 1.6, ro * .4)).c(f'caco{i}', -w / 2, -w / 2, -1.5, w, w, 3, bz if i % 2 else bz2, frente=lambda i, e: px(i, e, 2, 0, 2, 12, '#ffe27a', True))
+    L.append(m)
     return L
 
 def bichos():
@@ -300,6 +314,17 @@ def bichos():
     return L
 
 # ==================================================================== povos
+# elenco: espécie, variação, (pele, cabelo, olho), corte de roupa, (tronco, detalhe, calça, bota, acento)
+ELENCO = dict(
+    umbelino=('humano', 0, ('#c9b8a8', '#e8e4dc', '#7a7a8a'), 'mercador', ('#4a4a58', '#d8d4c8', '#33333f', '#22222c', '#9a9aa8')), irae=('humano', 1, ('#8a5a3c', '#2a2020', '#c98a3a'), 'guarda', ('#4f6f8a', '#e3b448', '#3a4454', '#2a303c', '#e3b448')),
+    edite=('humano', 1, ('#e8c0a0', '#8a4a2a', '#3f7f6a'), 'rei', ('#2f6a62', '#f4ead0', '#24504a', '#1c3a38', '#f0c040')), tome=('guara', 1, ('#a8683a', '#241a1a', '#e0c040'), 'guilda', ('#6a4a2a', '#d8c088', '#3a3024', '#2a2018', '#c8a040')),
+    baltazar=('tatum', 0, ('#a07a5c', '#cfc8c0', '#6a8aa8'), 'ferreiro', ('#8a3a24', '#3c3230', '#3a3430', '#241e1c', '#ff9a3c')), nhandu=('arari', 1, ('#e0c8a0', '#8a7a5a', '#3a2a1c'), 'viajante', ('#c98a4a', '#f4e0b0', '#7a5a3a', '#4a3424', '#3fa7d6')),
+    cora=('jacarin', 1, ('#6fae6a', '#e08aa8', '#f0c040'), 'estalajadeiro', ('#4f7f4a', '#f4f0d8', '#5a4a32', '#3a2c20', '#e08aa8')), jaciara=('guara', 0, ('#c8d0dc', '#3a4458', '#5ff0d0'), 'viajante', ('#26323f', '#5ff0d0', '#1c2430', '#12181f', '#c8d8e8')),
+    dandara=('humano', 0, ('#6a4028', '#1c1418', '#d8a83e'), 'arena', ('#b8442a', '#f0d8a0', '#5a2a20', '#301814', '#f0c040')), pipo=('tatum', 1, ('#c09a78', '#7a5a44', '#4a3a2a'), 'mago', ('#c8862a', '#fff0b0', '#6a4420', '#402a18', '#ffe27a')),
+    saira=('arari', 0, ('#e85a7a', '#5fd0a8', '#1c1c28'), 'viajante', ('#2f8f7a', '#f0e8d0', '#24584e', '#183a34', '#f0a0c0')), cupim=('tatum', 0, ('#8f6a4a', '#4a3424', '#3a2a1c'), 'ferreiro', ('#6f8a4a', '#5a4028', '#4a3a28', '#2c2018', '#d8b468')),
+    lua=('guara', 0, ('#34344a', '#12121c', '#f0d860'), 'carcereiro', ('#22223a', '#6a6aa8', '#1a1a2c', '#101018', '#c8c8f0')), otto=('jacarin', 0, ('#4a7a8a', '#c8d8d0', '#f0a040'), 'estalajadeiro', ('#e8e8e0', '#4fa8d0', '#4a5a64', '#2c363c', '#d04a4a')),
+    zefa=('humano', 1, ('#b8784e', '#c83a5a', '#5a8a3a'), 'armeiro', ('#7a3a8a', '#ffe27a', '#4a2a54', '#2c1a34', '#ff9a4a')), iris=('arari', 1, ('#d8d4f0', '#8fe8e0', '#7a5fd0'), 'mago', ('#6a6ab0', '#e8f8ff', '#44447a', '#2c2c54', '#8fe8e0')))
+
 PELES = dict(humano=('#e0ac86', '#9c6643'), guara=('#d2702f', '#b85a2a'), tatum=('#b08968', '#8f6f58'), arari=('#2f7fd1', '#d03c34'), jacarin=('#5a9a52', '#3f7d6a'))
 CABELOS = dict(humano=('#5a3423', '#d9a441'), guara=('#2a1c1c', '#3a2320'), tatum=('#6a4a34', '#4a3a34'), arari=('#f0c030', '#f0c030'), jacarin=('#2f5f3a', '#c8b04a'))
 OLHO = dict(humano=('#4a7fc0', '#3f8f5a'), guara=('#f0b030', '#e08a28'), tatum=('#5a3a2a', '#3f6fa0'), arari=('#1c1c28', '#1c1c28'), jacarin=('#f0d040', '#f08030'))
@@ -315,8 +340,8 @@ ROUPAS = {  # tronco, detalhe, calça, bota, acento
 class Papel:  # marcador de material resolvido por roupa
     def __init__(s, nome): s.nome = nome
 
-def povo(esp, var, so_adorno=False):
-    pele, cab, olho = PELES[esp][var], CABELOS[esp][var], OLHO[esp][var]
+def povo(esp, var, so_adorno=False, cores=None):
+    pele, cab, olho = cores or (PELES[esp][var], CABELOS[esp][var], OLHO[esp][var])
     tp = dict(humano='pele', guara='pelo', tatum='pele', arari='pena', jacarin='escama')[esp]
     P = Mat(pele, tp, .045); C = Mat(cab, 'pelo', .05); claro = '#f4e4c8'
     m = Modelo(('adorno_' if so_adorno else 'povo_') + esp + ('' if so_adorno else f'_{var}'), 128 if not so_adorno else 64)
@@ -382,8 +407,8 @@ def povo(esp, var, so_adorno=False):
         m.p('cauda', 'body', (0, 10, 1.6), (34, 0, 0)).c('cauda', -2, 0, -1.4, 4, 6, 3.4, P).c('cauda', -.6, 0, 1.8, 1.2, 5, 1.4, Mat(cab, 'escama')).p('cauda2', 'cauda', (0, 5.6, .2), (18, 0, 0)).c('cauda2', -1.3, 0, -1, 2.6, 6, 2.4, P).c('cauda2', -.5, 0, 1.2, 1, 5, 1.2, Mat(cab, 'escama'))
     return m, P
 
-def vestir(nome, P):
-    t, d, k, b, a = ROUPAS[nome]
+def vestir(nome, P, cores=None):
+    t, d, k, b, a = cores or ROUPAS[nome]
     luxo = nome in ('rei', 'mago')
     tipo = 'metal' if nome == 'guarda' else 'pano'
     r = dict(T=Mat(t, tipo), K=Mat(k, 'pano'), B=Mat(b, 'pano') if b else P, braco=P if nome in ('ferreiro', 'cativo') else Mat(t, tipo), manga=Mat(d if nome in ('guilda', 'estalajadeiro', 'mercador') else t, tipo, cor2=a if luxo else None), punho=Mat(a, 'metal') if nome not in ('cativo', 'cidadao') else None,

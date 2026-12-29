@@ -35,6 +35,7 @@ public class Dados {
     public int[] arvore = new int[Arvore.RAMOS * Arvore.NOS];
     public int[] usos = new int[32];       // vezes que cada feitiço foi lançado
     public int tutorial;
+    public int historia, fim, licoes, recrutados, assinaturas, talentosBonus; public Missao missaoHistoria, missaoPessoal; public int pessoalDe;
 
     // --- estado que não precisa ser salvo ---
     public int[] recargaHab = new int[3];
@@ -70,7 +71,8 @@ public class Dados {
         t.putInt("badaladas", badaladas); t.putInt("libertos", libertos); t.putInt("missoes", missoesFeitas);
         if (missao != null) t.put("missao", missao.salvar());
         if (missaoReal != null) t.put("missaoReal", missaoReal.salvar());
-        t.putIntArray("campanha", campanha.clone()); t.putInt("caminho", caminho.ordinal()); t.putFloat("rachadura", rachadura); t.putInt("arenas", arenas); t.putInt("formas", formas); t.putIntArray("dominio", dominio.clone()); t.putIntArray("arvore", arvore.clone()); t.putIntArray("usos", usos.clone()); t.putInt("tutorial", tutorial);
+        t.putIntArray("campanha", campanha.clone()); t.putInt("caminho", caminho.ordinal()); t.putFloat("rachadura", rachadura); t.putInt("arenas", arenas); t.putInt("formas", formas); t.putIntArray("dominio", dominio.clone()); t.putIntArray("arvore", arvore.clone()); t.putIntArray("usos", usos.clone()); t.putInt("tutorial", tutorial); t.putInt("historia", historia); t.putInt("fim", fim); t.putInt("licoes", licoes); t.putInt("recrutados", recrutados); t.putInt("assinaturas", assinaturas); t.putInt("talentosBonus", talentosBonus); t.putInt("pessoalDe", pessoalDe);
+        if (missaoHistoria != null) t.put("missaoHistoria", missaoHistoria.salvar()); if (missaoPessoal != null) t.put("missaoPessoal", missaoPessoal.salvar());
         return t;
     }
 
@@ -86,6 +88,7 @@ public class Dados {
         d.badaladas = t.getInt("badaladas"); d.libertos = t.getInt("libertos"); d.missoesFeitas = t.getInt("missoes");
         d.missao = Missao.ler(t.getCompound("missao")); d.missaoReal = Missao.ler(t.getCompound("missaoReal"));
         d.campanha = Arrays.copyOf(t.getIntArray("campanha"), 4); d.caminho = Caminho.de(t.getInt("caminho")); d.rachadura = t.getFloat("rachadura"); d.arenas = t.getInt("arenas");
+        d.historia = t.getInt("historia"); d.fim = t.getInt("fim"); d.licoes = t.getInt("licoes"); d.recrutados = t.getInt("recrutados"); d.assinaturas = t.getInt("assinaturas"); d.talentosBonus = t.getInt("talentosBonus"); d.pessoalDe = t.getInt("pessoalDe"); d.missaoHistoria = Missao.ler(t.getCompound("missaoHistoria")); d.missaoPessoal = Missao.ler(t.getCompound("missaoPessoal"));
         d.formas = t.getInt("formas"); d.dominio = Arrays.copyOf(t.getIntArray("dominio"), 16); d.arvore = Arrays.copyOf(t.getIntArray("arvore"), Arvore.RAMOS * Arvore.NOS); d.usos = Arrays.copyOf(t.getIntArray("usos"), 32); d.tutorial = t.contains("tutorial") || d.nivel < 4 ? t.getInt("tutorial") : Tutorial.FIM;
         return d;
     }

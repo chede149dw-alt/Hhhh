@@ -26,6 +26,7 @@ public final class Avesso {
         Vec3 p = volta ? retorno(j, para) : chegada(para, j.blockPosition());
         Fx.coluna(j.serverLevel(), j.position(), 3, 0x5FF0D0, 60);
         j.changeDimension(new DimensionTransition(para, p, Vec3.ZERO, j.getYRot(), j.getXRot(), DimensionTransition.PLAY_PORTAL_SOUND));
+        if (!volta) br.chede.sinopartido.core.Progresso.marcar(j, br.chede.sinopartido.core.Missao.AVESSO, "-");
         Fx.onda(para, p.add(0, 1, 0), 0.4, 0x5FF0D0, 50);
     }
 

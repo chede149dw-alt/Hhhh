@@ -80,16 +80,13 @@ public final class Hud {
         boolean urgente = Estado.hordaAtiva || Estado.faltam < 1200; int w = f.width(tempo) + 27;
         Ui.painel(g, L - w - 6, ry, w, 20); Ui.icone(g, "sino", L - w - 3, ry + 2, 16); g.drawString(f, tempo, L - w + 16, ry + 6, urgente && mc.level.getGameTime() / 10 % 2 == 0 ? 0xFFFF7A5A : 0xFFE8E0C8);
         ry += 24;
-        if (d.missao != null) {
-            Component c = d.missao.texto(); String p = d.missao.entrega ? "" : d.missao.feito + "/" + d.missao.total; int wm = Math.max(f.width(c), 60) + 12;
-            Ui.painel(g, L - wm - 6, ry, wm, d.missao.entrega ? 15 : 24); g.drawString(f, c, L - wm, ry + 4, 0xFFF2D35B);
-            if (!d.missao.entrega) barra(g, L - wm, ry + 15, wm - 12, 5, d.missao.feito / (float) d.missao.total, 0xFFF2D35B, 0xFF8A6420, "", f);
-        }
-        if (d.missaoReal != null) {
-            if (d.missao != null) ry += d.missao.entrega ? 19 : 28;
-            br.chede.sinopartido.core.Missao m = d.missaoReal; Component c = m.texto(); int wm = Math.max(f.width(c), 60) + 28;
-            Ui.painel(g, L - wm - 6, ry, wm, m.entrega ? 18 : 26); Ui.icone(g, "rei", L - wm - 3, ry + 1, 16); g.drawString(f, c, L - wm + 16, ry + 5, 0xFF000000 | br.chede.sinopartido.core.Reino.de(m.reino).cor);
-            if (!m.entrega) barra(g, L - wm, ry + 18, wm - 12, 4, m.feito / (float) m.total, 0xFFF0C040, 0xFF8A5A20, "", f);
+        int vistas = 0; // no máximo três missões na tela: história, coroa, pessoal e guilda, nesta ordem
+        for (int q = 0; q < 4 && vistas < 3; q++) {
+            br.chede.sinopartido.core.Missao m = q == 0 ? d.missaoHistoria : q == 1 ? d.missaoReal : q == 2 ? d.missaoPessoal : d.missao; if (m == null) continue;
+            vistas++; Component c = m.texto(); int wm = Math.max(f.width(c), 60) + 28; boolean barra = !m.entrega && m.total > 1;
+            Ui.painel(g, L - wm - 6, ry, wm, barra ? 25 : 18); Ui.icone(g, q == 0 ? "historia" : q == 1 ? "rei" : q == 2 ? "exclama" : "sino", L - wm - 3, ry + 1, 16);
+            g.drawString(f, c, L - wm + 16, ry + 5, q == 0 ? 0xFFFFD98A : q == 1 ? 0xFF000000 | br.chede.sinopartido.core.Reino.de(m.reino).cor : 0xFFE8E0C8);
+            if (barra) barra(g, L - wm, ry + 18, wm - 12, 3, m.feito / (float) m.total, 0xFFF2D35B, 0xFF8A6420, "", f); ry += barra ? 28 : 21;
         }
         voz(g, f, L, A);
     }

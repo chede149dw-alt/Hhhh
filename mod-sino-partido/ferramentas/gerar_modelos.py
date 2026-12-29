@@ -8,6 +8,8 @@ G, T = f'{R}/geo', f'{R}/textures/entity'
 def tarefa(a):
     k, i, j = a
     if k == 'c': m = (monstros() + chefes() + bichos())[i]; m.salvar(G, T); return m.nome
+    if k == 'e':
+        esp, var, cores, corte, roupa = ELENCO[i]; m, P = povo(esp, var, cores=cores); m.salvar(G, T, vestir(corte, P, roupa), f'pers_{i}'); return i
     if k == 'a': m, _ = povo(i, 0, True); m.salvar(G, T); return m.nome
     m, P = povo(i, j)
     for r in ROUPAS: m.salvar(G, T, vestir(r, P), f'{m.nome}_{r}')
@@ -22,6 +24,7 @@ if __name__ == '__main__':
     os.makedirs(G, exist_ok=True); os.makedirs(T, exist_ok=True)
     n = len(monstros() + chefes() + bichos())
     tr = [('c', i, 0) for i in range(n)] + [('p', e, v) for e in PELES for v in (0, 1)] + [('a', e, 0) for e in PELES if e != 'humano']
+    tr += [('e', e, 0) for e in ELENCO]
     with Pool(4) as p:
         for r in p.imap_unordered(tarefa, tr): print(r, end=' ', flush=True)
     print(); print(sum(os.path.getsize(f'{T}/{f}') for f in os.listdir(T)) // 1024, 'KB em', len(os.listdir(T)), 'texturas')

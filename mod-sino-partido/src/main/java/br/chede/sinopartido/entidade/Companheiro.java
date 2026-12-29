@@ -66,6 +66,9 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     /** Feitiços que um companheiro consegue aprender. */
     public static final java.util.Set<br.chede.sinopartido.magia.Feitico> ENSINAVEIS = java.util.EnumSet.of(br.chede.sinopartido.magia.Feitico.CHAMA, br.chede.sinopartido.magia.Feitico.AGUA_CALMA, br.chede.sinopartido.magia.Feitico.VENTO_CORTANTE, br.chede.sinopartido.magia.Feitico.RAIZ_FUNDA, br.chede.sinopartido.magia.Feitico.ONDA_FORTE,
             br.chede.sinopartido.magia.Feitico.ESTRELA_VIVA, br.chede.sinopartido.magia.Feitico.CHUVA_DE_FOGO, br.chede.sinopartido.magia.Feitico.TOQUE_DO_SINO, br.chede.sinopartido.magia.Feitico.FOME_DA_SOMBRA);
+    private static final EntityDataAccessor<Integer> PERS = SynchedEntityData.defineId(Companheiro.class, EntityDataSerializers.INT);
+    public @Nullable Personagem pers() { return Personagem.de(entityData.get(PERS) - 1); }
+    private int recargaAssinatura = 200;
     private int[] talento = {2, 2, 2, 2}, treino = new int[4]; // força, vitalidade, destreza, espírito
     private int pontos, feiticos, recargaMagia = 60; private Traco traco = Traco.CORAJOSO; private boolean mostrando;
 
@@ -84,7 +87,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
         super.defineSynchedData(b);
-        b.define(ESPECIE, 0); b.define(PAPEL, 0); b.define(NIVEL, 1); b.define(VAR, 0); b.define(CATIVO, false); b.define(FERIDO, false); b.define(DONO, Optional.empty()); b.define(FICHA, new CompoundTag());
+        b.define(ESPECIE, 0); b.define(PAPEL, 0); b.define(NIVEL, 1); b.define(VAR, 0); b.define(CATIVO, false); b.define(FERIDO, false); b.define(DONO, Optional.empty()); b.define(FICHA, new CompoundTag()); b.define(PERS, 0);
     }
 
     public Especie especie() { return Especie.de(entityData.get(ESPECIE)); }
@@ -96,6 +99,45 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     public @Nullable UUID donoId() { return entityData.get(DONO).orElse(null); }
     public @Nullable Player dono() { UUID u = donoId(); return u == null ? null : level().getPlayerByUUID(u); }
     public int resgate() { return 10 + nivel() * 5 + soma() * 3; }
+
+    /** Fica por perto de um lugar enquanto não viaja com ninguém. */
+    public void postar(BlockPos p) { modo = GUARDAR; posto = p; restrictTo(p, 5); publicar(); }
+
+    public Companheiro encarnar(Personagem p, int nivel) {
+        configurar(p.especie, p.papel, nivel, false); entityData.set(PERS, p.ordinal() + 1); entityData.set(VAR, p.var); setCustomName(p.nome()); traco = p.traco;
+        for (int i = 0; i < 4; i++) talento[i] = 4 + (i == (p.papel == Papel.CURA ? 3 : p.papel == Papel.ARCO ? 2 : p.papel == Papel.LANCA ? 1 : 0) ? 2 : 0);
+        atualizar(); setHealth(getMaxHealth()); publicar(); return this;
+    }
+
+    // ---------------------------------------------------------------- assinatura dos companheiros únicos
+    private void assinatura(ServerPlayer j) {
+        Personagem q = pers(); LivingEntity a = getTarget();
+        if (q == null || a == null || --recargaAssinatura > 0 || (Progresso.de(j).assinaturas & q.bit()) == 0 || distanceToSqr(a) > 256) return;
+        recargaAssinatura = 900; ServerLevel l = (ServerLevel) level(); float p = poderMagico() * (1 + alma(0) * 0.12f); Vec3 o = a.position();
+        balaoAssinatura(q, j); Fx.anel(l, position().add(0, 0.2, 0), 1.6, 0xFFD98A, 40);
+        switch (q) {
+            case DANDARA -> { for (int k = 0; k < 4; k++) br.chede.sinopartido.magia.Agenda.em(l, 1 + k * 6, () -> { Fx.corte(l, position().add(0, 1.2, 0), getLookAngle(), 4, Math.PI, 0.1, 0xE0703A); playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1f, 0.8f); for (LivingEntity e : hostis(position(), 4.4)) { Combate.ferir(this, e, 6 * p); if (e instanceof Mob m) m.setTarget(this); } }); }
+            case PIPO -> { for (int k = 0; k < 5; k++) br.chede.sinopartido.magia.Agenda.em(l, 1 + k * 16, () -> { Fx.anel(l, position().add(0, 2.6, 0), 6, 0xFFD27A, 60); for (LivingEntity e : grupo(9)) { e.heal(3 * p); e.removeEffect(net.minecraft.world.effect.MobEffects.POISON); e.removeEffect(net.minecraft.world.effect.MobEffects.BLINDNESS); } }); }
+            case SAIRA -> { for (int k = 0; k < 10; k++) br.chede.sinopartido.magia.Agenda.em(l, 1 + k * 3, () -> { var h = hostis(position(), 18); if (h.isEmpty()) return; LivingEntity e = h.get(random.nextInt(h.size())); Projetil.lancar(this, Projetil.FLECHA, e.getBoundingBox().getCenter().subtract(getEyePosition()), 2.2f, 7 * p, 0xFFB0A0); playSound(SoundEvents.ARROW_SHOOT, 0.8f, 1.4f); }); }
+            case CUPIM -> { for (LivingEntity e : grupo(10)) { e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION, 400, 3)); Fx.coluna(l, e.position(), 2.4, 0xC8965A, 40); } playSound(SoundEvents.WOOD_PLACE, 1.4f, 0.6f); }
+            case LUA -> { int k = 0; for (LivingEntity e : hostis(position(), 14)) { if (k >= 4) break; br.chede.sinopartido.magia.Agenda.em(l, 1 + k++ * 7, () -> { if (!e.isAlive()) return; Vec3 t = e.position().subtract(e.getLookAngle().multiply(1, 0, 1).scale(1.2)); if (l.noCollision(this, getBoundingBox().move(t.subtract(position())))) teleportTo(t.x, t.y, t.z); Fx.corte(l, position().add(0, 1.2, 0), e.position().subtract(position()), 2.4, 1.4, 0.4, 0x3A3A5A); Combate.ferir(this, e, 11 * p); playSound(SoundEvents.PLAYER_ATTACK_CRIT, 1f, 0.8f); }); } }
+            case OTTO -> { Fx.onda(l, position().add(0, 0.4, 0), 0.8, 0x4FA8D0, 80); for (LivingEntity e : hostis(position(), 9)) { Combate.ferirMagico(this, this, e, 7 * p); Combate.empurrar(this, e, 2); } for (LivingEntity e : grupo(10)) { e.heal(8 * p); e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 160, 1)); } }
+            case ZEFA -> { for (int k = 0; k < 8; k++) br.chede.sinopartido.magia.Agenda.em(l, 4 + k * 5, () -> { Vec3 q2 = o.add(random.nextGaussian() * 3, 0, random.nextGaussian() * 3), de = q2.add(1, 16, 1); Projetil.lancarDe(this, de, Projetil.COMETA, q2.subtract(de).normalize(), 1.2f, 8 * p, new int[]{0xFF6A8A, 0x8FA8FF, 0xFFE27A, 0x7AE0A0}[random.nextInt(4)]); playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 1f, 1f); }); }
+            default -> { for (LivingEntity e : hostis(position(), 12)) { e.addEffect(new net.minecraft.world.effect.MobEffectInstance(Registros.ATORDOADO, e.getMaxHealth() > 150 ? 20 : 60), this); Combate.ferirMagico(this, this, e, 8 * p); Fx.linha(l, getEyePosition(), e.getBoundingBox().getCenter(), 0x5FF0D0, 20); } j.heal(6 * p); }
+        }
+    }
+    private java.util.List<LivingEntity> grupo(double r) { return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r), e -> e instanceof Player || e instanceof Companheiro c && !c.cativo()); }
+    private void balaoAssinatura(Personagem q, ServerPlayer j) { j.displayClientMessage(Component.literal("").append(q.nome()).append(": ").append(q.fala("assinatura")).withStyle(ChatFormatting.GOLD), true); playSound(Registros.SOM_CONJURA, 1f, 0.8f); }
+
+    private void pedidoPessoal(ServerPlayer j, Personagem q) {
+        Dados d = Progresso.de(j); Missao m = d.missaoPessoal;
+        if (m == null) { if (lealdade < 40) { Conversavel.mostrar(j, this, new Fala(q.fala("cedo")).op(0, "sair")); return; } d.missaoPessoal = q.pedido(); d.pessoalDe = q.ordinal(); d.sujo = true; Conversavel.mostrar(j, this, new Fala(q.fala("pedido", j.getDisplayName()).copy().append("\n\n").append(Component.translatable("fala.sinopartido.historia_objetivo", d.missaoPessoal.texto()).withStyle(ChatFormatting.GOLD))).op(0, "aceitar")); return; }
+        if (m.capitulo != 100 || d.pessoalDe != q.ordinal()) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.pessoal_ocupado")).op(0, "sair")); return; }
+        if (!Historia.pronta(j, m)) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.historia_objetivo", m.texto())).op(0, "sair")); return; }
+        if (m.entrega && !j.hasInfiniteMaterials()) Carteira.tirar(j, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(m.alvo)), m.total);
+        d.missaoPessoal = null; d.assinaturas |= q.bit(); d.sujo = true; afinidade(25); Carteira.dar(j, m.moedas); Progresso.ganharXp(j, m.xp);
+        Conversavel.mostrar(j, this, new Fala(q.fala("pedido.fim", j.getDisplayName()).copy().append("\n\n").append(Component.translatable("fala.sinopartido.assinatura", q.fala("assinatura")).withStyle(ChatFormatting.GOLD))).op(0, "sair"));
+    }
 
     // ---------------------------------------------------------------- ficha
     private int alma(int no) { return dono() instanceof ServerPlayer j ? Arvore.nivel(Progresso.de(j), Arvore.ALMA, no) : 0; }
@@ -305,7 +347,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
         Player p = dono();
         if (p != null && modo == SEGUIR && distanceToSqr(p) > 28 * 28 && p.onGround()) { teleportTo(p.getX() + random.nextDouble() - 0.5, p.getY(), p.getZ() + random.nextDouble() - 0.5); getNavigation().stop(); setTarget(null); }
         if (tickCount % 8 == 0) alvo(p);
-        pensarMagia(p);
+        pensarMagia(p); if (p instanceof ServerPlayer sj) assinatura(sj);
         if (tickCount % 60 == 0 && getTarget() == null) heal((1 + nivel() * 0.1f) * (1 + alma(1) * 0.5f));
         if (papel() == Papel.CURA && tickCount % 90 == 0) {
             LivingEntity q = p != null && p.getHealth() < p.getMaxHealth() * 0.75f && distanceToSqr(p) < 144 ? p : null;
@@ -386,11 +428,14 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     private void falar(ServerPlayer j) {
         Fala f;
         if (cativo()) { audicao(j); return; }
+        Personagem q = pers();
+        if (q != null && donoId() == null) { boolean ok = q.aceita(Progresso.de(j)); Conversavel.mostrar(j, this, new Fala(q.fala(ok ? "aceita" : "ola", j.getDisplayName())).op(ok ? 1 : 0, ok ? "jornada" : "sair").op(8, "abrir_ficha_ver").op(0, "sair")); return; }
         if (donoId() == null) f = new Fala(Component.translatable("fala.sinopartido.livre", j.getDisplayName(), getName(), Component.translatable("papel.sinopartido." + papel().id()))).op(1, "jornada").op(2, "partir");
         else if (!j.getUUID().equals(donoId())) f = new Fala(Component.translatable("fala.sinopartido.de_outro"));
         else f = new Fala(Component.translatable("fala.sinopartido.companheiro", getName(), nivel(), especie().nome(), Component.translatable("papel.sinopartido." + papel().id()), (int) getHealth(), (int) getMaxHealth(), lealdade, xp, xpProximo())
                     .append("\n").append(Component.translatable("modo.sinopartido." + modo)))
                     .op(7, "abrir_ficha").op(3, "seguir").op(4, "guardar").op(5, "esperar").op(6, "despedir");
+        if (q != null && j.getUUID().equals(donoId())) { if ((Progresso.de(j).assinaturas & q.bit()) == 0) f.op(9, "pessoal"); f.op(10, "papo"); }
         Conversavel.mostrar(j, this, f.op(0, "sair"));
     }
 
@@ -407,10 +452,12 @@ public class Companheiro extends PathfinderMob implements Conversavel {
             }
             return;
         }
+        if (pers() != null && o == 8) { Conversavel.fechar(j); abrirFicha(j); return; }
+        if (pers() != null && donoId() == null && (o != 1 || !pers().aceita(Progresso.de(j)))) { Conversavel.fechar(j); return; }
         if (donoId() == null) {
             if (o == 1) {
                 if (meus(j) >= Config.ATUAL.maximoDeCompanheiros + Arvore.nivel(Progresso.de(j), Arvore.ALMA, Arvore.APICE)) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.cheio", Config.ATUAL.maximoDeCompanheiros)).op(0, "sair")); return; }
-                entityData.set(DONO, Optional.of(j.getUUID())); modo = SEGUIR;
+                entityData.set(DONO, Optional.of(j.getUUID())); modo = SEGUIR; clearRestriction(); if (pers() != null) { Progresso.de(j).recrutados |= pers().bit(); Progresso.de(j).sujo = true; }
                 j.sendSystemMessage(Component.translatable("msg.sinopartido.companheiro", getName()).withStyle(ChatFormatting.GREEN));
                 Fx.coluna((ServerLevel) level(), position(), 2, 0xF2D35B, 40);
             } else if (o == 2) { j.getInventory().placeItemBackInInventory(new ItemStack(Registros.ESTILHACO_VEIO, 6)); Progresso.reputacao(j, Reino.de(especie().ordinal() % 4), 8); Fx.nuvem((ServerLevel) level(), net.minecraft.core.particles.ParticleTypes.CLOUD, position().add(0, 1, 0), 16, 0.3, 0.05); discard(); }
@@ -420,10 +467,12 @@ public class Companheiro extends PathfinderMob implements Conversavel {
         if (!j.getUUID().equals(donoId())) return;
         switch (o) {
             case 7 -> { Conversavel.fechar(j); abrirFicha(j); return; }
+            case 9 -> { if (pers() != null) pedidoPessoal(j, pers()); return; }
+            case 10 -> { if (pers() != null) Conversavel.mostrar(j, this, new Fala(pers().fala("papo." + random.nextInt(3), j.getDisplayName())).op(0, "sair")); return; }
             case 3 -> modo = SEGUIR;
             case 4 -> { modo = GUARDAR; posto = blockPosition(); restrictTo(posto, 12); }
             case 5 -> modo = ESPERAR;
-            case 6 -> { for (EquipmentSlot s : EquipmentSlot.values()) { ItemStack i = getItemBySlot(s); if (!i.isEmpty()) j.getInventory().placeItemBackInInventory(i.copy()); } Fx.nuvem((ServerLevel) level(), net.minecraft.core.particles.ParticleTypes.CLOUD, position().add(0, 1, 0), 16, 0.3, 0.05); discard(); Conversavel.fechar(j); return; }
+            case 6 -> { if (pers() != null) { Progresso.de(j).recrutados &= ~pers().bit(); Progresso.de(j).sujo = true; } for (EquipmentSlot s : EquipmentSlot.values()) { ItemStack i = getItemBySlot(s); if (!i.isEmpty()) j.getInventory().placeItemBackInInventory(i.copy()); } Fx.nuvem((ServerLevel) level(), net.minecraft.core.particles.ParticleTypes.CLOUD, position().add(0, 1, 0), 16, 0.3, 0.05); discard(); Conversavel.fechar(j); return; }
             default -> { return; }
         }
         if (modo != GUARDAR) clearRestriction();
@@ -473,7 +522,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
         t.putInt("especie", especie().ordinal()); t.putInt("papel", papel().ordinal()); t.putInt("nivel", nivel()); t.putInt("var", variacao());
         t.putBoolean("cativo", cativo()); t.putBoolean("ferido", ferido()); t.putInt("tempoFerido", tempoFerido);
         t.putInt("xpc", xp); t.putInt("lealdade", lealdade); t.putInt("modo", modo); t.putLong("posto", posto.asLong());
-        t.putIntArray("talento", talento.clone()); t.putIntArray("treino", treino.clone()); t.putInt("pontosC", pontos); t.putInt("feiticosC", feiticos); t.putInt("traco", traco.ordinal());
+        t.putIntArray("talento", talento.clone()); t.putIntArray("treino", treino.clone()); t.putInt("pontosC", pontos); t.putInt("feiticosC", feiticos); t.putInt("traco", traco.ordinal()); t.putInt("pers", entityData.get(PERS));
         if (donoId() != null) t.putUUID("dono", donoId());
     }
 
@@ -483,6 +532,7 @@ public class Companheiro extends PathfinderMob implements Conversavel {
         entityData.set(CATIVO, t.getBoolean("cativo")); entityData.set(FERIDO, t.getBoolean("ferido")); tempoFerido = t.getInt("tempoFerido");
         xp = t.getInt("xpc"); lealdade = t.getInt("lealdade"); modo = t.getInt("modo"); posto = BlockPos.of(t.getLong("posto"));
         entityData.set(DONO, t.hasUUID("dono") ? Optional.of(t.getUUID("dono")) : Optional.empty());
+        entityData.set(PERS, t.getInt("pers"));
         if (t.contains("talento")) { talento = java.util.Arrays.copyOf(t.getIntArray("talento"), 4); treino = java.util.Arrays.copyOf(t.getIntArray("treino"), 4); pontos = t.getInt("pontosC"); feiticos = t.getInt("feiticosC"); traco = Traco.values()[Math.floorMod(t.getInt("traco"), 8)]; } else pontos = nivel() * 2;
         atualizar(); publicar();
         if (modo == GUARDAR) restrictTo(posto, 12);

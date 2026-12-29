@@ -51,6 +51,12 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
     private static final EntityDataAccessor<Integer> VAR = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BALAO = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PEDE = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> PERS = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
+    public @Nullable Personagem pers() { return Personagem.de(entityData.get(PERS) - 1); }
+    public Morador encarnar(Personagem p, Reino r) {
+        Oficio o = p == Personagem.EDITE ? Oficio.REI : p == Personagem.TOME ? Oficio.GUILDA : Oficio.CIDADAO;
+        configurar(o, p.especie, r, p.var); entityData.set(PERS, p.ordinal() + 1); getAttribute(Attributes.MAX_HEALTH).setBaseValue(200); setHealth(200); return this;
+    }
     private int balaoResta; private int pedido = -1; private long proximoPedido;
     /** Favores do dia: item, quantidade e pagamento. */
     private static final Object[][] FAVORES = {{Items.BREAD, 6, 9}, {Items.APPLE, 5, 8}, {Items.WHITE_WOOL, 4, 8}, {Items.OAK_LOG, 12, 9}, {Items.COAL, 10, 10}, {Items.LEATHER, 3, 9}, {Items.COOKED_BEEF, 4, 10}, {Items.STRING, 6, 9}, {Items.GLASS_BOTTLE, 5, 8}, {Items.PAPER, 6, 8}};
@@ -64,12 +70,12 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 5).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.STEP_HEIGHT, 1);
     }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(OFICIO, 0); b.define(POVO, 0); b.define(REINO, 0); b.define(VAR, 0); b.define(BALAO, 0); b.define(PEDE, false); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(OFICIO, 0); b.define(POVO, 0); b.define(REINO, 0); b.define(VAR, 0); b.define(BALAO, 0); b.define(PERS, 0); b.define(PEDE, false); }
     public int balao() { return entityData.get(BALAO); }
     public void balao(int k, int ticks) { entityData.set(BALAO, k); balaoResta = ticks; }
     public boolean pede() { return entityData.get(PEDE); }
     boolean ocupado() { return cliente != null; }
-    boolean anda() { return oficio() == Oficio.CIDADAO || oficio() == Oficio.GUARDA && !fixo; }
+    boolean anda() { return pers() == null && (oficio() == Oficio.CIDADAO || oficio() == Oficio.GUARDA && !fixo); }
     private boolean fixo;
 
     public Oficio oficio() { return Oficio.values()[Math.floorMod(entityData.get(OFICIO), Oficio.values().length)]; }
@@ -90,7 +96,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         return this;
     }
 
-    @Override protected Component getTypeName() { return Component.translatable("oficio.sinopartido." + oficio().id()); }
+    @Override protected Component getTypeName() { return pers() != null ? pers().nome() : Component.translatable("oficio.sinopartido." + oficio().id()); }
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
@@ -117,7 +123,8 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
     private void falar(ServerPlayer j) {
         Dados d = Progresso.de(j);
         int rep = d.reputacao[reino().ordinal()];
-        Oficio o = oficio();
+        Oficio o = oficio(); Personagem pe = pers();
+        if (pe != null && o == Oficio.CIDADAO) { falarPersonagem(j, d, pe); return; }
         if (rep <= -50 && o != Oficio.CARCEREIRO && o != Oficio.SOMBRA) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.malvisto", reino().nome())).op(0, "sair")); return; }
         Fala f = new Fala(Component.translatable("fala.sinopartido." + o.id() + "." + (o == Oficio.CIDADAO ? Math.floorMod(getId(), 6) : 0), j.getDisplayName(), reino().nome()));
         switch (o) {
@@ -131,12 +138,13 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
             case CIDADAO -> { if (pede() && pedido >= 0) { Object[] q = FAVORES[pedido]; f = new Fala(Component.translatable("fala.sinopartido.favor", (int) q[1], ((Item) q[0]).getDescription(), (int) q[2])); f.op(33, "favor_entregar"); } }
             case ESTALAJADEIRO -> f.op(1, "negociar").op(2, "descansar", 4);
             case GUILDA -> {
+                if (pe != null) f = new Fala(pe.fala("ola.0", j.getDisplayName()));
                 if (d.missao == null) f.op(3, "pedir_missao");
                 else { f = new Fala(Component.translatable("fala.sinopartido.guilda.ativa", d.missao.texto(), d.missao.entrega ? contar(j, d.missao.alvo) : d.missao.feito, d.missao.total)); f.op(4, "entregar_missao").op(5, "abandonar_missao"); }
                 f.op(1, "negociar");
             }
             case REI -> {
-                f = new Fala(Component.translatable("fala.sinopartido.rei." + reino().id, j.getDisplayName()).append("\n\n").append(Component.translatable("fala.sinopartido.rei.rep", rep)));
+                f = new Fala((pe != null ? pe.fala("ola.0", j.getDisplayName()).copy() : Component.translatable("fala.sinopartido.rei." + reino().id, j.getDisplayName())).append("\n\n").append(Component.translatable("fala.sinopartido.rei.rep", rep)));
                 if (d.missaoReal != null && d.missaoReal.reino == reino().ordinal()) f.op(11, "real_entregar", d.missaoReal.texto()).op(12, "real_desistir");
                 else if (d.missaoReal != null && d.missaoReal.tipo == Missao.MENSAGEIRO && d.missaoReal.alvo.equals(reino().id)) f.op(13, "real_mensagem", Reino.de(d.missaoReal.reino).nome());
                 else if (d.missaoReal == null && d.campanha[reino().ordinal()] < Campanha.CAPITULOS) f.op(10, "real_pedir", d.campanha[reino().ordinal()] + 1, Campanha.CAPITULOS);
@@ -153,6 +161,41 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         Conversavel.mostrar(j, this, f.op(0, "sair"));
     }
 
+    private void falarPersonagem(ServerPlayer j, Dados d, Personagem p) {
+        Fala f = new Fala(p.fala("ola." + Math.floorMod(level().getGameTime() / 200 + getId(), 3), j.getDisplayName()));
+        int h = Historia.opcao(j, d, p); if (h > 0) f.op(90, h == 1 ? "historia_ouvir" : h == 2 ? "historia_pronto" : "historia_lembrar");
+        if (h == 3 && d.missaoHistoria.tipo == Missao.DUELO) f.op(93, "duelo_de_novo");
+        if (h == 3 && d.historia == Historia.TOTAL - 1) f.op(94, "final_de_novo");
+        if (d.historia >= Historia.TOTAL && d.fim == 0 && p == Personagem.UMBELINO) f.op(91, "final_refazer").op(92, "final_partido");
+        if (p.mestre() == d.juramento && d.licoes < Historia.LICOES) f.op(95, d.missaoPessoal != null && d.missaoPessoal.capitulo >= 300 ? "licao_entregar" : "licao_pedir", d.licoes + 1, Historia.LICOES);
+        f.op(96, "perguntar"); Conversavel.mostrar(j, this, f.op(0, "sair"));
+    }
+
+    private void responderPersonagem(ServerPlayer j, Dados d, Personagem p, int o) {
+        switch (o) {
+            case 90 -> Historia.conversar(j, d, p, this);
+            case 91, 92 -> { if (p == Personagem.UMBELINO) Historia.decidir(j, d, o - 90, this); }
+            case 93 -> { Conversavel.fechar(j); if (d.missaoHistoria != null && d.missaoHistoria.tipo == Missao.DUELO && d.missaoHistoria.feito == 0) Historia.duelo(j); }
+            case 94 -> { Conversavel.fechar(j); if (d.historia == Historia.TOTAL - 1 && d.missaoHistoria != null && d.missaoHistoria.feito == 0 && level().getEntitiesOfClass(Chefe.class, getBoundingBox().inflate(90)).isEmpty()) Historia.chamarFinal(j); }
+            case 95 -> licao(j, d, p);
+            case 96 -> Conversavel.mostrar(j, this, new Fala(p.fala("sobre")).op(97, "aud_voltar").op(0, "sair"));
+            case 97 -> falarPersonagem(j, d, p);
+            default -> Conversavel.fechar(j);
+        }
+    }
+
+    private void licao(ServerPlayer j, Dados d, Personagem p) {
+        if (p.mestre() != d.juramento || d.licoes >= Historia.LICOES) return;
+        Missao m = d.missaoPessoal;
+        if (m == null || m.capitulo < 300) {
+            if (m != null) { dizer(j, "pessoal_ocupado"); return; }
+            d.missaoPessoal = Historia.licao(d.licoes); d.sujo = true; Conversavel.mostrar(j, this, new Fala(p.fala("licao." + d.licoes, j.getDisplayName()).copy().append("\n\n").append(Component.translatable("fala.sinopartido.historia_objetivo", d.missaoPessoal.texto()).withStyle(ChatFormatting.GOLD))).op(0, "aceitar")); return;
+        }
+        if (m.feito < m.total) { dizer(j, "real_falta", m.texto(), m.feito, m.total); return; }
+        d.missaoPessoal = null; d.licoes++; int pt = d.licoes == Historia.LICOES ? 2 : 1; d.talentosBonus += pt; d.sujo = true; Carteira.dar(j, m.moedas); Progresso.ganharXp(j, m.xp);
+        Conversavel.mostrar(j, this, new Fala(p.fala("licao." + (d.licoes - 1) + ".fim", j.getDisplayName()).copy().append("\n\n").append(Component.translatable("fala.sinopartido.licao_premio", pt, m.moedas).withStyle(ChatFormatting.GOLD))).op(97, "aud_voltar").op(0, "sair"));
+    }
+
     private List<Companheiro> cativos() { return level().getEntitiesOfClass(Companheiro.class, getBoundingBox().inflate(20), Companheiro::cativo); }
 
     @Override public void responder(ServerPlayer j, int o) {
@@ -160,6 +203,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         int r = reino().ordinal();
         Oficio of = oficio();
         if (o == 0) { Conversavel.fechar(j); return; }
+        if (pers() != null && of == Oficio.CIDADAO) { responderPersonagem(j, d, pers(), o); return; }
         if (o == 1 && vende()) { Conversavel.fechar(j); abrirLoja(j); return; }
         if (o == 2 && of == Oficio.ESTALAJADEIRO && pagar(j, 4)) { j.heal(j.getMaxHealth()); j.getFoodData().eat(20, 1f); d.mana = d.manaMax(); d.vigor = d.vigorMax(); d.rachadura = 0; Progresso.aplicarAtributos(j, d); d.sujo = true; Fx.coluna((ServerLevel) level(), j.position(), 2, 0xFFE27A, 30); dizer(j, "descansou"); return; }
         if (of == Oficio.GUILDA) switch (o) {
@@ -392,11 +436,12 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         if (cliente != null && (!cliente.isAlive() || cliente.distanceToSqr(this) > 100 || !(cliente.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu))) cliente = null;
         if (tickCount % 100 == 0 && getHealth() < getMaxHealth()) heal(2);
         if (balaoResta > 0 && --balaoResta == 0) entityData.set(BALAO, 0);
-        if (oficio() == Oficio.CIDADAO && tickCount % 200 == 0 && !pede() && level().getGameTime() > proximoPedido && random.nextInt(14) == 0 && level().isDay()) { pedido = random.nextInt(FAVORES.length); entityData.set(PEDE, true); }
+        if (oficio() == Oficio.CIDADAO && pers() == null && tickCount % 200 == 0 && !pede() && level().getGameTime() > proximoPedido && random.nextInt(14) == 0 && level().isDay()) { pedido = random.nextInt(FAVORES.length); entityData.set(PEDE, true); }
         if (!hasRestriction()) restrictTo(blockPosition(), oficio() == Oficio.GUARDA || oficio() == Oficio.CIDADAO ? 22 : oficio() == Oficio.CARCEREIRO ? 6 : 4);
     }
 
     @Override public boolean hurt(DamageSource s, float q) {
+        if (pers() != null && !s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         boolean r = super.hurt(s, q);
         if (r && s.getEntity() instanceof ServerPlayer j && oficio() != Oficio.CARCEREIRO && oficio() != Oficio.SOMBRA) Progresso.reputacao(j, reino(), -5);
         return r;
@@ -420,12 +465,12 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
 
     @Override public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
-        t.putInt("oficio", oficio().ordinal()); t.putInt("povo", povo().ordinal()); t.putInt("reino", reino().ordinal()); t.putInt("var", variacao()); t.putBoolean("fixo", fixo); t.putInt("pedido", pede() ? pedido : -1); t.putLong("proxPedido", proximoPedido);
+        t.putInt("oficio", oficio().ordinal()); t.putInt("povo", povo().ordinal()); t.putInt("reino", reino().ordinal()); t.putInt("var", variacao()); t.putBoolean("fixo", fixo); t.putInt("pers", entityData.get(PERS)); t.putInt("pedido", pede() ? pedido : -1); t.putLong("proxPedido", proximoPedido);
         if (hasRestriction()) { t.putIntArray("casa", new int[]{getRestrictCenter().getX(), getRestrictCenter().getY(), getRestrictCenter().getZ()}); t.putFloat("raio", getRestrictRadius()); }
     }
     @Override public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
-        entityData.set(OFICIO, t.getInt("oficio")); entityData.set(POVO, t.getInt("povo")); entityData.set(REINO, t.getInt("reino")); entityData.set(VAR, t.getInt("var")); fixo = t.getBoolean("fixo"); proximoPedido = t.getLong("proxPedido"); pedido = t.contains("pedido") ? t.getInt("pedido") : -1; if (pedido >= FAVORES.length) pedido = -1; entityData.set(PEDE, pedido >= 0);
+        entityData.set(OFICIO, t.getInt("oficio")); entityData.set(POVO, t.getInt("povo")); entityData.set(REINO, t.getInt("reino")); entityData.set(VAR, t.getInt("var")); fixo = t.getBoolean("fixo"); entityData.set(PERS, t.getInt("pers")); proximoPedido = t.getLong("proxPedido"); pedido = t.contains("pedido") ? t.getInt("pedido") : -1; if (pedido >= FAVORES.length) pedido = -1; entityData.set(PEDE, pedido >= 0);
         int[] c = t.getIntArray("casa");
         if (c.length == 3) restrictTo(new net.minecraft.core.BlockPos(c[0], c[1], c[2]), (int) t.getFloat("raio"));
     }

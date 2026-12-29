@@ -176,6 +176,7 @@ public final class Registros {
     public static final EntityType<Morador> MORADOR = entidade("morador", EntityType.Builder.<Morador>of(Morador::new, MobCategory.MISC).sized(0.6f, 1.9f).clientTrackingRange(10));
     public static final EntityType<Companheiro> COMPANHEIRO = entidade("companheiro", EntityType.Builder.<Companheiro>of(Companheiro::new, MobCategory.MISC).sized(0.6f, 1.9f).clientTrackingRange(10));
     public static final EntityType<Tatuacu> TATUACU = entidade("tatuacu", EntityType.Builder.<Tatuacu>of(Tatuacu::new, MobCategory.MISC).sized(1.5f, 1.4f).passengerAttachments(1.35f).clientTrackingRange(10));
+    public static final EntityType<Rival> RIVAL = entidade("rival", EntityType.Builder.<Rival>of(Rival::new, MobCategory.MONSTER).sized(0.6f, 1.9f).fireImmune().clientTrackingRange(12));
     public static final EntityType<Onca> ONCA = entidade("onca_brasa", EntityType.Builder.<Onca>of(Onca::new, MobCategory.MISC).sized(1.2f, 1.3f).passengerAttachments(1.2f).fireImmune().clientTrackingRange(10));
     public static final net.minecraft.world.inventory.MenuType<MenuRelicario> MENU_RELICARIO = Registry.register(BuiltInRegistries.MENU, SinoPartido.id("relicario"), new net.minecraft.world.inventory.MenuType<>(MenuRelicario::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
     public static final net.minecraft.world.inventory.MenuType<MenuCompanheiro> MENU_COMPANHEIRO = Registry.register(BuiltInRegistries.MENU, SinoPartido.id("companheiro"), new net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType<>(MenuCompanheiro::new, ByteBufCodecs.VAR_INT));
@@ -189,6 +190,7 @@ public final class Registros {
     public static void iniciar() {
         FabricDefaultAttributeRegistry.register(MORADOR, Morador.atributos());
         FabricDefaultAttributeRegistry.register(COMPANHEIRO, Companheiro.atributos());
+        FabricDefaultAttributeRegistry.register(RIVAL, Rival.atributos());
         FabricDefaultAttributeRegistry.register(ONCA, Onca.atributos());
         FabricDefaultAttributeRegistry.register(TATUACU, Tatuacu.atributos());
         TipoMonstro[] tm = TipoMonstro.values();

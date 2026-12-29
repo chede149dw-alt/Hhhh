@@ -166,7 +166,7 @@ public class Chefe extends Criatura {
                 if (t == g.impacto) {
                     playSound(Registros.SOM_FENDA, 1.4f, 1f);
                     int n = 2 + fase;
-                    TipoMonstro m = tipo == TipoChefe.VORGRUN ? TipoMonstro.RASTEJO : tipo == TipoChefe.ZUARANA ? TipoMonstro.VITRALHO : tipo == TipoChefe.MAPINGUARI ? TipoMonstro.TOUPEIRA : TipoMonstro.ESTILHACO;
+                    TipoMonstro m = tipo == TipoChefe.VORGRUN ? TipoMonstro.RASTEJO : tipo == TipoChefe.ZUARANA ? TipoMonstro.VITRALHO : tipo == TipoChefe.MAPINGUARI ? TipoMonstro.TOUPEIRA : tipo == TipoChefe.BADALADOR ? (random.nextBoolean() ? TipoMonstro.CEIFADOR : TipoMonstro.ESCUDEIRO) : TipoMonstro.ESTILHACO;
                     if (l.getEntitiesOfClass(Monstro.class, getBoundingBox().inflate(30)).size() < 12) for (int i = 0; i < n; i++) {
                         double an = i * Math.PI * 2 / n; Vec3 p = chao(position().add(Math.cos(an) * 4, 0, Math.sin(an) * 4));
                         Monstro e = Registros.MONSTROS.get(m).create(l);
@@ -246,7 +246,7 @@ public class Chefe extends Criatura {
             boolean novo = (d.fragmentos & (1 << tipo.ordinal())) == 0;
             d.fragmentos |= 1 << tipo.ordinal(); d.sujo = true;
             j.getInventory().placeItemBackInInventory(new ItemStack(Registros.FRAGMENTO));
-            j.sendSystemMessage(Component.translatable(tipo == TipoChefe.MAPINGUARI ? "msg.sinopartido.tita" : novo ? "msg.sinopartido.chefe_novo" : "msg.sinopartido.chefe", getName(), Integer.bitCount(d.fragmentos & 15)).withStyle(ChatFormatting.GOLD));
+            j.sendSystemMessage(Component.translatable(tipo == TipoChefe.MAPINGUARI ? "msg.sinopartido.tita" : tipo.ordinal() >= TipoChefe.ARAUTOS ? "msg.sinopartido.tombou" : novo ? "msg.sinopartido.chefe_novo" : "msg.sinopartido.chefe", getName(), Integer.bitCount(d.fragmentos & 15)).withStyle(ChatFormatting.GOLD));
             if (novo && Integer.bitCount(d.fragmentos & 15) == 4 && tipo.ordinal() < TipoChefe.ARAUTOS) j.sendSystemMessage(Component.translatable("msg.sinopartido.final").withStyle(ChatFormatting.AQUA));
         }
     }

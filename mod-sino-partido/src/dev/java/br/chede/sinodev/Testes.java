@@ -207,4 +207,35 @@ public class Testes implements FabricGameTest {
         ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); int di = Carteira.total(p); h.assertTrue(d.tutorial == 0, "passo 0"); Tutorial.marcar(p, Tutorial.REINO); h.assertTrue(d.tutorial == 0, "não pula"); for (int i = 0; i < 6; i++) Tutorial.marcar(p, i); h.assertTrue(d.tutorial == Tutorial.FIM && Carteira.total(p) == di + 65, "fim e prêmio: " + (Carteira.total(p) - di)); Tutorial.marcar(p, 5); h.assertTrue(Carteira.total(p) == di + 65, "não repete");
         CompoundTag t = new CompoundTag(); t.putInt("nivel", 12); h.assertTrue(Dados.ler(t).tutorial == Tutorial.FIM, "veterano não vê o começo"); fim(p); h.succeed();
     }
+
+    // ================================================================ versão 1.3
+    @GameTest(template = EMPTY_STRUCTURE) public void historiaCompleta(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUARDIAO); Dados d = Progresso.de(p); ServerLevel l = h.getLevel(); Map<Personagem, Morador> v = new EnumMap<>(Personagem.class);
+        for (Personagem q : Personagem.values()) if (!q.companheiro()) { Morador m = Registros.MORADOR.create(l).encarnar(q, q.reino == null ? Reino.VALMORIA : q.reino); m.moveTo(p.position()); l.addFreshEntity(m); v.put(q, m); }
+        for (int c = 0; c < Historia.TOTAL; c++) {
+            Personagem abre = Historia.procurar(d); h.assertTrue(abre != null, "sem quem procurar no cap " + c); v.get(abre).responder(p, 90); h.assertTrue(d.missaoHistoria != null, "não abriu cap " + c); Missao m = d.missaoHistoria; Personagem fecha = Historia.procurar(d);
+            if (m.tipo != Missao.FALAR) { v.get(fecha).responder(p, 90); h.assertTrue(d.historia == c, "pagou antes da hora " + c); }
+            if (m.entrega) p.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(m.alvo)), m.total)); else Progresso.marcar(p, m.tipo, m.alvo);
+            v.get(fecha).responder(p, 90); h.assertTrue(d.historia == c + 1 && d.missaoHistoria == null, "cap " + c + " não fechou"); p.getInventory().clearContent();
+        }
+        float vida = p.getMaxHealth(); v.get(Personagem.IRAE).responder(p, 91); h.assertTrue(d.fim == 0, "só Umbelino decide"); v.get(Personagem.UMBELINO).responder(p, 91); h.assertTrue(d.fim == 1 && p.getMaxHealth() > vida, "final"); v.get(Personagem.UMBELINO).responder(p, 92); h.assertTrue(d.fim == 1, "não troca");
+        int pt = Arvore.livres(d); for (int k = 0; k < 3; k++) { v.get(Personagem.CORA).responder(p, 95); h.assertTrue(d.missaoPessoal == null, "mestre errado"); v.get(Personagem.IRAE).responder(p, 95); Missao m = d.missaoPessoal; for (int n = 0; n < m.total; n++) Progresso.marcar(p, m.tipo, m.alvo); v.get(Personagem.IRAE).responder(p, 95); h.assertTrue(d.licoes == k + 1, "lição " + k); } h.assertTrue(d.talentosBonus == 4 && Arvore.livres(d) >= pt + 4, "pontos bônus");
+        Dados e = Dados.ler(d.salvar()); h.assertTrue(e.historia == 12 && e.fim == 1 && e.licoes == 3, "salva"); h.assertFalse(v.get(Personagem.IRAE).hurt(p.damageSources().playerAttack(p), 50), "personagem protegido"); v.values().forEach(net.minecraft.world.entity.Entity::discard); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void companheirosUnicos(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.ARQUEIRO); Dados d = Progresso.de(p); ServerLevel l = h.getLevel();
+        for (Personagem q : Personagem.values()) { if (!q.companheiro()) continue; Companheiro c = Registros.COMPANHEIRO.create(l); c.encarnar(q, 10); c.moveTo(p.position()); l.addFreshEntity(c);
+            c.responder(p, 1); h.assertTrue(c.donoId() == null, q + " não devia aceitar ainda"); d.arenas = 9; d.missoesFeitas = 9; d.reputacao = new int[]{50, 50, 50, 50}; d.libertos = 9; int nv = d.nivel; d.nivel = 20; d.historia = 9; h.assertTrue(q.aceita(d), "condição " + q); c.responder(p, 1); h.assertTrue(p.getUUID().equals(c.donoId()) && (d.recrutados & q.bit()) != 0, q + " entra");
+            c.responder(p, 9); h.assertTrue(d.missaoPessoal == null, "precisa de lealdade"); c.afinidade(60); c.responder(p, 9); Missao m = d.missaoPessoal; h.assertTrue(m != null, "pedido " + q); if (m.entrega) p.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(m.alvo)), m.total)); else for (int n = 0; n < m.total; n++) Progresso.marcar(p, m.tipo, m.alvo);
+            c.responder(p, 9); h.assertTrue((d.assinaturas & q.bit()) != 0, "assinatura " + q); CompoundTag t = new CompoundTag(); c.saveWithoutId(t); Companheiro n = Registros.COMPANHEIRO.create(l); n.load(t); h.assertTrue(n.pers() == q, "salva quem é"); c.responder(p, 6); h.assertTrue((d.recrutados & q.bit()) == 0 && c.isRemoved(), "despede");
+            d.arenas = d.missoesFeitas = d.libertos = d.historia = 0; d.reputacao = new int[4]; d.nivel = nv; p.getInventory().clearContent(); }
+        fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 300) public void dueloComJaciara(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); d.missaoHistoria = new Missao(); d.missaoHistoria.tipo = Missao.DUELO; d.missaoHistoria.alvo = "-"; d.missaoHistoria.total = 1; Rival r = Registros.RIVAL.create(h.getLevel()); r.moveTo(h.absoluteVec(new Vec3(3.5, 1, 5))); r.desafiar(p); h.getLevel().addFreshEntity(r); boolean[] g = {false};
+        h.onEachTick(() -> { if (r.isRemoved()) return; g[0] |= r.golpe() != 0; p.setHealth(p.getMaxHealth()); });
+        h.runAfterDelay(120, () -> { h.assertTrue(g[0], "não atacou"); for (int i = 0; i < 4 && !r.rendida(); i++) { r.invulnerableTime = 0; r.hurt(p.damageSources().playerAttack(p), 9999); } h.assertTrue(r.rendida() && r.isAlive(), "se rende, não morre"); h.assertTrue(d.missaoHistoria.feito == 1, "conta para a história"); r.discard(); fim(p); h.succeed(); });
+    }
 }

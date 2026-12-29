@@ -47,6 +47,7 @@ public class ModeloCriatura<T extends Entity> extends HierarchicalModel<T> {
             case "vitralho" -> vitralho(idade, cy, cx, t);
             case "ceifador" -> ceifador(anda, forca, idade, cy, cx, t);
             case "toupeira" -> toupeira(anda, forca, idade, cy, cx, t);
+            case "badalador" -> badalador(idade, cy, cx, t, gol);
             case "mapinguari" -> mapinguari(anda, forca, idade, cy, cx, t, gol);
             case "onca_brasa" -> onca(anda, forca, idade, cy, cx, ent);
             case "tatuacu" -> tatuacu(anda, forca, idade, cy, cx, ent instanceof Tatuacu x && x.rolando());
@@ -196,6 +197,16 @@ public class ModeloCriatura<T extends Entity> extends HierarchicalModel<T> {
     private void toupeira(float a, float f, float i, float y, float x, float t) {
         g("cabeca").yRot += y * .5f; g("cabeca").xRot += x * .4f; g("broca").zRot = i * (t > 0 ? 1.1f : .12f); g("braco_d").xRot += s(a * .9f) * .6f * f; g("braco_e").xRot -= s(a * .9f) * .6f * f; g("perna_d").xRot -= s(a * .9f) * .5f * f; g("perna_e").xRot += s(a * .9f) * .5f * f; g("cauda").yRot += s(i * .12f) * .3f;
         float d = e(t, 0, 8) * (1 - e(t, 29, 31)), v = golpe(t, 30, 44); g("corpo").y += d * 16; g("corpo").xRot += d * .7f - v * .9f; g("corpo").y -= v * 6; g("braco_d").yRot += d * s(t * 1.6f) * .5f; g("braco_e").yRot -= d * s(t * 1.6f) * .5f;
+    }
+
+    private void badalador(float i, float y, float x, float t, int gol) {
+        float b = s(i * .06f); g("sino").y += b * 2 - 6; g("sino").zRot += s(i * .05f) * .08f; g("sino").yRot += y * .3f; g("olho").yRot += y * .3f; g("olho").yScale = (i % 90 < 5) ? .15f : 1; g("lingua").zRot += s(i * .05f - .8f) * .35f; int k = 0;
+        for (String n : new String[]{"fd", "fe", "td", "te"}) { g("corr_" + n).xRot += s(i * .07f + k) * .18f; g("corr_" + n).zRot += s(i * .06f + k * 1.3f) * .12f; g("corr2_" + n).xRot += s(i * .07f + k++ - .9f) * .3f; }
+        for (k = 0; k < 4; k++) { g("caco" + k).yRot += i * .03f; g("caco" + k).y += s(i * .08f + k) * 2; }
+        if (gol == 0) return;
+        float imp = switch (gol) { case 2 -> 24; case 9 -> 24; case 4 -> 26; case 7 -> 18; default -> 20; }, p = preparo(t, imp), v = golpe(t, imp, imp + 20);
+        g("sino").xRot += -p * .4f + v * .5f; g("lingua").xRot += v * s(t * 1.3f) * 1.1f; for (String n : new String[]{"fd", "fe", "td", "te"}) { float l = n.endsWith("d") ? 1 : -1; g("corr_" + n).zRot += l * (p * .9f - v * .3f); g("corr_" + n).xRot -= p * .9f + v * .3f; }
+        if (gol == 9) { g("sino").y -= p * 6; g("sino").xScale = g("sino").zScale = 1 + v * .08f; }
     }
 
     private void mapinguari(float a, float f, float i, float y, float x, float t, int gol) {
