@@ -12,7 +12,8 @@ f += (f",format=gbrp,split[b1][b2];[b2]scale=480:270,format=gbrp,lutrgb=r='clip(
 if c.get('clarao'): e = '+'.join(f'{q}*min(1,max(0,(t-{a})/{s}))*max(0,1-max(0,t-{a + s})/{d})' for a, s, d, q in c['clarao']); f += f",eq=brightness='min(1,{e})':eval=frame"
 for a, b, e, s in c.get('pretos', []):
     if b > N / 30 - 1.2: b = N / 30 + 9        # o preto do fim fica até a emenda com o próximo capítulo
-    f += f",fade=t=out:st={a}:d={e}:enable='between(t,{a},{b})',fade=t=in:st={b}:d={s}:enable='between(t,{b},{b + s})'"
+    if a >= 0: f += f",fade=t=out:st={a}:d={e}:enable='between(t,{a},{b})'"      # começo negativo = o vídeo já abre no preto
+    f += f",fade=t=in:st={b}:d={s}:enable='between(t,{b},{b + s})'"
 f += f",drawbox=y=0:h=66:w=iw:c=black:t=fill,drawbox=y=ih-66:h=66:w=iw:c=black:t=fill,ass={P / 'legenda.ass'}:fontsdir={F},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]"
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', P / 'som.wav', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=13,aresample=48000,pan=stereo|c0=c0|c1=c0', P / 'som_pronto.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30', '-i', assar(P, c) / '%05d.png', '-i', P / 'som_pronto.wav', '-filter_complex', f, '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-crf', str(c.get('crf', 21)), '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-t', str(N / 30), '-movflags', '+faststart', saida], check=True)
