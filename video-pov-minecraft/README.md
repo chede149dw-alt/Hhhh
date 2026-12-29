@@ -37,3 +37,6 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 
 ### Regra da abertura (vale para todo vídeo novo)
 Os primeiros 3 segundos precisam prender: começar já no meio da ação (susto, perigo, briga, algo absurdo), com movimento, som forte e a frase do título. Nada de abertura parada, vinheta ou "oi, gente". A explicação vem depois.
+
+### Decisão do canal: só Minecraft
+O vídeo da Mel feito no Blender não agradou. Os próximos são todos gravados dentro do jogo, com shader, corpo e braços de quem filma aparecendo e monstros com a cara original (sem boca nem sobrancelha; quem fala só balança a cabeça).

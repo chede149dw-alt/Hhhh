@@ -194,7 +194,7 @@ def pao(t, k):
     if t > BEBE + 5.2: return None
     c = ep.camera(t, k)[0]
     ab = suave(t, 7.0, 7.6) * (1 - suave(t, 13.0, 13.6))
-    if t < q: return parado((c[0], c[1] + 1.62 - .43 - .5 * ab, c[2] + .66), 0, dict(g0=[0, 0, 0, 0, 24, 0, .5, .5, .5]) if False else dict(g0=peca_em(0, 0, 0, .23, .23, .23, 42, 180, 45 + 3 * S(t * 2))))
+    if t < q: return parado((c[0], c[1] + 1.62 - .43 - .38 * ab, c[2] + .66), 0, dict(g0=[0, 0, 0, 0, 24, 0, .5, .5, .5]) if False else dict(g0=peca_em(0, 0, 0, .23, .23, .23, 42, 180, 45 + 3 * S(t * 2))))
     x, zz, *_ = bb_pos(t); g = math.radians(bb_giro(t)); h = .47 + .75 + .10 * abs(S(t * 17)); u = suave(t, q, q + .15); a = (c[0], c[1] + 1.62 - .43, c[2] + .66); b_ = (x - math.sin(g) * .2, -60 + h, zz + math.cos(g) * .2); return parado(tuple(m + (n - m) * u for m, n in zip(a, b_)), 0, dict(g0=peca_em(0, 0, 0, .25, .25, .25, 0, bb_giro(t) + 90, 10)))
 solto('pao', 'bread', pao)
 # ---------------- Kamehameha que falha
