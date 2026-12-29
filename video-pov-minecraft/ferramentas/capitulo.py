@@ -49,3 +49,37 @@ def fecha_capitulo(ep, F_, letreiros, trocas={}, eco=.3, sala=.3, dur_sala=1.4, 
     FA = [f for f in FA if f[3]]; FA.sort(key=lambda f: f[1]); FA = [(q, a, min(b, FA[i + 1][1] - .02) if i + 1 < len(FA) else b, x) for i, (q, a, b, x) in enumerate(FA)]
     legenda.filme(ep.saida, FA, CORES_F, letreiros); ep.som.trilhas.setdefault('nada', np.zeros_like(ep.som.seco))
     ep.grava('XLIGHT_R=1.12\nXLIGHT_G=1.07\nXLIGHT_B=1.10\nTM_EXPOSURE=1.06\n' + shader, eco=eco, dur_sala=dur_sala, sala=sala)
+def avenida(antes=None):
+    """a mesma avenida do capítulo 1, bloco por bloco; devolve o Mundo pronto para continuar"""
+    tx = (RAIZ / 'ferramentas/episodios/capitulo1.py').read_text(); g = dict(Mundo=Mundo, X=.5, C=-44.5, ZB=-44.5, math=math, random=random); exec(tx[tx.index('m = Mundo(211'):tx.index('# casa e os 97 bolos')], g); return g['m']
+VULTOS = {}
+def sombra(ep, nome, i=0):
+    VU = VULTOS.setdefault(id(ep), bonecos.vulto(ep.saida)); VU['luz'] = 0; v = ep.ator(nome, dict(VU), fase=i * .37, luz=0); v.sem_piscar = [(0, 999)]; v.gestos = [(-1, 999, 'sombra')]; v.calmo = 2.2; return v
+def rei_cinza(ep):
+    a = ep.ator('rei', bonecos.rei(ep.saida, SK / 'rei.png'), fase=.8, calmo=4.6); a.visual['luz'] = 9; a.sem_piscar = [(0, 999)]
+    def capa(t, k, r): r['pecas'].update({f'ca{i}': E(1, rx=16 + 7 * S(t * 2.3 + i * .8), rz=(i - 2) * -6) for i in range(5)}); r['pecas'].update({f'cb{i}': E(1, rx=6 + 8 * S(t * 2.3 + i * .8 - .7)) for i in range(5)})
+    a.extra = capa; return a
+def nucleo(ep, nome, onde, forca, tam=.3):
+    """as cores roubadas girando no peito do Rei"""
+    V = dict(bonecos.rastro_de_cores(ep.saida), luz=15)
+    def f(t, k):
+        q = forca(t)
+        if q < .03: return None
+        pe = {f'r{c}_{i}': NADA for c in range(9) for i in range(7)}
+        for c in range(9):
+            for i in range(2): a, b = c * .698 + t * (2.2 + .3 * i), t * 1.7 + c + i * 1.5; R = tam * q * (.55 + .25 * S(t * 3 + c)); d = (math.cos(a) * math.cos(b), math.sin(b), math.sin(a) * math.cos(b)); pe[f'r{c}_{i}'] = vara([d[j] * R * .35 for j in range(3)], [d[j] * R * 1.5 for j in range(3)], tam * q * .42)
+        for i in range(3): pe[f'k{i}'] = peca_em(0, 0, 0, tam * q * 1.3, tam * q * 1.3, tam * q * 1.3, t * 70, t * 50 + i * 45, 30 * i)
+        return parado(onde(t), 0, pe, 1)
+    ep.objeto(nome, V, f)
+def onda(ep, nome, a, b, z0, z1, x, larg=5.2, alt=6.5, y=-60):
+    """parede de água que quebra: vai de z0 a z1 entre a e b"""
+    r = random.Random(8); mats = (('minecraft:blue_stained_glass', 0, 5), ('minecraft:light_blue_stained_glass', 5, 9), ('minecraft:white_stained_glass', 9, 11)); sg = 1 if z1 > z0 else -1
+    for m_, (it, j0, j1) in enumerate(mats):
+        L = [(i, j, r.uniform(0, 6)) for j in range(j0, j1) for i in range(13)]
+        def f(t, k, L=L):
+            if not a <= t < b + .35: return None
+            u = min(1, (t - a) / (b - a)); H = alt * suave(t, a, a + (b - a) * .55) * (1 - .85 * suave(t, b - .12, b + .35)); z = z0 + (z1 - z0) * u ** 1.5; pe = {}
+            for n, (i, j, f_) in enumerate(L):
+                v = j / 10; ang = v * 2.5; yy = H * math.sin(min(ang, 1.75)) * (1 - .28 * max(0, ang - 1.75)); zz = -1.9 + (3.1 * v ** 2.2 + 1.5 * max(0, ang - 1.5)) * (H / alt); s = (1.9 - .7 * v) * (.35 + .65 * H / alt); pe[f'g{n}'] = peca_em((i - 6) / 6 * larg, max(.2, yy + .22 * S(t * 6 + f_)), sg * zz + .15 * S(t * 5 + f_ * 2), s, s, s, 15 * S(t * 3 + f_), i * 17 + t * 30, 12 * S(f_))
+            return parado((x, y, z), 0, pe, .6)
+        ep.objeto(f'{nome}{m_}', dict(bonecos.item_solto(ep.saida, f'{nome}{m_}', it), luz=15), f)

@@ -44,7 +44,7 @@ pl(D4, E1, [(D4, (X, -58.5, 15.9)), (E1, (X, -58.45, 15.3))], (X, -58.48, 13.0),
 pl(E1, E2, [(E1, (17.5, -58.9, 58.9)), (E2, (16.2, -58.2, 58.7))], [(E1, (0, -58.3, 58.6)), (E2, (-6, -57.6, 58.6))], [(E1, 40), (E2, 46)], .5)
 pl(E2, E3, trk(E2, E3, lambda t: (sx(t) - 4.6 + .06 * (t - E2), -58.6, 58.5)), trk(E2, E3, lambda t: (sx(t), -58.6, 58.75)), [(E2, 52), (E3, 44)], .6)
 pl(E3, E4, [(E3, (sx(E3) + 4.8, -59.1, 58.3)), (E4, (sx(E3) + 4.3, -58.9, 58.4))], [(E3, (sx(E3), -58.7, 58.6)), (E4, (sx(E3) - 8, -58.4, 58.5))], [(E3, 50), (E4, 50)], .5)
-pl(E4, FIM + .2, [(E4, (-30.4, -43.9, 65.3)), (FIM + .2, (-29.8, -43.7, 65.9))], (-27.5, -43.35, 68.5), [(E4, 48), (FIM + .2, 36)], .4)
+pl(E4, FIM + .2, [(E4, (-30.4, -43.9, 65.3)), (FIM + .2, (-29.3, -42.7, 66.6))], [(E4, (-27.5, -43.2, 68.5)), (FIM + .2, (-27.5, -42.5, 68.5))], [(E4, 48), (FIM + .2, 44)], .4)
 pl(FIM + .2, 999, (-20, 20, 58), (-60, 24, 58), 60, .1)
 for q in ((CR, 2.6, 2.6), (30.5, 1.6, 4), (51.7, .5, 5), (59.0, .8, 3), (69.95, 1.2, 4), (72.85, 1.6, 3), (77.0, .4, 6), (84.5, .7, 1.2)): ep.tremor(*q)
 # ================= elenco
@@ -99,7 +99,7 @@ VV = bonecos.vaca(ep.saida); VV['luz'] = 14
 def vaca(t, k):
     if A14 <= t < A15: u = min(1, max(0, (t - 29.95) / .5)); q = .10 * math.exp(-max(0, t - 30.45) * 5) * abs(S((t - 30.45) * 14)) if t > 30.45 else 0; return parado((-4.75, -55.4 + (-59.06 + 55.4) * u * u + q, ZB), 340, dict(cab=E(1, rx=ch(t, (31.2, 0), (31.5, -18), (32.4, -18), (32.8, 6)), ry=ch(t, (31.0, 0), (31.4, -30)))))
     if A15 <= t < B1: return parado((X + .1, -60, 5.7), 8, dict(cab=E(1, rx=-14 if 34.2 < t < 34.9 else 4 + 4 * S(t * 7))))
-ep.objeto('vaca', VV, vaca); ep.objeto('mapa', dict(bonecos.item_solto(ep.saida, 'mapa', 'minecraft:filled_map'), luz=14), lambda t, k: parado((X, -59.32 + .01 * S(t * 3), 15.93), 0, dict(g0=peca_em(0, 0, 0, 1.15, 1.15, 1.15, -28, 0, 0))) if 80.75 <= t < D3 else None)
+ep.objeto('vaca', VV, vaca); ep.objeto('mapa', dict(bonecos.item_solto(ep.saida, 'mapa', 'minecraft:filled_map'), luz=14), lambda t, k: parado((X, -59.52 + .01 * S(t * 3), 15.98), 0, dict(g0=peca_em(0, 0, 0, .62, .62, .62, -48, 0, 0))) if 80.75 <= t < D3 else None)
 PV = bonecos.placa(ep.saida, 'preco', dict(a=[('BISCOITO: 3', '#ffffff', 190), ('AR PURO: 10', '#8fe3ff', 190)]), larg=24, alt=11); PV['luz'] = 13; ep.objeto('preco', PV, lambda t, k: parado((7.92, -59.48, 21.65), 90, {**{f'a{i}': E(1) for i in range(5)}}) if A15 <= t < D1 else None)
 QV = bonecos.placa(ep.saida, 'reicle', dict(a=[('CLÉBER', '#ffd84a', 250), ('NÃO TOQUE', '#ff6a5a', 170)]), larg=20, alt=9); QV['luz'] = 14; ep.objeto('reicle', QV, lambda t, k: parado((9.5, -59.42, 5.06), 0, {f'a{i}': E(1) for i in range(5)}) if A4 <= t < B1 or D4 <= t < E1 else None)
 ep.objeto('potes', dict(bonecos.item_solto(ep.saida, 'potes', 'minecraft:glass'), luz=14), lambda t, k: parado((8.5, -59, 21.65), 0, {f'g{i}': peca_em(0, .16, -.9 + i * .34, .62, .62, .62, 0, 8 * i, 0) for i in range(3)}) if A15 <= t < D1 else None); ep.objeto('biscos', dict(bonecos.item_solto(ep.saida, 'biscos', 'minecraft:cookie'), luz=14), lambda t, k: parado((8.5, -59, 21.65), 0, {f'g{i}': peca_em(.12 * (-1) ** i, .05 + .055 * i, .75 + .05 * S(i), .8, .8, .8, 90, 0, 40 * i) for i in range(6)}) if A15 <= t < D1 else None)
