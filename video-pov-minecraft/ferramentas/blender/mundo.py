@@ -150,7 +150,10 @@ def malha(M, mod, raio=70, so=None, tira=(), sol=None):
     bl = espalha(em[g].astype(np.int8), ~O); topo = np.where(O.any(1), NY - 1 - np.argmax(O[:, ::-1], 1), -1); ceu = np.zeros_like(bl); ceu[np.arange(NY)[None, :, None] > topo[:, None, :]] = 15; ceu = espalha(ceu, ~O); so_ = rebate(O, sol) if sol is not None else np.zeros_like(bl)
     perto = g != 0; P = np.pad(O, 1, constant_values=True)
     tapado = P[2:, 1:-1, 1:-1] & P[:-2, 1:-1, 1:-1] & P[1:-1, 2:, 1:-1] & P[1:-1, :-2, 1:-1] & P[1:-1, 1:-1, 2:] & P[1:-1, 1:-1, :-2]; cel = np.argwhere(perto & ~tapado) if so is None else np.array([(x - X0, y - Y0, z - Z0) for x, y, z in so])
-    fora = {(x - X0, y - Y0, z - Z0) for x, y, z in tira}; V, UV, C, T = [], [], [], []; lim = np.array((NX, NY, NZ)); n_ = mod.lado
+    fora = {(x - X0, y - Y0, z - Z0) for x, y, z in tira}; Oc = O.copy()
+    for v in fora:
+        if all(0 <= a < b for a, b in zip(v, O.shape)): Oc[v] = False       # bloco que muda não esconde a face do vizinho
+    V, UV, C, T = [], [], [], []; lim = np.array((NX, NY, NZ)); n_ = mod.lado
     den = lambda p: 0 <= p[0] < NX and 0 <= p[1] < NY and 0 <= p[2] < NZ
     for x, y, z in cel:
         if (x, y, z) in fora: continue
@@ -167,7 +170,7 @@ def malha(M, mod, raio=70, so=None, tira=(), sol=None):
         for q, uv, t, n, cu, tinta in fs:
             if cu:
                 v = (x + cu[0], y + cu[1], z + cu[2])
-                if den(v) and (O[v] or (g[v] == i and not inteiro and ('glass' in nome or 'ice' in nome or 'water' in nome))): continue
+                if den(v) and (Oc[v] or (g[v] == i and not inteiro and ('glass' in nome or 'ice' in nome or 'water' in nome))): continue
                 if v[1] < 0: continue
             col = (1, 1, 1)
             if tinta: col = TINTA['birch' if 'birch' in nome else 'spruce' if 'spruce' in nome else 'folha' if 'leaves' in nome or 'vine' in nome else 'agua' if 'water' in nome else 'grama']
@@ -181,4 +184,4 @@ def malha(M, mod, raio=70, so=None, tira=(), sol=None):
                     a = 3 if op[1] and op[2] else op[1] + op[2] + op[3]; w = [s for s, o_ in zip(s_, op) if not o_] or [(0, 0, 0)]; cs.append((*col, 1 - .19 * a, sum(k[0] for k in w) / len(w) / 15, sum(k[1] for k in w) / len(w) / 15, sum(k[2] for k in w) / len(w) / 15))
                 else: cs.append((*col, 1, bl[x, y, z] / 15, ceu[x, y, z] / 15, so_[x, y, z] / 15) if not inteiro else (*col, 1, 0, 1, 0))
             V.append([(c[0] + x + X0 + des[0], c[1] + y + Y0, c[2] + z + Z0 + des[1]) for c in q]); T.append(t); UV.append([((t % n_ + min(.9999, max(.0001, a))) / n_, 1 - (t // n_ + min(.9999, max(.0001, b))) / n_) for a, b in uv]); C.append(cs)
-    return np.array(V, 'f').reshape(-1, 4, 3), np.array(UV, 'f').reshape(-1, 4, 2), np.array(C, 'f').reshape(-1, 4, 7), np.array(T, int), (bl, ceu, so_)
+    return np.array(V, 'f').reshape(-1, 4, 3), np.array(UV, 'f').reshape(-1, 4, 2), np.array(C, 'f').reshape(-1, 4, 7), np.array(T, int), (bl, ceu, so_), O

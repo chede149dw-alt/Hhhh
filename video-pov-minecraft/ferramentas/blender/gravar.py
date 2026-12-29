@@ -5,8 +5,10 @@ import numpy as np
 from pathlib import Path
 from mathutils import Matrix
 sys.path.insert(0, str(Path(__file__).parent)); import mundo
+LUZ = None
 P = Path(sys.argv[1]); QS = sys.argv[2]; L, A, AM = (int(sys.argv[i]) if len(sys.argv) > i else d for i, d in ((3, 1080), (4, 1920), (5, 6))); SAI = P / (sys.argv[6] if len(sys.argv) > 6 else 'quadros'); SAI.mkdir(exist_ok=True); T0 = time.time()
 c = json.loads((P / 'cena.json').read_text()); Q = c['quadros']
+if (P / 'luz.json').exists(): import luz; LUZ = json.loads((P / 'luz.json').read_text())      # cômodo com luz de cinema (luz.py)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='cycles'); sc = bpy.context.scene; COL = sc.collection
 lin = lambda v: np.where(v <= .04045, v / 12.92, ((np.maximum(v, 0) + .055) / 1.055) ** 2.4)
 B = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)               # eixos do jogo -> eixos do Blender
@@ -18,6 +20,7 @@ AN = max(-1.1, min(1.1, (6000 - h) / 12000 * math.pi if h < 13000 else 0)); DIR 
 def luz_amb(bl, ceu, sol=0): b, s = (bl / (4 - 3 * bl))[..., None], ((ceu / (4 - 3 * ceu)) ** 1.6)[..., None]; return .035 + s * CEU_AMB + b * BLOCO * (1.25 - .6 * s * dia) + ((sol / (4 - 3 * sol))[..., None] * np.array((1.0, .80, .52)) * .42 * dia if np.ndim(sol) else 0)
 
 # ---------- materiais
+SPR = dict(poof='generic_5', cloud='generic_6', smoke='generic_4', large_smoke='generic_6', campfire_cosy_smoke='big_smoke_3', white_ash='generic_0', ash='generic_0', heart='heart', angry_villager='angry', happy_villager='glint', crit='critical_hit', enchanted_hit='enchanted_hit', flame='flame', soul_fire_flame='soul_fire_flame', note='note', end_rod='glitter_4', glow='glow', cherry_leaves='cherry_3', splash='splash_1', bubble='bubble', totem_of_undying='glitter_5', firework='spark_4', explosion='explosion_5', lava='lava', snowflake='generic_1', item_snowball='generic_2', wax_on='glow', electric_spark='glow', dust_plume='generic_4')
 def liga(m): m.use_nodes = True; n = m.node_tree.nodes; n.clear(); return n, m.node_tree.links
 def material(nome, img, recorte, boneco=False, img2=None, cor_obj=True):
     m = bpy.data.materials.new(nome); n, l = liga(m); s = n.new('ShaderNodeOutputMaterial'); t = n.new('ShaderNodeTexImage'); t.image = img; t.interpolation = 'Closest'
@@ -25,7 +28,16 @@ def material(nome, img, recorte, boneco=False, img2=None, cor_obj=True):
     def vezes(a, b): x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; l.new(a, x.inputs[6]); l.new(b, x.inputs[7]); return x.outputs[2]
     if boneco:
         o = n.new('ShaderNodeObjectInfo'); g = n.new('ShaderNodeNewGeometry'); v = n.new('ShaderNodeVectorMath'); v.operation = 'DOT_PRODUCT'; v.inputs[1].default_value = (-.15, .30, .28); l.new(g.outputs['Normal'], v.inputs[0]); r = n.new('ShaderNodeMath'); r.operation = 'ADD'; r.inputs[1].default_value = .80; l.new(v.outputs['Value'], r.inputs[0])
-        l.new(vezes(t.outputs[0], o.outputs['Color']), em.inputs[0]); l.new(r.outputs[0], em.inputs[1]); l.new(t.outputs[0], di.inputs[0])
+        if LUZ:
+            sp = n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Normal'], sp.inputs[0]); soma = None
+            for i, (ax, sg) in enumerate((('X', 1), ('X', -1), ('Z', 1), ('Z', -1), ('Y', -1), ('Y', 1))):      # +x -x +y -y +z -z do jogo
+                a_ = n.new('ShaderNodeAttribute'); a_.attribute_type = 'OBJECT'; a_.attribute_name = f'a{i}'; k_ = n.new('ShaderNodeMath'); k_.operation = 'MULTIPLY'; k_.inputs[1].default_value = sg; k_.use_clamp = True; l.new(sp.outputs[ax], k_.inputs[0]); k2 = n.new('ShaderNodeMath'); k2.operation = 'MULTIPLY'; l.new(k_.outputs[0], k2.inputs[0]); l.new(k_.outputs[0], k2.inputs[1])
+                v_ = n.new('ShaderNodeVectorMath'); v_.operation = 'SCALE'; l.new(a_.outputs['Vector'], v_.inputs[0]); l.new(k2.outputs[0], v_.inputs['Scale'])
+                if soma is None: soma = v_.outputs[0]
+                else: ad_ = n.new('ShaderNodeVectorMath'); ad_.operation = 'ADD'; l.new(soma, ad_.inputs[0]); l.new(v_.outputs[0], ad_.inputs[1]); soma = ad_.outputs[0]
+            l.new(vezes(t.outputs[0], soma), em.inputs[0]); em.inputs[1].default_value = 1
+        else: l.new(vezes(t.outputs[0], o.outputs['Color']), em.inputs[0]); l.new(r.outputs[0], em.inputs[1])
+        l.new(t.outputs[0], di.inputs[0])
         if img2: t2 = n.new('ShaderNodeTexImage'); t2.image = img2; t2.interpolation = 'Closest'; e2 = n.new('ShaderNodeEmission'); l.new(t2.outputs[0], e2.inputs[0]); l.new(o.outputs['Alpha'], e2.inputs[1]); a2 = n.new('ShaderNodeAddShader'); l.new(em.outputs[0], a2.inputs[0]); l.new(e2.outputs[0], a2.inputs[1]); em = a2
     else:
         for no, sh in (('amb', em), ('tinta', di)): v = n.new('ShaderNodeVertexColor'); v.layer_name = no; l.new(vezes(t.outputs[0], v.outputs[0]), sh.inputs[0])
@@ -35,6 +47,7 @@ def material(nome, img, recorte, boneco=False, img2=None, cor_obj=True):
         if recorte == 1: k = n.new('ShaderNodeMath'); k.operation = 'GREATER_THAN'; k.inputs[1].default_value = .1; l.new(al, k.inputs[0]); al = k.outputs[0]
         if recorte == 3: k = n.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; l.new(al, k.inputs[0]); l.new(n.new('ShaderNodeObjectInfo').outputs['Alpha'], k.inputs[1]); al = k.outputs[0]
         l.new(al, x.inputs[0]); l.new(tr.outputs[0], x.inputs[1]); l.new(f, x.inputs[2]); f = x.outputs[0]
+    if recorte == 3: m.surface_render_method = 'BLENDED'; t.interpolation = 'Closest' if nome[0] == 'p' and nome[1:] in SPR else 'Linear'      # corado e partículas: transparência lisa, sem pontinhos
     l.new(f, s.inputs[0]); return m
 def imagem(arq): return bpy.data.images.load(str(arq))
 
@@ -44,7 +57,9 @@ for k, q in enumerate(Q):
     for e in q.get('eventos') or []:
         p = e.split()
         if p[0] == 'bloco': muda.setdefault(tuple(map(int, p[1:4])), []).append((k, p[4]))
-partes = [(mundo.malha(M, mod, tira=muda, sol=DIR), None)]; luzes = partes[0][0][4]; trocas = []
+ITENS = {n: v['visual']['item'].replace('minecraft:', '') for n, v in c['atores'].items() if (v.get('visual') or {}).get('item')}
+for it in ITENS.values(): mod.faces(it, ()) if f'assets/minecraft/blockstates/{it}.json' in mundo.Z.namelist() else mod.textura('item/' + it)
+g0 = M.g.copy(); partes = [(mundo.malha(M, mod, tira=muda, sol=DIR), None)]; luzes = partes[0][0][4]; trocas = []
 for pos, l_ in muda.items():
     if not all(0 <= pos[i] - o < n for i, (o, n) in enumerate(((mundo.X0, mundo.NX), (mundo.Y0, mundo.NY), (mundo.Z0, mundo.NZ)))): continue
     g = (pos[0] - mundo.X0, pos[1] - mundo.Y0, pos[2] - mundo.Z0); orig = M.g[g]; est = [(0, orig)] + [(k, M.id(b)) for k, b in l_]
@@ -54,19 +69,92 @@ for pos, l_ in muda.items():
     M.g[g] = orig
 at = mod.atlas(); at.save(P / '_atlas.png'); IM = imagem(P / '_atlas.png'); MB = [material('bloco', IM, 0), material('recorte', IM, 1), material('vidro', IM, 2)]
 tipo = np.array([0 if mod.opaca(i) else 2 if mod.translucida(i) else 1 for i in range(len(mod.fila))])
-def faz_malha(nome, V, UV, C, T):
+def faz_malha(nome, V, UV, C, T, claro=None):
     n = len(V); me = bpy.data.meshes.new(nome); v = np.empty((n * 4, 3), 'f'); s = V.reshape(-1, 3); v[:, 0], v[:, 1], v[:, 2] = s[:, 0], -s[:, 2], s[:, 1]
     me.vertices.add(n * 4); me.vertices.foreach_set('co', v.ravel()); me.loops.add(n * 4); me.loops.foreach_set('vertex_index', np.arange(n * 4, dtype='i')); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, n * 4, 4, dtype='i'))
     me.polygons.foreach_set('material_index', tipo[T].astype('i')); me.uv_layers.new().data.foreach_set('uv', UV.astype('f').ravel()); k = C.reshape(-1, 7); tin = lin(k[:, :3])
     e1, e2 = V[:, 1] - V[:, 0], V[:, 3] - V[:, 0]; no = np.cross(e1, e2); no /= np.linalg.norm(no, axis=1, keepdims=True) + 1e-9; som = np.where(np.abs(no[:, 1]) > .7, np.where(no[:, 1] > 0, 1, .5), np.where(np.abs(no[:, 2]) > .7, .84, .68)); som = np.repeat(som, 4)
     amb = tin * luz_amb(k[:, 4], k[:, 5], k[:, 6]) * (k[:, 3] * som)[:, None]; um = np.ones((n * 4, 1), 'f')
+    if claro is not None: amb = tin * claro.reshape(-1, 3)
     for nm, cor in (('amb', amb), ('tinta', tin * .8)): me.color_attributes.new(nm, 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.hstack([cor, um]).astype('f').ravel())
     for m in MB: me.materials.append(m)
     me.update(); me.validate(); o = bpy.data.objects.new(nome, me); COL.objects.link(o); return o
-for (V, UV, C, T, _), quando in partes:
-    if len(V):
-        o = faz_malha('mundo', V, UV, C, T)
-        if quando: trocas.append((o, quando))
+VIVOS = []                                              # malhas cuja luz muda com o estado do cômodo: (objeto, tinta por canto, luz por estado)
+if LUZ:
+    cx = np.array(LUZ['sala'], float); nomes = M.nomes; med = np.zeros((len(nomes), 3)); lisa = lambda i: lin(np.array(mod.fila[i], float)[..., :3][np.array(mod.fila[i])[..., 3] > 20].mean(0) / 255) if (np.array(mod.fila[i])[..., 3] > 20).any() else np.zeros(3); TM = [lisa(i) for i in range(len(mod.fila))]
+    for i, nm in enumerate(nomes):
+        f = mod.faces(*nm) if nm[0] not in mundo.VAZIO else []
+        if f: med[i] = np.mean([TM[t] * (lin(np.array(mundo.TINTA['grama'])) if ti else 1) for *_, t, _, _, ti in [(q, u, t, n, c_, ti) for q, u, t, n, c_, ti in f]], 0)
+    cheio = np.zeros(len(nomes), bool)
+    for i, nm in enumerate(nomes):
+        f = mod.faces(*nm) if nm[0] not in mundo.VAZIO else []; cheio[i] = (len({x[4] for x in f if x[4]}) == 6 and all(mod.opaca(x[2]) or 'grass_block' in nm[0] for x in f)) or 'leaves' in nm[0] or 'iron_door' in nm[0]
+    QU = []; gs = []
+    for e in LUZ['estados']:
+        g = g0.copy(); kf = round(e['t'] * 30)
+        for pos, l_ in muda.items():
+            v = [b for k, b in l_ if k <= kf]
+            if v: g[pos[0] - mundo.X0, pos[1] - mundo.Y0, pos[2] - mundo.Z0] = M.id(v[-1])
+        QU.append(luz.Quarto(cheio[g], med[g], None, LUZ['sala'], LUZ['sol'], np.array(e['cor']) * e['sol'] / math.pi, e['ceu'], [(p, f, (1.0, .64, .34)) for p, f in LUZ['lampadas']], e['lamp'])); print('sol no chão da sala:', int((QU[-1].direta(np.stack(np.meshgrid(np.arange(cx[0], cx[3], .5), [cx[1] + .1], np.arange(cx[2], cx[5], .5), indexing='ij'), -1).reshape(-1, 3), np.array([[0, 1., 0]]).repeat(int((cx[3] - cx[0]) * (cx[5] - cx[2]) * 4), 0), True).max(1) > .8).sum()), 'pontos'); print(f'luz do estado {len(QU)}: {time.time() - T0:.1f}s', flush=True)
+    def dentro(V): m = V.mean(1); return ((m > cx[:3] - .02) & (m < cx[3:] + np.array((.02, .02, 1.02)))).all(1)
+    def fatia(V, UV, C, T, n=4):
+        """divide cada face da sala em n x n, para a luz ter degradê"""
+        k = np.linalg.norm(V[:, 1] - V[:, 0], axis=1) * np.linalg.norm(V[:, 3] - V[:, 0], axis=1) > .3; u = np.linspace(0, 1, n + 1); sa = [[], [], [], []]; bi = lambda A, a, b: (A[:, 0] * (1 - a) + A[:, 3] * a) * (1 - b) + (A[:, 1] * (1 - a) + A[:, 2] * a) * b
+        for i in range(n):
+            for j in range(n):
+                ca = ((u[i], u[j]), (u[i], u[j + 1]), (u[i + 1], u[j + 1]), (u[i + 1], u[j]))
+                for A, l_ in zip((V[k], UV[k], C[k]), sa): l_.append(np.stack([bi(A, a, b) for a, b in ca], 1))
+                sa[3].append(T[k])
+        return [np.concatenate([X[~k]] + l_) for X, l_ in zip((V, UV, C, T), sa)]
+    def ilumina(V):
+        nor = np.cross(V[:, 1] - V[:, 0], V[:, 3] - V[:, 0]); nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-9; N4 = np.repeat(nor, 4, 0); p = V.reshape(-1, 3); ce = np.floor(V.mean(1) - nor * .02) + .5; ce = np.repeat(ce, 4, 0); q = p + N4 * .03; ch_ = np.round(np.hstack([q, N4]), 3); un, inv = np.unique(ch_, axis=0, return_inverse=True); q, N_ = un[:, :3].copy(), un[:, 3:]
+        fr = q - np.floor(q); lo, hi = fr < .04, fr > .96; livre = np.abs(N_) < .5; O0 = QU[0].O                     # canto encostado em parede: afasta um tiquinho para não nascer dentro dela
+        for ax in range(3):
+            for sg, m in ((-1, lo[:, ax]), (1, hi[:, ax])):
+                m = m & livre[:, ax]; v = q.copy(); v[:, ax] += sg * .08; ix = np.floor(v - luz.ORI).astype(int); ok = m & ((ix >= 0) & (ix < O0.shape)).all(1); b = np.zeros(len(q), bool); b[ok] = np.any([Q_.O[tuple(ix[ok].T)] for Q_ in QU], 0); q[b, ax] = np.where(sg < 0, np.floor(q[b, ax]) + .06, np.ceil(q[b, ax]) - .06)
+        return np.stack([Q_.em(q, N_)[inv.ravel()].reshape(-1, 4, 3) for Q_ in QU], 1)
+for (V, UV, C, T, *_), quando in partes:
+    if not len(V): continue
+    if LUZ:
+        d = dentro(V)
+        if d.any():
+            v, u, k, tt = fatia(V[d], UV[d], C[d], T[d]); L_ = ilumina(v); o = faz_malha('sala', v, u, k, tt, L_[:, 0]); VIVOS.append((o, lin(k.reshape(-1, 7)[:, :3]), L_))
+            if quando: trocas.append((o, quando))
+        V, UV, C, T = V[~d], UV[~d], C[~d], T[~d]
+        if not len(V): continue
+    o = faz_malha('mundo', V, UV, C, T); o.visible_shadow = not LUZ      # lá fora não faz sombra: é o que mais pesava
+    if LUZ: k = C.reshape(-1, 7); VIVOS.append((o, lin(k[:, :3]), np.stack([.40 * (np.array(e['ceu']) * ((k[:, 5:6] / (4 - 3 * k[:, 5:6])) * k[:, 3:4] * .95 + .05) + np.array(e['cor']) * e['sol'] * .05 * k[:, 6:7]).reshape(-1, 4, 3) for e in LUZ['estados']], 1)))
+    if quando: trocas.append((o, quando))
+if LUZ:
+    gx, gy, gz = (np.arange(a, b) + .5 for a, b in zip(cx[:3], cx[3:])); PG = np.stack(np.meshgrid(gx, gy, gz, indexing='ij'), -1); pg = PG.reshape(-1, 3); CUBO = []
+    for Q_ in QU: CUBO.append(np.stack([Q_.em(pg, np.repeat(a[None], len(pg), 0), 96) for a in luz.N6], 1).reshape(*PG.shape[:3], 6, 3))
+    CUBO = np.stack(CUBO); FORA = .52 * np.stack([np.stack([.5 * np.array(e['ceu']) * (.75 + .25 * a[1]) + (np.array(e['cor']) * e['sol'] * .06) for a in luz.N6]) for e in LUZ['estados']]); print(f'luz pronta em {time.time() - T0:.1f}s', flush=True)
+    PESO = LUZ['pesos']
+    def pesos(t):
+        for (a, x), (b, y) in zip(PESO, PESO[1:]):
+            if t < b: u = min(1, max(0, (t - a) / (b - a))); u = u * u * (3 - 2 * u); return np.array(x) * (1 - u) + np.array(y) * u
+        return np.array(PESO[-1][1], float)
+    ULT = [None]
+    def sobe(E, g=1.42, e=.66):
+        """abre as sombras como um shader faz: o escuro clareia bastante, o claro quase não muda"""
+        l_ = np.maximum((E * np.array((.3, .55, .15))).sum(-1, keepdims=True), 1e-4); E = .68 * E + .32 * l_; G_ = sum(w * x.get('ganho', 1) for w, x in zip(WS, LUZ['estados'])); return E * (G_ * g * l_ ** (e + (1 - G_) * .5) / l_)
+    def luz_da_sala(t):
+        global WS; WS = pesos(t)
+        if ULT[0] is not None and np.abs(WS - ULT[0]).max() < 1e-4: return
+        ULT[0] = WS
+        for o, tin, L_ in VIVOS: a = np.ones((len(tin), 4), 'f'); a[:, :3] = tin * sobe(np.tensordot(L_, WS, ((1,), (0,))).reshape(-1, 3)); o.data.attributes['amb'].data.foreach_set('color', a.ravel()); o.data.update(); o.data.update_tag(); o.update_tag()
+        e = [sum(w * np.array(x[k], float) for w, x in zip(WS, LUZ['estados'])) for k in ('sol', 'cor', 'topo', 'baixo')]; sl.energy = float(e[0]); sl.color = tuple(e[1]); CEU_N[0].inputs[6].default_value = (*lin(e[3]), 1); CEU_N[0].inputs[7].default_value = (*lin(e[2]), 1); CEU_N[1].inputs[1].default_value = 1
+    def cubo(p):
+        i = (np.array(p) - cx[:3] - .5); mx = np.array(CUBO.shape[1:4]) - 1; f_ = max(0, float(np.max(np.concatenate([-.5 - i, i - mx - .5])))); i = np.clip(i, 0, mx); a = np.floor(i).astype(int); b = np.minimum(a + 1, mx); w = i - a; r = 0
+        for x, wx in ((a[0], 1 - w[0]), (b[0], w[0])):
+            for y, wy in ((a[1], 1 - w[1]), (b[1], w[1])):
+                for z, wz in ((a[2], 1 - w[2]), (b[2], w[2])): r = r + CUBO[:, x, y, z] * (wx * wy * wz)
+        r = r * (1 - min(1, f_)) + FORA * min(1, f_); r = sobe(np.tensordot(WS, r, (0, 0)), 1.62, .62); return .20 * r + .80 * r.mean(-1, keepdims=True) * np.array((1.03, 1.0, .97)) * 1.24      # no boneco a luz é mais branca: roupa clara não pode parecer pele
+    def acende(obs, p, liso=False):
+        a = cubo(p)
+        if liso: a = np.repeat((a.mean(0) * 1.6)[None], 6, 0)
+        for o in obs:
+            for i in range(6): o[f'a{i}'] = tuple(float(x) for x in a[i])
+            o.update_tag()
 
 # ---------- bonecos: as mesmas caixas do Minecraft
 def caixa(u, v, de, tam, inf, tx, W=128, H=256):
@@ -88,7 +176,8 @@ def mat(px=0, py=0, pz=0, rx=0, ry=0, rz=0, ex=1, ey=1, ez=1): m = gira(rx, ry, 
 BASE = dict(cabeca=(0, 0, 0), corpo=(0, 0, 0), direito=(-5, 2, 0), esquerdo=(5, 2, 0), pdireita=(-1.9, 12, 0), pesquerda=(1.9, 12, 0)); ELENCO = {}
 for nome, a in c['atores'].items():
     v = a.get('visual')
-    if not v or v.get('item'): continue
+    if v and v.get('item'): continue
+    if not v: continue
     br = P / v['brilho'] if v.get('brilho') else None; mt = material(nome, imagem(P / v['textura']), 1, True, imagem(br) if br and br.exists() else None); fino = v.get('fino'); tx = np.array(mundo.Image.open(P / v['textura']).convert('RGBA').crop((0, 0, 128, 256)))[..., 3]; bx = 3 if fino else 4
     CX = dict(cabeca=[(0, 0, (-4, -8, -4), (8, 8, 8), 0), (32, 0, (-4, -8, -4), (8, 8, 8), .5)], corpo=[(16, 16, (-4, 0, -2), (8, 12, 4), 0), (16, 32, (-4, 0, -2), (8, 12, 4), .25)], direito=[(40, 16, (-2 if fino else -3, -2, -2), (bx, 12, 4), 0), (40, 32, (-2 if fino else -3, -2, -2), (bx, 12, 4), .25)],
               esquerdo=[(32, 48, (-1, -2, -2), (bx, 12, 4), 0), (48, 48, (-1, -2, -2), (bx, 12, 4), .25)], pdireita=[(0, 16, (-2, 0, -2), (4, 12, 4), 0), (0, 32, (-2, 0, -2), (4, 12, 4), .25)], pesquerda=[(16, 48, (-2, 0, -2), (4, 12, 4), 0), (0, 48, (-2, 0, -2), (4, 12, 4), .25)])
@@ -97,6 +186,41 @@ for nome, a in c['atores'].items():
         me = bpy.data.meshes.new(d['nome']); x, y, z = d['x'], d['y'], d['z']; w, h_ = d['larg'], d['alt']; me.from_pydata([(-q[0] / 16, -q[1] / 16, q[2] / 16) for q in ((x, y + h_, z), (x + w, y + h_, z), (x + w, y, z), (x, y, z))], [], [(0, 1, 2, 3)]); me.uv_layers.new().data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1]); me.materials.append(material(d['nome'], imagem(P / d['arquivo']), 3, True)); o = bpy.data.objects.new(d['nome'], me); COL.objects.link(o); ad.append((d, o))
     # o que é todo transparente na textura nem entra na conta
     ELENCO[nome] = (v, obs, ad)
+ITOB = {}
+def item_malha(it):
+    vs, uv, k = [], [], mod.lado
+    if f'assets/minecraft/blockstates/{it}.json' in mundo.Z.namelist():
+        for q, u, t, *_ in mod.faces(it, ()): vs += [tuple((x - .5) * .5 for x in p) for p in q]; uv += [((t % k + min(.9999, max(.0001, a))) / k, 1 - (t // k + min(.9999, max(.0001, b))) / k) for a, b in u]
+    else:
+        t = mod.textura('item/' + it); al = np.array(mod.fila[t])[..., 3] > 25; g = lambda x, y: 0 <= x < 16 and 0 <= y < 16 and al[y, x]; e = 1 / 32
+        for y in range(16):
+            for x in range(16):
+                if not al[y, x]: continue
+                x0, x1, y0, y1 = x / 16 - .5, (x + 1) / 16 - .5, .5 - (y + 1) / 16, .5 - y / 16; F = [((x0, y0, e), (x1, y0, e), (x1, y1, e), (x0, y1, e)), ((x1, y0, -e), (x0, y0, -e), (x0, y1, -e), (x1, y1, -e))]
+                if not g(x - 1, y): F.append(((x0, y0, -e), (x0, y0, e), (x0, y1, e), (x0, y1, -e)))
+                if not g(x + 1, y): F.append(((x1, y0, e), (x1, y0, -e), (x1, y1, -e), (x1, y1, e)))
+                if not g(x, y - 1): F.append(((x0, y1, e), (x1, y1, e), (x1, y1, -e), (x0, y1, -e)))
+                if not g(x, y + 1): F.append(((x0, y0, -e), (x1, y0, -e), (x1, y0, e), (x0, y0, e)))
+                for f in F: vs += f; uv += [((t % k + (x + .5) / 16) / k, 1 - (t // k + (y + .5) / 16) / k)] * 4
+    me = bpy.data.meshes.new(it); me.from_pydata(vs, [], [tuple(range(i, i + 4)) for i in range(0, len(vs), 4)]); me.uv_layers.new().data.foreach_set('uv', np.array(uv, 'f').ravel()); me.materials.append(MITEM); return me
+MITEM = material('item', IM, 1, True); MIT = {}
+def itens(q):
+    for nome, it in ITENS.items():
+        a = q['atores'].get(nome); pc = {} if a is None or a['p'][1] < -90 else a.get('pecas') or {}; tem = ITOB.setdefault(nome, {})
+        for n, o in tem.items():
+            if n not in pc and not o.hide_render: o.hide_render = True
+        if not pc: continue
+        W = np.eye(4); W[:3, 3] = a['p']; W = W @ gira(0, 180 - a['giro'], 0); t = np.eye(4); t[1, 3] = -1.501; W = W @ np.diag([-1, -1, 1, 1.]) @ t; ob = []
+        for n, u in pc.items():
+            if u[6] < .01:
+                if n in tem: tem[n].hide_render = True
+                continue
+            if n not in tem:
+                if it not in MIT: MIT[it] = item_malha(it)
+                tem[n] = bpy.data.objects.new(f'{nome}.{n}', MIT[it]); COL.objects.link(tem[n])
+            o = tem[n]; o.hide_render = False; m = W @ mat(*u[3:6]) @ gira(0, 0, 180) @ gira(0, u[1], 0) @ gira(u[0], 0, 0) @ gira(0, 0, u[2]) @ np.diag([*u[6:9], 1.]); o.matrix_world = Matrix((B @ m).tolist())
+            if LUZ: acende([o], m[:3, 3])
+            else: o.color = (*luz_amb(*luz_em(m[:3, 3])).ravel()[:3], 0)
 def luz_em(p):
     i = [min(n - 1, max(0, int(math.floor(a)) - o)) for a, o, n in zip(p, (mundo.X0, mundo.Y0, mundo.Z0), (mundo.NX, mundo.NY, mundo.NZ))]; return np.array(float(luzes[0][tuple(i)]) / 15), np.array(float(luzes[1][tuple(i)]) / 15)
 VIRA = np.diag([-1., -1, 1, 1])                       # a virada do modelo já vai na malha: girar 180 graus exatos confunde o Blender e a peça some
@@ -127,6 +251,7 @@ def bonecos(q):
                 p = pai[n]; g = p.get('giro') or (0, 0, 0); u = pc.get(n) or (0, 0, 0, 0, 0, 0, 1, 1, 1); mz[n] = mz[p['pai']] @ mat(*(i + j for i, j in zip(p['eixo'], u[3:6])), *(i + j for i, j in zip(g, u[:3])), *u[6:9]); some = u[7] <= .01 or u[6] <= .01 or p['pai'] in morto
                 if some: morto.add(n)
             poe(o, mz[n], some); o.color = cor
+        if LUZ: hc = (W @ mat(0, 8, 0))[:3, 3]; acende([o for _, o in obs if not o.hide_render], hc); acende([o for _, o in ad], hc, True)
         for d, o in ad:
             u = pc.get(d['nome']); some = u is None or u[6] < .01
             if not some: poe(o, mz[d['pai']] @ mat(*u[3:6]), False); o.color = (*cor[:3], u[6])
@@ -134,14 +259,33 @@ def bonecos(q):
 
 # ---------- céu, sol e câmera
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; bg = next(x for x in n if x.type == 'BACKGROUND'); bg.inputs[0].default_value = (*lin(FUNDO), 1); w.cycles.sampling_method = 'NONE'
+if LUZ:                                                 # o céu é uma redoma pintada: se fosse o "mundo" do Blender, vazaria luz azul para dentro da casa
+    bg.inputs[0].default_value = (0, 0, 0, 1); mc = bpy.data.materials.new('ceu'); n_, l_ = liga(mc); o_ = n_.new('ShaderNodeOutputMaterial'); bg2 = n_.new('ShaderNodeEmission'); ge = n_.new('ShaderNodeNewGeometry'); sx = n_.new('ShaderNodeSeparateXYZ'); mr = n_.new('ShaderNodeMapRange'); mr.inputs[1].default_value = -20; mr.inputs[2].default_value = 330; mx = n_.new('ShaderNodeMix'); mx.data_type = 'RGBA'; l_.new(ge.outputs['Position'], sx.inputs[0]); l_.new(sx.outputs['Z'], mr.inputs[0]); l_.new(mr.outputs[0], mx.inputs[0]); l_.new(mx.outputs[2], bg2.inputs[0]); l_.new(bg2.outputs[0], o_.inputs[0]); CEU_N = (mx, bg2)
+    v_, f_ = [], []; NR = 24
+    for zz, rr in ((-120, 780), (0, 790), (60, 780), (180, 750), (330, 690), (560, 420), (640, 1)): v_ += [(rr * math.cos(k * 2 * math.pi / NR), rr * math.sin(k * 2 * math.pi / NR), zz) for k in range(NR)]
+    for a_ in range(6): f_ += [(a_ * NR + k, (a_ + 1) * NR + k, (a_ + 1) * NR + (k + 1) % NR, a_ * NR + (k + 1) % NR) for k in range(NR)]
+    me = bpy.data.meshes.new('ceu'); me.from_pydata(v_, [], f_); me.materials.append(mc); o = bpy.data.objects.new('ceu', me); COL.objects.link(o); o.visible_shadow = False
 sl = bpy.data.lights.new('sol', 'SUN'); sl.energy = SOL; sl.angle = .02; sl.color = (1, .90, .74) if dia > .5 else (1, .62, .36) if dia > .1 else (.6, .7, 1); so = bpy.data.objects.new('sol', sl); COL.objects.link(so); so.rotation_euler = (math.radians(24), AN, 0)
-cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); COL.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.clip_start = .03; cd.clip_end = 300
+RAIO = []
+if LUZ:
+    d_ = np.array(LUZ['sol'], float) / np.linalg.norm(LUZ['sol']); so.rotation_euler = Matrix((B[:3, :3] @ np.stack([np.cross((0, 1, 0), d_) / np.linalg.norm(np.cross((0, 1, 0), d_)), np.cross(d_, np.cross((0, 1, 0), d_) / np.linalg.norm(np.cross((0, 1, 0), d_))), d_], 1)).tolist()).to_euler(); sl.angle = .003
+    # nuvens do jogo, lá no alto
+    ni = mundo.Image.open(mundo.Z.open('assets/minecraft/textures/environment/clouds.png')).convert('RGBA'); ni.putdata([(255, 255, 255, 215 if p[3] > 10 else 0) for p in ni.getdata()]); ni.save(P / '_nuvens.png'); me = bpy.data.meshes.new('nuvens'); R_ = 700; me.from_pydata([(-R_, -R_, 40), (R_, -R_, 40), (R_, R_, 40), (-R_, R_, 40)], [], [(0, 1, 2, 3)]); me.uv_layers.new().data.foreach_set('uv', [0, 0, .75, 0, .75, .75, 0, .75]); mn = bpy.data.materials.new('nuvens'); n_, l_ = liga(mn); o_ = n_.new('ShaderNodeOutputMaterial'); ti = n_.new('ShaderNodeTexImage'); ti.image = imagem(P / '_nuvens.png'); ti.interpolation = 'Closest'; e_ = n_.new('ShaderNodeEmission'); tr = n_.new('ShaderNodeBsdfTransparent'); mi = n_.new('ShaderNodeMixShader'); l_.new(ti.outputs['Alpha'], mi.inputs[0]); l_.new(tr.outputs[0], mi.inputs[1]); l_.new(e_.outputs[0], mi.inputs[2]); l_.new(mi.outputs[0], o_.inputs[0]); mn.surface_render_method = 'BLENDED'; me.materials.append(mn); NUV = bpy.data.objects.new('nuvens', me); COL.objects.link(NUV); NUV.visible_shadow = False; NUVE = e_
+    # feixe de sol que entra pela janela
+    mf = bpy.data.materials.new('feixe'); n_, l_ = liga(mf); o_ = n_.new('ShaderNodeOutputMaterial'); vc = n_.new('ShaderNodeVertexColor'); vc.layer_name = 'c'; e_ = n_.new('ShaderNodeEmission'); FEI = e_; l_.new(vc.outputs[0], e_.inputs[0]); tr = n_.new('ShaderNodeBsdfTransparent'); a_ = n_.new('ShaderNodeAddShader'); l_.new(tr.outputs[0], a_.inputs[0]); l_.new(e_.outputs[0], a_.inputs[1]); l_.new(a_.outputs[0], o_.inputs[0]); mf.surface_render_method = 'BLENDED'
+    for rr in LUZ['raios']:
+        a, b = np.array(rr['a'], float), np.array(rr['b'], float); v_, cr = [], []; ax = 0 if a[0] != b[0] else 2
+        for k_ in np.linspace(.04, .96, 9):
+            u_ = a[ax] + (b[ax] - a[ax]) * k_; p0, p1 = a.copy(), a.copy(); p0[ax] = p1[ax] = u_; p1[1] = b[1]; q0, q1 = p0 - d_ * rr['comp'], p1 - d_ * rr['comp']; v_ += [p0, p1, q1, q0]; cr += [1, 1, 0, 0]
+        for k_ in np.linspace(.1, .9, 5):
+            u_ = a[1] + (b[1] - a[1]) * k_; p0, p1 = a.copy(), b.copy(); p0[1] = p1[1] = u_; q0, q1 = p0 - d_ * rr['comp'], p1 - d_ * rr['comp']; v_ += [p0, p1, q1, q0]; cr += [1, 1, 0, 0]
+        v_ = np.array(v_); me = bpy.data.meshes.new('feixe'); me.from_pydata([(p[0], -p[2], p[1]) for p in v_], [], [tuple(range(i, i + 4)) for i in range(0, len(v_), 4)]); ca = me.color_attributes.new('c', 'FLOAT_COLOR', 'CORNER'); ca.data.foreach_set('color', np.array([(x * 1., x * .80, x * .50, 1) for x in cr], 'f').ravel()); me.materials.append(mf); o = bpy.data.objects.new('feixe', me); COL.objects.link(o); o.visible_shadow = False; RAIO.append((o, rr['janelas']))
+cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); COL.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.clip_start = .03; cd.clip_end = 900
 def camera(q):
     x, y, z, g, i = q['cam'][:5]; m = np.eye(4); g, i = math.radians(g), math.radians(i); f = np.array((-math.sin(g) * math.cos(i), -math.sin(i), math.cos(g) * math.cos(i))); d = np.cross(f, (0, 1, 0)); d /= np.linalg.norm(d); u = np.cross(d, f); m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = d, u, -f, (x, y + 1.62, z); cam.matrix_world = Matrix((B @ m).tolist()); cd.angle = math.radians(q.get('fov') or 70)
 
 # ---------- partículas do jogo
-SPR = dict(poof='generic_5', cloud='generic_6', smoke='generic_4', large_smoke='generic_6', campfire_cosy_smoke='big_smoke_3', white_ash='generic_0', ash='generic_0', heart='heart', angry_villager='angry', happy_villager='glint', crit='critical_hit', enchanted_hit='enchanted_hit', flame='flame', soul_fire_flame='soul_fire_flame', note='note', end_rod='glitter_4', glow='glow', cherry_leaves='cherry_3', splash='splash_1', bubble='bubble', totem_of_undying='glitter_5', firework='spark_4', explosion='explosion_5', lava='lava', snowflake='generic_1', item_snowball='generic_2', wax_on='glow', electric_spark='glow', dust_plume='generic_4')
-VIDA = dict(heart=30, cherry_leaves=90, end_rod=60, glow=35, white_ash=60, ash=60, campfire_cosy_smoke=90, flame=28, note=20); TAM = dict(heart=.28, large_smoke=.35, campfire_cosy_smoke=.45, explosion=1.2, poof=.17, cloud=.2, angry_villager=.3, note=.25); BRILHA = {'flame', 'soul_fire_flame', 'end_rod', 'glow', 'lava', 'firework', 'totem_of_undying', 'electric_spark'}
+VIDA = dict(heart=30, cherry_leaves=90, end_rod=60, glow=35, white_ash=60, ash=60, campfire_cosy_smoke=90, flame=28, note=20); TAM = dict(heart=.15, large_smoke=.35, campfire_cosy_smoke=.45, explosion=1.2, poof=.17, cloud=.2, angry_villager=.3, note=.25); BRILHA = {'flame', 'soul_fire_flame', 'end_rod', 'glow', 'lava', 'firework', 'totem_of_undying', 'electric_spark'}
 PART, MP = [], {}
 for i, q in enumerate(Q):
     for e in q.get('eventos') or []:
@@ -163,17 +307,22 @@ def particulas(i, q):
         if nm in ('white_ash', 'ash', 'cherry_leaves'): pos[1] -= .02 * t; e = tam
         elif nm in ('poof', 'cloud', 'smoke', 'large_smoke', 'flame', 'campfire_cosy_smoke'): pos[1] += .012 * t
         m = np.eye(4); m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = d * e, u * e, -f * e, pos; o.hide_render = False; o.matrix_world = Matrix((B @ m).tolist()); c_ = (1.3,) * 3 if nm in BRILHA else luz_amb(*luz_em(pos)).ravel()[:3]; o.color = (*c_, min(1, 3 * (1 - x)))
+        if LUZ: acende([o], pos) if nm not in BRILHA | {'heart', 'angry_villager', 'note'} else [o.__setitem__(f'a{i_}', (1., 1., 1.)) for i_ in range(6)]
 
 # ---------- gravação
 import os
 r = sc.render; EV = os.environ.get('MOTOR') == 'eevee'; r.engine = 'BLENDER_EEVEE' if EV else 'CYCLES'; k = sc.cycles; k.device = 'CPU'; k.samples = AM; k.use_adaptive_sampling = False; k.use_denoising = False; k.max_bounces = 0; k.diffuse_bounces = k.glossy_bounces = k.transmission_bounces = 0; k.transparent_max_bounces = 12; k.pixel_filter_type = 'BLACKMAN_HARRIS'; k.caustics_reflective = k.caustics_refractive = False
-if EV: sc.eevee.taa_render_samples = AM; sc.eevee.use_raytracing = False
-r.resolution_x, r.resolution_y, r.resolution_percentage = L, A, 100; r.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 10
+if EV: sc.eevee.taa_render_samples = AM; sc.eevee.use_raytracing = False; sc.eevee.shadow_ray_count = 1; sc.eevee.shadow_step_count = 2; sc.eevee.shadow_resolution_scale = .5
+r.resolution_x, r.resolution_y, r.resolution_percentage = L, A, 100; r.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = .55 if LUZ else 0; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 10
 print(f'cena montada em {time.time() - T0:.1f}s', flush=True)
 for i in range(int(QS.split('-')[0]), int(QS.split('-')[1]) + 1) if '-' in QS else map(int, QS.split(',')):
     f = SAI / f'{i:05d}.png'
     if f.exists() and '-' in QS: continue
-    t = time.time(); q = Q[i]; camera(q); bonecos(q); particulas(i, q)
+    t = time.time(); q = Q[i]; camera(q)
+    if LUZ:
+        luz_da_sala(i / 30); FEI.inputs[1].default_value = .0062 * sl.energy; NUVE.inputs[1].default_value = min(1, .12 + sl.energy / 4.2)
+        for o, jn in RAIO: o.hide_render = not any(a <= i / 30 < b for a, b in jn)
+    bonecos(q); itens(q); particulas(i, q)
     for o, qd in trocas:
         some = not any(a <= i < b for a, b in qd)
         if o.hide_render != some: o.hide_render = some

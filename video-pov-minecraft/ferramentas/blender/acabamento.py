@@ -1,0 +1,32 @@
+"""Título com a letra do Minecraft e pálpebras de quem filma, direto nos quadros. Uso: acabamento.py <cena> <pasta dos quadros crus> "linha 1" "linha 2" """
+import sys, json, zipfile, math
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+from PIL import Image, ImageFilter
+P, CRU, L1, L2 = Path(sys.argv[1]), Path(sys.argv[1]) / sys.argv[2], sys.argv[3], sys.argv[4]; (P / 'quadros').mkdir(exist_ok=True); PAL = json.loads((P / 'palpebra.json').read_text()) if (P / 'palpebra.json').exists() else []
+with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z, z.open('assets/minecraft/textures/font/ascii.png') as f: FT = np.array(Image.open(f).convert('RGBA'))[..., 3] > 100
+def texto(t, cor, k):
+    """desenha com a fonte do jogo, sombra e contorno"""
+    ls = []
+    for c in t:
+        if c == ' ': ls.append(np.zeros((8, 4), bool)); continue
+        n = ord(c); g = FT[n // 16 * 8:n // 16 * 8 + 8, n % 16 * 8:n % 16 * 8 + 8]; w = np.nonzero(g.any(0))[0].max() + 1; ls.append(np.pad(g[:, :w], ((0, 0), (0, 1))))
+    m = np.concatenate(ls, 1); m = np.pad(m, 2); a = Image.fromarray((m * 255).astype('uint8')).resize((m.shape[1] * k, m.shape[0] * k), 0); o = Image.new('RGBA', a.size); s = Image.new('L', a.size); s.paste(a, (k // 2 + 1, k // 2 + 1)); bo = a.filter(ImageFilter.MaxFilter(2 * (k // 3) + 1)); o.paste((20, 14, 30, 255), (0, 0), bo); o.paste((20, 14, 30, 255), (0, 0), s); o.paste((*cor, 255), (0, 0), a); return o
+A, B = texto(L1, (255, 255, 255), 8), texto(L2, (255, 214, 40), 15); TT = Image.new('RGBA', (1080, A.height + B.height)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 10), B)
+YY, XX = np.mgrid[0:1920, 0:1080]; CURV = ((XX - 540) / 540.) ** 2 * 170
+def fecha(t):
+    for (a, x), (b, y) in zip(PAL, PAL[1:]):
+        if a <= t < b: u = (t - a) / (b - a); u = u * u * (3 - 2 * u); return x + (y - x) * u
+    return 0
+def faz(k):
+    t = k / 30; im = Image.open(CRU / f'{k:05d}.png').convert('RGB')
+    if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
+    f = fecha(t)
+    if f > .002: a = np.array(im, 'f'); cima = f * 1100 - CURV * (1 - f) - YY; baixo = YY - (1920 - f * 1000 + CURV * (1 - f)); s = np.clip(np.maximum(cima, baixo) / 60 + .5, 0, 1)[..., None]; im = Image.fromarray((a * (1 - s) + np.array((14, 7, 10)) * s).astype('uint8'))
+    if t < 3.0: e = 1 + .35 * math.exp(-t * 9) * math.cos(t * 22); al = min(1, (3.0 - t) / .25); w = TT.resize((int(1080 * e), int(TT.height * e)), 0); w.putalpha(w.getchannel('A').point(lambda v: int(v * al))); im.paste(w, (540 - w.width // 2, 300 - w.height // 2 + 60), w)
+    im.save(P / 'quadros' / f'{k:05d}.png', compress_level=1)
+if __name__ == '__main__':
+    n = len(list(CRU.glob('*.png')))
+    with ProcessPoolExecutor(4) as ex: list(ex.map(faz, range(n), chunksize=16))
+    print('acabamento em', n, 'quadros')
