@@ -691,3 +691,8 @@ def rastro_de_cores(p, partes=7):
     """as cores roubadas atravessando o céu: r<cor>_<pedaço> e a cabeça acesa"""
     t = Tela(99); [t.peca(f'r{c}_{i}', 'corpo', cor_, (-1, -7, -1), (2, 14, 2), brilha=True) for c, cor_ in enumerate(CORES_DO_MUNDO) for i in range(partes)]
     [t.peca(f'k{i}', 'corpo', '#ffffff', (-2, -2, -2), (4, 4, 4), brilha=True) for i in range(3)]; return t.salvar(p, 'rastro')
+def coroa(p):
+    """coroinha dourada; "aro" gira tudo"""
+    t = Tela(71); t.peca('aro', 'corpo', '#f2b82e', (-2.6, -1.2, -2.6), (5.2, 1.4, 5.2), (0, 24, 0), brilha=False)
+    for i, (x, z) in enumerate(((-2.4, -2.4), (0, -2.5), (2.4, -2.4), (-2.4, 2.4), (0, 2.5), (2.4, 2.4), (-2.5, 0), (2.5, 0))): t.peca(f'p{i}', 'aro', '#ffd457' if i % 2 else '#f2b82e', (-.5, -3.2, -.5), (1, 2.2, 1), (x, 0, z), infla=-.1)
+    t.peca('rubi', 'aro', '#e0364a', (-.5, -1, -3), (1, 1, 1), infla=.05); return t.salvar(p, 'coroa')
