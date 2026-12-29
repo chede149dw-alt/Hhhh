@@ -126,6 +126,7 @@ public final class Combate {
 
     // ---------------------------------------------------------------- defesa
     private static boolean defender(ServerPlayer j, DamageSource f, float q) {
+        if (f.getEntity() instanceof Player a && br.chede.sinopartido.core.Grupo.juntos(a, j)) return false;
         Dados d = Progresso.de(j);
         if (!d.temJuramento() || f.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
         if (d.caminho != br.chede.sinopartido.core.Caminho.BASTIAO && f.getEntity() != null) for (net.minecraft.world.entity.player.Player o : j.level().players()) if (o != j && o.distanceToSqr(j) < 100 && Progresso.de(o).caminho == br.chede.sinopartido.core.Caminho.BASTIAO) {
@@ -209,6 +210,7 @@ public final class Combate {
         if (e instanceof Companheiro c) return c.dono() != autor && !c.cativo() && c.getTarget() == autor;
         if (e instanceof Morador m) return m.getTarget() == autor;
         if (e instanceof Tatuacu t && t.isTame()) return false;
+        if (e instanceof Player p && autor instanceof Player a && br.chede.sinopartido.core.Grupo.juntos(a, p)) return false;
         if (e instanceof Player p) return autor instanceof Player a && a.canHarmPlayer(p) && !p.isCreative() && autor.getServer() != null && autor.getServer().isPvpAllowed() && Progresso.de(p).temJuramento() && p.getLastHurtMob() == autor;
         if (e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame()) return false;
         return !(v instanceof net.minecraft.world.entity.decoration.ArmorStand);

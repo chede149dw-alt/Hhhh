@@ -45,6 +45,8 @@ public final class Registros {
     // ---------------------------------------------------------------- componentes de item
     public static final DataComponentType<Integer> RUNA = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("runa"),
             DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+    public static final DataComponentType<Integer> QUALIDADE = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("qualidade"),
+            DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DataComponentType<Integer> TEMPERA = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("tempera"), DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DataComponentType<Integer> FORMA = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("forma"), DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
     public static final DataComponentType<Integer> REFINO = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, SinoPartido.id("refino"), DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
@@ -65,6 +67,7 @@ public final class Registros {
     public static final SoundEvent SOM_ESQUIVA = som("esquiva");
     public static final SoundEvent SOM_NIVEL = som("nivel");
     public static final SoundEvent SOM_CORRENTE = som("corrente");
+    public static final SoundEvent MUSICA_CIDADE = som("musica_cidade"), MUSICA_BADALADA = som("musica_badalada"), MUSICA_CHEFE = som("musica_chefe");
 
     private static SoundEvent som(String n) {
         return Registry.register(BuiltInRegistries.SOUND_EVENT, SinoPartido.id(n), SoundEvent.createVariableRangeEvent(SinoPartido.id(n)));
@@ -92,6 +95,8 @@ public final class Registros {
     public static final Block BARREIRA = bloco("barreira_de_eco", new net.minecraft.world.level.block.TransparentBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST).strength(-1f, 3600000f).lightLevel(s -> 9).noOcclusion().noLootTable()));
     public static final Block AMPULHETA = bloco("ampulheta", new Ampulheta(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(2f, 6f).lightLevel(s -> 7).noOcclusion()));
     public static final net.minecraft.world.level.block.entity.BlockEntityType<SeloEntidade> SELO_ENTIDADE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, SinoPartido.id("selo"), net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(SeloEntidade::new, SELO).build(null));
+    public static final Block FOGAREIRO = bloco("fogareiro", new Fogareiro(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.LANTERN).strength(1.5f, 4f).lightLevel(x -> 9).noOcclusion()));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<FogareiroEntidade> FOGAREIRO_ENTIDADE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, SinoPartido.id("fogareiro"), net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(FogareiroEntidade::new, FOGAREIRO).build(null));
     public static final Block ROCHA_CADENTE = bloco("rocha_cadente", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3f, 8f).lightLevel(s -> 3).requiresCorrectToolForDrops()));
     public static final Block NUCLEO_CADENTE = bloco("nucleo_cadente", new DropExperienceBlock(UniformInt.of(6, 12), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).sound(SoundType.AMETHYST).strength(5f, 8f).lightLevel(s -> 14).requiresCorrectToolForDrops()));
 
@@ -135,6 +140,10 @@ public final class Registros {
     public static final Item OVO_ONCA = item("ovo_de_onca_brasa", new OvoOncaItem());
     public static final Map<String, Item> PLANTAS = new LinkedHashMap<>();
     static { for (String n : new String[]{"casa", "ferreiro", "torre_mago", "feira", "horta", "estalagem"}) PLANTAS.put(n, item("planta_" + n, new PlantaItem(n))); }
+    /** Caça, piranha, raiz, esporo, asa e gelo, nesta ordem. */
+    public static final java.util.List<Item> INGREDIENTES = java.util.stream.Stream.of("carne_de_caca", "file_de_piranha", "raiz_brava", "chapeu_de_esporo", "asa_de_morcegal", "gelo_doce").map(n -> (Item) item(n, new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.2f).build())))).toList();
+    public static final java.util.List<Item> PRATOS = java.util.Arrays.stream(br.chede.sinopartido.core.Receita.values()).map(r -> (Item) item(r.id(), new PratoItem(r))).toList();
+    public static final Item GOROROBA = item("gororoba", new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.2f).effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION, 160), 0.5f).build())));
     public static final Item CHAVE_PARTIDA = item("chave_partida", new Item(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(8)));
     /** Um por chefe de masmorra, na ordem dos temas, e o do Reverso. Funcionam na outra mão. */
     public static final java.util.List<Item> TALISMAS = java.util.List.of(

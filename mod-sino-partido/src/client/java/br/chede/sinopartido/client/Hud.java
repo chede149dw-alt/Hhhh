@@ -66,6 +66,14 @@ public final class Hud {
         if (d.eco > 0) { int a = (int) (60 + 40 * Mth.sin(mc.level.getGameTime() * .3f)); g.fillGradient(0, 0, L, 26, a << 24 | 0xB02A4A, 0xB02A4A); g.fillGradient(0, A - 26, L, A, 0xB02A4A, a << 24 | 0xB02A4A); }
         if (d.rachadura > 0) { Ui.icone(g, "eco", 6, 53 + (L / 2 - 91 < 154 ? 22 : 0), 14); barra(g, 23, 58 + (L / 2 - 91 < 154 ? 22 : 0), 60, 4, d.rachadura / 100, 0xFFE05070, 0xFF7A1C34, "", f); }
 
+        if (!Estado.grupo.isEmpty()) { // grupo
+            int gy = d.tutorial < br.chede.sinopartido.core.Tutorial.FIM ? 122 : 60 + (L / 2 - 91 < 154 ? 22 : 0) + (d.rachadura > 0 ? 14 : 0);
+            for (int i = 0; i < Estado.grupo.size(); i++, gy += 23) {
+                var t = Estado.grupo.getCompound(i); Ui.painel(g, 6, gy, 104, 21); Ui.icone(g, "juramento_" + Juramento.de(t.getInt("juramento")).id, 8, gy + 2, 16); float vi = t.getFloat("vida"); int di = t.getInt("dist");
+                g.pose().pushPose(); g.pose().translate(27, gy + 3, 0); g.pose().scale(.75f, .75f, 1); g.drawString(f, f.plainSubstrByWidth(t.getString("nome"), 74) + " §7" + t.getInt("nivel"), 0, 0, vi <= 0 ? 0xFF8A8A92 : 0xFFE8E0C8); if (di != 0) { String q = di < 0 ? "…" : di + "m"; g.drawString(f, q, 102 - f.width(q), 0, 0xFF9AA0B0); } g.pose().popPose();
+                barra(g, 27, gy + 11, 78, 4, vi, vi > .35f ? 0xFF7FD04A : 0xFFF05A4A, vi > .35f ? 0xFF3A7A24 : 0xFF8A2420, "", f); barra(g, 27, gy + 16, 78, 2, t.getFloat("mana"), 0xFF4FA8F0, 0xFF2456A0, "", f);
+            }
+        }
         if (d.tutorial < br.chede.sinopartido.core.Tutorial.FIM) { // começo guiado
             int ty = 56 + (L / 2 - 91 < 154 ? 22 : 0) + (d.rachadura > 0 ? 14 : 0); Component t = Component.translatable("tutorial.sinopartido." + d.tutorial, SinoPartidoClient.FALAR.getTranslatedKeyMessage(), SinoPartidoClient.ESQUIVA.getTranslatedKeyMessage(), SinoPartidoClient.RODA.getTranslatedKeyMessage());
             var ls = f.split(t, 170); Ui.painel(g, 6, ty, 142, 16 + ls.size() * 8); g.pose().pushPose(); g.pose().translate(12, ty + 5, 0); g.pose().scale(.8f, .8f, 1); g.drawString(f, Component.translatable("tutorial.sinopartido.passo", d.tutorial + 1, 6), 0, 0, 0xFF5FF0D0); for (int i = 0; i < ls.size(); i++) g.drawString(f, ls.get(i), 0, 11 + i * 10, 0xFFE8E0C8); g.pose().popPose();

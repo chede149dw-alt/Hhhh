@@ -101,6 +101,7 @@ public class SeloEntidade extends BlockEntity {
         for (ServerPlayer j : dentro(l, 4)) { // cada pessoa recebe a própria parte
             Dados d = Progresso.de(j); Carteira.dar(j, tipo == Masmorra.CHEFE ? 60 : 8 + d.nivel / 4); Progresso.ganharXp(j, tipo == Masmorra.CHEFE ? 400 + d.nivel * 30 : 40 + d.nivel * 8);
             t.getRandomItems(new LootParams.Builder(l).withParameter(LootContextParams.ORIGIN, j.position()).create(LootContextParamSets.CHEST), l.random.nextLong(), i -> j.getInventory().placeItemBackInInventory(i));
+            Profissao.ganhar(j, Profissao.EXPLORADOR, tipo == Masmorra.CHEFE ? 40 : 6);
             if (chave) { j.getInventory().placeItemBackInInventory(new ItemStack(Registros.CHAVE_PARTIDA)); j.sendSystemMessage(Component.translatable("msg.sinopartido.masmorra_chave").withStyle(ChatFormatting.GOLD)); }
             if (tipo == Masmorra.CHEFE) { j.getInventory().placeItemBackInInventory(new ItemStack(Registros.TALISMAS.get(tema))); d.masmorras++; d.sujo = true; Progresso.marcar(j, Missao.MASMORRA, "-"); j.sendSystemMessage(Component.translatable("msg.sinopartido.masmorra_fim").withStyle(ChatFormatting.GOLD)); }
             else j.displayClientMessage(Component.translatable("msg.sinopartido.masmorra_sala"), true);

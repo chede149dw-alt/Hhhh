@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/juramento",
+ "display": {
+  "icon": {
+   "id": "minecraft:chain"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.liberto"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.liberto.desc"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

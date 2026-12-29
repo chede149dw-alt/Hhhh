@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "sinopartido:bloco_sonante"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.raiz"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.raiz.desc"
+  },
+  "background": "minecraft:textures/block/deepslate_tiles.png",
+  "show_toast": false,
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:tick"
+  }
+ }
+}

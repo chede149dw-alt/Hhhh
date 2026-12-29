@@ -1,1 +1,1 @@
-{"required":true,"package":"br.chede.sinopartido.mixin","compatibilityLevel":"JAVA_21","mixins":["ConfiguredFeatureMixin", "MinecraftServerMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"br.chede.sinopartido.mixin","compatibilityLevel":"JAVA_21","mixins":["ConfiguredFeatureMixin", "MinecraftServerMixin", "PlayerMixin"],"injectors":{"defaultRequire":1}}

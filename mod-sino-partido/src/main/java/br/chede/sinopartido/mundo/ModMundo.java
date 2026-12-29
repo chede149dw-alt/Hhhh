@@ -43,7 +43,7 @@ public final class ModMundo {
     private static final Map<UUID, String> ONDE = new HashMap<>();
 
     public static void iniciar() {
-        Busca.iniciar();
+        Busca.iniciar(); net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register(ModMundo::minerar);
         LUGAR = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, SinoPartido.id("lugar"), () -> LugarStructure.CODEC);
         PECA = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, SinoPartido.id("peca"), (StructurePieceType.ContextlessType) Peca::new);
         Registry.register(BuiltInRegistries.FEATURE, SinoPartido.id("veio"), new VeioFeature());
@@ -60,11 +60,18 @@ public final class ModMundo {
         BiomeModifications.addSpawn(over.and(tem("windswept", "peaks", "slopes", "meadow", "savanna_plateau")), MobCategory.CREATURE, Registros.FERAS.get(TipoFera.HARPIA), 5, 1, 2);
         BiomeModifications.addSpawn(over.and(tem("river", "warm_ocean", "lukewarm", "swamp")), MobCategory.WATER_CREATURE, Registros.FERAS.get(TipoFera.BOTO), 5, 1, 2);
         BiomeModifications.addSpawn(over.and(tem("forest", "taiga", "grove", "meadow")), MobCategory.CREATURE, Registros.FERAS.get(TipoFera.CERVO), 2, 1, 1);
-        ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 30 == 0) for (ServerPlayer j : s.overworld().players()) entrar(j); });
+        ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 30 == 0) for (ServerPlayer j : s.getPlayerList().getPlayers()) entrar(j); });
     }
 
     private static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> tem(String... partes) { return c -> { String n = c.getBiomeKey().location().getPath(); for (String p : partes) if (n.contains(p)) return true; return false; }; }
     private static void nasce(java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> onde, TipoMonstro t, int peso, int grupo) { BiomeModifications.addSpawn(onde, MobCategory.MONSTER, Registros.MONSTROS.get(t), peso, 1, grupo); }
+
+    /** Minerador: experiência por minério e chance de render em dobro. Toque de seda fica de fora para não virar truque. */
+    private static void minerar(Level w, net.minecraft.world.entity.player.Player p, net.minecraft.core.BlockPos q, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.block.entity.BlockEntity e) {
+        if (!(w instanceof ServerLevel l) || !(p instanceof ServerPlayer j) || j.isCreative() || !s.is(net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags.ORES) && s.getBlock() != Registros.NUCLEO_CADENTE || !j.hasCorrectToolForDrops(s)) return;
+        var seda = l.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH); if (net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(seda, j.getMainHandItem()) > 0) return;
+        var o = br.chede.sinopartido.core.Profissao.MINERADOR; int n = o.nivel(br.chede.sinopartido.core.Progresso.de(j)); br.chede.sinopartido.core.Profissao.ganhar(j, o, 1); if (l.random.nextInt(100) < n * 4) net.minecraft.world.level.block.Block.dropResources(s, l, q, e, j, j.getMainHandItem());
+    }
 
     public static Reino reinoEm(ServerLevel l, net.minecraft.core.BlockPos p) {
         var reg = l.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -89,8 +96,11 @@ public final class ModMundo {
     }
 
     private static void entrar(ServerPlayer j) {
-        if (j.level().dimension() != Level.OVERWORLD) return;
+        br.chede.sinopartido.core.Dados d = br.chede.sinopartido.core.Progresso.de(j); int h = Math.floorMod((j.getBlockX() >> 7) * 73856093 ^ (j.getBlockZ() >> 7) * 19349663 ^ j.level().dimension().location().hashCode() * 31, 1024);
+        if ((d.andado[h >> 5] & 1 << (h & 31)) == 0) { d.andado[h >> 5] |= 1 << (h & 31); br.chede.sinopartido.core.Profissao.ganhar(j, br.chede.sinopartido.core.Profissao.EXPLORADOR, 1); }
+        if (j.level().dimension() != Level.OVERWORLD) { d.emCidade = false; return; }
         Reino r = reinoEm(j.serverLevel(), j.blockPosition());
+        if (d.emCidade != (r != null)) { d.emCidade = r != null; d.sujo = true; }
         String agora = r == null ? "" : r.id, antes = ONDE.put(j.getUUID(), agora);
         if (r != null) br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.REINO);
         if (r != null && !agora.equals(antes)) Rede.enviar(j, "titulo", Horda.titulo("reino.sinopartido." + r.id, "reino.sinopartido." + r.id + ".lema", r.cor, 0));

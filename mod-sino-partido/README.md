@@ -7,7 +7,7 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 ## Instalar
 
 1. Instale o [Fabric Loader](https://fabricmc.net/use/installer/) para a versão **1.21.1**.
-2. Coloque na pasta `mods` o `sino-partido-1.5.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
+2. Coloque na pasta `mods` o `sino-partido-1.6.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
 3. Entre num mundo **novo**, para as cidades poderem gerar. Em multijogador, o servidor e todos os jogadores precisam do mod.
 
 ## O que tem
@@ -41,6 +41,17 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 | Hordas | 6 temas, 5 monstros novos, elites, cerco às cidades, fendas errantes e o titã Mapinguari |
 | Segundo Juramento | 8 caminhos no nível 20 |
 | Mundo | sua própria vila com plantas de construção, Onça-Brasa e a dimensão Avesso |
+
+### Novidades da 1.6: Ofícios e grupo
+
+| Sistema | Resumo |
+|---|---|
+| Cozinha | Fogareiro com 10 receitas para descobrir, ingredientes de criaturas e pratos com efeito |
+| Ofícios | Caçador, Cozinheiro, Minerador e Explorador, do nível 0 ao 10 |
+| Conquistas e títulos | 21 conquistas; 15 dão um título para usar ao lado do nome |
+| Patente da guilda | De Aprendiz a Cadente, com pagamento maior |
+| Grupo | Agache e clique em outro jogador com a mão vazia, ou use `/grupo`. XP inteiro, caçadas para todos, painel de vida |
+| Música | Três trilhas originais: cidade, badalada e chefe. Elas abaixam enquanto você fala um feitiço. Desligue em `config/sinopartido.json` |
 
 ### Novidades da 1.5: Perigo
 
@@ -110,7 +121,7 @@ A voz é reconhecida no próprio computador, sem internet, e o microfone só abr
 ## Desenvolver
 
 ```bash
-gradle build                                   # gera build/libs/sino-partido-1.5.0.jar
+gradle build                                   # gera build/libs/sino-partido-1.6.0.jar
 ferramentas/jogar.sh testes                    # testes automáticos dentro do jogo
 ferramentas/jogar.sh ui,bichos,povos           # joga sozinho e tira fotos (Linux com Xvfb)
 gradle jogoReal -Proteiro=testes               # os mesmos testes no jar final

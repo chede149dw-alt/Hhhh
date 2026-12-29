@@ -253,6 +253,21 @@ def itens():
     g('arco_juramentado', arco(0), 32); [g(f'arco_juramentado_{k}', arco(k), 32) for k in (1, 2, 3)]
     relicas(g, D); formas(g, D)
     g('apito_de_osso', lambda t: (t.lin([(5, 26), (22, 9)], 6.4, '#e8dcc0'), t.elip(24, 7, 4, 4, '#f4ead4'), t.elip(27, 11, 3.4, 3.4, '#e8dcc0'), [t.elip(x, y, 1.5, 1.5, '#4a3424', liso=True) for x, y in ((11, 20), (15, 16), (19, 12))], t.lin([(8, 23), (4, 30)], 1.6, '#c8442a'), t.pol([(2, 27), (7, 28), (4, 32)], '#5ff0d0')))
+    carne = lambda c1, c2: lambda t: (t.pol([(5, 18), (9, 7), (20, 4), (28, 11), (26, 21), (15, 28), (7, 26)], c1), t.pol([(10, 18), (13, 11), (20, 9), (24, 13), (22, 19), (15, 23)], c2), t.elip(18, 15, 3, 2.4, '#f4e8d8'))
+    g('carne_de_caca', carne('#8a2f34', '#c8585a')); g('file_de_piranha', lambda t: (t.pol([(2, 16), (12, 8), (26, 10), (30, 17), (24, 23), (10, 24)], '#f0b8a0'), [t.lin([(8 + k * 5, 11), (11 + k * 5, 17), (8 + k * 5, 22)], 1.4, '#d8806a', liso=True) for k in range(4)]))
+    g('raiz_brava', lambda t: (t.pol([(12, 6), (21, 7), (20, 18), (15, 30), (11, 18)], '#c8965a'), t.lin([(12, 15), (5, 22)], 2, '#a87a44'), t.lin([(19, 16), (26, 24)], 2, '#a87a44'), [t.lin([(16, 7), (x, 1)], 2, '#5f9a3a') for x in (10, 16, 22)]))
+    g('chapeu_de_esporo', lambda t: (t.pol([(3, 18), (8, 7), (16, 3), (24, 7), (29, 18)], '#c84a3a'), t.pol([(12, 18), (20, 18), (21, 29), (11, 29)], '#ecdfc0'), [t.elip(x, y, 2, 1.6, '#f8ecd0') for x, y in ((10, 13), (17, 8), (22, 14))]))
+    g('asa_de_morcegal', lambda t: (t.pol([(3, 5), (29, 8), (27, 18), (21, 15), (17, 25), (13, 17), (7, 22)], '#7a3040'), t.lin([(3, 5), (29, 8)], 2.6, '#3a2c38'), t.lin([(4, 6), (17, 24)], 1.4, '#3a2c38')))
+    g('gelo_doce', lambda t: (t.pol([(16, 2), (27, 10), (25, 24), (14, 30), (5, 22), (6, 9)], '#a8e0f8'), t.pol([(16, 7), (22, 12), (15, 18), (10, 13)], '#e8fbff'), t.lin([(9, 23), (20, 25)], 1.6, '#ffffff', liso=True)))
+    tigela = lambda f, c='#a8643a': lambda t: (t.elip(16, 17, 14, 6, '#c88850'), f(t), t.pol([(2, 18), (30, 18), (25, 28), (7, 28)], c), t.lin([(3, 19), (29, 19)], 1.6, '#e0a870', liso=True))
+    prato = lambda f: lambda t: (t.elip(16, 23, 15, 6, '#e8ecf0'), t.elip(16, 22, 11, 4, '#b8c0cc'), f(t))
+    g('moqueca', tigela(lambda t: (t.elip(16, 17, 12, 4.8, '#e8782e'), t.elip(11, 16, 3.4, 2, '#f4c8b0'), t.elip(20, 17, 3.4, 2, '#f4c8b0'), t.elip(16, 14.6, 1.8, 1.2, '#58a83a')), '#5a3828')); g('churrasco', lambda t: (t.lin([(3, 29), (29, 3)], 1.6, '#d8c8a0'), [t.elip(x, y, 4, 4, c) for x, y, c in ((9, 23, '#8a3a28'), (15, 17, '#5a9a3a'), (20, 12, '#a84a30'), (25, 7, '#d83a3a'))]))
+    g('caldo_de_raiz', tigela(lambda t: (t.elip(16, 17, 12, 4.8, '#b8883a'), t.elip(11, 17, 2.4, 1.6, '#f0d8a0'), t.elip(21, 16, 2.4, 1.6, '#8a5a34')))); g('cuscuz', prato(lambda t: (t.pol([(8, 22), (9, 10), (23, 10), (24, 22)], '#f2c83a'), t.elip(16, 10, 7, 3, '#ffe27a'), t.elip(16, 9.6, 2.6, 1.4, '#fffbe8'))))
+    g('sorvete', lambda t: (t.pol([(10, 16), (22, 16), (16, 31)], '#d8a060'), t.elip(12.6, 12, 5, 5, '#a8e0f8'), t.elip(19.6, 12, 5, 5, '#f4b8d0'), t.elip(16, 7, 5, 5, '#f8f4e8'), t.elip(16, 2.6, 1.6, 1.6, '#e03a4a'))); g('farofa', tigela(lambda t: (t.elip(16, 16, 12, 5, '#e8c070'), [t.elip(x, y, 1.6, 1.1, '#8a3a28') for x, y in ((9, 15), (15, 18), (21, 15))], t.elip(17, 13.6, 2, 1.2, '#5a9a3a'))))
+    g('pao_de_esporo', lambda t: (t.elip(16, 18, 14, 9, '#c8864a'), t.elip(16, 15, 12, 6, '#e0a868'), [t.elip(x, y, 2, 1.4, '#c84a3a') for x, y in ((9, 15), (16, 12.6), (23, 15))])); g('ensopado_de_asa', tigela(lambda t: (t.elip(16, 17, 12, 4.8, '#8a3a4a'), t.pol([(10, 16), (18, 8), (21, 16)], '#4a2434'), t.elip(21, 17, 2, 1.4, '#f08a3a')), '#6a5a8a'))
+    g('torta_da_lua', prato(lambda t: (t.pol([(4, 22), (6, 14), (26, 14), (28, 22)], '#d8a058'), t.elip(16, 13.6, 10.4, 4.2, '#ffe8a8'), t.elip(19, 12.8, 5, 2.4, '#d8a058'), [t.elip(x, 13, 1.2, 1, '#ffb03a') for x in (8, 12)])))
+    g('banquete', prato(lambda t: (t.elip(16, 16, 9, 6.4, '#b8642e'), t.lin([(23, 13), (29, 8)], 2.6, '#f4ecd8'), t.elip(7, 20, 3, 2.4, '#d83a3a'), t.elip(25, 21, 3, 2.4, '#5a9a3a'), t.elip(13, 13, 3, 1.6, '#e8a868', liso=True), t.pol(estrela(16, 5, 5, 2, 5), '#ffe27a'))))
+    g('gororoba', tigela(lambda t: (t.elip(16, 16, 12, 5, '#6a7a3a'), t.elip(11, 14, 2.6, 2.6, '#9aaa4a'), t.elip(20, 15, 2, 2, '#4a5a2a')), '#5a4a3a'))
     g('chave_partida', lambda t: (t.elip(10, 10, 7.4, 7.4, '#c89a4a'), t.elip(10, 10, 3.2, 3.2, '#2a2236', liso=True), t.lin([(15, 15), (27, 27)], 3.6, '#c89a4a'), t.lin([(22, 22), (26, 18)], 3, '#c89a4a'), t.lin([(26, 26), (30, 22)], 3, '#c89a4a'), t.lin([(17, 13), (20, 18), (17, 21)], 1.6, '#b07aff', liso=True)))
     def talisma(c, f): return lambda t: (t.arco(16, 9, 8, 150, 390, 1.8, '#c89a4a'), t.elip(16, 19, 11, 11, '#8a6228'), t.elip(16, 19, 8.4, 8.4, c), f(t))
     g('talisma_costela', talisma('#33463e', lambda t: [t.arco(16, 15 + k * 4, 5.4, 10, 170, 2, '#ecdfc0') for k in range(3)] + [t.lin([(16, 13), (16, 26)], 2, '#ecdfc0')]))
@@ -385,6 +400,11 @@ def blocos_masmorra():
     for y in range(16):
         for x in range(16): cheio = y > 10 - abs(x - 7.5) * .5 if y > 8 else 3 < y < 7 and abs(x - 7.5) < 7 - (y - 3); a[y, x] = [*np.clip(rampa('#5ff0d0' if cheio else '#cfe8f4', 1.1 if (x * 3 + y) % 5 else .85), 0, 255), 235 if cheio else 90 if x not in (2, 3) else 170]
     salva('ampulheta_vidro', a)
+    a = base('#3a3840', .12)
+    for x in range(16): a[0, x, :3] = rampa('#6a6874', 1.2); a[15, x, :3] = rampa('#2a2830', .8)
+    salva('fogareiro_ferro', a); a = base('#e8702a', .4, 3); salva('fogareiro_brasa', a); a = base('#8a5a2e', .1)
+    for x, y in ((4, 5), (10, 4), (7, 10), (12, 11), (3, 12)): a[y:y + 2, x:x + 2, :3] = rampa('#e0b060', 1.1)
+    salva('fogareiro_caldo', a)
 
 def soltos():
     D = pasta('entity'); n = 32; y, x = np.mgrid[0:n, 0:n]; d = np.hypot(x - 15.5, y - 15.5) / 15.5; ang = np.arctan2(y - 15.5, x - 15.5)

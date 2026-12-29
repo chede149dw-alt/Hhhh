@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/raiz",
+ "display": {
+  "icon": {
+   "id": "sinopartido:lamina_juramentada"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.juramento"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.juramento.desc"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

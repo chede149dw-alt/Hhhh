@@ -313,4 +313,26 @@ public class Testes implements FabricGameTest {
         h.onEachTick(() -> { alvos.forEach(c -> c.setHealth(c.getMaxHealth())); int i = 0; for (var e : v.entrySet()) { Chefe k = e.getValue(); if (k.isAlive()) { k.setTarget(alvos.get(i)); if (k.golpe() != 0) g.get(e.getKey()).add(k.golpe()); } i++; } });
         h.runAfterDelay(380, () -> { try { g.forEach((t, s) -> h.assertTrue(s.size() >= 3, t + " só usou " + s)); } finally { v.values().forEach(k -> { l.getEntitiesOfClass(Monstro.class, k.getBoundingBox().inflate(40)).forEach(net.minecraft.world.entity.Entity::discard); k.discard(); }); alvos.forEach(net.minecraft.world.entity.Entity::discard); } h.succeed(); });
     }
+
+    // ================================================================ versão 1.6
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 60) public void cozinha(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); ServerLevel l = h.getLevel(); Set<List<String>> unicas = new HashSet<>(); int n = 0; List<br.chede.sinopartido.bloco.FogareiroEntidade> v = new ArrayList<>();
+        for (Receita r : Receita.values()) {
+            h.assertTrue(unicas.add(r.itens) && Receita.de(r.mostra()) == r, "receita repetida " + r); for (ItemStack i : r.mostra()) h.assertFalse(i.isEmpty(), "ingrediente inexistente em " + r); BlockPos q = h.absolutePos(new BlockPos(1 + n % 4 * 2, 1, 1 + n / 4 * 2)); n++; l.setBlockAndUpdate(q, Registros.FOGAREIRO.defaultBlockState()); var e = (br.chede.sinopartido.bloco.FogareiroEntidade) l.getBlockEntity(q); List<ItemStack> m = new ArrayList<>(r.mostra()); Collections.reverse(m); for (ItemStack i : m) { h.assertTrue(br.chede.sinopartido.bloco.FogareiroEntidade.ingrediente(i), "não aceita " + i); e.por(p, i.copy()); } e.acender(p); h.assertTrue(e.cozinhando(), "acende"); v.add(e);
+            for (int k = 0; k < 80; k++) br.chede.sinopartido.bloco.FogareiroEntidade.tick(l, q, l.getBlockState(q), e); h.assertTrue(!e.cozinhando() && e.dentro().isEmpty(), "termina"); var feito = l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(q).inflate(1.2)).stream().anyMatch(x -> x.getItem().is(r.prato())); h.assertTrue(feito, "sai " + r); l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(q).inflate(3)).forEach(net.minecraft.world.entity.Entity::discard); l.removeBlock(q, false);
+        }
+        h.assertTrue(Receita.de(List.of(new ItemStack(net.minecraft.world.item.Items.CARROT), new ItemStack(net.minecraft.world.item.Items.CARROT), new ItemStack(net.minecraft.world.item.Items.CARROT))) == null, "gororoba"); d.mana = 0; ItemStack s = new ItemStack(Registros.PRATOS.get(Receita.SORVETE.ordinal())); s.finishUsingItem(l, p); h.assertTrue(d.mana >= 60 && p.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE), "efeito do prato"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void oficiosEConquistas(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.ARQUEIRO); Dados d = Progresso.de(p); for (Conquista c : Conquista.values()) h.assertTrue(p.server.getAdvancements().get(br.chede.sinopartido.SinoPartido.id("sino/" + c.id())) != null, "falta a conquista " + c.id());
+        h.assertTrue(Profissao.nivelDe(0) == 0 && Profissao.nivelDe(24) == 1 && Profissao.nivelDe(99999) == 10, "níveis"); Profissao.ganhar(p, Profissao.MINERADOR, 5000); h.assertTrue(Profissao.MINERADOR.nivel(d) == 10 && Conquista.MESTRE.tem(d), "mestre"); Conquista.escolher(p, d, Conquista.NIVEL_60.ordinal()); h.assertTrue(d.titulo == -1, "título não ganho"); Conquista.escolher(p, d, Conquista.MESTRE.ordinal()); h.assertTrue(d.titulo == Conquista.MESTRE.ordinal() && p.getDisplayName().getString().length() > p.getName().getString().length() + 3, "título no nome: " + p.getDisplayName().getString());
+        d.missoesFeitas = 16; h.assertTrue(Profissao.patente(d) == 3, "patente"); Dados e = Dados.ler(d.salvar()); h.assertTrue(e.titulo == d.titulo && e.oficios[2] == d.oficios[2], "salva"); h.assertTrue(Dados.ler(new CompoundTag()).titulo == -1, "personagem antigo sem título"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void grupoFunciona(GameTestHelper h) {
+        ServerPlayer a = heroi(h, Juramento.GUERREIRO), b = heroi(h, Juramento.GUARDIAO), c = heroi(h, Juramento.ARQUEIRO); if (a.getUUID().equals(b.getUUID())) { fim(a); fim(b); fim(c); throw new net.minecraft.gametest.framework.GameTestAssertException("jogadores de teste com a mesma identidade"); }
+        h.assertFalse(Grupo.juntos(a, b), "começa só"); h.assertTrue(Grupo.unir(a, b) && Grupo.unir(a, c), "une"); h.assertTrue(Grupo.juntos(b, c) && Grupo.juntos(a, c), "todos juntos"); float v = b.getHealth(); b.invulnerableTime = 0; b.hurt(a.damageSources().playerAttack(a), 4); h.assertTrue(b.getHealth() == v, "sem fogo amigo"); h.assertFalse(Combate.inimigo(a, b), "não é inimigo");
+        Grupo.sair(a.server, a.getUUID()); h.assertFalse(Grupo.juntos(a, b), "saiu"); h.assertTrue(Grupo.juntos(b, c), "os outros ficam"); Grupo.sair(a.server, b.getUUID()); h.assertFalse(Grupo.juntos(b, c), "grupo de um se desfaz"); fim(a); fim(b); fim(c); h.succeed();
+    }
 }

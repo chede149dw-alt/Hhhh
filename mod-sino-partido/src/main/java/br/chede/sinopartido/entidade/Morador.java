@@ -336,10 +336,10 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         if (m.entrega ? contar(j, m.alvo) < m.total : m.feito < m.total) { dizer(j, "guilda.falta"); return; }
         if (item != null) tirar(j, item, m.total);
         d.missao = null; d.missoesFeitas++; d.sujo = true;
-        Carteira.dar(j, m.moedas);
+        int pa = Profissao.patente(d); Carteira.dar(j, m.moedas * (10 + pa) / 10); if (Profissao.patente(d) > 0 && (d.missoesFeitas == 3 || d.missoesFeitas == 8 || d.missoesFeitas == 16 || d.missoesFeitas == 30)) j.sendSystemMessage(Component.translatable("msg.sinopartido.patente", Component.translatable("patente.sinopartido." + pa)).withStyle(ChatFormatting.GOLD));
         Progresso.ganharXp(j, m.xp);
         Progresso.reputacao(j, Reino.de(m.reino), 6);
-        dizer(j, "guilda.paga", m.moedas, m.xp);
+        dizer(j, "guilda.paga", m.moedas * (10 + pa) / 10, m.xp);
     }
 
     private void recompensar(ServerPlayer j, Dados d, int r) {

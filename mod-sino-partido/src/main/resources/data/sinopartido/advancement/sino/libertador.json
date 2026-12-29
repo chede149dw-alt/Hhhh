@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/liberto",
+ "display": {
+  "icon": {
+   "id": "minecraft:iron_door"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.libertador"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.libertador.desc"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/nivel_10",
+ "display": {
+  "icon": {
+   "id": "minecraft:writable_book"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.bestiario"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.bestiario.desc"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

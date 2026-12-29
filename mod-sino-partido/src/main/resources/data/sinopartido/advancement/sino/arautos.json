@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/badalada",
+ "display": {
+  "icon": {
+   "id": "sinopartido:fragmento_do_sino"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.arautos"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.arautos.desc"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

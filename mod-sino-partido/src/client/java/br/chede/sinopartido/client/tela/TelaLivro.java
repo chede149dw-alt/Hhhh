@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 
 /** Livro do Juramentado: atributos, feitiços, reinos, chefes e guia. */
 public class TelaLivro extends Screen {
-    private static final String[] ABAS = {"heroi", "feiticos", "historia", "missoes", "reinos", "feras", "guia"};
+    private static final String[] ABAS = {"heroi", "feiticos", "historia", "missoes", "reinos", "feras", "oficios", "guia"};
     private java.util.List<FormattedCharSequence> dica;
     public int aba; private double rola; private int fimTexto;
     public TelaLivro() { super(Component.translatable("tela.sinopartido.livro")); }
@@ -31,9 +31,9 @@ public class TelaLivro extends Screen {
     @Override public void render(GuiGraphics g, int mx, int my, float p) {
         super.render(g, mx, my, p);
         int x = x(), y = y();
-        for (int i = 0; i < 7; i++) { int ax = x + 2 + i * 48; boolean s = i == aba; Ui.painel(g, ax, y - 17, 47, 18); Component c = tr("tela.sinopartido.aba." + ABAS[i]); if (s) g.fill(ax + 1, y - 16, ax + 46, y - 14, Ui.TURQUESA); g.pose().pushPose(); g.pose().translate(ax + 23.5f, y - 10, 0); g.pose().scale(.85f, .85f, 1); g.drawString(font, c, -font.width(c) / 2, 0, s ? Ui.TURQUESA : Ui.dentro(mx, my, ax, y - 17, 47, 17) ? Ui.OURO : Ui.APAGADO); g.pose().popPose(); }
+        for (int i = 0; i < 8; i++) { int ax = x + 2 + i * 42; boolean s = i == aba; Ui.painel(g, ax, y - 17, 41, 18); Component c = tr("tela.sinopartido.aba." + ABAS[i]); if (s) g.fill(ax + 1, y - 16, ax + 40, y - 14, Ui.TURQUESA); g.pose().pushPose(); g.pose().translate(ax + 20.5f, y - 9.5f, 0); g.pose().scale(.78f, .78f, 1); g.drawString(font, c, -font.width(c) / 2, 0, s ? Ui.TURQUESA : Ui.dentro(mx, my, ax, y - 17, 41, 17) ? Ui.OURO : Ui.APAGADO); g.pose().popPose(); }
         Ui.painel(g, x, y, W, H);
-        switch (aba) { case 0 -> heroi(g, x, y, mx, my); case 1 -> feiticos(g, x, y, mx, my); case 2 -> historia(g, x, y, mx, my); case 3 -> missoes(g, x, y); case 4 -> reinos(g, x, y); case 5 -> feras(g, x, y, mx, my); default -> guia(g, x, y); }
+        switch (aba) { case 0 -> heroi(g, x, y, mx, my); case 1 -> feiticos(g, x, y, mx, my); case 2 -> historia(g, x, y, mx, my); case 3 -> missoes(g, x, y); case 4 -> reinos(g, x, y); case 5 -> feras(g, x, y, mx, my); case 6 -> oficios(g, x, y, mx, my); default -> guia(g, x, y); }
         if (dica != null) { g.renderTooltip(font, dica, mx, my); dica = null; }
     }
 
@@ -104,6 +104,25 @@ public class TelaLivro extends Screen {
         if (n >= 10) { pequeno(g, tr("tela.sinopartido.fraco", t.fraco.nome()), px + 6, y + 178, 116, Ui.TEXTO); pequeno(g, tr("tela.sinopartido.forte", t.forte.nome()), px + 6, y + 187, 116, Ui.TEXTO); } else pequeno(g, tr("tela.sinopartido.fraco_oculto"), px + 6, y + 178, 116, Ui.APAGADO);
     }
 
+    private void oficios(GuiGraphics g, int x, int y, int mx, int my) {
+        Dados d = Estado.dados; int k = 0;
+        for (var p : br.chede.sinopartido.core.Profissao.values()) { // quatro ofícios
+            int n = p.nivel(d), xp = d.oficios[k], de = br.chede.sinopartido.core.Profissao.preciso(n), ate = br.chede.sinopartido.core.Profissao.preciso(Math.min(10, n + 1)), py = y + 8 + k++ * 28; Ui.painel(g, x + 8, py, 158, 27); g.drawString(font, p.nome().copy().append(" " + n), x + 13, py + 4, 0xFF000000 | p.cor); pequeno(g, p.descricao(), x + 13, py + 14, 150, Ui.APAGADO);
+            float q = n >= 10 ? 1 : (xp - de) / (float) (ate - de); g.fill(x + 98, py + 6, x + 160, py + 10, 0xFF0A0E18); g.fill(x + 98, py + 6, x + 98 + (int) (62 * q), py + 10, 0xFF000000 | p.cor);
+        }
+        var rs = br.chede.sinopartido.core.Receita.values(); g.drawString(font, tr("tela.sinopartido.receitas", Integer.bitCount(d.receitas), rs.length), x + 10, y + 124, Ui.OURO);
+        for (int i = 0; i < rs.length; i++) {
+            int cx = x + 8 + i % 5 * 32, cy = y + 136 + i / 5 * 32; boolean sabe = (d.receitas & 1 << i) != 0, em = Ui.dentro(mx, my, cx, cy, 30, 30); Ui.painel(g, cx, cy, 30, 30); if (sabe) g.renderItem(new net.minecraft.world.item.ItemStack(rs[i].prato()), cx + 7, cy + 7); else g.drawString(font, "?", cx + 12, cy + 11, Ui.APAGADO);
+            if (em) { var t = new java.util.ArrayList<FormattedCharSequence>(); if (!sabe) t.add(tr("tela.sinopartido.receita_oculta").getVisualOrderText()); else { t.add(rs[i].prato().getDescription().getVisualOrderText()); for (var s : rs[i].mostra()) t.add(Component.literal("· ").append(s.getHoverName()).withStyle(net.minecraft.ChatFormatting.GRAY).getVisualOrderText()); } dica = t; }
+        }
+        Ui.painel(g, x + 172, y + 8, 161, 27); g.drawString(font, tr("tela.sinopartido.patente", Component.translatable("patente.sinopartido." + br.chede.sinopartido.core.Profissao.patente(d))), x + 178, y + 17, Ui.OURO);
+        g.drawString(font, tr("tela.sinopartido.titulos"), x + 174, y + 44, Ui.OURO); pequeno(g, tr("tela.sinopartido.titulo_dica"), x + 174, y + 56, 160, Ui.APAGADO); k = 0;
+        for (var c : br.chede.sinopartido.core.Conquista.values()) {
+            if (!c.titulo) continue; int cx = x + 172 + k % 2 * 81, cy = y + 72 + k++ / 2 * 16; boolean tem = c.tem(d), em = Ui.dentro(mx, my, cx, cy, 80, 15); Ui.painel(g, cx, cy, 80, 15); if (d.titulo == c.ordinal()) Ui.moldura(g, cx, cy, 80, 15, Ui.TURQUESA);
+            float z = Math.min(.8f, 74f / font.width(c.nomeTitulo())); g.pose().pushPose(); g.pose().translate(cx + 3, cy + 4.5f, 0); g.pose().scale(z, z, 1); g.drawString(font, c.nomeTitulo(), 0, 0, tem ? em ? Ui.TURQUESA : Ui.TEXTO : 0xFF5A6070); g.pose().popPose(); if (em) dica = font.split(tr("tela.sinopartido.titulo_falta", tr("conquista.sinopartido." + c.id() + ".desc")), 180);
+        }
+    }
+
     private void missoes(GuiGraphics g, int x, int y) {
         Dados d = Estado.dados; int ty = y + 9;
         for (Reino r : Reino.values()) {
@@ -137,9 +156,10 @@ public class TelaLivro extends Screen {
     @Override public boolean mouseScrolled(double mx, double my, double h, double v) { rola = Mth.clamp(rola - v * 14, 0, Math.max(0, fimTexto)); return true; }
     @Override public boolean mouseClicked(double mx, double my, int b) {
         int x = x(), y = y();
-        for (int i = 0; i < 7; i++) if (Ui.dentro(mx, my, x + 2 + i * 48, y - 17, 47, 17)) { aba = i; rola = 0; return true; }
+        for (int i = 0; i < 8; i++) if (Ui.dentro(mx, my, x + 2 + i * 42, y - 17, 41, 17)) { aba = i; rola = 0; return true; }
         if (aba == 0 && Estado.dados.nivel >= br.chede.sinopartido.core.Caminho.NIVEL && Estado.dados.caminho == br.chede.sinopartido.core.Caminho.NENHUM) { var ops = br.chede.sinopartido.core.Caminho.opcoes(Estado.dados.juramento); for (int i = 0; i < ops.length; i++) if (Ui.dentro(mx, my, x + 108, y + 121 + i * 40, 224, 37)) { SinoPartidoClient.enviar(Rede.CAMINHO, ops[i].ordinal(), 0, 0); return true; } }
         if (aba == 0) for (int i = 0; i < 4; i++) if (Ui.dentro(mx, my, x + 194, y + 35 + i * 17, 14, 13)) { SinoPartidoClient.enviar(Rede.ATRIBUTO, i, 0, 0); return true; }
+        if (aba == 6) for (int i = 0, k = 0; i < br.chede.sinopartido.core.Conquista.values().length; i++) if (br.chede.sinopartido.core.Conquista.values()[i].titulo) { if (Ui.dentro(mx, my, x + 172 + k % 2 * 81, y + 72 + k / 2 * 16, 80, 15)) { SinoPartidoClient.enviar(Rede.TITULO, i + 1, 0, 0); return true; } k++; }
         if (aba == 5) for (int i = 0; i < br.chede.sinopartido.entidade.TipoMonstro.values().length; i++) if (Ui.dentro(mx, my, x + 8 + i % 2 * 97, y + 21 + i / 2 * 16, 95, 15)) { fera = i; return true; }
         if (aba == 1) for (Feitico f : Feitico.values()) if (Estado.dados.sabe(f.ordinal()) && Ui.dentro(mx, my, x + 7 + (f.ordinal() % 3) * 109, y + 27 + (f.ordinal() / 3) * 22, 107, 21)) { Estado.feiticoAtual = f.ordinal(); return true; }
         return super.mouseClicked(mx, my, b);

@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/nivel_10",
+ "display": {
+  "icon": {
+   "id": "sinopartido:coroa"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.patente"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.patente.desc"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

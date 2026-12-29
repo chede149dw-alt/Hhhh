@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/juramento",
+ "display": {
+  "icon": {
+   "id": "sinopartido:fogareiro"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.prato"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.prato.desc"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

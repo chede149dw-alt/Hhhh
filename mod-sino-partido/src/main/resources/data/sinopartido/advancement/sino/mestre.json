@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/prato",
+ "display": {
+  "icon": {
+   "id": "minecraft:anvil"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.mestre"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.mestre.desc"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

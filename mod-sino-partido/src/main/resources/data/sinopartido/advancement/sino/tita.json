@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/dez_badaladas",
+ "display": {
+  "icon": {
+   "id": "sinopartido:raiz_brava"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.tita"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.tita.desc"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

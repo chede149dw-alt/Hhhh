@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/juramento",
+ "display": {
+  "icon": {
+   "id": "sinopartido:corneta_da_fenda"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.badalada"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.badalada.desc"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

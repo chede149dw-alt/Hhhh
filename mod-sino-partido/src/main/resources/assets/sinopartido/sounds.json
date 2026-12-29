@@ -72,5 +72,29 @@
     "stream": false
    }
   ]
+ },
+ "musica_cidade": {
+  "sounds": [
+   {
+    "name": "sinopartido:musica_cidade",
+    "stream": true
+   }
+  ]
+ },
+ "musica_badalada": {
+  "sounds": [
+   {
+    "name": "sinopartido:musica_badalada",
+    "stream": true
+   }
+  ]
+ },
+ "musica_chefe": {
+  "sounds": [
+   {
+    "name": "sinopartido:musica_chefe",
+    "stream": true
+   }
+  ]
  }
 }

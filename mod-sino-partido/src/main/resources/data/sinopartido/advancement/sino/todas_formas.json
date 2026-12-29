@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/forma",
+ "display": {
+  "icon": {
+   "id": "sinopartido:cristal_veio"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.todas_formas"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.todas_formas.desc"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

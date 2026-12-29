@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/juramento",
+ "display": {
+  "icon": {
+   "id": "minecraft:experience_bottle"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.nivel_10"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.nivel_10.desc"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/juramento",
+ "display": {
+  "icon": {
+   "id": "sinopartido:estilhaco_veio"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.forma"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.forma.desc"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

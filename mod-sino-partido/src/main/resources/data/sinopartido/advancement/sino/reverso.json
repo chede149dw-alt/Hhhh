@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/guardioes",
+ "display": {
+  "icon": {
+   "id": "sinopartido:talisma_reflexo"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.reverso"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.reverso.desc"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

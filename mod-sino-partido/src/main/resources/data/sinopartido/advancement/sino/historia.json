@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/arautos",
+ "display": {
+  "icon": {
+   "id": "sinopartido:altar_sino"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.historia"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.historia.desc"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

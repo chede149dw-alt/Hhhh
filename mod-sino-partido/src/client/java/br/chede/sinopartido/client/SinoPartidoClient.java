@@ -39,7 +39,7 @@ public class SinoPartidoClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         Renderizadores.iniciar();
-        CeuDoSino.iniciar();
+        CeuDoSino.iniciar(); Musica.iniciar(); br.chede.sinopartido.core.Conquista.NO_CLIENTE = u -> Estado.TITULO.getOrDefault(u, -1);
         BlockRenderLayerMap.INSTANCE.putBlock(Registros.CRISTAL_VEIO, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(Registros.BARREIRA, RenderType.translucent()); BlockRenderLayerMap.INSTANCE.putBlock(Registros.AMPULHETA, RenderType.translucent()); BlockRenderLayerMap.INSTANCE.putBlock(Registros.SINETA, RenderType.cutout());
         ParticleFactoryRegistry.getInstance().register(Registros.BRILHO, Particulas.Brilho::new);
@@ -60,10 +60,11 @@ public class SinoPartidoClient implements ClientModInitializer {
     private static void receber(Minecraft mc, String canal, CompoundTag t) {
         switch (canal) {
             case "dados" -> { Estado.dados = Dados.doServidor(t); Estado.dadosEm = System.currentTimeMillis(); }
-            case "aparencia" -> { Estado.ESPECIES.put(t.getUUID("quem"), Especie.de(t.getInt("especie"))); Estado.JURAMENTOS.put(t.getUUID("quem"), Juramento.de(t.getInt("juramento"))); Estado.DOM.put(t.getUUID("quem"), t.getInt("dom")); }
+            case "aparencia" -> { Estado.ESPECIES.put(t.getUUID("quem"), Especie.de(t.getInt("especie"))); Estado.JURAMENTOS.put(t.getUUID("quem"), Juramento.de(t.getInt("juramento"))); Estado.DOM.put(t.getUUID("quem"), t.getInt("dom")); Estado.TITULO.put(t.getUUID("quem"), t.getInt("titulo")); }
             case "escolha" -> { if (!(mc.screen instanceof TelaEscolha)) mc.setScreen(new TelaEscolha()); }
             case "dialogo" -> { if (t.contains("quem")) mc.setScreen(new TelaDialogo(t)); else if (mc.screen instanceof TelaDialogo) mc.setScreen(null); }
             case "horda" -> { Estado.faltam = t.getInt("faltam"); Estado.badalada = t.getInt("numero"); Estado.hordaAtiva = t.getBoolean("ativa"); Estado.onda = t.getInt("onda"); Estado.ondas = t.getInt("ondas"); Estado.restam = t.getInt("restam"); }
+            case "grupo" -> Estado.grupo = t.getList("g", net.minecraft.nbt.Tag.TAG_COMPOUND);
             case "titulo" -> { Estado.tituloA = t.getString("a"); Estado.tituloB = t.getString("b"); Estado.tituloCor = t.getInt("cor"); Estado.tituloN = t.getInt("n"); Estado.tituloEm = System.currentTimeMillis(); }
             case "fx" -> { switch (t.getString("tipo")) {
                 case "tremor" -> Estado.tremor = Math.min(1.4f, Math.max(Estado.tremor, t.getFloat("f")));

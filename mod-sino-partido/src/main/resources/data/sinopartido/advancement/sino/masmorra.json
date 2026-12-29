@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/juramento",
+ "display": {
+  "icon": {
+   "id": "sinopartido:chave_partida"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.masmorra"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.masmorra.desc"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

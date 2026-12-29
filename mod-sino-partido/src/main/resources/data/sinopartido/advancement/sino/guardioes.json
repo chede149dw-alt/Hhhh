@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/masmorra",
+ "display": {
+  "icon": {
+   "id": "sinopartido:talisma_costela"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.guardioes"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.guardioes.desc"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

@@ -294,6 +294,8 @@ public class Monstro extends Criatura {
         if (!porJogador && !(s.getEntity() instanceof Companheiro)) return;
         int m = tipo == TipoMonstro.BADALO ? 3 + random.nextInt(4) : random.nextInt(3);
         if (elite() > 0) { m += 6 + nivel() / 3; spawnAtLocation(new ItemStack(Registros.ESSENCIA, 2)); if (random.nextInt(6) == 0) spawnAtLocation(new ItemStack(Registros.FERRO_CADENTE)); if (random.nextInt(8) == 0) spawnAtLocation(new ItemStack(br.chede.sinopartido.item.RunaItem.doTipo(1 + random.nextInt(4)))); }
+        net.minecraft.world.item.Item ing = switch (tipo) { case CAITETU -> Registros.INGREDIENTES.get(0); case PIRANHEIRA -> Registros.INGREDIENTES.get(1); case PE_VIRADO -> Registros.INGREDIENTES.get(2); case COGUMELARGO -> Registros.INGREDIENTES.get(3); case MORCEGAL -> Registros.INGREDIENTES.get(4); case GELADICO -> Registros.INGREDIENTES.get(5); default -> null; };
+        int cn = s.getEntity() instanceof net.minecraft.server.level.ServerPlayer j ? br.chede.sinopartido.core.Profissao.CACADOR.nivel(br.chede.sinopartido.core.Progresso.de(j)) : 0; if (ing != null) spawnAtLocation(new ItemStack(ing, 1 + (random.nextInt(100) < 25 + cn * 6 ? 1 : 0))); if (random.nextInt(100) < cn * 5) m += 1 + cn / 4;
         if (m > 0) spawnAtLocation(new ItemStack(Registros.DOBRAO, Math.min(64, m)));
         if (random.nextInt(3) == 0) spawnAtLocation(new ItemStack(Registros.ESSENCIA));
     }

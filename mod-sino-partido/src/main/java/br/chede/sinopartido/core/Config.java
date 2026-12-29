@@ -20,6 +20,8 @@ public class Config {
     public double minutosEntreFendasErrantes = 12;
     public boolean sinoNoCeu = true;
     public boolean vozLigada = true;
+    public boolean musica = true;
+    public boolean aurasPorNivel = true;
     public double confiancaMinimaDaVoz = 0.55;
 
     public static Config ATUAL = new Config();

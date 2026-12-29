@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/nivel_30",
+ "display": {
+  "icon": {
+   "id": "sinopartido:peitoral_cadente"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.nivel_60"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.nivel_60.desc"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

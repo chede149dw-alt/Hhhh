@@ -109,17 +109,18 @@ public final class Progresso {
 
     private static void aoAbater(ServerPlayer j, LivingEntity morto) {
         int xp = xpDe(morto);
-        ganharXp(j, xp);
-        for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 32 * 32) ganharXp(o, xp / 2);
-        Dados d = de(j);
-        marcar(j, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
+        ganharXp(j, xp); java.util.List<ServerPlayer> grupo = Grupo.perto(j, 64);
+        for (ServerPlayer o : j.serverLevel().players()) if (o != j && !grupo.contains(o) && o.distanceToSqr(j) < 32 * 32) ganharXp(o, xp / 2);
+        String quem = BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString(); for (ServerPlayer o : grupo) { ganharXp(o, xp); marcar(o, Missao.CACA, quem); }
+        Dados d = de(j); if (morto instanceof Enemy) Profissao.ganhar(j, Profissao.CACADOR, morto instanceof Chefe ? 25 : morto instanceof br.chede.sinopartido.entidade.Criatura c && c.elite() > 0 ? 6 : 1);
+        marcar(j, Missao.CACA, quem);
         Ancestral.aoAbater(d);
         if (morto instanceof br.chede.sinopartido.entidade.Monstro m) {
             int n = ++d.abates[m.tipo.ordinal()]; d.sujo = true;
             if (n == 1 || n == 10 || n == 50) j.sendSystemMessage(Component.translatable("msg.sinopartido.bestiario." + n, m.getType().getDescription()).withStyle(ChatFormatting.AQUA));
         }
         if (morto instanceof br.chede.sinopartido.entidade.Criatura c && c.elite() > 0) marcar(j, Missao.ELITE, "-");
-        if (morto instanceof Chefe) for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 80 * 80) marcar(o, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
+        if (morto instanceof Chefe) for (ServerPlayer o : j.serverLevel().players()) if (o != j && !grupo.contains(o) && o.distanceToSqr(j) < 80 * 80) marcar(o, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
     }
 
     /** Avança o contrato e o capítulo real que combinem com o que acabou de acontecer. */
@@ -147,6 +148,7 @@ public final class Progresso {
     }
 
     public static void ganharXp(ServerPlayer j, int quanto) {
+        quanto = (int) Math.round(quanto * (1 + Profissao.EXPLORADOR.nivel(de(j)) * 0.02));
         Dados d = de(j);
         if (!d.temJuramento() || quanto <= 0) return;
         d.xp += Math.max(1, (int) Math.round(quanto * Config.ATUAL.multiplicadorDeXp * (br.chede.sinopartido.mundo.Eventos.noiteDourada() ? 2 : 1)));
@@ -228,7 +230,8 @@ public final class Progresso {
         if (d.recargaSuprema > 0) d.recargaSuprema--;
         if (d.recargaDupla > 0) d.recargaDupla--;
         if (d.ultimaMuralha > 0) d.ultimaMuralha--;
-        Ancestral.tick(j, d);
+        Ancestral.tick(j, d); if (j.tickCount % 100 == 0) Conquista.conferir(j, d);
+        if (d.nivel >= 30 && j.tickCount % (d.nivel >= 50 ? 6 : 14) == 0 && !j.isInvisible() && Config.ATUAL.aurasPorNivel) Fx.nuvem(j.serverLevel(), Fx.cor(d.nivel >= 50 ? 0xFFD98A : d.juramento.cor), j.position().add(0, 0.1, 0), 1, 0.35, 0.02);
         if (d.especie == Especie.CAPIVAR && j.tickCount % 60 == 0 && j.tickCount - j.getLastHurtByMobTimestamp() > 160) j.heal(1);
         br.chede.sinopartido.combate.Formas.aura(j, d);
         if (d.forma == Forma.GEADA || d.dominou(Forma.GEADA)) j.setTicksFrozen(0);
@@ -270,7 +273,7 @@ public final class Progresso {
 
     private static CompoundTag tagAparencia(ServerPlayer j, Dados d) {
         CompoundTag t = new CompoundTag();
-        t.putUUID("quem", j.getUUID()); t.putInt("especie", d.temJuramento() ? d.especie.ordinal() : 0); t.putInt("juramento", d.juramento.ordinal()); t.putInt("dom", d.dom > 0 ? Ancestral.estagio(d.nivel) : 0);
+        t.putUUID("quem", j.getUUID()); t.putInt("especie", d.temJuramento() ? d.especie.ordinal() : 0); t.putInt("juramento", d.juramento.ordinal()); t.putInt("titulo", d.titulo); t.putInt("dom", d.dom > 0 ? Ancestral.estagio(d.nivel) : 0);
         return t;
     }
 
