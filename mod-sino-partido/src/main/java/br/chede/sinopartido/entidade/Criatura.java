@@ -92,6 +92,19 @@ public abstract class Criatura extends Monster {
         });
     }
 
+    /** Fraqueza e resistência a elementos, mais o conhecimento do bestiário. */
+    private float ajustar(net.minecraft.world.damagesource.DamageSource s, float q) {
+        var tipo = this instanceof Monstro m ? m.tipo : null; var e = br.chede.sinopartido.core.Elemento.de(s); if (e == null) return q;
+        var fraco = tipo != null ? tipo.fraco : this instanceof Chefe c ? c.tipo.fraco() : null;
+        if (e == fraco) {
+            q *= tipo != null ? 1.5f : 1.2f;
+            if (level() instanceof net.minecraft.server.level.ServerLevel l && s.getEntity() != null) { br.chede.sinopartido.magia.Fx.nuvem(l, br.chede.sinopartido.magia.Fx.cor(e.cor), getBoundingBox().getCenter(), 10, 0.35, 0.12); br.chede.sinopartido.magia.Fx.nuvem(l, net.minecraft.core.particles.ParticleTypes.CRIT, getBoundingBox().getCenter(), 6, 0.3, 0.2); }
+        } else if (tipo != null && e == tipo.forte) q *= 0.6f;
+        if (tipo != null && s.getEntity() instanceof net.minecraft.server.level.ServerPlayer j && br.chede.sinopartido.core.Progresso.de(j).abates[tipo.ordinal()] >= 50) q *= 1.1f;
+        return q;
+    }
+    @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource s, float q) { return super.hurt(s, level().isClientSide ? q : ajustar(s, q)); }
+
     public float dano() { return (float) getAttributeValue(Attributes.ATTACK_DAMAGE); }
 
     @Override public void tick() {

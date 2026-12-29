@@ -44,7 +44,7 @@ public final class Arena {
             j.sendSystemMessage(Component.translatable("arena.sinopartido.vitoria", premio).withStyle(ChatFormatting.GOLD)); Fx.coluna(u.l, j.position(), 5, 0xF2D35B, 80); return true;
         }
         u.rodada++; u.pausa = 50; int nv = Progresso.de(j).nivel, n = 1 + (u.rodada + 1) / 2 + nv / 20;
-        List<TipoMonstro> tipos = List.of(TipoMonstro.RASTEJO, TipoMonstro.ESTILHACO, TipoMonstro.ESCUDEIRO, TipoMonstro.FIANDEIRA, TipoMonstro.CEIFADOR, TipoMonstro.BADALO);
+        List<TipoMonstro> tipos = List.of(TipoMonstro.RASTEJO, TipoMonstro.ESTILHACO, TipoMonstro.ESCUDEIRO, TipoMonstro.FIANDEIRA, TipoMonstro.CEIFADOR, TipoMonstro.BADALO, TipoMonstro.CAITETU, TipoMonstro.OSSADO, TipoMonstro.ESPELHADO);
         for (int i = 0; i < n; i++) {
             Monstro m = Registros.MONSTROS.get(tipos.get(Math.min(tipos.size() - 1, u.l.random.nextInt(Math.min(tipos.size(), u.rodada + 1))))).create(u.l); if (m == null) continue;
             double a = i * Math.PI * 2 / n + u.rodada; Vec3 p = u.c.add(Math.cos(a) * 7, 0, Math.sin(a) * 7);

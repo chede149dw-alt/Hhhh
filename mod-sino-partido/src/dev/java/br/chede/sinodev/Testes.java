@@ -238,4 +238,35 @@ public class Testes implements FabricGameTest {
         h.onEachTick(() -> { if (r.isRemoved()) return; g[0] |= r.golpe() != 0; p.setHealth(p.getMaxHealth()); });
         h.runAfterDelay(120, () -> { h.assertTrue(g[0], "não atacou"); for (int i = 0; i < 4 && !r.rendida(); i++) { r.invulnerableTime = 0; r.hurt(p.damageSources().playerAttack(p), 9999); } h.assertTrue(r.rendida() && r.isAlive(), "se rende, não morre"); h.assertTrue(d.missaoHistoria.feito == 1, "conta para a história"); r.discard(); fim(p); h.succeed(); });
     }
+
+    // ================================================================ versão 1.4
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 330) public void feraSelvagemAtaca(GameTestHelper h) {
+        ServerLevel l = h.getLevel(); BlockPos o = h.absolutePos(new BlockPos(4, 100, 4)); for (int x = -11; x <= 11; x++) for (int z = -11; z <= 11; z++) l.setBlockAndUpdate(o.offset(x, -1, z), Blocks.STONE.defaultBlockState());
+        Companheiro c = Registros.COMPANHEIRO.create(l); c.configurar(Especie.TATUM, Companheiro.Papel.LAMINA, 60, false); c.setNoAi(true); c.moveTo(Vec3.atBottomCenterOf(o)); l.addFreshEntity(c); Map<TipoMonstro, Monstro> v = new EnumMap<>(TipoMonstro.class); Map<TipoMonstro, Integer> dano = new EnumMap<>(TipoMonstro.class); int k = 0;
+        for (TipoMonstro t : TipoMonstro.values()) { if (t.ordinal() < TipoMonstro.CAITETU.ordinal() || t.nada()) continue; Monstro m = Registros.MONSTROS.get(t).create(l); m.moveTo(o.getX() + .5 + Math.cos(k * .63) * 6, o.getY() + (t.voa() ? 2 : 0), o.getZ() + .5 + Math.sin(k++ * .63) * 6); m.setPersistenceRequired(); l.addFreshEntity(m); v.put(t, m); }
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, s, a, b, bl) -> { if (e == c && s.getEntity() instanceof Monstro m) dano.merge(m.tipo, 1, Integer::sum); });
+        h.onEachTick(() -> { c.setHealth(c.getMaxHealth()); c.invulnerableTime = 0; v.forEach((t, m) -> { if (m.isAlive()) { m.setTarget(c); m.setHealth(m.getMaxHealth()); } }); });
+        h.runAfterDelay(300, () -> { Set<TipoMonstro> faltou = EnumSet.copyOf(v.keySet()); faltou.removeAll(dano.keySet()); v.values().forEach(net.minecraft.world.entity.Entity::discard); c.discard(); h.assertTrue(faltou.isEmpty(), "não acertaram: " + faltou); h.succeed(); });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 120) public void elementosEBestiario(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); ServerLevel l = h.getLevel(); Monstro m = Registros.MONSTROS.get(TipoMonstro.COGUMELARGO).create(l); m.setNoAi(true); m.moveTo(h.absoluteVec(new Vec3(3, 1, 3))); l.addFreshEntity(m); float cheia = m.getMaxHealth(); float[] q = new float[3]; Elemento[] es = {Elemento.VENTO, Elemento.BRASA, Elemento.RAIZ};
+        for (int i = 0; i < 3; i++) { m.setHealth(cheia); d.ultimaEscola = es[i]; Combate.ferirMagico(p, p, m, 10); q[i] = cheia - m.getHealth(); } h.assertTrue(q[1] > q[0] * 1.4 && q[2] < q[0] * 0.7, "fraqueza " + Arrays.toString(q)); d.abates[m.tipo.ordinal()] = 50; m.setHealth(cheia); d.ultimaEscola = Elemento.VENTO; Combate.ferirMagico(p, p, m, 10); h.assertTrue(cheia - m.getHealth() > q[0] * 1.05, "domínio do bestiário"); m.discard();
+        Monstro o = Registros.MONSTROS.get(TipoMonstro.OSSADO).create(l); o.moveTo(h.absoluteVec(new Vec3(5, 1, 3))); l.addFreshEntity(o); o.hurt(p.damageSources().playerAttack(p), 999); h.assertTrue(o.isAlive() && o.golpe() == Monstro.CAIDO, "ossado cai e espera"); int n = d.abates[o.tipo.ordinal()];
+        h.runAfterDelay(75, () -> { h.assertTrue(o.isAlive() && o.golpe() != Monstro.CAIDO && o.getHealth() > 5, "se remonta"); o.invulnerableTime = 0; o.hurt(p.damageSources().playerAttack(p), 999); h.assertTrue(!o.isAlive() && d.abates[o.tipo.ordinal()] == n + 1, "segunda queda é de verdade"); Dados e = Dados.ler(d.salvar()); h.assertTrue(e.abates[o.tipo.ordinal()] == n + 1, "salva"); fim(p); h.succeed(); });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void formaAncestral(GameTestHelper h) {
+        for (Especie e : Especie.values()) { ServerPlayer p = heroi(h, Juramento.LANCEIRO); Dados d = Progresso.de(p); d.especie = e; d.nivel = 4; h.assertFalse(Ancestral.usar(p, d), "cedo demais"); d.nivel = 36; Progresso.aplicarAtributos(p, d); double s = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); Zombie z = zumbi(h, 4, 4); h.assertTrue(Ancestral.usar(p, d) && d.dom > 0, "ativa " + e); h.assertTrue(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE) > s, "cresce"); h.assertFalse(Ancestral.usar(p, d), "não repete"); while (d.dom > 0) Ancestral.tick(p, d); h.assertTrue(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE) == s && d.recargaDom > 0, "volta ao normal " + e); z.discard(); fim(p); } h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void domaEApito(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.ARQUEIRO); ServerLevel l = h.getLevel(); net.minecraft.world.item.Item[] comida = {net.minecraft.world.item.Items.BEEF, net.minecraft.world.item.Items.COD, Registros.ESTILHACO_VEIO};
+        for (TipoFera t : TipoFera.values()) {
+            Fera f = Registros.FERAS.get(t).create(l); f.moveTo(p.position()); f.tickCount = 1; l.addFreshEntity(f); ItemStack c = new ItemStack(comida[t.ordinal()], 64); h.assertTrue(f.isFood(c), "comida " + t); int vezes = 0; while (!f.isTame() && vezes++ < 20) { f.alimentar(p, c); for (int i = 0; i < 51; i++) f.tick(); } h.assertTrue(f.isTame() && f.isOwnedBy(p) && vezes >= 3, "domou em " + vezes);
+            ItemStack a = new ItemStack(Registros.APITO_OSSO); f.setHealth(17); h.assertTrue(br.chede.sinopartido.item.ApitoOssoItem.guardar(p, a, f) && f.isRemoved() && br.chede.sinopartido.item.ApitoOssoItem.cheio(a), "guarda"); p.setItemInHand(InteractionHand.MAIN_HAND, a); Registros.APITO_OSSO.use(l, p, InteractionHand.MAIN_HAND); h.assertFalse(br.chede.sinopartido.item.ApitoOssoItem.cheio(a), "esvazia");
+            var v = l.getEntitiesOfClass(Fera.class, p.getBoundingBox().inflate(6), q -> q.tipo == t && q.isAlive()); h.assertTrue(v.size() == 1 && v.getFirst().isOwnedBy(p) && v.getFirst().getHealth() == 17, "volta igual " + t); v.getFirst().discard();
+        }
+        fim(p); h.succeed();
+    }
 }

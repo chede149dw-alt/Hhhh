@@ -19,7 +19,7 @@ sourceSets {
 loom {
     mods { sinodev { sourceSet sourceSets.dev } }
     runs {
-        fotos { client(); name = 'Fotos'; source sourceSets.dev; runDir = 'run/fotos'; vmArg '-Dsino.fotos=true'; vmArg '-Dfabric-api.gametest.command=true'; vmArg '-Xmx3G'
+        fotos { client(); name = 'Fotos'; source sourceSets.dev; runDir = 'run/' + (project.findProperty('pasta') ?: 'fotos'); vmArg '-Dsino.fotos=true'; vmArg '-Dfabric-api.gametest.command=true'; vmArg '-Xmx3G'
             if (project.hasProperty('roteiro')) vmArg "-Dsino.roteiro=${project.property('roteiro')}"; programArgs '--width', '1280', '--height', '720', '--username', 'Chede' }
     }
 }

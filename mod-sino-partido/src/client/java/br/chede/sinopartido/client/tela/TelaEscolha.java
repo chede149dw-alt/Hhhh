@@ -21,14 +21,14 @@ import java.util.List;
 /** Primeira entrada no mundo: escolha da espécie e do juramento. */
 public class TelaEscolha extends Screen {
     public int etapa, especie = 0, juramento = 0; private int t;
-    private final Companheiro[] bonecos = new Companheiro[5];
+    private final Companheiro[] bonecos = new Companheiro[Especie.values().length];
 
     public TelaEscolha() { super(Component.translatable("tela.sinopartido.escolha")); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public boolean shouldCloseOnEsc() { return false; }
     @Override public void tick() { t++; }
 
-    private int n() { return etapa == 0 ? 5 : 4; }
+    private int n() { return etapa == 0 ? Especie.values().length : 4; }
     private int larg() { return Math.min(84, (width - 20) / n() - 6); }
     private int x(int i) { int w = larg() + 6; return width / 2 - n() * w / 2 + i * w + 3; }
     private int topo() { return Math.max(34, height / 2 - 92); }
@@ -50,16 +50,16 @@ public class TelaEscolha extends Screen {
             int x = x(i), y = topo(), w = larg(); boolean sel = i == (etapa == 0 ? especie : juramento), em = Ui.dentro(mx, my, x, y, w, ALT);
             Ui.painel(g, x, y, w, ALT); if (sel || em) { Ui.moldura(g, x - 1, y - 1, w + 2, ALT + 2, sel ? Ui.TURQUESA : Ui.LATAO); g.fillGradient(x + 1, y + 1, x + w - 1, y + ALT - 1, 0x105FF0D0, 0x405FF0D0); }
             Component nome;
-            if (etapa == 0) { nome = Especie.de(i).nome(); Companheiro b = boneco(i); if (b != null) Ui.boneco(g, b, x + w / 2, y + 100, 42, sel ? Mth.sin((t + p) * .06f) * 40 : 20); }
+            if (etapa == 0) { nome = Especie.de(i).nome(); Companheiro b = boneco(i); if (b != null) Ui.boneco(g, b, x + w / 2, y + 100, w < 60 ? 34 : 42, sel ? Mth.sin((t + p) * .06f) * 40 : 20); }
             else {
                 Juramento j = Juramento.de(i + 1); nome = j.nome(); Companheiro b = boneco(especie);
                 if (b != null) { b.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Registros.RELIQUIAS.get(j))); Ui.boneco(g, b, x + w / 2, y + 100, 38, sel ? Mth.sin((t + p) * .06f) * 40 : 20); b.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY); }
                 Ui.icone(g, "juramento_" + j.id, x + 4, y + 4, 24);
             }
-            g.pose().pushPose(); g.pose().translate(0, 0, 300); g.drawString(font, nome, x + w / 2 - font.width(nome) / 2, y + ALT - 14, sel ? Ui.TURQUESA : Ui.TEXTO); g.pose().popPose();
+            g.pose().pushPose(); g.pose().translate(0, 0, 300); float z = Math.min(1, (w - 4f) / font.width(nome)); g.pose().translate(x + w / 2f, y + ALT - 14 + (1 - z) * 4, 0); g.pose().scale(z, z, 1); g.drawString(font, nome, -font.width(nome) / 2, 0, sel ? Ui.TURQUESA : Ui.TEXTO); g.pose().popPose();
         }
         int dy = topo() + ALT + 8, dw = Math.min(400, width - 24); Ui.painel(g, width / 2 - dw / 2, dy, dw, 44);
-        List<FormattedCharSequence> l = font.split(etapa == 0 ? Especie.de(especie).descricao() : Juramento.de(juramento + 1).descricao(), dw - 16);
+        List<FormattedCharSequence> l = font.split(etapa == 0 ? Especie.de(especie).descricao().append(" ").append(Component.translatable("tela.sinopartido.dom_linha", br.chede.sinopartido.core.Ancestral.nome(Especie.de(especie))).withColor(0xFFE7A8)).append(". ").append(br.chede.sinopartido.core.Ancestral.descricao(Especie.de(especie))) : Juramento.de(juramento + 1).descricao(), dw - 16);
         for (int i = 0; i < Math.min(4, l.size()); i++) g.drawString(font, l.get(i), width / 2 - dw / 2 + 8, dy + 6 + i * 10, Ui.TEXTO);
         botao(g, mx, my, width / 2 + (etapa == 1 ? 4 : -50), dy + 50, Component.translatable(etapa == 0 ? "tela.sinopartido.continuar" : "tela.sinopartido.jurar"));
         if (etapa == 1) botao(g, mx, my, width / 2 - 104, dy + 50, Component.translatable("tela.sinopartido.voltar"));

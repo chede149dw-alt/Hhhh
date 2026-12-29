@@ -69,6 +69,8 @@ from textos_novos import novos
 G += novos(b, T)
 from textos_historia import historia
 G += historia(b, T)
+from textos_feras import feras
+G += feras(b, T)
 for i, (t, d) in enumerate(G): T[f'guia.sinopartido.{i}.t'] = t; T[f'guia.sinopartido.{i}'] = d
 if __name__ == '__main__':
     os.makedirs(A, exist_ok=True)

@@ -51,7 +51,8 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     private static final String[][] NOMES = {
             {"Aurélio", "Benta", "Caetano", "Dalva", "Elói", "Firmina"}, {"Anauê", "Capim", "Rubra", "Sorro", "Tição", "Vereda"},
             {"Bigorna", "Cascalho", "Dorna", "Granito", "Marreta", "Quina"}, {"Anil", "Brisa", "Cobalto", "Penacho", "Rubi", "Urucum"},
-            {"Aguapé", "Barranco", "Lodo", "Juncal", "Remanso", "Vazante"}};
+            {"Aguapé", "Barranco", "Lodo", "Juncal", "Remanso", "Vazante"},
+            {"Banhado", "Capinzal", "Cochilo", "Mansa", "Paina", "Serena"}, {"Agouro", "Candeia", "Madruga", "Orvalho", "Suindara", "Vigília"}, {"Abraço", "Cupinzeiro", "Garra", "Macambira", "Sertão", "Taquara"}};
     private static final EntityDataAccessor<Integer> ESPECIE = SynchedEntityData.defineId(Companheiro.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PAPEL = SynchedEntityData.defineId(Companheiro.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> NIVEL = SynchedEntityData.defineId(Companheiro.class, EntityDataSerializers.INT);
@@ -187,7 +188,9 @@ public class Companheiro extends PathfinderMob implements Conversavel {
     private java.util.List<LivingEntity> hostis(Vec3 c, double r) { return level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(r), e -> e instanceof Enemy && e.isAlive() && e.position().distanceTo(c) <= r); }
 
     /** Versões do companheiro para os feitiços que ele pode aprender. */
+    public br.chede.sinopartido.core.Elemento ultimaEscola = br.chede.sinopartido.core.Elemento.VEIO;
     public void lancar(br.chede.sinopartido.magia.Feitico f, float p) {
+        ultimaEscola = br.chede.sinopartido.core.Elemento.daEscola(f.escola);
         ServerLevel l = (ServerLevel) level(); LivingEntity a = getTarget(); Vec3 o = a != null ? a.position() : position().add(getLookAngle().scale(5)), dir = (a != null ? a.getBoundingBox().getCenter() : o).subtract(getEyePosition()).normalize();
         Fx.anel(l, position().add(0, 0.1, 0), 1.1, f.cor, 22); Fx.nuvem(l, Registros.NOTA, position().add(0, 0.5, 0), 5, 0.8, 0.02); playSound(Registros.SOM_CONJURA, 0.7f, 1.2f); swing(InteractionHand.MAIN_HAND);
         switch (f) {

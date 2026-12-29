@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bone"
+  },
+  {
+   "item": "minecraft:bone"
+  },
+  {
+   "item": "sinopartido:essencia_da_fenda"
+  }
+ ],
+ "result": {
+  "id": "sinopartido:apito_de_osso",
+  "count": 1
+ }
+}

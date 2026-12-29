@@ -126,7 +126,7 @@ public class Peca extends StructurePiece {
         l.addFreshEntityWithPassengers(m);
     }
     private void morador(int x, int y, int z, Oficio o) {
-        Especie e = r.nextInt(3) == 0 ? Especie.de(r.nextInt(5)) : reino.povo; int v = r.nextInt(2);
+        Especie e = r.nextInt(3) == 0 ? Especie.de(r.nextInt(Especie.values().length)) : reino.povo; int v = r.nextInt(2);
         gente(x, y, z, () -> { Morador m = Registros.MORADOR.create(l.getLevel()); return m == null ? null : m.configurar(o, e, reino, v); });
     }
 
@@ -394,7 +394,7 @@ public class Peca extends StructurePiece {
         cheio(-8, -8, -9, 8, -8, -7, Blocks.POLISHED_BLACKSTONE); for (int x = -8; x <= 8; x++) b(x, -8, -6, escada(Blocks.POLISHED_BLACKSTONE_STAIRS, Direction.NORTH));
         for (int i = 0; i < 5; i++) {
             int x = -6 + i * 3; b(x, -3, -9, Blocks.CHAIN); b(x, -4, -9, Blocks.CHAIN); b(x + 1, -7, -9, Blocks.SOUL_LANTERN);
-            Especie e = Especie.de(r.nextInt(5)); Companheiro.Papel q = Companheiro.Papel.values()[(i + r.nextInt(2)) % 4]; int nv = 1 + r.nextInt(4) + (i == 4 ? 6 : 0);
+            Especie e = Especie.de(r.nextInt(Especie.values().length)); Companheiro.Papel q = Companheiro.Papel.values()[(i + r.nextInt(2)) % 4]; int nv = 1 + r.nextInt(4) + (i == 4 ? 6 : 0);
             gente(x, -7, -8, () -> { Companheiro c = Registros.COMPANHEIRO.create(l.getLevel()); return c == null ? null : c.configurar(e, q, nv, true); });
         }
         cheio(-9, -8, 1, -7, -8, 1, Blocks.BARREL); b(-8, -7, 1, Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT, true).setValue(CandleBlock.CANDLES, 3)); cheio(7, -8, 1, 9, -8, 1, Blocks.DARK_OAK_PLANKS); b(8, -7, 1, Registros.CRISTAL_VEIO); b(-9, -8, 8, Blocks.BREWING_STAND); b(9, -8, 8, Blocks.ENDER_CHEST);
@@ -424,7 +424,7 @@ public class Peca extends StructurePiece {
             cheio(x - 1, 0, z - 1, x + 1, 0, z + 1, Blocks.SPRUCE_PLANKS); paredes(x - 1, 1, z - 1, x + 1, 2, z + 1, Blocks.IRON_BARS); b(x, 1, z, Blocks.AIR); b(x, 2, z, Blocks.AIR);
             for (int s = -1; s <= 1; s += 2) for (int c = -1; c <= 1; c += 2) cheio(x + s, 1, z + c, x + s, 2, z + c, Blocks.SPRUCE_FENCE);
             cheio(x - 1, 3, z - 1, x + 1, 3, z + 1, laje(Blocks.SPRUCE_SLAB, false)); b(x, 0, z + 2, Blocks.SPRUCE_FENCE); b(x, 0, z + 3, eixo(Blocks.STRIPPED_SPRUCE_LOG, Direction.Axis.Z)); b(x + 1, 3, z + 1, Blocks.BROWN_WOOL);
-            Especie e = Especie.de(r.nextInt(5)); Companheiro.Papel q = Companheiro.Papel.values()[(i + r.nextInt(4)) % 4]; int nv = 1 + r.nextInt(5);
+            Especie e = Especie.de(r.nextInt(Especie.values().length)); Companheiro.Papel q = Companheiro.Papel.values()[(i + r.nextInt(4)) % 4]; int nv = 1 + r.nextInt(5);
             gente(x, 1, z, () -> { Companheiro c = Registros.COMPANHEIRO.create(l.getLevel()); return c == null ? null : c.configurar(e, q, nv, true); });
         }
         // barraca do carcereiro

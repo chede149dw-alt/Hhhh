@@ -30,7 +30,7 @@ import org.lwjgl.glfw.GLFW;
 public class SinoPartidoClient implements ClientModInitializer {
     private static final String CAT = "key.categories.sinopartido";
     public static final KeyMapping FALAR = tecla("falar", GLFW.GLFW_KEY_V), RODA = tecla("roda", GLFW.GLFW_KEY_B), LANCAR = tecla("lancar", GLFW.GLFW_KEY_C), ESQUIVA = tecla("esquiva", GLFW.GLFW_KEY_LEFT_ALT),
-            HAB1 = tecla("hab1", GLFW.GLFW_KEY_R), HAB2 = tecla("hab2", GLFW.GLFW_KEY_G), HAB3 = tecla("hab3", GLFW.GLFW_KEY_H), LIVRO = tecla("livro", GLFW.GLFW_KEY_K), SUPREMA = tecla("suprema", GLFW.GLFW_KEY_J), DUPLA = tecla("dupla", GLFW.GLFW_KEY_U), ECO = tecla("eco", GLFW.GLFW_KEY_N), RELICARIO = tecla("relicario", GLFW.GLFW_KEY_O), ARVORE = tecla("arvore", GLFW.GLFW_KEY_Y);
+            HAB1 = tecla("hab1", GLFW.GLFW_KEY_R), HAB2 = tecla("hab2", GLFW.GLFW_KEY_G), HAB3 = tecla("hab3", GLFW.GLFW_KEY_H), LIVRO = tecla("livro", GLFW.GLFW_KEY_K), SUPREMA = tecla("suprema", GLFW.GLFW_KEY_J), DUPLA = tecla("dupla", GLFW.GLFW_KEY_U), ECO = tecla("eco", GLFW.GLFW_KEY_N), RELICARIO = tecla("relicario", GLFW.GLFW_KEY_O), ARVORE = tecla("arvore", GLFW.GLFW_KEY_Y), DOM = tecla("dom", GLFW.GLFW_KEY_Z);
     public static final KeyMapping[] HABS = {HAB1, HAB2, HAB3};
 
     private static KeyMapping tecla(String n, int k) { return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.sinopartido." + n, InputConstants.Type.KEYSYM, k, CAT)); }
@@ -59,7 +59,7 @@ public class SinoPartidoClient implements ClientModInitializer {
     private static void receber(Minecraft mc, String canal, CompoundTag t) {
         switch (canal) {
             case "dados" -> { Estado.dados = Dados.doServidor(t); Estado.dadosEm = System.currentTimeMillis(); }
-            case "aparencia" -> { Estado.ESPECIES.put(t.getUUID("quem"), Especie.de(t.getInt("especie"))); Estado.JURAMENTOS.put(t.getUUID("quem"), Juramento.de(t.getInt("juramento"))); }
+            case "aparencia" -> { Estado.ESPECIES.put(t.getUUID("quem"), Especie.de(t.getInt("especie"))); Estado.JURAMENTOS.put(t.getUUID("quem"), Juramento.de(t.getInt("juramento"))); Estado.DOM.put(t.getUUID("quem"), t.getInt("dom")); }
             case "escolha" -> { if (!(mc.screen instanceof TelaEscolha)) mc.setScreen(new TelaEscolha()); }
             case "dialogo" -> { if (t.contains("quem")) mc.setScreen(new TelaDialogo(t)); else if (mc.screen instanceof TelaDialogo) mc.setScreen(null); }
             case "horda" -> { Estado.faltam = t.getInt("faltam"); Estado.badalada = t.getInt("numero"); Estado.hordaAtiva = t.getBoolean("ativa"); Estado.onda = t.getInt("onda"); Estado.ondas = t.getInt("ondas"); Estado.restam = t.getInt("restam"); }
@@ -87,6 +87,8 @@ public class SinoPartidoClient implements ClientModInitializer {
         while (DUPLA.consumeClick()) enviar(Rede.DUPLA, Estado.feiticoAtual, 0, 0);
         while (RELICARIO.consumeClick()) enviar(Rede.RELICARIO, 0, 0, 0);
         while (ARVORE.consumeClick()) if (d.temJuramento()) mc.setScreen(new TelaArvore());
+        while (DOM.consumeClick()) enviar(Rede.DOM, 0, 0, 0);
+        if (d.recargaDom > 0) d.recargaDom--;
         while (ECO.consumeClick()) enviar(Rede.ECO, 0, 0, 0);
         while (LANCAR.consumeClick()) enviar(Rede.FEITICO, Estado.feiticoAtual, 0, 0);
         while (LIVRO.consumeClick()) if (d.temJuramento()) mc.setScreen(new TelaLivro());

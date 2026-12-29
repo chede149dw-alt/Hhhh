@@ -37,7 +37,10 @@ public class Dados {
     public int tutorial;
     public int historia, fim, licoes, recrutados, assinaturas, talentosBonus; public Missao missaoHistoria, missaoPessoal; public int pessoalDe;
 
+    public int[] abates = new int[32];     // por TipoMonstro, para o bestiário
+
     // --- estado que não precisa ser salvo ---
+    public Elemento ultimaEscola = Elemento.VEIO; public int dom, recargaDom;
     public int[] recargaHab = new int[3];
     public Forma forma; public int ultimaMuralha;
     public int recargaSuprema, recargaDupla, eco, proximoForte, conjunto;
@@ -48,10 +51,10 @@ public class Dados {
     public boolean sujo = true;
 
     public int xpProximo() { return 40 + nivel * 22 + nivel * nivel * 3; }
-    public int manaMax() { return Math.max(1, juramento.mana) + espirito * 8 + nivel * 2 + Arvore.nivel(this, Arvore.MAGIA, 0) * 12 + (dominou(Forma.PRISMA) ? 15 : 0); }
+    public int manaMax() { return Math.max(1, juramento.mana) + espirito * 8 + nivel * 2 + Arvore.nivel(this, Arvore.MAGIA, 0) * 12 + (dominou(Forma.PRISMA) ? 15 : 0) + (especie == Especie.CORUJAL ? 20 : 0); }
     public int vigorMax() { return Math.max(100, juramento.vigor) + destreza * 4 + (dominou(Forma.FERA) ? 15 : 0); }
     public float poderFisico() { return 1f + forca * 0.05f + nivel * 0.02f; }
-    public float poderMagico() { return 1f + espirito * 0.06f + nivel * 0.025f + Arvore.nivel(this, Arvore.MAGIA, 2) * 0.06f; }
+    public float poderMagico() { return 1f + espirito * 0.06f + nivel * 0.025f + Arvore.nivel(this, Arvore.MAGIA, 2) * 0.06f + (dom > 0 && especie == Especie.CORUJAL ? 0.2f + Ancestral.estagio(nivel) * 0.1f : 0); }
     public boolean descobriu(Forma f) { return (formas & f.bit()) != 0; }
     public boolean dominou(Forma f) { return dominio[f.ordinal()] >= Forma.MESTRE; }
     private static final int[] DEGRAUS = {10, 35, 90, 200};
@@ -71,7 +74,7 @@ public class Dados {
         t.putInt("badaladas", badaladas); t.putInt("libertos", libertos); t.putInt("missoes", missoesFeitas);
         if (missao != null) t.put("missao", missao.salvar());
         if (missaoReal != null) t.put("missaoReal", missaoReal.salvar());
-        t.putIntArray("campanha", campanha.clone()); t.putInt("caminho", caminho.ordinal()); t.putFloat("rachadura", rachadura); t.putInt("arenas", arenas); t.putInt("formas", formas); t.putIntArray("dominio", dominio.clone()); t.putIntArray("arvore", arvore.clone()); t.putIntArray("usos", usos.clone()); t.putInt("tutorial", tutorial); t.putInt("historia", historia); t.putInt("fim", fim); t.putInt("licoes", licoes); t.putInt("recrutados", recrutados); t.putInt("assinaturas", assinaturas); t.putInt("talentosBonus", talentosBonus); t.putInt("pessoalDe", pessoalDe);
+        t.putIntArray("campanha", campanha.clone()); t.putInt("caminho", caminho.ordinal()); t.putFloat("rachadura", rachadura); t.putInt("arenas", arenas); t.putInt("formas", formas); t.putIntArray("dominio", dominio.clone()); t.putIntArray("arvore", arvore.clone()); t.putIntArray("usos", usos.clone()); t.putInt("tutorial", tutorial); t.putIntArray("abates", abates.clone()); t.putInt("historia", historia); t.putInt("fim", fim); t.putInt("licoes", licoes); t.putInt("recrutados", recrutados); t.putInt("assinaturas", assinaturas); t.putInt("talentosBonus", talentosBonus); t.putInt("pessoalDe", pessoalDe);
         if (missaoHistoria != null) t.put("missaoHistoria", missaoHistoria.salvar()); if (missaoPessoal != null) t.put("missaoPessoal", missaoPessoal.salvar());
         return t;
     }
@@ -89,6 +92,7 @@ public class Dados {
         d.missao = Missao.ler(t.getCompound("missao")); d.missaoReal = Missao.ler(t.getCompound("missaoReal"));
         d.campanha = Arrays.copyOf(t.getIntArray("campanha"), 4); d.caminho = Caminho.de(t.getInt("caminho")); d.rachadura = t.getFloat("rachadura"); d.arenas = t.getInt("arenas");
         d.historia = t.getInt("historia"); d.fim = t.getInt("fim"); d.licoes = t.getInt("licoes"); d.recrutados = t.getInt("recrutados"); d.assinaturas = t.getInt("assinaturas"); d.talentosBonus = t.getInt("talentosBonus"); d.pessoalDe = t.getInt("pessoalDe"); d.missaoHistoria = Missao.ler(t.getCompound("missaoHistoria")); d.missaoPessoal = Missao.ler(t.getCompound("missaoPessoal"));
+        d.abates = Arrays.copyOf(t.getIntArray("abates"), 32);
         d.formas = t.getInt("formas"); d.dominio = Arrays.copyOf(t.getIntArray("dominio"), 16); d.arvore = Arrays.copyOf(t.getIntArray("arvore"), Arvore.RAMOS * Arvore.NOS); d.usos = Arrays.copyOf(t.getIntArray("usos"), 32); d.tutorial = t.contains("tutorial") || d.nivel < 4 ? t.getInt("tutorial") : Tutorial.FIM;
         return d;
     }
@@ -97,14 +101,14 @@ public class Dados {
     public CompoundTag paraCliente() {
         CompoundTag t = salvar();
         t.putIntArray("rh", recargaHab.clone()); t.putIntArray("rf", recargaFeitico.clone());
-        t.putInt("combo", combo); t.putFloat("veioAqui", veioAqui); t.putInt("semVigor", semVigor); t.putInt("rs", recargaSuprema); t.putInt("rd", recargaDupla); t.putInt("eco", eco);
+        t.putInt("combo", combo); t.putFloat("veioAqui", veioAqui); t.putInt("semVigor", semVigor); t.putInt("rs", recargaSuprema); t.putInt("rd", recargaDupla); t.putInt("eco", eco); t.putInt("dom", dom); t.putInt("rdom", recargaDom);
         return t;
     }
 
     public static Dados doServidor(CompoundTag t) {
         Dados d = ler(t);
         d.recargaHab = Arrays.copyOf(t.getIntArray("rh"), 3); d.recargaFeitico = Arrays.copyOf(t.getIntArray("rf"), 32);
-        d.combo = t.getInt("combo"); d.veioAqui = t.getFloat("veioAqui"); d.semVigor = t.getInt("semVigor"); d.recargaSuprema = t.getInt("rs"); d.recargaDupla = t.getInt("rd"); d.eco = t.getInt("eco");
+        d.combo = t.getInt("combo"); d.veioAqui = t.getFloat("veioAqui"); d.semVigor = t.getInt("semVigor"); d.recargaSuprema = t.getInt("rs"); d.recargaDupla = t.getInt("rd"); d.eco = t.getInt("eco"); d.dom = t.getInt("dom"); d.recargaDom = t.getInt("rdom");
         return d;
     }
 }

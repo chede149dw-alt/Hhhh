@@ -113,6 +113,11 @@ public final class Progresso {
         for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 32 * 32) ganharXp(o, xp / 2);
         Dados d = de(j);
         marcar(j, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
+        Ancestral.aoAbater(d);
+        if (morto instanceof br.chede.sinopartido.entidade.Monstro m) {
+            int n = ++d.abates[m.tipo.ordinal()]; d.sujo = true;
+            if (n == 1 || n == 10 || n == 50) j.sendSystemMessage(Component.translatable("msg.sinopartido.bestiario." + n, m.getType().getDescription()).withStyle(ChatFormatting.AQUA));
+        }
         if (morto instanceof br.chede.sinopartido.entidade.Criatura c && c.elite() > 0) marcar(j, Missao.ELITE, "-");
         if (morto instanceof Chefe) for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 80 * 80) marcar(o, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
     }
@@ -188,17 +193,19 @@ public final class Progresso {
         boolean ok = d.temJuramento();
         mod(j, Attributes.MAX_HEALTH, "vida", ok ? d.juramento.vida + d.especie.vida + d.vitalidade * 1.0 + d.nivel * 0.5 + (d.conjunto == 3 ? 8 : 0) + Arvore.nivel(d, Arvore.CORPO, 0) * 2 + (d.dominou(Forma.CASCA) ? 4 : 0) + (d.dominou(Forma.TITA) ? 6 : 0) + (d.forma == Forma.TITA ? 6 : 0) + (d.fim == 1 ? 10 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.MAX_HEALTH, "rachadura", ok ? -d.rachadura * 0.004 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        mod(j, Attributes.ATTACK_DAMAGE, "eco", ok ? (d.eco > 0 ? 0.5 : 0) + (d.fim == 2 ? 0.1 : 0) : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        mod(j, Attributes.ATTACK_DAMAGE, "eco", ok ? (d.eco > 0 ? 0.5 : 0) + (d.fim == 2 ? 0.1 : 0) + (d.dom > 0 ? d.especie == Especie.GUARA || d.especie == Especie.BANDEIRIM ? 0.2 : 0.05 : 0) : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         mod(j, Attributes.ARMOR, "armadura", ok ? d.especie.armadura + d.vitalidade * 0.2 + Arvore.nivel(d, Arvore.CORPO, 4) * 1.5 + (d.forma == Forma.CASCA ? 5 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.ATTACK_DAMAGE, "forca", ok ? d.poderFisico() - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         mod(j, Attributes.ATTACK_DAMAGE, "especie_dano", ok ? d.especie.dano : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(j, Attributes.MOVEMENT_SPEED, "velocidade", ok ? d.especie.velocidade + d.destreza * 0.004 + (d.caminho == Caminho.VANGUARDA ? 0.1 : 0) + (d.conjunto == 3 ? 0.05 : 0) + (d.dominou(Forma.FERA) ? 0.04 : 0) + (d.forma == Forma.FERA ? 0.1 : 0) : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(j, Attributes.MOVEMENT_SPEED, "velocidade", ok ? d.especie.velocidade + d.destreza * 0.004 + (d.caminho == Caminho.VANGUARDA ? 0.1 : 0) + (d.conjunto == 3 ? 0.05 : 0) + (d.dominou(Forma.FERA) ? 0.04 : 0) + (d.forma == Forma.FERA ? 0.1 : 0) + (d.dom > 0 ? d.especie == Especie.GUARA ? 0.35 : d.especie == Especie.ARARI ? 0.2 : 0 : 0) : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(j, Attributes.ATTACK_SPEED, "destreza", ok ? d.destreza * 0.01 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(j, Attributes.KNOCKBACK_RESISTANCE, "firmeza", ok ? (d.especie == Especie.TATUM ? 0.4 : 0) + (d.forma == Forma.TITA ? 0.4 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.KNOCKBACK_RESISTANCE, "firmeza", ok ? (d.especie == Especie.TATUM ? d.dom > 0 ? 1 : 0.4 : 0) + (d.forma == Forma.TITA ? 0.4 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.JUMP_STRENGTH, "salto", ok && d.especie == Especie.ARARI ? 0.1 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.SAFE_FALL_DISTANCE, "queda", ok && d.especie == Especie.ARARI ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(j, Attributes.OXYGEN_BONUS, "folego", ok ? (d.especie == Especie.JACARIN ? 8 : 0) + (br.chede.sinopartido.combate.Formas.tem(d, Forma.CORAL) ? 6 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(j, Attributes.WATER_MOVEMENT_EFFICIENCY, "nado", ok ? Math.min(1, (d.especie == Especie.JACARIN ? 0.7 : 0) + (d.forma == Forma.CORAL ? 0.5 : 0)) : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.OXYGEN_BONUS, "folego", ok ? (d.especie == Especie.JACARIN ? 8 : d.especie == Especie.CAPIVAR ? 3 : 0) + (br.chede.sinopartido.combate.Formas.tem(d, Forma.CORAL) ? 6 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.WATER_MOVEMENT_EFFICIENCY, "nado", ok ? Math.min(1, (d.especie == Especie.JACARIN ? 0.7 : d.especie == Especie.CAPIVAR ? 0.4 : 0) + (d.forma == Forma.CORAL ? 0.5 : 0)) : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.ENTITY_INTERACTION_RANGE, "alcance", ok && d.especie == Especie.BANDEIRIM ? d.dom > 0 ? 1.2 : 0.5 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.SCALE, "ancestral", ok && d.dom > 0 ? 0.06 + Ancestral.estagio(d.nivel) * 0.05 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         if (j.getHealth() > j.getMaxHealth()) j.setHealth(j.getMaxHealth());
     }
 
@@ -221,6 +228,8 @@ public final class Progresso {
         if (d.recargaSuprema > 0) d.recargaSuprema--;
         if (d.recargaDupla > 0) d.recargaDupla--;
         if (d.ultimaMuralha > 0) d.ultimaMuralha--;
+        Ancestral.tick(j, d);
+        if (d.especie == Especie.CAPIVAR && j.tickCount % 60 == 0 && j.tickCount - j.getLastHurtByMobTimestamp() > 160) j.heal(1);
         br.chede.sinopartido.combate.Formas.aura(j, d);
         if (d.forma == Forma.GEADA || d.dominou(Forma.GEADA)) j.setTicksFrozen(0);
         if (d.proximoForte > 0) d.proximoForte--;
@@ -239,7 +248,7 @@ public final class Progresso {
             int cj = conjunto(j); if (cj != d.conjunto) { d.conjunto = cj; aplicarAtributos(j, d); if (cj > 0) j.displayClientMessage(Component.translatable("msg.sinopartido.conjunto." + cj).withStyle(ChatFormatting.AQUA), true); }
             d.veioAqui = Veio.intensidade(j.serverLevel(), j.getX(), j.getZ());
             if (d.veioAqui > 0.35f) d.veio = Math.min(100, d.veio + d.veioAqui * 2.0f * (1 + Arvore.nivel(d, Arvore.MAGIA, 4) * 0.25f));
-            if (d.especie == Especie.GUARA && j.level().isNight()) j.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
+            if ((d.especie == Especie.GUARA || d.especie == Especie.CORUJAL) && j.level().isNight()) j.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
         }
         if (d.especie == Especie.ARARI && !j.onGround() && j.isShiftKeyDown() && j.getDeltaMovement().y < -0.2 && !j.getAbilities().flying)
             j.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10, 0, true, false, false));
@@ -261,7 +270,7 @@ public final class Progresso {
 
     private static CompoundTag tagAparencia(ServerPlayer j, Dados d) {
         CompoundTag t = new CompoundTag();
-        t.putUUID("quem", j.getUUID()); t.putInt("especie", d.temJuramento() ? d.especie.ordinal() : 0); t.putInt("juramento", d.juramento.ordinal());
+        t.putUUID("quem", j.getUUID()); t.putInt("especie", d.temJuramento() ? d.especie.ordinal() : 0); t.putInt("juramento", d.juramento.ordinal()); t.putInt("dom", d.dom > 0 ? Ancestral.estagio(d.nivel) : 0);
         return t;
     }
 

@@ -123,6 +123,16 @@ def icones():
     t = novo('dupla'); t.elip(10, 16, 8, 8, '#ff8a3a'); t.elip(22, 16, 8, 8, '#5ac8f5'); t.pol(estrela(16, 16, 8, 3, 4), '#fff4d0')
     t = novo('chefe_badalador'); sino(t, 16, 15, 1.3, '#8a6a3a', False); t.elip(16, 14, 6, 4.4, '#ffe27a'); t.elip(16, 14, 1.6, 3.8, '#120e1c', liso=True)
     t = novo('historia'); t.pol([(4, 6), (15, 8), (15, 28), (4, 26)], '#ecdcb0'); t.pol([(28, 6), (17, 8), (17, 28), (28, 26)], '#ecdcb0'); t.lin([(16, 8), (16, 28)], 2, '#7a4a30'); [t.lin([(7, y), (12, y + 1)], 1, '#7a6a50', liso=True) for y in (12, 16, 20)]; sino(t, 22, 17, .4)
+    for n, c in dict(humano='#d9b08c', guara='#c8642b', tatum='#9a7b5b', arari='#2f7fd1', jacarin='#4e8b4a', capivar='#9a6a3e', corujal='#d8c8a8', bandeirim='#6a6478').items():
+        t = novo('dom_' + n); t.pol(estrela(16, 16, 15.5, 11, 12), '#ffe9a8'); t.elip(16, 16, 10.6, 10.6, '#2a2236', liso=True)
+        if n == 'humano': t.pol([(9, 17), (11, 10), (14, 9), (14, 15), (15, 8), (18, 8), (18, 15), (19, 9), (22, 11), (22, 20), (19, 25), (12, 25)], c)
+        if n == 'guara': t.pol([(8, 7), (12, 12), (20, 12), (24, 7), (24, 16), (18, 24), (14, 24), (8, 16)], c); t.pol([(13, 18), (19, 18), (16, 25)], '#f4e4c8')
+        if n == 'tatum': [t.arco(16, 21, r, 180, 360, 3, k) for r, k in ((10, c), (7, '#c8a880'), (4, c))]
+        if n == 'arari': t.pol([(8, 22), (10, 11), (22, 7), (19, 13), (23, 14), (18, 17), (20, 20), (13, 21)], c); t.lin([(9, 23), (18, 11)], 1.6, '#f0b428', liso=True)
+        if n == 'jacarin': [t.lin([(7, y), (11, y - 3), (16, y), (21, y - 3), (25, y)], 2.6, k) for y, k in ((13, '#8fd0f0'), (18, '#4fa8d0'), (23, c))]
+        if n == 'capivar': t.elip(16, 18, 7, 6, c); t.elip(11.4, 12.6, 2, 2, c); t.elip(20.6, 12.6, 2, 2, c); t.elip(16, 10.6, 3, 2.6, '#f09a2e'); t.elip(16, 20, 3.6, 2.4, '#6a4424')
+        if n == 'corujal': t.elip(16, 17, 8, 7.4, c); [(t.elip(x, 16, 3.4, 3.4, '#ffb030'), t.elip(x, 16, 1.4, 1.4, '#140f1c', liso=True)) for x in (12.4, 19.6)]; t.pol([(15, 19), (17, 19), (16, 22)], '#c8963a')
+        if n == 'bandeirim': [t.lin([(10 + k * 4, 8), (9 + k * 4.4, 16), (12 + k * 4, 24)], 2.8, k2) for k, k2 in ((0, '#e8dcc0'), (1, '#f4ecd8'), (2, '#e8dcc0'), (3, '#d8ccb0'))]
     # brasões
     for n, c, f in (('valmoria', '#3fb6a8', lambda t: (t.pol([(11, 21), (11, 12), (13, 12), (13, 14), (15, 14), (15, 11), (17, 11), (17, 14), (19, 14), (19, 12), (21, 12), (21, 21)], '#f4ecd8'))), ('kessendra', '#e59b3a', lambda t: (t.pol(estrela(16, 15, 9, 4, 8), '#fff0c0'))), ('ormhald', '#6f9fd0', lambda t: (t.pol([(7, 21), (13, 10), (16, 15), (19, 8), (25, 21)], '#f0f8ff'))), ('igarauna', '#4f9f4a', lambda t: (t.pol([(16, 23), (9, 17), (10, 10), (16, 7), (22, 10), (23, 17)], '#d8f0a0'), t.lin([(16, 9), (16, 25)], 1.4, '#3f7a3a', liso=True)))):
         t = novo('reino_' + n); escudo(t, 16, 15.5, 1.08, c); f(t)
@@ -242,6 +252,7 @@ def itens():
         return f
     g('arco_juramentado', arco(0), 32); [g(f'arco_juramentado_{k}', arco(k), 32) for k in (1, 2, 3)]
     relicas(g, D); formas(g, D)
+    g('apito_de_osso', lambda t: (t.lin([(5, 26), (22, 9)], 6.4, '#e8dcc0'), t.elip(24, 7, 4, 4, '#f4ead4'), t.elip(27, 11, 3.4, 3.4, '#e8dcc0'), [t.elip(x, y, 1.5, 1.5, '#4a3424', liso=True) for x, y in ((11, 20), (15, 16), (19, 12))], t.lin([(8, 23), (4, 30)], 1.6, '#c8442a'), t.pol([(2, 27), (7, 28), (4, 32)], '#5ff0d0')))
     g('ferro_cadente', lambda t: (t.pol([(5, 22), (4, 12), (11, 4), (22, 5), (28, 14), (25, 25), (14, 28)], '#3a3f66'), t.pol(estrela(16, 16, 8, 3, 4), '#ffd98a'), t.elip(9, 11, 1.8, 1.8, '#8fb8ff', liso=True), t.elip(23, 21, 1.8, 1.8, '#8fb8ff', liso=True)))
     g('lingote_cadente', lambda t: (t.pol([(3, 20), (12, 9), (29, 9), (29, 14), (20, 26), (3, 26)], '#343a68'), t.pol([(3, 20), (12, 9), (29, 9), (20, 20)], '#5a64a8'), t.pol(estrela(16, 14.6, 5, 1.8, 4), '#ffe9b0', liso=True)))
     g('coroa', lambda t: (t.elip(16, 16, 14, 14, '#e8e0f0'), t.elip(16, 16, 10.4, 10.4, '#8a6fc0'), t.pol([(9, 21), (8, 11), (12, 15), (16, 9), (20, 15), (24, 11), (23, 21)], '#ffe08a')))

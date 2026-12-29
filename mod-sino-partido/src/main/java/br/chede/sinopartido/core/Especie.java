@@ -9,7 +9,10 @@ public enum Especie {
     GUARA("guara", 0xC8642B, 0, 0, 1, 0.12f),
     TATUM("tatum", 0x9A7B5B, 4, 5, 0, -0.06f),
     ARARI("arari", 0x2F7FD1, -2, 0, 0, 0.05f),
-    JACARIN("jacarin", 0x4E8B4A, 2, 2, 1, 0.00f);
+    JACARIN("jacarin", 0x4E8B4A, 2, 2, 1, 0.00f),
+    CAPIVAR("capivar", 0x9A6A3E, 4, 1, 0, 0.00f),
+    CORUJAL("corujal", 0xD8C8A8, -1, 0, 0, 0.03f),
+    BANDEIRIM("bandeirim", 0x5A5660, 2, 1, 2, -0.03f);
 
     public final String id;
     public final int cor;

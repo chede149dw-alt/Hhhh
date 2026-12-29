@@ -27,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
 
-/** As cinco criaturas comuns das fendas. Cada tipo tem um golpe próprio, sempre anunciado. */
+/** As criaturas comuns do mundo e das fendas. Cada tipo tem um golpe próprio, sempre anunciado. */
 public class Monstro extends Criatura {
     public final TipoMonstro tipo;
 
@@ -35,18 +35,18 @@ public class Monstro extends Criatura {
         super(t, l);
         this.tipo = tipo;
         xpReward = 5;
-        if (tipo == TipoMonstro.VITRALHO) setNoGravity(true);
+        if (tipo.voa() || tipo.nada()) setNoGravity(true);
         // o construtor de Mob chama registerGoals antes de "tipo" existir
         if (!l.isClientSide) objetivos();
     }
 
     public static AttributeSupplier.Builder atributos(TipoMonstro t) {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, t.vida).add(Attributes.ATTACK_DAMAGE, t.dano).add(Attributes.MOVEMENT_SPEED, t.vel)
-                .add(Attributes.FOLLOW_RANGE, 40).add(Attributes.KNOCKBACK_RESISTANCE, t == TipoMonstro.BADALO ? 0.8 : t == TipoMonstro.ESCUDEIRO ? 0.7 : 0).add(Attributes.ARMOR, t == TipoMonstro.BADALO ? 6 : t == TipoMonstro.ESCUDEIRO ? 10 : 1).add(Attributes.STEP_HEIGHT, 1.0);
+                .add(Attributes.FOLLOW_RANGE, 40).add(Attributes.KNOCKBACK_RESISTANCE, t.pesado() ? 0.8 : t == TipoMonstro.ESCUDEIRO ? 0.7 : 0).add(Attributes.ARMOR, t == TipoMonstro.BADALO || t == TipoMonstro.SENTINELA ? 6 : t == TipoMonstro.CAITETU ? 8 : t == TipoMonstro.ESCUDEIRO ? 10 : 1).add(Attributes.STEP_HEIGHT, 1.0);
     }
 
     private void objetivos() {
-        goalSelector.addGoal(0, new FloatGoal(this));
+        if (!tipo.nada()) goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(2, new Atacar());
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10));
@@ -54,11 +54,7 @@ public class Monstro extends Criatura {
         mirar();
     }
 
-    private double alcance() {
-        return switch (tipo) { case RASTEJO -> 1.9; case ESTILHACO -> 5.5; case LAMPARINO -> 15; case CORNETEIRO -> 11; case BADALO -> 3.6; case FIANDEIRA -> 12; case ESCUDEIRO -> 2.6; case VITRALHO -> 6; case CEIFADOR -> 3.4; case TOUPEIRA -> 9; };
-    }
-    private int momento() { return switch (tipo) { case RASTEJO -> 7; case ESTILHACO -> 10; case LAMPARINO -> 16; case CORNETEIRO -> 18; case BADALO -> 20; case FIANDEIRA -> 14; case ESCUDEIRO -> 14; case VITRALHO -> 9; case CEIFADOR -> 16; case TOUPEIRA -> 30; }; }
-    public int duracao() { return switch (tipo) { case RASTEJO -> 14; case ESTILHACO -> 24; case LAMPARINO -> 26; case CORNETEIRO -> 34; case BADALO -> 36; case FIANDEIRA -> 24; case ESCUDEIRO -> 26; case VITRALHO -> 20; case CEIFADOR -> 30; case TOUPEIRA -> 44; }; }
+    public int duracao() { return tipo.duracao; }
 
     private class Atacar extends Goal {
         int recalc;
@@ -70,6 +66,7 @@ public class Monstro extends Criatura {
             LivingEntity a = getTarget();
             if (a == null) return;
             getLookControl().setLookAt(a, 30, 30);
+            if (golpe() == CAIDO) return;
             if (hasEffect(Registros.ATORDOADO)) { iniciarGolpe(0); getNavigation().stop(); return; }
             double d = distanceTo(a) - a.getBbWidth() / 2 - getBbWidth() / 2 + 0.3;
             if (golpe() != 0) {
@@ -77,21 +74,65 @@ public class Monstro extends Criatura {
                 if (tempoGolpe == 1 && tipo == TipoMonstro.BADALO) Fx.anel((ServerLevel) level(), pontoImpacto(), 3, 0xFF5030, 30);
                 if (tipo == TipoMonstro.TOUPEIRA) cavar(a);
                 if (tipo == TipoMonstro.CEIFADOR && tempoGolpe == 2) Fx.anel((ServerLevel) level(), position().add(0, 0.15, 0), 3.4, 0xB48AFF, 34);
-                if (tempoGolpe == momento()) acertar(a);
+                durante(a);
+                if (tempoGolpe == tipo.momento) acertar(a);
                 if ((tipo == TipoMonstro.ESTILHACO || tipo == TipoMonstro.VITRALHO) && tempoGolpe > 9 && tempoGolpe < 20 && getBoundingBox().inflate(0.4).intersects(a.getBoundingBox())) { if (a.invulnerableTime <= 10) doHurtTarget(a); }
-                if (tempoGolpe >= duracao()) { iniciarGolpe(0); recarga = tipo == TipoMonstro.CORNETEIRO ? 120 : tipo == TipoMonstro.LAMPARINO || tipo == TipoMonstro.FIANDEIRA ? 40 : tipo == TipoMonstro.TOUPEIRA ? 60 : 16 + random.nextInt(14); }
+                if (tempoGolpe >= duracao()) { iniciarGolpe(0); recarga = tipo.pausa + random.nextInt(14); }
                 return;
             }
             if (recarga > 0) recarga--;
             if (tipo == TipoMonstro.CEIFADOR && d > 6 && d < 26 && --salto <= 0 && surgir(a)) { salto = 110; return; }
-            boolean longe = tipo == TipoMonstro.FIANDEIRA || tipo == TipoMonstro.LAMPARINO || tipo == TipoMonstro.CORNETEIRO;
-            if (d <= alcance() && hasLineOfSight(a) && recarga <= 0) { iniciarGolpe(1); return; }
+            boolean longe = tipo.longe();
+            if (d <= tipo.alcance && hasLineOfSight(a) && recarga <= 0) { iniciarGolpe(1); return; }
             if (longe && d < 6) {
                 Vec3 f = position().subtract(a.position()).normalize().scale(5).add(position());
                 if (--recalc <= 0) { getNavigation().moveTo(f.x, f.y, f.z, 1.1); recalc = 10; }
-            } else if (d > alcance() * 0.8 && --recalc <= 0) { getNavigation().moveTo(a, 1.15); recalc = 8; }
-            else if (longe && d <= alcance() * 0.8) getNavigation().stop();
+            } else if (d > tipo.alcance * 0.8 && --recalc <= 0) { getNavigation().moveTo(a, 1.15); recalc = 8; }
+            else if (longe && d <= tipo.alcance * 0.8) getNavigation().stop();
         }
+    }
+
+    // ---------------------------------------------------------------- criaturas do mundo
+    public static final int CAIDO = 9;
+    private Vec3 rumo = Vec3.ZERO; private boolean preso, voltou;
+
+    private void durante(LivingEntity a) {
+        ServerLevel l = (ServerLevel) level(); int t = tempoGolpe;
+        if (t < tipo.momento && (tipo == TipoMonstro.GELADICO || tipo == TipoMonstro.OSSADO || tipo == TipoMonstro.COGUMELARGO)) { Vec3 q = a.position().subtract(position()); setYRot(net.minecraft.util.Mth.approachDegrees(getYRot(), (float) Math.toDegrees(Math.atan2(-q.x, q.z)), 18)); yBodyRot = getYRot(); }
+        switch (tipo) {
+            case CAITETU -> { // marca a linha, trava o rumo e atropela
+                if (t < 13) { rumo = a.position().subtract(position()).multiply(1, 0, 1).normalize(); if (t % 4 == 1) { Fx.nuvem(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, position().subtract(rumo.scale(0.6)), 2, 0.2, 0.02); playSound(SoundEvents.HOGLIN_STEP, 0.8f, 1.3f); } }
+                if (t >= 14 && t < 30) { setDeltaMovement(rumo.x * 0.62, getDeltaMovement().y, rumo.z * 0.62); setYRot((float) Math.toDegrees(Math.atan2(-rumo.x, rumo.z))); yBodyRot = getYRot(); atropelar(l, 0.4, 1.2f, 1.4); if (horizontalCollision && t > 16) { tempoGolpe = 30; addEffect(new MobEffectInstance(Registros.ATORDOADO, 40)); playSound(SoundEvents.ANVIL_LAND, 0.6f, 1.4f); } }
+            }
+            case SANGUESSU -> { // gruda e bebe; sai com qualquer golpe
+                if (!preso && t > 8 && t < 18 && getBoundingBox().inflate(0.4).intersects(a.getBoundingBox())) { preso = true; tempoGolpe = 18; }
+                if (!preso && t >= 18) tempoGolpe = tipo.duracao;
+                if (preso) { Vec3 p = a.position().add(Vec3.directionFromRotation(0, a.getVisualRotationYInDegrees()).scale(-0.35)).add(0, a.getBbHeight() * 0.55, 0); teleportTo(p.x, p.y, p.z); setDeltaMovement(Vec3.ZERO); resetFallDistance(); if (t % 9 == 0 && a.hurt(damageSources().mobAttack(this), dano())) { heal(dano()); Fx.nuvem(l, Fx.cor(0xC02A3A), p, 6, 0.15, 0.02); } if (t >= tipo.duracao - 1) preso = false; }
+            }
+            case ARRAIA -> { if (t == 3) Fx.anel(l, a.position().add(0, 0.15, 0), 1.6, 0xFF4030, 24); if (t > 12 && t < 22 && getBoundingBox().inflate(0.5).intersects(a.getBoundingBox()) && a.invulnerableTime <= 10 && doHurtTarget(a)) a.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0), this); }
+            case GELADICO -> { if (t >= 14 && t < 32) { Vec3 d = Vec3.directionFromRotation(0, yBodyRot), b = getEyePosition().add(d.scale(0.6)); for (int k = 0; k < 3; k++) l.sendParticles(ParticleTypes.SNOWFLAKE, b.x, b.y - 0.2, b.z, 0, d.x + random.nextGaussian() * 0.18, -0.08 + random.nextGaussian() * 0.08, d.z + random.nextGaussian() * 0.18, 0.45); if (t % 6 == 0) { playSound(SoundEvents.PLAYER_BREATH, 0.8f, 0.6f); for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(7), this::alvoValido)) if (distanceTo(v) < 7 && Combate.naFrente(this, v, 0.75) && hasLineOfSight(v) && v.hurt(damageSources().mobAttack(this), dano() * 0.6f)) { v.setTicksFrozen(Math.min(200, v.getTicksFrozen() + 60)); v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this); } } } }
+            case MORCEGAL -> { if (t == 2) playSound(SoundEvents.BAT_AMBIENT, 1.5f, 0.4f); }
+            case SENTINELA -> { // a linha de mira segue o alvo, trava e só então dispara
+                Vec3 o = getEyePosition(); if (t < 22) rumo = a.getBoundingBox().getCenter().subtract(o).normalize(); if (t < 29 && t % 2 == 0) Fx.linha(l, o, o.add(rumo.scale(18)), t < 22 ? 0x5FF0D0 : 0xFF4030, t < 22 ? 16 : 34);
+            }
+            case PIRANHEIRA -> { if (t >= 6 && t < 11 && getBoundingBox().inflate(0.35).intersects(a.getBoundingBox()) && a.invulnerableTime <= 10) doHurtTarget(a); }
+            default -> { }
+        }
+    }
+    private void atropelar(ServerLevel l, double r, float m, double forca) { for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r), this::alvoValido)) if (v.invulnerableTime <= 10 && v.hurt(damageSources().mobAttack(this), dano() * m)) { Combate.empurrar(this, v, forca); playSound(SoundEvents.HOGLIN_ATTACK, 1f, 1.1f); } }
+
+    /** O Ossado se remonta uma vez, a menos que caia por eco ou brasa. */
+    @Override public void die(DamageSource s) {
+        if (tipo == TipoMonstro.OSSADO && !voltou && level() instanceof ServerLevel l && !s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            var e = br.chede.sinopartido.core.Elemento.de(s);
+            if (e != tipo.fraco && e != br.chede.sinopartido.core.Elemento.BRASA) { voltou = true; setHealth(1); removeAllEffects(); iniciarGolpe(CAIDO); getNavigation().stop(); playSound(SoundEvents.SKELETON_DEATH, 1f, 0.7f); Fx.nuvem(l, ParticleTypes.POOF, position().add(0, 0.6, 0), 14, 0.4, 0.04); return; }
+        }
+        super.die(s);
+    }
+    private void levantar() {
+        if (golpe() != CAIDO || !(level() instanceof ServerLevel l)) return;
+        getNavigation().stop(); if (tempoGolpe > 30 && tempoGolpe % 5 == 0) Fx.nuvem(l, Fx.cor(0x5FB08A), position().add(0, 0.4, 0), 6, 0.4, 0.03);
+        if (tempoGolpe >= 60) { iniciarGolpe(0); setHealth(getMaxHealth() * 0.5f); playSound(SoundEvents.SKELETON_AMBIENT, 1f, 0.5f); recarga = 10; }
     }
 
     private int salto = 40; private Vec3 toca = Vec3.ZERO;
@@ -116,6 +157,12 @@ public class Monstro extends Criatura {
     }
 
     @Override public boolean hurt(DamageSource s, float q) {
+        if (golpe() == CAIDO && !level().isClientSide && !s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) { var e = br.chede.sinopartido.core.Elemento.de(s); if (e != tipo.fraco && e != br.chede.sinopartido.core.Elemento.BRASA) return false; }
+        if (preso && !level().isClientSide && s.getEntity() != null) { preso = false; iniciarGolpe(0); recarga = 50; }
+        if (level() instanceof ServerLevel l && s.getEntity() instanceof LivingEntity v && isAlive()) {
+            if (tipo == TipoMonstro.PE_VIRADO && golpe() == 0 && random.nextInt(5) < 2) { for (int k = 0; k < 8; k++) if (randomTeleport(getX() + random.nextGaussian() * 6, getY() + random.nextInt(4) - 2, getZ() + random.nextGaussian() * 6, false)) { Fx.nuvem(l, ParticleTypes.CHERRY_LEAVES, position().add(0, 1, 0), 14, 0.4, 0.05); playSound(SoundEvents.FOX_SCREECH, 0.8f, 1.6f); return false; } }
+            if (tipo == TipoMonstro.ESPELHADO && s.getDirectEntity() == v && random.nextInt(10) < 3 && surgir(v)) { Fx.nuvem(l, ParticleTypes.END_ROD, position().add(0, 1, 0), 14, 0.4, 0.1); playSound(SoundEvents.GLASS_BREAK, 0.9f, 1.5f); return false; }
+        }
         if (enterrado() && !s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         // a porta do Escudeiro segura golpes frontais, menos quando ele ataca ou está atordoado
         if (tipo == TipoMonstro.ESCUDEIRO && !level().isClientSide && golpe() == 0 && !hasEffect(Registros.ATORDOADO) && s.getDirectEntity() != null && !s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)) {
@@ -126,18 +173,27 @@ public class Monstro extends Criatura {
     }
 
     @Override public void travel(Vec3 v) {
-        if (tipo != TipoMonstro.VITRALHO) { super.travel(v); return; }
+        if (tipo.nada() && isInWater()) {
+            if (isControlledByLocalInstance()) {
+                LivingEntity a = getTarget(); boolean caca = a != null && a.isInWater();
+                if (!level().isClientSide && (golpe() == 0 || golpe() != 0 && tempoGolpe < 6)) { Vec3 p = caca ? a.getEyePosition().subtract(0, 0.4, 0) : position().add(Math.cos(tickCount * 0.04 + getId()) * 3, Math.sin(tickCount * 0.03 + getId()) * 0.6, Math.sin(tickCount * 0.04 + getId()) * 3); Vec3 q = p.subtract(position()); setDeltaMovement(getDeltaMovement().scale(0.88).add(q.normalize().scale(caca ? 0.055 : 0.02))); if (!level().getFluidState(BlockPos.containing(position().add(0, 0.6, 0))).is(net.minecraft.tags.FluidTags.WATER)) setDeltaMovement(getDeltaMovement().add(0, -0.05, 0)); }
+                virar(); move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement()); setDeltaMovement(getDeltaMovement().scale(0.95));
+            }
+            calculateEntityAnimation(true); return;
+        }
+        if (!tipo.voa()) { if (tipo.nada()) setDeltaMovement(getDeltaMovement().add(onGround() ? random.nextGaussian() * 0.12 : 0, onGround() ? 0.3 : -0.08, onGround() ? random.nextGaussian() * 0.12 : 0)); super.travel(v); return; }
         if (isControlledByLocalInstance()) {
             LivingEntity a = getTarget();
-            if (!level().isClientSide && golpe() == 0) {
-                Vec3 p = a != null ? a.position().add(Math.cos(tickCount * 0.07 + getId()) * 3.4, 2.3 + Math.sin(tickCount * 0.11 + getId()) * 0.7, Math.sin(tickCount * 0.07 + getId()) * 3.4) : position().add(Math.cos(tickCount * 0.05) * 2, level().getBlockState(blockPosition().below(3)).isAir() ? -0.6 : 0.3, Math.sin(tickCount * 0.05) * 2);
-                Vec3 q = p.subtract(position()); setDeltaMovement(getDeltaMovement().scale(0.86).add(q.normalize().scale(Math.min(0.075, q.length() * 0.03))));
-                Vec3 m = getDeltaMovement(); if (a == null && m.horizontalDistance() > 0.02) { setYRot((float) Math.toDegrees(Math.atan2(-m.x, m.z))); yBodyRot = getYRot(); }
+            if (!level().isClientSide && (golpe() == 0 || tipo != TipoMonstro.VITRALHO && tempoGolpe < tipo.momento)) {
+                double alto = tipo == TipoMonstro.ARRAIA ? 1.6 : tipo == TipoMonstro.MORCEGAL ? 3 : 2.3, raio = tipo == TipoMonstro.MORCEGAL ? 5 : tipo == TipoMonstro.ARRAIA ? 5.5 : 3.4, w = tipo == TipoMonstro.ARRAIA ? 0.045 : 0.07;
+                Vec3 p = a != null ? a.position().add(Math.cos(tickCount * w + getId()) * raio, alto + Math.sin(tickCount * 0.11 + getId()) * 0.7, Math.sin(tickCount * w + getId()) * raio) : position().add(Math.cos(tickCount * 0.05) * 2, level().getBlockState(blockPosition().below(tipo == TipoMonstro.ARRAIA ? 2 : 3)).isAir() ? -0.6 : 0.3, Math.sin(tickCount * 0.05) * 2);
+                Vec3 q = p.subtract(position()); setDeltaMovement(getDeltaMovement().scale(0.86).add(q.normalize().scale(Math.min(0.075, q.length() * 0.03)))); if (a == null || tipo == TipoMonstro.ARRAIA) virar();
             }
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement()); setDeltaMovement(getDeltaMovement().scale(0.95));
         }
         calculateEntityAnimation(true);
     }
+    private void virar() { Vec3 m = getDeltaMovement(); if (m.horizontalDistance() > 0.02) { setYRot((float) Math.toDegrees(Math.atan2(-m.x, m.z))); yBodyRot = getYRot(); } }
 
     private Vec3 pontoImpacto() { return position().add(Vec3.directionFromRotation(0, yBodyRot).scale(2)).add(0, 0.15, 0); }
 
@@ -169,6 +225,27 @@ public class Monstro extends Criatura {
                 Fx.onda(l, position().add(0, 0.2, 0), 0.3, 0xFFB040, 34); Fx.nuvem(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, position(), 12, 0.7, 0.03); playSound(SoundEvents.ROOTED_DIRT_BREAK, 1.5f, 0.5f); Combate.tremerArea(l, position(), 10, 0.4f);
                 for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(1.3), this::alvoValido)) if (v.hurt(damageSources().mobAttack(this), dano())) { v.setDeltaMovement(v.getDeltaMovement().add(0, 0.75, 0)); v.hurtMarked = true; }
             }
+            case CAITETU -> playSound(SoundEvents.HOGLIN_ANGRY, 1f, 1.3f);
+            case SANGUESSU -> { Vec3 v = a.getEyePosition().subtract(0, 0.5, 0).subtract(position()); setDeltaMovement(v.normalize().scale(Math.min(0.9, 0.3 + v.length() * 0.14)).add(0, 0.18, 0)); playSound(SoundEvents.SLIME_JUMP, 0.8f, 1.4f); }
+            case PE_VIRADO -> { Vec3 de = getEyePosition(), v = a.getEyePosition().subtract(0, 0.3, 0).subtract(de).normalize(); for (int k = -1; k <= 1; k++) Projetil.lancarDe(this, de.add(v.scale(0.5)), Projetil.FERRAO, v.yRot(k * 0.16f), 1.1f, dano() * 0.7f, 0x8FD04A); playSound(SoundEvents.LLAMA_SPIT, 0.8f, 1.4f); }
+            case OSSADO -> { if (distanceTo(a) < 3.4 && Combate.naFrente(this, a, 0.1)) { doHurtTarget(a); a.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), this); } Fx.corte(l, position().add(0, 1.2, 0), Vec3.directionFromRotation(0, yBodyRot), 2.6, 1.8, 0.2, 0x8FE0B8); playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 0.8f, 0.8f); }
+            case PIRANHEIRA -> { Vec3 v = a.getBoundingBox().getCenter().subtract(position()); setDeltaMovement(v.normalize().scale(0.6)); playSound(SoundEvents.PUFFER_FISH_BLOW_UP, 0.6f, 1.6f); }
+            case ARRAIA -> { Vec3 v = a.getBoundingBox().getCenter().subtract(position()); setDeltaMovement(v.normalize().scale(Math.min(1.2, 0.35 + v.length() * 0.13))); playSound(SoundEvents.PHANTOM_SWOOP, 1f, 1.3f); }
+            case GELADICO -> playSound(SoundEvents.POWDER_SNOW_BREAK, 1.2f, 0.7f);
+            case COGUMELARGO -> {
+                Vec3 c = pontoImpacto(); Fx.onda(l, c, 0.3, 0xD8C890, 36); Combate.tremerArea(l, c, 10, 0.4f); playSound(SoundEvents.SLIME_BLOCK_FALL, 1.4f, 0.5f);
+                for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(2.8, 2, 2.8), this::alvoValido)) if (v.hurt(damageSources().mobAttack(this), dano())) Combate.empurrar(this, v, 0.7);
+                AreaEffectCloud n = new AreaEffectCloud(l, c.x, c.y, c.z); n.setOwner(this); n.setRadius(2.6f); n.setDuration(90); n.setWaitTime(8); n.setParticle(ParticleTypes.SPORE_BLOSSOM_AIR); n.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0)); l.addFreshEntity(n);
+            }
+            case MORCEGAL -> {
+                Vec3 o = getEyePosition(), v = a.getEyePosition().subtract(o).normalize(); for (int k = 1; k < 8; k++) l.sendParticles(ParticleTypes.SONIC_BOOM, o.x + v.x * k * 1.1, o.y + v.y * k * 1.1, o.z + v.z * k * 1.1, k % 3 == 1 ? 1 : 0, 0, 0, 0, 0); Fx.linha(l, o, o.add(v.scale(8)), 0xE85A5A, 40); playSound(SoundEvents.BAT_HURT, 1.8f, 0.4f);
+                if (distanceTo(a) < 9 && a.hurt(damageSources().mobAttack(this), dano())) { a.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 90, 0), this); a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), this); }
+            }
+            case ESPELHADO -> { if (distanceTo(a) < 3.4) doHurtTarget(a); for (int k = -1; k <= 1; k++) Fx.linha(l, position().add(0, 1.2 + k * 0.3, 0), a.getBoundingBox().getCenter().add(0, k * 0.3, 0), 0xD8ECFF, 10); playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 1f, 1.5f); }
+            case SENTINELA -> {
+                Vec3 o = getEyePosition(), f = o.add(rumo.scale(18)); var b = l.clip(new net.minecraft.world.level.ClipContext(o, f, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this)).getLocation(); for (int k = 0; k < 3; k++) Fx.linha(l, o.add(0, k * 0.06 - 0.06, 0), b, 0xBFFFF0, 60); Fx.onda(l, b, 0.2, 0x5FF0D0, 20); playSound(SoundEvents.BEACON_DEACTIVATE, 1.4f, 1.8f);
+                for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(o, b).inflate(1), this::alvoValido)) if (v.getBoundingBox().inflate(0.3).clip(o, b).isPresent()) v.hurt(damageSources().mobAttack(this), dano());
+            }
             case CORNETEIRO -> {
                 playSound(Registros.SOM_RUGIDO, 0.8f, 1.6f);
                 Fx.onda(l, position().add(0, 1.6, 0), 0.4, 0xE3C070, 40);
@@ -185,14 +262,14 @@ public class Monstro extends Criatura {
     }
 
     @Override public void aiStep() {
-        super.aiStep();
+        super.aiStep(); levantar(); if (preso && golpe() == 0) preso = false;
         if (level().isClientSide) {
             if (tipo == TipoMonstro.LAMPARINO && random.nextInt(3) == 0) level().addParticle(ParticleTypes.SMALL_FLAME, getRandomX(0.4), getY() + 1.2, getRandomZ(0.4), 0, 0.02, 0);
             if (tipo == TipoMonstro.ESTILHACO && random.nextInt(8) == 0) level().addParticle(ParticleTypes.END_ROD, getRandomX(0.5), getRandomY(), getRandomZ(0.5), 0, 0, 0);
         } else if (tipo == TipoMonstro.LAMPARINO && getDeltaMovement().y < 0) setDeltaMovement(getDeltaMovement().multiply(1, 0.6, 1));
     }
 
-    @Override public boolean causeFallDamage(float a, float b, DamageSource s) { return tipo != TipoMonstro.LAMPARINO && tipo != TipoMonstro.ESTILHACO && tipo != TipoMonstro.VITRALHO && super.causeFallDamage(a, b, s); }
+    @Override public boolean causeFallDamage(float a, float b, DamageSource s) { return tipo != TipoMonstro.LAMPARINO && tipo != TipoMonstro.ESTILHACO && !tipo.voa() && super.causeFallDamage(a, b, s); }
 
     @Override public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor l, DifficultyInstance d, MobSpawnType m, @Nullable SpawnGroupData g) {
         SpawnGroupData r = super.finalizeSpawn(l, d, m, g);
@@ -207,6 +284,11 @@ public class Monstro extends Criatura {
         return Monster.checkMonsterSpawnRules(t, l, m, p, r);
     }
 
+    public static boolean podeNascerNaAgua(EntityType<? extends Monster> t, ServerLevelAccessor l, MobSpawnType m, BlockPos p, net.minecraft.util.RandomSource r) {
+        return l.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL && l.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER) && l.getFluidState(p.above()).is(net.minecraft.tags.FluidTags.WATER) && (m == MobSpawnType.SPAWNER || r.nextInt(3) == 0);
+    }
+    @Override public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader l) { return tipo != null && tipo.nada() ? l.isUnobstructed(this) : super.checkSpawnObstruction(l); }
+
     @Override protected void dropCustomDeathLoot(ServerLevel l, DamageSource s, boolean porJogador) {
         super.dropCustomDeathLoot(l, s, porJogador);
         if (!porJogador && !(s.getEntity() instanceof Companheiro)) return;
@@ -217,9 +299,9 @@ public class Monstro extends Criatura {
     }
 
     @Override protected @Nullable SoundEvent getAmbientSound() {
-        return switch (tipo) { case RASTEJO -> SoundEvents.SILVERFISH_AMBIENT; case ESTILHACO -> SoundEvents.AMETHYST_CLUSTER_STEP; case LAMPARINO -> SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM; case CORNETEIRO -> SoundEvents.PILLAGER_AMBIENT; case BADALO -> SoundEvents.IRON_GOLEM_STEP; case FIANDEIRA -> SoundEvents.SPIDER_AMBIENT; case ESCUDEIRO -> SoundEvents.CHAIN_STEP; case VITRALHO -> SoundEvents.GLASS_STEP; case CEIFADOR -> SoundEvents.SOUL_ESCAPE.value(); case TOUPEIRA -> SoundEvents.SNIFFER_SCENTING; };
+        return switch (tipo) { case RASTEJO -> SoundEvents.SILVERFISH_AMBIENT; case ESTILHACO -> SoundEvents.AMETHYST_CLUSTER_STEP; case LAMPARINO -> SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM; case CORNETEIRO -> SoundEvents.PILLAGER_AMBIENT; case BADALO -> SoundEvents.IRON_GOLEM_STEP; case FIANDEIRA -> SoundEvents.SPIDER_AMBIENT; case ESCUDEIRO -> SoundEvents.CHAIN_STEP; case VITRALHO -> SoundEvents.GLASS_STEP; case CEIFADOR -> SoundEvents.SOUL_ESCAPE.value(); case TOUPEIRA -> SoundEvents.SNIFFER_SCENTING; case CAITETU -> SoundEvents.HOGLIN_AMBIENT; case SANGUESSU -> SoundEvents.SLIME_SQUISH_SMALL; case PE_VIRADO -> SoundEvents.FOX_AMBIENT; case OSSADO -> SoundEvents.SKELETON_AMBIENT; case PIRANHEIRA -> SoundEvents.COD_FLOP; case ARRAIA -> SoundEvents.PHANTOM_AMBIENT; case GELADICO -> SoundEvents.STRAY_AMBIENT; case COGUMELARGO -> SoundEvents.PANDA_AMBIENT; case MORCEGAL -> SoundEvents.BAT_AMBIENT; case ESPELHADO -> SoundEvents.AMETHYST_BLOCK_CHIME; case SENTINELA -> SoundEvents.GRINDSTONE_USE; };
     }
-    @Override protected SoundEvent getHurtSound(DamageSource d) { return switch (tipo) { case ESTILHACO, VITRALHO -> SoundEvents.GLASS_HIT; case BADALO, ESCUDEIRO -> SoundEvents.IRON_GOLEM_HURT; case LAMPARINO -> SoundEvents.LANTERN_HIT; default -> SoundEvents.ZOMBIE_VILLAGER_HURT; }; }
-    @Override protected SoundEvent getDeathSound() { return switch (tipo) { case ESTILHACO, VITRALHO -> SoundEvents.GLASS_BREAK; case BADALO, ESCUDEIRO -> SoundEvents.IRON_GOLEM_DEATH; case LAMPARINO -> SoundEvents.LANTERN_BREAK; default -> SoundEvents.SILVERFISH_DEATH; }; }
+    @Override protected SoundEvent getHurtSound(DamageSource d) { return switch (tipo) { case ESTILHACO, VITRALHO, ESPELHADO, GELADICO -> SoundEvents.GLASS_HIT; case BADALO, ESCUDEIRO, SENTINELA -> SoundEvents.IRON_GOLEM_HURT; case CAITETU -> SoundEvents.HOGLIN_HURT; case OSSADO -> SoundEvents.SKELETON_HURT; case MORCEGAL -> SoundEvents.BAT_HURT; case ARRAIA -> SoundEvents.PHANTOM_HURT; case SANGUESSU, COGUMELARGO -> SoundEvents.SLIME_HURT; case PE_VIRADO -> SoundEvents.FOX_HURT; case LAMPARINO -> SoundEvents.LANTERN_HIT; default -> SoundEvents.ZOMBIE_VILLAGER_HURT; }; }
+    @Override protected SoundEvent getDeathSound() { return switch (tipo) { case ESTILHACO, VITRALHO, ESPELHADO, GELADICO -> SoundEvents.GLASS_BREAK; case BADALO, ESCUDEIRO, SENTINELA -> SoundEvents.IRON_GOLEM_DEATH; case CAITETU -> SoundEvents.HOGLIN_DEATH; case OSSADO -> SoundEvents.SKELETON_DEATH; case MORCEGAL -> SoundEvents.BAT_DEATH; case ARRAIA -> SoundEvents.PHANTOM_DEATH; case SANGUESSU, COGUMELARGO -> SoundEvents.SLIME_DEATH; case PE_VIRADO -> SoundEvents.FOX_DEATH; case LAMPARINO -> SoundEvents.LANTERN_BREAK; default -> SoundEvents.SILVERFISH_DEATH; }; }
     @Override public float getVoicePitch() { return super.getVoicePitch() * 0.75f; }
 }

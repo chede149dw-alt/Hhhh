@@ -13,6 +13,7 @@ public enum TipoChefe {
 
     /** Os quatro primeiros são os arautos do sino; o Mapinguari é um titã à parte. */
     public static final int ARAUTOS = 4;
+    public br.chede.sinopartido.core.Elemento fraco() { return switch (this) { case VORGRUN, BADALADOR -> br.chede.sinopartido.core.Elemento.ECO; case BOIUNA, MAPINGUARI -> br.chede.sinopartido.core.Elemento.BRASA; case ZUARANA -> br.chede.sinopartido.core.Elemento.VENTO; case IGNAROC -> br.chede.sinopartido.core.Elemento.PENUMBRA; }; }
 
     public final String id;
     public final float largura, altura;

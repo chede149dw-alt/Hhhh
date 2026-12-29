@@ -46,6 +46,7 @@ public final class Renderizadores {
         for (TipoMonstro t : TipoMonstro.values()) { camada(t.id); EntityRendererRegistry.register(Registros.MONSTROS.get(t), c -> new Bicho<>(c, t.id, t.largura * .55f, 1f)); }
         for (TipoChefe t : TipoChefe.values()) { camada(t.id); float e = switch (t) { case VORGRUN -> 1.45f; case BOIUNA -> 1.35f; case ZUARANA -> 1.35f; case IGNAROC -> 1.6f; case MAPINGUARI -> 1.75f; case BADALADOR -> 1.7f; }; EntityRendererRegistry.register(Registros.CHEFES.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, e)); }
         camada("onca_brasa"); EntityRendererRegistry.register(Registros.ONCA, c -> new Bicho<>(c, "onca_brasa", .6f, 1.15f));
+        for (TipoFera t : TipoFera.values()) { camada(t.id); EntityRendererRegistry.register(Registros.FERAS.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, t == TipoFera.HARPIA ? 1.25f : t == TipoFera.CERVO ? 1.2f : 1.15f)); }
         camada("tatuacu"); camada("sino_ceu");
         EntityRendererRegistry.register(Registros.TATUACU, c -> new Bicho<>(c, "tatuacu", .9f, 1.1f));
         for (Especie e : Especie.values()) { camada("povo_" + e.id + "_0"); camada("povo_" + e.id + "_1"); if (e != Especie.HUMANO) camada("adorno_" + e.id); }
@@ -96,7 +97,7 @@ public final class Renderizadores {
         private static int var(Mob e) { if (e instanceof Rival) return 0; return Math.floorMod(e instanceof Morador m ? m.variacao() : ((Companheiro) e).variacao(), 2); }
         @Override public ResourceLocation getTextureLocation(T e) { var q = e instanceof Morador m ? m.pers() : e instanceof Companheiro c ? c.pers() : e instanceof Rival ? br.chede.sinopartido.core.Personagem.JACIARA : null; if (q != null) return tex("pers_" + q.id()); return tex("povo_" + esp(e).id + "_" + var(e) + "_" + (e instanceof Morador m ? m.oficio().id() : ((Companheiro) e).cativo() ? "cativo" : "viajante")); }
         @Override public void render(T e, float y, float parc, PoseStack p, MultiBufferSource b, int luz) { model = corpos[esp(e).ordinal() * 2 + var(e)]; super.render(e, y, parc, p, b, luz); }
-        @Override protected void scale(T e, PoseStack p, float parc) { float k = switch (esp(e)) { case TATUM -> .9f; case JACARIN -> 1.02f; case GUARA -> .98f; default -> .94f; }; p.scale(k, k, k); if (e instanceof Companheiro c && c.ferido()) p.translate(0, .62f, 0); }
+        @Override protected void scale(T e, PoseStack p, float parc) { float k = switch (esp(e)) { case TATUM -> .9f; case JACARIN -> 1.02f; case GUARA, BANDEIRIM -> .98f; case CAPIVAR, CORUJAL -> .92f; default -> .94f; }; p.scale(k, k, k); if (e instanceof Companheiro c && c.ferido()) p.translate(0, .62f, 0); }
         @Override public boolean shouldRender(T e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) { return super.shouldRender(e, f, x, y, z); }
         @Override protected void renderNameTag(T e, net.minecraft.network.chat.Component n, PoseStack p, MultiBufferSource b, int luz, float parc) {
             if (e instanceof Morador m && m.pers() != null && m.balao() == 0) n = m.pers().nome(); else if (e instanceof Morador m && !e.hasCustomName()) n = m.balao() > 0 ? net.minecraft.network.chat.Component.translatable("balao.sinopartido." + m.balao()) : net.minecraft.network.chat.Component.literal("!").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD);
@@ -112,11 +113,18 @@ public final class Renderizadores {
         Adorno(PlayerRenderer p, EntityRendererProvider.Context c) { super(p); for (Especie e : Especie.values()) if (e != Especie.HUMANO) { ModelPart r = c.bakeLayer(Geo.camada("adorno_" + e.id)); raizes.put(e, r); pecas.put(e, Geo.pecas("adorno_" + e.id, r)); } }
         @Override public void render(PoseStack ps, MultiBufferSource b, int luz, AbstractClientPlayer j, float a, float f, float parc, float i, float y, float x) {
             Especie e = Estado.especieDe(j.getUUID());
+            int dom = Estado.DOM.getOrDefault(j.getUUID(), 0);
+            if (dom > 0 && !j.isInvisible()) { // silhueta de luz do povo, por fora do corpo
+                int c = e.cor, k = 60 + dom * 25 + (int) (Mth.sin(i * .25f) * 25); ps.pushPose(); float z = 1.05f + dom * .02f; ps.scale(z, z, z); ps.translate(0, -.03f, 0);
+                getParentModel().renderToBuffer(ps, b.getBuffer(RenderType.eyes(j.getSkin().texture())), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFF000000 | (c >> 16 & 255) * k / 255 << 16 | (c >> 8 & 255) * k / 255 << 8 | (c & 255) * k / 255); ps.popPose();
+            }
             if (e == Especie.HUMANO || j.isInvisible()) return;
             Map<String, ModelPart> p = pecas.get(e); PlayerModel<AbstractClientPlayer> m = getParentModel();
             ModeloPovo.extras(p, j, a, f, i);
             p.get("head").copyFrom(m.head); p.get("body").copyFrom(m.body); p.get("right_arm").copyFrom(m.rightArm); p.get("left_arm").copyFrom(m.leftArm); p.get("right_leg").copyFrom(m.rightLeg); p.get("left_leg").copyFrom(m.leftLeg);
             VertexConsumer v = b.getBuffer(RenderType.entityCutoutNoCull(tex("adorno_" + e.id)));
+            if (dom > 0) for (Map.Entry<String, ModelPart> q : p.entrySet()) { String n = q.getKey(); if (n.startsWith("cauda") && !n.endsWith("2") || n.startsWith("orelha") || n.startsWith("crista") || n.startsWith("asa_") || n.equals("juba") || n.equals("casco")) { float z = 1.15f + dom * .12f; q.getValue().xScale = q.getValue().yScale = q.getValue().zScale = z; } }
+            else for (Map.Entry<String, ModelPart> q : p.entrySet()) if (!q.getKey().contains("_arm") && !q.getKey().contains("_leg") && !q.getKey().equals("head") && !q.getKey().equals("body")) q.getValue().xScale = q.getValue().yScale = q.getValue().zScale = 1;
             raizes.get(e).render(ps, v, luz, LivingEntityRenderer.getOverlayCoords(j, 0));
         }
     }

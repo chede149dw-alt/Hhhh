@@ -4,6 +4,8 @@ import br.chede.sinopartido.Registros;
 import br.chede.sinopartido.SinoPartido;
 import br.chede.sinopartido.core.Reino;
 import br.chede.sinopartido.entidade.Monstro;
+import br.chede.sinopartido.entidade.Fera;
+import br.chede.sinopartido.entidade.TipoFera;
 import br.chede.sinopartido.entidade.TipoMonstro;
 import br.chede.sinopartido.horda.Horda;
 import br.chede.sinopartido.rede.Rede;
@@ -47,13 +49,21 @@ public final class ModMundo {
         var over = BiomeSelectors.foundInOverworld();
         BiomeModifications.addFeature(over, GenerationStep.Decoration.UNDERGROUND_ORES, ResourceKey.create(Registries.PLACED_FEATURE, SinoPartido.id("minerio_sonante")));
         BiomeModifications.addFeature(over, GenerationStep.Decoration.LOCAL_MODIFICATIONS, ResourceKey.create(Registries.PLACED_FEATURE, SinoPartido.id("veio")));
-        int[] peso = {28, 16, 12, 0, 4, 10, 6, 10, 5, 8};
-        for (TipoMonstro t : TipoMonstro.values()) {
-            SpawnPlacements.register(Registros.MONSTROS.get(t), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monstro::podeNascer);
-            if (peso[t.ordinal()] > 0) BiomeModifications.addSpawn(over.and(c -> !c.getBiomeKey().location().getPath().equals("mushroom_fields")), MobCategory.MONSTER, Registros.MONSTROS.get(t), peso[t.ordinal()], 1, t == TipoMonstro.RASTEJO ? 3 : 1);
-        }
+        var comum = over.and(c -> !c.getBiomeKey().location().getPath().equals("mushroom_fields"));
+        for (TipoMonstro t : TipoMonstro.values()) SpawnPlacements.register(Registros.MONSTROS.get(t), t.nada() ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND, t.nada() ? Heightmap.Types.OCEAN_FLOOR : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, t.nada() ? Monstro::podeNascerNaAgua : Monstro::podeNascer);
+        nasce(comum, TipoMonstro.RASTEJO, 28, 3); nasce(comum, TipoMonstro.ESTILHACO, 14, 1); nasce(comum, TipoMonstro.LAMPARINO, 12, 1); nasce(comum, TipoMonstro.BADALO, 4, 1); nasce(comum, TipoMonstro.FIANDEIRA, 8, 1); nasce(comum, TipoMonstro.ESCUDEIRO, 6, 1);
+        nasce(comum, TipoMonstro.VITRALHO, 8, 1); nasce(comum, TipoMonstro.CEIFADOR, 5, 1); nasce(comum, TipoMonstro.TOUPEIRA, 8, 1); nasce(comum, TipoMonstro.OSSADO, 14, 2); nasce(comum, TipoMonstro.MORCEGAL, 7, 1);
+        nasce(comum.and(tem("plains", "savanna", "forest", "badlands", "meadow")), TipoMonstro.CAITETU, 16, 3); nasce(comum.and(tem("swamp", "river", "jungle")), TipoMonstro.SANGUESSU, 26, 3); nasce(comum.and(tem("forest", "jungle", "taiga", "grove")), TipoMonstro.PE_VIRADO, 14, 1);
+        nasce(comum.and(tem("desert", "beach", "badlands")), TipoMonstro.ARRAIA, 18, 2); nasce(comum.and(tem("snowy", "frozen", "ice", "jagged", "grove")), TipoMonstro.GELADICO, 24, 2); nasce(over.and(tem("swamp", "dark_forest", "mushroom", "lush")), TipoMonstro.COGUMELARGO, 14, 1); nasce(comum.and(tem("river", "swamp", "warm_ocean", "lukewarm")), TipoMonstro.PIRANHEIRA, 30, 5);
+        for (TipoFera t : TipoFera.values()) SpawnPlacements.register(Registros.FERAS.get(t), t == TipoFera.BOTO ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND, t == TipoFera.BOTO ? Heightmap.Types.OCEAN_FLOOR : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fera::podeNascer);
+        BiomeModifications.addSpawn(over.and(tem("windswept", "peaks", "slopes", "meadow", "savanna_plateau")), MobCategory.CREATURE, Registros.FERAS.get(TipoFera.HARPIA), 5, 1, 2);
+        BiomeModifications.addSpawn(over.and(tem("river", "warm_ocean", "lukewarm", "swamp")), MobCategory.WATER_CREATURE, Registros.FERAS.get(TipoFera.BOTO), 5, 1, 2);
+        BiomeModifications.addSpawn(over.and(tem("forest", "taiga", "grove", "meadow")), MobCategory.CREATURE, Registros.FERAS.get(TipoFera.CERVO), 2, 1, 1);
         ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 30 == 0) for (ServerPlayer j : s.overworld().players()) entrar(j); });
     }
+
+    private static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> tem(String... partes) { return c -> { String n = c.getBiomeKey().location().getPath(); for (String p : partes) if (n.contains(p)) return true; return false; }; }
+    private static void nasce(java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> onde, TipoMonstro t, int peso, int grupo) { BiomeModifications.addSpawn(onde, MobCategory.MONSTER, Registros.MONSTROS.get(t), peso, 1, grupo); }
 
     public static Reino reinoEm(ServerLevel l, net.minecraft.core.BlockPos p) {
         var reg = l.registryAccess().registryOrThrow(Registries.STRUCTURE);

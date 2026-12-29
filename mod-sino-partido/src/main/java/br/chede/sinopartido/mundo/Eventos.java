@@ -98,7 +98,7 @@ public final class Eventos {
         Morador m = Registros.MORADOR.create(l); if (m == null) return;
         BlockPos p = falta != null ? c.offset(posto(falta)[0], falta == Morador.Oficio.REI ? 1 : 0, posto(falta)[1]) : c.offset(l.random.nextInt(5) - 2, 0, 31);
         if (!l.noCollision(Registros.MORADOR.getSpawnAABB(p.getX() + 0.5, p.getY(), p.getZ() + 0.5))) p = c.offset(0, 0, 20);
-        m.configurar(falta != null ? falta : guardas < 9 ? Morador.Oficio.GUARDA : Morador.Oficio.CIDADAO, l.random.nextInt(3) == 0 ? Especie.de(l.random.nextInt(5)) : r.povo, r, l.random.nextInt(2));
+        m.configurar(falta != null ? falta : guardas < 9 ? Morador.Oficio.GUARDA : Morador.Oficio.CIDADAO, l.random.nextInt(3) == 0 ? Especie.de(l.random.nextInt(Especie.values().length)) : r.povo, r, l.random.nextInt(2));
         m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 180, 0); m.restrictTo(p, 6); l.addFreshEntity(m);
     }
     /** Garante que as pessoas da história e os companheiros únicos deste reino estejam na cidade. */

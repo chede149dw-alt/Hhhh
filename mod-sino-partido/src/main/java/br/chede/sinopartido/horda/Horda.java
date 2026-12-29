@@ -36,7 +36,7 @@ public final class Horda {
 
     /** Cada badalada tem um tema, que decide quem atravessa as fendas. */
     public enum Tema {
-        MISTA(1), ENXAME(1.7), LEGIAO_OCA(0.8), NOITE_DE_VIDRO(1.2), CORTEJO(0.95), SUBTERRANEA(1.05);
+        MISTA(1), ENXAME(1.7), LEGIAO_OCA(0.8), NOITE_DE_VIDRO(1.2), CORTEJO(0.95), SUBTERRANEA(1.05), MATA_BRAVA(1.15), OSSUARIO(1), INVERNO(0.95);
         final double quantidade; Tema(double q) { quantidade = q; }
         public String id() { return name().toLowerCase(Locale.ROOT); }
         List<TipoMonstro> saco() {
@@ -46,11 +46,14 @@ public final class Horda {
                 case NOITE_DE_VIDRO -> List.of(TipoMonstro.ESTILHACO, TipoMonstro.VITRALHO, TipoMonstro.ESTILHACO, TipoMonstro.VITRALHO);
                 case CORTEJO -> List.of(TipoMonstro.LAMPARINO, TipoMonstro.CEIFADOR, TipoMonstro.LAMPARINO, TipoMonstro.CORNETEIRO);
                 case SUBTERRANEA -> List.of(TipoMonstro.TOUPEIRA, TipoMonstro.FIANDEIRA, TipoMonstro.RASTEJO, TipoMonstro.TOUPEIRA);
+                case MATA_BRAVA -> List.of(TipoMonstro.CAITETU, TipoMonstro.PE_VIRADO, TipoMonstro.SANGUESSU, TipoMonstro.CAITETU, TipoMonstro.COGUMELARGO, TipoMonstro.SANGUESSU);
+                case OSSUARIO -> List.of(TipoMonstro.OSSADO, TipoMonstro.OSSADO, TipoMonstro.OSSADO, TipoMonstro.CEIFADOR, TipoMonstro.MORCEGAL);
+                case INVERNO -> List.of(TipoMonstro.GELADICO, TipoMonstro.GELADICO, TipoMonstro.ESCUDEIRO, TipoMonstro.MORCEGAL, TipoMonstro.ESPELHADO);
                 default -> List.of();
             };
         }
         /** A primeira badalada é sempre mista; depois os temas se alternam sem repetir em seguida. */
-        public static Tema da(int numero) { return numero <= 1 ? MISTA : values()[new int[]{1, 3, 0, 5, 2, 4}[(numero - 2) % 6]]; }
+        public static Tema da(int numero) { return numero <= 1 ? MISTA : values()[new int[]{1, 3, 6, 0, 7, 5, 2, 8, 4}[(numero - 2) % 9]]; }
     }
 
     public static class Estado extends SavedData {
@@ -208,6 +211,8 @@ public final class Horda {
         if (numero >= 7) { saco.remove(0); saco.add(TipoMonstro.BADALO); }
         if (numero >= 5) { saco.add(TipoMonstro.ESCUDEIRO); saco.add(TipoMonstro.FIANDEIRA); }
         if (numero >= 6) { saco.add(TipoMonstro.CEIFADOR); saco.add(TipoMonstro.TOUPEIRA); saco.add(TipoMonstro.VITRALHO); }
+        if (numero >= 3) { saco.add(TipoMonstro.OSSADO); saco.add(TipoMonstro.CAITETU); }
+        if (numero >= 8) { saco.add(TipoMonstro.ESPELHADO); saco.add(TipoMonstro.COGUMELARGO); saco.add(TipoMonstro.MORCEGAL); }
         List<TipoMonstro> v = new ArrayList<>();
         if (numero >= 3) { v.add(TipoMonstro.CORNETEIRO); if (onda >= 2) v.add(TipoMonstro.BADALO); }
         while (v.size() < n) v.add(saco.get(r.nextInt(saco.size())));

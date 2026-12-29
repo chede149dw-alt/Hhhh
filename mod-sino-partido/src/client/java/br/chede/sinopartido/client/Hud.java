@@ -62,6 +62,7 @@ public final class Hud {
         // ------------------------------------------------ supremo, dupla e eco
         int px = sx - 5;
         if (br.chede.sinopartido.core.Tempera.de(mc.player.getMainHandItem()) == 3) { px -= 26; vaga(g, f, px, y, "sup_" + d.juramento.id, d.recargaSuprema, br.chede.sinopartido.combate.Supremas.RECARGA, SinoPartidoClient.SUPREMA.getTranslatedKeyMessage().getString()); px -= 3; }
+        if (d.nivel >= br.chede.sinopartido.core.Ancestral.NIVEL) { px -= 26; vaga(g, f, px, y, "dom_" + d.especie.id, d.recargaDom, br.chede.sinopartido.core.Ancestral.RECARGA, SinoPartidoClient.DOM.getTranslatedKeyMessage().getString()); if (d.dom > 0) Ui.moldura(g, px, y, 26, 26, 0xFF000000 | d.especie.cor); px -= 3; }
         if (d.eco > 0) { int a = (int) (60 + 40 * Mth.sin(mc.level.getGameTime() * .3f)); g.fillGradient(0, 0, L, 26, a << 24 | 0xB02A4A, 0xB02A4A); g.fillGradient(0, A - 26, L, A, 0xB02A4A, a << 24 | 0xB02A4A); }
         if (d.rachadura > 0) { Ui.icone(g, "eco", 6, 53 + (L / 2 - 91 < 154 ? 22 : 0), 14); barra(g, 23, 58 + (L / 2 - 91 < 154 ? 22 : 0), 60, 4, d.rachadura / 100, 0xFFE05070, 0xFF7A1C34, "", f); }
 

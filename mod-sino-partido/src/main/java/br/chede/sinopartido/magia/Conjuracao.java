@@ -45,7 +45,7 @@ public final class Conjuracao {
         if (d.nivelFeitico(qual) > nf) { j.sendSystemMessage(Component.translatable("msg.sinopartido.feitico_subiu", f.nome(), nf + 1).withColor(f.cor)); Combate.som(j, Registros.SOM_NIVEL, 0.6f, 1.5f); }
         br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.MAGIA);
         float p = d.poderMagico() * (voz ? 1.25f : 1f);
-        ServerLevel l = j.serverLevel();
+        ServerLevel l = j.serverLevel(); d.ultimaEscola = br.chede.sinopartido.core.Elemento.daEscola(f.escola);
         p *= coro(j, l, f) * (1 + (nf - 1) * 0.12f);
         Fx.anel(l, j.position().add(0, 0.1, 0), 1.3, f.cor, 28);
         Fx.nuvem(l, Registros.NOTA, j.position().add(0, 0.5, 0), voz ? 14 : 6, 0.9, 0.02);

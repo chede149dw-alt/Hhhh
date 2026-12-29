@@ -129,6 +129,7 @@ public final class Registros {
     public static final Item OVO_ONCA = item("ovo_de_onca_brasa", new OvoOncaItem());
     public static final Map<String, Item> PLANTAS = new LinkedHashMap<>();
     static { for (String n : new String[]{"casa", "ferreiro", "torre_mago", "feira", "horta", "estalagem"}) PLANTAS.put(n, item("planta_" + n, new PlantaItem(n))); }
+    public static final Item APITO_OSSO = item("apito_de_osso", new ApitoOssoItem());
     public static final Item APITO = item("apito_tatuacu", new ApitoItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static final Holder<ArmorMaterial> MAT_SONANTE = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, SinoPartido.id("sonante"), new ArmorMaterial(
@@ -173,6 +174,8 @@ public final class Registros {
             FabricDefaultAttributeRegistry.register(e, Chefe.atributos(t));
         }
     }
+    public static final Map<TipoFera, EntityType<Fera>> FERAS = new EnumMap<>(TipoFera.class);
+    static { for (TipoFera t : TipoFera.values()) { EntityType<Fera> e = entidade(t.id, EntityType.Builder.<Fera>of((tipo, l) -> new Fera(tipo, l, t), t == TipoFera.BOTO ? MobCategory.WATER_CREATURE : MobCategory.CREATURE).sized(t.largura, t.altura).passengerAttachments(t.sela).clientTrackingRange(10)); FERAS.put(t, e); FabricDefaultAttributeRegistry.register(e, Fera.atributos(t)); } }
     public static final EntityType<Morador> MORADOR = entidade("morador", EntityType.Builder.<Morador>of(Morador::new, MobCategory.MISC).sized(0.6f, 1.9f).clientTrackingRange(10));
     public static final EntityType<Companheiro> COMPANHEIRO = entidade("companheiro", EntityType.Builder.<Companheiro>of(Companheiro::new, MobCategory.MISC).sized(0.6f, 1.9f).clientTrackingRange(10));
     public static final EntityType<Tatuacu> TATUACU = entidade("tatuacu", EntityType.Builder.<Tatuacu>of(Tatuacu::new, MobCategory.MISC).sized(1.5f, 1.4f).passengerAttachments(1.35f).clientTrackingRange(10));
@@ -195,6 +198,7 @@ public final class Registros {
         FabricDefaultAttributeRegistry.register(TATUACU, Tatuacu.atributos());
         TipoMonstro[] tm = TipoMonstro.values();
         for (TipoMonstro t : tm) item("ovo_" + t.id, new SpawnEggItem(MONSTROS.get(t), t.cor1, t.cor2, new Item.Properties()));
+        for (TipoFera t : TipoFera.values()) item("ovo_" + t.id, new SpawnEggItem(FERAS.get(t), t.cor1, t.cor2, new Item.Properties()));
         for (TipoChefe t : TipoChefe.values()) item("ovo_" + t.id, new SpawnEggItem(CHEFES.get(t), t.cor1, t.cor2, new Item.Properties()));
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, SinoPartido.id("geral"), FabricItemGroup.builder()

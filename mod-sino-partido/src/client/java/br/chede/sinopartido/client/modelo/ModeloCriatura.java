@@ -47,6 +47,20 @@ public class ModeloCriatura<T extends Entity> extends HierarchicalModel<T> {
             case "vitralho" -> vitralho(idade, cy, cx, t);
             case "ceifador" -> ceifador(anda, forca, idade, cy, cx, t);
             case "toupeira" -> toupeira(anda, forca, idade, cy, cx, t);
+            case "caitetu" -> caitetu(anda, forca, idade, cy, cx, t);
+            case "sanguessu" -> sanguessu(anda, forca, idade, t);
+            case "pe_virado" -> peVirado(anda, forca, idade, cy, cx, t);
+            case "ossado" -> ossado(anda, forca, idade, cy, cx, t, gol);
+            case "piranheira" -> piranheira(idade, t, ent.isInWater());
+            case "arraia_de_areia" -> arraia(idade, t);
+            case "geladico" -> geladico(anda, forca, idade, cy, cx, t);
+            case "cogumelargo" -> cogumelargo(anda, forca, idade, cy, cx, t);
+            case "morcegal" -> morcegal(idade, cy, cx, t);
+            case "espelhado" -> espelhado(anda, forca, idade, cy, cx, t);
+            case "sentinela" -> sentinela(anda, forca, idade, cy, cx, t);
+            case "harpia_trovao" -> harpia(anda, forca, idade, cy, cx, ent);
+            case "boto_lume" -> boto(idade, cy, cx, ent);
+            case "cervo_do_veio" -> cervo(anda, forca, idade, cy, cx, ent);
             case "badalador" -> badalador(idade, cy, cx, t, gol);
             case "mapinguari" -> mapinguari(anda, forca, idade, cy, cx, t, gol);
             case "onca_brasa" -> onca(anda, forca, idade, cy, cx, ent);
@@ -197,6 +211,87 @@ public class ModeloCriatura<T extends Entity> extends HierarchicalModel<T> {
     private void toupeira(float a, float f, float i, float y, float x, float t) {
         g("cabeca").yRot += y * .5f; g("cabeca").xRot += x * .4f; g("broca").zRot = i * (t > 0 ? 1.1f : .12f); g("braco_d").xRot += s(a * .9f) * .6f * f; g("braco_e").xRot -= s(a * .9f) * .6f * f; g("perna_d").xRot -= s(a * .9f) * .5f * f; g("perna_e").xRot += s(a * .9f) * .5f * f; g("cauda").yRot += s(i * .12f) * .3f;
         float d = e(t, 0, 8) * (1 - e(t, 29, 31)), v = golpe(t, 30, 44); g("corpo").y += d * 16; g("corpo").xRot += d * .7f - v * .9f; g("corpo").y -= v * 6; g("braco_d").yRot += d * s(t * 1.6f) * .5f; g("braco_e").yRot -= d * s(t * 1.6f) * .5f;
+    }
+
+    private void patas(float a, float f, float vel, float amp) { g("perna_fd").xRot += Mth.cos(a * vel) * amp * f; g("perna_te").xRot += Mth.cos(a * vel + .5f) * amp * f; g("perna_fe").xRot -= Mth.cos(a * vel) * amp * f; g("perna_td").xRot -= Mth.cos(a * vel + .5f) * amp * f; }
+
+    private void caitetu(float a, float f, float i, float y, float x, float t) {
+        g("cabeca").yRot += y * .5f; g("cabeca").xRot += x * .5f + s(i * .06f) * .05f; patas(a, f, .9f, .9f); g("corpo").y += Math.abs(s(a * .9f)) * -.7f * f; g("cauda").yRot += s(i * .3f) * .5f;
+        for (int k = 0; k < 4; k++) g("placa" + k).xRot += s(i * .08f + k) * .03f + (t > 0 ? .28f * e(t, 0, 10) * (1 - e(t, 30, 36)) : 0);
+        if (t > 0 && t < 14) { g("perna_fd").xRot += s(t * 1.1f) * .7f; g("cabeca").xRot += .5f * e(t, 0, 10); g("corpo").xRot += .12f * e(t, 0, 10); } if (t >= 14 && t < 31) { g("cabeca").xRot += .55f; patas(i, 1, 1.5f, 1.1f); }
+    }
+
+    private void sanguessu(float a, float f, float i, float t) {
+        float w = i * .25f + a * .6f; g("corpo").yScale = 1 + s(w) * .08f; g("cabeca").yRot += s(w * .6f) * .3f; for (int k = 0; k < 4; k++) { g("anel" + k).yRot += s(w * .6f - k * .8f) * .28f; g("anel" + k).xRot += s(w - k * .9f) * (.1f + f * .25f); }
+        float p = preparo(t, 8); g("corpo").xRot -= p * .5f; g("cabeca").zScale = 1 - p * .3f; if (t > 17) { g("corpo").xRot += .9f; g("cabeca").zScale = 1 + s(t * .7f) * .2f; }
+    }
+
+    private void peVirado(float a, float f, float i, float y, float x, float t) {
+        humanoide(a, f, i, y, x, 1.4f); g("corpo").y += Math.abs(s(a * .66f)) * -1.4f * f; for (int k = 0; k < 6; k++) { g("mecha" + k).xRot += s(i * .35f + k) * .12f + f * -.3f; g("mecha" + k).yScale = 1 + s(i * .5f + k * 2) * .12f; g("saia" + k).xRot += s(i * .1f + k) * .1f; }
+        g("cabeca").zRot += s(i * .07f) * .16f; g("braco_d").xRot -= .4f; float p = preparo(t, 10) + golpe(t, 10, 18); g("braco_d").xRot -= p * 1.2f; g("braco_d").yRot -= p * .3f; g("braco_e").xRot -= p * 1.3f; g("braco_e").yRot += p * .6f; g("cabeca").xRot -= preparo(t, 10) * .3f;
+    }
+
+    private void ossado(float a, float f, float i, float y, float x, float t, int gol) {
+        if (gol == Monstro.CAIDO) { // monte de ossos que treme e se remonta
+            float d = e(t, 0, 8) * (1 - e(t, 48, 60)), tr = t > 30 ? s(t * 2.6f) * .06f : 0; g("corpo").y += d * 11; g("corpo").xRot += d * 1.45f + tr; g("cabeca").y += d * 2; g("cabeca").zRot += d * .9f + tr * 2; g("cabeca").x += d * 3; g("braco_d").zRot += d * 1.3f; g("braco_e").zRot -= d * 1.5f; g("perna_d").xRot -= d * 1.5f; g("perna_e").xRot -= d * 1.35f; g("perna_d").y += d * 10; g("perna_e").y += d * 10; g("perna_d").yRot += d * .6f; g("perna_e").yRot -= d * .7f; return;
+        }
+        humanoide(a, f, i, y, x, .9f); g("corpo").zRot += s(i * .06f) * .03f + s(a * .66f) * .07f * f; g("queixo").xRot += .08f + Math.max(0, s(i * .3f)) * .18f; g("trapo").xRot += s(i * .1f) * .08f - f * .3f;
+        float p = preparo(t, 12), v = golpe(t, 12, 22); g("braco_d").xRot -= p * 2.3f + v * .6f; g("braco_d").zRot += p * .3f; g("corpo").yRot += p * .5f - v * .6f; g("queixo").xRot += (p + v) * .4f;
+    }
+
+    private void piranheira(float i, float t, boolean agua) {
+        float w = i * (agua ? .7f : 1.4f); g("cauda").yRot += s(w) * .5f; g("cabeca").yRot -= s(w) * .12f; g("corpo").yRot += s(w - 1) * .1f; if (!agua) { g("corpo").zRot += 1.4f; g("corpo").y += 3; } g("nada_d").zRot += s(i * .4f) * .3f; g("nada_e").zRot -= s(i * .4f) * .3f; float m = s(i * .5f) * .1f + preparo(t, 6) * .8f - golpe(t, 6, 14) * .2f; g("queixo").xRot += m; g("cabeca").xRot -= m * .5f;
+    }
+
+    private void arraia(float i, float t) {
+        float w = i * .16f, b = s(w), b2 = s(w - .9f); g("corpo").y += -b * .8f; g("asa1_e").zRot += b * .42f; g("asa1_d").zRot -= b * .42f; g("asa2_e").zRot += b2 * .5f; g("asa2_d").zRot -= b2 * .5f; g("cauda").yRot += s(w * .8f) * .25f; g("cauda2").yRot += s(w * .8f - .8f) * .4f; g("cauda").xRot += s(w) * .1f;
+        float p = preparo(t, 12), v = golpe(t, 12, 26); g("corpo").xRot += -p * .4f + v * .35f; g("cauda").xRot += p * 1.1f + v * .8f; g("cauda2").xRot += p * .9f - v * .4f;
+    }
+
+    private void geladico(float a, float f, float i, float y, float x, float t) {
+        humanoide(a, f, i, y, x, .8f); g("corpo").zRot += s(a * .66f) * .08f * f; g("corpo").y += s(i * .06f) * .3f; for (int k = 0; k < 4; k++) g("barba" + k).xRot += s(i * .1f + k) * .06f; float p = preparo(t, 14), v = t >= 13 ? e(t, 11, 15) * (1 - e(t, 31, 37)) : 0;
+        g("corpo").xRot += -p * .3f + v * .3f; g("cabeca").xRot += -p * .4f + v * .1f + (v > 0 ? s(t * 1.9f) * .04f : 0); g("braco_d").zRot += (p + v) * .7f; g("braco_e").zRot -= (p + v) * .7f; g("braco_d").xRot += v * .5f; g("braco_e").xRot += v * .5f;
+    }
+
+    private void cogumelargo(float a, float f, float i, float y, float x, float t) {
+        g("corpo").yRot += y * .25f; g("chapeu").zRot += s(i * .07f) * .04f + s(a * .5f) * .07f * f; g("chapeu").yScale = 1 + s(i * .1f) * .03f; g("corpo").zRot += s(a * .5f) * .1f * f; g("perna_d").xRot += Mth.cos(a * .5f) * .9f * f; g("perna_e").xRot -= Mth.cos(a * .5f) * .9f * f; g("braco_d").xRot -= Mth.cos(a * .5f) * .6f * f; g("braco_e").xRot += Mth.cos(a * .5f) * .6f * f; g("braco_d").zRot += .16f; g("braco_e").zRot -= .16f;
+        float p = preparo(t, 18), v = golpe(t, 18, 34); g("braco_d").xRot -= p * 2.7f + v * .8f; g("braco_e").xRot -= p * 2.7f + v * .8f; g("corpo").xRot += -p * .3f + v * .5f; g("chapeu").yScale *= 1 - v * .25f; for (int k = 0; k < 3; k++) g("broto" + k).yScale = 1 + v * .5f + s(i * .15f + k) * .06f;
+    }
+
+    private void morcegal(float i, float y, float x, float t) {
+        float w = i * .62f, b = s(w), b2 = s(w - .9f); g("corpo").y += -b * 1.3f; g("cabeca").yRot += y; g("cabeca").xRot += x * .7f; g("asa1_e").zRot -= b * .7f; g("asa1_d").zRot += b * .7f; g("asa2_e").zRot -= b2 * .8f; g("asa2_d").zRot += b2 * .8f; g("orelha_d").xRot += s(i * .3f) * .1f; g("orelha_e").xRot += s(i * .3f + 1) * .1f;
+        float p = preparo(t, 12), v = golpe(t, 12, 24); g("cabeca").xRot += -p * .7f + v * .3f; g("cabeca").xScale = g("cabeca").yScale = g("cabeca").zScale = 1 + v * .15f; g("orelha_d").zRot -= p * .5f; g("orelha_e").zRot += p * .5f;
+    }
+
+    private void espelhado(float a, float f, float i, float y, float x, float t) {
+        humanoide(a, f, i, y, x * .6f, 1.1f); g("corpo").y += s(i * .09f) * .4f; for (int k = 0; k < 4; k++) { g("caco" + k).yRot += i * .07f; g("caco" + k).y += s(i * .1f + k * 1.6f) * 1.4f; }
+        float p = preparo(t, 10), v = golpe(t, 10, 20); g("braco_d").xRot -= p * 1.9f + v * 1.2f; g("braco_e").xRot -= p * 1.9f + v * 1.2f; g("braco_d").zRot += p * .7f - v * .5f; g("braco_e").zRot -= p * .7f - v * .5f; g("corpo").xRot += v * .35f;
+    }
+
+    private void sentinela(float a, float f, float i, float y, float x, float t) {
+        g("cabeca").yRot += y; g("cabeca").xRot += x; g("cabeca").y += s(i * .05f) * .5f - 1; g("corpo").zRot += s(a * .5f) * .06f * f; g("perna_d").xRot += Mth.cos(a * .5f) * .5f * f; g("perna_e").xRot -= Mth.cos(a * .5f) * .5f * f; g("braco_d").y += s(i * .05f + 1) * .6f; g("braco_e").y += s(i * .05f + 2) * .6f;
+        float p = e(t, 0, 20) * (1 - e(t, 30, 44)); g("braco_d").zRot += p * .55f; g("braco_e").zRot -= p * .55f; g("cabeca").y -= p * 2; if (t > 22 && t < 30) g("cabeca").x += s(t * 3) * .15f; float v = golpe(t, 30, 44); g("cabeca").xRot -= v * .3f; g("corpo").xRot -= v * .1f;
+    }
+
+    private void harpia(float a, float f, float i, float y, float x, Entity ent) {
+        boolean voo = !ent.onGround() || ent.isVehicle() && ent.getDeltaMovement().lengthSqr() > .02; g("sela").visible = ent instanceof Fera q && q.isTame();
+        g("cabeca").yRot += y * .7f; g("cabeca").xRot += x * .5f; for (int k = 0; k < 4; k++) g("crista" + k).xRot += s(i * .1f + k) * .1f - (voo ? .3f : 0);
+        if (voo) {
+            float v = (float) ent.getDeltaMovement().horizontalDistance(), w = i * (.34f - Math.min(.16f, v * .2f)), b = s(w), b2 = s(w - .9f), amp = .75f - Math.min(.4f, v * .5f); g("corpo").y += -b * 1.6f; g("asa1_e").zRot -= b * amp + .1f; g("asa1_d").zRot += b * amp + .1f; g("asa2_e").zRot -= b2 * amp * .8f - .1f; g("asa2_d").zRot += b2 * amp * .8f - .1f; g("corpo").xRot += Mth.clamp((float) -ent.getDeltaMovement().y * .7f, -.5f, .7f);
+            g("perna_d").xRot += 1.1f; g("perna_e").xRot += 1.1f; g("pescoco").xRot += .35f; g("cauda").xRot += s(w) * .08f; return;
+        }
+        for (String n : new String[]{"d", "e"}) { float l = n.equals("e") ? 1 : -1; g("asa1_" + n).zRot += 1.25f * l; g("asa1_" + n).yRot -= .35f * l; g("asa2_" + n).yRot -= 2.35f * l; g("asa2_" + n).zRot += .1f * l; }
+        g("perna_d").xRot += Mth.cos(a * .8f) * .8f * f; g("perna_e").xRot -= Mth.cos(a * .8f) * .8f * f; g("pescoco").xRot += Mth.cos(a * 1.6f) * .15f * f + s(i * .05f) * .04f; if (ent instanceof Fera o && o.isInSittingPose()) { g("corpo").y += 5; g("perna_d").xRot = 1.2f; g("perna_e").xRot = 1.2f; }
+    }
+
+    private void boto(float i, float y, float x, Entity ent) {
+        boolean ag = ent.isInWater(); g("sela").visible = ent instanceof Fera q && q.isTame(); float v = Math.min(1, (float) ent.getDeltaMovement().length() * 3), w = i * (.16f + v * .2f), k = ag ? .16f + v * .3f : .05f; g("corpo").xRot += (ag ? x * .8f : 0) + s(w) * k * .35f; g("cabeca").yRot += y * .3f; g("cabeca").xRot -= s(w) * k * .4f; g("cauda").xRot += s(w - .7f) * k; g("cauda2").xRot += s(w - 1.4f) * k * 1.2f; g("leme").xRot += s(w - 2.1f) * k * 1.4f; g("nada_d").zRot += s(i * .1f) * .15f; g("nada_e").zRot -= s(i * .1f) * .15f; g("queixo").xRot += .05f + Math.max(0, s(i * .07f)) * .14f;
+    }
+
+    private void cervo(float a, float f, float i, float y, float x, Entity ent) {
+        g("sela").visible = ent instanceof Fera q && q.isTame(); boolean ar = !ent.onGround() && !ent.isInWater() && Math.abs(ent.getDeltaMovement().y) > .1; g("cabeca").yRot += y * .6f; g("pescoco").xRot += x * .3f + s(a * 1.1f) * .08f * f + s(i * .05f) * .03f; g("cabeca").xRot += x * .4f; g("cauda").xRot += s(i * .2f) * .2f; g("orelha_d").zRot += s(i * .13f) * .15f; g("orelha_e").zRot -= s(i * .17f) * .15f;
+        if (ar) { g("perna_fd").xRot -= .9f; g("perna_fe").xRot -= .7f; g("perna_td").xRot += .9f; g("perna_te").xRot += .7f; g("corpo").xRot += Mth.clamp((float) -ent.getDeltaMovement().y * .4f, -.3f, .3f); return; }
+        patas(a, f, .7f, .95f); g("corpo").y += Math.abs(s(a * .7f)) * -1.1f * f; g("corpo").xRot += s(a * 1.4f) * .05f * f; if (ent instanceof Fera o && o.isInSittingPose()) { g("corpo").y += 8; for (String n : new String[]{"fd", "fe", "td", "te"}) g("perna_" + n).xRot = n.charAt(0) == 'f' ? -1.4f : 1.4f; }
     }
 
     private void badalador(float i, float y, float x, float t, int gol) {

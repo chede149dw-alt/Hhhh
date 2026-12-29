@@ -325,9 +325,9 @@ ELENCO = dict(
     lua=('guara', 0, ('#34344a', '#12121c', '#f0d860'), 'carcereiro', ('#22223a', '#6a6aa8', '#1a1a2c', '#101018', '#c8c8f0')), otto=('jacarin', 0, ('#4a7a8a', '#c8d8d0', '#f0a040'), 'estalajadeiro', ('#e8e8e0', '#4fa8d0', '#4a5a64', '#2c363c', '#d04a4a')),
     zefa=('humano', 1, ('#b8784e', '#c83a5a', '#5a8a3a'), 'armeiro', ('#7a3a8a', '#ffe27a', '#4a2a54', '#2c1a34', '#ff9a4a')), iris=('arari', 1, ('#d8d4f0', '#8fe8e0', '#7a5fd0'), 'mago', ('#6a6ab0', '#e8f8ff', '#44447a', '#2c2c54', '#8fe8e0')))
 
-PELES = dict(humano=('#e0ac86', '#9c6643'), guara=('#d2702f', '#b85a2a'), tatum=('#b08968', '#8f6f58'), arari=('#2f7fd1', '#d03c34'), jacarin=('#5a9a52', '#3f7d6a'))
-CABELOS = dict(humano=('#5a3423', '#d9a441'), guara=('#2a1c1c', '#3a2320'), tatum=('#6a4a34', '#4a3a34'), arari=('#f0c030', '#f0c030'), jacarin=('#2f5f3a', '#c8b04a'))
-OLHO = dict(humano=('#4a7fc0', '#3f8f5a'), guara=('#f0b030', '#e08a28'), tatum=('#5a3a2a', '#3f6fa0'), arari=('#1c1c28', '#1c1c28'), jacarin=('#f0d040', '#f08030'))
+PELES = dict(humano=('#e0ac86', '#9c6643'), guara=('#d2702f', '#b85a2a'), tatum=('#b08968', '#8f6f58'), arari=('#2f7fd1', '#d03c34'), jacarin=('#5a9a52', '#3f7d6a'), capivar=('#a8743f', '#7f5a3c'), corujal=('#d8c4a0', '#8a7a70'), bandeirim=('#6a6470', '#8a6a4a'))
+CABELOS = dict(humano=('#5a3423', '#d9a441'), guara=('#2a1c1c', '#3a2320'), tatum=('#6a4a34', '#4a3a34'), arari=('#f0c030', '#f0c030'), jacarin=('#2f5f3a', '#c8b04a'), capivar=('#5a3a24', '#3f2c20'), corujal=('#8a5a34', '#4a4048'), bandeirim=('#1e1c24', '#2a2018'))
+OLHO = dict(humano=('#4a7fc0', '#3f8f5a'), guara=('#f0b030', '#e08a28'), tatum=('#5a3a2a', '#3f6fa0'), arari=('#1c1c28', '#1c1c28'), jacarin=('#f0d040', '#f08030'), capivar=('#2a1a14', '#3a2a1c'), corujal=('#ffb030', '#ffd84a'), bandeirim=('#3a2a20', '#2a1c18'))
 
 ROUPAS = {  # tronco, detalhe, calça, bota, acento
     'cidadao': ('#5f8f86', '#e6dcc0', '#5a4a3c', '#3c2c24', '#c99a4a'), 'ferreiro': ('#7a4a30', '#3c3230', '#4a4038', '#2c2422', '#d07a34'), 'mago': ('#4a3f86', '#7fe0d8', '#332b5c', '#2a2244', '#e0c060'),
@@ -342,7 +342,7 @@ class Papel:  # marcador de material resolvido por roupa
 
 def povo(esp, var, so_adorno=False, cores=None):
     pele, cab, olho = cores or (PELES[esp][var], CABELOS[esp][var], OLHO[esp][var])
-    tp = dict(humano='pele', guara='pelo', tatum='pele', arari='pena', jacarin='escama')[esp]
+    tp = dict(humano='pele', guara='pelo', tatum='pele', arari='pena', jacarin='escama', capivar='pelo', corujal='pena', bandeirim='pelo')[esp]
     P = Mat(pele, tp, .045); C = Mat(cab, 'pelo', .05); claro = '#f4e4c8'
     m = Modelo(('adorno_' if so_adorno else 'povo_') + esp + ('' if so_adorno else f'_{var}'), 128 if not so_adorno else 64)
     m.p('head').p('hat').p('body').p('right_arm', piv=(-5, 2, 0)).p('left_arm', piv=(5, 2, 0)).p('right_leg', piv=(-1.9, 12, 0)).p('left_leg', piv=(1.9, 12, 0))
@@ -405,6 +405,29 @@ def povo(esp, var, so_adorno=False, cores=None):
         for i, z in enumerate((-2, 0, 2)): m.c('head', -.6, -9.6 + i * .3, z, 1.2, 1.8, 1.4, Mat(cab, 'escama'))
         for y in (1, 4, 7): m.c('body', -.8, y, 2, 1.6, 2, 1.8, Mat(cab, 'escama'))
         m.p('cauda', 'body', (0, 10, 1.6), (34, 0, 0)).c('cauda', -2, 0, -1.4, 4, 6, 3.4, P).c('cauda', -.6, 0, 1.8, 1.2, 5, 1.4, Mat(cab, 'escama')).p('cauda2', 'cauda', (0, 5.6, .2), (18, 0, 0)).c('cauda2', -1.3, 0, -1, 2.6, 6, 2.4, P).c('cauda2', -.5, 0, 1.2, 1, 5, 1.2, Mat(cab, 'escama'))
+    if esp == 'capivar':
+        es = Mat(cab, 'pelo'); fo = Mat('#8a5c38', 'pelo')
+        m.c('head', -3, -4.8, -8, 6, 4.8, 4.4, fo, frente=lambda i, e: (px(i, e, 2, 2, 3, 2, '#2a1814'), px(i, e, 7, 2, 3, 2, '#2a1814'), px(i, e, 5, 6, 2, 3, '#f4ecd0'))).c('head', -4.2, -8.8, -4.2, 8.4, 2.4, 8.4, es).c('head', -2, -9.6, -3, 4, 1.4, 6, es)
+        for s, n in ((-1, 'd'), (1, 'e')): m.p('orelha_' + n, 'head', (3.2 * s, -8, 1.6), (-8, 0, 20 * s)).c('orelha_' + n, -1, -2.2, -.5, 2, 2.6, 1.2, es)
+        m.p('folha', 'head', (0, -9.8, 0), (0, 20, 0)).c('folha', -1.6, -2.2, -1.6, 3.2, 2.4, 3.2, Mat('#f09a2e', 'pele')).c('folha', -.4, -3.2, -.4, .8, 1.2, .8, Mat('#5a8a3a', 'pano')).c('folha', 0, -3, 0, 2.4, .5, 1.4, Mat('#6fae4a', 'pano'))
+        m.p('cauda', 'body', (0, 10.5, 2), (20, 0, 0)).c('cauda', -1.5, 0, -.6, 3, 2.4, 2, es)
+    if esp == 'corujal':
+        es, cla = Mat(cab, 'pena', cor2=pele), Mat('#f4ead4', 'pena')
+        disco = lambda i, e: ([px(i, e, x, 2, 7, 8, '#f8f0dc') for x in (0, 9)], [px(i, e, x, 3, 5, 6, cab, k=.8) for x in (1, 10)], [px(i, e, x, 4, 3, 4, olho, True) for x in (2, 11)], [px(i, e, x, 5, 1, 2, '#140f1c') for x in (3, 12)])
+        m.c('head', -4.4, -7, -4.9, 8.8, 6, 1.2, cla, frente=lambda i, e: disco(i, e)).c('head', -.8, -4.6, -6.2, 1.6, 2.4, 1.6, Mat('#c8963a', 'quitina')).c('head', -4.3, -8.7, -4.3, 8.6, 2.6, 8.6, es)
+        for s, n in ((-1, 'd'), (1, 'e')): m.p('orelha_' + n, 'head', (3.2 * s, -8.2, -2.6), (-14, 0, 28 * s)).c('orelha_' + n, -1, -4.6, -.6, 2, 5, 1.4, es)
+        for n, s in (('right', -1), ('left', 1)): m.p('asa_' + n, n + '_arm', (1.4 * s, 0, 1.6), (12, 0, 0)).c('asa_' + n, -.6, -.6, 0, 1.2, 10, 4.4, es).c('asa_' + n, -.4, 4, 3.8, .8, 8, 2.8, Mat(pele, 'pena', cor2=cab))
+        m.p('cauda', 'body', (0, 10.5, 1.6), (18, 0, 0)).c('cauda', -2.8, 0, 0, 5.6, 5, 1, es).c('cauda', -2, 4.4, .2, 4, 2.6, .8, cla); m.c('body', -3.4, 2, -2.35, 6.8, 6, .6, cla)
+    if esp == 'bandeirim':
+        es, bra = Mat(cab, 'pelo'), Mat('#e8e0d0', 'pelo')
+        m.c('head', -2, -4.4, -8.6, 4, 3.8, 5, P).c('head', -1.4, -3.6, -13.4, 2.8, 2.6, 5, P).c('head', -.9, -3.2, -14, 1.8, 1.4, .8, Mat('#1a1418', 'liso')).c('head', -4.3, -8.6, -4.3, 8.6, 2, 8.6, es)
+        for s, n in ((-1, 'd'), (1, 'e')):
+            m.p('orelha_' + n, 'head', (3.4 * s, -7.6, .6), (0, 0, 40 * s)).c('orelha_' + n, -.9, -2, -.5, 1.8, 2.4, 1.1, P)
+            a = ('right' if s < 0 else 'left') + '_arm'; x0 = -1 if s < 0 else 1
+            for q in (-1.4, 0, 1.4): m.c(a, x0 + q - .4, 9.6, -2.8, .8, 3.6, 1.2, Mat('#e8dcc0', 'osso'))
+        m.p('juba', 'head', (0, -6, 4), (-14, 0, 0)).c('juba', -1.4, -2, -1, 2.8, 9, 2.4, es)
+        m.c('body', -4.3, 1, -2.4, 2, 9, 4.8, es).c('body', -2.4, .6, -2.42, 1, 9, 4.84, bra)
+        m.p('cauda', 'body', (0, 10, 2), (40, 0, 0)).c('cauda', -1.6, 0, -1.4, 3.2, 4, 3.4, es).c('cauda', -2.4, 3, -3, 4.8, 7, 7, es).c('cauda', -2, 9.6, -2.4, 4, 4, 6, P).c('cauda', -1.2, 13.4, -1.4, 2.4, 2.6, 4, es)
     return m, P
 
 def vestir(nome, P, cores=None):
