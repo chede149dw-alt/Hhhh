@@ -36,7 +36,7 @@ public class Peca extends StructurePiece {
     public static final int R = 37;
     public enum Tipo {
         CHAO(R, R, 0, 26), MURO(R, R, 0, 16), PRACA(9, 9, 0, 14), CASTELO(15, 11, 0, 30), CASA(6, 6, 0, 15), FERREIRO(6, 6, 0, 14), TORRE_MAGO(6, 6, 0, 26),
-        GUILDA(6, 6, 0, 17), ESTALAGEM(6, 6, 0, 17), FEIRA(6, 6, 0, 8), HORTA(6, 8, 0, 8), CARAVANA(10, 10, 0, 9), SANTUARIO(10, 10, 0, 14), ARSENAL(6, 8, 0, 14), MERCADO(10, 10, 0, 8), M_ENTRADA(8, 8, -2, 34), M_SALA(8, 8, -2, 8), M_SALAO(14, 14, -2, 14);
+        GUILDA(6, 6, 0, 17), ESTALAGEM(6, 6, 0, 17), FEIRA(6, 6, 0, 8), HORTA(6, 8, 0, 8), CARAVANA(10, 10, 0, 9), SANTUARIO(10, 10, 0, 14), ARSENAL(6, 8, 0, 14), MERCADO(10, 10, 0, 8), M_ENTRADA(8, 8, -2, 34), M_SALA(8, 8, -2, 8), M_SALAO(14, 14, -2, 14), ALDEIA(10, 10, 0, 12), PORTO(16, 16, -32, 24), PALAFITA(6, 6, -32, 12);
         // o piso da caixa fica em y0 = 0 porque o terreno é moldado a partir dele
         final int lx, lz, y0, y1;
         Tipo(int lx, int lz, int y0, int y1) { this.lx = lx; this.lz = lz; this.y0 = y0; this.y1 = y1; }
@@ -72,7 +72,7 @@ public class Peca extends StructurePiece {
         this.r = RandomSource.create(cx * 341873128712L + cz * 132897987541L + var * 31L + tipo.ordinal()); // igual em todos os chunks
         switch (tipo) {
             case CHAO -> chao(); case MURO -> muro(); case PRACA -> praca(); case CASTELO -> castelo(); case CASA -> casa(); case FERREIRO -> ferreiro();
-            case TORRE_MAGO -> torre(); case GUILDA -> salao(true); case ESTALAGEM -> salao(false); case FEIRA -> feira(); case HORTA -> horta(); case CARAVANA -> caravana(); case SANTUARIO -> santuario(); case ARSENAL -> arsenal(); case MERCADO -> mercado(); case M_ENTRADA -> { sala(); entrada(); } case M_SALA -> sala(); case M_SALAO -> salaoDoChefe();
+            case TORRE_MAGO -> torre(); case GUILDA -> salao(true); case ESTALAGEM -> salao(false); case FEIRA -> feira(); case HORTA -> horta(); case CARAVANA -> caravana(); case SANTUARIO -> santuario(); case ARSENAL -> arsenal(); case MERCADO -> mercado(); case M_ENTRADA -> { sala(); entrada(); } case M_SALA -> sala(); case M_SALAO -> salaoDoChefe(); case ALDEIA -> aldeia(); case PORTO -> porto(); case PALAFITA -> palafita();
         }
         this.l = null;
     }
@@ -528,5 +528,42 @@ public class Peca extends StructurePiece {
         for (int x = -9; x <= 9; x += 6) for (int z = -9; z <= 9; z += 6) b(x, 4, z, penumbra(11));
         // trono e tesouro no fundo
         cheio(-3, 0, 10, 3, 0, 12, t[2]); cheio(-1, 1, 11, 1, 1, 12, t[3]); cheio(-1, 2, 12, 1, 5, 12, t[0]); b(0, 6, 12, t[5] instanceof LanternBlock ? t[3] : t[5]); bau(-3, 1, 11, Direction.NORTH, "masmorra"); bau(3, 1, 11, Direction.NORTH, "masmorra"); enfeites(12);
+    }
+
+    // ================================================================ aldeias dos povos e porto no mar
+    private void morador(int x, int y, int z, Oficio o, Especie e, int v) { gente(x, y, z, () -> { Morador m = Registros.MORADOR.create(l.getLevel()); return m == null ? null : m.configurar(o, e, reino, v); }); }
+
+    /** Terreiro de uma aldeia: totem do povo, fogo, mesa comprida e gente da mesma espécie. */
+    private void aldeia() {
+        Especie e = Especie.de(var); alicerce(10, p.chao().defaultBlockState());
+        for (int x = -9; x <= 9; x++) for (int z = -9; z <= 9; z++) { double d = Math.sqrt(x * x + z * z); if (d < 9.2 && (d > 7.6 || Math.abs(x) < 2 || Math.abs(z) < 2 || (x * 7 + z * 13) % 5 == 0)) b(x, -1, z, p.caminho()); }
+        Block claro = e == Especie.CAPIVAR ? Blocks.ORANGE_TERRACOTTA : e == Especie.CORUJAL ? Blocks.WHITE_TERRACOTTA : Blocks.GRAY_TERRACOTTA; // totem
+        cheio(-1, 0, -5, 1, 0, -3, p.pedra()); for (int y = 1; y < 7; y++) b(0, y, -4, y % 3 == 0 ? claro : p.viga()); for (int s = -1; s <= 1; s += 2) { b(s, 3, -4, eixo(p.viga(), Direction.Axis.X)); b(s, 6, -4, claro); b(2 * s, 6, -4, eixo(p.viga(), Direction.Axis.X)); luz(2 * s, 5, -4, true); } b(0, 7, -4, Registros.CRISTAL_VEIO);
+        b(0, 0, 3, Blocks.CAMPFIRE); for (int[] c : new int[][]{{-2, 3, 0}, {2, 3, 1}, {0, 5, 2}}) b(c[0], 0, c[1], escada(p.pedraEscada(), c[2] == 0 ? Direction.WEST : c[2] == 1 ? Direction.EAST : Direction.SOUTH));
+        b(-5, 0, 2, Registros.FOGAREIRO); b(-5, 0, 3, Blocks.BARREL); bau(-5, 0, 1, Direction.EAST, "aldeia"); for (int z = 1; z <= 4; z++) b(5, 0, z, laje(p.telhaLaje(), true));
+        Oficio[] o = {Oficio.MERCADOR, Oficio.MAGO, Oficio.CIDADAO, Oficio.CIDADAO, Oficio.CIDADAO, Oficio.CIDADAO, Oficio.CIDADAO, Oficio.GUARDA}; for (int k = 0; k < o.length; k++) { double a = k * Math.PI / 4 + 0.3; morador((int) Math.round(Math.cos(a) * 6), 0, (int) Math.round(Math.sin(a) * 6), o[k], e, k & 1); }
+    }
+
+    /** Estaca que desce até o fundo do mar. */
+    private void estaca(int x, int z) { for (int y = -2; y >= -32; y--) { BlockPos q = pos(x, y, z); if (!area.isInside(q)) return; BlockState s = l.getBlockState(q); if (s.getFluidState().isEmpty() && !s.canBeReplaced()) return; b(x, y, z, p.viga()); } }
+
+    /** Porto sobre estacas, com farol e o altar que chama o que dorme no fundo. */
+    private void porto() {
+        for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) if (x * x + z * z < 112) { b(x, -1, z, x * x + z * z > 90 ? p.viga() : (x + z) % 7 == 0 ? Blocks.STRIPPED_JUNGLE_WOOD : p.tabua()); for (int y = 0; y < 6; y++) b(x, y, z, Blocks.AIR); }
+        for (int k = 0; k < 12; k++) { int x = (int) Math.round(Math.cos(k * Math.PI / 6) * 9), z = (int) Math.round(Math.sin(k * Math.PI / 6) * 9); estaca(x, z); if (k % 3 != 0) { b(x, 0, z, p.cerca()); if (k % 3 == 1) luz(x, 1, z, false); } }
+        for (int d = 10; d <= 15; d++) for (int a = -1; a <= 1; a++) { b(-d, -1, a, p.tabua()); b(d, -1, a, p.tabua()); b(a, -1, -d, p.tabua()); if (d < 14) b(a, -1, d, p.tabua()); if (a == 0 && d == 13) { estaca(-d, 0); estaca(d, 0); estaca(0, -d); estaca(0, d); } }
+        // farol
+        for (int y = 0; y < 14; y++) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) { if (Math.abs(x) == 2 && Math.abs(z) == 2) continue; boolean c = Math.abs(x) == 2 || Math.abs(z) == 2; b(x - 5, y, z - 5, c ? (y / 3 % 2 == 0 ? Blocks.WHITE_TERRACOTTA : Blocks.RED_TERRACOTTA) : Blocks.AIR); }
+        for (int y = 0; y < 14; y++) b(-5, y, -6, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH)); for (int y = 0; y < 2; y++) b(-5, y, -3, Blocks.AIR); for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) { if (x != 0 || z != -1) b(x - 5, 14, z - 5, p.tabua()); b(x - 5, 18, z - 5, p.telhaBloco()); if (Math.abs(x) == 3 || Math.abs(z) == 3) b(x - 5, 15, z - 5, p.cerca()); }
+        for (int s = -1; s <= 1; s += 2) for (int t = -1; t <= 1; t += 2) for (int y = 15; y < 18; y++) b(-5 + 2 * s, y, -5 + 2 * t, p.viga()); b(-5, 15, -4, Blocks.SEA_LANTERN); b(-5, 16, -4, Blocks.SEA_LANTERN);
+        b(4, 0, 4, Registros.ALTAR_SINO); b(5, 0, -5, Registros.FOGAREIRO); bau(6, 0, -4, Direction.WEST, "porto"); b(-7, 0, 4, Blocks.BARREL); b(-7, 1, 4, Blocks.BARREL); b(-6, 0, 5, Blocks.BARREL);
+        Oficio[] o = {Oficio.MERCADOR, Oficio.ESTALAJADEIRO, Oficio.CIDADAO, Oficio.CIDADAO, Oficio.CIDADAO, Oficio.GUARDA}; for (int k = 0; k < o.length; k++) morador(k % 3 * 2 - 1, 0, k / 3 * 3 + 1, o[k], k % 2 == 0 ? Especie.JACARIN : Especie.ARARI, k & 1);
+    }
+    private void palafita() {
+        for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) { b(x, -1, z, p.tabua()); for (int y = 0; y < 5; y++) { boolean parede = (Math.abs(x) == 4 && Math.abs(z) <= 4 || Math.abs(z) == 4 && Math.abs(x) <= 4) && y < 4; b(x, y, z, parede ? (Math.abs(x) == 4 && Math.abs(z) == 4 ? p.viga() : p.parede()) : Blocks.AIR); } }
+        for (int sx = -1; sx <= 1; sx += 2) for (int sz = -1; sz <= 1; sz += 2) estaca(5 * sx, 5 * sz);
+        for (int k = 0; k <= 5; k++) for (int z = -5; z <= 5; z++) { b(-5 + k, 4 + k, z, k == 5 ? laje(p.telhaLaje(), false) : escada(p.telha(), Direction.EAST)); b(5 - k, 4 + k, z, k == 5 ? laje(p.telhaLaje(), false) : escada(p.telha(), Direction.WEST)); if (Math.abs(z) == 4) for (int y = 4; y < 4 + k; y++) { b(-5 + k, y, z, p.parede()); b(5 - k, y, z, p.parede()); } }
+        for (int y = 0; y < 2; y++) b(0, y, 4, Blocks.AIR); porta(0, 0, 4, Direction.NORTH); for (int s = -1; s <= 1; s += 2) { b(4 * s, 1, 0, p.vidro()); b(2 * s, 1, 4, p.vidro()); } cama(-3, 0, -2, Direction.NORTH); b(3, 0, -3, Blocks.CRAFTING_TABLE); b(3, 0, -2, Blocks.BARREL); luz(0, 3, 0, false); b(0, 4, 0, p.viga()); luz(0, 3, 0, true);
+        if (var == 0) bau(2, 0, -3, Direction.SOUTH, "porto");
     }
 }

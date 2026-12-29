@@ -1,0 +1,20 @@
+{
+ "parent": "sinopartido:sino/masmorra",
+ "display": {
+  "icon": {
+   "id": "sinopartido:chave_do_avesso"
+  },
+  "title": {
+   "translate": "conquista.sinopartido.mundos"
+  },
+  "description": {
+   "translate": "conquista.sinopartido.mundos.desc"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "feito": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

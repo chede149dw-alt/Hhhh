@@ -275,7 +275,7 @@ public class Monstro extends Criatura {
         SpawnGroupData r = super.finalizeSpawn(l, d, m, g);
         if (m == MobSpawnType.NATURAL) {
             Player p = l.getNearestPlayer(this, 128);
-            if (p != null) definirNivel(Math.max(1, br.chede.sinopartido.core.Progresso.de(p).nivel * 2 / 3));
+            var mundo = br.chede.sinopartido.mundo.Avesso.Destino.onde(l.getLevel()); if (p != null) definirNivel(Math.max(1, br.chede.sinopartido.core.Progresso.de(p).nivel * (mundo == null ? 2 : 3) / 3 + (mundo == null ? 0 : mundo.extra)));
         }
         return r;
     }

@@ -44,7 +44,7 @@ public final class Renderizadores {
 
     public static void iniciar() {
         for (TipoMonstro t : TipoMonstro.values()) { camada(t.id); EntityRendererRegistry.register(Registros.MONSTROS.get(t), c -> new Bicho<>(c, t.id, t.largura * .55f, 1f)); }
-        for (TipoChefe t : TipoChefe.values()) { camada(t.id); float e = switch (t) { case VORGRUN -> 1.45f; case BOIUNA -> 1.35f; case ZUARANA -> 1.35f; case IGNAROC -> 1.6f; case MAPINGUARI -> 1.75f; case BADALADOR -> 1.7f; case OSSAMENTA -> 1.4f; case ORACULO -> 1.3f; case FORNALHA -> 1.45f; case CUPINZEIRA -> 1.35f; case REVERSO -> 1.6f; }; EntityRendererRegistry.register(Registros.CHEFES.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, e)); }
+        for (TipoChefe t : TipoChefe.values()) { camada(t.id); float e = switch (t) { case VORGRUN -> 1.45f; case BOIUNA -> 1.35f; case ZUARANA -> 1.35f; case IGNAROC -> 1.6f; case MAPINGUARI -> 1.75f; case BADALADOR -> 1.7f; case OSSAMENTA -> 1.4f; case ORACULO -> 1.3f; case FORNALHA -> 1.45f; case CUPINZEIRA -> 1.35f; case REVERSO -> 1.6f; case NAUFRAGA -> 1.5f; }; EntityRendererRegistry.register(Registros.CHEFES.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, e)); }
         camada("onca_brasa"); EntityRendererRegistry.register(Registros.ONCA, c -> new Bicho<>(c, "onca_brasa", .6f, 1.15f));
         for (TipoFera t : TipoFera.values()) { camada(t.id); EntityRendererRegistry.register(Registros.FERAS.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, t == TipoFera.HARPIA ? 1.25f : t == TipoFera.CERVO ? 1.2f : 1.15f)); }
         camada("tatuacu"); camada("sino_ceu");

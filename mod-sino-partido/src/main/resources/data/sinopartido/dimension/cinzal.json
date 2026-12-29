@@ -1,0 +1,11 @@
+{
+ "type": "sinopartido:cinzal",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "sinopartido:cinzal",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "sinopartido:cinzal"
+  }
+ }
+}

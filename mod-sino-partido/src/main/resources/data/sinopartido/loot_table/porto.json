@@ -1,0 +1,118 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 4,
+    "max": 6
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:dobrao",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:coroa",
+     "weight": 2,
+     "functions": []
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:file_de_piranha",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:heart_of_the_sea",
+     "weight": 1,
+     "functions": []
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:prismarine_crystals",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:runa_mare",
+     "weight": 2,
+     "functions": []
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:elixir_vida",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "sinopartido:pergaminho",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "sinopartido:feitico": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

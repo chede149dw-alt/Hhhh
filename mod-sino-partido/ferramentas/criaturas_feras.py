@@ -267,4 +267,19 @@ def guardioes():
             m.p(f'braco{q}_{n}', 'corpo', (8 * s, y, 0), (0, 0, (-24 - q * 14) * s)).c(f'braco{q}_{n}', -1.8, -1, -1.8, 3.6, 12, 3.6, so if q == 0 else so2).p(f'ante{q}_{n}', f'braco{q}_{n}', (0, 11, 0), (-30, 0, 18 * s)).c(f'ante{q}_{n}', -1.4, 0, -1.4, 2.8, 11, 2.8, so2)
             for d in (-1.6, 0, 1.6): m.c(f'ante{q}_{n}', d - .5, 10.6, -1, 1, 5 - abs(d) * .6, 1, lu)
     L.append(m)
+    # -------------------------------------------------- NÁUFRAGA: caranguejo-eremita que mora num casco de navio
+    ca, ca2, cl, md, md2, br, ve = Mat('#a8442e', 'quitina', cor2='#7a2e22', passo=5), Mat('#d87850', 'quitina'), Mat('#f0d8b8', 'osso'), Mat('#6a4a30', 'madeira'), Mat('#4a3424', 'madeira'), Mat('#5ac8f5', 'brilho', emite=True), Mat('#c8bca0', 'pano')
+    vigia = lambda i, e: [px(i, e, x, 5, 4, 4, '#2a1a10') or px(i, e, x + 1, 6, 2, 2, '#5ac8f5', True) for x in range(6, i.shape[1] - 6, 11)]
+    m = Modelo('naufraga', 256)
+    m.p('corpo', piv=(0, 16.4, 0)).c('corpo', -9, -5, -9, 18, 8, 15, ca).c('corpo', -7.6, -6.4, -8, 15.2, 2, 11, ca2).c('corpo', -7, 2, -7.4, 14, 2.4, 12, cl).c('corpo', -3, -1, -10.4, 6, 3, 2, Mat('#3a1c18', 'quitina'))
+    m.p('casco', 'corpo', (0, -6, 3), (-14, 0, 5)).c('casco', -8, -4, -9, 16, 6, 22, md2, esq=vigia, dir=vigia).c('casco', -9.4, -10, -10, 18.8, 6.4, 24, md, esq=vigia, dir=vigia).c('casco', -10, -11.6, -10.6, 20, 2, 25, md2).c('casco', -5, -7, -14, 10, 5, 5, md).c('casco', -1, -9, -19, 2, 2, 9, md2)
+    m.c('casco', -7, -17, 6, 14, 6, 7, md, costas=vigia).c('casco', -8, -18.4, 5, 16, 2, 9, md2)
+    m.p('mastro', 'casco', (0, -11, -1), (8, 0, 14)).c('mastro', -1.2, -20, -1.2, 2.4, 20, 2.4, md2).c('mastro', -9, -15, -.8, 18, 1.6, 1.6, md).c('mastro', -7.6, -13.6, .2, 8, 9, .5, ve).c('mastro', 2, -13.6, .2, 5, 5, .5, ve).p('bandeira', 'mastro', (0, -20, 0)).c('bandeira', 0, 0, -.2, 7, 4.4, .5, Mat('#2f5f8a', 'pano'))
+    for k, (x, y, z) in enumerate(((-9.6, -6, 2), (9.2, -3, -4), (-4, -12.6, -6), (6, -12.6, 2))): m.p(f'craca{k}', 'casco', (x, y, z)).c(f'craca{k}', -1.6, -1.6, -1.6, 3.2, 3.2, 3.2, cl).c(f'craca{k}', -.7, -2, -.7, 1.4, .8, 1.4, br)
+    for s, n in LADOS:
+        m.p('olho_' + n, 'corpo', (3 * s, -5.4, -8), (-14, 0, 12 * s)).c('olho_' + n, -.7, -6, -.7, 1.4, 6, 1.4, ca2).c('olho_' + n, -1.6, -8.6, -1.6, 3.2, 3.2, 3.2, br).c('olho_' + n, -.6, -8, -2, 1.2, 2, .8, Mat('#0a1420', 'liso'))
+        m.p('braco_' + n, 'corpo', (9 * s, -2, -6), (0, -22 * s, 0)).c('braco_' + n, -2.6, -2.4, -9, 5.2, 5, 10, ca).p('garra_' + n, 'braco_' + n, (0, 0, -9), (0, 30 * s, 0)).c('garra_' + n, -4.4, -4, -9, 8.8, 8, 10, ca2).c('garra_' + n, -4 * s - 1.8 if s > 0 else 4 - 1.8, -3, -17, 3.6, 6, 9, ca).c('garra_' + n, -3.4 * s - .9, -1, -18.6, 1.8, 3, 2, cl)
+        m.p('pinca_' + n, 'garra_' + n, (3 * s, 0, -8)).c('pinca_' + n, -1.4, -2.4, -8, 2.8, 4.8, 8.4, ca).c('pinca_' + n, -.8, -1, -9.4, 1.6, 2.4, 1.8, cl)
+        for k in range(3): m.p(f'pata{k}{n}', 'corpo', (8.6 * s, 0, -2 + k * 4), (0, (12 - 20 * k) * s, -24 * s)).c(f'pata{k}{n}', 0 if s > 0 else -11, -1.6, -1.6, 11, 3.2, 3.2, ca).p(f'pe{k}{n}', f'pata{k}{n}', (11 * s, 0, 0), (0, 0, 82 * s)).c(f'pe{k}{n}', 0 if s > 0 else -13, -1.1, -1.1, 13, 2.2, 2.2, ca2)
+    L.append(m)
     return L

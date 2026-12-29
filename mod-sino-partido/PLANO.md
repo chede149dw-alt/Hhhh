@@ -2,7 +2,7 @@
 
 Este plano cobre as 21 partes do seu documento. O mod é **original**: os sistemas pedidos entram todos, com personagens, lugares, criaturas e armas criados para este mundo. Por isso não há aqui nomes nem visuais do anime.
 
-**Legenda:** ✅ pronto na 1.6 · 🟡 parcial · ⬜ a fazer
+**Legenda:** ✅ pronto na 1.7 · 🟡 parcial · ⬜ a fazer
 
 ## Situação das 21 partes
 
@@ -15,16 +15,16 @@ Este plano cobre as 21 partes do seu documento. O mod é **original**: os sistem
 | 5 | Personagens | ✅ elenco de 16, com nome, visual, diálogo e história | | |
 | 6 | Companheiros | ✅ seguir, defender, evoluir, ordens, equipar, feitiços, traços ; 8 companheiros únicos com pedido pessoal e golpe de assinatura | | |
 | 7 | Monstros | ✅ 21 criaturas com IA própria, elementos, bestiário e biomas | | |
-| 8 | Chefes | ✅ 11 chefes com 3 fases | chefe do mar | 6 |
+| 8 | Chefes | ✅ 12 chefes com 3 fases | | |
 | 9 | Ondas | ✅ contador, avisos, sino no céu, fendas, 6 temas, cerco, chefes , 9 temas, Ampulheta, dificuldade e clima | | |
-| 10 | Mundos e regiões | 🟡 4 reinos, caravanas, santuários, mercado, Avesso | arquipélago, vilas dos povos, regiões selvagens, 2 outros mundos | 6 |
-| 11 | Magia | ✅ 24 feitiços por voz com 5 níveis, 8 em dupla, coro | feitiços ligados à história | 3 |
+| 10 | Mundos e regiões | ✅ 4 reinos, 3 aldeias, porto no mar, caravanas, santuários, mercado, masmorras, Avesso, Cinzal e Fundura | | |
+| 11 | Magia | ✅ 24 feitiços por voz com 5 níveis, 8 em dupla, coro | | |
 | 12 | Habilidades | ✅ 12 ativas, 4 supremas, 8 caminhos, árvore com 24 talentos, dons ativos por povo | | |
 | 13 | RPG completo | ✅ níveis, atributos, classes, reputação, guilda com patente, comércio, 4 ofícios, conquistas e títulos | | |
 | 14 | Missões e história | ✅ história em 12 capítulos com 2 finais, 20 capítulos reais, lições, pedidos pessoais, contratos, favores | | |
 | 15 | Montarias | ✅ Tatuaçu, Onça-Brasa, Harpia-Trovão, Boto-Lume e Cervo do Veio | | |
 | 16 | Criação e culinária | ✅ forja, armaduras, 5 elixires, cozinha com 10 receitas a descobrir | | |
-| 17 | Masmorras | ✅ 4 temas, plantas sorteadas, enigmas, segredos e chave | torres | 6 |
+| 17 | Masmorras | ✅ 4 temas, plantas sorteadas, enigmas, segredos e chave | torres | ideia futura |
 | 18 | Interface | ✅ barras, habilidades, missões, livro, ficha de companheiro, painel do grupo | | |
 | 19 | Multijogador | ✅ grupo com convite, painel, XP e caçadas compartilhadas, coro, progresso individual | teste com várias pessoas reais | sempre |
 | 20 | Detalhes especiais | ✅ eventos, rotinas, reputação, sons próprios, música, auras por nível, clima, segredos | | |
@@ -60,7 +60,7 @@ Os outros oito serão companheiros recrutáveis, um para cada traço.
 3. **Versão 1.3 (pronta), Gente:** elenco, história principal, missões de personagem, companheiros únicos.
 4. **Versão 1.4 (pronta), Feras e povos:** 11 criaturas, fraquezas, doma, 3 montarias, evolução dos povos.
 5. **Versão 1.5 (pronta), Perigo:** masmorras geradas, 5 chefes novos, Ampulhetas e dificuldades.
-6. **Horizonte:** arquipélago, regiões, dois outros mundos.
+6. **Versão 1.7 (pronta), Horizonte:** porto no mar, aldeias, dois outros mundos.
 7. **Versão 1.6 (pronta), Ofícios:** cozinha, profissões, títulos e conquistas.
 8. **Versão 1.6 (pronta), Juntos:** grupo multijogador, música e auras.
 

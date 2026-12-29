@@ -151,7 +151,8 @@ public final class Registros {
             talisma("talisma_olho", net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE, 0.6, false, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, 0.12, true),
             talisma("talisma_brasa", net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.15, true, net.minecraft.world.entity.ai.attributes.Attributes.BURNING_TIME, -0.8, true),
             talisma("talisma_ambar", net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.12, true, net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE, 5, false),
-            talisma("talisma_reflexo", net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.12, true, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 8, false));
+            talisma("talisma_reflexo", net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.12, true, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 8, false),
+            talisma("talisma_concha", net.minecraft.world.entity.ai.attributes.Attributes.OXYGEN_BONUS, 8, false, net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 4, false));
     private static Item talisma(String n, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double x, boolean px, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> b, double y, boolean py) {
         var g = net.minecraft.world.entity.EquipmentSlotGroup.OFFHAND; var m = net.minecraft.world.item.component.ItemAttributeModifiers.builder().add(a, mod(n + "_a", x, px), g).add(b, mod(n + "_b", y, py), g).build();
         return item(n, new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(m)));

@@ -17,7 +17,7 @@ public class VeioFeature extends Feature<NoneFeatureConfiguration> {
     public VeioFeature() { super(NoneFeatureConfiguration.CODEC); }
 
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c) {
-        WorldGenLevel l = c.level(); RandomSource r = c.random(); boolean algum = false; boolean avesso = l.getLevel().dimension() == Avesso.MUNDO;
+        WorldGenLevel l = c.level(); RandomSource r = c.random(); boolean algum = false; boolean avesso = Avesso.Destino.onde(l.getLevel()) != null;
         for (int i = 0; i < 3; i++) {
             int x = c.origin().getX() + r.nextInt(16), z = c.origin().getZ() + r.nextInt(16);
             float f = avesso ? 0.75f : Veio.intensidade(l.getSeed(), x, z);

@@ -65,6 +65,7 @@ public class ModeloCriatura<T extends Entity> extends HierarchicalModel<T> {
             case "oraculo" -> oraculo(idade, cy, cx, t, gol);
             case "fornalha" -> fornalha(anda, forca, idade, cy, cx, t, gol);
             case "cupinzeira" -> cupinzeira(anda, forca, idade, cy, cx, t, gol);
+            case "naufraga" -> naufraga(anda, forca, idade, cy, cx, t, gol);
             case "reverso" -> reverso(idade, cy, cx, t, gol);
             case "badalador" -> badalador(idade, cy, cx, t, gol);
             case "mapinguari" -> mapinguari(anda, forca, idade, cy, cx, t, gol);
@@ -326,6 +327,12 @@ public class ModeloCriatura<T extends Entity> extends HierarchicalModel<T> {
         g("cabeca").yRot += y * .6f; g("cabeca").xRot += x * .5f; g("corpo").y += s(i * .08f) * .5f; for (int k = 0; k < 5; k++) { g("ventre" + k).yRot += s(i * .07f - k * .7f) * .07f + s(a * .5f - k * .6f) * .08f * f; g("ventre" + k).xScale = g("ventre" + k).yScale = 1 + s(i * .12f - k * .9f) * .025f; }
         for (int k = 0; k < 3; k++) { float q = a * 1.1f + k * 2.09f; g("pata" + k + "d").yRot += s(q) * .4f * f; g("pata" + k + "e").yRot += s(q + 3.1f) * .4f * f; g("pata" + k + "d").zRot += Math.max(0, Mth.cos(q)) * .3f * f; g("pata" + k + "e").zRot -= Math.max(0, Mth.cos(q + 3.1f)) * .3f * f; } g("antena_d").xRot += s(i * .13f) * .15f; g("antena_e").xRot += s(i * .13f + 1) * .15f; float m = s(i * .2f) * .08f; g("mand_d").yRot += m; g("mand_e").yRot -= m;
         if (gol == 0) return; float imp = impacto(gol), p = preparo(t, imp), v = golpe(t, imp, imp + 18); g("mand_d").yRot += p * .7f - v * .3f; g("mand_e").yRot -= p * .7f - v * .3f; g("corpo").xRot += -p * .45f + v * .3f; g("cabeca").xRot += p * .3f; if (gol == 6 || gol == 3) g("corpo").z -= v * 7; else for (int k = 0; k < 5; k++) g("ventre" + k).xRot += p * .16f - v * .1f; g("pata0d").zRot += p * .8f; g("pata0e").zRot -= p * .8f;
+    }
+
+    private void naufraga(float a, float f, float i, float y, float x, float t, int gol) {
+        g("corpo").y += s(i * .07f) * .6f; g("casco").zRot += s(i * .05f) * .03f + s(a * .6f) * .05f * f; g("casco").xRot += s(i * .04f) * .02f; g("bandeira").yRot += s(i * .15f) * .3f; g("olho_d").zRot += s(i * .09f) * .2f; g("olho_e").zRot += s(i * .09f + 1) * .2f; g("olho_d").yRot += y; g("olho_e").yRot += y;
+        for (int k = 0; k < 3; k++) { float q = a * 1.1f + k * 2.09f; g("pata" + k + "d").yRot += s(q) * .4f * f; g("pata" + k + "e").yRot += s(q + 3.1f) * .4f * f; g("pata" + k + "d").zRot += Math.max(0, Mth.cos(q)) * .3f * f; g("pata" + k + "e").zRot -= Math.max(0, Mth.cos(q + 3.1f)) * .3f * f; } float m = Math.max(0, s(i * .1f)) * .15f; g("pinca_d").yRot += m; g("pinca_e").yRot -= m;
+        if (gol == 0) return; float imp = impacto(gol), p = preparo(t, imp), v = golpe(t, imp, imp + 18); g("braco_d").xRot -= p * 1.5f - v * .5f; g("braco_e").xRot -= p * 1.5f - v * .5f; g("braco_d").yRot += p * .5f - v * .3f; g("braco_e").yRot -= p * .5f - v * .3f; g("pinca_d").yRot += p * .7f - v * .15f; g("pinca_e").yRot -= p * .7f - v * .15f; g("corpo").xRot += -p * .25f + v * .25f; g("corpo").y += v * 2 - p * 2;
     }
 
     private void reverso(float i, float y, float x, float t, int gol) {

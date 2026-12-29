@@ -48,6 +48,7 @@ public class Fotos implements ClientModInitializer {
             if (!criado) {
                 if (!(m.screen instanceof TitleScreen) && !(m.screen instanceof net.minecraft.client.gui.screens.AccessibilityOnboardingScreen)) return;
                 criado = true; m.options.renderDistance().set(9); m.options.pauseOnLostFocus = false; m.options.guiScale().set(3); m.resizeDisplay(); m.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
+                if (System.getProperty("sino.roteiro", "ui").equals("reabrir")) { m.createWorldOpenFlows().openWorld("antigo", () -> System.out.println("NAO ABRIU")); return; }
                 String r = System.getProperty("sino.roteiro", "ui"); long sem = Long.getLong("sino.semente", 2026L);
                 var regras = new GameRules(); regras.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null); regras.getRule(GameRules.RULE_DAYLIGHT).set(false, null); regras.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
                 boolean plano = !r.startsWith("mundo");
@@ -55,6 +56,8 @@ public class Fotos implements ClientModInitializer {
                         a -> plano ? a.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions() : WorldPresets.createNormalWorldDimensions(a), m.screen);
                 return;
             }
+            if (m.player == null && m.screen != null && m.screen != ultima) { ultima = m.screen; System.out.println("TELA " + m.screen.getClass().getSimpleName() + " | " + m.screen.getTitle().getString()); // avisos do jogo: aceita o primeiro botão, como a pessoa faria
+                if (m.screen instanceof net.minecraft.client.gui.screens.ConfirmScreen || m.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen) for (var w : m.screen.children()) if (w instanceof net.minecraft.client.gui.components.Button b) { System.out.println("BOTAO " + b.getMessage().getString()); if (!b.getMessage().getString().toLowerCase().contains("backup")) { b.onPress(); break; } } }
             if (m.player == null || m.level == null || m.getSingleplayerServer() == null) return;
             if (!montado) { montado = true; espera = 60; roteiro(System.getProperty("sino.roteiro", "ui")); }
             if (--espera > 0) return;
@@ -69,14 +72,14 @@ public class Fotos implements ClientModInitializer {
     private void camera(double x, double y, double z, float yaw, float pitch) { cmd(6, String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch)); }
     private void limpa() { cmd(4, "kill @e[type=!player]"); }
 
-    private void roteiro(String lista) { for (String r : lista.split(",")) { p(3, () -> { mc.setScreen(null); mc.options.hideGui = false; mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); }); limpa(); cmd(3, "gamemode creative @s", "tp @s 0 -60 0 0 0", "effect clear @s"); um(r); } }
+    private void roteiro(String lista) { if (lista.equals("reabrir")) { reabrir(); return; } for (String r : lista.split(",")) { p(3, () -> { mc.setScreen(null); mc.options.hideGui = false; mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); }); limpa(); cmd(3, "gamemode creative @s", "tp @s 0 -60 0 0 0", "effect clear @s"); um(r); } }
 
     private void um(String r) {
         cmd(5, "time set 6000", "gamerule sendCommandFeedback false", "gamerule doImmediateRespawn true");
         switch (r) {
             case "testes" -> { jurar(Especie.HUMANO, Juramento.GUERREIRO); cmd(5, "gamerule sendCommandFeedback true"); s(900, j -> j.server.getCommands().performPrefixedCommand(j.createCommandSourceStack().withPermission(4), "test runall")); }
             case "ui" -> ui(); case "bichos" -> bichos(); case "povos" -> povos(); case "combate" -> combate(); case "horda" -> horda(); case "voz" -> voz(); case "dragao" -> dragao(); case "novos" -> novos(); case "telas" -> telas(); case "poder" -> poder(); case "gente" -> gente(); case "feras" -> feras(); case "perigo" -> perigo(); case "oficios" -> oficios(); case "musica" -> musica(); case "mundo_novos" -> mundoNovos();
-            case "mundo_reino" -> mundoReino(); case "mundo_lugares" -> mundoLugares(); case "mundo_masmorra" -> mundoMasmorra(); case "mundo_busca" -> mundoBusca();
+            case "mundo_reino" -> mundoReino(); case "mundo_lugares" -> mundoLugares(); case "mundo_masmorra" -> mundoMasmorra(); case "mundo_busca" -> mundoBusca(); case "mundo_outros" -> mundoOutros(); case "mundo_aldeias" -> mundoAldeias(); case "naufraga" -> naufraga();
             default -> System.out.println("roteiro desconhecido " + r);
         }
     }
@@ -238,6 +241,7 @@ public class Fotos implements ClientModInitializer {
 
     private volatile boolean pronto;
     /** Segura o roteiro até o servidor terminar o passo anterior. */
+    private net.minecraft.client.gui.screens.Screen ultima;
     private void aguarda() { p(1, () -> { for (int i = 0; i < 1200 && !pronto; i++) try { Thread.sleep(50); } catch (InterruptedException e) { return; } pronto = false; }); }
     private static BlockPos achar(ServerLevel l, String n, int raio) {
         long t = System.nanoTime(); var e = l.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolderOrThrow(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, br.chede.sinopartido.SinoPartido.id(n))); var r = l.getChunkSource().getGenerator().findNearestMapStructure(l, net.minecraft.core.HolderSet.direct(e), new BlockPos(0, 64, 0), raio, false);
@@ -247,6 +251,35 @@ public class Fotos implements ClientModInitializer {
             br.chede.sinopartido.mundo.Busca.procurar(l, net.minecraft.core.HolderSet.direct(e), new BlockPos(0, 64, 0), 90, r -> { long ms = (System.nanoTime() - t) / 1000000; int ticks = l.getServer().getTickCount() - t0; System.out.println("BUSCA AOS POUCOS " + n + " " + ms + " ms em " + ticks + " ticks, pior tick " + pior + " ms -> " + r); achar(l, n, 90); pronto = true; }); medir = true; pior = 0; }); aguarda(); } }
     private static volatile boolean medir; private static volatile long pior; private static long antes;
     static { net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.START_SERVER_TICK.register(x -> antes = System.nanoTime()); net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(x -> { if (medir) pior = Math.max(pior, (System.nanoTime() - antes) / 1000000); }); }
+
+    /** Abre um mundo criado por uma versão anterior e confere o que o jogador tinha. */
+    private void reabrir() {
+        s(60, j -> { ServerLevel l = j.serverLevel(); Dados d = Progresso.de(j); System.out.println("NOVO " + d.salvar()); System.out.println("ITENS relíquia=" + j.getInventory().getItem(3) + " tempera=" + Tempera.de(j.getInventory().getItem(3)) + " coroas=" + j.getInventory().getItem(4) + " horda=" + br.chede.sinopartido.horda.Horda.estado(j.server).numero + " dificuldade=" + br.chede.sinopartido.horda.Horda.estado(j.server).dificuldade);
+            var a = j.getBoundingBox().inflate(40); System.out.println("AMIGOS companheiros=" + l.getEntitiesOfClass(Companheiro.class, a).stream().map(c -> c.getName().getString() + " nv" + c.nivel() + " dono=" + (c.dono() == j)).toList() + " onças=" + l.getEntitiesOfClass(Onca.class, a).stream().map(o -> o.crescida() + " dono=" + o.isOwnedBy(j)).toList()); for (var x : br.chede.sinopartido.mundo.Avesso.Destino.values()) System.out.println("MUNDO NOVO " + x + " existe=" + (j.server.getLevel(x.mundo) != null)); j.setGameMode(GameType.SURVIVAL); System.out.println("VIAGEM " + br.chede.sinopartido.mundo.Avesso.atravessar(j, br.chede.sinopartido.mundo.Avesso.Destino.CINZAL) + " " + j.level().dimension().location()); });
+        p(40, () -> { if (mc.screen instanceof TelaEscolha) System.out.println("PEDIU ESCOLHA DE NOVO"); }); foto("R_atualizado");
+    }
+
+    private void naufraga() { jurar(Especie.HUMANO, Juramento.GUERREIRO); limpa(); p(2, () -> mc.options.hideGui = true); for (int k = 0; k < 2; k++) { int q = k; s(5, j -> { Chefe c = Registros.CHEFES.get(TipoChefe.NAUFRAGA).create(j.serverLevel()); c.setNoAi(true); c.moveTo(0, -60, 0, 150 - q * 100, 0); c.yBodyRot = c.yHeadRot = 150 - q * 100; j.serverLevel().addFreshEntity(c); }); camera(0, -58.6, -8, 0, 4); p(20, () -> {}); foto("H0_naufraga_" + k); limpa(); p(20, () -> {}); } }
+
+    /** Atravessa para cada mundo, confere se o jogador cai em pé e procura o altar do Avesso. */
+    private void mundoOutros() {
+        jurar(Especie.HUMANO, Juramento.LANCEIRO); p(2, () -> mc.options.hideGui = true); s(5, j -> { Progresso.de(j).nivel = 35; j.setInvulnerable(true); j.setGameMode(GameType.SURVIVAL); });
+        for (var d : br.chede.sinopartido.mundo.Avesso.Destino.values()) {
+            s(5, j -> { long t = System.nanoTime(); boolean ok = br.chede.sinopartido.mundo.Avesso.atravessar(j, d); ServerLevel l = j.serverLevel(); System.out.println("MUNDO " + d + " ok=" + ok + " em " + (System.nanoTime() - t) / 1000000 + " ms, mundo " + l.dimension().location() + " pos " + j.blockPosition() + " chão " + l.getBlockState(j.blockPosition().below()).getBlock() + " livre=" + l.noCollision(j)); pronto = true; }); aguarda(); p(100, () -> { mc.player.setXRot(8); mc.player.setYRot(30); }); foto("H1_" + d); s(5, j -> j.setGameMode(GameType.SPECTATOR)); s(2, j -> { if (d != br.chede.sinopartido.mundo.Avesso.Destino.FUNDURA) j.teleportTo(j.serverLevel(), j.getX(), j.getY() + 22, j.getZ(), 120, 30); }); p(40, () -> {}); foto("H2_" + d);
+            if (d == br.chede.sinopartido.mundo.Avesso.Destino.AVESSO) { s(1, j -> { try { BlockPos q = achar(j.serverLevel(), "santuario", 12); if (q == null) return; ServerLevel l = j.serverLevel(); var st = l.getChunk(q).getStartForStructure(l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(br.chede.sinopartido.SinoPartido.id("santuario"))); var b = st.getBoundingBox(); int altares = 0; for (BlockPos x : BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ())) if (l.getBlockState(x).is(Registros.ALTAR_SINO)) altares++; System.out.println("ALTAR NO AVESSO " + altares + " em " + q); j.teleportTo(l, b.getCenter().getX(), b.minY() + 9, b.maxZ() + 8, 180, 28); } finally { pronto = true; } }); aguarda(); p(50, () -> {}); foto("H3_altar"); }
+            s(5, j -> { j.setGameMode(GameType.SURVIVAL); br.chede.sinopartido.mundo.Avesso.atravessar(j); System.out.println("VOLTA " + j.blockPosition() + " em " + j.serverLevel().getBlockState(j.blockPosition()).getBlock() + " " + j.level().dimension().location() + " livre=" + j.serverLevel().noCollision(j)); pronto = true; }); aguarda(); p(20, () -> {});
+        }
+    }
+
+    private void mundoAldeias() {
+        jurar(Especie.HUMANO, Juramento.LANCEIRO); p(2, () -> mc.options.hideGui = true);
+        for (String n : System.getenv().getOrDefault("SINO_LUGARES", "porto,aldeia_capivar,aldeia_corujal,aldeia_bandeirim").split(",")) {
+            s(1, j -> { try { ServerLevel l = j.serverLevel(); BlockPos q = achar(l, n, n.equals("porto") ? 20 : 14); if (q == null) return; j.setGameMode(GameType.SPECTATOR); var st = l.getChunk(q).getStartForStructure(l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(br.chede.sinopartido.SinoPartido.id(n))); var b = st.getPieces().getFirst().getBoundingBox(); int x = (b.minX() + b.maxX()) / 2, z = (b.minZ() + b.maxZ()) / 2, y = n.equals("porto") ? b.maxY() - 24 : b.minY(); boolean altar = l.getBlockState(new BlockPos(x + 4, y, z + 4)).is(Registros.ALTAR_SINO), fogo = l.getBlockState(new BlockPos(x - 5, y, z + 2)).is(Registros.FOGAREIRO);
+                j.teleportTo(l, x + 24, y + 17, z + 24, 135, 30); System.out.println("LUGAR " + n + " em " + x + " " + y + " " + z + " altar=" + altar + " fogareiro=" + fogo); q0 = new BlockPos(x, y, z); } finally { pronto = true; } }); aguarda(); p(260, () -> {}); foto("V1_" + n);
+            s(5, j -> { if (q0 == null) return; ServerLevel l = j.serverLevel(); var v = l.getEntitiesOfClass(Morador.class, new net.minecraft.world.phys.AABB(q0).inflate(30)); System.out.println("GENTE " + n + " " + v.size() + " " + v.stream().map(m -> m.povo().id).distinct().toList()); j.teleportTo(l, q0.getX() + .5, q0.getY() + 1.4, q0.getZ() + 8.5, 180, 6); }); p(40, () -> {}); foto("V2_" + n);
+        }
+    }
+    private BlockPos q0;
 
     /** Procura masmorras geradas pelo próprio mundo e confere se os selos e a porta estão lá. */
     private void mundoMasmorra() {

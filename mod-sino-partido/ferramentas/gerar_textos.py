@@ -75,6 +75,8 @@ from textos_perigo import perigo
 G += perigo(b, T)
 from textos_oficios import oficios
 G += oficios(b, T)
+from textos_horizonte import horizonte
+G += horizonte(b, T)
 for i, (t, d) in enumerate(G): T[f'guia.sinopartido.{i}.t'] = t; T[f'guia.sinopartido.{i}'] = d
 if __name__ == '__main__':
     os.makedirs(A, exist_ok=True)

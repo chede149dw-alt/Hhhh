@@ -335,4 +335,17 @@ public class Testes implements FabricGameTest {
         h.assertFalse(Grupo.juntos(a, b), "começa só"); h.assertTrue(Grupo.unir(a, b) && Grupo.unir(a, c), "une"); h.assertTrue(Grupo.juntos(b, c) && Grupo.juntos(a, c), "todos juntos"); float v = b.getHealth(); b.invulnerableTime = 0; b.hurt(a.damageSources().playerAttack(a), 4); h.assertTrue(b.getHealth() == v, "sem fogo amigo"); h.assertFalse(Combate.inimigo(a, b), "não é inimigo");
         Grupo.sair(a.server, a.getUUID()); h.assertFalse(Grupo.juntos(a, b), "saiu"); h.assertTrue(Grupo.juntos(b, c), "os outros ficam"); Grupo.sair(a.server, b.getUUID()); h.assertFalse(Grupo.juntos(b, c), "grupo de um se desfaz"); fim(a); fim(b); fim(c); h.succeed();
     }
+
+    // ================================================================ versão 1.7
+    /** Todo talismã tem de onde vir: quatro dos selos das masmorras e dois dos próprios chefes. */
+    @GameTest(template = EMPTY_STRUCTURE) public void talismasTemOrigem(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); ServerLevel l = h.getLevel(); h.assertTrue(Registros.TALISMAS.size() == 6, "seis talismãs"); int i = 0;
+        for (TipoChefe t : new TipoChefe[]{TipoChefe.REVERSO, TipoChefe.NAUFRAGA}) { Chefe c = Registros.CHEFES.get(t).create(l); c.setNoAi(true); c.moveTo(h.absoluteVec(new Vec3(4, 1, 4))); l.addFreshEntity(c); c.hurt(p.damageSources().playerAttack(p), 99999); int k = 4 + i++; var v = l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, c.getBoundingBox().inflate(8)); h.assertTrue(v.stream().anyMatch(x -> x.getItem().is(Registros.TALISMAS.get(k))), t + " não deixou o talismã"); v.forEach(net.minecraft.world.entity.Entity::discard); c.discard(); }
+        fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void chaveEscolheMundo(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.LANCEIRO); Dados d = Progresso.de(p); for (var x : br.chede.sinopartido.mundo.Avesso.Destino.values()) h.assertTrue(p.server.getLevel(x.mundo) != null, "mundo ausente " + x); ItemStack s = new ItemStack(Registros.CHAVE_AVESSO); p.setItemInHand(InteractionHand.MAIN_HAND, s); p.setShiftKeyDown(true); s.use(h.getLevel(), p, InteractionHand.MAIN_HAND); h.assertTrue(p.getMainHandItem().getOrDefault(Registros.FEITICO, 0) == 1, "agachar troca o destino");
+        d.nivel = 5; h.assertFalse(br.chede.sinopartido.mundo.Avesso.atravessar(p, br.chede.sinopartido.mundo.Avesso.Destino.CINZAL), "nível baixo não entra"); h.assertTrue(p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD, "ficou"); d.mundos = 7; h.assertTrue(Conquista.MUNDOS.tem(Dados.ler(d.salvar())), "conquista dos mundos"); fim(p); h.succeed();
+    }
 }

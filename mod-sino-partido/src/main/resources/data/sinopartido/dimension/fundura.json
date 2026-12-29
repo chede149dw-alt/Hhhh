@@ -1,0 +1,11 @@
+{
+ "type": "sinopartido:fundura",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "sinopartido:fundura",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "sinopartido:fundura"
+  }
+ }
+}

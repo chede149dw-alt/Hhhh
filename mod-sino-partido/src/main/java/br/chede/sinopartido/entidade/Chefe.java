@@ -63,7 +63,7 @@ public class Chefe extends Criatura {
 
     public static AttributeSupplier.Builder atributos(TipoChefe t) {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, t.vida).add(Attributes.ATTACK_DAMAGE, t.dano).add(Attributes.MOVEMENT_SPEED, t.vel).add(Attributes.FLYING_SPEED, 0.6)
-                .add(Attributes.FOLLOW_RANGE, 64).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.ARMOR, 8).add(Attributes.STEP_HEIGHT, 1.6);
+                .add(Attributes.FOLLOW_RANGE, 64).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.ARMOR, 8).add(Attributes.STEP_HEIGHT, 1.6).add(Attributes.WATER_MOVEMENT_EFFICIENCY, t == TipoChefe.NAUFRAGA ? 1 : 0);
     }
 
     public int fase() { return fase; }
@@ -273,7 +273,7 @@ public class Chefe extends Criatura {
     }
 
     @Override protected void dropCustomDeathLoot(ServerLevel l, DamageSource s, boolean p) {
-        super.dropCustomDeathLoot(l, s, p);
+        super.dropCustomDeathLoot(l, s, p); if (tipo == TipoChefe.REVERSO) spawnAtLocation(new ItemStack(Registros.TALISMAS.get(4))); if (tipo == TipoChefe.NAUFRAGA) spawnAtLocation(new ItemStack(Registros.TALISMAS.get(5)));
         spawnAtLocation(new ItemStack(Registros.DOBRAO, 30 + random.nextInt(25)));
         spawnAtLocation(new ItemStack(Registros.LINGOTE_SONANTE, 4 + random.nextInt(4)));
         spawnAtLocation(new ItemStack(RunaItem.doTipo(tipo == TipoChefe.VORGRUN ? 1 : tipo == TipoChefe.BOIUNA ? 2 : tipo == TipoChefe.ZUARANA ? 3 : 4)));

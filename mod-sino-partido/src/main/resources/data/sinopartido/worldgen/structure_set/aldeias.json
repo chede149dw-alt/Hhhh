@@ -1,0 +1,26 @@
+{
+ "structures": [
+  {
+   "structure": "sinopartido:aldeia_capivar",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:aldeia_corujal",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:aldeia_bandeirim",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 26,
+  "separation": 11,
+  "salt": 48820117,
+  "exclusion_zone": {
+   "other_set": "sinopartido:reinos",
+   "chunk_count": 7
+  }
+ }
+}

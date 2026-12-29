@@ -1,6 +1,6 @@
 {
  "type": "sinopartido:lugar",
- "biomes": "#sinopartido:tem_ruinas",
+ "biomes": "#sinopartido:tem_santuario",
  "step": "surface_structures",
  "spawn_overrides": {
   "monster": {

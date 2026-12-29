@@ -37,7 +37,7 @@ import java.util.UUID;
 /** Geração de mundo e detecção de entrada nos reinos. */
 public final class ModMundo {
     private ModMundo() {}
-    public static final ResourceLocation[] TAGS_BUSSOLA = {SinoPartido.id("reinos"), SinoPartido.id("caravanas"), SinoPartido.id("santuarios"), SinoPartido.id("mercados"), SinoPartido.id("masmorras")};
+    public static final ResourceLocation[] TAGS_BUSSOLA = {SinoPartido.id("reinos"), SinoPartido.id("caravanas"), SinoPartido.id("santuarios"), SinoPartido.id("mercados"), SinoPartido.id("masmorras"), SinoPartido.id("aldeias"), SinoPartido.id("portos")};
     public static StructureType<LugarStructure> LUGAR;
     public static StructurePieceType PECA;
     private static final Map<UUID, String> ONDE = new HashMap<>();
@@ -101,8 +101,10 @@ public final class ModMundo {
         if (j.level().dimension() != Level.OVERWORLD) { d.emCidade = false; return; }
         Reino r = reinoEm(j.serverLevel(), j.blockPosition());
         if (d.emCidade != (r != null)) { d.emCidade = r != null; d.sujo = true; }
-        String agora = r == null ? "" : r.id, antes = ONDE.put(j.getUUID(), agora);
+        String lugar = ""; if (r == null) { var reg = j.serverLevel().registryAccess().registryOrThrow(Registries.STRUCTURE); for (String n : new String[]{"aldeia_capivar", "aldeia_corujal", "aldeia_bandeirim", "porto"}) { Structure s = reg.get(SinoPartido.id(n)); if (s != null && j.serverLevel().structureManager().getStructureAt(j.blockPosition(), s).isValid()) { lugar = n; break; } } }
+        String agora = r == null ? lugar : r.id, antes = ONDE.put(j.getUUID(), agora);
         if (r != null) br.chede.sinopartido.core.Tutorial.marcar(j, br.chede.sinopartido.core.Tutorial.REINO);
+        if (!lugar.isEmpty() && !agora.equals(antes)) Rede.enviar(j, "titulo", Horda.titulo("lugar.sinopartido." + lugar, "lugar.sinopartido." + lugar + ".sub", 0xE8DCC0, 0));
         if (r != null && !agora.equals(antes)) Rede.enviar(j, "titulo", Horda.titulo("reino.sinopartido." + r.id, "reino.sinopartido." + r.id + ".lema", r.cor, 0));
     }
 }

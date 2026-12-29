@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "#sinopartido:tem_ruinas",
+  "sinopartido:avesso",
+  "sinopartido:cinzal"
+ ]
+}

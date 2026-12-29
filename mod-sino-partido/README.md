@@ -7,7 +7,7 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 ## Instalar
 
 1. Instale o [Fabric Loader](https://fabricmc.net/use/installer/) para a versão **1.21.1**.
-2. Coloque na pasta `mods` o `sino-partido-1.6.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
+2. Coloque na pasta `mods` o `sino-partido-1.7.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
 3. Entre num mundo **novo**, para as cidades poderem gerar. Em multijogador, o servidor e todos os jogadores precisam do mod.
 
 ## O que tem
@@ -41,6 +41,16 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 | Hordas | 6 temas, 5 monstros novos, elites, cerco às cidades, fendas errantes e o titã Mapinguari |
 | Segundo Juramento | 8 caminhos no nível 20 |
 | Mundo | sua própria vila com plantas de construção, Onça-Brasa e a dimensão Avesso |
+
+### Novidades da 1.7: Horizonte
+
+| Sistema | Resumo |
+|---|---|
+| Dois mundos novos | Cinzal (nível 20) e a Fundura (nível 30). Agache e use a Chave do Avesso para escolher o destino |
+| Aldeias | Capivar, Corujal e Bandeirim têm as próprias aldeias |
+| Porto Estaca | Cidade sobre o mar, com farol. O altar de lá chama a Náufraga, chefe nova |
+| Reverso | O Avesso agora tem santuários com altar, onde ele pode ser enfrentado |
+| Bússola | Oito destinos, entre eles masmorra, aldeia e porto |
 
 ### Novidades da 1.6: Ofícios e grupo
 
@@ -121,7 +131,7 @@ A voz é reconhecida no próprio computador, sem internet, e o microfone só abr
 ## Desenvolver
 
 ```bash
-gradle build                                   # gera build/libs/sino-partido-1.6.0.jar
+gradle build                                   # gera build/libs/sino-partido-1.7.0.jar
 ferramentas/jogar.sh testes                    # testes automáticos dentro do jogo
 ferramentas/jogar.sh ui,bichos,povos           # joga sozinho e tira fotos (Linux com Xvfb)
 gradle jogoReal -Proteiro=testes               # os mesmos testes no jar final

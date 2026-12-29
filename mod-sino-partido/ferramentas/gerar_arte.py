@@ -274,6 +274,7 @@ def itens():
     g('talisma_olho', talisma('#8fb8dc', lambda t: (t.elip(16, 19, 6.6, 4.2, '#f4fcff'), t.elip(16, 19, 2.8, 3.4, '#3a5a9a'), t.elip(16, 19, 1.2, 2, '#0a1020', liso=True))))
     g('talisma_brasa', talisma('#3a2420', lambda t: chama(t, 16, 19, .62)))
     g('talisma_ambar', talisma('#e8a83a', lambda t: (t.elip(16, 21, 2.6, 4, '#5a3010'), t.elip(16, 16, 2, 2, '#5a3010'), [t.lin([(16, y), (16 + s * 5, y + d)], 1.2, '#5a3010', liso=True) for s in (-1, 1) for y, d in ((18, -2), (20, 1), (22, 4))])))
+    g('talisma_concha', talisma('#2f6a9a', lambda t: (t.pol([(9, 22), (11, 14), (16, 11), (21, 14), (23, 22), (16, 25)], '#f4d8c0'), [t.lin([(16, 24), (x, 14)], 1.2, '#c88a7a', liso=True) for x in (11, 14, 18, 21)])))
     g('talisma_reflexo', talisma('#2a1f4a', lambda t: (t.pol([(16, 12), (21, 19), (16, 19)], '#e8c8ff'), t.pol([(16, 26), (11, 19), (16, 19)], '#8a5ac8'))))
     g('ferro_cadente', lambda t: (t.pol([(5, 22), (4, 12), (11, 4), (22, 5), (28, 14), (25, 25), (14, 28)], '#3a3f66'), t.pol(estrela(16, 16, 8, 3, 4), '#ffd98a'), t.elip(9, 11, 1.8, 1.8, '#8fb8ff', liso=True), t.elip(23, 21, 1.8, 1.8, '#8fb8ff', liso=True)))
     g('lingote_cadente', lambda t: (t.pol([(3, 20), (12, 9), (29, 9), (29, 14), (20, 26), (3, 26)], '#343a68'), t.pol([(3, 20), (12, 9), (29, 9), (20, 20)], '#5a64a8'), t.pol(estrela(16, 14.6, 5, 1.8, 4), '#ffe9b0', liso=True)))

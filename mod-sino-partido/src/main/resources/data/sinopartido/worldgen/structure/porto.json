@@ -1,0 +1,14 @@
+{
+ "type": "sinopartido:lugar",
+ "biomes": "#sinopartido:tem_porto",
+ "step": "surface_structures",
+ "spawn_overrides": {
+  "monster": {
+   "bounding_box": "full",
+   "spawns": []
+  }
+ },
+ "terrain_adaptation": "none",
+ "lugar": "porto",
+ "reino": "igarauna"
+}
