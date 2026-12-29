@@ -34,7 +34,7 @@ public final class Habilidades {
         if (d.nivel < NIVEL[i]) { j.displayClientMessage(Component.translatable("msg.sinopartido.precisa_nivel", NIVEL[i]), true); return; }
         if (j.getMainHandItem().getItem() != Registros.RELIQUIAS.get(d.juramento)) { j.displayClientMessage(Component.translatable("msg.sinopartido.precisa_reliquia"), true); return; }
         if (d.vigor < VIGOR[c][i]) { j.displayClientMessage(Component.translatable("msg.sinopartido.sem_vigor"), true); return; }
-        d.vigor -= VIGOR[c][i]; d.recargaHab[i] = RECARGA[c][i]; d.sujo = true;
+        d.vigor -= VIGOR[c][i]; d.recargaHab[i] = RECARGA[c][i] / (i == 1 && d.caminho == br.chede.sinopartido.core.Caminho.AURORA ? 2 : 1); d.sujo = true;
         switch (d.juramento) {
             case GUERREIRO -> guerreiro(j, d, i);
             case ARQUEIRO -> arqueiro(j, d, i);
@@ -121,7 +121,7 @@ public final class Habilidades {
                     Fx.onda(l, c, 0.5, 0x7FD8FF, 50); Fx.anel(l, c, 4, 0xBFEFFF, 40);
                     Fx.nuvem(l, ParticleTypes.EXPLOSION, c, 2, 0.6, 0);
                     Combate.som(j, SoundEvents.GENERIC_EXPLODE, 0.7f, 1.3f); Combate.tremer(j, 0.7f);
-                    for (LivingEntity e : Combate.perto(j, 4.5)) { Combate.ferir(j, e, base * 1.8f); Combate.empurrar(j, e, 0.9); }
+                    for (LivingEntity e : Combate.perto(j, 4.5)) { Combate.ferir(j, e, base * 1.8f); if (d.caminho == br.chede.sinopartido.core.Caminho.AURORA) e.igniteForSeconds(5); Combate.empurrar(j, e, 0.9); }
                     return true;
                 });
             }

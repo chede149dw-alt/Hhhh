@@ -21,5 +21,5 @@ public final class Veio {
         return Mth.clamp((float) (1 - v * 9), 0, 1);
     }
 
-    public static float intensidade(ServerLevel l, double x, double z) { return l.dimension() == Level.OVERWORLD ? intensidade(l.getSeed(), x, z) : 0; }
+    public static float intensidade(ServerLevel l, double x, double z) { return l.dimension() == Level.OVERWORLD ? intensidade(l.getSeed(), x, z) : l.dimension() == Avesso.MUNDO ? 0.6f : 0; }
 }

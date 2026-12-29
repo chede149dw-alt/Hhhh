@@ -35,7 +35,7 @@ import java.util.UUID;
 /** Geração de mundo e detecção de entrada nos reinos. */
 public final class ModMundo {
     private ModMundo() {}
-    public static final ResourceLocation[] TAGS_BUSSOLA = {SinoPartido.id("reinos"), SinoPartido.id("caravanas"), SinoPartido.id("santuarios")};
+    public static final ResourceLocation[] TAGS_BUSSOLA = {SinoPartido.id("reinos"), SinoPartido.id("caravanas"), SinoPartido.id("santuarios"), SinoPartido.id("mercados")};
     public static StructureType<LugarStructure> LUGAR;
     public static StructurePieceType PECA;
     private static final Map<UUID, String> ONDE = new HashMap<>();
@@ -47,7 +47,7 @@ public final class ModMundo {
         var over = BiomeSelectors.foundInOverworld();
         BiomeModifications.addFeature(over, GenerationStep.Decoration.UNDERGROUND_ORES, ResourceKey.create(Registries.PLACED_FEATURE, SinoPartido.id("minerio_sonante")));
         BiomeModifications.addFeature(over, GenerationStep.Decoration.LOCAL_MODIFICATIONS, ResourceKey.create(Registries.PLACED_FEATURE, SinoPartido.id("veio")));
-        int[] peso = {28, 16, 12, 0, 4};
+        int[] peso = {28, 16, 12, 0, 4, 10, 6, 10, 5, 8};
         for (TipoMonstro t : TipoMonstro.values()) {
             SpawnPlacements.register(Registros.MONSTROS.get(t), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monstro::podeNascer);
             if (peso[t.ordinal()] > 0) BiomeModifications.addSpawn(over.and(c -> !c.getBiomeKey().location().getPath().equals("mushroom_fields")), MobCategory.MONSTER, Registros.MONSTROS.get(t), peso[t.ordinal()], 1, t == TipoMonstro.RASTEJO ? 3 : 1);
@@ -62,6 +62,17 @@ public final class ModMundo {
             if (s == null) continue;
             StructureStart i = l.structureManager().getStructureAt(p, s);
             if (i.isValid()) return r;
+        }
+        return null;
+    }
+
+    /** Centro da cidade (x, piso, z) onde a posição está, ou null. */
+    public static net.minecraft.core.BlockPos centroDaCidade(ServerLevel l, net.minecraft.core.BlockPos p) {
+        var reg = l.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        for (Reino r : Reino.values()) {
+            Structure s = reg.get(SinoPartido.id("reino_" + r.id)); if (s == null) continue;
+            StructureStart i = l.structureManager().getStructureAt(p, s);
+            if (i.isValid()) { var b = i.getPieces().getFirst().getBoundingBox(); return new net.minecraft.core.BlockPos((b.minX() + b.maxX()) / 2, b.minY(), (b.minZ() + b.maxZ()) / 2); }
         }
         return null;
     }

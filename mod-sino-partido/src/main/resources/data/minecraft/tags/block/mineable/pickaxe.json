@@ -6,6 +6,8 @@
   "sinopartido:bloco_sonante",
   "sinopartido:rocha_veio",
   "sinopartido:cristal_veio",
-  "sinopartido:tijolo_entalhado"
+  "sinopartido:tijolo_entalhado",
+  "sinopartido:rocha_cadente",
+  "sinopartido:nucleo_cadente"
  ]
 }

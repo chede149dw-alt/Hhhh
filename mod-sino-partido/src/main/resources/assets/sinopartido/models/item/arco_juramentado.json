@@ -76,12 +76,20 @@
  "overrides": [
   {
    "predicate": {
+    "sinopartido:tempera": -0.01
+   },
+   "model": "sinopartido:item/arco_juramentado_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": -0.01,
     "sinopartido:puxando": 1
    },
    "model": "sinopartido:item/arco_juramentado_1"
   },
   {
    "predicate": {
+    "sinopartido:tempera": -0.01,
     "sinopartido:puxando": 1,
     "sinopartido:puxada": 0.6
    },
@@ -89,10 +97,98 @@
   },
   {
    "predicate": {
+    "sinopartido:tempera": -0.01,
     "sinopartido:puxando": 1,
     "sinopartido:puxada": 0.95
    },
    "model": "sinopartido:item/arco_juramentado_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.3233333333333333
+   },
+   "model": "sinopartido:item/arco_juramentado_t1_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.3233333333333333,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_juramentado_t1_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.3233333333333333,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_juramentado_t1_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.3233333333333333,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_juramentado_t1_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.6566666666666666
+   },
+   "model": "sinopartido:item/arco_juramentado_t2_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.6566666666666666,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_juramentado_t2_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.6566666666666666,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_juramentado_t2_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.6566666666666666,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_juramentado_t2_3"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.99
+   },
+   "model": "sinopartido:item/arco_juramentado_t3_0"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.99,
+    "sinopartido:puxando": 1
+   },
+   "model": "sinopartido:item/arco_juramentado_t3_1"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.99,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.6
+   },
+   "model": "sinopartido:item/arco_juramentado_t3_2"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.99,
+    "sinopartido:puxando": 1,
+    "sinopartido:puxada": 0.95
+   },
+   "model": "sinopartido:item/arco_juramentado_t3_3"
   }
  ]
 }

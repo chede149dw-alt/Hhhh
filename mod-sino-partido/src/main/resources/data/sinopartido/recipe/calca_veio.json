@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EEE",
+  "E E",
+  "S E"
+ ],
+ "key": {
+  "E": {
+   "item": "sinopartido:estilhaco_veio"
+  },
+  "S": {
+   "item": "sinopartido:lingote_sonante"
+  }
+ },
+ "result": {
+  "id": "sinopartido:calca_veio",
+  "count": 1
+ }
+}

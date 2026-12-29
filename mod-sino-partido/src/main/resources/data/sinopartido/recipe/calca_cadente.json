@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LLL",
+  "L L",
+  "L L"
+ ],
+ "key": {
+  "L": {
+   "item": "sinopartido:lingote_cadente"
+  }
+ },
+ "result": {
+  "id": "sinopartido:calca_cadente",
+  "count": 1
+ }
+}

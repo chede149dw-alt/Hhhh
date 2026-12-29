@@ -25,6 +25,7 @@ public class OlhoVeio extends Block {
         if (!(q instanceof ServerPlayer j)) return InteractionResult.SUCCESS;
         Dados d = Progresso.de(j);
         if (!d.temJuramento()) return InteractionResult.CONSUME;
+        Progresso.marcar(j, br.chede.sinopartido.core.Missao.SANTUARIO, "");
         long agora = l.getGameTime();
         if (agora < d.olhoLiberado) { j.displayClientMessage(Component.translatable("msg.sinopartido.olho_espera", (d.olhoLiberado - agora) / 20), true); return InteractionResult.CONSUME; }
         d.olhoLiberado = agora + 3600;

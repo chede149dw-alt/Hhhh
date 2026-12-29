@@ -44,7 +44,8 @@ public final class Renderizadores {
 
     public static void iniciar() {
         for (TipoMonstro t : TipoMonstro.values()) { camada(t.id); EntityRendererRegistry.register(Registros.MONSTROS.get(t), c -> new Bicho<>(c, t.id, t.largura * .55f, 1f)); }
-        for (TipoChefe t : TipoChefe.values()) { camada(t.id); float e = switch (t) { case VORGRUN -> 1.45f; case BOIUNA -> 1.35f; case ZUARANA -> 1.35f; case IGNAROC -> 1.6f; }; EntityRendererRegistry.register(Registros.CHEFES.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, e)); }
+        for (TipoChefe t : TipoChefe.values()) { camada(t.id); float e = switch (t) { case VORGRUN -> 1.45f; case BOIUNA -> 1.35f; case ZUARANA -> 1.35f; case IGNAROC -> 1.6f; case MAPINGUARI -> 1.75f; }; EntityRendererRegistry.register(Registros.CHEFES.get(t), c -> new Bicho<>(c, t.id, t.largura * .5f, e)); }
+        camada("onca_brasa"); EntityRendererRegistry.register(Registros.ONCA, c -> new Bicho<>(c, "onca_brasa", .6f, 1.15f));
         camada("tatuacu"); camada("sino_ceu");
         EntityRendererRegistry.register(Registros.TATUACU, c -> new Bicho<>(c, "tatuacu", .9f, 1.1f));
         for (Especie e : Especie.values()) { camada("povo_" + e.id + "_0"); camada("povo_" + e.id + "_1"); if (e != Especie.HUMANO) camada("adorno_" + e.id); }
@@ -95,7 +96,13 @@ public final class Renderizadores {
         @Override public ResourceLocation getTextureLocation(T e) { return tex("povo_" + esp(e).id + "_" + var(e) + "_" + (e instanceof Morador m ? m.oficio().id() : ((Companheiro) e).cativo() ? "cativo" : "viajante")); }
         @Override public void render(T e, float y, float parc, PoseStack p, MultiBufferSource b, int luz) { model = corpos[esp(e).ordinal() * 2 + var(e)]; super.render(e, y, parc, p, b, luz); }
         @Override protected void scale(T e, PoseStack p, float parc) { float k = switch (esp(e)) { case TATUM -> .9f; case JACARIN -> 1.02f; case GUARA -> .98f; default -> .94f; }; p.scale(k, k, k); if (e instanceof Companheiro c && c.ferido()) p.translate(0, .62f, 0); }
-        @Override protected boolean shouldShowName(T e) { return super.shouldShowName(e) || e.hasCustomName() && e.distanceToSqr(Minecraft.getInstance().player) < 100; }
+        @Override public boolean shouldRender(T e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) { return super.shouldRender(e, f, x, y, z); }
+        @Override protected void renderNameTag(T e, net.minecraft.network.chat.Component n, PoseStack p, MultiBufferSource b, int luz, float parc) {
+            if (e instanceof Morador m && !e.hasCustomName()) n = m.balao() > 0 ? net.minecraft.network.chat.Component.translatable("balao.sinopartido." + m.balao()) : net.minecraft.network.chat.Component.literal("!").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD);
+            super.renderNameTag(e, n, p, b, luz, parc);
+        }
+        @Override protected boolean shouldShowName(T e) {
+            if (e instanceof Morador m && (m.balao() > 0 || m.pede()) && Minecraft.getInstance().player != null && e.distanceToSqr(Minecraft.getInstance().player) < 256) return true; return super.shouldShowName(e) || e.hasCustomName() && e.distanceToSqr(Minecraft.getInstance().player) < 100; }
     }
 
     // ---------------------------------------------------------------- traços da espécie no jogador
@@ -122,20 +129,20 @@ public final class Renderizadores {
     }
 
     static class ProjetilRenderer extends EntityRenderer<Projetil> {
-        private static final String[] N = {"proj_chama", "proj_crescente", "proj_chama", "proj_orbe", "proj_ferrao", "proj_flecha"};
+        private static final String[] N = {"proj_chama", "proj_crescente", "proj_chama", "proj_orbe", "proj_ferrao", "proj_flecha", "proj_teia", "proj_cometa"};
         ProjetilRenderer(EntityRendererProvider.Context c) { super(c); }
         @Override public ResourceLocation getTextureLocation(Projetil e) { return tex(N[Math.floorMod(e.forma(), N.length)]); }
         @Override public void render(Projetil e, float y, float parc, PoseStack p, MultiBufferSource b, int luz) {
             VertexConsumer v = b.getBuffer(RenderType.entityTranslucentEmissive(getTextureLocation(e)));
             p.pushPose(); p.translate(0, .25, 0);
             int f = e.forma(); float i = e.tickCount + parc;
-            if (f == Projetil.CRESCENTE || f >= Projetil.FERRAO) {
+            if (f == Projetil.CRESCENTE || f == Projetil.FERRAO || f == Projetil.FLECHA) {
                 p.mulPose(Axis.YP.rotationDegrees(e.getYRot())); p.mulPose(Axis.XP.rotationDegrees(-e.getXRot())); p.mulPose(Axis.XP.rotationDegrees(90));
                 float t = f == Projetil.CRESCENTE ? 1.3f : .5f;
                 quad(v, p.last().pose(), -t, -t, t, t, e.cor(), 255); p.mulPose(Axis.YP.rotationDegrees(f == Projetil.CRESCENTE ? 25 : 90)); quad(v, p.last().pose(), -t, -t, t, t, e.cor(), 220);
             } else {
                 p.mulPose(entityRenderDispatcher.cameraOrientation()); p.mulPose(Axis.ZP.rotationDegrees(i * 17));
-                float t = (f == Projetil.METEORO ? 1.1f : .42f) * (1 + Mth.sin(i * .9f) * .1f);
+                float t = (f == Projetil.METEORO ? 1.1f : f == Projetil.COMETA ? .8f : f == Projetil.TEIA ? .6f : .42f) * (1 + Mth.sin(i * .9f) * .1f);
                 quad(v, p.last().pose(), -t * 1.5f, -t * 1.5f, t * 1.5f, t * 1.5f, e.cor(), 110); p.translate(0, 0, .02f); p.mulPose(Axis.ZP.rotationDegrees(-i * 31)); quad(v, p.last().pose(), -t, -t, t, t, 0xFFFFFF, 255);
             }
             p.popPose();

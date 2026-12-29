@@ -25,9 +25,9 @@ public class BussolaItem extends Item {
     @Override public InteractionResultHolder<ItemStack> use(Level l, Player j, InteractionHand m) {
         ItemStack s = j.getItemInHand(m);
         if (!(l instanceof ServerLevel w)) return InteractionResultHolder.success(s);
-        int modo = s.getOrDefault(br.chede.sinopartido.Registros.FEITICO, 0) % 3;
+        int modo = s.getOrDefault(br.chede.sinopartido.Registros.FEITICO, 0) % 4;
         if (j.isShiftKeyDown()) {
-            modo = (modo + 1) % 3;
+            modo = (modo + 1) % 4;
             s.set(br.chede.sinopartido.Registros.FEITICO, modo);
             j.displayClientMessage(Component.translatable("bussola.sinopartido.modo", Component.translatable("bussola.sinopartido." + modo)), true);
             return InteractionResultHolder.consume(s);

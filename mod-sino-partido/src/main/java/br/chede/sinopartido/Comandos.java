@@ -33,6 +33,10 @@ public final class Comandos {
                 .then(Commands.literal("chefe").then(Commands.argument("qual", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(TipoChefe.values()).map(t -> t.id), b)).executes(c -> {
                     for (TipoChefe t : TipoChefe.values()) if (t.id.equals(StringArgumentType.getString(c, "qual"))) { ServerPlayer j = c.getSource().getPlayerOrException(); Horda.invocarChefe(j.serverLevel(), t, j.blockPosition().relative(j.getDirection(), 9), Progresso.de(j).nivel); return 1; }
                     return 0; })))
+                .then(Commands.literal("estrela").executes(c -> { ServerPlayer j = c.getSource().getPlayerOrException(); return br.chede.sinopartido.mundo.Eventos.estrela(j.serverLevel(), j) ? 1 : 0; }))
+                .then(Commands.literal("fenda").executes(c -> br.chede.sinopartido.mundo.Eventos.abrirErrante(c.getSource().getPlayerOrException()) ? 1 : 0))
+                .then(Commands.literal("tempera").then(Commands.argument("t", IntegerArgumentType.integer(0, 3)).executes(c -> { ServerPlayer j = c.getSource().getPlayerOrException(); br.chede.sinopartido.core.Tempera.aplicar(j.getMainHandItem(), IntegerArgumentType.getInteger(c, "t"), br.chede.sinopartido.core.Tempera.refino(j.getMainHandItem())); return 1; })))
+                .then(Commands.literal("avesso").executes(c -> { br.chede.sinopartido.mundo.Avesso.atravessar(c.getSource().getPlayerOrException()); return 1; }))
                 .then(Commands.literal("feiticos").executes(c -> { ServerPlayer j = c.getSource().getPlayerOrException(); Dados x = Progresso.de(j); x.feiticos = (1 << Feitico.values().length) - 1; x.veio = 100; x.sujo = true; return ok(c.getSource(), "todos os feitiços"); }))
                 .then(Commands.literal("companheiro").then(Commands.argument("especie", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(Especie.values()).map(t -> t.id), b)).executes(c -> {
                     ServerPlayer j = c.getSource().getPlayerOrException(); Companheiro k = Registros.COMPANHEIRO.create(j.serverLevel());

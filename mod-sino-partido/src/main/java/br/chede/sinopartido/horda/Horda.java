@@ -34,6 +34,25 @@ import java.util.*;
 public final class Horda {
     private Horda() {}
 
+    /** Cada badalada tem um tema, que decide quem atravessa as fendas. */
+    public enum Tema {
+        MISTA(1), ENXAME(1.7), LEGIAO_OCA(0.8), NOITE_DE_VIDRO(1.2), CORTEJO(0.95), SUBTERRANEA(1.05);
+        final double quantidade; Tema(double q) { quantidade = q; }
+        public String id() { return name().toLowerCase(Locale.ROOT); }
+        List<TipoMonstro> saco() {
+            return switch (this) {
+                case ENXAME -> List.of(TipoMonstro.RASTEJO, TipoMonstro.RASTEJO, TipoMonstro.VITRALHO, TipoMonstro.VITRALHO, TipoMonstro.RASTEJO);
+                case LEGIAO_OCA -> List.of(TipoMonstro.ESCUDEIRO, TipoMonstro.ESCUDEIRO, TipoMonstro.BADALO, TipoMonstro.CORNETEIRO, TipoMonstro.ESCUDEIRO);
+                case NOITE_DE_VIDRO -> List.of(TipoMonstro.ESTILHACO, TipoMonstro.VITRALHO, TipoMonstro.ESTILHACO, TipoMonstro.VITRALHO);
+                case CORTEJO -> List.of(TipoMonstro.LAMPARINO, TipoMonstro.CEIFADOR, TipoMonstro.LAMPARINO, TipoMonstro.CORNETEIRO);
+                case SUBTERRANEA -> List.of(TipoMonstro.TOUPEIRA, TipoMonstro.FIANDEIRA, TipoMonstro.RASTEJO, TipoMonstro.TOUPEIRA);
+                default -> List.of();
+            };
+        }
+        /** A primeira badalada é sempre mista; depois os temas se alternam sem repetir em seguida. */
+        public static Tema da(int numero) { return numero <= 1 ? MISTA : values()[new int[]{1, 3, 0, 5, 2, 4}[(numero - 2) % 6]]; }
+    }
+
     public static class Estado extends SavedData {
         public int numero;
         public int faltam = intervalo();
@@ -46,6 +65,8 @@ public final class Horda {
     private static boolean ativa;
     private static int onda, ondas, pausa, total, mortes, tempo, nivelHorda;
     private static ServerBossEvent barra;
+    private static Tema tema = Tema.MISTA;
+    private static Reino cerco;
 
     public static int intervalo() { return Math.max(1200, (int) (Config.ATUAL.diasEntreBadaladas * 24000)); }
     public static Estado estado(MinecraftServer s) { return s.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Estado::new, Estado::ler, null), "sinopartido_horda"); }
@@ -99,6 +120,7 @@ public final class Horda {
         limpar();
         Estado e = estado(s);
         e.numero++; e.faltam = intervalo(); e.setDirty();
+        tema = Tema.da(e.numero); cerco = br.chede.sinopartido.mundo.ModMundo.reinoEm(s.overworld(), js.getFirst().blockPosition());
         ativa = true; onda = 0; pausa = 60; mortes = 0; tempo = 0;
         ondas = Math.min(7, 2 + (e.numero + 1) / 2);
         double media = js.stream().mapToInt(j -> Progresso.de(j).nivel).average().orElse(1);
@@ -106,7 +128,8 @@ public final class Horda {
         barra = new ServerBossEvent(Component.translatable("horda.sinopartido.barra", e.numero, 0, ondas), BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.PROGRESS);
         barra.setDarkenScreen(true);
         badalar(s, 0.55f);
-        CompoundTag t = titulo("horda.sinopartido.titulo", "horda.sinopartido.sub", 0x5FF0D0, e.numero);
+        CompoundTag t = titulo("horda.sinopartido.titulo", cerco != null ? "horda.sinopartido.cerco." + cerco.id : "horda.sinopartido.tema." + tema.id(), 0x5FF0D0, e.numero);
+        if (cerco != null) for (ServerPlayer j : js) j.sendSystemMessage(Component.translatable("msg.sinopartido.cerco", cerco.nome()).withStyle(ChatFormatting.RED));
         for (ServerPlayer j : js) Rede.enviar(j, "titulo", t);
     }
 
@@ -139,22 +162,23 @@ public final class Horda {
             ServerPlayer c = soltos.removeFirst();
             int grupo = 1;
             for (Iterator<ServerPlayer> it = soltos.iterator(); it.hasNext(); ) if (it.next().distanceToSqr(c) < 48 * 48) { it.remove(); grupo++; }
-            int n = quantos(e.numero, onda, grupo);
+            int n = Math.max(3, (int) Math.min(Config.ATUAL.maximoDeMonstrosPorOnda * 1.5, quantos(e.numero, onda, grupo) * tema.quantidade));
             int f = Math.clamp(n / 5 + 1, 2, 5);
-            List<TipoMonstro> lista = sortear(l.random, e.numero, onda, n);
+            List<TipoMonstro> lista = sortear(l.random, e.numero, onda, n, tema);
             for (int i = 0; i < f; i++) {
                 BlockPos p = lugar(l, c.blockPosition(), l.random, i * Math.PI * 2 / f);
                 Fenda x = Registros.FENDA.create(l);
                 if (x == null) continue;
                 x.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, l.random.nextFloat() * 360, 0);
-                x.nivel = nivelHorda;
+                x.nivel = nivelHorda; x.elites = i == 0 && e.numero >= 2 ? Math.min(4, (e.numero + onda) / 4 + 1) : 0;
                 for (int k = i; k < lista.size(); k += f) x.fila.add(lista.get(k));
                 l.addFreshEntity(x); FENDAS.add(x);
                 x.playSound(Registros.SOM_FENDA, 2f, 0.8f);
             }
             total += n;
-            if (onda == ondas && e.numero % 3 == 0) {
-                TipoChefe t = TipoChefe.values()[(e.numero / 3 - 1) % 4];
+            boolean tita = e.numero % 5 == 0;
+            if (onda == ondas && (tita || e.numero % 3 == 0)) {
+                TipoChefe t = tita ? TipoChefe.MAPINGUARI : TipoChefe.values()[(e.numero / 3 - 1) % 4];
                 BlockPos p = lugar(l, c.blockPosition(), l.random, l.random.nextDouble() * 6);
                 Chefe b = invocarChefe(l, t, p, nivelHorda);
                 if (b != null) { b.daHorda = true; registrar(b); b.setTarget(c); total++; }
@@ -169,19 +193,28 @@ public final class Horda {
         return (int) Math.clamp(Math.round(n), 3L, Math.max(3, Config.ATUAL.maximoDeMonstrosPorOnda * (1 + (grupo - 1) / 2)));
     }
 
+    public static List<TipoMonstro> sortear(RandomSource r, int numero, int onda, int n, Tema tema) {
+        if (tema == Tema.MISTA) return sortear(r, numero, onda, n);
+        List<TipoMonstro> saco = tema.saco(), v = new ArrayList<>();
+        while (v.size() < n) v.add(saco.get(r.nextInt(saco.size())));
+        return v;
+    }
+
     public static List<TipoMonstro> sortear(RandomSource r, int numero, int onda, int n) {
         List<TipoMonstro> saco = new ArrayList<>(List.of(TipoMonstro.RASTEJO, TipoMonstro.RASTEJO, TipoMonstro.RASTEJO));
         if (numero >= 2 || onda >= 2) { saco.add(TipoMonstro.ESTILHACO); saco.add(TipoMonstro.ESTILHACO); }
         if (numero >= 2) saco.add(TipoMonstro.LAMPARINO);
         if (numero >= 4) { saco.remove(0); saco.add(TipoMonstro.LAMPARINO); saco.add(TipoMonstro.BADALO); }
         if (numero >= 7) { saco.remove(0); saco.add(TipoMonstro.BADALO); }
+        if (numero >= 5) { saco.add(TipoMonstro.ESCUDEIRO); saco.add(TipoMonstro.FIANDEIRA); }
+        if (numero >= 6) { saco.add(TipoMonstro.CEIFADOR); saco.add(TipoMonstro.TOUPEIRA); saco.add(TipoMonstro.VITRALHO); }
         List<TipoMonstro> v = new ArrayList<>();
         if (numero >= 3) { v.add(TipoMonstro.CORNETEIRO); if (onda >= 2) v.add(TipoMonstro.BADALO); }
         while (v.size() < n) v.add(saco.get(r.nextInt(saco.size())));
         return v;
     }
 
-    private static BlockPos lugar(ServerLevel l, BlockPos c, RandomSource r, double ang) {
+    public static BlockPos lugar(ServerLevel l, BlockPos c, RandomSource r, double ang) {
         BlockPos melhor = c;
         for (int t = 0; t < 12; t++) {
             double a = ang + r.nextDouble() * 0.9, d = 15 + r.nextDouble() * 9 - t * 0.6;
@@ -214,7 +247,8 @@ public final class Horda {
         for (ServerPlayer j : participantes(s)) {
             Dados d = Progresso.de(j);
             if (venceu) {
-                d.badaladas++;
+                d.badaladas++; Progresso.marcar(j, Missao.BADALADA, "");
+                if (cerco != null) { d.reputacao[cerco.ordinal()] = Math.min(100, d.reputacao[cerco.ordinal()] + 12); Carteira.dar(j, 20 + e.numero * 4); j.sendSystemMessage(Component.translatable("msg.sinopartido.cerco_vencido", cerco.nome(), 20 + e.numero * 4).withStyle(ChatFormatting.GOLD)); }
                 Progresso.ganharXp(j, 60 + e.numero * 25);
                 j.getInventory().placeItemBackInInventory(new ItemStack(Registros.DOBRAO, Math.min(64, 10 + e.numero * 3)));
                 j.getInventory().placeItemBackInInventory(new ItemStack(Registros.ESSENCIA, Math.min(16, 2 + e.numero)));

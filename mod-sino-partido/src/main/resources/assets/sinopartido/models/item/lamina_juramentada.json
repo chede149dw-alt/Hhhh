@@ -76,9 +76,55 @@
  "overrides": [
   {
    "predicate": {
+    "sinopartido:tempera": -0.01
+   },
+   "model": "sinopartido:item/lamina_juramentada_t0"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": -0.01,
     "sinopartido:guarda": 1
    },
    "model": "sinopartido:item/lamina_juramentada_guarda"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.3233333333333333
+   },
+   "model": "sinopartido:item/lamina_juramentada_t1"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.3233333333333333,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/lamina_juramentada_guarda_t1"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.6566666666666666
+   },
+   "model": "sinopartido:item/lamina_juramentada_t2"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.6566666666666666,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/lamina_juramentada_guarda_t2"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.99
+   },
+   "model": "sinopartido:item/lamina_juramentada_t3"
+  },
+  {
+   "predicate": {
+    "sinopartido:tempera": 0.99,
+    "sinopartido:guarda": 1
+   },
+   "model": "sinopartido:item/lamina_juramentada_guarda_t3"
   }
  ]
 }

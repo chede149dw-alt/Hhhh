@@ -105,17 +105,32 @@ public final class Progresso {
         ganharXp(j, xp);
         for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 32 * 32) ganharXp(o, xp / 2);
         Dados d = de(j);
-        if (d.missao != null && !d.missao.entrega && d.missao.feito < d.missao.total
-                && BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString().equals(d.missao.alvo)) {
-            d.missao.feito++; d.sujo = true;
-            if (d.missao.feito >= d.missao.total) j.displayClientMessage(Component.translatable("msg.sinopartido.missao_pronta").withStyle(ChatFormatting.GOLD), false);
+        marcar(j, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
+        if (morto instanceof Chefe) for (ServerPlayer o : j.serverLevel().players()) if (o != j && o.distanceToSqr(j) < 80 * 80) marcar(o, Missao.CACA, BuiltInRegistries.ENTITY_TYPE.getKey(morto.getType()).toString());
+    }
+
+    /** Avança o contrato e o capítulo real que combinem com o que acabou de acontecer. */
+    public static void marcar(ServerPlayer j, int tipo, String alvo) {
+        Dados d = de(j);
+        for (Missao m : new Missao[]{d.missao, d.missaoReal}) if (m != null && m.tipo == tipo && !m.entrega && m.feito < m.total && (m.alvo.equals("-") || m.alvo.equals(alvo))) {
+            m.feito++; d.sujo = true;
+            if (m.feito >= m.total) j.displayClientMessage(Component.translatable(m.capitulo > 0 ? "msg.sinopartido.missao_real_pronta" : "msg.sinopartido.missao_pronta", Reino.de(m.reino).nome()).withStyle(ChatFormatting.GOLD), false);
         }
+    }
+
+    public static void escolherCaminho(ServerPlayer j, Dados d, int i) {
+        Caminho c = Caminho.de(i);
+        if (d.nivel < Caminho.NIVEL || d.caminho != Caminho.NENHUM || c == Caminho.NENHUM || c.de != d.juramento) return;
+        d.caminho = c; aoSubir(j, d);
+        Fx.coluna(j.serverLevel(), j.position(), 6, d.juramento.cor, 90);
+        j.level().playSound(null, j.blockPosition(), Registros.SOM_BADALADA, SoundSource.PLAYERS, 1f, 1.5f);
+        j.sendSystemMessage(Component.translatable("msg.sinopartido.caminho", c.nome()).withStyle(ChatFormatting.GOLD));
     }
 
     public static void ganharXp(ServerPlayer j, int quanto) {
         Dados d = de(j);
         if (!d.temJuramento() || quanto <= 0) return;
-        d.xp += Math.max(1, (int) Math.round(quanto * Config.ATUAL.multiplicadorDeXp));
+        d.xp += Math.max(1, (int) Math.round(quanto * Config.ATUAL.multiplicadorDeXp * (br.chede.sinopartido.mundo.Eventos.noiteDourada() ? 2 : 1)));
         d.sujo = true;
         boolean subiu = false;
         while (d.nivel < Dados.NIVEL_MAX && d.xp >= d.xpProximo()) {
@@ -157,11 +172,13 @@ public final class Progresso {
     // ---------------------------------------------------------------- atributos do corpo
     public static void aplicarAtributos(ServerPlayer j, Dados d) {
         boolean ok = d.temJuramento();
-        mod(j, Attributes.MAX_HEALTH, "vida", ok ? d.juramento.vida + d.especie.vida + d.vitalidade * 1.0 + d.nivel * 0.5 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.MAX_HEALTH, "vida", ok ? d.juramento.vida + d.especie.vida + d.vitalidade * 1.0 + d.nivel * 0.5 + (d.conjunto == 3 ? 8 : 0) : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(j, Attributes.MAX_HEALTH, "rachadura", ok ? -d.rachadura * 0.004 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        mod(j, Attributes.ATTACK_DAMAGE, "eco", ok && d.eco > 0 ? 0.5 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         mod(j, Attributes.ARMOR, "armadura", ok ? d.especie.armadura + d.vitalidade * 0.2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.ATTACK_DAMAGE, "forca", ok ? d.poderFisico() - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         mod(j, Attributes.ATTACK_DAMAGE, "especie_dano", ok ? d.especie.dano : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(j, Attributes.MOVEMENT_SPEED, "velocidade", ok ? d.especie.velocidade + d.destreza * 0.004 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(j, Attributes.MOVEMENT_SPEED, "velocidade", ok ? d.especie.velocidade + d.destreza * 0.004 + (d.caminho == Caminho.VANGUARDA ? 0.1 : 0) + (d.conjunto == 3 ? 0.05 : 0) : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(j, Attributes.ATTACK_SPEED, "destreza", ok ? d.destreza * 0.01 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(j, Attributes.KNOCKBACK_RESISTANCE, "firmeza", ok && d.especie == Especie.TATUM ? 0.4 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(j, Attributes.JUMP_STRENGTH, "salto", ok && d.especie == Especie.ARARI ? 0.1 : 0, AttributeModifier.Operation.ADD_VALUE);
@@ -187,15 +204,21 @@ public final class Progresso {
         }
         for (int i = 0; i < 3; i++) if (d.recargaHab[i] > 0) d.recargaHab[i]--;
         for (int i = 0; i < 32; i++) if (d.recargaFeitico[i] > 0) d.recargaFeitico[i]--;
+        if (d.recargaSuprema > 0) d.recargaSuprema--;
+        if (d.recargaDupla > 0) d.recargaDupla--;
+        if (d.proximoForte > 0) d.proximoForte--;
+        if (d.eco > 0) { d.eco--; if (d.eco % 20 == 0) { d.rachadura = Math.min(100, d.rachadura + 6); d.sujo = true; aplicarAtributos(j, d); if (d.rachadura >= 100) d.eco = 0; } if (d.eco == 0) { aplicarAtributos(j, d); d.sujo = true; } if (j.tickCount % 4 == 0) Fx.nuvem(j.serverLevel(), Fx.cor(0xB02A4A), j.position().add(0, 1, 0), 3, 0.35, 0.02); }
+        else if (d.rachadura > 0 && j.tickCount % 200 == 0) { d.rachadura = Math.max(0, d.rachadura - 1); aplicarAtributos(j, d); d.sujo = true; }
         if (d.comboTempo > 0 && --d.comboTempo == 0) d.combo = 0;
         if (d.esquiva > 0) d.esquiva--;
         if (d.esquivaRecarga > 0) d.esquivaRecarga--;
         if (d.semVigor > 0) d.semVigor--;
         boolean guardando = j.isUsingItem() && j.getUseItem().getItem() instanceof ReliquiaItem;
-        if (d.semVigor == 0) d.vigor = Math.min(d.vigorMax(), d.vigor + (guardando ? 0.35f : j.isSprinting() ? 0.7f : 1.3f));
-        d.mana = Math.min(d.manaMax(), d.mana + 0.045f + d.espirito * 0.004f + d.veioAqui * 0.25f);
+        if (d.semVigor == 0) d.vigor = Math.min(d.vigorMax(), d.vigor + (guardando ? 0.35f : j.isSprinting() ? 0.7f : 1.3f) * (d.conjunto == 1 ? 1.3f : 1));
+        d.mana = Math.min(d.manaMax(), d.mana + 0.045f + d.espirito * 0.004f + d.veioAqui * 0.25f + (d.conjunto == 2 ? 0.05f : 0));
 
         if (j.tickCount % 20 == 0) {
+            int cj = conjunto(j); if (cj != d.conjunto) { d.conjunto = cj; aplicarAtributos(j, d); if (cj > 0) j.displayClientMessage(Component.translatable("msg.sinopartido.conjunto." + cj).withStyle(ChatFormatting.AQUA), true); }
             d.veioAqui = Veio.intensidade(j.serverLevel(), j.getX(), j.getZ());
             if (d.veioAqui > 0.35f) d.veio = Math.min(100, d.veio + d.veioAqui * 2.0f);
             if (d.especie == Especie.GUARA && j.level().isNight()) j.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
@@ -203,6 +226,17 @@ public final class Progresso {
         if (d.especie == Especie.ARARI && !j.onGround() && j.isShiftKeyDown() && j.getDeltaMovement().y < -0.2 && !j.getAbilities().flying)
             j.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10, 0, true, false, false));
         if (j.tickCount % (d.sujo ? 2 : 10) == 0) sincronizar(j, d);
+    }
+
+    /** 1 = sonante, 2 = veio, 3 = cadente, se as quatro peças combinarem. */
+    private static int conjunto(ServerPlayer j) {
+        int v = 0;
+        for (ItemStack s : j.getArmorSlots()) {
+            int k = s.getItem() instanceof net.minecraft.world.item.ArmorItem a ? a.getMaterial() == Registros.MAT_SONANTE ? 1 : a.getMaterial() == Registros.MAT_VEIO ? 2 : a.getMaterial() == Registros.MAT_CADENTE ? 3 : 0 : 0;
+            if (k == 0 || v != 0 && v != k) return 0;
+            v = k;
+        }
+        return v;
     }
 
     public static void sincronizar(ServerPlayer j, Dados d) { d.sujo = false; Rede.enviar(j, "dados", d.paraCliente()); }

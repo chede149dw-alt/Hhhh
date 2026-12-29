@@ -36,7 +36,7 @@ public class Peca extends StructurePiece {
     public static final int R = 37;
     public enum Tipo {
         CHAO(R, R, 0, 26), MURO(R, R, 0, 16), PRACA(9, 9, 0, 14), CASTELO(15, 11, 0, 30), CASA(6, 6, 0, 15), FERREIRO(6, 6, 0, 14), TORRE_MAGO(6, 6, 0, 26),
-        GUILDA(6, 6, 0, 17), ESTALAGEM(6, 6, 0, 17), FEIRA(6, 6, 0, 8), HORTA(6, 8, 0, 8), CARAVANA(10, 10, 0, 9), SANTUARIO(10, 10, 0, 14);
+        GUILDA(6, 6, 0, 17), ESTALAGEM(6, 6, 0, 17), FEIRA(6, 6, 0, 8), HORTA(6, 8, 0, 8), CARAVANA(10, 10, 0, 9), SANTUARIO(10, 10, 0, 14), ARSENAL(6, 8, 0, 14), MERCADO(10, 10, 0, 8);
         // o piso da caixa fica em y0 = 0 porque o terreno é moldado a partir dele
         final int lx, lz, y0, y1;
         Tipo(int lx, int lz, int y0, int y1) { this.lx = lx; this.lz = lz; this.y0 = y0; this.y1 = y1; }
@@ -72,7 +72,7 @@ public class Peca extends StructurePiece {
         this.r = RandomSource.create(cx * 341873128712L + cz * 132897987541L + var * 31L + tipo.ordinal()); // igual em todos os chunks
         switch (tipo) {
             case CHAO -> chao(); case MURO -> muro(); case PRACA -> praca(); case CASTELO -> castelo(); case CASA -> casa(); case FERREIRO -> ferreiro();
-            case TORRE_MAGO -> torre(); case GUILDA -> salao(true); case ESTALAGEM -> salao(false); case FEIRA -> feira(); case HORTA -> horta(); case CARAVANA -> caravana(); case SANTUARIO -> santuario();
+            case TORRE_MAGO -> torre(); case GUILDA -> salao(true); case ESTALAGEM -> salao(false); case FEIRA -> feira(); case HORTA -> horta(); case CARAVANA -> caravana(); case SANTUARIO -> santuario(); case ARSENAL -> arsenal(); case MERCADO -> mercado();
         }
         this.l = null;
     }
@@ -358,7 +358,50 @@ public class Peca extends StructurePiece {
         b(0, -1, 7, p.caminho()); cheio(4, 0, -6, 4, 2, -6, p.cerca()); b(4, 3, -6, Blocks.CARVED_PUMPKIN);
     }
 
+    private void manequim(int x, int y, int z, net.minecraft.world.item.Item... pecas) {
+        BlockPos q = pos(x, y, z); if (!area.isInside(q)) return;
+        var a = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(l.getLevel()); if (a == null) return;
+        a.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, frente.toYRot(), 0);
+        net.minecraft.world.entity.EquipmentSlot[] v = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+        for (int i = 0; i < 4; i++) a.setItemSlot(v[i], new net.minecraft.world.item.ItemStack(pecas[i])); a.setInvulnerable(true); l.addFreshEntityWithPassengers(a);
+    }
+
+    private void arsenal() {
+        ar(-6, 0, -8, 6, 3, 8); caixaCasa(5, -6, 5, 5); telhado(6, -7, 6, 6); ar(-2, 0, 5, 2, 2, 5); b(0, -1, 6, p.caminho()); b(0, -1, 7, p.caminho());
+        for (int s = -1; s <= 1; s += 2) { b(4 * s, 1, 5, p.vidro()); b(4 * s, 2, 5, p.vidro()); b(3 * s, 3, 6, vira(p.estandarte(), Direction.SOUTH)); for (int z = -4; z <= 3; z += 3) b(5 * s, 2, z, p.vidro()); luz(2 * s, 5, 0, true); }
+        cheio(-1, 0, -5, 1, 0, 4, p.tapete()); cheio(-3, 0, -2, 1, 0, -2, p.telhaBloco()); b(3, 0, -4, vira(Blocks.ANVIL, Direction.EAST)); b(-4, 0, -5, Blocks.SMITHING_TABLE); b(-3, 0, -5, vira(Blocks.GRINDSTONE, Direction.SOUTH).setValue(GrindstoneBlock.FACE, AttachFace.FLOOR));
+        manequim(-3, 0, 2, Registros.ELMO, Registros.PEITORAL, Registros.CALCA, Registros.BOTAS); manequim(3, 0, 2, Registros.ELMO_VEIO, Registros.PEITORAL_VEIO, Registros.CALCA_VEIO, Registros.BOTAS_VEIO);
+        morador(-1, 0, -3, Oficio.ARMEIRO); morador(3, 0, 6, Oficio.GUARDA);
+    }
+
     // ================================================================ lugares soltos
+    /** Bazar clandestino no subsolo de uma casa em ruínas. */
+    private void mercado() {
+        alicerce(10, null); Block d = Blocks.DEEPSLATE_BRICKS;
+        cheio(-10, -10, -10, 10, -2, 10, d); ar(-9, -8, -9, 9, -3, 9); cheio(-9, -9, -9, 9, -9, 9, Blocks.POLISHED_DEEPSLATE);
+        for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) b(x, -1, z, (x * 7 + z * 11) % 5 == 0 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK);
+        // ruína na superfície
+        for (int x = -4; x <= 4; x++) for (int z = 1; z <= 9; z++) { if (Math.abs(x) < 4 && z > 1 && z < 9) { b(x, -1, z, (x + z) % 3 == 0 ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE); continue; } int h = Math.floorMod(x * 13 + z * 7, 4) + (Math.abs(x) == 4 && (z == 1 || z == 9) ? 2 : 0); for (int y = 0; y < h; y++) b(x, y, z, (x + y + z) % 3 == 0 ? Blocks.MOSSY_STONE_BRICKS : Blocks.CRACKED_STONE_BRICKS); }
+        ar(-1, 0, 9, 1, 2, 9); b(-3, 0, 2, Blocks.BARREL); b(3, 0, 3, Blocks.COBWEB); b(2, 0, 8, Blocks.SOUL_LANTERN);
+        // escada para baixo
+        for (int k = 0; k < 8; k++) for (int x = -1; x <= 1; x++) { b(x, -1 - k, 7 - k, escada(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.SOUTH)); for (int y = -k; y <= Math.min(-k + 3, 0); y++) b(x, y, 7 - k, Blocks.AIR); for (int y = -9; y < -1 - k; y++) b(x, y, 7 - k, d); }
+        for (int k = 0; k < 6; k++) for (int x = -1; x <= 1; x++) if (-k + 3 < 0) b(x, -k + 3, 7 - k, Blocks.AIR);
+        // salão: colunas, tapetes e bancas
+        for (int sx = -1; sx <= 1; sx += 2) for (int z = -6; z <= 6; z += 6) { cheio(5 * sx, -8, z, 5 * sx, -3, z, Blocks.POLISHED_BASALT); b(5 * sx - sx, -4, z, Blocks.DARK_OAK_FENCE); b(5 * sx - sx, -5, z, Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true)); }
+        for (int x = -3; x <= 3; x++) for (int z = -5; z <= -1; z++) if (Math.abs(x) < 3) b(x, -8, z, (x + z & 1) == 0 ? Blocks.PURPLE_CARPET : Blocks.BLACK_CARPET);
+        for (int x : new int[]{-8, -3, 3, 8}) for (int z : new int[]{-5, 2}) { b(x, -3, z, Blocks.CHAIN); b(x, -4, z, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true)); }
+        // palco da audição, com cinco lugares
+        cheio(-8, -8, -9, 8, -8, -7, Blocks.POLISHED_BLACKSTONE); for (int x = -8; x <= 8; x++) b(x, -8, -6, escada(Blocks.POLISHED_BLACKSTONE_STAIRS, Direction.NORTH));
+        for (int i = 0; i < 5; i++) {
+            int x = -6 + i * 3; b(x, -3, -9, Blocks.CHAIN); b(x, -4, -9, Blocks.CHAIN); b(x + 1, -7, -9, Blocks.SOUL_LANTERN);
+            Especie e = Especie.de(r.nextInt(5)); Companheiro.Papel q = Companheiro.Papel.values()[(i + r.nextInt(2)) % 4]; int nv = 1 + r.nextInt(4) + (i == 4 ? 6 : 0);
+            gente(x, -7, -8, () -> { Companheiro c = Registros.COMPANHEIRO.create(l.getLevel()); return c == null ? null : c.configurar(e, q, nv, true); });
+        }
+        cheio(-9, -8, 1, -7, -8, 1, Blocks.BARREL); b(-8, -7, 1, Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT, true).setValue(CandleBlock.CANDLES, 3)); cheio(7, -8, 1, 9, -8, 1, Blocks.DARK_OAK_PLANKS); b(8, -7, 1, Registros.CRISTAL_VEIO); b(-9, -8, 8, Blocks.BREWING_STAND); b(9, -8, 8, Blocks.ENDER_CHEST);
+        bau(-9, -8, 5, Direction.EAST, "mercado"); bau(9, -8, 5, Direction.WEST, "mercado");
+        morador(-8, -8, 3, Oficio.SOMBRA); morador(4, -8, -4, Oficio.CARCEREIRO); morador(-4, -8, -4, Oficio.CARCEREIRO);
+    }
+
     private void alicerce(int raio, BlockState topo) {
         for (int x = -raio; x <= raio; x++) for (int z = -raio; z <= raio; z++) {
             if (x * x + z * z > raio * raio + 2) continue;

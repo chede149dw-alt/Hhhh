@@ -59,6 +59,12 @@ public final class Hud {
         else if (!sabe || d.mana < s.mana || d.veio < s.veio) g.fill(sx + 2, y + 2, sx + 24, y + 24, 0x80303850);
         String tl = SinoPartidoClient.LANCAR.getTranslatedKeyMessage().getString(); g.drawString(f, tl, sx + 24 - f.width(tl), y - 4, 0xFF9FE8FF);
 
+        // ------------------------------------------------ supremo, dupla e eco
+        int px = sx - 5;
+        if (br.chede.sinopartido.core.Tempera.de(mc.player.getMainHandItem()) == 3) { px -= 26; vaga(g, f, px, y, "sup_" + d.juramento.id, d.recargaSuprema, br.chede.sinopartido.combate.Supremas.RECARGA, SinoPartidoClient.SUPREMA.getTranslatedKeyMessage().getString()); px -= 3; }
+        if (d.eco > 0) { int a = (int) (60 + 40 * Mth.sin(mc.level.getGameTime() * .3f)); g.fillGradient(0, 0, L, 26, a << 24 | 0xB02A4A, 0xB02A4A); g.fillGradient(0, A - 26, L, A, 0xB02A4A, a << 24 | 0xB02A4A); }
+        if (d.rachadura > 0) { Ui.icone(g, "eco", 6, 53 + (L / 2 - 91 < 154 ? 22 : 0), 14); barra(g, 23, 58 + (L / 2 - 91 < 154 ? 22 : 0), 60, 4, d.rachadura / 100, 0xFFE05070, 0xFF7A1C34, "", f); }
+
         // ------------------------------------------------ combo
         if (d.combo > 0 && d.juramento != Juramento.ARQUEIRO) for (int i = 0; i < 3; i++) { int cx = L / 2 - 11 + i * 8, cy = A / 2 + 13; g.fill(cx, cy, cx + 6, cy + 3, 0xA0101420); if (i < d.combo) g.fill(cx + 1, cy + 1, cx + 5, cy + 2, 0xFF000000 | d.juramento.cor); }
 
@@ -74,7 +80,19 @@ public final class Hud {
             Ui.painel(g, L - wm - 6, ry, wm, d.missao.entrega ? 15 : 24); g.drawString(f, c, L - wm, ry + 4, 0xFFF2D35B);
             if (!d.missao.entrega) barra(g, L - wm, ry + 15, wm - 12, 5, d.missao.feito / (float) d.missao.total, 0xFFF2D35B, 0xFF8A6420, "", f);
         }
+        if (d.missaoReal != null) {
+            if (d.missao != null) ry += d.missao.entrega ? 19 : 28;
+            br.chede.sinopartido.core.Missao m = d.missaoReal; Component c = m.texto(); int wm = Math.max(f.width(c), 60) + 28;
+            Ui.painel(g, L - wm - 6, ry, wm, m.entrega ? 18 : 26); Ui.icone(g, "rei", L - wm - 3, ry + 1, 16); g.drawString(f, c, L - wm + 16, ry + 5, 0xFF000000 | br.chede.sinopartido.core.Reino.de(m.reino).cor);
+            if (!m.entrega) barra(g, L - wm, ry + 18, wm - 12, 4, m.feito / (float) m.total, 0xFFF0C040, 0xFF8A5A20, "", f);
+        }
         voz(g, f, L, A);
+    }
+
+    private static void vaga(GuiGraphics g, Font f, int x, int y, String ic, int rec, int tot, String tecla) {
+        Ui.painel(g, x, y, 26, 26); Ui.icone(g, ic, x + 3, y + 3, 20);
+        if (rec > 0) { int h = Math.max(1, 22 * rec / tot); g.fill(x + 2, y + 24 - h, x + 24, y + 24, 0xB0101420); String q = "" + (rec / 20 + 1); g.drawString(f, q, x + 13 - f.width(q) / 2, y + 9, 0xFFFFFFFF); }
+        g.drawString(f, tecla, x + 24 - f.width(tecla), y - 4, 0xFFFFD98A);
     }
 
     private static void voz(GuiGraphics g, Font f, int L, int A) {

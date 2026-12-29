@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "E  ",
+  "BE ",
+  " BB"
+ ],
+ "key": {
+  "E": {
+   "item": "sinopartido:essencia_da_fenda"
+  },
+  "B": {
+   "item": "minecraft:bone"
+  }
+ },
+ "result": {
+  "id": "sinopartido:corneta_da_fenda",
+  "count": 1
+ }
+}

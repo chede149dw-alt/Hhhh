@@ -50,9 +50,10 @@ public class LugarStructure extends Structure {
                     p.addPiece(new Peca(leste[i], reino, x + lote[i][0], y, z + lote[i][1], Direction.WEST, i + 6));
                 }
                 p.addPiece(new Peca(Peca.Tipo.HORTA, reino, x - 25, y, z - 23, Direction.EAST, 0));
-                p.addPiece(new Peca(Peca.Tipo.HORTA, reino, x + 25, y, z - 23, Direction.WEST, 1));
+                p.addPiece(new Peca(Peca.Tipo.ARSENAL, reino, x + 25, y, z - 23, Direction.WEST, 1));
             }
             case "caravana" -> p.addPiece(new Peca(Peca.Tipo.CARAVANA, reino, x, y, z, Direction.SOUTH, 0));
+            case "mercado" -> p.addPiece(new Peca(Peca.Tipo.MERCADO, reino, x, y, z, Direction.SOUTH, 0));
             default -> p.addPiece(new Peca(Peca.Tipo.SANTUARIO, reino, x, y, z, Direction.SOUTH, 0));
         }
     }

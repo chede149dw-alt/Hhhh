@@ -1,0 +1,18 @@
+{
+ "structures": [
+  {
+   "structure": "sinopartido:mercado",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 28,
+  "separation": 12,
+  "salt": 33719021,
+  "exclusion_zone": {
+   "other_set": "sinopartido:reinos",
+   "chunk_count": 7
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "sinopartido:item/lamina_juramentada_guarda",
+ "textures": {
+  "layer0": "sinopartido:item/lamina_juramentada_t1"
+ }
+}

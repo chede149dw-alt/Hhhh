@@ -41,6 +41,7 @@ public class Testes implements FabricGameTest {
     }
     private static void campo(Class<?> c, Object o, String n, int v) { String real = n.equals("spawnInvulnerableTime") ? "field_13998" : "field_6273"; try { java.lang.reflect.Field f; try { f = c.getDeclaredField(n); } catch (NoSuchFieldException e) { f = c.getDeclaredField(real); } f.setAccessible(true); f.setInt(o, v); } catch (Exception e) { throw new RuntimeException(e); } }
     private static Zombie zumbi(GameTestHelper h, double x, double z) { Zombie q = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(x, 1, z)); q.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET)); return q; }
+    private static void vestir(ServerPlayer p) { p.getMainHandItem().forEachModifier(EquipmentSlot.MAINHAND, (a, m) -> { var i = p.getAttribute(a); if (i != null) { i.removeModifier(m.id()); i.addTransientModifier(m); } }); }
     private static void fim(ServerPlayer p) { p.server.getPlayerList().remove(p); }
 
     @GameTest(template = EMPTY_STRUCTURE) public void palavras(GameTestHelper h) {
@@ -111,5 +112,67 @@ public class Testes implements FabricGameTest {
         h.onEachTick(() -> v.forEach(c -> { if (!c.isAlive()) return; alvo.setHealth(alvo.getMaxHealth()); alvo.moveTo(o.getX(), o.getY() + 40, o.getZ()); if (!alvo.ferido()) c.setTarget(alvo); if (c.golpe() != 0) golpes.add(c.tipo + ":" + Chefe.Golpe.values()[c.golpe()]); }));
         h.runAfterDelay(120, () -> v.forEach(c -> c.setHealth(c.getMaxHealth() * .5f)));
         h.runAfterDelay(300, () -> { System.out.println("GOLPES " + golpes); for (Chefe c : v) h.assertTrue(c.fase() >= 2, c.tipo + " não mudou de fase"); for (TipoChefe t : TipoChefe.values()) h.assertTrue(golpes.stream().filter(g -> g.startsWith(t.name())).count() >= 2, t + " usou poucos golpes"); v.forEach(LivingEntity::kill); alvo.discard(); h.succeed(); });
+    }
+
+    // ================================================================ versão 1.1
+    @GameTest(template = EMPTY_STRUCTURE) public void temperaERefino(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); d.nivel = 30; vestir(p); double antes = Combate.danoBase(p); ItemStack s = p.getMainHandItem();
+        Morador m = Registros.MORADOR.create(h.getLevel()).configurar(Morador.Oficio.FERREIRO, Especie.HUMANO, Reino.VALMORIA, 0); m.moveTo(p.position()); h.getLevel().addFreshEntity(m);
+        m.responder(p, 34); h.assertTrue(Tempera.de(s) == 0, "sem material não tempera");
+        for (int t = 1; t <= 3; t++) { for (ItemStack c : Tempera.custo(t)) p.getInventory().add(c.copy()); Carteira.dar(p, Tempera.PRECO[t]); int di = Carteira.total(p); m.responder(p, 34); h.assertTrue(Tempera.de(s) == t, "têmpera " + t); h.assertTrue(Carteira.total(p) == di - Tempera.PRECO[t], "cobrou certo"); }
+        Tempera.aplicar(s, 3, 10); vestir(p); h.assertTrue(Combate.danoBase(p) > antes * 1.8, "ficou mais forte: " + antes + " -> " + Combate.danoBase(p)); d.recargaSuprema = 0; br.chede.sinopartido.combate.Supremas.usar(p, d); h.assertTrue(d.recargaSuprema > 0, "supremo"); m.discard(); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void carteira(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); p.getInventory().clearContent(); p.getInventory().add(new ItemStack(Registros.COROA, 2)); p.getInventory().add(new ItemStack(Registros.DOBRAO, 5));
+        h.assertTrue(Carteira.total(p) == 55, "soma"); h.assertTrue(Carteira.pagar(p, 17), "paga"); h.assertTrue(Carteira.total(p) == 38, "troco: " + Carteira.total(p)); h.assertFalse(Carteira.pagar(p, 39), "não fia"); h.assertTrue(Carteira.total(p) == 38, "nada sumiu"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void campanhaDoRei(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.LANCEIRO); Dados d = Progresso.de(p);
+        for (Reino r : Reino.values()) { Morador rei = Registros.MORADOR.create(h.getLevel()).configurar(Morador.Oficio.REI, r.povo, r, 0); rei.moveTo(p.position()); h.getLevel().addFreshEntity(rei);
+            for (int c = 0; c < 5; c++) { rei.responder(p, 10); h.assertTrue(d.missaoReal != null && d.missaoReal.capitulo == c + 1, r + " cap " + c); Missao m = d.missaoReal; rei.responder(p, 11); h.assertTrue(d.missaoReal != null, "não paga antes da hora"); int di = Carteira.total(p);
+                if (m.entrega) p.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(m.alvo)), m.total)); else for (int k = 0; k < m.total; k++) Progresso.marcar(p, m.tipo, m.alvo);
+                rei.responder(p, 11); h.assertTrue(d.campanha[r.ordinal()] == c + 1 && Carteira.total(p) >= di + m.moedas, r + " pagou cap " + c); p.getInventory().clearContent(); }
+            rei.discard(); }
+        CompoundTag t = d.salvar(); h.assertTrue(Dados.ler(t).campanha[3] == 5, "salva"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200) public void mercadoAudicaoEEnsino(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.ARQUEIRO); Dados d = Progresso.de(p); d.nivel = 20; ServerLevel l = h.getLevel(); Morador s = Registros.MORADOR.create(l).configurar(Morador.Oficio.SOMBRA, Especie.GUARA, Reino.VALMORIA, 0); s.moveTo(p.position()); l.addFreshEntity(s);
+        Companheiro c = Registros.COMPANHEIRO.create(l); c.configurar(Especie.HUMANO, Companheiro.Papel.CURA, 10, true); c.moveTo(p.position().add(1.5, 0, 0)); l.addFreshEntity(c); p.getInventory().clearContent();
+        c.responder(p, 23); h.assertTrue(c.cativo(), "sem dinheiro não solta"); Carteira.dar(p, c.resgate()); c.responder(p, 22); c.responder(p, 23); h.assertTrue(!c.cativo() && Carteira.total(p) == 0, "liberdade paga"); c.responder(p, 1);
+        double v = c.getMaxHealth(); h.assertTrue(c.botao(p, 1) && c.getMaxHealth() > v, "treino sobe atributo"); h.assertTrue(c.sabe(Feitico.AGUA_CALMA), "curandeiro cura");
+        h.assertFalse(c.botao(p, MenuCompanheiro.ENSINAR + Feitico.VENTO_CORTANTE.ordinal()), "jogador precisa saber"); d.feiticos |= Feitico.VENTO_CORTANTE.bit(); p.getInventory().add(new ItemStack(Registros.ESSENCIA, 3)); h.assertTrue(c.botao(p, MenuCompanheiro.ENSINAR + Feitico.VENTO_CORTANTE.ordinal()) && c.sabe(Feitico.VENTO_CORTANTE), "ensinou");
+        MenuCompanheiro m = new MenuCompanheiro(1, p.getInventory(), c); m.slots.get(1).set(new ItemStack(Registros.PEITORAL_VEIO)); h.assertTrue(c.getItemBySlot(EquipmentSlot.CHEST).is(Registros.PEITORAL_VEIO), "veste armadura"); h.assertFalse(m.slots.get(0).mayPlace(new ItemStack(Registros.PEITORAL_VEIO)), "vaga errada recusa");
+        CompoundTag t = new CompoundTag(); c.saveWithoutId(t); Companheiro n = Registros.COMPANHEIRO.create(l); n.load(t); h.assertTrue(n.sabe(Feitico.VENTO_CORTANTE) && n.nota().equals(c.nota()) && Math.abs(n.getMaxHealth() - c.getMaxHealth()) < .01, "ficha salva");
+        Zombie z = zumbi(h, 3.5, 5); z.setHealth(20); d.mana = 200; h.assertTrue(br.chede.sinopartido.magia.Dupla.conjurar(p, d, Feitico.CHAMA.ordinal(), true), "dupla"); h.runAfterDelay(100, () -> { h.assertTrue(!z.isAlive() || z.getHealth() < 20, "dupla fere"); c.discard(); s.discard(); fim(p); h.succeed(); });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void todaDuplaFunciona(GameTestHelper h) {
+        h.assertTrue(br.chede.sinopartido.magia.Dupla.de("vento", "brasa") == br.chede.sinopartido.magia.Dupla.TORNADO_DE_BRASA && br.chede.sinopartido.magia.Dupla.de("raiz", "raiz") == br.chede.sinopartido.magia.Dupla.CORO_SIMPLES, "combinações");
+        ServerPlayer p = heroi(h, Juramento.GUARDIAO); Dados d = Progresso.de(p); d.feiticos = -1; d.nivel = 40; Companheiro c = Registros.COMPANHEIRO.create(h.getLevel()); c.configurar(Especie.HUMANO, Companheiro.Papel.CURA, 60, true); c.moveTo(p.position()); h.getLevel().addFreshEntity(c); c.libertar(p); c.responder(p, 1);
+        for (Feitico f : Companheiro.ENSINAVEIS) c.lancar(f, 1); for (Feitico f : Feitico.values()) { d.mana = 200; d.recargaDupla = 0; h.assertTrue(br.chede.sinopartido.magia.Dupla.conjurar(p, d, f.ordinal(), false), "dupla com " + f); } c.discard(); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void ecoCobraPreco(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); d.nivel = 12; Progresso.aplicarAtributos(p, d); vestir(p); float v = p.getMaxHealth(), q = Combate.danoBase(p); br.chede.sinopartido.combate.Supremas.eco(p, d); h.assertTrue(d.eco > 0 && Combate.danoBase(p) > q * 1.4, "mais forte"); d.rachadura = 60; d.eco = 0; Progresso.aplicarAtributos(p, d); h.assertTrue(p.getMaxHealth() < v * .8, "vida racha"); d.rachadura = 80; br.chede.sinopartido.combate.Supremas.eco(p, d); h.assertTrue(d.eco == 0, "limite"); fim(p); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 260) public void monstrosNovos(GameTestHelper h) {
+        ServerLevel l = h.getLevel(); BlockPos o = h.absolutePos(new BlockPos(4, 60, 4)); for (int x = -9; x <= 9; x++) for (int z = -9; z <= 9; z++) l.setBlockAndUpdate(o.offset(x, -1, z), Blocks.STONE.defaultBlockState());
+        Companheiro c = Registros.COMPANHEIRO.create(l); c.configurar(Especie.TATUM, Companheiro.Papel.LAMINA, 60, false); c.setNoAi(true); c.moveTo(Vec3.atBottomCenterOf(o)); l.addFreshEntity(c); Map<TipoMonstro, Monstro> v = new EnumMap<>(TipoMonstro.class); Set<TipoMonstro> bateram = EnumSet.noneOf(TipoMonstro.class); int k = 0;
+        for (TipoMonstro t : new TipoMonstro[]{TipoMonstro.FIANDEIRA, TipoMonstro.ESCUDEIRO, TipoMonstro.VITRALHO, TipoMonstro.CEIFADOR, TipoMonstro.TOUPEIRA}) { Monstro m = Registros.MONSTROS.get(t).create(l); m.moveTo(o.getX() + Math.cos(k) * 5, o.getY(), o.getZ() + Math.sin(k++) * 5); m.setPersistenceRequired(); l.addFreshEntity(m); v.put(t, m); }
+        Monstro e = v.get(TipoMonstro.ESCUDEIRO); float ev = e.getMaxHealth(); e.tornarElite(Criatura.BLINDADO); h.assertTrue(e.getMaxHealth() > ev * 1.9 && e.elite() == 4, "elite");
+        h.onEachTick(() -> { c.setHealth(c.getMaxHealth()); v.forEach((t, m) -> { if (m.isAlive()) { m.setTarget(c); if (m.golpe() != 0) bateram.add(t); } }); });
+        h.runAfterDelay(230, () -> { h.assertTrue(bateram.size() == 5, "só atacaram " + bateram); v.values().forEach(m -> { h.assertFalse(m.isAlive() && m.isInvisible() && m.golpe() == 0, "ficou invisível"); m.discard(); }); c.discard(); h.succeed(); });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE) public void temasDaHorda(GameTestHelper h) {
+        for (int n = 2; n < 30; n++) h.assertTrue(Horda.Tema.da(n) != Horda.Tema.da(n + 1), "tema repetido em " + n); for (Horda.Tema t : Horda.Tema.values()) h.assertTrue(Horda.sortear(RandomSource.create(3), 6, 2, 12, t).size() >= 12, "tema " + t); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 60) public void oncaCresce(GameTestHelper h) {
+        ServerPlayer p = heroi(h, Juramento.GUERREIRO); Onca o = Registros.ONCA.create(h.getLevel()); o.moveTo(p.position()); o.tame(p); o.crescer(0); h.getLevel().addFreshEntity(o); float v = o.getMaxHealth(); h.assertFalse(o.adulta(), "filhote"); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COOKED_BEEF, 20)); for (int i = 0; i < 13; i++) o.mobInteract(p, InteractionHand.MAIN_HAND); h.assertTrue(o.adulta() && o.getMaxHealth() > v * 2, "adulta: " + o.crescida()); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); o.mobInteract(p, InteractionHand.MAIN_HAND); h.assertTrue(p.getVehicle() == o, "monta"); p.stopRiding(); o.discard(); fim(p); h.succeed();
     }
 }

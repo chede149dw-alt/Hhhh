@@ -65,6 +65,9 @@ public final class Combate {
         ServerLevel l = j.serverLevel();
         Vec3 olho = j.getEyePosition(), dir = j.getLookAngle();
         aplicarRuna(j, alvo, arma, 4);
+        if (d.proximoForte > 0) { d.proximoForte = 0; ferir(j, alvo, danoBase(j) * 1.5f); Fx.nuvem(l, ParticleTypes.CRIT, alvo.getBoundingBox().getCenter(), 20, 0.3, 0.4); }
+        if (d.eco > 0) j.heal(1);
+        if (br.chede.sinopartido.core.Tempera.de(arma) == 2) d.mana = Math.min(d.manaMax(), d.mana + 1.5f);
         if (d.combo < 3) {
             Fx.corte(l, olho, dir, 2.4, 0.9, d.combo == 1 ? 0.35 : -0.35, d.juramento.cor);
             return;
@@ -89,6 +92,8 @@ public final class Combate {
             }
             default -> { }
         }
+        if (d.caminho == br.chede.sinopartido.core.Caminho.TEMPESTADE) br.chede.sinopartido.entidade.Projetil.lancar(j, br.chede.sinopartido.entidade.Projetil.CRESCENTE, dir, 1.4f, dano, 0xFF9A50);
+        if (br.chede.sinopartido.core.Tempera.de(arma) == 3) Supremas.cadente(j, alvo.position(), dano * 0.9f);
         som(j, net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_CRIT, 1f, 0.8f);
         tremer(j, 0.35f);
     }
@@ -114,10 +119,15 @@ public final class Combate {
     private static boolean defender(ServerPlayer j, DamageSource f, float q) {
         Dados d = Progresso.de(j);
         if (!d.temJuramento() || f.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+        if (d.caminho != br.chede.sinopartido.core.Caminho.BASTIAO && f.getEntity() != null) for (net.minecraft.world.entity.player.Player o : j.level().players()) if (o != j && o.distanceToSqr(j) < 100 && Progresso.de(o).caminho == br.chede.sinopartido.core.Caminho.BASTIAO) {
+            interno = true; try { j.hurt(f, q * 0.85f); } finally { interno = false; }
+            return false;
+        }
         Entity direto = f.getDirectEntity();
         LivingEntity autor = f.getEntity() instanceof LivingEntity v ? v : null;
         if (d.esquiva > 0 && direto != null) {
             d.vigor = Math.min(d.vigorMax(), d.vigor + 15); d.sujo = true;
+            if (d.caminho == br.chede.sinopartido.core.Caminho.BRUMA) d.proximoForte = 80;
             if (autor != null) autor.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2), j);
             som(j, Registros.SOM_ESQUIVA, 1f, 1.4f);
             Fx.anel(j.serverLevel(), j.position().add(0, 1, 0), 1, 0xE8F6FF, 20);
@@ -132,6 +142,7 @@ public final class Combate {
         int janela = JANELA_APARO + (d.juramento == Juramento.GUARDIAO ? 3 : 0);
         if (j.getTicksUsingItem() <= janela) { // aparo perfeito
             d.vigor = Math.min(d.vigorMax(), d.vigor + 25); d.combo = 2; d.comboTempo = 40; d.sujo = true;
+            if (d.caminho == br.chede.sinopartido.core.Caminho.DUELISTA) d.proximoForte = 60;
             som(j, Registros.SOM_APARO, 1.2f, 1f);
             Fx.nuvem(l, ParticleTypes.CRIT, frente, 14, 0.2, 0.4);
             Fx.onda(l, frente, 0.2, 0xFFF0B0, 24);
@@ -153,6 +164,7 @@ public final class Combate {
             return true;
         }
         d.vigor -= custo; d.sujo = true;
+        if (d.caminho == br.chede.sinopartido.core.Caminho.RETALIADOR && autor != null && autor.distanceToSqr(j) < 36) ferir(j, autor, q * 0.4f);
         som(j, net.minecraft.sounds.SoundEvents.SHIELD_BLOCK, 1f, 0.9f + j.getRandom().nextFloat() * 0.2f);
         Fx.nuvem(l, ParticleTypes.CRIT, frente, 4, 0.15, 0.2);
         interno = true;
@@ -181,6 +193,7 @@ public final class Combate {
 
     public static boolean inimigo(LivingEntity autor, Entity e) {
         if (!(e instanceof LivingEntity v) || e == autor || !e.isAlive() || e.isSpectator() || e.isInvulnerable()) return false;
+        if (autor instanceof Companheiro k) return e instanceof net.minecraft.world.entity.monster.Enemy || e == k.getTarget();
         if (e instanceof Companheiro c) return c.dono() != autor && !c.cativo() && c.getTarget() == autor;
         if (e instanceof Morador m) return m.getTarget() == autor;
         if (e instanceof Tatuacu t && t.isTame()) return false;

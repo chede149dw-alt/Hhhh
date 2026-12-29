@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "sinopartido:elmo_sonante"
+  "sinopartido:elmo_sonante",
+  "sinopartido:elmo_veio",
+  "sinopartido:elmo_cadente"
  ]
 }

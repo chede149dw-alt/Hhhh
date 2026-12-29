@@ -1,0 +1,6 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "sinopartido:item/ovo_de_onca_brasa"
+ }
+}

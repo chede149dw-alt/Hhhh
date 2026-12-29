@@ -25,13 +25,15 @@ import java.util.List;
 /** Arma jurada: nunca quebra, cresce com o dono, aceita uma runa. Botão direito guarda e apara. */
 public class ReliquiaItem extends Item {
     public final Juramento juramento;
+    private final double dano, vel, alcance;
+
+    public ItemAttributeModifiers atributosDe(double bonus) { return atributos(dano + bonus, vel, alcance); }
+    @Override public Component getName(ItemStack s) { return br.chede.sinopartido.core.Tempera.nome(s, juramento); }
 
     public ReliquiaItem(Juramento j, double dano, double vel, double alcance) {
         super(props().attributes(atributos(dano, vel, alcance)));
-        this.juramento = j;
+        this.juramento = j; this.dano = dano; this.vel = vel; this.alcance = alcance;
     }
-
-    public ReliquiaItem(Juramento j, Properties p) { super(p); this.juramento = j; }
 
     static Properties props() {
         return new Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().component(DataComponents.UNBREAKABLE, new Unbreakable(false));
@@ -61,6 +63,8 @@ public class ReliquiaItem extends Item {
     @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) {
         t.add(Component.translatable("dica.sinopartido.reliquia", juramento.nome()).withColor(juramento.cor));
         t.add(Component.translatable("dica.sinopartido.golpe." + juramento.id).withStyle(ChatFormatting.GRAY));
+        int q = br.chede.sinopartido.core.Tempera.de(s);
+        t.add(Component.translatable("dica.sinopartido.tempera." + q).withColor(new int[]{0x9AA0B0, 0xE0A850, 0x5FF0D0, 0xFFD98A}[q]));
         int r = s.getOrDefault(Registros.RUNA, 0);
         t.add(r == 0 ? Component.translatable("dica.sinopartido.sem_runa").withStyle(ChatFormatting.DARK_GRAY)
                 : Component.translatable("dica.sinopartido.runa." + r).withStyle(ChatFormatting.LIGHT_PURPLE));

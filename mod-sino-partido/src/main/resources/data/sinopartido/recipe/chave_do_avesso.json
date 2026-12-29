@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EFE",
+  "ECE",
+  " E "
+ ],
+ "key": {
+  "E": {
+   "item": "sinopartido:estilhaco_veio"
+  },
+  "F": {
+   "item": "sinopartido:fragmento_do_sino"
+  },
+  "C": {
+   "item": "sinopartido:ferro_cadente"
+  }
+ },
+ "result": {
+  "id": "sinopartido:chave_do_avesso",
+  "count": 1
+ }
+}

@@ -15,6 +15,9 @@ public class Config {
     public double multiplicadorDeXp = 1.0;
     public int maximoDeCompanheiros = 3;
     public int maximoDeMonstrosPorOnda = 24;
+    public boolean estrelasCadentes = true;
+    public boolean fendasErrantes = true;
+    public double minutosEntreFendasErrantes = 12;
     public boolean sinoNoCeu = true;
     public boolean vozLigada = true;
     public double confiancaMinimaDaVoz = 0.55;

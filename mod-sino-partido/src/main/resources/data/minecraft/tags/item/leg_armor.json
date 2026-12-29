@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "sinopartido:calca_sonante"
+  "sinopartido:calca_sonante",
+  "sinopartido:calca_veio",
+  "sinopartido:calca_cadente"
  ]
 }

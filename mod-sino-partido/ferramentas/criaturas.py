@@ -83,6 +83,72 @@ def monstros():
         m.p('braco_' + n, 'corpo', (12 * s, -14, 0)).c('braco_' + n, -3.5, -4, -4, 7, 9, 8, pd).c('braco_' + n, -4, -6, -4.5, 8, 4, 9, bz).c('braco_' + n, -2.5, 5, -3, 5, 8, 6, Mat('#57504a', 'pedra')).c('braco_' + n, -4.5, 13, -4.5, 9, 9, 9, bz2).c('braco_' + n, -5, 15, -5, 10, 2, 10, bz)
         m.p('perna_' + n, piv=(4.5 * s, 11, 0)).c('perna_' + n, -3, 0, -3, 6, 8, 6, pd).c('perna_' + n, -4, 8, -5, 8, 5, 9, bz2)
     L.append(m)
+    # -------------------------------------------------- FIANDEIRA: aranha-tear de seda luminosa
+    q, os, fi, br = Mat('#4a3f5c', 'quitina', cor2='#352c46', passo=4), Mat('#cdbf9f', 'osso'), Mat('#e8e0f4', 'pano'), Mat('#ff7ad0', 'brilho', emite=True)
+    m = Modelo('fiandeira', 128)
+    m.p('corpo', piv=(0, 14, 0)).c('corpo', -4, -3, -5, 8, 6, 8, q).c('corpo', -3, -4, -4, 6, 1, 6, os)
+    m.p('abdome', 'corpo', (0, -1, 3), (18, 0, 0)).c('abdome', -6, -6, 0, 12, 10, 12, q).c('abdome', -4, -8, 2, 8, 2, 8, fi).c('abdome', -1.5, -6.6, 1, 3, 1, 10, br).c('abdome', -2, -2, 12, 4, 4, 2, fi)
+    for x in (-5, 4): m.c('abdome', x, -11, 3, 1, 5, 1, os).c('abdome', x, -11, 8, 1, 5, 1, os)
+    m.c('abdome', -5, -11.4, 3, 10, 1, 1, os).c('abdome', -5, -11.4, 8, 10, 1, 1, os).c('abdome', -4, -10.6, 3.3, 8, 3, .4, fi)
+    m.p('cabeca', 'corpo', (0, -1, -5)).c('cabeca', -3.5, -3, -5, 7, 6, 5, q, frente=lambda i, e: [px(i, e, x, y, w, w, '#ff7ad0', True) for x, y, w in ((1, 4, 3), (10, 4, 3), (4, 2, 2), (8, 2, 2), (6, 6, 2))])
+    for s, n in ((-1, 'd'), (1, 'e')):
+        m.p('mand' + n, 'cabeca', (2 * s, 2, -5)).c('mand' + n, -1, 0, -1, 2, 4, 2, os)
+        for k in range(4): m.p(f'pata{k}{n}', 'corpo', (4 * s, -1, -4 + k * 2.4), (0, (34 - 24 * k) * s, -34 * s)).c(f'pata{k}{n}', 0 if s > 0 else -9, -1, -1, 9, 2, 2, q).p(f'pe{k}{n}', f'pata{k}{n}', (9 * s, 0, 0), (0, 0, 92 * s)).c(f'pe{k}{n}', 0 if s > 0 else -15, -.5, -.5, 15, 1, 1, os)
+    L.append(m)
+
+    # -------------------------------------------------- ESCUDEIRO OCO: armadura vazia atrás de uma porta de ferro
+    fe, fe2, ch, va = Mat('#69707c', 'metal'), Mat('#4a505c', 'metal'), Mat('#8a5a2c', 'metal'), Mat('#7ad8ff', 'brilho', emite=True)
+    m = Modelo('escudeiro', 128)
+    m.p('corpo', piv=(0, 12, 0)).c('corpo', -5, -12, -3, 10, 8, 6, fe).c('corpo', -4, -4, -2.5, 8, 4, 5, fe2).c('corpo', -2, -10, -3.3, 4, 4, 1, va).c('corpo', -5.4, -1, -3.2, 10.8, 5, 6.4, fe2)
+    m.p('cabeca', 'corpo', (0, -12, 0)).c('cabeca', -4, -8, -4, 8, 8, 8, fe, frente=lambda i, e: (px(i, e, 2, 6, 12, 3, '#0c0f16'), px(i, e, 4, 7, 2, 1, '#7ad8ff', True), px(i, e, 10, 7, 2, 1, '#7ad8ff', True), [px(i, e, 5 + k * 2, 11, 1, 3, '#0c0f16') for k in range(4)])).c('cabeca', -4.4, -8.6, -4.4, 8.8, 2, 8.8, ch).c('cabeca', -.5, -12, -3, 1, 4, 7, Mat('#33587a', 'pelo'))
+    for s, n in ((-1, 'd'), (1, 'e')):
+        m.p('braco_' + n, 'corpo', (6.5 * s, -10, 0)).c('braco_' + n, -2, -2, -2, 4, 11, 4, fe2).c('braco_' + n, -2.8, -3.2, -2.8, 5.6, 4, 5.6, fe).c('braco_' + n, -2.4, 6, -2.4, 4.8, 4, 4.8, ch)
+        m.p('perna_' + n, piv=(2.6 * s, 12, 0)).c('perna_' + n, -2, 0, -2, 4, 12, 4, fe2).c('perna_' + n, -2.4, 6, -2.8, 4.8, 6, 5.2, fe)
+    m.p('porta', 'braco_e', (0, 7, -3)).c('porta', -7, -12, -1.5, 11, 22, 2, fe, frente=lambda i, e: (px(i, e, 10, 12, 2, 20, '#7ad8ff', True), px(i, e, 5, 20, 12, 2, '#7ad8ff', True))).c('porta', -7.6, -12.6, -1.9, 12.2, 2, 2.8, ch).c('porta', -7.6, 8.6, -1.9, 12.2, 2, 2.8, ch)
+    m.p('maca', 'braco_d', (0, 9, 0), (-80, 0, 0)).c('maca', -.8, -11, -.8, 1.6, 15, 1.6, Mat('#5b4030', 'madeira')).c('maca', -2.5, -16, -2.5, 5, 6, 5, fe).c('maca', -3.4, -14, -1, 6.8, 2, 2, ch).c('maca', -1, -14, -3.4, 2, 2, 6.8, ch)
+    L.append(m)
+
+    # -------------------------------------------------- VITRALHO: mariposa de vitral
+    co, ch, br = Mat('#3a3448', 'pelo'), Mat('#1c1a26', 'metal'), Mat('#fff0a0', 'brilho', emite=True)
+    def vitral(i, e):
+        H, W = i.shape[:2]; cs = ('#e0503a', '#f0b030', '#3fa7d6', '#58b368', '#9a5fd0')
+        for y in range(H):
+            for x in range(W):
+                u, v = (x + y // 2) // 6, (y + x // 3) // 5
+                if (x + y // 2) % 6 == 0 or (y + x // 3) % 5 == 0 or y in (0, H - 1) or x in (0, W - 1): px(i, e, x, y, 1, 1, '#1c1a26')
+                else: px(i, e, x, y, 1, 1, cs[(u * 3 + v * 2) % 5], (u + v) % 2 == 0, 1.05)
+    m = Modelo('vitralho', 128)
+    m.p('corpo', piv=(0, 17, 0)).c('corpo', -2, -2, -3, 4, 4, 4, co).c('corpo', -1.5, -1.5, 1, 3, 3, 7, Mat('#4a4058', 'listra', cor2='#2c2838', passo=2)).c('corpo', -.5, -.5, 8, 1, 1, 3, br)
+    m.p('cabeca', 'corpo', (0, 0, -3)).c('cabeca', -1.5, -1.5, -3, 3, 3, 3, co).c('cabeca', -2.2, -1.2, -2.6, 1.4, 2, 2, br).c('cabeca', .8, -1.2, -2.6, 1.4, 2, 2, br)
+    for s, n in ((-1, 'd'), (1, 'e')):
+        m.p('antena_' + n, 'cabeca', (1 * s, -1.5, -2), (-40, 0, 24 * s)).c('antena_' + n, -.3, -5, -.3, .6, 5, .6, ch)
+        m.p('asa1_' + n, 'corpo', (2 * s, -1, -2)).c('asa1_' + n, 0 if s > 0 else -13, -.2, -4, 13, .4, 9, ch, cima=vitral, baixo=vitral)
+        m.p('asa2_' + n, 'corpo', (2 * s, -.6, 3), (0, -18 * s, 0)).c('asa2_' + n, 0 if s > 0 else -9, -.2, -1, 9, .4, 8, ch, cima=vitral, baixo=vitral)
+    L.append(m)
+
+    # -------------------------------------------------- CEIFADOR DE BRUMA
+    ma, ma2, os, br, fo = Mat('#2c3448', 'pano', cor2='#5a6a8a'), Mat('#1e2434', 'pano'), Mat('#d8d0bc', 'osso'), Mat('#b48aff', 'brilho', emite=True), Mat('#a8b4c8', 'metal')
+    m = Modelo('ceifador', 128)
+    m.p('corpo', piv=(0, 2, 0)).c('corpo', -4.5, -4, -2.5, 9, 12, 5, ma).c('corpo', -5.5, -5, -3.2, 11, 5, 6.4, ma2)
+    m.p('manto', 'corpo', (0, 8, 0)).c('manto', -5, 0, -3, 10, 6, 6, ma).p('manto2', 'manto', (0, 6, 0)).c('manto2', -4, 0, -2.4, 8, 5, 5, ma2)
+    for k, x in enumerate((-3.5, -1, 1.5)): m.p(f'trapo{k}', 'manto2', (x + 1, 5, 0)).c(f'trapo{k}', -1, 0, -1.5, 2, 4 + k % 2 * 2, 3, ma)
+    m.p('cabeca', 'corpo', (0, -5, 0)).c('cabeca', -3, -7, -3.4, 6, 7, 6, os, frente=lambda i, e: (olhos('#b48aff', .4, 3, 3, .26)(i, e), px(i, e, 5, 8, 2, 2, '#140f1c'), [px(i, e, 3 + k * 2, 11, 1, 2, '#140f1c') for k in range(4)])).c('cabeca', -4.4, -8.6, -3, 8.8, 9.4, 7.4, ma2).c('cabeca', -4.6, -9, -5, 9.2, 2.4, 3, ma).c('cabeca', -2, -7, 4, 4, 4, 3, ma)
+    for s, n in ((-1, 'd'), (1, 'e')): m.p('braco_' + n, 'corpo', (5.5 * s, -3, 0), (-30, 0, 0)).c('braco_' + n, -2, -1.5, -2, 4, 8, 4, ma).c('braco_' + n, -1, 6, -1, 2, 5, 2, os).c('braco_' + n, -1.4, 10, -1.6, 2.8, 2, 3, os)
+    m.p('foice', 'braco_d', (0, 11, 0), (-60, 0, 0)).c('foice', -.7, -18, -.7, 1.4, 28, 1.4, Mat('#4a3a34', 'madeira')).c('foice', -1.2, -19, -1.2, 2.4, 3, 2.4, br)
+    for k, (y, z, w) in enumerate(((-18.6, -5, 5), (-18, -9.6, 5), (-16.4, -13.4, 4), (-14, -16, 3))): m.c('foice', -.4, y, z, .8, 2.6 - k * .3, w, fo).c('foice', -.5, y + 2.1 - k * .3, z, 1, .6, w, br)
+    L.append(m)
+
+    # -------------------------------------------------- TOUPEIRÃO: escavador de broca
+    pe, pe2, ro, os, br = Mat('#6a5444', 'pelo'), Mat('#4a3a30', 'pelo'), Mat('#7c7468', 'pedra'), Mat('#e0d4b4', 'osso'), Mat('#ffb040', 'brilho', emite=True)
+    m = Modelo('toupeira', 128)
+    m.p('corpo', piv=(0, 15, 0)).c('corpo', -6, -6, -7, 12, 11, 15, pe).c('corpo', -5, -8, -4, 10, 3, 10, ro).c('corpo', -3, -10, -1, 6, 2, 5, ro).c('corpo', -1.5, -9, 1, 3, 1.4, 2, br).c('corpo', -5, 3, -6, 10, 3, 13, pe2)
+    m.p('cabeca', 'corpo', (0, 0, -7)).c('cabeca', -4, -4, -5, 8, 8, 6, pe, frente=lambda i, e: (px(i, e, 2, 4, 2, 2, '#ffb040', True), px(i, e, 12, 4, 2, 2, '#ffb040', True))).p('broca', 'cabeca', (0, 1, -5)).c('broca', -2.5, -2.5, -3, 5, 5, 3, Mat('#e08a8a', 'pele')).c('broca', -1.8, -1.8, -6, 3.6, 3.6, 3, Mat('#a8906a', 'metal')).c('broca', -1, -1, -9, 2, 2, 3, os)
+    for s, n in ((-1, 'd'), (1, 'e')):
+        m.p('braco_' + n, 'corpo', (6 * s, 1, -4), (0, 20 * s, 0)).c('braco_' + n, -1 if s > 0 else -5, -2, -3, 6, 5, 6, pe2)
+        for k in range(3): m.c('braco_' + n, (3.4 if s > 0 else -5) + (0 if s > 0 else .2), -1.6 + k * 1.7, -7.4, 1.4, 1.3, 5, os)
+        m.p('perna_' + n, 'corpo', (4 * s, 4, 5)).c('perna_' + n, -2, 0, -2, 4, 5, 5, pe2)
+    m.p('cauda', 'corpo', (0, 1, 8)).c('cauda', -1, -1, 0, 2, 2, 6, Mat('#e08a8a', 'pele'))
+    L.append(m)
     return L
 
 def chefes():
@@ -166,6 +232,21 @@ def chefes():
         m.p(n, ant, (0, 0, 16) if i == 0 else (0, 0, 9), (-6 if i < 3 else 5, 0, 0)).c(n, -w / 2, -w / 2, 0, w, w, 10, es if i % 2 == 0 else es2).c(n, -1, -w / 2 - 3, 2, 2, 3, 5, br if i % 2 == 0 else os); ant = n
     m.p('ponta', ant, (0, 0, 9)).c('ponta', -5, -.5, 0, 10, 1, 4, br).c('ponta', -1.5, -1.5, 0, 3, 3, 9, br)
     L.append(m)
+    # -------------------------------------------------- MAPINGUARI, titã da mata: um olho só e a boca na barriga
+    pe, pe2, mu, os, br, go = Mat('#5a3826', 'pelo'), Mat('#3c2418', 'pelo'), Mat('#55703a', 'pelo'), Mat('#e6d8b0', 'osso'), Mat('#ff5a3a', 'brilho', emite=True), Mat('#8a2a2e', 'pele')
+    m = Modelo('mapinguari', 256)
+    def bocarra(i, e):
+        H, W = i.shape[:2]; px(i, e, 4, 6, W - 8, H - 12, '#2a0a10'); px(i, e, 8, H // 2 - 1, W - 16, 4, '#ff5a3a', True)
+        for x in range(5, W - 6, 4): px(i, e, x, 6, 3, 4 + x % 3, '#e6d8b0'); px(i, e, x + 1, H - 11 - x % 3, 3, 5 + x % 3, '#e6d8b0')
+    m.p('corpo', piv=(0, 4, 0)).c('corpo', -13, -24, -8, 26, 16, 17, pe).c('corpo', -11, -9, -8, 22, 14, 16, pe2).c('corpo', -9, -8, -9.4, 18, 11, 2, go, frente=bocarra).c('corpo', -14, -26, -6, 28, 6, 15, mu).c('corpo', -10, -22, 8, 20, 18, 4, pe2)
+    for i, (x, y, r) in enumerate(((-8, -26, -30), (0, -27, -20), (8, -26, -34), (-5, -18, -60), (5, -18, -60))): m.p(f'tufo{i}', 'corpo', (x, y, 6), (r, 0, x * 2)).c(f'tufo{i}', -2.5, -7, -1.5, 5, 8, 3, mu if i % 2 else pe)
+    m.p('cabeca', 'corpo', (0, -23, -6)).c('cabeca', -6, -9, -8, 12, 11, 11, pe, frente=lambda i, e: (px(i, e, 6, 5, 12, 9, '#140a0c'), px(i, e, 7, 6, 10, 7, '#ffd24a', True), px(i, e, 10, 6, 4, 7, '#140a0c'), px(i, e, 11, 7, 2, 2, '#ffffff', True))).c('cabeca', -7, -10.6, -8.8, 14, 4, 4, pe2).c('cabeca', -4.5, -.6, -10, 9, 4, 5, Mat('#4a2e20', 'pele')).c('cabeca', -4, 3, -9.6, 1.4, 2.6, 1.4, os).c('cabeca', 2.6, 3, -9.6, 1.4, 2.6, 1.4, os)
+    for s, n in ((-1, 'd'), (1, 'e')):
+        m.p('chifre_' + n, 'cabeca', (5 * s, -8, -2), (0, 0, 38 * s)).c('chifre_' + n, -1.5, -8, -1.5, 3, 8, 3, Mat('#6a5a40', 'madeira')).c('chifre_' + n, -1 + s * 1.4, -11, -1, 2, 5, 2, Mat('#7f9f4a', 'pelo'))
+        m.p('braco_' + n, 'corpo', (14 * s, -20, 0)).c('braco_' + n, -4.5, -4, -5, 9, 16, 10, pe).c('braco_' + n, -5, -5.4, -5.4, 10, 5, 10.8, mu).p('ante_' + n, 'braco_' + n, (0, 11, 0), (-18, 0, 0)).c('ante_' + n, -5, 0, -5, 10, 17, 10, pe2).c('ante_' + n, -5.6, 14, -6, 11.2, 7, 11, pe)
+        for k in range(4): m.c('ante_' + n, -5 + k * 2.8, 20, -8, 2, 3, 7, os)
+        m.p('perna_' + n, piv=(6.5 * s, 9, 0)).c('perna_' + n, -4.5, -2, -5, 9, 11, 10, pe2).c('perna_' + n, -5.4, 8, -5, 10.8, 7, 14, pe).c('perna_' + n, -4.6, 12, 7, 9.2, 3, 4, os)
+    L.append(m)
     return L
 
 def bichos():
@@ -182,6 +263,23 @@ def bichos():
     m.p('cauda', 'corpo', (0, 1, 13), (-20, 0, 0)).c('cauda', -2.5, -2.5, 0, 5, 5, 6, ca2).p('cauda2', 'cauda', (0, 0, 6), (16, 0, 0)).c('cauda2', -1.5, -1.5, 0, 3, 3, 8, ca2)
     m.p('bola', piv=(0, 13, 0))
     for w, h, d in ((20, 14, 14), (14, 20, 14), (14, 14, 20), (18, 18, 18)): m.c('bola', -w / 2, -h / 2, -d / 2, w, h, d, ca2 if w != 18 else ca)
+    L.append(m)
+
+    # -------------------------------------------------- ONÇA-BRASA: pintas acesas e crina de fogo
+    pr, br, cl, os = Mat('#d8842e', 'pelo'), Mat('#ffb040', 'brilho', emite=True), Mat('#f4dcae', 'pelo'), Mat('#f4ecd0', 'osso')
+    def pintas(i, e):
+        H, W = i.shape[:2]; g = np.random.default_rng(W * 7 + H)
+        for _ in range(W * H // 34): x, y = g.integers(1, max(2, W - 3)), g.integers(1, max(2, H - 3)); px(i, e, x, y, 3, 2, '#3a1c14'); px(i, e, x + 1, y, 1, 1, '#ff9a3a', True)
+    P = dict(esq=pintas, dir=pintas, cima=pintas, costas=pintas)
+    m = Modelo('onca_brasa', 128)
+    m.p('corpo', piv=(0, 11, 0)).c('corpo', -4.5, -5, -10, 9, 10, 11, pr, **P).c('corpo', -4, -4, 1, 8, 9, 10, pr, **P).c('corpo', -3, 4.4, -9, 6, 1.4, 18, cl)
+    for i, z in enumerate((-10, -7, -4, -1, 2)): m.p(f'crina{i}', 'corpo', (0, -4.6, z), (-34, 0, (-1) ** i * 8)).c(f'crina{i}', -1.5, -[7, 6, 5, 4, 3][i], -1, 3, [7, 6, 5, 4, 3][i], 2, br)
+    m.p('cabeca', 'corpo', (0, -3, -10)).c('cabeca', -4, -4.4, -6, 8, 8, 7, pr, frente=lambda i, e: (olhos('#ffd24a', .36, 3, 2, .24)(i, e), px(i, e, 6, 0, 4, 3, '#ff9a3a', True)), cima=pintas).c('cabeca', -2.5, -.4, -9, 5, 4, 4, cl, frente=lambda i, e: (px(i, e, 3, 0, 4, 2, '#3a1c1c'), px(i, e, 1, 5, 8, 1, '#5a2a20'))).c('cabeca', -4.6, -1, -4, 1, 4, 3, cl).c('cabeca', 3.6, -1, -4, 1, 4, 3, cl)
+    m.p('queixo', 'cabeca', (0, 3, -4)).c('queixo', -2, 0, -4.6, 4, 1.4, 5, cl).c('queixo', -1.6, -1, -4.4, .8, 1.4, .8, os).c('queixo', .8, -1, -4.4, .8, 1.4, .8, os)
+    for s, n in ((-1, 'd'), (1, 'e')):
+        m.p('orelha_' + n, 'cabeca', (3 * s, -4, -1), (0, 0, 18 * s)).c('orelha_' + n, -1.4, -2.6, -.5, 2.8, 3, 1.2, pr, frente=lambda i, e: px(i, e, 2, 2, 2, 3, '#3a1c14'))
+        for f, z in (('f', -7), ('t', 8)): m.p(f'perna_{f}{n}', 'corpo', (3 * s, 3, z)).c(f'perna_{f}{n}', -1.8, -1, -2, 3.6, 8, 4, pr, **P).c(f'perna_{f}{n}', -2.2, 7, -3.4, 4.4, 3, 5.4, Mat('#3a2018', 'pelo')).c(f'perna_{f}{n}', -1.6, 8.6, -4, 3.2, 1, 1, br)
+    m.p('cauda', 'corpo', (0, -3, 11), (-34, 0, 0)).c('cauda', -1.2, -1.2, 0, 2.4, 2.4, 8, pr, **P).p('cauda2', 'cauda', (0, 0, 8), (40, 0, 0)).c('cauda2', -1, -1, 0, 2, 2, 7, pr).c('cauda2', -1.8, -1.8, 6, 3.6, 3.6, 4, br)
     L.append(m)
 
     # sino que paira no céu
@@ -210,6 +308,8 @@ ROUPAS = {  # tronco, detalhe, calça, bota, acento
     'cidadao': ('#5f8f86', '#e6dcc0', '#5a4a3c', '#3c2c24', '#c99a4a'), 'ferreiro': ('#7a4a30', '#3c3230', '#4a4038', '#2c2422', '#d07a34'), 'mago': ('#4a3f86', '#7fe0d8', '#332b5c', '#2a2244', '#e0c060'),
     'mercador': ('#b05a3a', '#f0d8a0', '#5a3a4a', '#3c2430', '#e8b84a'), 'guilda': ('#2f6a5a', '#d8c088', '#3a3a34', '#2a2420', '#e0c060'), 'rei': ('#8a2f3f', '#f4ead0', '#4a2434', '#3a2028', '#f0c040'),
     'guarda': ('#6f7a8a', '#3fb6a8', '#4a5260', '#363c48', '#d0d8e0'), 'estalajadeiro': ('#a8783c', '#f4ead0', '#5a4632', '#3a2c20', '#7fae5a'), 'carcereiro': ('#3a3036', '#8a2a2a', '#2c262c', '#1c181c', '#9a9aa4'),
+    'armeiro': ('#5a4a7a', '#d8c8a0', '#3a3448', '#241f30', '#d8a83e'), 'arena': ('#9a4a2a', '#e8d0a0', '#4a3028', '#2c1c18', '#e8b84a'),
+    'sombra': ('#2a2436', '#7a3f8a', '#241f2e', '#16121c', '#b48aff'),
     'cativo': ('#a89878', '#8a7a5c', '#8a7a5c', None, '#7a7a84'), 'viajante': ('#4f6f9a', '#e8d8b0', '#4a4038', '#6a4630', '#e0b050')}
 
 class Papel:  # marcador de material resolvido por roupa
@@ -288,8 +388,8 @@ def vestir(nome, P):
     tipo = 'metal' if nome == 'guarda' else 'pano'
     r = dict(T=Mat(t, tipo), K=Mat(k, 'pano'), B=Mat(b, 'pano') if b else P, braco=P if nome in ('ferreiro', 'cativo') else Mat(t, tipo), manga=Mat(d if nome in ('guilda', 'estalajadeiro', 'mercador') else t, tipo, cor2=a if luxo else None), punho=Mat(a, 'metal') if nome not in ('cativo', 'cidadao') else None,
              cinto=Mat(b or '#6a5a40', 'pano'), fivela=Mat(a, 'metal') if nome != 'cativo' else None, gola=Mat(d, 'pano') if nome not in ('cativo', 'ferreiro') else None, faixa=Mat(a if luxo else d, 'pano') if nome in ('rei', 'mago', 'guilda', 'viajante', 'mercador') else None,
-             saia=Mat(t, 'pano', cor2=a) if luxo or nome == 'guilda' else None, ombro=Mat(a if nome != 'guarda' else '#8a96a8', 'metal') if nome in ('guarda', 'rei', 'carcereiro', 'viajante') else None,
-             coroa=Mat('#f0c040', 'metal') if nome == 'rei' else None, elmo=Mat('#8a96a8', 'metal') if nome == 'guarda' else Mat('#3a3036', 'pano') if nome == 'carcereiro' else None, penacho=Mat('#3fb6a8', 'pelo') if nome == 'guarda' else None,
-             aba=Mat(t, 'pano') if nome == 'mago' else Mat('#d8b468', 'madeira') if nome == 'mercador' else None, cone=Mat(t, 'pano', cor2='#e0c060') if nome == 'mago' else None, avental=Mat('#5a3a28', 'pano') if nome == 'ferreiro' else Mat('#f0e8d0', 'pano') if nome == 'estalajadeiro' else None,
-             capa=Mat('#7a2436', 'pano', cor2='#f0c040') if nome == 'rei' else Mat('#3a6a5a', 'pano') if nome == 'viajante' else Mat('#2f8f86', 'pano') if nome == 'guarda' else None, grilhao=Mat('#7a7a84', 'metal') if nome == 'cativo' else None)
+             saia=Mat(t, 'pano', cor2=a) if luxo or nome == 'guilda' else None, ombro=Mat(a if nome != 'guarda' else '#8a96a8', 'metal') if nome in ('guarda', 'rei', 'carcereiro', 'viajante', 'armeiro', 'arena') else None,
+             coroa=Mat('#f0c040', 'metal') if nome == 'rei' else None, elmo=Mat('#8a96a8', 'metal') if nome == 'guarda' else Mat('#3a3036', 'pano') if nome == 'carcereiro' else Mat('#2a2436', 'pano') if nome == 'sombra' else None, penacho=Mat('#3fb6a8', 'pelo') if nome == 'guarda' else None,
+             aba=Mat(t, 'pano') if nome == 'mago' else Mat('#d8b468', 'madeira') if nome == 'mercador' else None, cone=Mat(t, 'pano', cor2='#e0c060') if nome == 'mago' else None, avental=Mat('#5a3a28' if nome == 'ferreiro' else '#3a3048', 'pano') if nome in ('ferreiro', 'armeiro') else Mat('#f0e8d0', 'pano') if nome == 'estalajadeiro' else None,
+             capa=Mat('#7a2436', 'pano', cor2='#f0c040') if nome == 'rei' else Mat('#3a6a5a', 'pano') if nome == 'viajante' else Mat('#3a2a4a', 'pano', cor2='#b48aff') if nome == 'sombra' else Mat('#2f8f86', 'pano') if nome == 'guarda' else None, grilhao=Mat('#7a7a84', 'metal') if nome == 'cativo' else None)
     return lambda m: r.get(m.nome) if isinstance(m, Papel) else m

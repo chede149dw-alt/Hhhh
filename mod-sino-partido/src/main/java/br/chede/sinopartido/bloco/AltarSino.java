@@ -44,7 +44,7 @@ public class AltarSino extends Block {
         if (w.getDifficulty() == Difficulty.PEACEFUL || !w.getEntitiesOfClass(Chefe.class, new AABB(p).inflate(64)).isEmpty()) { j.displayClientMessage(Component.translatable("msg.sinopartido.altar_nao"), true); return ItemInteractionResult.CONSUME; }
         i.consume(CUSTO, j);
         TipoChefe t = TipoChefe.values()[w.random.nextInt(4)];
-        for (TipoChefe x : TipoChefe.values()) if ((d.fragmentos & (1 << x.ordinal())) == 0) { t = x; break; }
+        for (TipoChefe x : TipoChefe.values()) if (x.ordinal() < TipoChefe.ARAUTOS && (d.fragmentos & (1 << x.ordinal())) == 0) { t = x; break; }
         TipoChefe escolhido = t;
         w.playSound(null, p, Registros.SOM_BADALADA, SoundSource.BLOCKS, 2f, 0.6f);
         for (int k = 0; k < 6; k++) { int kk = k; Agenda.em(w, 1 + k * 10, () -> { Fx.onda(w, Vec3.atCenterOf(p).add(0, 0.6, 0), 0.2 + kk * 0.08, escolhido.cor2, 40); Fx.coluna(w, Vec3.atBottomCenterOf(p), 4 + kk, escolhido.cor2, 40); }); }

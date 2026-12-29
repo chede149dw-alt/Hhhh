@@ -27,7 +27,10 @@ public class ElixirItem extends Item {
         if (e instanceof ServerPlayer j) {
             Dados d = Progresso.de(j);
             if (tipo == 0) j.heal(8 + j.getMaxHealth() * 0.2f);
-            else { d.mana = Math.min(d.manaMax(), d.mana + 50 + d.manaMax() * 0.2f); d.sujo = true; }
+            else if (tipo == 1) { d.mana = Math.min(d.manaMax(), d.mana + 50 + d.manaMax() * 0.2f); d.sujo = true; }
+            else if (tipo == 2) j.addEffect(new net.minecraft.world.effect.MobEffectInstance(br.chede.sinopartido.Registros.FURIA, 900, 1));
+            else if (tipo == 3) { j.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 900, 1)); j.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION, 900, 1)); }
+            else { for (var x : java.util.List.copyOf(j.getActiveEffects())) if (!x.getEffect().value().isBeneficial()) j.removeEffect(x.getEffect()); d.rachadura = Math.max(0, d.rachadura - 25); Progresso.aplicarAtributos(j, d); d.sujo = true; }
             s.consume(1, j);
         }
         return s;

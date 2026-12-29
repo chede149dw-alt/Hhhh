@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bowl"
+  },
+  {
+   "item": "minecraft:honey_bottle"
+  },
+  {
+   "item": "sinopartido:estilhaco_veio"
+  }
+ ],
+ "result": {
+  "id": "sinopartido:unguento",
+  "count": 1
+ }
+}

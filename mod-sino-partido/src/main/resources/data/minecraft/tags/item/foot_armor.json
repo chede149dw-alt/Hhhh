@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "sinopartido:botas_sonante"
+  "sinopartido:botas_sonante",
+  "sinopartido:botas_veio",
+  "sinopartido:botas_cadente"
  ]
 }

@@ -25,9 +25,15 @@ public class Dados {
     public int libertos;           // cativos libertados
     public Missao missao;
     public int missoesFeitas;
+    public Missao missaoReal;              // capítulo em andamento da campanha
+    public int[] campanha = new int[4];    // capítulos concluídos por reino
+    public Caminho caminho = Caminho.NENHUM;
+    public float rachadura;                // preço do Eco Rachado, 0 a 100
+    public int arenas;
 
     // --- estado que não precisa ser salvo ---
     public int[] recargaHab = new int[3];
+    public int recargaSuprema, recargaDupla, eco, proximoForte, conjunto;
     public int[] recargaFeitico = new int[32];
     public int combo, comboTempo, esquiva, esquivaRecarga, guardaTempo, semVigor, provocar;
     public float veioAqui;
@@ -51,6 +57,8 @@ public class Dados {
         t.putInt("feiticos", feiticos); t.putInt("fragmentos", fragmentos); t.putIntArray("reputacao", reputacao.clone()); t.putIntArray("premios", premios.clone());
         t.putInt("badaladas", badaladas); t.putInt("libertos", libertos); t.putInt("missoes", missoesFeitas);
         if (missao != null) t.put("missao", missao.salvar());
+        if (missaoReal != null) t.put("missaoReal", missaoReal.salvar());
+        t.putIntArray("campanha", campanha.clone()); t.putInt("caminho", caminho.ordinal()); t.putFloat("rachadura", rachadura); t.putInt("arenas", arenas);
         return t;
     }
 
@@ -64,7 +72,8 @@ public class Dados {
         d.reputacao = Arrays.copyOf(t.getIntArray("reputacao"), 4);
         d.premios = Arrays.copyOf(t.getIntArray("premios"), 4);
         d.badaladas = t.getInt("badaladas"); d.libertos = t.getInt("libertos"); d.missoesFeitas = t.getInt("missoes");
-        d.missao = Missao.ler(t.getCompound("missao"));
+        d.missao = Missao.ler(t.getCompound("missao")); d.missaoReal = Missao.ler(t.getCompound("missaoReal"));
+        d.campanha = Arrays.copyOf(t.getIntArray("campanha"), 4); d.caminho = Caminho.de(t.getInt("caminho")); d.rachadura = t.getFloat("rachadura"); d.arenas = t.getInt("arenas");
         return d;
     }
 
@@ -72,14 +81,14 @@ public class Dados {
     public CompoundTag paraCliente() {
         CompoundTag t = salvar();
         t.putIntArray("rh", recargaHab.clone()); t.putIntArray("rf", recargaFeitico.clone());
-        t.putInt("combo", combo); t.putFloat("veioAqui", veioAqui); t.putInt("semVigor", semVigor);
+        t.putInt("combo", combo); t.putFloat("veioAqui", veioAqui); t.putInt("semVigor", semVigor); t.putInt("rs", recargaSuprema); t.putInt("rd", recargaDupla); t.putInt("eco", eco);
         return t;
     }
 
     public static Dados doServidor(CompoundTag t) {
         Dados d = ler(t);
         d.recargaHab = Arrays.copyOf(t.getIntArray("rh"), 3); d.recargaFeitico = Arrays.copyOf(t.getIntArray("rf"), 32);
-        d.combo = t.getInt("combo"); d.veioAqui = t.getFloat("veioAqui"); d.semVigor = t.getInt("semVigor");
+        d.combo = t.getInt("combo"); d.veioAqui = t.getFloat("veioAqui"); d.semVigor = t.getInt("semVigor"); d.recargaSuprema = t.getInt("rs"); d.recargaDupla = t.getInt("rd"); d.eco = t.getInt("eco");
         return d;
     }
 }

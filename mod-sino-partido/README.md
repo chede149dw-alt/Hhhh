@@ -7,7 +7,7 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 ## Instalar
 
 1. Instale o [Fabric Loader](https://fabricmc.net/use/installer/) para a versão **1.21.1**.
-2. Coloque na pasta `mods` o `sino-partido-1.0.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
+2. Coloque na pasta `mods` o `sino-partido-1.1.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
 3. Entre num mundo **novo**, para as cidades poderem gerar. Em multijogador, o servidor e todos os jogadores precisam do mod.
 
 ## O que tem
@@ -24,7 +24,23 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 | Companheiros | cativos das caravanas de grilhões: pague o resgate ou vença os carcereiros, e quem for solto pode lutar ao seu lado |
 | Hordas | ondas que escalam com o número da badalada, o seu nível e o tamanho do grupo |
 | Chefes | Vorgrun, Boiúna, Zuarana e Ignaroc, com 3 fases e golpes sempre anunciados |
-| Extras | contratos, runas, armadura sonante, montaria Tatuaçu, tesouros |
+| Extras | contratos, runas, montaria Tatuaçu, tesouros |
+
+### Novidades da 1.1
+
+| Sistema | Resumo |
+|---|---|
+| Relíquias | 4 têmperas por arma, refino até +10 e um golpe supremo na têmpera Cadente |
+| Estrelas cadentes | caem à noite, abrem crateras e trazem Ferro Cadente |
+| Missões reais | 4 campanhas de 5 capítulos, dadas pelos soberanos |
+| Cidades vivas | moradores com rotina, conversas e pedidos; gente nova chega quando alguém falta |
+| Moedas | coroa (25 dobrões), Armeiro Real, armaduras do Veio e Cadente, arena com aposta |
+| Mercado das Sombras | audição, ficha e resgate de cativos |
+| Companheiros | atributos, traço, equipamento, feitiços ensinados por você |
+| Magia conjunta | 8 feitiços em dupla com companheiros e coro entre jogadores |
+| Hordas | 6 temas, 5 monstros novos, elites, cerco às cidades, fendas errantes e o titã Mapinguari |
+| Segundo Juramento | 8 caminhos no nível 20 |
+| Mundo | sua própria vila com plantas de construção, Onça-Brasa e a dimensão Avesso |
 
 ## Controles
 
@@ -36,6 +52,9 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 | **Alt esquerdo** | esquivar |
 | **R / G / H** | habilidades (níveis 1, 5 e 12) |
 | **K** | Livro do Juramentado: atributos, feitiços, reinos e guia |
+| **J** | golpe supremo (têmpera Cadente) |
+| **U** | feitiço em dupla (ou fale `vem comigo`) |
+| **N** | Eco Rachado |
 | Botão direito | defender, aparar ou puxar o arco |
 
 ## Feitiços
@@ -46,7 +65,7 @@ A voz é reconhecida no próprio computador, sem internet, e o microfone só abr
 
 ## Comandos (operador)
 
-`/sino horda [número]` · `/sino proxima <segundos>` · `/sino encerrar` · `/sino nivel <n>` · `/sino chefe <nome>` · `/sino feiticos` · `/sino companheiro <espécie>` · `/sino recomecar`
+`/sino horda [número]` · `/sino proxima <segundos>` · `/sino encerrar` · `/sino nivel <n>` · `/sino chefe <nome>` · `/sino feiticos` · `/sino companheiro <espécie>` · `/sino recomecar` · `/sino estrela` · `/sino fenda` · `/sino tempera <0-3>` · `/sino avesso`
 
 ## Ajustes
 
@@ -55,7 +74,7 @@ A voz é reconhecida no próprio computador, sem internet, e o microfone só abr
 ## Desenvolver
 
 ```bash
-gradle build                                   # gera build/libs/sino-partido-1.0.0.jar
+gradle build                                   # gera build/libs/sino-partido-1.1.0.jar
 ferramentas/jogar.sh testes                    # testes automáticos dentro do jogo
 ferramentas/jogar.sh ui,bichos,povos           # joga sozinho e tira fotos (Linux com Xvfb)
 gradle jogoReal -Proteiro=testes               # os mesmos testes no jar final

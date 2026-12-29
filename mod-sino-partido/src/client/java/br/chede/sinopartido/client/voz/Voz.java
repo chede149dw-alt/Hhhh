@@ -97,7 +97,7 @@ public final class Voz {
     }
 
     public static String gramatica() {
-        JsonArray a = new JsonArray(); for (Feitico f : Feitico.values()) a.add(f.palavras); a.add("[unk]"); return a.toString();
+        JsonArray a = new JsonArray(); for (Feitico f : Feitico.values()) a.add(f.palavras); a.add("vem comigo"); a.add("[unk]"); return a.toString();
     }
 
     /** Descarta palavras com confiança baixa. */
@@ -107,6 +107,7 @@ public final class Voz {
         // a frase completa de um feitiço já é prova forte, mesmo com confiança menor
         String inteira = o.get("text").getAsString().replace("[unk]", "").trim();
         for (Feitico f : Feitico.values()) if (inteira.equals(f.palavras)) return inteira;
+        if (inteira.equals("vem comigo")) return inteira;
         StringBuilder b = new StringBuilder();
         for (JsonElement e : o.getAsJsonArray("result")) { JsonObject p = e.getAsJsonObject(); if (p.get("conf").getAsDouble() >= Config.ATUAL.confiancaMinimaDaVoz && !p.get("word").getAsString().equals("[unk]")) b.append(p.get("word").getAsString()).append(' '); }
         return b.toString().trim();

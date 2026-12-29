@@ -22,7 +22,7 @@ import net.minecraft.world.phys.*;
 
 /** Projétil único para lâminas de vento, chamas, meteoros, orbes e ferrões. */
 public class Projetil extends Projectile {
-    public static final int CHAMA = 0, CRESCENTE = 1, METEORO = 2, ORBE = 3, FERRAO = 4, FLECHA = 5;
+    public static final int CHAMA = 0, CRESCENTE = 1, METEORO = 2, ORBE = 3, FERRAO = 4, FLECHA = 5, TEIA = 6, COMETA = 7;
     private static final EntityDataAccessor<Integer> FORMA = SynchedEntityData.defineId(Projetil.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> COR = SynchedEntityData.defineId(Projetil.class, EntityDataSerializers.INT);
     private float dano = 4;
@@ -79,20 +79,21 @@ public class Projetil extends Projectile {
         boolean ok = v.hurt(d == null ? damageSources().magic() : d instanceof Criatura ? damageSources().mobProjectile(this, d) : forma() == CRESCENTE && d instanceof net.minecraft.world.entity.player.Player p && cor() == 0xFF9A50 ? damageSources().playerAttack(p) : damageSources().indirectMagic(this, d), dano);
         if (!ok) return;
         if (forma() == CHAMA) v.igniteForSeconds(4);
+        if (forma() == TEIA) v.addEffect(new MobEffectInstance(Registros.ENRAIZADO, 40), d);
         if (forma() == FERRAO) v.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), d);
     }
 
-    @Override protected void onHitEntity(EntityHitResult r) { super.onHitEntity(r); if (r.getEntity() instanceof LivingEntity v && forma() != METEORO) atingir(v); }
+    @Override protected void onHitEntity(EntityHitResult r) { super.onHitEntity(r); if (r.getEntity() instanceof LivingEntity v && forma() != METEORO && forma() != COMETA) atingir(v); }
 
     @Override protected void onHit(HitResult r) {
         super.onHit(r);
         if (!(level() instanceof ServerLevel l) || isRemoved()) return;
         if (forma() == CRESCENTE && r.getType() == HitResult.Type.ENTITY) return;
         Vec3 c = r.getLocation();
-        if (forma() == METEORO) {
-            Fx.onda(l, c.add(0, 0.2, 0), 0.3, 0xFF7A2E, 36); Fx.nuvem(l, ParticleTypes.EXPLOSION, c, 1, 0, 0); Fx.nuvem(l, ParticleTypes.LAVA, c, 10, 0.5, 0.1);
+        if (forma() == METEORO || forma() == COMETA) {
+            Fx.onda(l, c.add(0, 0.2, 0), 0.3, cor(), 36); Fx.nuvem(l, ParticleTypes.EXPLOSION, c, 1, 0, 0); Fx.nuvem(l, forma() == COMETA ? Fx.cor(0xFFD98A) : ParticleTypes.LAVA, c, 12, 0.5, 0.1);
             l.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 0.8f, 1.2f);
-            if (getOwner() instanceof LivingEntity d) for (LivingEntity v : Combate.perto(d, c, 3)) { Combate.ferirMagico(d, this, v, dano); v.igniteForSeconds(4); }
+            if (getOwner() instanceof LivingEntity d) for (LivingEntity v : Combate.perto(d, c, 3)) { Combate.ferirMagico(d, this, v, dano); if (forma() == METEORO) v.igniteForSeconds(4); }
         } else Fx.nuvem(l, Fx.cor(cor()), c, 16, 0.15, 0.12);
         discard();
     }

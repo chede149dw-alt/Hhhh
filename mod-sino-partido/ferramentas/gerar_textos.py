@@ -1,5 +1,6 @@
 """Textos do mod (pt_br). Os mesmos textos servem de reserva para os outros idiomas."""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'sinopartido', 'lang')
 T = {}
 def b(p, d): 
@@ -64,13 +65,15 @@ b('fala.sinopartido.', {'sair': 'Até logo.', 'negociar': 'Quero ver suas mercad
 G = [('Primeiros passos', 'Use a Bússola dos Reinos para achar uma cidade. Lá há guilda, ferreiro, mago, estalagem e o soberano.'), ('Combate', 'Três golpes seguidos soltam um golpe final. Segure o botão direito para defender; apertar no instante do impacto é um aparo perfeito e atordoa. [%2$s] esquiva e ignora dano por um momento. Tudo gasta vigor.'), ('Magia por voz', 'Segure [%1$s], fale a frase do feitiço e solte. O reconhecimento é feito no seu computador, sem internet. Sem microfone, segure [%3$s], aponte e solte.'),
  ('Veios do dragão', 'Linhas de energia cortam o mundo e brotam em rocha turquesa. Perto delas a mana volta rápido e a carga do veio enche. Tocar o Olho do Veio, nos santuários, enche tudo. A carga paga os feitiços mais fortes.'), ('Badaladas', 'O contador no canto mostra quando o sino toca. Cada badalada traz mais ondas e monstros mais fortes, conforme o seu nível. A cada três vem um arauto.'), ('Arautos', 'Todo golpe de chefe avisa antes: círculos vermelhos no chão mostram onde sair. Também dá para chamá-los no Altar do Sino com 8 Essências da Fenda.'),
  ('Companheiros', 'Nas caravanas de grilhões, pague o resgate ou vença os carcereiros. Quem é solto pode seguir com você: luta, ganha nível e aceita armas, armaduras e comida. Companheiros caem feridos, mas não morrem.'), ('Reinos e reputação', 'Contratos, doações e vitórias aumentam a reputação, que baixa preços e libera presentes do soberano, entre eles o apito da montaria Tatuaçu.'), ('Runas e metal sonante', 'Runas mudam os golpes da relíquia e vêm de chefes, ferreiros e santuários. O minério sonante, no subsolo, vira a armadura Sonante.')]
+from textos_novos import novos
+G += novos(b, T)
 for i, (t, d) in enumerate(G): T[f'guia.sinopartido.{i}.t'] = t; T[f'guia.sinopartido.{i}'] = d
 if __name__ == '__main__':
     os.makedirs(A, exist_ok=True)
     for l in ('pt_br', 'pt_pt', 'en_us'): json.dump(T, open(f'{A}/{l}.json', 'w'), ensure_ascii=False, indent=1)
     import re, glob
     R = os.path.join(A, '..', '..', '..', '..', '..'); fontes = ''.join(open(f).read() for f in glob.glob(f'{R}/**/*.java', recursive=True)); falta = set()
-    for k in re.findall(r'"((?:msg|horda|voz|hud|tela|dica|bussola|missao)\.sinopartido\.[a-z0-9_.]*[a-z0-9])"', fontes): 
+    for k in re.findall(r'"((?:msg|horda|voz|hud|tela|dica|bussola|missao|arena|evento|traco|ensino|caminho|campanha)\.sinopartido\.[a-z0-9_.]*[a-z0-9])"', fontes): 
         if k not in T: falta.add(k)
     for k in re.findall(r'(?:\.op\(\d+(?: \+ i)?|dizer\(j), "([a-z_.]+)"', fontes): 
         if 'fala.sinopartido.' + k not in T: falta.add('fala ' + k)

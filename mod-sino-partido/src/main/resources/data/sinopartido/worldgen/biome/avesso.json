@@ -1,0 +1,89 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.5,
+ "downfall": 0.4,
+ "effects": {
+  "sky_color": 1713216,
+  "fog_color": 2050648,
+  "water_color": 4184256,
+  "water_fog_color": 1002056,
+  "grass_color": 4165510,
+  "foliage_color": 6971312,
+  "particle": {
+   "options": {
+    "type": "minecraft:warped_spore"
+   },
+   "probability": 0.006
+  },
+  "ambient_sound": "minecraft:ambient.warped_forest.loop"
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "sinopartido:estilhaco",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "sinopartido:ceifador",
+    "weight": 18,
+    "minCount": 1,
+    "maxCount": 2
+   },
+   {
+    "type": "sinopartido:vitralho",
+    "weight": 30,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "sinopartido:lamparino",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 2
+   },
+   {
+    "type": "sinopartido:fiandeira",
+    "weight": 18,
+    "minCount": 1,
+    "maxCount": 2
+   },
+   {
+    "type": "sinopartido:badalo",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+   }
+  ],
+  "creature": [],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "sinopartido:veio_avesso"
+  ],
+  [],
+  [],
+  [],
+  [
+   "sinopartido:ferro_avesso"
+  ],
+  [],
+  [],
+  [
+   "minecraft:patch_grass_forest",
+   "minecraft:trees_flower_forest"
+  ],
+  []
+ ]
+}

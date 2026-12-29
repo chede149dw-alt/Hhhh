@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "sinopartido:coroa"
+  }
+ ],
+ "result": {
+  "id": "sinopartido:dobrao",
+  "count": 25
+ }
+}

@@ -42,13 +42,18 @@ import java.util.Optional;
 
 /** Gente dos reinos: reis, artesãos, guardas, a guilda e o carcereiro das caravanas. */
 public class Morador extends PathfinderMob implements Merchant, Conversavel {
-    public enum Oficio { CIDADAO, FERREIRO, MAGO, MERCADOR, GUILDA, REI, GUARDA, ESTALAJADEIRO, CARCEREIRO;
+    public enum Oficio { CIDADAO, FERREIRO, MAGO, MERCADOR, GUILDA, REI, GUARDA, ESTALAJADEIRO, CARCEREIRO, ARMEIRO, ARENA, SOMBRA;
         public String id() { return name().toLowerCase(java.util.Locale.ROOT); } }
 
     private static final EntityDataAccessor<Integer> OFICIO = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> POVO = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> REINO = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> VAR = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> BALAO = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> PEDE = SynchedEntityData.defineId(Morador.class, EntityDataSerializers.BOOLEAN);
+    private int balaoResta; private int pedido = -1; private long proximoPedido;
+    /** Favores do dia: item, quantidade e pagamento. */
+    private static final Object[][] FAVORES = {{Items.BREAD, 6, 9}, {Items.APPLE, 5, 8}, {Items.WHITE_WOOL, 4, 8}, {Items.OAK_LOG, 12, 9}, {Items.COAL, 10, 10}, {Items.LEATHER, 3, 9}, {Items.COOKED_BEEF, 4, 10}, {Items.STRING, 6, 9}, {Items.GLASS_BOTTLE, 5, 8}, {Items.PAPER, 6, 8}};
     private @Nullable Player cliente;
     private @Nullable MerchantOffers ofertas;
     private long reabastece;
@@ -56,10 +61,16 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
     public Morador(EntityType<? extends PathfinderMob> t, Level l) { super(t, l); setPersistenceRequired(); }
 
     public static AttributeSupplier.Builder atributos() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 5).add(Attributes.FOLLOW_RANGE, 24).add(Attributes.STEP_HEIGHT, 1);
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 5).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.STEP_HEIGHT, 1);
     }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(OFICIO, 0); b.define(POVO, 0); b.define(REINO, 0); b.define(VAR, 0); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(OFICIO, 0); b.define(POVO, 0); b.define(REINO, 0); b.define(VAR, 0); b.define(BALAO, 0); b.define(PEDE, false); }
+    public int balao() { return entityData.get(BALAO); }
+    public void balao(int k, int ticks) { entityData.set(BALAO, k); balaoResta = ticks; }
+    public boolean pede() { return entityData.get(PEDE); }
+    boolean ocupado() { return cliente != null; }
+    boolean anda() { return oficio() == Oficio.CIDADAO || oficio() == Oficio.GUARDA && !fixo; }
+    private boolean fixo;
 
     public Oficio oficio() { return Oficio.values()[Math.floorMod(entityData.get(OFICIO), Oficio.values().length)]; }
     public Especie povo() { return Especie.de(entityData.get(POVO)); }
@@ -72,6 +83,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
             getAttribute(Attributes.MAX_HEALTH).setBaseValue(o == Oficio.GUARDA ? 50 : 70);
             getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(o == Oficio.GUARDA ? 8 : 7);
             setHealth(getMaxHealth());
+            fixo = o == Oficio.GUARDA && getRandom().nextInt(3) == 0;
             setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(o == Oficio.GUARDA ? Items.IRON_SWORD : Items.IRON_AXE));
             setDropChance(EquipmentSlot.MAINHAND, 0);
         }
@@ -85,6 +97,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8, 1.1, 1.4) { @Override public boolean canUse() { return !lutador() && super.canUse(); } });
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25, true) { @Override public boolean canUse() { return lutador() && super.canUse(); } });
         goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.9));
+        goalSelector.addGoal(4, new Rotina(this));
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.7) { @Override public boolean canUse() { return cliente == null && super.canUse(); } });
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 7));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -92,7 +105,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false, e -> oficio() == Oficio.GUARDA && e instanceof net.minecraft.world.entity.monster.Enemy && !(e instanceof net.minecraft.world.entity.monster.Creeper)));
     }
 
-    private boolean lutador() { return oficio() == Oficio.GUARDA || oficio() == Oficio.CARCEREIRO; }
+    private boolean lutador() { return oficio() == Oficio.GUARDA || oficio() == Oficio.CARCEREIRO || oficio() == Oficio.ARENA; }
 
     // ---------------------------------------------------------------- conversa
     @Override public InteractionResult mobInteract(Player p, InteractionHand m) {
@@ -105,10 +118,17 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         Dados d = Progresso.de(j);
         int rep = d.reputacao[reino().ordinal()];
         Oficio o = oficio();
-        if (rep <= -50 && o != Oficio.CARCEREIRO) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.malvisto", reino().nome())).op(0, "sair")); return; }
+        if (rep <= -50 && o != Oficio.CARCEREIRO && o != Oficio.SOMBRA) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.malvisto", reino().nome())).op(0, "sair")); return; }
         Fala f = new Fala(Component.translatable("fala.sinopartido." + o.id() + "." + (o == Oficio.CIDADAO ? Math.floorMod(getId(), 6) : 0), j.getDisplayName(), reino().nome()));
         switch (o) {
-            case FERREIRO, MAGO, MERCADOR -> f.op(1, "negociar");
+            case MAGO, MERCADOR, ARMEIRO -> f.op(1, "negociar");
+            case FERREIRO -> { f.op(1, "negociar").op(30, "temperar").op(31, "refinar"); }
+            case ARENA -> { if (br.chede.sinopartido.mundo.Arena.lutando(j)) f = new Fala(Component.translatable("fala.sinopartido.arena.lutando")); else f.op(35, "apostar", 10).op(36, "apostar", 30).op(37, "apostar", 80); }
+            case SOMBRA -> {
+                f.op(1, "negociar"); List<Companheiro> c = cativos();
+                for (int i = 0; i < Math.min(5, c.size()); i++) f.op(40 + i, "cativo_ver", c.get(i).getName(), c.get(i).especie().nome(), c.get(i).nivel(), c.get(i).nota());
+            }
+            case CIDADAO -> { if (pede() && pedido >= 0) { Object[] q = FAVORES[pedido]; f = new Fala(Component.translatable("fala.sinopartido.favor", (int) q[1], ((Item) q[0]).getDescription(), (int) q[2])); f.op(33, "favor_entregar"); } }
             case ESTALAJADEIRO -> f.op(1, "negociar").op(2, "descansar", 4);
             case GUILDA -> {
                 if (d.missao == null) f.op(3, "pedir_missao");
@@ -117,7 +137,10 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
             }
             case REI -> {
                 f = new Fala(Component.translatable("fala.sinopartido.rei." + reino().id, j.getDisplayName()).append("\n\n").append(Component.translatable("fala.sinopartido.rei.rep", rep)));
-                f.op(6, "doar", 10).op(7, "recompensa").op(8, "sobre_sino");
+                if (d.missaoReal != null && d.missaoReal.reino == reino().ordinal()) f.op(11, "real_entregar", d.missaoReal.texto()).op(12, "real_desistir");
+                else if (d.missaoReal != null && d.missaoReal.tipo == Missao.MENSAGEIRO && d.missaoReal.alvo.equals(reino().id)) f.op(13, "real_mensagem", Reino.de(d.missaoReal.reino).nome());
+                else if (d.missaoReal == null && d.campanha[reino().ordinal()] < Campanha.CAPITULOS) f.op(10, "real_pedir", d.campanha[reino().ordinal()] + 1, Campanha.CAPITULOS);
+                f.op(14, "comprar_planta").op(6, "doar", 10).op(7, "recompensa").op(8, "sobre_sino");
             }
             case CARCEREIRO -> {
                 List<Companheiro> c = cativos();
@@ -138,14 +161,29 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         Oficio of = oficio();
         if (o == 0) { Conversavel.fechar(j); return; }
         if (o == 1 && vende()) { Conversavel.fechar(j); abrirLoja(j); return; }
-        if (o == 2 && of == Oficio.ESTALAJADEIRO && pagar(j, 4)) { j.heal(j.getMaxHealth()); j.getFoodData().eat(20, 1f); d.mana = d.manaMax(); d.vigor = d.vigorMax(); d.sujo = true; Fx.coluna((ServerLevel) level(), j.position(), 2, 0xFFE27A, 30); dizer(j, "descansou"); return; }
+        if (o == 2 && of == Oficio.ESTALAJADEIRO && pagar(j, 4)) { j.heal(j.getMaxHealth()); j.getFoodData().eat(20, 1f); d.mana = d.manaMax(); d.vigor = d.vigorMax(); d.rachadura = 0; Progresso.aplicarAtributos(j, d); d.sujo = true; Fx.coluna((ServerLevel) level(), j.position(), 2, 0xFFE27A, 30); dizer(j, "descansou"); return; }
         if (of == Oficio.GUILDA) switch (o) {
             case 3 -> { if (d.missao == null) { d.missao = sortear(j, d); d.sujo = true; Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.guilda.nova", d.missao.texto(), d.missao.moedas, d.missao.xp)).op(0, "aceitar").op(5, "recusar")); } return; }
             case 4 -> { entregar(j, d); return; }
             case 5 -> { d.missao = null; d.sujo = true; dizer(j, "missao_largada"); return; }
             default -> { }
         }
+        if (of == Oficio.CIDADAO && o == 33 && pedido >= 0) {
+            Object[] q = FAVORES[pedido]; Item i = (Item) q[0]; int n = (int) q[1];
+            if (j.getInventory().countItem(i) < n) { dizer(j, "favor_falta"); return; }
+            tirar(j, i, n); Carteira.dar(j, (int) q[2]); Progresso.ganharXp(j, 20 + d.nivel * 3); Progresso.reputacao(j, reino(), 2); entityData.set(PEDE, false); pedido = -1; proximoPedido = level().getGameTime() + 24000; dizer(j, "favor_feito", (int) q[2]); return;
+        }
+        if (of == Oficio.FERREIRO && o >= 30 && o <= 32) { forjar(j, d, o); return; }
+        if (of == Oficio.FERREIRO && o == 34) { temperar(j, d); return; }
+        if (of == Oficio.ARENA && o >= 35 && o <= 37) { int a = new int[]{10, 30, 80}[o - 35]; if (!br.chede.sinopartido.mundo.Arena.lutando(j) && pagar(j, a)) { Conversavel.fechar(j); br.chede.sinopartido.mundo.Arena.comecar(j, blockPosition(), a); } return; }
+        if (of == Oficio.SOMBRA && o >= 40 && o < 45) { List<Companheiro> c = cativos(); if (o - 40 < c.size()) c.get(o - 40).audicao(j); return; }
         if (of == Oficio.REI) switch (o) {
+            case 10 -> { real(j, d, r); return; }
+            case 11 -> { realEntregar(j, d, r); return; }
+            case 12 -> { if (d.missaoReal != null && d.missaoReal.reino == r) { d.missaoReal = null; d.sujo = true; } dizer(j, "real_largada"); return; }
+            case 13 -> { Progresso.marcar(j, Missao.MENSAGEIRO, reino().id); dizer(j, "real_recado"); return; }
+            case 14 -> { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.plantas")).op(50, "planta", Component.translatable("item.sinopartido.planta_casa"), 45).op(51, "planta", Component.translatable("item.sinopartido.planta_horta"), 30).op(52, "planta", Component.translatable("item.sinopartido.planta_feira"), 70).op(53, "planta", Component.translatable("item.sinopartido.planta_ferreiro"), 110).op(54, "planta", Component.translatable("item.sinopartido.planta_torre_mago"), 140).op(55, "planta", Component.translatable("item.sinopartido.planta_estalagem"), 130).op(0, "sair")); return; }
+            case 50, 51, 52, 53, 54, 55 -> { int k = o - 50; if (pagar(j, new int[]{45, 30, 70, 110, 140, 130}[k])) { j.getInventory().placeItemBackInInventory(new ItemStack(Registros.PLANTAS.get(new String[]{"casa", "horta", "feira", "ferreiro", "torre_mago", "estalagem"}[k]))); dizer(j, "planta_feita"); } return; }
             case 6 -> { if (pagar(j, 10)) { Progresso.reputacao(j, reino(), 3); falar(j); } return; }
             case 7 -> { recompensar(j, d, r); return; }
             case 8 -> { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.rei.sino")).op(0, "sair")); return; }
@@ -159,7 +197,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         }
     }
 
-    private boolean vende() { return switch (oficio()) { case FERREIRO, MAGO, MERCADOR, ESTALAJADEIRO, GUILDA -> true; default -> false; }; }
+    private boolean vende() { return switch (oficio()) { case FERREIRO, MAGO, MERCADOR, ESTALAJADEIRO, GUILDA, ARMEIRO, SOMBRA -> true; default -> false; }; }
     private void dizer(ServerPlayer j, String k, Object... a) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido." + k, a)).op(0, "sair")); }
 
     static int contar(ServerPlayer j, String item) { return j.getInventory().countItem(BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(item))); }
@@ -167,11 +205,64 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
     static void tirar(ServerPlayer j, Item i, int n) { j.getInventory().clearOrCountMatchingItems(s -> s.is(i), n, j.inventoryMenu.getCraftSlots()); }
 
     boolean pagar(ServerPlayer j, int n) {
-        if (j.isCreative()) return true;
-        if (j.getInventory().countItem(Registros.DOBRAO) < n) { dizer(j, "sem_dobroes", n); return false; }
-        tirar(j, Registros.DOBRAO, n);
+        if (j.hasInfiniteMaterials()) return true;
+        if (!Carteira.pagar(j, n)) { dizer(j, "sem_dobroes", n); return false; }
         playSound(SoundEvents.CHAIN_PLACE, 0.8f, 1.6f);
         return true;
+    }
+
+    // ---------------------------------------------------------------- forja
+    private void forjar(ServerPlayer j, Dados d, int o) {
+        ItemStack s = j.getMainHandItem();
+        if (!(s.getItem() instanceof br.chede.sinopartido.item.ReliquiaItem)) { dizer(j, "forja_mao"); return; }
+        int t = Tempera.de(s), f = Tempera.refino(s);
+        if (o == 30) {
+            if (t >= Tempera.CADENTE) { dizer(j, "forja_topo"); return; }
+            Component mat = Component.empty(); for (ItemStack c : Tempera.custo(t + 1)) mat = mat.copy().append(mat.getString().isEmpty() ? "" : ", ").append(c.getCount() + "× ").append(c.getHoverName());
+            Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.forja_custo", Component.translatable("reliquia.sinopartido." + ((br.chede.sinopartido.item.ReliquiaItem) s.getItem()).juramento.id + "." + (t + 1)), mat, Tempera.PRECO[t + 1], Tempera.NIVEL[t + 1])).op(34, "forja_sim").op(0, "sair")); return;
+        }
+        if (f >= Tempera.REFINO_MAX) { dizer(j, "refino_topo"); return; }
+        if (o == 31) { Conversavel.mostrar(j, this, new Fala(Component.translatable("fala.sinopartido.refino_custo", f + 1, Tempera.precoRefino(f), 1 + f / 3, Registros.LINGOTE_SONANTE.getDescription(), Math.round(Tempera.chanceRefino(f) * 100))).op(32, "refino_sim").op(0, "sair")); return; }
+        int n = 1 + f / 3;
+        if (!j.hasInfiniteMaterials() && j.getInventory().countItem(Registros.LINGOTE_SONANTE) < n) { dizer(j, "forja_falta"); return; }
+        if (!pagar(j, Tempera.precoRefino(f))) return;
+        if (!j.hasInfiniteMaterials()) tirar(j, Registros.LINGOTE_SONANTE, n);
+        boolean ok = random.nextDouble() < Tempera.chanceRefino(f);
+        if (ok) Tempera.aplicar(s, t, f + 1);
+        playSound(ok ? SoundEvents.SMITHING_TABLE_USE : SoundEvents.ANVIL_LAND, 1f, ok ? 1.2f : 0.6f); Fx.nuvem((ServerLevel) level(), Fx.cor(ok ? 0xF2D35B : 0x6A6A78), j.position().add(0, 1.2, 0), 24, 0.4, 0.1);
+        Conversavel.mostrar(j, this, new Fala(Component.translatable(ok ? "fala.sinopartido.refino_ok" : "fala.sinopartido.refino_ruim", ok ? f + 1 : f)).op(31, "refinar").op(0, "sair"));
+    }
+
+    private void temperar(ServerPlayer j, Dados d) {
+        ItemStack s = j.getMainHandItem();
+        if (!(s.getItem() instanceof br.chede.sinopartido.item.ReliquiaItem) || Tempera.de(s) >= Tempera.CADENTE) { dizer(j, "forja_mao"); return; }
+        int t = Tempera.de(s) + 1;
+        if (d.nivel < Tempera.NIVEL[t]) { dizer(j, "forja_nivel", Tempera.NIVEL[t]); return; }
+        if (!j.hasInfiniteMaterials()) for (ItemStack c : Tempera.custo(t)) if (j.getInventory().countItem(c.getItem()) < c.getCount()) { dizer(j, "forja_falta"); return; }
+        if (!pagar(j, Tempera.PRECO[t])) return;
+        if (!j.hasInfiniteMaterials()) for (ItemStack c : Tempera.custo(t)) tirar(j, c.getItem(), c.getCount());
+        Tempera.aplicar(s, t, Tempera.refino(s)); d.sujo = true;
+        ServerLevel l = (ServerLevel) level(); playSound(Registros.SOM_BADALADA, 1f, 1.4f); Fx.coluna(l, j.position(), 5, new int[]{0, 0xE0A850, 0x5FF0D0, 0xFFD98A}[t], 90); Fx.onda(l, j.position().add(0, 0.3, 0), 0.4, 0xFFD98A, 60);
+        dizer(j, "forja_ok", s.getHoverName());
+    }
+
+    // ---------------------------------------------------------------- campanha do soberano
+    private void real(ServerPlayer j, Dados d, int r) {
+        if (d.missaoReal != null || d.campanha[r] >= Campanha.CAPITULOS) return;
+        d.missaoReal = Campanha.capitulo(reino(), d.campanha[r]); d.sujo = true;
+        Conversavel.mostrar(j, this, new Fala(Component.translatable("campanha.sinopartido." + reino().id + "." + (d.campanha[r] + 1), j.getDisplayName()).append("\n\n").append(Component.translatable("fala.sinopartido.real_objetivo", d.missaoReal.texto(), d.missaoReal.moedas, d.missaoReal.xp).withStyle(ChatFormatting.GOLD))).op(0, "aceitar").op(12, "recusar"));
+    }
+
+    private void realEntregar(ServerPlayer j, Dados d, int r) {
+        Missao m = d.missaoReal;
+        if (m == null || m.reino != r) return;
+        if (m.entrega ? contar(j, m.alvo) < m.total : m.feito < m.total) { dizer(j, "real_falta", m.texto(), m.entrega ? contar(j, m.alvo) : m.feito, m.total); return; }
+        if (m.entrega) tirar(j, BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(m.alvo)), m.total);
+        int i = d.campanha[r]++; d.missaoReal = null; d.sujo = true;
+        ItemStack p = Campanha.premio(reino(), i); Component n = p.getHoverName(); int q = p.getCount();
+        Carteira.dar(j, m.moedas); j.getInventory().placeItemBackInInventory(p); Progresso.ganharXp(j, m.xp); Progresso.reputacao(j, reino(), 10);
+        Conversavel.mostrar(j, this, new Fala(Component.translatable("campanha.sinopartido." + reino().id + "." + (i + 1) + ".fim").append("\n\n").append(Component.translatable("fala.sinopartido.real_premio", m.moedas, m.xp, q, n).withStyle(ChatFormatting.GOLD))).op(d.campanha[r] < Campanha.CAPITULOS ? 10 : 0, d.campanha[r] < Campanha.CAPITULOS ? "real_proxima" : "sair"));
+        level().playSound(null, blockPosition(), Registros.SOM_NIVEL, getSoundSource(), 1f, 1f);
     }
 
     // ---------------------------------------------------------------- missões
@@ -188,6 +279,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
             EntityType<?>[] op = {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER, Registros.MONSTROS.get(TipoMonstro.RASTEJO), Registros.MONSTROS.get(TipoMonstro.ESTILHACO), Registros.MONSTROS.get(TipoMonstro.LAMPARINO)};
             m.alvo = BuiltInRegistries.ENTITY_TYPE.getKey(op[random.nextInt(op.length)]).toString(); m.total = Math.min(20, 4 + random.nextInt(4) + f);
         }
+        m.tipo = m.entrega ? Missao.ENTREGA : Missao.CACA;
         m.moedas = 8 + m.total + f * 4; m.xp = 40 + d.nivel * 14;
         return m;
     }
@@ -199,7 +291,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         if (m.entrega ? contar(j, m.alvo) < m.total : m.feito < m.total) { dizer(j, "guilda.falta"); return; }
         if (item != null) tirar(j, item, m.total);
         d.missao = null; d.missoesFeitas++; d.sujo = true;
-        j.getInventory().placeItemBackInInventory(new ItemStack(Registros.DOBRAO, Math.min(64, m.moedas)));
+        Carteira.dar(j, m.moedas);
         Progresso.ganharXp(j, m.xp);
         Progresso.reputacao(j, Reino.de(m.reino), 6);
         dizer(j, "guilda.paga", m.moedas, m.xp);
@@ -238,6 +330,8 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         if (preco > 64) return new MerchantOffer(new ItemCost(Registros.DOBRAO, 64), Optional.of(new ItemCost(Registros.DOBRAO, Math.min(64, preco - 64))), s, 4, 0, 0);
         return new MerchantOffer(new ItemCost(Registros.DOBRAO, preco), s, 12, 0, 0);
     }
+    private static MerchantOffer coroas(Item i, int n, int c) { return new MerchantOffer(new ItemCost(Registros.COROA, c), new ItemStack(i, n), 6, 0, 0); }
+    private static MerchantOffer coroas(Item i, int c, Item mais, int n) { return new MerchantOffer(new ItemCost(Registros.COROA, c), Optional.of(new ItemCost(mais, n)), new ItemStack(i), 2, 0, 0); }
     private static MerchantOffer compra(Item i, int n, int paga) { return new MerchantOffer(new ItemCost(i, n), new ItemStack(Registros.DOBRAO, paga), 16, 0, 0); }
 
     @Override public MerchantOffers getOffers() {
@@ -252,7 +346,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
                 o.add(new MerchantOffer(new ItemCost(Registros.DOBRAO, 48), Optional.of(new ItemCost(Registros.FRAGMENTO, 1)), new ItemStack(runa), 2, 0, 0));
             }
             case MAGO -> {
-                o.add(compra(Registros.ESTILHACO_VEIO, 6, 3)); o.add(compra(Registros.ESSENCIA, 4, 3)); o.add(vende(Registros.POCAO_MANA, 1, 4));
+                o.add(compra(Registros.ESTILHACO_VEIO, 6, 3)); o.add(compra(Registros.ESSENCIA, 4, 3)); o.add(vende(Registros.POCAO_MANA, 1, 4)); o.add(vende(Registros.ELIXIR_PEDRA, 1, 10)); o.add(vende(Registros.UNGUENTO, 1, 7));
                 for (Feitico f : Feitico.values()) if (!f.porNivel && f != Feitico.DRAGAO_ANTIGO && (f.ordinal() + reino().ordinal()) % 2 == 0) o.add(vende(PergaminhoItem.de(f), 18 + f.nivel * 3));
             }
             case MERCADOR -> {
@@ -263,6 +357,16 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
                     case ORMHALD -> { o.add(compra(Items.LEATHER, 6, 2)); o.add(vende(Items.DIAMOND, 1, 22)); o.add(vende(Items.PACKED_ICE, 16, 4)); }
                     case IGARAUNA -> { o.add(compra(Items.COCOA_BEANS, 12, 2)); o.add(vende(Items.EXPERIENCE_BOTTLE, 2, 6)); o.add(vende(Items.GOLDEN_APPLE, 1, 14)); o.add(vende(Items.SLIME_BALL, 6, 4)); }
                 }
+            }
+            case ARMEIRO -> {
+                o.add(new MerchantOffer(new ItemCost(Registros.DOBRAO, Carteira.COROA), new ItemStack(Registros.COROA), 64, 0, 0)); o.add(new MerchantOffer(new ItemCost(Registros.COROA), new ItemStack(Registros.DOBRAO, Carteira.COROA), 64, 0, 0));
+                o.add(coroas(Registros.ELMO_VEIO, 1, 3)); o.add(coroas(Registros.PEITORAL_VEIO, 1, 5)); o.add(coroas(Registros.CALCA_VEIO, 1, 4)); o.add(coroas(Registros.BOTAS_VEIO, 1, 3));
+                o.add(coroas(Registros.ELMO_CADENTE, 7, Registros.LINGOTE_CADENTE, 2)); o.add(coroas(Registros.PEITORAL_CADENTE, 11, Registros.LINGOTE_CADENTE, 4)); o.add(coroas(Registros.CALCA_CADENTE, 9, Registros.LINGOTE_CADENTE, 3)); o.add(coroas(Registros.BOTAS_CADENTE, 7, Registros.LINGOTE_CADENTE, 2));
+                o.add(coroas(Items.DIAMOND_SWORD, 1, 3)); o.add(coroas(Items.TRIDENT, 1, 6)); o.add(coroas(Items.BOW, 1, 1)); o.add(coroas(Items.DIAMOND_CHESTPLATE, 1, 6));
+            }
+            case SOMBRA -> {
+                o.add(coroas(Registros.OVO_ONCA, 1, 5)); o.add(coroas(Registros.CORNETA, 1, 2)); o.add(coroas(Registros.FERRO_CADENTE, 1, 3)); o.add(coroas(Registros.RUNA_PENUMBRA, 1, 4)); o.add(coroas(Registros.CHAVE_AVESSO, 8, Registros.FRAGMENTO, 1));
+                o.add(vende(PergaminhoItem.de(Feitico.FOME_DA_SOMBRA), 60)); o.add(vende(PergaminhoItem.de(Feitico.MANTO_DA_NOITE), 45)); o.add(vende(Registros.ELIXIR_FURIA, 2, 12)); o.add(compra(Registros.ESSENCIA, 2, 3)); o.add(compra(Registros.FRAGMENTO, 1, 40));
             }
             case ESTALAJADEIRO -> { o.add(vende(Items.BREAD, 6, 1)); o.add(vende(Items.COOKED_BEEF, 6, 3)); o.add(vende(Items.HONEY_BOTTLE, 2, 2)); o.add(vende(Items.CAKE, 1, 4)); o.add(compra(Items.COD, 8, 2)); }
             case GUILDA -> { o.add(compra(Registros.ESSENCIA, 3, 2)); o.add(vende(Registros.BUSSOLA, 1, 8)); o.add(vende(Registros.POCAO_VIDA, 3, 11)); o.add(vende(Items.NAME_TAG, 1, 10)); }
@@ -287,12 +391,14 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         super.customServerAiStep();
         if (cliente != null && (!cliente.isAlive() || cliente.distanceToSqr(this) > 100 || !(cliente.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu))) cliente = null;
         if (tickCount % 100 == 0 && getHealth() < getMaxHealth()) heal(2);
+        if (balaoResta > 0 && --balaoResta == 0) entityData.set(BALAO, 0);
+        if (oficio() == Oficio.CIDADAO && tickCount % 200 == 0 && !pede() && level().getGameTime() > proximoPedido && random.nextInt(14) == 0 && level().isDay()) { pedido = random.nextInt(FAVORES.length); entityData.set(PEDE, true); }
         if (!hasRestriction()) restrictTo(blockPosition(), oficio() == Oficio.GUARDA || oficio() == Oficio.CIDADAO ? 22 : oficio() == Oficio.CARCEREIRO ? 6 : 4);
     }
 
     @Override public boolean hurt(DamageSource s, float q) {
         boolean r = super.hurt(s, q);
-        if (r && s.getEntity() instanceof ServerPlayer j && oficio() != Oficio.CARCEREIRO) Progresso.reputacao(j, reino(), -5);
+        if (r && s.getEntity() instanceof ServerPlayer j && oficio() != Oficio.CARCEREIRO && oficio() != Oficio.SOMBRA) Progresso.reputacao(j, reino(), -5);
         return r;
     }
 
@@ -314,12 +420,12 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
 
     @Override public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
-        t.putInt("oficio", oficio().ordinal()); t.putInt("povo", povo().ordinal()); t.putInt("reino", reino().ordinal()); t.putInt("var", variacao());
+        t.putInt("oficio", oficio().ordinal()); t.putInt("povo", povo().ordinal()); t.putInt("reino", reino().ordinal()); t.putInt("var", variacao()); t.putBoolean("fixo", fixo); t.putInt("pedido", pede() ? pedido : -1); t.putLong("proxPedido", proximoPedido);
         if (hasRestriction()) { t.putIntArray("casa", new int[]{getRestrictCenter().getX(), getRestrictCenter().getY(), getRestrictCenter().getZ()}); t.putFloat("raio", getRestrictRadius()); }
     }
     @Override public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
-        entityData.set(OFICIO, t.getInt("oficio")); entityData.set(POVO, t.getInt("povo")); entityData.set(REINO, t.getInt("reino")); entityData.set(VAR, t.getInt("var"));
+        entityData.set(OFICIO, t.getInt("oficio")); entityData.set(POVO, t.getInt("povo")); entityData.set(REINO, t.getInt("reino")); entityData.set(VAR, t.getInt("var")); fixo = t.getBoolean("fixo"); proximoPedido = t.getLong("proxPedido"); pedido = t.contains("pedido") ? t.getInt("pedido") : -1; if (pedido >= FAVORES.length) pedido = -1; entityData.set(PEDE, pedido >= 0);
         int[] c = t.getIntArray("casa");
         if (c.length == 3) restrictTo(new net.minecraft.core.BlockPos(c[0], c[1], c[2]), (int) t.getFloat("raio"));
     }

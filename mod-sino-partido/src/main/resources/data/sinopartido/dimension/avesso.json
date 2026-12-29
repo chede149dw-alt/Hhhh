@@ -1,0 +1,11 @@
+{
+ "type": "sinopartido:avesso",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "minecraft:floating_islands",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "sinopartido:avesso"
+  }
+ }
+}

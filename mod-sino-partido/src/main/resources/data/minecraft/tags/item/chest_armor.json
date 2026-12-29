@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "sinopartido:peitoral_sonante"
+  "sinopartido:peitoral_sonante",
+  "sinopartido:peitoral_veio",
+  "sinopartido:peitoral_cadente"
  ]
 }

@@ -40,6 +40,7 @@ public final class Conjuracao {
         d.mana -= f.mana; d.veio -= f.veio; d.recargaFeitico[qual] = f.recarga; d.sujo = true;
         float p = d.poderMagico() * (voz ? 1.25f : 1f);
         ServerLevel l = j.serverLevel();
+        p *= coro(j, l, f);
         Fx.anel(l, j.position().add(0, 0.1, 0), 1.3, f.cor, 28);
         Fx.nuvem(l, Registros.NOTA, j.position().add(0, 0.5, 0), voz ? 14 : 6, 0.9, 0.02);
         Combate.som(j, Registros.SOM_CONJURA, 0.9f, 0.9f + (f.ordinal() % 5) * 0.08f);
@@ -47,6 +48,17 @@ public final class Conjuracao {
         if (voz) j.displayClientMessage(Component.literal("« " + f.palavras + " »").withColor(f.cor), true);
         efeito(j, d, l, f, p);
         return true;
+    }
+
+    private record Voz(java.util.UUID quem, long quando, net.minecraft.world.phys.Vec3 onde) {}
+    private static final java.util.Map<Feitico, Voz> ULTIMAS = new java.util.EnumMap<>(Feitico.class);
+    /** Magia em coro: outra pessoa no mesmo feitiço em até 4 s dobra o poder; um companheiro curandeiro por perto ajuda um pouco. */
+    private static float coro(ServerPlayer j, ServerLevel l, Feitico f) {
+        long t = l.getGameTime(); Voz v = ULTIMAS.put(f, new Voz(j.getUUID(), t, j.position()));
+        if (v != null && !v.quem.equals(j.getUUID()) && t - v.quando >= 0 && t - v.quando <= 80 && v.onde.distanceToSqr(j.position()) < 400) {
+            j.displayClientMessage(Component.translatable("msg.sinopartido.coro"), false); Fx.anel(l, j.position().add(0, 0.2, 0), 4, f.cor, 90); Fx.coluna(l, j.position(), 7, f.cor, 80); return 2f;
+        }
+        return l.getEntitiesOfClass(Companheiro.class, new AABB(j.blockPosition()).inflate(8), c -> c.papel() == Companheiro.Papel.CURA && !c.cativo() && !c.ferido() && j.getUUID().equals(c.donoId())).isEmpty() ? 1f : 1.15f;
     }
 
     private static boolean aviso(ServerPlayer j, Component c) { j.displayClientMessage(c, true); return false; }
@@ -57,7 +69,7 @@ public final class Conjuracao {
         return v;
     }
 
-    private static void efeito(ServerPlayer j, Dados d, ServerLevel l, Feitico f, float p) {
+    static void efeito(ServerPlayer j, Dados d, ServerLevel l, Feitico f, float p) {
         Vec3 dir = j.getLookAngle(), olho = j.getEyePosition();
         switch (f) {
             case CHAMA -> { Projetil.lancar(j, Projetil.CHAMA, dir, 1.6f, 6 * p, f.cor); Combate.som(j, SoundEvents.BLAZE_SHOOT, 0.7f, 1.2f); }
