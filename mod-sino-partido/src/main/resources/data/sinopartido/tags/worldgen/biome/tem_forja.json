@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:snowy_plains",
+  "minecraft:taiga",
+  "minecraft:snowy_taiga",
+  "minecraft:old_growth_pine_taiga",
+  "minecraft:old_growth_spruce_taiga",
+  "minecraft:windswept_hills",
+  "minecraft:windswept_gravelly_hills",
+  "minecraft:grove",
+  "minecraft:stony_peaks"
+ ]
+}

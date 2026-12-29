@@ -7,7 +7,7 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 ## Instalar
 
 1. Instale o [Fabric Loader](https://fabricmc.net/use/installer/) para a versão **1.21.1**.
-2. Coloque na pasta `mods` o `sino-partido-1.2.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
+2. Coloque na pasta `mods` o `sino-partido-1.5.0.jar` e a [Fabric API](https://modrinth.com/mod/fabric-api) para 1.21.1.
 3. Entre num mundo **novo**, para as cidades poderem gerar. Em multijogador, o servidor e todos os jogadores precisam do mod.
 
 ## O que tem
@@ -41,6 +41,33 @@ Mod de RPG original para **Minecraft Java 1.21.1 (Fabric)**. Um sino gigante e r
 | Hordas | 6 temas, 5 monstros novos, elites, cerco às cidades, fendas errantes e o titã Mapinguari |
 | Segundo Juramento | 8 caminhos no nível 20 |
 | Mundo | sua própria vila com plantas de construção, Onça-Brasa e a dimensão Avesso |
+
+### Novidades da 1.5: Perigo
+
+| Sistema | Resumo |
+|---|---|
+| Masmorras | 4 temas, plantas sorteadas, salas seladas, enigma das sinetas, espinhos, passagens secretas, chave e salão do chefe. A bússola aponta o caminho |
+| 5 chefes | Dom Ossamenta, Oráculo de Vidro, Fornalha Viva, Cupinzeira e Reverso (chamado pelo Altar do Sino no Avesso) |
+| Talismãs | Um por chefe, funcionam na outra mão |
+| Ampulheta | Mostra a próxima badalada; agachar e usar troca a dificuldade (Calma, Normal, Feroz, Pesadelo) |
+
+### Novidades da 1.4: Feras e povos
+
+| Sistema | Resumo |
+|---|---|
+| 11 criaturas novas | Vivem nos seus biomas, com golpe próprio e ponto fraco |
+| Elementos e bestiário | Aba Feras do livro: derrote 10 para saber o ponto fraco, 50 para +10% de dano |
+| 3 povos novos | Capivar, Corujal e Bandeirim |
+| Forma Ancestral (**Z**) | Dom ativo de cada povo, a partir do nível 5, mais forte nos níveis 15 e 35 |
+| Montarias | Harpia-Trovão voa, Boto-Lume nada, Cervo do Veio corre sobre a água. O Apito de Osso guarda e chama |
+
+### Novidades da 1.3: Gente
+
+| Sistema | Resumo |
+|---|---|
+| História | 12 capítulos, com dois finais. Comece falando com Umbelino em qualquer cidade |
+| Mestres | Lições dos Primeiros Juramentados rendem pontos de talento |
+| 8 companheiros únicos | Com pedido pessoal e golpe de assinatura |
 
 ### Novidades da 1.2
 
@@ -83,7 +110,7 @@ A voz é reconhecida no próprio computador, sem internet, e o microfone só abr
 ## Desenvolver
 
 ```bash
-gradle build                                   # gera build/libs/sino-partido-1.2.0.jar
+gradle build                                   # gera build/libs/sino-partido-1.5.0.jar
 ferramentas/jogar.sh testes                    # testes automáticos dentro do jogo
 ferramentas/jogar.sh ui,bichos,povos           # joga sozinho e tira fotos (Linux com Xvfb)
 gradle jogoReal -Proteiro=testes               # os mesmos testes no jar final

@@ -36,7 +36,7 @@ public class Peca extends StructurePiece {
     public static final int R = 37;
     public enum Tipo {
         CHAO(R, R, 0, 26), MURO(R, R, 0, 16), PRACA(9, 9, 0, 14), CASTELO(15, 11, 0, 30), CASA(6, 6, 0, 15), FERREIRO(6, 6, 0, 14), TORRE_MAGO(6, 6, 0, 26),
-        GUILDA(6, 6, 0, 17), ESTALAGEM(6, 6, 0, 17), FEIRA(6, 6, 0, 8), HORTA(6, 8, 0, 8), CARAVANA(10, 10, 0, 9), SANTUARIO(10, 10, 0, 14), ARSENAL(6, 8, 0, 14), MERCADO(10, 10, 0, 8);
+        GUILDA(6, 6, 0, 17), ESTALAGEM(6, 6, 0, 17), FEIRA(6, 6, 0, 8), HORTA(6, 8, 0, 8), CARAVANA(10, 10, 0, 9), SANTUARIO(10, 10, 0, 14), ARSENAL(6, 8, 0, 14), MERCADO(10, 10, 0, 8), M_ENTRADA(8, 8, -2, 34), M_SALA(8, 8, -2, 8), M_SALAO(14, 14, -2, 14);
         // o piso da caixa fica em y0 = 0 porque o terreno é moldado a partir dele
         final int lx, lz, y0, y1;
         Tipo(int lx, int lz, int y0, int y1) { this.lx = lx; this.lz = lz; this.y0 = y0; this.y1 = y1; }
@@ -72,7 +72,7 @@ public class Peca extends StructurePiece {
         this.r = RandomSource.create(cx * 341873128712L + cz * 132897987541L + var * 31L + tipo.ordinal()); // igual em todos os chunks
         switch (tipo) {
             case CHAO -> chao(); case MURO -> muro(); case PRACA -> praca(); case CASTELO -> castelo(); case CASA -> casa(); case FERREIRO -> ferreiro();
-            case TORRE_MAGO -> torre(); case GUILDA -> salao(true); case ESTALAGEM -> salao(false); case FEIRA -> feira(); case HORTA -> horta(); case CARAVANA -> caravana(); case SANTUARIO -> santuario(); case ARSENAL -> arsenal(); case MERCADO -> mercado();
+            case TORRE_MAGO -> torre(); case GUILDA -> salao(true); case ESTALAGEM -> salao(false); case FEIRA -> feira(); case HORTA -> horta(); case CARAVANA -> caravana(); case SANTUARIO -> santuario(); case ARSENAL -> arsenal(); case MERCADO -> mercado(); case M_ENTRADA -> { sala(); entrada(); } case M_SALA -> sala(); case M_SALAO -> salaoDoChefe();
         }
         this.l = null;
     }
@@ -214,6 +214,7 @@ public class Peca extends StructurePiece {
             boolean rachadura = x + (y % 2) == 1 && z > 0 || x > 1 && z > 0 && y < 2;
             if (d <= raio[y] && (d > raio[y] - 1.1 || y == raio.length - 1) && !rachadura) b(x, y + 4, z, (x * 3 + y + z * 5) % 7 == 0 ? Blocks.WAXED_EXPOSED_COPPER : Registros.BLOCO_SONANTE);
         }
+        b(5, 0, 5, Registros.TIJOLO_REINO); b(5, 1, 5, Registros.AMPULHETA);
         cheio(0, 2, 0, 0, 3, 0, p.pedraMureta()); b(0, 11, 0, Registros.BLOCO_SONANTE); b(2, 2, 3, Registros.BLOCO_SONANTE); b(3, 1, 2, Blocks.WAXED_EXPOSED_COPPER);
         for (int s = -1; s <= 1; s += 2) { cheio(4 * s, 0, 0, 4 * s, 11, 0, p.viga()); b(3 * s, 11, 0, eixo(p.viga(), Direction.Axis.X)); b(2 * s, 11, 0, eixo(p.viga(), Direction.Axis.X)); b(s, 11, 0, eixo(p.viga(), Direction.Axis.X)); luz(3 * s, 10, 0, true); }
         cheio(-1, 2, -1, 1, 2, 1, Blocks.AIR); b(0, 2, 0, Registros.CRISTAL_VEIO); b(0, 3, 0, Blocks.AIR);
@@ -442,5 +443,90 @@ public class Peca extends StructurePiece {
         }
         b(0, 0, -3, Registros.OLHO_VEIO); for (int s = -1; s <= 1; s += 2) { b(s, 0, -3, laje(Blocks.POLISHED_DEEPSLATE_SLAB, false)); b(0, 0, -3 + s, laje(Blocks.POLISHED_DEEPSLATE_SLAB, false)); }
         b(0, 0, 3, Registros.ALTAR_SINO); bau(7, 0, 0, Direction.WEST, "santuario");
+    }
+
+    // ================================================================ masmorras
+    //                                       parede               rachada                     piso                    detalhe                pilar               luz
+    private static final Block[][] TEMAS = {
+            {Blocks.STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.CHISELED_STONE_BRICKS, Blocks.BONE_BLOCK, Blocks.SOUL_LANTERN},
+            {Blocks.DEEPSLATE_TILES, Blocks.CRACKED_DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE, Blocks.CHISELED_DEEPSLATE, Blocks.QUARTZ_PILLAR, Blocks.SEA_LANTERN},
+            {Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, Blocks.SMOOTH_BASALT, Blocks.GILDED_BLACKSTONE, Blocks.POLISHED_BASALT, Blocks.SHROOMLIGHT},
+            {Blocks.PACKED_MUD, Blocks.MUD_BRICKS, Blocks.ROOTED_DIRT, Blocks.MOSS_BLOCK, Blocks.MANGROVE_ROOTS, Blocks.OCHRE_FROGLIGHT}};
+    public int var() { return var; }
+    private int mTema() { return var >> 7 & 3; } private int mTipo() { return var & 7; } private int mPortas() { return var >> 3 & 15; }
+    private BlockState mParede(int x, int y, int z) { Block[] m = TEMAS[mTema()]; int h = Math.floorMod(x * 734287 ^ y * 912271 ^ z * 438289 ^ var, 100); return (h < 16 ? m[1] : h < 19 ? m[3] : m[0]).defaultBlockState(); }
+
+    /** Caixa oca de meia largura m, com portas de 3 por 3 e um trecho de corredor em cada uma. */
+    private void casca(int m, int alt, int corredor) {
+        Block[] t = TEMAS[mTema()];
+        for (int x = -m; x <= m; x++) for (int z = -m; z <= m; z++) for (int y = -1; y <= alt; y++) {
+            boolean parede = Math.abs(x) == m || Math.abs(z) == m || y == alt;
+            b(x, y, z, y == -1 ? (Math.abs(x) + Math.abs(z)) % 5 == 0 || Math.max(Math.abs(x), Math.abs(z)) == m - 2 ? t[3].defaultBlockState() : t[2].defaultBlockState() : parede ? mParede(x, y, z) : Blocks.AIR.defaultBlockState());
+        }
+        for (int k = 0; k < 4; k++) if ((mPortas() >> k & 1) == 1) for (int d = m; d <= corredor; d++) for (int a = -2; a <= 2; a++) for (int y = -1; y <= 3; y++) {
+            int x = k == 1 ? d : k == 3 ? -d : a, z = k == 2 ? d : k == 0 ? -d : a; boolean borda = Math.abs(a) == 2 || y == 3;
+            if (d == m && borda) { b(x, y, z, t[3]); continue; }
+            b(x, y, z, y == -1 ? t[2].defaultBlockState() : borda ? mParede(x, y, z) : Blocks.AIR.defaultBlockState());
+        }
+    }
+    private void selo(int tipo, boolean chave, BlockPos saida) { b(0, -1, 0, Registros.SELO); BlockPos q = pos(0, -1, 0); if (area.isInside(q) && l.getBlockEntity(q) instanceof br.chede.sinopartido.bloco.SeloEntidade e) e.configurar(tipo, mTema(), mPortas(), chave, saida); }
+
+    private void sala() {
+        Block[] t = TEMAS[mTema()]; int tipo = mTipo(); casca(6, 6, 8);
+        for (int sx = -1; sx <= 1; sx += 2) for (int sz = -1; sz <= 1; sz += 2) { for (int y = 0; y < 6; y++) b(4 * sx, y, 4 * sz, eixo(t[4], Direction.Axis.Y)); b(5 * sx, 4, 5 * sz, t[5] instanceof LanternBlock ? t[3] : t[5]); if (t[5] instanceof LanternBlock) b(5 * sx, 3, 5 * sz, t[5].defaultBlockState().setValue(LanternBlock.HANGING, true)); }
+        enfeites(5); for (int sx = -1; sx <= 1; sx += 2) for (int sz = -1; sz <= 1; sz += 2) b(2 * sx, 3, 2 * sz, penumbra(9));
+        switch (tipo) {
+            case Masmorra.COMBATE -> { selo(tipo, (var >> 9 & 1) == 1, null); if ((var >> 9 & 1) == 1) for (int s = -1; s <= 1; s += 2) { b(3 * s, -1, 0, Blocks.GOLD_BLOCK); b(0, -1, 3 * s, Blocks.GOLD_BLOCK); } }
+            case Masmorra.ESPINHOS -> { selo(tipo, false, null); for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) if (x != 0 || z != 0) if ((x + z & 1) == 0 && Math.max(Math.abs(x), Math.abs(z)) < 4) b(x, -1, z, Blocks.CHISELED_TUFF); }
+            case Masmorra.ENIGMA -> { selo(tipo, false, null); int[][] c = {{-3, 0}, {0, -3}, {3, 0}, {0, 3}}; for (int k = 0; k < 4; k++) { b(c[k][0], 0, c[k][1], t[3]); b(c[k][0], 1, c[k][1], Registros.SINETA.defaultBlockState().setValue(br.chede.sinopartido.bloco.Sineta.NOTA, k)); } }
+            case Masmorra.TESOURO, Masmorra.SEGREDO -> {
+                bau(-1, 0, 0, Direction.SOUTH, "masmorra"); bau(1, 0, 0, Direction.SOUTH, "masmorra"); b(0, 0, 0, t[3]); b(0, 1, 0, t[5] instanceof LanternBlock ? t[5].defaultBlockState() : t[5].defaultBlockState()); for (int s = -1; s <= 1; s += 2) { b(2 * s, 0, -1, vira(Blocks.DECORATED_POT, Direction.SOUTH)); b(2 * s, 0, 1, vira(Blocks.DECORATED_POT, Direction.SOUTH)); }
+                int sec = var >> 10 & 15; // passagem secreta: o vão fica tapado por tijolo rachado
+                for (int k = 0; k < 4; k++) if ((sec >> k & 1) == 1) for (int a = -1; a <= 1; a++) for (int y = 0; y < 3; y++) b(k == 1 ? 6 : k == 3 ? -6 : a, y, k == 2 ? 6 : k == 0 ? -6 : a, t[1]);
+            }
+            default -> { }
+        }
+    }
+
+    /** Luz sem fonte visível, para a sala ter clima sem ficar no breu. */
+    private static BlockState penumbra(int n) { return Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, n); }
+
+    private void enfeites(int m) {
+        for (int k = 0; k < 9; k++) {
+            int lado = r.nextInt(4), a = r.nextInt(m * 2 - 1) - m + 1, x = lado == 0 ? -m : lado == 1 ? m : a, z = lado == 2 ? -m : lado == 3 ? m : a; if (Math.abs(a) < 2 || Math.abs(x) > m - 2 && Math.abs(z) > m - 2) continue;
+            switch (mTema()) {
+                case 0 -> { if (k % 3 == 0) { b(x, 0, z, Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 1 + r.nextInt(4)).setValue(CandleBlock.LIT, true)); } else if (k % 3 == 1) b(x, 0, z, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, r.nextInt(16))); else b(x, 5, z, Blocks.COBWEB); }
+                case 1 -> { if (k % 2 == 0) b(x, 0, z, Registros.CRISTAL_VEIO); else b(x, -1, z, Registros.ROCHA_VEIO); }
+                case 2 -> { if (k % 3 == 0) b(x, -1, z, Blocks.MAGMA_BLOCK); else if (k % 3 == 1) for (int y = 3; y < 6; y++) b(x, y, z, Blocks.CHAIN); else b(x, 0, z, k < 5 ? Blocks.BLAST_FURNACE : Blocks.CAULDRON); }
+                default -> { if (k % 3 == 0) b(x, 0, z, Blocks.MOSS_CARPET); else if (k % 3 == 1) { b(x, 5, z, Blocks.HANGING_ROOTS); b(x, 0, z, Blocks.RED_MUSHROOM); } else b(x, 0, z, Blocks.AZALEA); }
+            }
+        }
+    }
+
+    /** Escada em caracol da superfície até a primeira sala e, em cima, um arco em ruínas. */
+    private void entrada() {
+        Block[] t = TEMAS[mTema()]; int topo = Masmorra.FUNDO;
+        for (int y = 6; y <= topo - 1; y++) for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) { boolean borda = Math.abs(x) == 4 || Math.abs(z) == 4; if (borda) b(x, y, z, mParede(x, y, z)); else b(x, y, z, Blocks.AIR); }
+        for (int y = 0; y <= topo - 1; y++) b(0, y, 0, y % 6 == 3 ? t[5] instanceof LanternBlock ? t[3] : t[5] : t[4]);
+        int[][] volta = {{0, -2}, {1, -2}, {2, -2}, {2, -1}, {2, 0}, {2, 1}, {2, 2}, {1, 2}, {0, 2}, {-1, 2}, {-2, 2}, {-2, 1}, {-2, 0}, {-2, -1}, {-2, -2}, {-1, -2}};
+        for (int k = 0; k <= topo * 2 - 1; k++) { int[] c = volta[k % 16]; int y = k / 2; boolean alto = k % 2 == 1; b(c[0], y, c[1], laje(mTema() == 0 ? Blocks.STONE_BRICK_SLAB : mTema() == 1 ? Blocks.DEEPSLATE_TILE_SLAB : mTema() == 2 ? Blocks.POLISHED_BLACKSTONE_BRICK_SLAB : Blocks.MUD_BRICK_SLAB, alto)); int dx = Integer.signum(c[0]), dz = Integer.signum(c[1]); BlockState d = laje(mTema() == 0 ? Blocks.STONE_BRICK_SLAB : mTema() == 1 ? Blocks.DEEPSLATE_TILE_SLAB : mTema() == 2 ? Blocks.POLISHED_BLACKSTONE_BRICK_SLAB : Blocks.MUD_BRICK_SLAB, alto);
+            if (Math.abs(c[0]) == 2 && Math.abs(c[1]) < 2) { b(c[0] - dx, y, c[1], d); b(c[0] + dx, y, c[1], d); } else if (Math.abs(c[1]) == 2 && Math.abs(c[0]) < 2) { b(c[0], y, c[1] - dz, d); b(c[0], y, c[1] + dz, d); } else { b(c[0] + dx, y, c[1], d); b(c[0], y, c[1] + dz, d); b(c[0] + dx, y, c[1] + dz, d); } }
+        for (int y = 4; y < topo; y += 5) b(3, y, 3, penumbra(9));
+        // ruína na superfície
+        for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) { double d = Math.sqrt(x * x + z * z); if (Math.max(Math.abs(x), Math.abs(z)) <= 3) { for (int y = topo; y < topo + 6; y++) b(x, y, z, Blocks.AIR); continue; } if (d > 7.4) continue; for (int y = topo; y < topo + 7; y++) b(x, y, z, Blocks.AIR); b(x, topo - 1, z, mParede(x, topo, z)); b(x, topo - 2, z, mParede(x, topo - 1, z)); }
+        for (int s1 = -1; s1 <= 1; s1 += 2) for (int s2 = -1; s2 <= 1; s2 += 2) { int h = s1 > 0 && s2 > 0 ? 2 : 5; for (int y = 0; y < h; y++) b(4 * s1, topo + y, 4 * s2, eixo(t[4], Direction.Axis.Y)); if (h == 5) { b(4 * s1, topo + 5, 4 * s2, t[3]); b(5 * s1, topo, 5 * s2, t[1]); } }
+        for (int x = -3; x <= 3; x++) if (x != 2) { b(x, topo + 5, -4, mParede(x, 9, -4)); if (x < 0) b(-4, topo + 5, x, mParede(x, 9, 4)); } b(0, topo + 6, -4, t[5] instanceof LanternBlock ? t[3] : t[5]);
+        // vão de saída para o sul da ruína, com um degrau
+        for (int z = 4; z <= 6; z++) for (int x = -1; x <= 1; x++) b(x, topo, z, Blocks.AIR);
+    }
+
+    private void salaoDoChefe() {
+        Block[] t = TEMAS[mTema()]; casca(13, 12, 14); BlockPos sai = pos(0, Masmorra.FUNDO, -Masmorra.SALAO_Z + 6); selo(Masmorra.CHEFE, false, sai);
+        for (int x = -1; x <= 1; x++) for (int y = 0; y < 3; y++) b(x, y, -14, Registros.PORTA_TRANCADA);
+        for (int k = 0; k < 8; k++) { double a = k * Math.PI / 4 + Math.PI / 8; int x = (int) Math.round(Math.cos(a) * 10), z = (int) Math.round(Math.sin(a) * 10); for (int y = 0; y < 12; y++) { b(x, y, z, eixo(t[4], Direction.Axis.Y)); if (y == 0 || y == 11) for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) b(x + d[0], y, z + d[1], t[3]); } int lx = x - Integer.signum(x), lz = z - Integer.signum(z); b(lx, 6, lz, t[3]); b(lx, 5, lz, t[5] instanceof LanternBlock ? t[5].defaultBlockState().setValue(LanternBlock.HANGING, true) : t[5].defaultBlockState()); }
+        for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) { double d = Math.sqrt(x * x + z * z); if (Math.abs(d - 7) < 0.5 || Math.abs(d - 3) < 0.45) b(x, -1, z, mTema() == 1 ? Registros.ROCHA_VEIO : t[3]); }
+        for (int x = -9; x <= 9; x += 6) for (int z = -9; z <= 9; z += 6) b(x, 4, z, penumbra(11));
+        // trono e tesouro no fundo
+        cheio(-3, 0, 10, 3, 0, 12, t[2]); cheio(-1, 1, 11, 1, 1, 12, t[3]); cheio(-1, 2, 12, 1, 5, 12, t[0]); b(0, 6, 12, t[5] instanceof LanternBlock ? t[3] : t[5]); bau(-3, 1, 11, Direction.NORTH, "masmorra"); bau(3, 1, 11, Direction.NORTH, "masmorra"); enfeites(12);
     }
 }

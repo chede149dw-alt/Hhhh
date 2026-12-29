@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from criaturas import *
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'sinopartido')
 G, T = f'{R}/geo', f'{R}/textures/entity'
-from criaturas_feras import fauna, feras
-def TODAS(): return monstros() + chefes() + bichos() + fauna() + feras()
+from criaturas_feras import fauna, feras, guardioes
+def TODAS(): return monstros() + chefes() + bichos() + fauna() + feras() + guardioes()
 def tarefa(a):
     k, i, j = a
     if k == 'c': m = TODAS()[i]; m.salvar(G, T); return m.nome

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "estado=0": {
+   "model": "sinopartido:block/selo_0"
+  },
+  "estado=1": {
+   "model": "sinopartido:block/selo_1"
+  },
+  "estado=2": {
+   "model": "sinopartido:block/selo_2"
+  }
+ }
+}

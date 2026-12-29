@@ -86,6 +86,12 @@ public final class Registros {
     public static final Block ALTAR_SINO = bloco("altar_sino", new AltarSino(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.NETHERITE_BLOCK).strength(-1f, 3600000f).lightLevel(s -> 6).noOcclusion()));
     public static final Block TIJOLO_REINO = bloco("tijolo_entalhado", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(2f, 6f).requiresCorrectToolForDrops()));
 
+    public static final Block SELO = bloco("selo", new Selo(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK).strength(-1f, 3600000f).lightLevel(s -> 10)));
+    public static final Block SINETA = bloco("sineta", new Sineta(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(-1f, 3600000f).lightLevel(s -> 8).noOcclusion()));
+    public static final Block PORTA_TRANCADA = bloco("porta_trancada", new PortaTrancada(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.NETHERITE_BLOCK).strength(-1f, 3600000f).lightLevel(s -> 5)));
+    public static final Block BARREIRA = bloco("barreira_de_eco", new net.minecraft.world.level.block.TransparentBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST).strength(-1f, 3600000f).lightLevel(s -> 9).noOcclusion().noLootTable()));
+    public static final Block AMPULHETA = bloco("ampulheta", new Ampulheta(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(2f, 6f).lightLevel(s -> 7).noOcclusion()));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<SeloEntidade> SELO_ENTIDADE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, SinoPartido.id("selo"), net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(SeloEntidade::new, SELO).build(null));
     public static final Block ROCHA_CADENTE = bloco("rocha_cadente", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3f, 8f).lightLevel(s -> 3).requiresCorrectToolForDrops()));
     public static final Block NUCLEO_CADENTE = bloco("nucleo_cadente", new DropExperienceBlock(UniformInt.of(6, 12), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).sound(SoundType.AMETHYST).strength(5f, 8f).lightLevel(s -> 14).requiresCorrectToolForDrops()));
 
@@ -129,6 +135,19 @@ public final class Registros {
     public static final Item OVO_ONCA = item("ovo_de_onca_brasa", new OvoOncaItem());
     public static final Map<String, Item> PLANTAS = new LinkedHashMap<>();
     static { for (String n : new String[]{"casa", "ferreiro", "torre_mago", "feira", "horta", "estalagem"}) PLANTAS.put(n, item("planta_" + n, new PlantaItem(n))); }
+    public static final Item CHAVE_PARTIDA = item("chave_partida", new Item(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(8)));
+    /** Um por chefe de masmorra, na ordem dos temas, e o do Reverso. Funcionam na outra mão. */
+    public static final java.util.List<Item> TALISMAS = java.util.List.of(
+            talisma("talisma_costela", net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 6, false, net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 3, false),
+            talisma("talisma_olho", net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE, 0.6, false, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, 0.12, true),
+            talisma("talisma_brasa", net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.15, true, net.minecraft.world.entity.ai.attributes.Attributes.BURNING_TIME, -0.8, true),
+            talisma("talisma_ambar", net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.12, true, net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE, 5, false),
+            talisma("talisma_reflexo", net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 0.12, true, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 8, false));
+    private static Item talisma(String n, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double x, boolean px, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> b, double y, boolean py) {
+        var g = net.minecraft.world.entity.EquipmentSlotGroup.OFFHAND; var m = net.minecraft.world.item.component.ItemAttributeModifiers.builder().add(a, mod(n + "_a", x, px), g).add(b, mod(n + "_b", y, py), g).build();
+        return item(n, new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(m)));
+    }
+    private static net.minecraft.world.entity.ai.attributes.AttributeModifier mod(String n, double v, boolean p) { return new net.minecraft.world.entity.ai.attributes.AttributeModifier(SinoPartido.id(n), v, p ? net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE : net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE); }
     public static final Item APITO_OSSO = item("apito_de_osso", new ApitoOssoItem());
     public static final Item APITO = item("apito_tatuacu", new ApitoItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 

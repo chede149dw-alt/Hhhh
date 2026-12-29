@@ -2,29 +2,29 @@
 
 Este plano cobre as 21 partes do seu documento. O mod é **original**: os sistemas pedidos entram todos, com personagens, lugares, criaturas e armas criados para este mundo. Por isso não há aqui nomes nem visuais do anime.
 
-**Legenda:** ✅ pronto na 1.3 · 🟡 parcial · ⬜ a fazer
+**Legenda:** ✅ pronto na 1.5 · 🟡 parcial · ⬜ a fazer
 
 ## Situação das 21 partes
 
 | # | Parte | Já existe | Falta | Etapa |
 |---|---|---|---|---|
 | 1 | Quatro heróis | ✅ 4 juramentos completos e os 4 Primeiros Juramentados como mestres, com lições | | |
-| 2 | Armas lendárias | ✅ 4 têmperas e 16 formas por arma, runas | mais formas junto com criaturas novas | 4 |
+| 2 | Armas lendárias | ✅ 4 têmperas e 16 formas por arma, runas | | |
 | 3 | Evolução das armas | ✅ têmpera, refino, descoberta por materiais, domínio com dom permanente, formas raras, lendárias e a Rachada | ajuste fino | sempre |
-| 4 | Raças | 🟡 5 povos com aparência, atributos e dons | dom ativo, evolução visual por nível, transformação, mais 3 povos | 4 |
+| 4 | Raças | ✅ 8 povos, com Forma Ancestral que cresce por nível | | |
 | 5 | Personagens | ✅ elenco de 16, com nome, visual, diálogo e história | | |
 | 6 | Companheiros | ✅ seguir, defender, evoluir, ordens, equipar, feitiços, traços ; 8 companheiros únicos com pedido pessoal e golpe de assinatura | | |
-| 7 | Monstros | 🟡 10 criaturas com IA, níveis, elites e drops | fraquezas e resistências, aquáticos, mortos, doma, mais 14 criaturas | 4 |
-| 8 | Chefes | 🟡 4 arautos e 1 titã, com 3 fases | chefes de masmorra, de região e do Avesso | 5 |
-| 9 | Ondas | 🟡 contador, avisos, sino no céu, fendas, 6 temas, cerco, chefes | Ampulhetas nas cidades, dificuldade escolhida, clima da badalada | 5 |
+| 7 | Monstros | ✅ 21 criaturas com IA própria, elementos, bestiário e biomas | | |
+| 8 | Chefes | ✅ 11 chefes com 3 fases | chefe do mar | 6 |
+| 9 | Ondas | ✅ contador, avisos, sino no céu, fendas, 6 temas, cerco, chefes , 9 temas, Ampulheta, dificuldade e clima | | |
 | 10 | Mundos e regiões | 🟡 4 reinos, caravanas, santuários, mercado, Avesso | arquipélago, vilas dos povos, regiões selvagens, 2 outros mundos | 6 |
 | 11 | Magia | ✅ 24 feitiços por voz com 5 níveis, 8 em dupla, coro | feitiços ligados à história | 3 |
-| 12 | Habilidades | ✅ 12 ativas, 4 supremas, 8 caminhos, árvore com 24 talentos | dons ativos por povo | 4 |
+| 12 | Habilidades | ✅ 12 ativas, 4 supremas, 8 caminhos, árvore com 24 talentos, dons ativos por povo | | |
 | 13 | RPG completo | 🟡 níveis, atributos, classes, reputação, guilda, comércio | profissões, títulos, conquistas, patente da guilda | 7 |
 | 14 | Missões e história | ✅ história em 12 capítulos com 2 finais, 20 capítulos reais, lições, pedidos pessoais, contratos, favores | | |
-| 15 | Montarias | 🟡 Tatuaçu e Onça-Brasa | montaria voadora, aquática e rara | 4 |
+| 15 | Montarias | ✅ Tatuaçu, Onça-Brasa, Harpia-Trovão, Boto-Lume e Cervo do Veio | | |
 | 16 | Criação e culinária | 🟡 forja, armaduras, 5 elixires | cozinha com efeitos, alquimia, receitas secretas | 7 |
-| 17 | Masmorras | ⬜ | gerador de salas, ruínas, torres, templos, segredos | 5 |
+| 17 | Masmorras | ✅ 4 temas, plantas sorteadas, enigmas, segredos e chave | torres | 6 |
 | 18 | Interface | ✅ barras, habilidades, missões, livro, ficha de companheiro | painel do grupo | 8 |
 | 19 | Multijogador | 🟡 hordas por grupo, XP dividido, coro, progresso individual | grupo com convite, painel e missão compartilhada | 8 |
 | 20 | Detalhes especiais | 🟡 eventos, rotinas, reputação, sons próprios | música, auras por nível, clima, segredos | 8 |
@@ -58,8 +58,8 @@ Os outros oito serão companheiros recrutáveis, um para cada traço.
 1. **Versão 1.1 (pronta):** relíquias, campanhas, cidades vivas, mercado, duplas, hordas temáticas, vila, Avesso.
 2. **Versão 1.2 (pronta), Poder:** formas das relíquias por descoberta, domínio, árvore de talentos, níveis de feitiço, 10 feitiços novos.
 3. **Versão 1.3 (pronta), Gente:** elenco, história principal, missões de personagem, companheiros únicos.
-4. **Feras e povos:** 14 criaturas, fraquezas, doma, 3 montarias, evolução dos povos.
-5. **Perigo:** masmorras geradas, 6 chefes novos, Ampulhetas e dificuldades.
+4. **Versão 1.4 (pronta), Feras e povos:** 11 criaturas, fraquezas, doma, 3 montarias, evolução dos povos.
+5. **Versão 1.5 (pronta), Perigo:** masmorras geradas, 5 chefes novos, Ampulhetas e dificuldades.
 6. **Horizonte:** arquipélago, regiões, dois outros mundos.
 7. **Ofícios:** cozinha, alquimia, profissões, títulos e conquistas.
 8. **Juntos:** grupo multijogador, música, auras e acabamento.

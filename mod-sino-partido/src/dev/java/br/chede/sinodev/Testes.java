@@ -269,4 +269,48 @@ public class Testes implements FabricGameTest {
         }
         fim(p); h.succeed();
     }
+
+    // ================================================================ versão 1.5
+    /** Toda planta sorteada tem caminho da entrada ao salão, uma única chave alcançável e portas que se encontram. */
+    @GameTest(template = EMPTY_STRUCTURE) public void plantaDaMasmorra(GameTestHelper h) {
+        for (int s = 0; s < 400; s++) {
+            var v = br.chede.sinopartido.mundo.Masmorra.planta(RandomSource.create(s), s % 4, 0, 80, 0); h.assertTrue(v.size() == 10, "dez peças"); int[] portas = new int[9], var = new int[9];
+            for (int c = 0; c < 9; c++) { int k = v.get(c).var(); var[c] = k; portas[c] = k >> 3 & 15; }
+            Set<Integer> ok = new HashSet<>(List.of(1)); Deque<Integer> f = new ArrayDeque<>(List.of(1)); int[][] dir = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+            while (!f.isEmpty()) { int c = f.poll(); for (int k = 0; k < 4; k++) if ((portas[c] >> k & 1) == 1) { int a = c % 3 + dir[k][0], b = c / 3 + dir[k][1]; if (c == 7 && k == 2) continue; h.assertTrue(a >= 0 && a < 3 && b >= 0 && b < 3, "porta para fora " + s); int n = b * 3 + a; h.assertTrue((portas[n] >> (k + 2) % 4 & 1) == 1, "porta sem par " + s + " " + c + ">" + n); if (ok.add(n)) f.add(n); } }
+            h.assertTrue(ok.size() == 9, "sala isolada " + s); int chaves = 0, enigmas = 0; for (int c = 0; c < 9; c++) { if ((var[c] >> 9 & 1) == 1) { chaves++; h.assertTrue((var[c] & 7) == br.chede.sinopartido.mundo.Masmorra.COMBATE && c != 1, "chave no lugar errado"); } if ((var[c] & 7) == br.chede.sinopartido.mundo.Masmorra.ENIGMA) enigmas++; } h.assertTrue(chaves == 1 && enigmas >= 1, "chaves " + chaves + " enigmas " + enigmas + " em " + s);
+        }
+        h.succeed();
+    }
+
+    private static List<br.chede.sinopartido.bloco.SeloEntidade> selos(ServerLevel l, BlockPos o) { List<br.chede.sinopartido.bloco.SeloEntidade> r = new ArrayList<>(); for (int c = 0; c < 9; c++) if (l.getBlockEntity(o.offset((c % 3 - 1) * 16, -23, c / 3 * 16)) instanceof br.chede.sinopartido.bloco.SeloEntidade e) r.add(e); if (l.getBlockEntity(o.offset(0, -23, 54)) instanceof br.chede.sinopartido.bloco.SeloEntidade e) r.add(e); return r; }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 400) public void masmorraFunciona(GameTestHelper h) {
+        ServerLevel l = h.getLevel(); BlockPos o = h.absolutePos(new BlockPos(600, 150, 600)); for (int x = -3; x <= 3; x++) for (int z = -2; z <= 6; z++) l.setChunkForced((o.getX() >> 4) + x, (o.getZ() >> 4) + z, true);
+        br.chede.sinopartido.mundo.Masmorra.construir(l, o, 0, 77); var v = selos(l, o); h.assertTrue(v.size() >= 6, "selos " + v.size()); ServerPlayer p = heroi(h, Juramento.GUERREIRO); Dados d = Progresso.de(p); d.nivel = 20;
+        // escada: dá para subir da primeira sala até a superfície sem pular mais de meio bloco
+        var chave = v.stream().filter(e -> e.chave).findFirst().orElseThrow(); var enigma = v.stream().filter(e -> e.tipo == br.chede.sinopartido.mundo.Masmorra.ENIGMA).findFirst().orElseThrow(); var chefe = v.stream().filter(e -> e.tipo == br.chede.sinopartido.mundo.Masmorra.CHEFE).findFirst().orElseThrow();
+        BlockPos k = chave.getBlockPos().above(); p.moveTo(k.getX() + .5, k.getY(), k.getZ() + .5); p.serverLevel().players(); chave.comecar(l); h.assertTrue(chave.estado == 1 && !chave.vivos().isEmpty(), "abre o combate"); int barreiras = 0; for (BlockPos q : BlockPos.betweenClosed(k.offset(-7, 0, -7), k.offset(7, 3, 7))) if (l.getBlockState(q).is(Registros.BARREIRA)) barreiras++; h.assertTrue(barreiras >= 9 && barreiras % 9 == 0, "barreiras " + barreiras);
+        chave.vivos().forEach(net.minecraft.world.entity.Entity::discard); chave.vencer(l); for (BlockPos q : BlockPos.betweenClosed(k.offset(-7, 0, -7), k.offset(7, 3, 7))) h.assertFalse(l.getBlockState(q).is(Registros.BARREIRA), "barreira esquecida"); h.assertTrue(chave.estado == 2, "vencida");
+        ItemStack ch = new ItemStack(Registros.CHAVE_PARTIDA); BlockPos porta = o.offset(0, -22, 40); h.assertTrue(l.getBlockState(porta).is(Registros.PORTA_TRANCADA), "porta no lugar: " + l.getBlockState(porta)); p.setItemInHand(InteractionHand.MAIN_HAND, ch); l.getBlockState(porta).useItemOn(ch, l, p, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(porta), net.minecraft.core.Direction.NORTH, porta, false)); h.assertTrue(l.getBlockState(porta).isAir() && ch.isEmpty(), "chave abre");
+        enigma.usar(p); int[] m = enigma.melodia(); h.assertTrue(m.length >= 4, "melodia");
+        h.runAfterDelay(170, () -> { h.assertFalse(enigma.tocando(), "ainda tocando"); for (int n : enigma.melodia().clone()) enigma.nota(p, n); h.assertTrue(enigma.estado == 2, "enigma resolvido"); chefe.comecar(l); h.assertTrue(chefe.vivos().size() == 1 && chefe.vivos().getFirst() instanceof Chefe c && c.tipo == TipoChefe.OSSAMENTA, "chefe do tema"); chefe.vivos().forEach(net.minecraft.world.entity.Entity::discard); chefe.vencer(l); h.assertTrue(chefe.estado == 2, "fim");
+            for (int x = -3; x <= 3; x++) for (int z = -2; z <= 6; z++) l.setChunkForced((o.getX() >> 4) + x, (o.getZ() >> 4) + z, false); fim(p); h.succeed(); });
+    }
+
+    /** Sobe a escada andando como um morador: cada degrau tem no máximo meio bloco e espaço para a cabeça. */
+    @GameTest(template = EMPTY_STRUCTURE) public void escadaDaMasmorra(GameTestHelper h) {
+        ServerLevel l = h.getLevel(); BlockPos o = h.absolutePos(new BlockPos(900, 150, 900)); for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) l.setChunkForced((o.getX() >> 4) + x, (o.getZ() >> 4) + z, true); br.chede.sinopartido.mundo.Masmorra.planta(RandomSource.create(5), 1, o.getX(), o.getY(), o.getZ()).get(1).postProcess(l, l.structureManager(), l.getChunkSource().getGenerator(), l.random, net.minecraft.world.level.levelgen.structure.BoundingBox.infinite(), new net.minecraft.world.level.ChunkPos(o), o);
+        int[][] c = {{0, -2}, {1, -2}, {2, -2}, {2, -1}, {2, 0}, {2, 1}, {2, 2}, {1, 2}, {0, 2}, {-1, 2}, {-2, 2}, {-2, 1}, {-2, 0}, {-2, -1}, {-2, -2}, {-1, -2}};
+        for (int k = 0; k < 44; k++) { double y = o.getY() - 22 + (k + 1) * .5; Vec3 p = new Vec3(o.getX() + .5 + c[k % 16][0], y, o.getZ() + .5 + c[k % 16][1]); h.assertTrue(l.noCollision(new net.minecraft.world.phys.AABB(p.x - .3, p.y + .01, p.z - .3, p.x + .3, p.y + 1.8, p.z + .3)), "sem espaço no degrau " + k); h.assertFalse(l.noCollision(new net.minecraft.world.phys.AABB(p.x - .3, p.y - .1, p.z - .3, p.x + .3, p.y, p.z + .3)), "sem piso no degrau " + k); }
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) l.setChunkForced((o.getX() >> 4) + x, (o.getZ() >> 4) + z, false); h.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 420) public void guardioesLutam(GameTestHelper h) {
+        ServerLevel l = h.getLevel(); Map<TipoChefe, Chefe> v = new EnumMap<>(TipoChefe.class); Map<TipoChefe, Set<Integer>> g = new EnumMap<>(TipoChefe.class); List<Companheiro> alvos = new ArrayList<>(); int n = 0;
+        for (TipoChefe t : TipoChefe.values()) { if (t.ordinal() < TipoChefe.OSSAMENTA.ordinal()) continue; BlockPos o = h.absolutePos(new BlockPos(4 + 70 * n++, 130, 200)); l.setChunkForced(o.getX() >> 4, o.getZ() >> 4, true); for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) l.setChunkForced((o.getX() >> 4) + x, (o.getZ() >> 4) + z, true); for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) l.setBlock(o.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
+            Companheiro c = Registros.COMPANHEIRO.create(l); c.configurar(Especie.TATUM, Companheiro.Papel.LAMINA, 60, false); c.setNoAi(true); c.moveTo(Vec3.atBottomCenterOf(o)); l.addFreshEntity(c); alvos.add(c); Chefe k = Registros.CHEFES.get(t).create(l); k.moveTo(o.getX() + 5, o.getY() + (t.voa ? 3 : 0), o.getZ()); l.addFreshEntity(k); k.setTarget(c); k.setHealth(k.getMaxHealth() * .5f); v.put(t, k); g.put(t, new HashSet<>()); }
+        h.onEachTick(() -> { alvos.forEach(c -> c.setHealth(c.getMaxHealth())); int i = 0; for (var e : v.entrySet()) { Chefe k = e.getValue(); if (k.isAlive()) { k.setTarget(alvos.get(i)); if (k.golpe() != 0) g.get(e.getKey()).add(k.golpe()); } i++; } });
+        h.runAfterDelay(380, () -> { try { g.forEach((t, s) -> h.assertTrue(s.size() >= 3, t + " só usou " + s)); } finally { v.values().forEach(k -> { l.getEntitiesOfClass(Monstro.class, k.getBoundingBox().inflate(40)).forEach(net.minecraft.world.entity.Entity::discard); k.discard(); }); alvos.forEach(net.minecraft.world.entity.Entity::discard); } h.succeed(); });
+    }
 }

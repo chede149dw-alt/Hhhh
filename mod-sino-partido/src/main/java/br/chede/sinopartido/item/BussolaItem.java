@@ -25,9 +25,9 @@ public class BussolaItem extends Item {
     @Override public InteractionResultHolder<ItemStack> use(Level l, Player j, InteractionHand m) {
         ItemStack s = j.getItemInHand(m);
         if (!(l instanceof ServerLevel w)) return InteractionResultHolder.success(s);
-        int modo = s.getOrDefault(br.chede.sinopartido.Registros.FEITICO, 0) % 5;
+        int modo = s.getOrDefault(br.chede.sinopartido.Registros.FEITICO, 0) % 6;
         if (j.isShiftKeyDown()) {
-            modo = (modo + 1) % 5;
+            modo = (modo + 1) % 6;
             s.set(br.chede.sinopartido.Registros.FEITICO, modo);
             j.displayClientMessage(Component.translatable("bussola.sinopartido.modo", Component.translatable("bussola.sinopartido." + modo)), true);
             return InteractionResultHolder.consume(s);
@@ -38,18 +38,18 @@ public class BussolaItem extends Item {
             if (pr == null) { j.displayClientMessage(Component.translatable("bussola.sinopartido.sem_missao"), true); return InteractionResultHolder.consume(s); }
             nomeAlvo = pr.nome(); if (pr.reino != null) alvo = net.minecraft.core.HolderSet.direct(w.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolderOrThrow(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, br.chede.sinopartido.SinoPartido.id("reino_" + pr.reino.id))));
         }
-        TagKey<Structure> tag = TagKey.create(Registries.STRUCTURE, ModMundo.TAGS_BUSSOLA[modo == 4 ? 0 : modo]);
-        BlockPos p; if (alvo != null) { var par = w.getChunkSource().getGenerator().findNearestMapStructure(w, alvo, j.blockPosition(), 90, false); p = par == null ? null : par.getFirst(); } else p = w.findNearestMapStructure(tag, j.blockPosition(), 60, false);
-        j.getCooldowns().addCooldown(this, 60);
+        TagKey<Structure> tag = TagKey.create(Registries.STRUCTURE, ModMundo.TAGS_BUSSOLA[modo == 4 ? 0 : modo == 5 ? 4 : modo]);
+        if (alvo == null) alvo = w.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(tag).map(t -> (net.minecraft.core.HolderSet<Structure>) t).orElse(net.minecraft.core.HolderSet.direct());
+        j.getCooldowns().addCooldown(this, 60); j.displayClientMessage(Component.translatable("bussola.sinopartido.girando"), true);
         if (j instanceof net.minecraft.server.level.ServerPlayer sj) br.chede.sinopartido.core.Tutorial.marcar(sj, br.chede.sinopartido.core.Tutorial.BUSSOLA);
-        if (p == null) { j.displayClientMessage(Component.translatable("bussola.sinopartido.nada"), true); return InteractionResultHolder.consume(s); }
-        double dx = p.getX() - j.getX(), dz = p.getZ() - j.getZ();
-        int dist = (int) Math.sqrt(dx * dx + dz * dz);
-        String[] rumo = {"s", "so", "o", "no", "n", "ne", "l", "se"};
-        int k = Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(-dx, dz)) / 45.0), 8);
-        j.displayClientMessage(Component.translatable("bussola.sinopartido.achou", nomeAlvo, dist,
-                Component.translatable("rumo.sinopartido." + rumo[k]), p.getX(), p.getZ()).withStyle(ChatFormatting.GOLD), false);
+        Component nome = nomeAlvo; br.chede.sinopartido.mundo.Busca.procurar(w, alvo, j.blockPosition(), 60, p -> { if (!j.isRemoved()) apontar(j, p, nome); });
         return InteractionResultHolder.consume(s);
+    }
+
+    private static void apontar(Player j, BlockPos p, Component nome) {
+        if (p == null) { j.displayClientMessage(Component.translatable("bussola.sinopartido.nada"), true); return; }
+        double dx = p.getX() - j.getX(), dz = p.getZ() - j.getZ(); String[] rumo = {"s", "so", "o", "no", "n", "ne", "l", "se"}; int k = Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(-dx, dz)) / 45.0), 8);
+        j.displayClientMessage(Component.translatable("bussola.sinopartido.achou", nome, (int) Math.sqrt(dx * dx + dz * dz), Component.translatable("rumo.sinopartido." + rumo[k]), p.getX(), p.getZ()).withStyle(ChatFormatting.GOLD), false);
     }
 
     @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) {

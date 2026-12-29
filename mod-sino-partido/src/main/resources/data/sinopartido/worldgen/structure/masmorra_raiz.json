@@ -1,0 +1,14 @@
+{
+ "type": "sinopartido:lugar",
+ "biomes": "#sinopartido:tem_raiz",
+ "step": "underground_structures",
+ "spawn_overrides": {
+  "monster": {
+   "bounding_box": "piece",
+   "spawns": []
+  }
+ },
+ "terrain_adaptation": "none",
+ "lugar": "masmorra",
+ "tema": 3
+}

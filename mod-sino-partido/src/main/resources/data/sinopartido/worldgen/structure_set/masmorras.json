@@ -1,0 +1,30 @@
+{
+ "structures": [
+  {
+   "structure": "sinopartido:masmorra_cripta",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:masmorra_templo",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:masmorra_forja",
+   "weight": 1
+  },
+  {
+   "structure": "sinopartido:masmorra_raiz",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 22,
+  "separation": 10,
+  "salt": 61120853,
+  "exclusion_zone": {
+   "other_set": "sinopartido:reinos",
+   "chunk_count": 7
+  }
+ }
+}

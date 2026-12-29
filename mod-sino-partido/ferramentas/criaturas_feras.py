@@ -193,3 +193,78 @@ def feras():
     return L
 
 def preto_olho(): return Mat('#1a1420', 'liso')
+
+def guardioes():
+    """Chefes das masmorras e do Avesso (1.5)."""
+    L = []
+    # -------------------------------------------------- DOM OSSAMENTA: rei de ossos com a coroa pregada
+    os, os2, ou, pa, al = Mat('#d8ccb0', 'osso'), Mat('#a89878', 'osso'), Mat('#c89a34', 'metal'), Mat('#4a2440', 'pano', cor2='#c89a34'), Mat('#5fe0a0', 'brilho', emite=True)
+    m = Modelo('ossamenta', 256)
+    m.p('corpo', piv=(0, 0, 0)).c('corpo', -1.6, -16, -1, 3.2, 18, 3.4, os2)
+    for k in range(5): w = (17, 18, 16, 14, 11)[k]; m.c('corpo', -w / 2, -15 + k * 3, -5, w, 1.8, 10, os).c('corpo', -w / 2 + 1.6, -15 + k * 3 - .1, -3.6, w - 3.2, 2, 7.2, os2)
+    m.c('corpo', -2.6, -11, -3, 5.2, 6, 5, al).c('corpo', -7, 1, -4, 14, 4, 8, os).c('corpo', -7.6, 3, -4.6, 15.2, 2.4, 9.2, ou)
+    for k in range(5): m.p(f'saia{k}', 'corpo', (-6 + k * 3, 5, -4), (-6, 0, (k - 2) * 3)).c(f'saia{k}', -1.6, 0, -.3, 3.2, 9 - abs(k - 2) * 1.5, .8, pa)
+    m.p('capa', 'corpo', (0, -15, 5), (10, 0, 0)).c('capa', -9, 0, 0, 18, 20, 1, pa).p('capa2', 'capa', (0, 20, 0), (4, 0, 0)).c('capa2', -8, 0, 0, 16, 10, 1, pa)
+    m.p('cabeca', 'corpo', (0, -16, -1)).c('cabeca', -5.4, -11, -5.4, 10.8, 9, 10.8, os, frente=lambda i, e: (px(i, e, 3, 7, 5, 6, '#140f1c'), px(i, e, 14, 7, 5, 6, '#140f1c'), px(i, e, 4, 9, 3, 3, '#5fe0a0', True), px(i, e, 15, 9, 3, 3, '#5fe0a0', True), px(i, e, 10, 12, 2, 4, '#140f1c'))).c('cabeca', -6, -13.4, -6, 12, 3.4, 12, ou)
+    for k in range(8): a = k * math.pi / 4; m.c('cabeca', math.cos(a) * 5.4 - .8, -17 - (k % 2) * 1.6, math.sin(a) * 5.4 - .8, 1.6, 4.4 + (k % 2) * 1.6, 1.6, ou if k % 2 else al)
+    m.p('queixo', 'cabeca', (0, -2.4, .6)).c('queixo', -4, 0, -5.6, 8, 2.6, 6, os, frente=lambda i, e: [px(i, e, 1 + 3 * k, 0, 1, 3, '#140f1c') for k in range(5)])
+    for s, n in LADOS:
+        m.p('braco_' + n, 'corpo', (10 * s, -13, 0)).c('braco_' + n, -1.6, -1, -1.6, 3.2, 12, 3.2, os).c('braco_' + n, -4, -4, -4, 8, 5, 8, ou).c('braco_' + n, -1 + s * 2, -8, -1, 2, 5, 2, os).c('braco_' + n, -1 + s * 2, -7, 2, 2, 4, 2, os2)
+        m.p('ante_' + n, 'braco_' + n, (0, 11, 0), (-12, 0, 0)).c('ante_' + n, -1.4, 0, -2, 1.4, 10, 1.6, os).c('ante_' + n, .4, 0, 0, 1.4, 10, 1.6, os2).c('ante_' + n, -2.4, 9.6, -2.6, 4.8, 3.6, 5, os).c('ante_' + n, -2.6, 5, -2.6, 5.2, 2, 5.2, ou)
+        m.p('perna_' + n, piv=(4 * s, 4, 0)).c('perna_' + n, -1.6, 0, -1.6, 3.2, 10, 3.2, os).c('perna_' + n, -2.4, 8, -2.6, 4.8, 3, 5, ou).c('perna_' + n, -1.4, 10, -1.2, 2.8, 8, 2.8, os2).c('perna_' + n, -2.4, 18, -5, 4.8, 2, 7, os)
+    m.p('espadao', 'ante_d', (0, 12, 0), (-78, 0, 0)).c('espadao', -1.2, -2, -1.2, 2.4, 9, 2.4, pa).c('espadao', -6, -4, -1.6, 12, 2.4, 3.2, ou).c('espadao', -2.6, -32, -.8, 5.2, 28, 1.6, Mat('#8a8478', 'metal'), frente=lambda i, e: [px(i, e, 4, a, 2, 3, '#5fe0a0', True) for a in range(4, i.shape[0] - 4, 9)]).c('espadao', -1.4, -35, -.7, 2.8, 3, 1.4, Mat('#8a8478', 'metal'))
+    L.append(m)
+    # -------------------------------------------------- ORÁCULO DE VIDRO: máscara dentro de anéis que giram
+    vi, vi2, ou = Mat('#8fb8dc', 'cristal'), Mat('#e4f8ff', 'cristal', emite=True), Mat('#d8b45a', 'metal')
+    m = Modelo('oraculo', 256)
+    def olhar(i, e): px(i, e, 5, 10, 8, 3, '#1c2440'); px(i, e, 23, 10, 8, 3, '#1c2440'); px(i, e, 7, 10, 3, 3, '#ffffff', True); px(i, e, 26, 10, 3, 3, '#ffffff', True); px(i, e, 17, 4, 3, 22, '#c8ecff', True); px(i, e, 12, 27, 12, 2, '#1c2440'); [px(i, e, 5 + k * 5, 14, 2, 8 - k % 2 * 3, '#d8f4ff', True) for k in range(6)]
+    m.p('corpo', piv=(0, 4, 0)).c('corpo', -9, -12, -3, 18, 18, 4, vi, frente=olhar).c('corpo', -7, 6, -2.6, 14, 4, 3.4, vi).c('corpo', -4, 10, -2, 8, 4, 2.6, vi).c('corpo', -10, -13.4, -3.4, 20, 2.4, 5, ou).c('corpo', -2, -11, 1, 4, 14, 3, vi2)
+    for k, (x, h, r) in enumerate(((-7, 8, -18), (-3.6, 11, -8), (0, 14, 0), (3.6, 11, 8), (7, 8, 18))): m.p(f'raio{k}', 'corpo', (x, -13, -1), (0, 0, r)).c(f'raio{k}', -1.4, -h, -1, 2.8, h, 2, vi if k % 2 else vi2).c(f'raio{k}', -.7, -h - 2.4, -.6, 1.4, 2.6, 1.2, vi2)
+    for q, (raio, w) in enumerate(((17, 5), (21, 4))):
+        m.p(f'anel{q}', 'corpo', (0, -2, 0), (18 if q else -12, 0, 20 if q else -10))
+        for k in range(12): a = k * math.pi / 6; m.p(f'elo{q}_{k}', f'anel{q}', (math.sin(a) * raio, 0, math.cos(a) * raio), (0, math.degrees(a), 0)).c(f'elo{q}_{k}', -w / 2, -.9, -.7, w, 1.8, 1.4, ou if k % 3 else vi2)
+    for k in range(6): a = k * math.pi / 3; m.p(f'caco{k}', 'corpo', (math.cos(a) * 13, 12 + k % 2 * 5, math.sin(a) * 8), (20 * k, 50 * k, 30)).c(f'caco{k}', -1.6, -3, -.6, 3.2, 6, 1.2, vi if k % 2 else vi2)
+    for s, n in LADOS: m.p('mao_' + n, 'corpo', (17 * s, 6, -4), (0, 0, 14 * s)).c('mao_' + n, -2.6, -3, -1.4, 5.2, 6, 2.8, vi).c('mao_' + n, -2.6, -8, -1, 1.4, 5.4, 1.8, vi2).c('mao_' + n, -.7, -9, -1, 1.4, 6.4, 1.8, vi).c('mao_' + n, 1.2, -8, -1, 1.4, 5.4, 1.8, vi2)
+    L.append(m)
+    # -------------------------------------------------- FORNALHA VIVA
+    fe, fe2, ti, fo, br = Mat('#4a4244', 'metal'), Mat('#2e2a2e', 'metal'), Mat('#7a4438', 'pedra'), Mat('#ff8a2e', 'brilho', emite=True), Mat('#2a2024', 'veia', cor2='#ff9a3a')
+    def boca(i, e):
+        H, W = i.shape[:2]; px(i, e, 4, 6, W - 8, H - 12, '#1a0c0c'); px(i, e, 6, H // 2, W - 12, H // 2 - 8, '#ff9a2e', True); px(i, e, 10, H // 2 + 3, W - 20, H // 2 - 12, '#ffe27a', True)
+        for x in range(7, W - 6, 5): px(i, e, x, 5, 2, H - 10, '#3a3234')
+    m = Modelo('fornalha', 256)
+    m.p('corpo', piv=(0, 4, 0)).c('corpo', -12, -20, -9, 24, 20, 18, ti, frente=boca).c('corpo', -13, -22, -10, 26, 3, 20, fe).c('corpo', -13, -2, -10, 26, 4, 20, fe).c('corpo', -9, 2, -7, 18, 4, 14, br)
+    for x in (-12.6, 10.6): m.c('corpo', x, -19, -9.6, 2, 17, 2, fe2).c('corpo', x, -19, 7.6, 2, 17, 2, fe2)
+    for k, (x, z, h) in enumerate(((-7, 4, 12), (0, 6, 16), (7, 4, 10))): m.p(f'chamine{k}', 'corpo', (x, -21, z), (-6, 0, (k - 1) * 8)).c(f'chamine{k}', -2.4, -h, -2.4, 4.8, h, 4.8, fe2).c(f'chamine{k}', -3, -h - 2, -3, 6, 2.6, 6, fe).c(f'chamine{k}', -1.6, -h - 2.4, -1.6, 3.2, 1, 3.2, fo)
+    m.p('cabeca', 'corpo', (0, -22, -5)).c('cabeca', -5, -6, -5, 10, 7, 8, fe, frente=lambda i, e: (px(i, e, 3, 5, 5, 3, '#ffb04a', True), px(i, e, 12, 5, 5, 3, '#ffb04a', True), px(i, e, 2, 3, 7, 2, '#1c181c'), px(i, e, 11, 3, 7, 2, '#1c181c'))).c('cabeca', -5.6, -7.6, -5.6, 11.2, 2.4, 9.2, fe2)
+    for s, n in LADOS:
+        m.p('braco_' + n, 'corpo', (15.4 * s, -16, 0)).c('braco_' + n, -3.6, -4, -4, 7.2, 12, 8, fe).c('braco_' + n, -4.4, -5.4, -4.8, 8.8, 4, 9.6, fe2)
+        m.p('ante_' + n, 'braco_' + n, (0, 8, 0)).c('ante_' + n, -3, 0, -3.4, 6, 9, 6.8, br).c('ante_' + n, -5, 8, -5.4, 10, 9, 10.8, ti).c('ante_' + n, -5.4, 11, -5.8, 10.8, 2.4, 11.6, fe)
+        m.p('perna_' + n, piv=(6 * s, 9, 0)).c('perna_' + n, -4, 0, -4.4, 8, 9, 8.8, fe2).c('perna_' + n, -5, 9, -6.4, 10, 6, 11.4, ti)
+    L.append(m)
+    # -------------------------------------------------- CUPINZEIRA, a Mãe-Cupim
+    ca, ab, am, os, br = Mat('#8a5a2a', 'quitina', cor2='#5a3818', passo=5), Mat('#e8d4a0', 'listra', cor2='#c8a868', passo=5), Mat('#c88a3a', 'quitina'), Mat('#3a2414', 'quitina'), Mat('#ffe27a', 'brilho', emite=True)
+    m = Modelo('cupinzeira', 256)
+    m.p('corpo', piv=(0, 12, -2)).c('corpo', -6, -7, -7, 12, 11, 13, ca).c('corpo', -7, -8.6, -5, 14, 4, 9, am).c('corpo', -1.4, -9.4, -4, 2.8, 1.6, 7, br)
+    ant = 'corpo'
+    for k, (w, h) in enumerate(((15, 13), (19, 17), (20, 18), (16, 14), (10, 9))): n = f'ventre{k}'; m.p(n, ant, (0, -2 if k == 0 else 0, 5 if k == 0 else 7)).c(n, -w / 2, -h * .62, 0, w, h, 8, ab).c(n, -w / 2 + 2, -h * .62 - 1.4, 1, w - 4, 2, 5, ca).c(n, -1.6, -h * .62 - 2.2, 2, 3.2, 1.4, 3, br if k % 2 == 0 else am); ant = n
+    m.p('cabeca', 'corpo', (0, -4, -7)).c('cabeca', -5.4, -5, -8, 10.8, 9.4, 8.6, ca, frente=lambda i, e: [px(i, e, x, y, w, w, '#ffe27a', True) for x, y, w in ((2, 4, 4), (16, 4, 4), (6, 9, 2), (14, 9, 2), (8, 3, 2), (12, 3, 2))]).c('cabeca', -3, -7.4, -6, 6, 3, 5, am)
+    for k, (x, h) in enumerate(((-4, 5), (-1.6, 7.4), (1.6, 7.4), (4, 5))): m.c('cabeca', x - .7, -7 - h, -4, 1.4, h, 1.4, br if k in (1, 2) else am)
+    for s, n in LADOS:
+        m.p('mand_' + n, 'cabeca', (3.4 * s, 2.6, -8), (0, -14 * s, 0)).c('mand_' + n, -1.6, -1.4, -8, 3.2, 3, 8.4, os).c('mand_' + n, -1.6 - 2 * s, -1, -11, 3, 2.2, 3.4, os)
+        m.p('antena_' + n, 'cabeca', (2.6 * s, -5, -6), (-50, 0, 28 * s)).c('antena_' + n, -.5, -11, -.5, 1, 11, 1, os).c('antena_' + n, -.8, -12.4, -.8, 1.6, 1.8, 1.6, br)
+        for k in range(3): m.p(f'pata{k}{n}', 'corpo', (6 * s, 1, -5 + k * 4.4), (0, (26 - 26 * k) * s, -28 * s)).c(f'pata{k}{n}', 0 if s > 0 else -11, -1.4, -1.4, 11, 2.8, 2.8, am).p(f'pe{k}{n}', f'pata{k}{n}', (11 * s, 0, 0), (0, 0, 84 * s)).c(f'pe{k}{n}', 0 if s > 0 else -14, -1, -1, 14, 2, 2, os)
+    L.append(m)
+    # -------------------------------------------------- REVERSO: a sombra que aprendeu a andar sem dono
+    so, so2, lu, os = Mat('#2a1f4a', 'pano', cor2='#6a4ab0'), Mat('#171030', 'veia', cor2='#b07aff'), Mat('#d8a8ff', 'brilho', emite=True), Mat('#8a78b8', 'osso')
+    m = Modelo('reverso', 256)
+    m.p('corpo', piv=(0, -4, 0)).c('corpo', -7, -14, -4, 14, 12, 8, so2).c('corpo', -5, -2, -3.4, 10, 8, 6.8, so).c('corpo', -8, -15.4, -5, 16, 4, 10, so).c('corpo', -1.6, -12, -4.8, 3.2, 8, 1, lu)
+    ant = 'corpo'
+    for k, w in enumerate((12, 9.4, 6.4, 3.4)): n = f'cauda{k}'; m.p(n, ant, (0, 6 if k == 0 else 7, 0), (4, 0, 0)).c(n, -w / 2, 0, -w / 3, w, 7.6, w / 1.5, so if k % 2 == 0 else so2); ant = n
+    m.p('cabeca', 'corpo', (0, -15, 0), (0, 0, 180)).c('cabeca', -4.6, -1, -4.4, 9.2, 10, 8.8, os, frente=lambda i, e: (px(i, e, 3, 7, 4, 5, '#120a24'), px(i, e, 11, 7, 4, 5, '#120a24'), px(i, e, 4, 9, 2, 2, '#e8c8ff', True), px(i, e, 12, 9, 2, 2, '#e8c8ff', True), px(i, e, 4, 15, 10, 2, '#120a24'), [px(i, e, 5 + 2 * k, 15, 1, 1, '#e8c8ff', True) for k in range(4)])).c('cabeca', -5.4, 6, -5, 10.8, 5, 10, so)
+    for k in range(6): a = k * math.pi / 3; m.p(f'caco{k}', 'corpo', (math.cos(a) * 12, -24, math.sin(a) * 12), (180, math.degrees(-a), 0)).c(f'caco{k}', -1.2, -5, -.8, 2.4, 6 + k % 2 * 3, 1.6, lu if k % 2 else so2)
+    for s, n in LADOS:
+        for q, y in ((0, -12), (1, -6)):
+            m.p(f'braco{q}_{n}', 'corpo', (8 * s, y, 0), (0, 0, (-24 - q * 14) * s)).c(f'braco{q}_{n}', -1.8, -1, -1.8, 3.6, 12, 3.6, so if q == 0 else so2).p(f'ante{q}_{n}', f'braco{q}_{n}', (0, 11, 0), (-30, 0, 18 * s)).c(f'ante{q}_{n}', -1.4, 0, -1.4, 2.8, 11, 2.8, so2)
+            for d in (-1.6, 0, 1.6): m.c(f'ante{q}_{n}', d - .5, 10.6, -1, 1, 5 - abs(d) * .6, 1, lu)
+    L.append(m)
+    return L

@@ -58,9 +58,9 @@ public final class Horda {
 
     public static class Estado extends SavedData {
         public int numero;
-        public int faltam = intervalo();
-        static Estado ler(CompoundTag t, HolderLookup.Provider p) { Estado e = new Estado(); e.numero = t.getInt("numero"); e.faltam = t.getInt("faltam"); return e; }
-        @Override public CompoundTag save(CompoundTag t, HolderLookup.Provider p) { t.putInt("numero", numero); t.putInt("faltam", faltam); return t; }
+        public int faltam = intervalo(); public int dificuldade = 1; // 0 calma, 1 normal, 2 feroz, 3 pesadelo
+        static Estado ler(CompoundTag t, HolderLookup.Provider p) { Estado e = new Estado(); e.numero = t.getInt("numero"); e.faltam = t.getInt("faltam"); e.dificuldade = t.contains("dificuldade") ? t.getInt("dificuldade") : 1; return e; }
+        @Override public CompoundTag save(CompoundTag t, HolderLookup.Provider p) { t.putInt("numero", numero); t.putInt("faltam", faltam); t.putInt("dificuldade", dificuldade); return t; }
     }
 
     private static final Map<UUID, Criatura> VIVOS = new HashMap<>();
@@ -71,6 +71,8 @@ public final class Horda {
     private static Tema tema = Tema.MISTA;
     private static Reino cerco;
 
+    private static final double[] NIVEL = {0.8, 1, 1.2, 1.45}, QUANTOS = {0.7, 1, 1.25, 1.5}, PREMIO = {0.7, 1, 1.5, 2.2};
+    private static boolean chuvaNossa;
     public static int intervalo() { return Math.max(1200, (int) (Config.ATUAL.diasEntreBadaladas * 24000)); }
     public static Estado estado(MinecraftServer s) { return s.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Estado::new, Estado::ler, null), "sinopartido_horda"); }
     public static boolean ativa() { return ativa; }
@@ -128,6 +130,8 @@ public final class Horda {
         ondas = Math.min(7, 2 + (e.numero + 1) / 2);
         double media = js.stream().mapToInt(j -> Progresso.de(j).nivel).average().orElse(1);
         nivelHorda = Math.max(1, (int) Math.round(media * 0.75 + e.numero * 0.6 * Config.ATUAL.dificuldadeDasHordas));
+        nivelHorda = Math.max(1, (int) (nivelHorda * NIVEL[e.dificuldade]));
+        if (e.numero >= 2 && !s.overworld().isRaining()) { s.overworld().setWeatherParameters(0, 24000, true, tema == Tema.OSSUARIO || tema == Tema.CORTEJO || e.dificuldade == 3); chuvaNossa = true; }
         barra = new ServerBossEvent(Component.translatable("horda.sinopartido.barra", e.numero, 0, ondas), BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.PROGRESS);
         barra.setDarkenScreen(true);
         badalar(s, 0.55f);
@@ -165,7 +169,7 @@ public final class Horda {
             ServerPlayer c = soltos.removeFirst();
             int grupo = 1;
             for (Iterator<ServerPlayer> it = soltos.iterator(); it.hasNext(); ) if (it.next().distanceToSqr(c) < 48 * 48) { it.remove(); grupo++; }
-            int n = Math.max(3, (int) Math.min(Config.ATUAL.maximoDeMonstrosPorOnda * 1.5, quantos(e.numero, onda, grupo) * tema.quantidade));
+            int n = Math.max(3, (int) Math.min(Config.ATUAL.maximoDeMonstrosPorOnda * 1.5, (int) Math.round(quantos(e.numero, onda, grupo) * QUANTOS[e.dificuldade]) * tema.quantidade));
             int f = Math.clamp(n / 5 + 1, 2, 5);
             List<TipoMonstro> lista = sortear(l.random, e.numero, onda, n, tema);
             for (int i = 0; i < f; i++) {
@@ -247,6 +251,7 @@ public final class Horda {
     public static void encerrar(MinecraftServer s, boolean venceu) {
         if (!ativa) return;
         Estado e = estado(s);
+        if (chuvaNossa) { s.overworld().setWeatherParameters(12000, 0, false, false); chuvaNossa = false; }
         for (Criatura c : new ArrayList<>(VIVOS.values())) if (c.isAlive()) c.discard();
         for (Fenda f : FENDAS) f.discard();
         for (ServerPlayer j : participantes(s)) {
@@ -254,8 +259,8 @@ public final class Horda {
             if (venceu) {
                 d.badaladas++; if (d.fim == 2) Carteira.dar(j, 20 + e.numero * 3); Progresso.marcar(j, Missao.BADALADA, "");
                 if (cerco != null) { d.reputacao[cerco.ordinal()] = Math.min(100, d.reputacao[cerco.ordinal()] + 12); Carteira.dar(j, 20 + e.numero * 4); j.sendSystemMessage(Component.translatable("msg.sinopartido.cerco_vencido", cerco.nome(), 20 + e.numero * 4).withStyle(ChatFormatting.GOLD)); }
-                Progresso.ganharXp(j, 60 + e.numero * 25);
-                j.getInventory().placeItemBackInInventory(new ItemStack(Registros.DOBRAO, Math.min(64, 10 + e.numero * 3)));
+                Progresso.ganharXp(j, (int) ((60 + e.numero * 25) * PREMIO[e.dificuldade]));
+                j.getInventory().placeItemBackInInventory(new ItemStack(Registros.DOBRAO, Math.min(64, (int) ((10 + e.numero * 3) * PREMIO[e.dificuldade]))));
                 j.getInventory().placeItemBackInInventory(new ItemStack(Registros.ESSENCIA, Math.min(16, 2 + e.numero)));
                 for (int i = 0; i < 4; i++) d.reputacao[i] = Math.min(100, d.reputacao[i] + 2);
             } else for (int i = 0; i < 4; i++) d.reputacao[i] = Math.max(-100, d.reputacao[i] - 3);

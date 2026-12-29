@@ -1,0 +1,8 @@
+{
+ "parent": "block/cube_bottom_top",
+ "textures": {
+  "top": "sinopartido:block/selo_1",
+  "bottom": "block/polished_deepslate",
+  "side": "block/polished_deepslate"
+ }
+}

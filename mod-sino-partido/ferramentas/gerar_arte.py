@@ -253,6 +253,13 @@ def itens():
     g('arco_juramentado', arco(0), 32); [g(f'arco_juramentado_{k}', arco(k), 32) for k in (1, 2, 3)]
     relicas(g, D); formas(g, D)
     g('apito_de_osso', lambda t: (t.lin([(5, 26), (22, 9)], 6.4, '#e8dcc0'), t.elip(24, 7, 4, 4, '#f4ead4'), t.elip(27, 11, 3.4, 3.4, '#e8dcc0'), [t.elip(x, y, 1.5, 1.5, '#4a3424', liso=True) for x, y in ((11, 20), (15, 16), (19, 12))], t.lin([(8, 23), (4, 30)], 1.6, '#c8442a'), t.pol([(2, 27), (7, 28), (4, 32)], '#5ff0d0')))
+    g('chave_partida', lambda t: (t.elip(10, 10, 7.4, 7.4, '#c89a4a'), t.elip(10, 10, 3.2, 3.2, '#2a2236', liso=True), t.lin([(15, 15), (27, 27)], 3.6, '#c89a4a'), t.lin([(22, 22), (26, 18)], 3, '#c89a4a'), t.lin([(26, 26), (30, 22)], 3, '#c89a4a'), t.lin([(17, 13), (20, 18), (17, 21)], 1.6, '#b07aff', liso=True)))
+    def talisma(c, f): return lambda t: (t.arco(16, 9, 8, 150, 390, 1.8, '#c89a4a'), t.elip(16, 19, 11, 11, '#8a6228'), t.elip(16, 19, 8.4, 8.4, c), f(t))
+    g('talisma_costela', talisma('#33463e', lambda t: [t.arco(16, 15 + k * 4, 5.4, 10, 170, 2, '#ecdfc0') for k in range(3)] + [t.lin([(16, 13), (16, 26)], 2, '#ecdfc0')]))
+    g('talisma_olho', talisma('#8fb8dc', lambda t: (t.elip(16, 19, 6.6, 4.2, '#f4fcff'), t.elip(16, 19, 2.8, 3.4, '#3a5a9a'), t.elip(16, 19, 1.2, 2, '#0a1020', liso=True))))
+    g('talisma_brasa', talisma('#3a2420', lambda t: chama(t, 16, 19, .62)))
+    g('talisma_ambar', talisma('#e8a83a', lambda t: (t.elip(16, 21, 2.6, 4, '#5a3010'), t.elip(16, 16, 2, 2, '#5a3010'), [t.lin([(16, y), (16 + s * 5, y + d)], 1.2, '#5a3010', liso=True) for s in (-1, 1) for y, d in ((18, -2), (20, 1), (22, 4))])))
+    g('talisma_reflexo', talisma('#2a1f4a', lambda t: (t.pol([(16, 12), (21, 19), (16, 19)], '#e8c8ff'), t.pol([(16, 26), (11, 19), (16, 19)], '#8a5ac8'))))
     g('ferro_cadente', lambda t: (t.pol([(5, 22), (4, 12), (11, 4), (22, 5), (28, 14), (25, 25), (14, 28)], '#3a3f66'), t.pol(estrela(16, 16, 8, 3, 4), '#ffd98a'), t.elip(9, 11, 1.8, 1.8, '#8fb8ff', liso=True), t.elip(23, 21, 1.8, 1.8, '#8fb8ff', liso=True)))
     g('lingote_cadente', lambda t: (t.pol([(3, 20), (12, 9), (29, 9), (29, 14), (20, 26), (3, 26)], '#343a68'), t.pol([(3, 20), (12, 9), (29, 9), (20, 20)], '#5a64a8'), t.pol(estrela(16, 14.6, 5, 1.8, 4), '#ffe9b0', liso=True)))
     g('coroa', lambda t: (t.elip(16, 16, 14, 14, '#e8e0f0'), t.elip(16, 16, 10.4, 10.4, '#8a6fc0'), t.pol([(9, 21), (8, 11), (12, 15), (16, 9), (20, 15), (24, 11), (23, 21)], '#ffe08a')))
@@ -344,6 +351,41 @@ def blocos():
     for i in range(16): a[0, i, :3] = a[i, 0, :3] = rampa('#b8a88a', 1.14); a[15, i, :3] = a[i, 15, :3] = rampa('#b8a88a', .66)
     t = Tela(16); t.arco(16, 16, 10, 0, 360, 2.6, '#8a7a5c'); t.pol(estrela(16, 16, 8, 3, 4), '#8a7a5c'); m = t.a; a[m[..., 3] > 0] = m[m[..., 3] > 0]; salva('tijolo_entalhado', a)
 
+def blocos_masmorra():
+    D = pasta('block'); r = np.random.default_rng(8)
+    def base(cor, forca=.12, g=4):
+        k = np.round((1 + (r.random((16, 16)) - .5) * forca + (ruido_suave(r, 16, 16, g) - .5) * forca * 3) * 12) / 12
+        return np.dstack([np.array([[np.clip(rampa(cor, k[y, x]), 0, 255) for x in range(16)] for y in range(16)]).astype(np.uint8), np.full((16, 16), 255, np.uint8)])
+    def salva(n, a): Image.fromarray(a.astype(np.uint8)).save(f'{D}/{n}.png')
+    for e, c in enumerate(('#9a6ae0', '#ff5a4a', '#f2c850')):
+        a = base('#2e2a3a')
+        for y in range(16):
+            for x in range(16):
+                d = math.hypot(x - 7.5, y - 7.5); t = math.degrees(math.atan2(y - 7.5, x - 7.5)) % 45
+                if 6 < d < 7.3 or d < 1.7 or 2.8 < d < 5.4 and t < 11: a[y, x, :3] = np.clip(rampa(c, 1.25 - d * .05), 0, 255)
+        salva(f'selo_{e}', a)
+    for n, c in enumerate(('#ff7a5a', '#ffd24a', '#5ff0a0', '#6ab4ff')):
+        a = base('#b8863a', .1)
+        for x in range(16): a[0, x, :3] = rampa('#b8863a', 1.35); a[12, x, :3] = np.clip(rampa(c, 1.1), 0, 255); a[13, x, :3] = np.clip(rampa(c, .8), 0, 255); a[15, x, :3] = rampa('#b8863a', .55)
+        t = Tela(16); t.elip(16, 13, 5.4, 5.4, c); m = t.a; a[m[..., 3] > 0] = m[m[..., 3] > 0]; salva(f'sineta_{n}', a)
+    a = base('#33303e', .16)
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15): a[y, x, :3] = rampa('#8a6a34', 1.1 if x == 0 or y == 0 else .7)
+            if x in (4, 11) or y == 8 and (x * 3) % 4: a[y, x, :3] = rampa('#55505f', 1.1 if (x + y) % 3 else .7)
+    t = Tela(16); t.elip(16, 13, 4.6, 4.6, '#d8a83e'); t.pol([(14, 14), (18, 14), (20, 23), (12, 23)], '#d8a83e'); t.elip(16, 13, 1.8, 1.8, '#140f1c', liso=True); m = t.a; a[m[..., 3] > 0] = m[m[..., 3] > 0]; salva('porta_trancada', a)
+    a = np.zeros((16, 16, 4), np.uint8)
+    for y in range(16):
+        for x in range(16): k = .8 + .3 * math.sin(x * .8 + y * .5) + (.4 if (x + y) % 8 == 0 else 0); a[y, x] = [*np.clip(rampa('#b07aff', k), 0, 255), 190 if (x + y) % 8 == 0 or x % 5 == 0 else 105]
+    salva('barreira_de_eco', a)
+    a = base('#8a6228', .1)
+    for x in range(16): a[0, x, :3] = rampa('#d8a83e', 1.2); a[1, x, :3] = rampa('#d8a83e', .8)
+    salva('ampulheta_base', a)
+    a = np.zeros((16, 16, 4), np.uint8)
+    for y in range(16):
+        for x in range(16): cheio = y > 10 - abs(x - 7.5) * .5 if y > 8 else 3 < y < 7 and abs(x - 7.5) < 7 - (y - 3); a[y, x] = [*np.clip(rampa('#5ff0d0' if cheio else '#cfe8f4', 1.1 if (x * 3 + y) % 5 else .85), 0, 255), 235 if cheio else 90 if x not in (2, 3) else 170]
+    salva('ampulheta_vidro', a)
+
 def soltos():
     D = pasta('entity'); n = 32; y, x = np.mgrid[0:n, 0:n]; d = np.hypot(x - 15.5, y - 15.5) / 15.5; ang = np.arctan2(y - 15.5, x - 15.5)
     def sal(nome, rgb, a, p=D): Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a, 0, 255)]).astype(np.uint8)).save(f'{p}/{nome}.png')
@@ -402,4 +444,4 @@ def soltos():
     for _ in range(60): a, b = r.integers(0, 128, 2); i[a, b, :3] = 200
     t.a = i; t.elip(16, 16, 13, 13, '#1f5a5a', liso=True, k=.8); t.elip(16, 16, 11.4, 11.4, '#14323c', liso=True); sino(t, 16, 16.5, 1.15); t.salvar(f'{A}/icon.png')
 
-if __name__ == '__main__': print(icones(), 'ícones'); itens(); blocos(); soltos()
+if __name__ == '__main__': print(icones(), 'ícones'); itens(); blocos(); blocos_masmorra(); soltos()

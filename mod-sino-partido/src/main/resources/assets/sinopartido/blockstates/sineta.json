@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "nota=0": {
+   "model": "sinopartido:block/sineta_0"
+  },
+  "nota=1": {
+   "model": "sinopartido:block/sineta_1"
+  },
+  "nota=2": {
+   "model": "sinopartido:block/sineta_2"
+  },
+  "nota=3": {
+   "model": "sinopartido:block/sineta_3"
+  }
+ }
+}

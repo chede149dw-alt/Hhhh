@@ -325,6 +325,7 @@ public class Morador extends PathfinderMob implements Merchant, Conversavel {
         }
         m.tipo = m.entrega ? Missao.ENTREGA : Missao.CACA;
         m.moedas = 8 + m.total + f * 4; m.xp = 40 + d.nivel * 14;
+        if (d.nivel >= 8 && random.nextInt(4) == 0) { m.entrega = false; m.tipo = Missao.MASMORRA; m.alvo = "-"; m.total = 1; m.moedas = 60 + d.nivel * 2; m.xp = 200 + d.nivel * 30; }
         return m;
     }
 

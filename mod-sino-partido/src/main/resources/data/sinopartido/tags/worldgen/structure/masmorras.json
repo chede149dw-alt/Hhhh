@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "sinopartido:masmorra_cripta",
+  "sinopartido:masmorra_templo",
+  "sinopartido:masmorra_forja",
+  "sinopartido:masmorra_raiz"
+ ]
+}

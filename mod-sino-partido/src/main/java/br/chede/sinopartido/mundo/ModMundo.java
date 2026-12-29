@@ -37,12 +37,13 @@ import java.util.UUID;
 /** Geração de mundo e detecção de entrada nos reinos. */
 public final class ModMundo {
     private ModMundo() {}
-    public static final ResourceLocation[] TAGS_BUSSOLA = {SinoPartido.id("reinos"), SinoPartido.id("caravanas"), SinoPartido.id("santuarios"), SinoPartido.id("mercados")};
+    public static final ResourceLocation[] TAGS_BUSSOLA = {SinoPartido.id("reinos"), SinoPartido.id("caravanas"), SinoPartido.id("santuarios"), SinoPartido.id("mercados"), SinoPartido.id("masmorras")};
     public static StructureType<LugarStructure> LUGAR;
     public static StructurePieceType PECA;
     private static final Map<UUID, String> ONDE = new HashMap<>();
 
     public static void iniciar() {
+        Busca.iniciar();
         LUGAR = Registry.register(BuiltInRegistries.STRUCTURE_TYPE, SinoPartido.id("lugar"), () -> LugarStructure.CODEC);
         PECA = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, SinoPartido.id("peca"), (StructurePieceType.ContextlessType) Peca::new);
         Registry.register(BuiltInRegistries.FEATURE, SinoPartido.id("veio"), new VeioFeature());

@@ -40,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
 public class Chefe extends Criatura {
     public enum Golpe {
         NADA(0, 0, 0), ESMAGAR(40, 22, 6), ONDA(44, 24, 14), INVESTIDA(50, 18, 22), INVOCAR(50, 26, 40), CHUVA(54, 20, 30),
-        MORDIDA(26, 11, 5.5), PROJETEIS(50, 18, 28), SOPRO(64, 20, 14), MERGULHO(48, 24, 28);
+        MORDIDA(26, 11, 5.5), PROJETEIS(50, 18, 28), SOPRO(64, 20, 14), MERGULHO(48, 24, 28), SALTO(46, 24, 20), RAIOS(84, 26, 24), POCAS(46, 20, 18);
         public final int duracao, impacto; public final double alcance;
         Golpe(int d, int i, double a) { duracao = d; impacto = i; alcance = a; }
     }
@@ -127,13 +127,16 @@ public class Chefe extends Criatura {
     private Vec3 frente() { return Vec3.directionFromRotation(0, yBodyRot); }
     private void encarar(Vec3 p) { float y = (float) Math.toDegrees(Math.atan2(-(p.x - getX()), p.z - getZ())); setYRot(net.minecraft.util.Mth.approachDegrees(getYRot(), y, 12)); yBodyRot = getYRot(); yHeadRot = getYRot(); }
     private void flutuar(Vec3 p, double f) { Vec3 v = p.subtract(position()); double m = Math.min(1, v.length() / 4) * (0.35 + fase * 0.05); setDeltaMovement(getDeltaMovement().scale(1 - f).add(v.normalize().scale(m * f * 2))); }
-    private Vec3 chao(Vec3 p) { BlockPos b = level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(p)); return new Vec3(p.x, Math.abs(b.getY() - p.y) < 12 ? b.getY() : p.y, p.z); }
+    private Vec3 chao(Vec3 p) {
+        // debaixo da terra o mapa de altura não serve: procura o piso logo abaixo
+        BlockPos o = BlockPos.containing(p.add(0, 0.5, 0)); if (!level().canSeeSky(o)) { for (int k = 0; k < 14; k++) if (level().getBlockState(o.below(k + 1)).isSolid()) return new Vec3(p.x, o.getY() - k, p.z); return p; }
+        BlockPos b = level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(p)); return new Vec3(p.x, Math.abs(b.getY() - p.y) < 12 ? b.getY() : p.y, p.z); }
 
     private void executar(Golpe g, int t, LivingEntity a) {
         ServerLevel l = (ServerLevel) level();
         boolean preparo = t < g.impacto;
         if (preparo && g != Golpe.INVESTIDA || g == Golpe.INVESTIDA && t < g.impacto - 4) encarar(a.position());
-        if (tipo.voa && g != Golpe.MERGULHO) flutuar(new Vec3(getX(), g == Golpe.MORDIDA ? a.getY() + 0.5 : Math.max(getY(), a.getY() + 2.5), getZ()), 0.12);
+        if (tipo.voa && g != Golpe.MERGULHO && g != Golpe.SALTO) flutuar(new Vec3(getX(), g == Golpe.MORDIDA ? a.getY() + 0.5 : Math.max(getY(), a.getY() + 2.5), getZ()), 0.12);
         switch (g) {
             case ESMAGAR -> {
                 if (t == 2) alvoFixo = position().add(frente().scale(3.4)).add(0, 0.15, 0);
@@ -166,7 +169,7 @@ public class Chefe extends Criatura {
                 if (t == g.impacto) {
                     playSound(Registros.SOM_FENDA, 1.4f, 1f);
                     int n = 2 + fase;
-                    TipoMonstro m = tipo == TipoChefe.VORGRUN ? TipoMonstro.RASTEJO : tipo == TipoChefe.ZUARANA ? TipoMonstro.VITRALHO : tipo == TipoChefe.MAPINGUARI ? TipoMonstro.TOUPEIRA : tipo == TipoChefe.BADALADOR ? (random.nextBoolean() ? TipoMonstro.CEIFADOR : TipoMonstro.ESCUDEIRO) : TipoMonstro.ESTILHACO;
+                    TipoMonstro m = tipo.lacaio(random);
                     if (l.getEntitiesOfClass(Monstro.class, getBoundingBox().inflate(30)).size() < 12) for (int i = 0; i < n; i++) {
                         double an = i * Math.PI * 2 / n; Vec3 p = chao(position().add(Math.cos(an) * 4, 0, Math.sin(an) * 4));
                         Monstro e = Registros.MONSTROS.get(m).create(l);
@@ -217,6 +220,24 @@ public class Chefe extends Criatura {
                     setDeltaMovement(v.normalize().scale(Math.min(1.7, v.length())));
                     if (v.length() < 1.8) { impacto(l, alvoFixo, 4.6, 1.3f); tempoGolpe = g.impacto + 12; }
                 } else setDeltaMovement(getDeltaMovement().multiply(0.6, 0.6, 0.6).add(0, 0.05, 0));
+            }
+            case SALTO -> { // some do chão e cai onde o círculo fechar
+                if (t == 6) playSound(SoundEvents.GOAT_LONG_JUMP, 1.6f, 0.5f);
+                if (t == 8) setDeltaMovement(getDeltaMovement().add(0, tipo.voa ? 0.6 : 1.05, 0));
+                if (t == 12) alvoFixo = chao(a.position()).add(0, 0.15, 0);
+                if (t >= 12 && t < g.impacto) { if (t % 3 == 0) Fx.anel(l, alvoFixo, 5 - (t - 12) * 0.12, 0xFF4030, 48); Vec3 v = alvoFixo.subtract(position()); setDeltaMovement(v.x * 0.22, t < 19 ? Math.max(getDeltaMovement().y, -0.1) : -1.3, v.z * 0.22); }
+                if (t == g.impacto) { teleportTo(alvoFixo.x, alvoFixo.y, alvoFixo.z); setDeltaMovement(Vec3.ZERO); impacto(l, alvoFixo, 4.8, 1.3f); }
+            }
+            case RAIOS -> { // cruz de luz que gira devagar; ande junto com ela
+                double w = (t - g.impacto) * (0.022 + fase * 0.004); Vec3 c = chao(position()).add(0, 0.7, 0); int n = 3 + (fase > 1 ? 1 : 0);
+                if (t % 2 == 0) for (int k = 0; k < n; k++) { double an = k * 6.2832 / n + (preparo ? 0 : w); Fx.linha(l, c, c.add(Math.cos(an) * 13, 0, Math.sin(an) * 13), preparo ? 0xFF4030 : tipo.cor2, preparo ? 16 : 34); }
+                if (t == g.impacto) playSound(SoundEvents.BEACON_ACTIVATE, 2f, 1.6f);
+                if (!preparo && t < g.duracao - 6 && t % 4 == 0) for (LivingEntity v : alvos(c, 13.5)) { Vec3 q = v.position().subtract(c); double an = Math.atan2(q.z, q.x), dist = q.horizontalDistance(); if (q.y > 1.6 || dist < 0.6) continue; for (int k = 0; k < n; k++) { double e = net.minecraft.util.Mth.wrapDegrees(Math.toDegrees(an - k * 6.2832 / n - w)); if (Math.abs(Math.toRadians(e)) * dist < 0.75 && Math.abs(e) < 60 && v.invulnerableTime <= 10) { bater(v, 0.6f, 0.3); break; } } }
+            }
+            case POCAS -> { // três poças que ficam no chão
+                if (t == 4) { for (int k = 0; k < 2 + fase; k++) { Vec3 p = chao(k == 0 ? a.position() : a.position().add(random.nextGaussian() * 4, 0, random.nextGaussian() * 4)).add(0, 0.12, 0); for (int q = 0; q < 4; q++) Agenda.em(l, 1 + q * 4, () -> Fx.anel(l, p, 2.4, 0xFF4030, 26));
+                    for (int q = 0; q < 14; q++) { int qq = q; Agenda.em(l, 18 + q * 8, () -> { if (!isAlive()) return; Fx.nuvem(l, tipo == TipoChefe.FORNALHA ? ParticleTypes.FLAME : Fx.cor(tipo.cor2), p, 14, 1.1, 0.01); if (qq % 2 == 0) for (LivingEntity v : alvos(p, 2.3)) { bater(v, 0.35f, 0); if (tipo == TipoChefe.FORNALHA) v.igniteForSeconds(2); else v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), this); } }); } } }
+                if (t == g.impacto) playSound(tipo == TipoChefe.FORNALHA ? SoundEvents.LAVA_POP : SoundEvents.SLIME_BLOCK_PLACE, 1.6f, 0.6f);
             }
             default -> { }
         }

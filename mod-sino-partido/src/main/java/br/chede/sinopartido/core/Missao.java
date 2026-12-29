@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Um contrato da guilda ou um capítulo da campanha de um soberano. */
 public class Missao {
-    public static final int CACA = 0, ENTREGA = 1, LIBERTAR = 2, BADALADA = 3, SANTUARIO = 4, MENSAGEIRO = 5, ARENA = 6, FALAR = 7, DUELO = 8, AVESSO = 9, ELITE = 10;
+    public static final int CACA = 0, ENTREGA = 1, LIBERTAR = 2, BADALADA = 3, SANTUARIO = 4, MENSAGEIRO = 5, ARENA = 6, FALAR = 7, DUELO = 8, AVESSO = 9, ELITE = 10, MASMORRA = 11;
     public boolean entrega;
     public int tipo;
     public int capitulo; // 0 = contrato da guilda

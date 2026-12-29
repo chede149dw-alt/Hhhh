@@ -17,11 +17,11 @@ import java.util.Optional;
 /** Estrutura montada por código: cidade de um reino, caravana de grilhões ou santuário do veio. */
 public class LugarStructure extends Structure {
     public static final MapCodec<LugarStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
-            Codec.STRING.fieldOf("lugar").forGetter(s -> s.lugar), Reino.CODEC.optionalFieldOf("reino", Reino.VALMORIA).forGetter(s -> s.reino)).apply(i, LugarStructure::new));
+            Codec.STRING.fieldOf("lugar").forGetter(s -> s.lugar), Reino.CODEC.optionalFieldOf("reino", Reino.VALMORIA).forGetter(s -> s.reino), Codec.INT.optionalFieldOf("tema", 0).forGetter(s -> s.tema)).apply(i, LugarStructure::new));
     private final String lugar;
-    private final Reino reino;
+    private final Reino reino; private final int tema;
 
-    public LugarStructure(StructureSettings s, String lugar, Reino reino) { super(s); this.lugar = lugar; this.reino = reino; }
+    public LugarStructure(StructureSettings s, String lugar, Reino reino, int tema) { super(s); this.lugar = lugar; this.reino = reino; this.tema = tema; }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
         int x = c.chunkPos().getMiddleBlockX(), z = c.chunkPos().getMiddleBlockZ();
@@ -32,6 +32,7 @@ public class LugarStructure extends Structure {
         h = Arrays.copyOf(h, n); Arrays.sort(h);
         int mar = c.chunkGenerator().getSeaLevel(), y = h[n * 6 / 10];
         if (y < mar || h[n / 5] < mar - 2 || h[n * 9 / 10] - h[n / 10] > (raio > 20 ? 17 : 6)) return Optional.empty();
+        if (lugar.equals("masmorra")) return y - Masmorra.FUNDO < c.heightAccessor().getMinBuildHeight() + 12 ? Optional.empty() : Optional.of(new GenerationStub(new BlockPos(x, y, z), p -> Masmorra.planta(c.random(), tema, x, y, z).forEach(p::addPiece)));
         return Optional.of(new GenerationStub(new BlockPos(x, y, z), p -> pecas(p, x, y, z)));
     }
 

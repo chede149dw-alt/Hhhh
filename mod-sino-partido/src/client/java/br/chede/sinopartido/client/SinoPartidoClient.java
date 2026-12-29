@@ -41,6 +41,7 @@ public class SinoPartidoClient implements ClientModInitializer {
         Renderizadores.iniciar();
         CeuDoSino.iniciar();
         BlockRenderLayerMap.INSTANCE.putBlock(Registros.CRISTAL_VEIO, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(Registros.BARREIRA, RenderType.translucent()); BlockRenderLayerMap.INSTANCE.putBlock(Registros.AMPULHETA, RenderType.translucent()); BlockRenderLayerMap.INSTANCE.putBlock(Registros.SINETA, RenderType.cutout());
         ParticleFactoryRegistry.getInstance().register(Registros.BRILHO, Particulas.Brilho::new);
         ParticleFactoryRegistry.getInstance().register(Registros.NOTA, Particulas.Runa::new);
         ItemProperties.register(Registros.ARCO, SinoPartido.id("puxando"), (s, l, e, i) -> e != null && e.isUsingItem() && e.getUseItem() == s ? 1 : 0);
