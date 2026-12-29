@@ -696,3 +696,11 @@ def coroa(p):
     t = Tela(71); t.peca('aro', 'corpo', '#f2b82e', (-2.6, -1.2, -2.6), (5.2, 1.4, 5.2), (0, 24, 0), brilha=False)
     for i, (x, z) in enumerate(((-2.4, -2.4), (0, -2.5), (2.4, -2.4), (-2.4, 2.4), (0, 2.5), (2.4, 2.4), (-2.5, 0), (2.5, 0))): t.peca(f'p{i}', 'aro', '#ffd457' if i % 2 else '#f2b82e', (-.5, -3.2, -.5), (1, 2.2, 1), (x, 0, z), infla=-.1)
     t.peca('rubi', 'aro', '#e0364a', (-.5, -1, -3), (1, 1, 1), infla=.05); return t.salvar(p, 'coroa')
+def desbotado(p, v, nome, cor=.10, luz=1.):
+    """o mesmo boneco quase sem cor nenhuma"""
+    im = Image.open(p / v['textura']).convert('RGBA'); px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            q = px[x, y]
+            if q[3]: g = .3 * q[0] + .59 * q[1] + .11 * q[2]; px[x, y] = tuple(min(255, int((g + (c - g) * cor) * luz)) for c in q[:3]) + (q[3],)
+    im.save(p / f'{nome}.png'); w = dict(v); w['textura'] = f'{nome}.png'; w['adesivos'] = [dict(a) for a in v.get('adesivos', [])]; return w
