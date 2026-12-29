@@ -7,8 +7,8 @@ from efeitos_quadro import assar
 P, saida = Path(sys.argv[1]), sys.argv[2]; c = json.loads((P / 'camadas.json').read_text()); N = len(list((P / 'quadros').glob('*.png'))); F = Path(__file__).resolve().parent / 'fontes'
 f = "[0]format=gbrp"
 for a, b, q in c.get('cores', []): f += ',' + ','.join(f"{x}{':' if '=' in x else '='}enable='between(t,{a},{b - .001})'" for x in q.split('|'))
-f += (f",split[b1][b2];[b2]scale=480:270,lutrgb=r='clip((val-188)*4,0,255)':g='clip((val-188)*4,0,255)':b='clip((val-188)*4,0,255)',split[g1][g2];[g1]gblur=5[g1b];[g2]gblur=26[g2b];[g1b][g2b]blend=all_mode=screen,scale=1920:1080,format=gbrp[g];[b1][g]blend=all_mode=screen:all_opacity={c.get('brilho', .5)}"
-      ",curves=r='0/0 .5/.51 1/1':b='0/.025 .5/.5 1/.965',vignette=PI/5.4")
+f += (f",format=gbrp,split[b1][b2];[b2]scale=480:270,format=gbrp,lutrgb=r='clip((val-188)*4,0,255)':g='clip((val-188)*4,0,255)':b='clip((val-188)*4,0,255)',split[g1][g2];[g1]gblur=5,format=gbrp[g1b];[g2]gblur=26,format=gbrp[g2b];[g1b][g2b]blend=all_mode=screen,scale=1920:1080,format=gbrp[g];[b1][g]blend=all_mode=screen:all_opacity={c.get('brilho', .5)}"
+      ",format=gbrp,vignette=PI/7,format=gbrp")       # tudo em RGB: em YUV a mistura mancha as cores
 if c.get('clarao'): e = '+'.join(f'{q}*min(1,max(0,(t-{a})/{s}))*max(0,1-max(0,t-{a + s})/{d})' for a, s, d, q in c['clarao']); f += f",eq=brightness='min(1,{e})':eval=frame"
 for a, b, e, s in c.get('pretos', []): f += f",fade=t=out:st={a}:d={e}:enable='between(t,{a},{b})',fade=t=in:st={b}:d={s}:enable='between(t,{b},{b + s})'"
 f += f",drawbox=y=0:h=66:w=iw:c=black:t=fill,drawbox=y=ih-66:h=66:w=iw:c=black:t=fill,ass={P / 'legenda.ass'}:fontsdir={F},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]"
