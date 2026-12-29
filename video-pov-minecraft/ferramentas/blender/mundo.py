@@ -132,7 +132,14 @@ def espalha(l, livre):
         l = n
     return l
 
-def malha(M, mod, raio=70, so=None, tira=()):
+def rebate(O, sol):
+    """a luz do sol que bate num bloco clareia o ar em volta: acha onde o sol chega (olhando na direção dele) e espalha"""
+    P = np.pad(O, 1); enc = ~O & (P[1:-1, :-2, 1:-1] | P[2:, 1:-1, 1:-1] | P[:-2, 1:-1, 1:-1] | P[1:-1, 1:-1, 2:] | P[1:-1, 1:-1, :-2]); c = np.argwhere(enc); livre = np.ones(len(c), bool); q = c + .5
+    for k in range(1, 130):
+        p = np.floor(q + np.array(sol) * k * .5).astype(int); d = ((p >= 0) & (p < O.shape)).all(1); r = np.zeros(len(c), bool); r[d] = O[tuple(p[d].T)]; livre &= ~r
+    l = np.zeros(O.shape, np.int8); l[tuple(c[livre].T)] = 12; return espalha(l, ~O)
+
+def malha(M, mod, raio=70, so=None, tira=(), sol=None):
     """monta as faces visíveis. so = lista de (x, y, z) para fazer só esses blocos; tira = blocos que ficam de fora (os que mudam durante a cena)"""
     g = M.g; ids = np.unique(g); F = {i: mod.faces(*M.nomes[i]) if M.nomes[i][0] not in VAZIO else [] for i in ids}
     cheio = np.zeros(len(M.nomes), bool)
@@ -140,7 +147,7 @@ def malha(M, mod, raio=70, so=None, tira=()):
         f = F[i]; cheio[i] = len({c for *_, c, _ in f if c}) == 6 and all(mod.opaca(t) or 'grass_block' in M.nomes[i][0] for _, _, t, *_ in f if True) and 'leaves' not in M.nomes[i][0]
     O = cheio[g]; em = np.zeros(len(M.nomes), np.int8)
     for i in ids: em[i] = next((int(dict(M.nomes[i][1]).get('level', 15)) for _ in (0,) if M.nomes[i][0] == 'light'), LUZES.get(M.nomes[i][0], 0))
-    bl = espalha(em[g].astype(np.int8), ~O); topo = np.where(O.any(1), NY - 1 - np.argmax(O[:, ::-1], 1), -1); ceu = np.zeros_like(bl); ceu[np.arange(NY)[None, :, None] > topo[:, None, :]] = 15; ceu = espalha(ceu, ~O)
+    bl = espalha(em[g].astype(np.int8), ~O); topo = np.where(O.any(1), NY - 1 - np.argmax(O[:, ::-1], 1), -1); ceu = np.zeros_like(bl); ceu[np.arange(NY)[None, :, None] > topo[:, None, :]] = 15; ceu = espalha(ceu, ~O); so_ = rebate(O, sol) if sol is not None else np.zeros_like(bl)
     perto = g != 0; P = np.pad(O, 1, constant_values=True)
     tapado = P[2:, 1:-1, 1:-1] & P[:-2, 1:-1, 1:-1] & P[1:-1, 2:, 1:-1] & P[1:-1, :-2, 1:-1] & P[1:-1, 1:-1, 2:] & P[1:-1, 1:-1, :-2]; cel = np.argwhere(perto & ~tapado) if so is None else np.array([(x - X0, y - Y0, z - Z0) for x, y, z in so])
     fora = {(x - X0, y - Y0, z - Z0) for x, y, z in tira}; V, UV, C, T = [], [], [], []; lim = np.array((NX, NY, NZ)); n_ = mod.lado
@@ -170,8 +177,8 @@ def malha(M, mod, raio=70, so=None, tira=()):
                 if reto and inteiro or (cu and reto):
                     o1, o2 = [k for k in range(3) if k != ax]; b0 = [x, y, z]; b0[ax] += sg; d1 = 1 if c[o1] > .5 else -1; d2 = 1 if c[o2] > .5 else -1; s_ = []; op = []
                     for e1, e2 in ((0, 0), (d1, 0), (0, d2), (d1, d2)):
-                        p = list(b0); p[o1] += e1; p[o2] += e2; p = tuple(p); k = den(p); op.append(bool(k and O[p])); s_.append((int(bl[p]), int(ceu[p])) if k else (0, 15))
-                    a = 3 if op[1] and op[2] else op[1] + op[2] + op[3]; w = [s for s, o_ in zip(s_, op) if not o_] or [(0, 0)]; cs.append((*col, 1 - .19 * a, sum(k[0] for k in w) / len(w) / 15, sum(k[1] for k in w) / len(w) / 15))
-                else: cs.append((*col, 1, bl[x, y, z] / 15, ceu[x, y, z] / 15) if not inteiro else (*col, 1, 0, 1))
+                        p = list(b0); p[o1] += e1; p[o2] += e2; p = tuple(p); k = den(p); op.append(bool(k and O[p])); s_.append((int(bl[p]), int(ceu[p]), int(so_[p])) if k else (0, 15, 0))
+                    a = 3 if op[1] and op[2] else op[1] + op[2] + op[3]; w = [s for s, o_ in zip(s_, op) if not o_] or [(0, 0, 0)]; cs.append((*col, 1 - .19 * a, sum(k[0] for k in w) / len(w) / 15, sum(k[1] for k in w) / len(w) / 15, sum(k[2] for k in w) / len(w) / 15))
+                else: cs.append((*col, 1, bl[x, y, z] / 15, ceu[x, y, z] / 15, so_[x, y, z] / 15) if not inteiro else (*col, 1, 0, 1, 0))
             V.append([(c[0] + x + X0 + des[0], c[1] + y + Y0, c[2] + z + Z0 + des[1]) for c in q]); T.append(t); UV.append([((t % n_ + min(.9999, max(.0001, a))) / n_, 1 - (t // n_ + min(.9999, max(.0001, b))) / n_) for a, b in uv]); C.append(cs)
-    return np.array(V, 'f').reshape(-1, 4, 3), np.array(UV, 'f').reshape(-1, 4, 2), np.array(C, 'f').reshape(-1, 4, 6), np.array(T, int), (bl, ceu)
+    return np.array(V, 'f').reshape(-1, 4, 3), np.array(UV, 'f').reshape(-1, 4, 2), np.array(C, 'f').reshape(-1, 4, 7), np.array(T, int), (bl, ceu, so_)

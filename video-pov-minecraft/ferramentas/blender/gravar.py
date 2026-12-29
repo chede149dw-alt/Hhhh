@@ -14,7 +14,8 @@ B = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)  
 # ---------- hora do dia
 h = ((Q[0].get('hora') or 1000) % 24000); dia = 1 if h < 11500 or h > 23500 else 0 if 13500 < h < 22500 else .45
 CEU_AMB = np.array((.58, .54, .55)) * dia + np.array((.10, .13, .24)) * (1 - dia); BLOCO = np.array((1.30, .74, .38)); FUNDO = np.array((.50, .69, 1.0)) * dia + np.array((.02, .03, .09)) * (1 - dia); SOL = 2.6 * dia + .35 * (1 - dia)
-def luz_amb(bl, ceu): b, s = (bl / (4 - 3 * bl))[..., None], ((ceu / (4 - 3 * ceu)) ** 1.6)[..., None]; return .035 + s * CEU_AMB + b * BLOCO * (1.25 - .6 * s * dia)
+AN = max(-1.1, min(1.1, (6000 - h) / 12000 * math.pi if h < 13000 else 0)); DIR = (math.sin(AN), math.cos(AN) * math.cos(math.radians(24)), math.sin(math.radians(24)))      # para onde fica o sol, nos eixos do jogo
+def luz_amb(bl, ceu, sol=0): b, s = (bl / (4 - 3 * bl))[..., None], ((ceu / (4 - 3 * ceu)) ** 1.6)[..., None]; return .035 + s * CEU_AMB + b * BLOCO * (1.25 - .6 * s * dia) + ((sol / (4 - 3 * sol))[..., None] * np.array((1.0, .80, .52)) * .42 * dia if np.ndim(sol) else 0)
 
 # ---------- materiais
 def liga(m): m.use_nodes = True; n = m.node_tree.nodes; n.clear(); return n, m.node_tree.links
@@ -43,22 +44,22 @@ for k, q in enumerate(Q):
     for e in q.get('eventos') or []:
         p = e.split()
         if p[0] == 'bloco': muda.setdefault(tuple(map(int, p[1:4])), []).append((k, p[4]))
-partes = [(mundo.malha(M, mod, tira=muda), None)]; luzes = partes[0][0][4]; trocas = []
+partes = [(mundo.malha(M, mod, tira=muda, sol=DIR), None)]; luzes = partes[0][0][4]; trocas = []
 for pos, l_ in muda.items():
     if not all(0 <= pos[i] - o < n for i, (o, n) in enumerate(((mundo.X0, mundo.NX), (mundo.Y0, mundo.NY), (mundo.Z0, mundo.NZ)))): continue
     g = (pos[0] - mundo.X0, pos[1] - mundo.Y0, pos[2] - mundo.Z0); orig = M.g[g]; est = [(0, orig)] + [(k, M.id(b)) for k, b in l_]
     for i in {e for _, e in est}:
         if M.nomes[i][0] in mundo.VAZIO: continue
-        M.g[g] = i; quando = [(a, est[j + 1][0] if j + 1 < len(est) else 10 ** 9) for j, (a, e) in enumerate(est) if e == i]; partes.append((mundo.malha(M, mod, so=[pos]), quando))
+        M.g[g] = i; quando = [(a, est[j + 1][0] if j + 1 < len(est) else 10 ** 9) for j, (a, e) in enumerate(est) if e == i]; partes.append((mundo.malha(M, mod, so=[pos], sol=DIR), quando))
     M.g[g] = orig
 at = mod.atlas(); at.save(P / '_atlas.png'); IM = imagem(P / '_atlas.png'); MB = [material('bloco', IM, 0), material('recorte', IM, 1), material('vidro', IM, 2)]
 tipo = np.array([0 if mod.opaca(i) else 2 if mod.translucida(i) else 1 for i in range(len(mod.fila))])
 def faz_malha(nome, V, UV, C, T):
     n = len(V); me = bpy.data.meshes.new(nome); v = np.empty((n * 4, 3), 'f'); s = V.reshape(-1, 3); v[:, 0], v[:, 1], v[:, 2] = s[:, 0], -s[:, 2], s[:, 1]
     me.vertices.add(n * 4); me.vertices.foreach_set('co', v.ravel()); me.loops.add(n * 4); me.loops.foreach_set('vertex_index', np.arange(n * 4, dtype='i')); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, n * 4, 4, dtype='i'))
-    me.polygons.foreach_set('material_index', tipo[T].astype('i')); me.uv_layers.new().data.foreach_set('uv', UV.astype('f').ravel()); k = C.reshape(-1, 6); tin = lin(k[:, :3])
+    me.polygons.foreach_set('material_index', tipo[T].astype('i')); me.uv_layers.new().data.foreach_set('uv', UV.astype('f').ravel()); k = C.reshape(-1, 7); tin = lin(k[:, :3])
     e1, e2 = V[:, 1] - V[:, 0], V[:, 3] - V[:, 0]; no = np.cross(e1, e2); no /= np.linalg.norm(no, axis=1, keepdims=True) + 1e-9; som = np.where(np.abs(no[:, 1]) > .7, np.where(no[:, 1] > 0, 1, .5), np.where(np.abs(no[:, 2]) > .7, .84, .68)); som = np.repeat(som, 4)
-    amb = tin * luz_amb(k[:, 4], k[:, 5]) * (k[:, 3] * som)[:, None]; um = np.ones((n * 4, 1), 'f')
+    amb = tin * luz_amb(k[:, 4], k[:, 5], k[:, 6]) * (k[:, 3] * som)[:, None]; um = np.ones((n * 4, 1), 'f')
     for nm, cor in (('amb', amb), ('tinta', tin * .8)): me.color_attributes.new(nm, 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.hstack([cor, um]).astype('f').ravel())
     for m in MB: me.materials.append(m)
     me.update(); me.validate(); o = bpy.data.objects.new(nome, me); COL.objects.link(o); return o
@@ -133,7 +134,7 @@ def bonecos(q):
 
 # ---------- céu, sol e câmera
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; bg = next(x for x in n if x.type == 'BACKGROUND'); bg.inputs[0].default_value = (*lin(FUNDO), 1); w.cycles.sampling_method = 'NONE'
-sl = bpy.data.lights.new('sol', 'SUN'); sl.energy = SOL; sl.angle = .02; sl.color = (1, .90, .74) if dia > .5 else (1, .62, .36) if dia > .1 else (.6, .7, 1); so = bpy.data.objects.new('sol', sl); COL.objects.link(so); an = (h - 6000) / 12000 * math.pi if h < 13000 else 0; an = max(-1.1, min(1.1, an)); so.rotation_euler = (math.radians(24), an, 0)
+sl = bpy.data.lights.new('sol', 'SUN'); sl.energy = SOL; sl.angle = .02; sl.color = (1, .90, .74) if dia > .5 else (1, .62, .36) if dia > .1 else (.6, .7, 1); so = bpy.data.objects.new('sol', sl); COL.objects.link(so); so.rotation_euler = (math.radians(24), AN, 0)
 cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); COL.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.clip_start = .03; cd.clip_end = 300
 def camera(q):
     x, y, z, g, i = q['cam'][:5]; m = np.eye(4); g, i = math.radians(g), math.radians(i); f = np.array((-math.sin(g) * math.cos(i), -math.sin(i), math.cos(g) * math.cos(i))); d = np.cross(f, (0, 1, 0)); d /= np.linalg.norm(d); u = np.cross(d, f); m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = d, u, -f, (x, y + 1.62, z); cam.matrix_world = Matrix((B @ m).tolist()); cd.angle = math.radians(q.get('fov') or 70)
