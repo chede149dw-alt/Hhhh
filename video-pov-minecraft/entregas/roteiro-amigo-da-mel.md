@@ -1,67 +1,74 @@
-# 🎬 COMO É SER AMIGO DA MEL
-**Vídeo curto, em pé, uns 75 segundos. No nosso estilo: gravado dentro do Minecraft, você vendo pelos olhos do Shed.**
+# 🎬 COMO É SER AMIGO DA MEL (versão 2)
+**Curto, em pé, uns 75 segundos. Uma tomada só, dentro do quarto do Shed, vendo pelos olhos dele. O quarto começa normal e termina virando uma FORTALEZA.**
 
-## 0:00 · ELA TE ACORDA (o susto que prende)
-*Você abre os olhos. A Mel está colada na sua cara, com uma pá na mão. Letreiro: COMO É SER AMIGO DA MEL.*
-- **Mel:** Não. Se. MEXE.
+**Título nos 3 primeiros segundos:** COMO É SER AMIGO / DA MEL
 
-*Você vira a cabeça devagar. Tem um CREEPER dormindo do seu lado, de touca e coberto até o pescoço.*
-- **Shed:** *(sussurrando)* Mel... tem um creeper na minha CAMA.
+## 0:00 · O problema já começou
+*Você está deitado: dá para ver o cobertor, seus pés e suas mãos. A Mel está em cima de você, com uma pá.*
+- **Mel:** Não. Se. MEXE. *(símbolo: "!")*
 
-*PÁÁÁ! Ela acerta a pá. O creeper sai voando pela janela. A touca cai na sua cabeça.*
-- **Mel:** Bom dia. São cinco diamantes.
+*Você vira a cabeça. Um CREEPER de touca dorme do seu lado, coberto até o pescoço.*
+- **Shed:** Mel... tem um creeper na minha CAMA.
 
-## 0:14 · ELA TE DÁ PRESENTE
-*Ela joga uma armadura de diamante no seu colo e olha para o outro lado.*
+*PÁÁÁ! Ele atravessa a janela. O sol entra pelo buraco, e a touca cai na sua mão.*
+
+## 0:12 · Ela resolve do jeito dela
+- **Mel:** Essa casa não tem SEGURANÇA. *(raiva)*
+- **Shed:** Foi UM creeper.
+
+*Ela corre para o lado. Você vira a cabeça: a porta de madeira virou uma porta de ferro. Atrás dela, outra. E outra.*
+- **Mel:** Pronto. UMA porta.
+- **Shed:** São TRÊS.
+
+*Você olha para a janela: ela já está tampando com pedra. Olha para o canto: um golem de ferro ENORME, segurando uma florzinha.*
+- **Shed:** E... esse aí?
+- **Mel:** É o ROBERTO. Ele mora aqui agora.
+
+## 0:32 · O presente
+*Ela joga uma armadura de diamante no seu colo e olha para a parede.*
 - **Mel:** Toma. Tava VELHA.
 
-*A armadura brilha de tão nova. No peito está escrito SHED, com um coraçãozinho riscado.*
-- **Shed:** Mel... tem o meu NOME aqui.
-- **Mel:** *(corando)* ...Veio de FÁBRICA.
+*Você vira a armadura nas mãos: está escrito SHED, com um coraçãozinho riscado.*
+- **Shed:** Tem o meu NOME aqui.
+- **Mel:** *(muito corada)* ...Veio de FÁBRICA.
 
-## 0:27 · ELA TE PROTEGE
-*De noite. Cinco zumbis cercam vocês. A Mel passa na sua frente, estalando o pescoço.*
-- **Mel:** Segura a minha flor.
+## 0:43 · O ponto fraco
+- **Mel:** *(mãos na cintura)* Eu não tenho medo de NADA.
 
-*Pá, pum, pá! Cinco zumbis no chão. Ela sopra a pá, toda cheia de si.*
-- **Mel:** Eu não tenho medo de NADA.
-
-*Uma traça pequenininha sai de uma pedra: "tic, tic, tic". Silêncio.*
+*Uma traça pequenininha passa no tapete: "tic, tic, tic".*
 - **Mel:** AAAAAH! TIRA! TIRA! TIRA!
 
-*Ela sobe na sua cabeça. Você só enxerga a bota dela.*
+*Ela pula no colo do Roberto. Você pega a traça na mão e solta pela janelinha.*
 - **Mel:** Se contar pra alguém... eu te ENTERRO.
 
-## 0:48 · A PARTE QUE ELA NÃO CONTA
-*Vocês sentam na fogueira. Seus olhos vão fechando... Escuro.*
-*Você abre os olhos. Já é de manhã. O lenço laranja dela está em cima de você. Em volta, uma montanha de ossos, flechas e carne de zumbi. A Mel está sentada de guarda, segurando a pá, com o olho quase fechando.*
-- **Shed:** Você ficou acordada... a noite TODA?
-- **Mel:** Não. Eu só... perdi o sono. *(bocejo)* Doze horas.
+## 0:54 · A parte que ela não conta
+*Escurece. Só as velas ficam acesas. Ela senta na frente da porta com a pá no colo.*
+- **Mel:** Dorme. Eu só... tô sem sono.
 
-*Ela cochila sentada, ainda segurando a pá.*
+*Seus olhos fecham e abrem. Já é de manhã. O lenço laranja dela está em cima de você. Ela dormiu sentada, encostada no Roberto, ainda segurando a pá.*
 
-## 1:03 · O FINAL
-*O arbusto mexe. O Juca sai de dentro dele, com o Cléber no balde.*
+## 1:05 · O final
+*TOC, TOC. A cara do Juca aparece na janelinha.*
 - **Juca:** EU VI TUDO! O nome! O lenço! O CORAÇÃOZINHO!
 
 *Silêncio. A Mel abre UM olho.*
-- **Mel:** ...Corre.
+- **Mel:** ...Roberto. PEGA.
 
-*O Juca some levantando poeira, e a Mel sai atrás com a pá. O Cléber fica para trás no balde, olhando para você.*
+*O Juca some gritando. O chão treme: TUM, TUM, TUM. O Roberto leva a parede junto.*
 
-*A Mel volta, pega o lenço do seu ombro, fica corada e olha para a câmera.*
-- **Mel:** Você tem uma amiga assim? MARCA ela. Antes que ela te ache.
+*A Mel olha para você, para o lenço e fica vermelha.*
+- **Mel:** Você tem uma amiga assim? MARCA ela aqui!
 
 ---
 
-**Quem aparece:** Shed (você), Mel, Juca e Cléber.
+**Quem aparece:** Shed (você), Mel, Juca, Roberto (o golem), o creeper de touca e a traça.
 
 ## Para postar
 🥄💜 COMO É SER AMIGO DA MEL
 
-Ela te acorda com uma pá na mão, te dá uma armadura "velha" que acabou de fazer e derruba cinco zumbis sem piscar.
+Um creeper dormiu na minha cama, e a Mel decidiu que a minha casa precisava de "um pouquinho" de segurança.
 
-Mas de noite, quando ninguém está olhando, ela faz uma coisa que jura que não fez. E alguém viu TUDO. 😳
+Três portas de ferro depois, tem um golem chamado Roberto morando no meu quarto. E ela jura que não ficou acordada a noite toda me protegendo. 😳
 
 🔥 Você tem uma amiga assim? Marca ela aqui!
 
