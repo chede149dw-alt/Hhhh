@@ -11,7 +11,7 @@ def texto(t, cor, k):
     ls = []
     for c in t:
         if c == ' ': ls.append(np.zeros((8, 4), bool)); continue
-        n = ord(c); g = FT[n // 16 * 8:n // 16 * 8 + 8, n % 16 * 8:n % 16 * 8 + 8]; w = np.nonzero(g.any(0))[0].max() + 1; ls.append(np.pad(g[:, :w], ((0, 0), (0, 1))))
+        n = c.encode('cp437', 'replace')[0]; g = FT[n // 16 * 8:n // 16 * 8 + 8, n % 16 * 8:n % 16 * 8 + 8]; w = np.nonzero(g.any(0))[0].max() + 1; ls.append(np.pad(g[:, :w], ((0, 0), (0, 1))))
     m = np.concatenate(ls, 1); m = np.pad(m, 2); a = Image.fromarray((m * 255).astype('uint8')).resize((m.shape[1] * k, m.shape[0] * k), 0); o = Image.new('RGBA', a.size); s = Image.new('L', a.size); s.paste(a, (k // 2 + 1, k // 2 + 1)); bo = a.filter(ImageFilter.MaxFilter(2 * (k // 3) + 1)); o.paste((20, 14, 30, 255), (0, 0), bo); o.paste((20, 14, 30, 255), (0, 0), s); o.paste((*cor, 255), (0, 0), a); return o
 A, B = texto(L1, (255, 255, 255), 8), texto(L2, (255, 214, 40), 15); TT = Image.new('RGBA', (1080, A.height + B.height)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 10), B)
 YY, XX = np.mgrid[0:1920, 0:1080]; CURV = ((XX - 540) / 540.) ** 2 * 170
