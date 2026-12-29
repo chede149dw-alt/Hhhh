@@ -80,6 +80,6 @@ def onda(ep, nome, a, b, z0, z1, x, larg=5.2, alt=6.5, y=-60):
             if not a <= t < b + .35: return None
             u = min(1, (t - a) / (b - a)); H = alt * suave(t, a, a + (b - a) * .55) * (1 - .85 * suave(t, b - .12, b + .35)); z = z0 + (z1 - z0) * u ** 1.5; pe = {}
             for n, (i, j, f_) in enumerate(L):
-                v = j / 10; ang = v * 2.5; yy = H * math.sin(min(ang, 1.75)) * (1 - .28 * max(0, ang - 1.75)); zz = -1.9 + (3.1 * v ** 2.2 + 1.5 * max(0, ang - 1.5)) * (H / alt); s = (1.9 - .7 * v) * (.35 + .65 * H / alt); pe[f'g{n}'] = peca_em((i - 6) / 6 * larg, max(.2, yy + .22 * S(t * 6 + f_)), sg * zz + .15 * S(t * 5 + f_ * 2), s, s, s, 15 * S(t * 3 + f_), i * 17 + t * 30, 12 * S(f_))
+                v = j / 10; ang = v * 2.5; yy = H * math.sin(min(ang, 1.75)) * (1 - .28 * max(0, ang - 1.75)); zz = -1.9 + (3.1 * v ** 2.2 + 1.5 * max(0, ang - 1.5)) * (H / alt); s = (1.9 - .7 * v) * (.35 + .65 * H / alt) * max(1, larg / 5.2, alt / 7.6); pe[f'g{n}'] = peca_em((i - 6) / 6 * larg, max(.2, yy + .22 * S(t * 6 + f_)), sg * zz + .15 * S(t * 5 + f_ * 2), s, s, s, 15 * S(t * 3 + f_), i * 17 + t * 30, 12 * S(f_))
             return parado((x, y, z), 0, pe, .6)
         ep.objeto(f'{nome}{m_}', dict(bonecos.item_solto(ep.saida, f'{nome}{m_}', it), luz=15), f)
