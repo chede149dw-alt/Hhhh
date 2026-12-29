@@ -171,7 +171,7 @@ cinza(ep, 0, BR, X, 6, 10, 10, 6, (-60, -50)); brasas(ep, A14b, BR, X, 6, 5, 6, 
 ep.simbolo('juca', 'excl', 52.8, 53.6)
 BRANCO = '|colorchannelmixer=rr={}:gg={}:bb={}'      # as lanternas azuis deixavam o fogo verde e a pele verde
 ep.camadas = dict(cor='', brilho=.6, crf=24, linhas=[[A2 + .3, A2 + .8], [24.4, 24.9], [32.4, 32.8], [48.2, 48.7], [CORTE_COR, CORTE_COR + .5], [A17 + .2, A17 + .7]], clarao=[[1.55, .06, .4, .5], [A2 + .28, .05, .4, .4], [24.42, .04, .3, .4], [50.55, .05, .5, .5], [CORTE_COR - .05, .06, .6, .8], [BR - .25, .30, 2.0, 1.0]], pretos=[[C1 - .1, C1, .08, .5], [C3 - .4, C3 + .05, .35, .6], [FIM - .5, FIM + 4.6, .5, .3]],
-    cores=[cor_(0, A9, 1.42, .78, BRANCO.format(1.2, .97, .93)), cor_(A9, A12, 1.42, 1.0, BRANCO.format(1.2, .97, .97)), cor_(A12, A14b, 1.42, .70, BRANCO.format(1.2, .97, .93)), cor_(A14b, BR, 1.40, 1.12, BRANCO.format(1.5, .90, .82)), cor_(BR, C1, 1.25, 1.2), cor_(C1, C3, 1.12, 1.22), cor_(C3, 999, 1.18, 1.16)])
+    cores=[cor_(0, A9, 1.42, .78, BRANCO.format(1.2, .97, .93)), cor_(A9, A12, 1.42, 1.0, BRANCO.format(1.2, .97, .97)), cor_(A12, A14b, 1.42, .70, BRANCO.format(1.2, .97, .93)), cor_(A14b, A17b, 1.40, 1.12, BRANCO.format(1.5, .90, .82)), cor_(A17b, BR, 1.40, 1.10, BRANCO.format(1.16, .97, .92)), cor_(BR, C1, 1.25, 1.2), cor_(C1, C3, 1.12, 1.22), cor_(C3, 999, 1.18, 1.16)])
 # ================= cenário
 m = Mundo(217, 13600); r = m.r; F, B_ = m.F, m.B
 for z0 in (-70, -30, 10, 50): F(-75, -61, z0, 0, -61, z0 + 39, 'gray_concrete_powder'); F(1, -61, z0, 75, -61, z0 + 39, 'gray_concrete_powder')
