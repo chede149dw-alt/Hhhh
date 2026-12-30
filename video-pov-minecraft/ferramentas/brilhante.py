@@ -19,6 +19,7 @@ GESTOS.update(larga=lambda t: ([-10, 0, 82], [-10, 0, -82]), deboche=lambda t: (
 class Brilho(Ator):
     """ator com o movimento brilhante; use brilho(ep, nome, visual)"""
     batidas = ()
+    calma = 0          # 0 = agitado (praia, escola 1); 1 = devagar e suave: pouca marcação na cabeça, braço que chega sem balançar, corpo quase parado
     def prepara(s, ep):
         super().prepara(ep); s.batidas = []; q = s.voz or s.nome; P = {}
         for quem, t, a, de, ate in ep.falas:
@@ -29,11 +30,11 @@ class Brilho(Ator):
         s.batidas.sort(); r = random.Random(len(q) * 7 + 3); s.lados = []; l = 1
         for i, (t, f) in enumerate(s.batidas): l = -l if r.random() < .72 else l; s.lados.append(l * r.uniform(3.5, 8.5) * (1.2 if f > 1 else 1))
         s.molas(ep)
-    def pulso(s, t): return sum(f * golpe(t - a) for a, f in s.batidas if 0 <= t - a < .6)
+    def pulso(s, t): return (1 - .72 * s.calma) * sum(f * golpe(t - a, .075 + .13 * s.calma) for a, f in s.batidas if 0 <= t - a < .6 + .6 * s.calma)
     def lado(s, t):
         i = bisect.bisect_right([a for a, _ in s.batidas], t) - 1
         if i < 0: return 0
-        a = s.batidas[i][0]; ant = s.lados[i - 1] if i and a - s.batidas[i - 1][0] < 1.2 else 0; x = ant + (s.lados[i] - ant) * encaixa(t - a, 13, 9); return x * (1 - suave(t, a + .55, a + 1.1))
+        a = s.batidas[i][0]; ant = s.lados[i - 1] if i and a - s.batidas[i - 1][0] < 1.2 else 0; x = ant + (s.lados[i] - ant) * (suave(t, a, a + .55) if s.calma else encaixa(t - a, 13, 9)); return (1 - .60 * s.calma) * x * (1 - suave(t, a + .55, a + 1.1 + .6 * s.calma))
     def alvo(s, t, i):
         """onde o braço i (0 = direito, 1 = esquerdo) quer estar. A pose vale até a próxima começar: o braço vai direto de uma para a outra, sem cair no meio"""
         d = [-6, 0, 15] if i == 0 else [-6, 0, -15]
@@ -43,7 +44,7 @@ class Brilho(Ator):
         return [d[0] - 7 * p * mao + 2 * S(t * 1.9 + s.fase + i), d[1], d[2] + (9 * p * mao if i == 0 else -9 * p * mao) + l * .9 + 2.2 * S(t * 1.5 + s.fase + 2 * i)]
     def molas(s, ep):
         """cada braço é uma mola com peso: arranca rápido, passa do ponto, volta; o segundo braço sai um tiquinho depois do primeiro"""
-        s.mov = [[], []]; M = 8; h = 1 / (QPS * M); W, Z_ = 19., .52
+        s.mov = [[], []]; M = 8; h = 1 / (QPS * M); W, Z_ = (7.5, 1.0) if s.calma else (19., .52)
         for i in (0, 1):
             x, v = s.alvo(0, i), [0., 0., 0.]
             for k in range(ep.N + 2):

@@ -70,3 +70,6 @@ Antes de gravar tudo, confira esta lista nos quadros soltos:
 - **Olho da vilã:** nada de buraco preto. Olho aberto com brilho; quando ela 'desliga', a íris só fica vermelho-escura (`olho_aberto` e `luna_extras` em `escola.py`).
 - **Uniforme:** nunca cortar cabelo comprido, de menina ou de menino. Conferir com `ferramentas/comparar_uniforme.py`.
 - **Interior:** parede lisa (concreto branco), claridade geral invisível e tom mais claro; pedra com relevo fica escura e feia.
+
+## Ritmo (pedido do usuário depois da escola 1)
+O episódio 1 ficou corrido. Nos próximos: **poucos movimentos, mais devagar e mais suaves**. Ponha `Brilho.calma = 1` no começo do episódio; uma pose por frase (2 a 4 s), viradas de câmera de 0,6 a 1 s, menos tremor, pausas entre as falas e zoom lento. Vídeo de referência do ritmo: o que o usuário mandar.
