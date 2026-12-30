@@ -169,12 +169,12 @@ class Movel:
     def livros(s, x, y, z, n, r, giro=0):
         for i in range(n): a = math.radians(giro); h = r.uniform(.20, .30); s.cubo(x + math.cos(a) * i * .062, y, z - math.sin(a) * i * .062, .052, h, .20, r.choice(('red', 'blue', 'green', 'yellow', 'purple', 'brown', 'cyan')) + '_concrete', giro)
 # ---------------------------------------------------------------- ambientes
-def caixa(m, x0, x1, z0, z1, h, parede, rodape, piso, teto='smooth_quartz'):
+def caixa(m, x0, x1, z0, z1, h, parede, rodape, piso, teto='smooth_quartz', claro=True):
     """sala fechada: piso, rodapé de madeira, parede, sanca e teto"""
     F = m.F; F(x0 - 1, -61, z0 - 1, x1 + 1, -61, z1 + 1, 'smooth_stone'); F(x0 - 1, -60, z0 - 1, x1 + 1, -60 + h, z1 + 1, parede); F(x0 - 1, -60, z0 - 1, x1 + 1, -60, z1 + 1, rodape); F(x0 - 1, -60 + h, z0 - 1, x1 + 1, -60 + h, z1 + 1, teto); F(x0, -60, z0, x1, -61 + h, z1, 'air')
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1): m.B(x, -61, z, piso[(x + z) % len(piso)])
-    m.luzes = getattr(m, 'luzes', []) + [f'execute if block {x} -57 {z} air run setblock {x} -57 {z} light[level=15]' for x in range(x0 + 1, x1 + 1, 3) for z in range(z0 + 1, z1 + 1, 3)]          # claridade geral, invisível
+    if claro: m.luzes = getattr(m, 'luzes', []) + [f'execute if block {x} -57 {z} air run setblock {x} -57 {z} light[level=15]' for x in range(x0 + 1, x1 + 1, 3) for z in range(z0 + 1, z1 + 1, 3)]          # claridade geral, invisível
 def janelas(m, x, zs, y0=-59, h=3, larg=3, vidro='glass', moldura='smooth_quartz'):
     for z in zs: m.F(x, y0 - 1, z - 1, x, y0 + h, z + larg, moldura); m.F(x, y0, z, x, y0 + h - 1, z + larg - 1, vidro)
 def sala_de_aula(m, mo, cx, cz, dia=1):
@@ -192,6 +192,8 @@ def sala_de_aula(m, mo, cx, cz, dia=1):
     cu(cx - 2.6, 1.08, zq - .18, .30, .10, .14, 'black_wool'); g = zq - .10
     if dia == 1:
         tx(cx, 2.65, g, 'BEM-VINDO, NOVATO!', 2.0, '#fffbe8', negrito=True); tx(cx + 2.2, 1.95, g, 'Português', 1.15, '#ffe27a'); tx(cx + 2.2, 1.55, g, '"nós vai" = ERRADO', .85, '#f4f4f4'); tx(cx - 2.2, 1.95, g, '2 + 2 = 4', 1.15, '#a8e6ff'); tx(cx - 2.2, 1.55, g, '(confere)', .85, '#f4f4f4')
+    elif dia == 3:
+        tx(cx, 2.65, g, 'PROVA SURPRESA', 1.9, '#fffbe8', negrito=True); tx(cx + 2.1, 1.95, g, 'tema: ecologia', 1.1, '#ffe27a'); tx(cx - 2.1, 1.95, g, 'faltou: Juca', 1.1, '#ff9db0')
     else:
         tx(cx, 2.65, g, 'ALUNOS QUE MUDARAM DE ESCOLA', 1.35, '#fffbe8', negrito=True); tx(cx, 2.05, g, 'Nina e Íris', 1.7, '#ff9db0'); tx(cx, 1.45, g, '(no mesmo dia, que coincidência)', .95, '#f4f4f4')
     tx(cx - 5.7, 3.0, zq - .06, 'SILÊNCIO', .9, '#2b3560', negrito=True); cu(cx - 5.7, 2.9, zq, 1.7, .5, .06, 'yellow_concrete')
@@ -284,3 +286,85 @@ def corredor(m, mo, cx, cz):
     cu(x0 + .06, 2.35, dz + .5, .08, .5, 1.5, 'yellow_concrete'); tx(x0 + .13, 2.48, dz + .5, 'SALA 1-B', 1.15, '#2b3560', 270, True)
     cu(x1 + .95, 2.15, cz + 4, .08, 1.3, 3.2, 'orange_terracotta'); [cu(x1 + .90, 2.3 + r.uniform(0, .5), cz + 2.8 + i * .5, .02, .5, .36, r.choice(('white', 'yellow', 'pink', 'lime')) + '_concrete') for i in range(6)]
     for z in (cz + 10, cz + 15): B(cx + 3, -60, z, 'barrel'); B(cx + 3, -59, z, 'potted_azalea_bush')
+def corredor_janelas(m, mo, cx, cz, n=44):
+    """corredor comprido e claro: janelão com cerejeiras de um lado, armários e sala do outro, faixa de luz no teto"""
+    r = random.Random(81); F, B, cu, tx = m.F, m.B, mo.cubo, mo.texto; x0, x1, z0, z1 = cx - 3, cx + 2, cz - 6, cz + n
+    caixa(m, x0, x1, z0, z1, 5, 'white_concrete', 'light_gray_concrete', ('polished_diorite', 'smooth_quartz'))
+    F(cx, -55, z0, cx, -55, z1, 'sea_lantern')
+    for z in range(z0 + 1, z1 - 4, 6): F(x1 + 1, -59, z, x1 + 1, -57, z + 4, 'glass'); F(x1 + 1, -60, z - 1, x1 + 1, -56, z - 1, 'smooth_quartz'); cu(x1 + .88, .96, z + 2.5, .30, .07, 5.0, 'smooth_quartz'); B(x1, -60, z + 5, 'barrel') if (z // 6) % 3 == 1 else None; B(x1, -59, z + 5, 'potted_azalea_bush') if (z // 6) % 3 == 1 else None
+    for z in range(z0, z1 + 1):
+        dz = z - cz
+        if 6 <= dz <= 7: continue
+        if -3 <= dz <= 5 or 9 <= dz % 14 <= 13 and dz > 8: cu(x0 + .26, .04, z + .5, .5, 1.95, .94, ('light_blue_concrete', 'cyan_concrete')[z % 2]); [cu(x0 + .52, 1.55 + q * .1, z + .5, .02, .04, .5, 'gray_concrete') for q in range(3)]; cu(x0 + .53, 1.0, z + .8, .04, .2, .06, 'iron_block'); cu(x0 + .52, 1.26, z + .5, .02, .12, .22, 'white_concrete')
+    for dz in (6, 21, 36):
+        z = cz + dz; F(x0 - 1, -60, z, x0 - 1, -58, z + 1, 'dark_oak_planks'); [B(x0 - 1, -60, z + q, f'birch_door[facing=west,half=lower,hinge={"left" if q else "right"}]') or B(x0 - 1, -59, z + q, f'birch_door[facing=west,half=upper,hinge={"left" if q else "right"}]') for q in (0, 1)]
+        cu(x0 + .5, 2.45, z - .35, 1.0, .5, .08, 'light_gray_concrete'); tx(x0 + .5, 2.56, z - .40, '1-' + 'BCD'[(6, 21, 36).index(dz)], 1.3, '#2b3044', 180, True)
+    cu(x0 + .18, 1.1, cz + 8.6, .26, .5, .26, 'red_concrete'); cu(x0 + .18, 1.6, cz + 8.6, .10, .14, .10, 'black_concrete')
+    F(cx - 1, -59, z1 + 1, cx, -57, z1 + 1, 'glass')
+    for z in range(z0 - 2, z1 + 4, 7): m.P.append(f'place feature minecraft:cherry {cx + 9 + r.randint(-1, 2)} -60 {z}'); m.P.append(f'place feature minecraft:cherry {cx + 15 + r.randint(-1, 2)} -60 {z + 3}')
+def casa_da_luna(m, mo, cx, cz):
+    """a sala da Luna: rosa, fofa e arrumada demais. Mural de desenhos na parede do fundo (z menor), bancada com o bolo, mesa da lição e abajur"""
+    r = random.Random(82); F, B, cu, tx = m.F, m.B, mo.cubo, mo.texto; x0, x1, z0, z1 = cx - 4, cx + 4, cz - 4, cz + 5
+    caixa(m, x0, x1, z0, z1, 4, 'cherry_planks', 'stripped_cherry_log[axis=x]', ('stripped_dark_oak_wood', 'dark_oak_planks'), 'cherry_planks', claro=False)
+    for x, y, z in ((cx - 3, 3, cz - 3), (cx + 3, 3, cz + 3), (cx, 3, cz - 1)): B(x, -60 + y, z, 'light[level=9]')
+    F(cx - 2, -60, cz - 1, cx + 2, -60, cz + 2, 'pink_carpet'); F(x0 - 1, -59, cz + 1, x0 - 1, -58, cz + 2, 'glass'); [cu(x0 + .1, .9, cz + v, .10, 2.1, .5, 'pink_wool') for v in (.75, 3.25)]
+    # bancada da cozinha encostada na parede do fundo, à esquerda de quem entra
+    for i in range(3): F(cx + 1 + i, -60, z0, cx + 1 + i, -60, z0, 'smooth_quartz')
+    cu(cx + 2.5, 1.0, z0 + .52, 3.1, .07, 1.08, 'dark_oak_planks'); [cu(cx + 1.5 + i, .12, z0 + 1.02, .84, .72, .05, 'pink_concrete') for i in range(3)]; [cu(cx + 1.8 + i, .46, z0 + 1.07, .05, .16, .04, 'gold_block') for i in range(3)]
+    cu(cx + 1.75, 1.07, z0 + .62, .86, .05, .86, 'white_concrete', 0); cu(cx + 1.75, 1.12, z0 + .62, .78, .82, .78, 'cake'); cu(cx + 3.3, 1.07, z0 + .4, .34, .42, .34, 'pink_terracotta', 20); [cu(cx + 3.22 + q * .08, 1.45, z0 + .38 + (q % 2) * .07, .035, .30, .035, 'dark_oak_planks', 12 * q) for q in range(3)]
+    # mesa da lição, no meio
+    cu(cx - .2, .68, cz + 1.35, 1.9, .07, .95, 'stripped_cherry_wood'); [cu(cx - .2 + u, 0, cz + 1.35 + v, .09, .68, .09, 'dark_oak_planks') for u in (-.85, .85) for v in (-.38, .38)]; mo.cadeira(cx - .2, cz + .35, 'pink_concrete')
+    cu(cx - .15, .75, cz + 1.25, .44, .02, .34, 'blue_concrete', 4); cu(cx - .15, .77, cz + 1.25, .40, .015, .31, 'white_concrete', 4); cu(cx + .62, .75, cz + 1.45, .16, .10, .16, 'gold_block'); cu(cx + .62, .85, cz + 1.45, .05, .30, .05, 'gold_block'); cu(cx + .62, 1.12, cz + 1.45, .36, .26, .36, 'shroomlight', 0, 15); mo.livros(cx - .95, .75, cz + 1.5, 4, r)
+    # estante com bonequinhos, relógio, quadro, sofá e velas
+    for y in (.0, .9, 1.8): cu(x0 + .32, y, cz - 2.2, .62, .06, 2.4, 'dark_oak_planks')
+    [cu(x0 + .32, 0, cz - 2.2 + v, .62, 1.9, .06, 'dark_oak_planks') for v in (-1.2, 1.2)]; mo.livros(x0 + .35, .96, cz - 1.2, 14, r, 90)
+    for i in range(4): v = cz - 3.05 + i * .55; cu(x0 + .38, .06, v, .26, .30, .22, r.choice(('black_wool', 'white_wool', 'blue_wool')), 90); cu(x0 + .38, .36, v, .26, .26, .26, 'white_wool' if i else 'black_wool', 90); cu(x0 + .52, .46, v + .06, .02, .05, .05, 'yellow_concrete' if i else 'red_concrete'); cu(x0 + .52, .46, v - .06, .02, .05, .05, 'light_blue_concrete' if i else 'red_concrete')
+    for x, z in ((cx - 3.6, cz + 4.2), (cx + 3.6, cz + 4.3)): cu(x, 0, z, .5, .5, .5, 'dark_oak_planks'); B(math.floor(x), -60, math.floor(z), 'pink_candle[candles=4,lit=true]') if False else cu(x, .5, z, .14, .34, .14, 'pink_concrete'); cu(x, .84, z, .06, .10, .06, 'shroomlight', 0, 15)
+    cu(x1 + .88, 1.2, cz - .4, .10, .9, 1.2, 'dark_oak_planks') if False else None
+def vila_da_luna(m, mo, x, z):
+    """a casinha por fora, de noite, com a janela acesa"""
+    m.casa(x, z, 8, 7, 4, 'cherry_planks', 'dark_oak_planks', 'stripped_dark_oak_log', -1, 'cherry')
+    m.F(x + 1, -58, z + 3, x + 7, -58, z + 3, 'glowstone'); m.F(x + 2, -59, z, x + 2, -58, z, 'glass'); m.F(x + 6, -59, z, x + 6, -58, z, 'glass')
+    for q in range(1, 9): m.B(x + 4, -61, z - q, 'polished_deepslate'); m.B(x + 3, -61, z - q, 'polished_deepslate')
+    m.lampiao(x + 1, z - 5, 2); [m.F(a, -60, z - 7, b, -60, z - 7, 'dark_oak_fence') for a, b in ((x - 5, x + 2), (x + 6, x + 13))]
+    for a, b in ((x - 5, z + 1), (x + 13, z - 1), (x - 3, z + 11), (x + 11, z + 10), (x + 4, z + 13)): m.P.append(f'place feature minecraft:cherry {a} -60 {b}')
+def desenhos(p, faces, larg=100, alt=36):
+    """o mural: folhas com o Shed desenhado a giz de cera, corações, e as garotas que sumiram riscadas. faces = {nome: skin}"""
+    from PIL import ImageDraw, ImageFont, ImageFilter
+    from pathlib import Path
+    W, H = 2000, int(2000 * alt / larg); im = Image.new('RGBA', (W, H)); r = random.Random(14); ft = lambda k: ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), k)
+    def rosto(sk):
+        b = dobro(sk); a = b.crop((16, 16, 32, 32)); a.alpha_composite(b.crop((80, 16, 96, 32))); return a
+    def folha(x, y, w, sk, risco=False, txt='', cor='#fffdf5', cora=0):
+        h = int(w * 1.22); f = Image.new('RGBA', (w + 20, h + 20)); d = ImageDraw.Draw(f); d.rectangle([14, 14, w + 14, h + 14], fill=(0, 0, 0, 90)); d.rectangle([6, 6, w + 6, h + 6], fill=cor); k = int(w * .62); a = rosto(sk).resize((k, k), 0); f.alpha_composite(a, ((w - k) // 2 + 6, int(h * .14)))
+        for _ in range(26): u, v = r.randint((w - k) // 2, (w + k) // 2), r.randint(int(h * .14), int(h * .14) + k); d.line([u, v, u + r.randint(6, 16), v - r.randint(6, 16)], fill='#fffaf0', width=2)
+        if txt: d.text((w / 2 + 6, h * .84), txt, font=ft(int(w * .15)), anchor='mm', fill='#c2185b')
+        for _ in range(cora): u, v, q = r.randint(16, w - 20), r.choice((r.randint(12, int(h * .12)), r.randint(int(h * .7), int(h * .76)))), r.randint(8, 13); d.ellipse([u - q, v - q, u, v], fill='#ff5c86'); d.ellipse([u, v - q, u + q, v], fill='#ff5c86'); d.polygon([(u - q, v - q * .3), (u + q, v - q * .3), (u, v + q)], fill='#ff5c86')
+        if risco: d.line([24, 24, w - 10, h - 10], fill='#d50000', width=12); d.line([w - 10, 24, 24, h - 10], fill='#d50000', width=12)
+        d.ellipse([w / 2 - 4, 0, w / 2 + 18, 22], fill='#e53935'); im.alpha_composite(f.rotate(r.uniform(-7, 7), Image.BICUBIC, True), (x, y))
+    s = faces['shed']; T_ = ['MEU', 'S + L', 'lindo', 'piscando', 'comendo', 'de costas', 'terça', 'quarta', 'quinta', 'sexta', 'pra sempre']; n = 0
+    for i in range(8):
+        for k in range(2):
+            if k == 1 and i > 4: continue
+            if (i, k) in ((3, 0), (4, 0)): continue
+            folha(20 + i * 246 + r.randint(-14, 14), 14 + k * 345 + r.randint(-6, 10), r.randint(205, 232), s, txt=T_[n % len(T_)], cor=r.choice(('#fffdf5', '#fff3c4', '#ffe4ee', '#e8f5ff')), cora=r.randint(1, 4)); n += 1
+    folha(3 * 246 + 60, 10, 270, s, txt='NÓS 2', cor='#ffe4ee', cora=6)
+    for i, q in enumerate(('nina', 'azul', 'juca')): folha(1262 + i * 240, 372, 205, faces[q], q != 'juca', dict(nina='Nina', azul='Íris', juca='Juca?')[q], '#f0f0f0')
+    im.save(p / 'mural.png'); t = Tela(95); t.peca('tab', 'corpo', '#8a5a4a', (-4, -4, -.4), (8, 8, .8), (0, 24, 0), infla=-.39); v = t.salvar(p, 'muralb'); colar(v, 'mur', 'mural.png', -larg / 2, -alt / 2, larg, alt, -.75, 'tab'); return v
+def sombra(p):
+    """a sombra dela na parede: corpo e cabelo, e o braço com a faca que levanta (peça 'braco')"""
+    from PIL import ImageDraw, ImageFilter
+    C = (18, 4, 14, 205); a = Image.new('RGBA', (700, 1100)); d = ImageDraw.Draw(a); d.rectangle([200, 60, 500, 360], fill=C); d.rectangle([170, 230, 260, 720], fill=C); d.rectangle([440, 230, 530, 720], fill=C); d.rectangle([215, 350, 485, 800], fill=C); d.rectangle([225, 790, 475, 1100], fill=C); d.rectangle([110, 380, 215, 760], fill=C)
+    a.filter(ImageFilter.GaussianBlur(5)).save(p / 'somb_c.png'); b = Image.new('RGBA', (400, 1100)); d = ImageDraw.Draw(b); d.rectangle([150, 560, 255, 1040], fill=C); d.rectangle([165, 470, 240, 570], fill=C); d.polygon([(172, 470), (232, 470), (232, 150), (172, 60)], fill=C); b.filter(ImageFilter.GaussianBlur(5)).save(p / 'somb_b.png')
+    t = Tela(96); t.peca('tab', 'corpo', '#000000', (-1, -1, -.1), (1, 1, 1), (0, 24, 0), infla=-.49); t.peca('braco', 'tab', '#000000', (0, 0, 0), (1, 1, 1), (8.2, -21, 0), infla=-.49); v = t.salvar(p, 'sombrab')
+    colar(v, 'sc', 'somb_c.png', -14, -33, 21, 33, -.2, 'tab'); colar(v, 'sb', 'somb_b.png', -6, -31.2, 12, 33, -.25, 'braco'); return v
+# ---------------------------------------------------------------- atalhos dos episódios da série
+def lugar(*l):
+    """[(instante, (x, y, z))]: pula de um para o outro sem deslizar; o segundo item pode ser uma lista de chaves (t, p). Já devolve na altura do chão"""
+    o = []
+    for i, (t, p) in enumerate(l): ks = p if isinstance(p, list) else [(t, p)]; o += ks; o.append(((l[i + 1][0] if i + 1 < len(l) else 9999) - .001, ks[-1][1]))
+    return [(t, (p[0], p[1] + 60, p[2])) for t, p in o]
+def senta(*js):
+    def f(t, k, r):
+        if any(a <= t < b for a, b in js): r['pernas'] = [-84, -84]; r['p'][1] -= .30
+    return f
