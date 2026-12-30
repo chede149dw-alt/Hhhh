@@ -370,7 +370,8 @@ public class Gravador implements ClientModInitializer {
     public static void salvar() {
         if (quadro < 0 && espera > 10) imagensAntes++;
         if (quadro < 0 || quadro >= cena.quadros.size()) return;
-        if (cena.quadros.get(quadro).corte && repetidos++ < 7) return;
+        // no corte, espera o lugar novo terminar de montar (parede que faltava aparecia furada)
+        if (cena.quadros.get(quadro).corte && (repetidos++ < 7 || repetidos < 45 && !Minecraft.getInstance().levelRenderer.hasRenderedAllSections())) return;
         repetidos = 0;
         int n = quadro++;
         var img = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget());

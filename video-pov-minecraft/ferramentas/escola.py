@@ -90,6 +90,13 @@ def uniforme(skin, saida, menina, pele, casaco='#26345f', baixo=None, gravata='#
         for y in (29, 30, 31):
             c, v = b.getpixel((x, y)), b.getpixel((19, 30)); c[0] > c[1] + 40 and v[3] and v[0] > 150 and sum(c[:3]) < sum(v[:3]) - 60 and b.putpixel((x, y), v)
     b.save(saida); return saida
+def olho_aberto(arq):
+    """a skin da vilã tem o olho quase fechado; aqui a íris rosa fica maior e aparece de longe"""
+    b = Image.open(arq); L = {(2, 11): '#3a1626', (3, 11): '#3a1626', (4, 11): '#3a1626', (5, 11): '#3a1626', (2, 12): '#ffffff', (3, 12): '#ff4f95', (4, 12): '#d0145a', (5, 12): '#d0145a', (2, 13): '#ffffff', (3, 13): '#ff9cc6', (4, 13): '#ff4f95', (5, 13): '#ff4f95'}
+    for (x, y), c in L.items():
+        for X in (x, 15 - x):
+            b.putpixel((16 + X, 16 + y), hexa(c)); b.getpixel((80 + X, 16 + y))[3] and b.putpixel((80 + X, 16 + y), (0, 0, 0, 0))
+    b.save(arq); return arq
 def em_hd(p, nome, skin):
     """põe a skin em alta definição na textura do boneco (a textura inteira dobra de tamanho)"""
     a = p / f'{nome}.png'; t = Image.open(a).convert('RGBA'); t = t.resize((256, 512), 0) if t.width == 128 else t; t.paste(dobro(skin), (0, 0)); t.save(a)
@@ -118,7 +125,7 @@ def boneca(p, skin, nome, pele='#b9a494', risco='#281812', extras=None, semente=
     colar(v, 'corF', 'corado.png', -3.4, -2.3, 6.8, 2.3, -4.1); colar(v, 'corA', 'corado_a.png', -3.4, -1.5, 6.8, 1.5, -4.1); colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
 def luna_extras(t):
     """o olho vazio de quando ela 'desliga'"""
-    for n, x in (('vazD', -3), ('vazE', 1)): t.peca(n, 'cabeca', '#1a0209', (0, 0, -.03), (2, 2, 1), (x, -3.1, -4), infla=.02); t.peca(n + 'l', n, '#ff1744', (.5, .55, -.06), (1, 1, 1), infla=-.24, brilha=True)
+    for n, x in (('vazD', -3), ('vazE', 1)): t.peca(n, 'cabeca', '#1a0209', (0, 0, -.03), (2, 2, 1), (x, -3.1, -4), infla=.02); t.peca(n + 'l', n, '#ff1744', (.5, .55, -.32), (1, 1, 1), infla=-.24, brilha=True)
 def prof_extras(t):
     """coque e óculos"""
     t.peca('coque', 'cabeca', '#6b625c', (-2, -2, -1), (4, 4, 3), (0, -7.4, 4), infla=.1)
@@ -154,11 +161,12 @@ def caixa(m, x0, x1, z0, z1, h, parede, rodape, piso, teto='smooth_quartz'):
     F = m.F; F(x0 - 1, -61, z0 - 1, x1 + 1, -61, z1 + 1, 'smooth_stone'); F(x0 - 1, -60, z0 - 1, x1 + 1, -60 + h, z1 + 1, parede); F(x0 - 1, -60, z0 - 1, x1 + 1, -60, z1 + 1, rodape); F(x0 - 1, -60 + h, z0 - 1, x1 + 1, -60 + h, z1 + 1, teto); F(x0, -60, z0, x1, -61 + h, z1, 'air')
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1): m.B(x, -61, z, piso[(x + z) % len(piso)])
+    m.luzes = getattr(m, 'luzes', []) + [f'execute if block {x} -57 {z} air run setblock {x} -57 {z} light[level=15]' for x in range(x0 + 1, x1 + 1, 3) for z in range(z0 + 1, z1 + 1, 3)]          # claridade geral, invisível
 def janelas(m, x, zs, y0=-59, h=3, larg=3, vidro='glass', moldura='smooth_quartz'):
     for z in zs: m.F(x, y0 - 1, z - 1, x, y0 + h, z + larg, moldura); m.F(x, y0, z, x, y0 + h - 1, z + larg - 1, vidro)
 def sala_de_aula(m, mo, cx, cz, dia=1):
     r = random.Random(30 + dia); F, B, cu, tx = m.F, m.B, mo.cubo, mo.texto; x0, x1, z0, z1 = cx - 7, cx + 7, cz - 7, cz + 7
-    caixa(m, x0, x1, z0, z1, 5, 'calcite', 'stripped_dark_oak_wood', ('polished_diorite', 'smooth_quartz')); janelas(m, x1 + 1, (cz - 6, cz - 1, cz + 4))
+    caixa(m, x0, x1, z0, z1, 5, 'white_concrete', 'stripped_dark_oak_wood', ('polished_diorite', 'smooth_quartz')); janelas(m, x1 + 1, (cz - 6, cz - 1, cz + 4))
     for z in (cz - 7, cz - 2, cz + 3, cz + 7): F(x1 + 1, -60, z, x1 + 1, -56, z, 'stripped_dark_oak_log')
     for z in (cz - 4, cz, cz + 4):               # luminárias compridas
         for x in (cx - 4, cx + 4): F(x - 1, -55, z, x + 1, -55, z, 'sea_lantern')
@@ -186,7 +194,7 @@ def sala_de_aula(m, mo, cx, cz, dia=1):
     cu(x0 + .06, 1.55, cz - 2.6, .08, 1.7, 3.6, 'stripped_spruce_wood'); cu(x0 + .11, 1.65, cz - 2.6, .04, 1.5, 3.4, 'orange_terracotta')
     for i in range(9): cu(x0 + .15, 1.75 + r.uniform(0, .75), cz - 4.0 + i * .36, .02, .42, .30, r.choice(('white', 'yellow', 'pink', 'light_blue', 'lime')) + '_concrete', 0)
     tx(x0 + .19, 3.0, cz - 2.6, 'MURAL', .9, '#fff3c4', 270, True)
-    dz = cz + 4; F(x0 - 1, -60, dz, x0 - 1, -58, dz + 1, 'air'); [F(x0 - 1, -60, z, x0 - 1, -57, z, 'stripped_dark_oak_log') for z in (dz - 1, dz + 2)]; F(x0 - 1, -57, dz - 1, x0 - 1, -57, dz + 2, 'stripped_dark_oak_wood'); F(x0 - 5, -61, dz - 5, x0 - 2, -61, dz + 6, 'polished_diorite'); F(x0 - 6, -60, dz - 6, x0 - 2, -56, dz + 7, 'air'); F(x0 - 6, -60, dz - 6, x0 - 6, -56, dz + 7, 'light_blue_terracotta'); F(x0 - 6, -56, dz - 6, x0 - 2, -56, dz + 7, 'smooth_quartz'); [F(x0 - 6, -60, z, x0 - 2, -56, z, 'calcite') for z in (dz - 6, dz + 7)]; F(x0 - 4, -56, dz - 3, x0 - 4, -56, dz + 4, 'sea_lantern')
+    dz = cz + 4; F(x0 - 1, -60, dz, x0 - 1, -58, dz + 1, 'air'); [F(x0 - 1, -60, z, x0 - 1, -57, z, 'stripped_dark_oak_log') for z in (dz - 1, dz + 2)]; F(x0 - 1, -57, dz - 1, x0 - 1, -57, dz + 2, 'stripped_dark_oak_wood'); F(x0 - 5, -61, dz - 5, x0 - 2, -61, dz + 6, 'polished_diorite'); F(x0 - 6, -60, dz - 6, x0 - 2, -56, dz + 7, 'air'); F(x0 - 6, -60, dz - 6, x0 - 6, -56, dz + 7, 'light_blue_terracotta'); F(x0 - 6, -56, dz - 6, x0 - 2, -56, dz + 7, 'smooth_quartz'); [F(x0 - 6, -60, z, x0 - 2, -56, z, 'white_concrete') for z in (dz - 6, dz + 7)]; F(x0 - 4, -56, dz - 3, x0 - 4, -56, dz + 4, 'sea_lantern')
     # fundo da sala: armários e cabideiro com mochilas
     for i in range(14): cu(x0 + .5 + i, 0, z0 + .28, .94, 1.9, .5, ('light_blue_concrete', 'cyan_concrete')[i % 2]); cu(x0 + .5 + i, 1.35, z0 + .54, .5, .05, .02, 'gray_concrete'); cu(x0 + .5 + i, 1.48, z0 + .54, .5, .05, .02, 'gray_concrete'); cu(x0 + .82 + i, .9, z0 + .55, .07, .18, .04, 'iron_block')
     for i, c in enumerate(('red', 'purple', 'lime', 'orange')): cu(cx - 5 + i * 2.6, 1.9, z0 + .3, .55, .6, .4, c + '_wool'); cu(cx - 5 + i * 2.6, 1.98, z0 + .52, .38, .28, .12, c + '_concrete')
@@ -252,7 +260,7 @@ def refeitorio(m, mo, cx, cz):
         for i in range(6): z = cz + i * .95; u = .32 * (-1) ** i; cu(X + u, .78, z, .42, .03, .55, r.choice(('red', 'light_blue', 'yellow')) + '_concrete'); cu(X + u, .81, z - .08, .26, .10, .26, 'white_concrete', 45); cu(X + u, .86, z - .08, .20, .06, .20, 'lime_concrete', 45); cu(X + u + .1, .81, z + .18, .10, .14, .10, 'orange_concrete')
 def corredor(m, mo, cx, cz):
     r = random.Random(73); F, B, cu, tx = m.F, m.B, mo.cubo, mo.texto; x0, x1, z0, z1 = cx - 3, cx + 3, cz - 4, cz + 18
-    caixa(m, x0, x1, z0, z1, 5, 'calcite', 'light_blue_terracotta', ('polished_diorite', 'polished_blackstone')); [F(cx - 1, -55, z, cx + 1, -55, z, 'sea_lantern') for z in range(cz - 2, cz + 18, 4)]
+    caixa(m, x0, x1, z0, z1, 5, 'white_concrete', 'light_blue_terracotta', ('polished_diorite', 'polished_blackstone')); [F(cx - 1, -55, z, cx + 1, -55, z, 'sea_lantern') for z in range(cz - 2, cz + 18, 4)]
     F(cx - 2, -59, z1 + 1, cx + 2, -57, z1 + 1, 'glass'); [F(cx + a, -59, z1 + 1, cx + a, -57, z1 + 1, 'smooth_quartz') for a in (-1, 1)]
     for i in range(20):                          # armários dos dois lados
         z = cz - 3 + i * .98
