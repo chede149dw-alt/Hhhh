@@ -14,10 +14,11 @@ def dobro(skin):
     """qualquer skin em 128x128, já com os dois braços e as duas pernas"""
     im = Image.open(skin).convert('RGBA')
     return im if im.size == (128, 128) else base64_(skin).resize((128, 128), 0)
-CABELOS = dict(branco=lambda c: min(c[:3]) > 168 and max(c[:3]) - min(c[:3]) < 16, palido=lambda c: c[0] > 236 and c[0] - c[2] > 5, escuro=lambda c: sum(c[:3]) < 330 and not (c[1] > c[0] + 14 and c[1] > c[2] + 4), azul=lambda c: c[2] > c[0] + 45 and c[2] > 120, bege=lambda c: 8 < c[0] - c[2] < 60 and 110 < c[0] < 246 and abs(c[0] - c[1]) < 30, preto_rosa=lambda c: sum(c[:3]) < 270 or c[0] > c[1] + 55, claro=lambda c: c[0] > 120 and 3 < c[0] - c[2] < 40 and abs(c[0] - c[1]) < 26)
-def uniforme(skin, saida, menina, pele, casaco='#26345f', baixo=None, gravata='#c22f3c', cabelo='escuro', prof=False, so_cima=False):
+CABELOS = dict(shed=lambda c: min(c[:3]) > 158 and c[2] >= c[0] - 2, branco=lambda c: min(c[:3]) > 168 and max(c[:3]) - min(c[:3]) < 16, palido=lambda c: c[0] > 236 and c[0] - c[2] > 5, escuro=lambda c: sum(c[:3]) < 330 and not (c[1] > c[0] + 14 and c[1] > c[2] + 4), azul=lambda c: c[2] > c[0] + 62 and c[2] > 120, bege=lambda c: 8 < c[0] - c[2] < 60 and 110 < c[0] < 246 and abs(c[0] - c[1]) < 30, preto_rosa=lambda c: sum(c[:3]) < 270 or c[0] > c[1] + 55, claro=lambda c: c[0] > 120 and 3 < c[0] - c[2] < 40 and abs(c[0] - c[1]) < 26)
+def uniforme(skin, saida, menina, pele, casaco='#26345f', baixo=None, gravata='#c22f3c', cabelo='escuro', prof=False, so_cima=False, desce=(), completa=False):
     """uniforme do colégio em alta definição (128x128): casaco com lapela, brasão e botões dourados; menino de gravata listrada, cinto e calça vincada; menina de laço, saia xadrez de prega,
-    meia comprida e sapato. Rosto e cabelo da skin ficam. cabelo = que cor é o cabelo que cai por cima do casaco (CABELOS); so_cima = só pega o da segunda camada"""
+    meia comprida e sapato. Rosto e cabelo da skin ficam. cabelo = que cor é o cabelo que cai por cima do casaco (CABELOS); so_cima = na frente, só pega o da segunda camada;
+    desce = ('bracos', 'pernas') quando o cabelo cai também por ali; completa = preenche nas costas o cabelo que a skin original escondia (asa, capuz)"""
     b = dobro(skin); B = b.copy(); r = random.Random(5); T = lambda c, f=1., v=.025: bonecos.tom(hexa(c) if isinstance(c, str) else c, f * (1 + r.uniform(-v, v))); baixo = baixo or ('#7d2536' if menina else '#474d63')
     fino = B.crop((108, 40, 112, 64)).getextrema()[3][1] == 0; mao = 6 if fino else 8; OURO, BR = '#e9c45c', '#f6f6fa'
     def face(u, v, w, h, f):
@@ -66,13 +67,25 @@ def uniforme(skin, saida, menina, pele, casaco='#26345f', baixo=None, gravata='#
     def tras(x, y): return T(BR if y == 0 else casaco, .74 if x == 8 and y > 3 else .86 if x in (0, 15) or y >= 22 else 1.25 if y in (1, 2) else 1)
     face(40, 40, 16, 24, frente); face(64, 40, 16, 24, tras); [face(o, 40, 8, 24, lambda x, y: T(casaco, .84 if y >= 22 or x in (0, 7) else 1)) for o in (32, 56)]; face(40, 32, 16, 8, lambda x, y: T(casaco, 1.14)); face(56, 32, 16, 8, lambda x, y: T(baixo))
     b.paste((0, 0, 0, 0), (32, 64, 80, 96))
-    if menina and cabelo:                       # cabelo comprido por cima do casaco
+    for u, v in ((80, 64), (96, 96), (0, 64), (0, 96)): b.paste((0, 0, 0, 0), (u, v, u + 32, v + 32))
+    if cabelo:                                  # o cabelo comprido cai inteiro por cima do casaco, de menina ou de menino
         ok = CABELOS[cabelo]
         for x in range(48):
             for y in range(24):
-                c, d = B.getpixel((32 + x, 72 + y)), B.getpixel((32 + x, 40 + y)); q = c if c[3] and ok(c) else d if not (so_cima and 8 <= x < 24) and d[3] and ok(d) else None
-                if q and (y < 19 or 32 <= x) and not (8 <= x < 24 and 13 <= x <= 18 and y < 12 and not prof): b.putpixel((32 + x, 72 + y), q)
-    for u, v in ((80, 64), (96, 96), (0, 64), (0, 96)): b.paste((0, 0, 0, 0), (u, v, u + 32, v + 32))
+                c, d = B.getpixel((32 + x, 72 + y)), B.getpixel((32 + x, 40 + y)); f = 8 <= x < 24; q = c if c[3] and ok(c) else d if not (so_cima and f) and d[3] and ok(d) and not (f and 12 <= x <= 19 and y < 12) else None
+                if q: b.putpixel((32 + x, 72 + y), q)
+        if completa:
+            todo = [c for c in (B.getpixel((32 + x, v + y)) for x in range(34, 46) for v in (40, 72) for y in range(24)) if c[3] and ok(c)]
+            for x in range(32, 48):
+                L = [b.getpixel((32 + x, 72 + y)) for y in range(24)] + [B.getpixel((32 + x, 16 + y)) for y in range(8, 16)]; L = [c for c in L if c[3] and ok(c)] or todo[x::16][:9]; fim = 19 + (x * 5 % 4) - (3 if x in (32, 47) else 0)
+                for y in range(fim):
+                    if not b.getpixel((32 + x, 72 + y))[3]: b.putpixel((32 + x, 72 + y), bonecos.tom(L[(y // 3 + x) % len(L)], 1.03 - .008 * y))
+        for q, P in dict(bracos=((80, 32, 80, 64), (64, 96, 96, 96)), pernas=((0, 32, 0, 64), (32, 96, 0, 96))).items():
+            if q in desce:
+                for u, v, u2, v2 in P:
+                    for x in range(32):
+                        for y in range(8, 32):
+                            c, d = B.getpixel((u2 + x, v2 + y)), B.getpixel((u + x, v + y)); c = c if c[3] and ok(c) else d if d[3] and ok(d) else None; c and b.putpixel((u2 + x, v2 + y), c)
     for x in range(20, 28):                     # sem boca
         for y in (29, 30, 31):
             c, v = b.getpixel((x, y)), b.getpixel((19, 30)); c[0] > c[1] + 40 and v[3] and v[0] > 150 and sum(c[:3]) < sum(v[:3]) - 60 and b.putpixel((x, y), v)

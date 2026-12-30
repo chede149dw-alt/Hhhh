@@ -69,14 +69,14 @@ juca.onde = [(t, (p[0], p[1] + 60, p[2])) for t, p in lugar((0, [(6.1, H(-2.4, 0
 juca.giro = [(0, 172), (7.0, 172), (7.3, 215), (9.6, 215), (9.7, 200), (16, 200), (27, 0), (51.9, 0), (52, 300), (99, 300)]; juca.vivo = [(6.1, T['bib']), (T['sala'], T['dia2']), (T['juca2'], T['mel'])]
 juca.gestos = [(6.1, 6.95, 'corre_'), (7.0, 7.7, 'festa'), (7.75, 9.6, 'larga'), (9.7, 11.3, 'festa'), (11.35, 16, 'caidos'), (27, 52, 'mesa_'), (56, 64.4, 'tenis_')]; juca.pulos = [(7.05, 7.7, .16, 2), (9.9, 11.2, .12, 3)]; juca.feliz = [(7.0, 7.7), (9.8, 11.2)]
 juca.olha = [(0, (0, 0)), (9.6, (0, 0)), (11.4, (0, 0)), (11.8, (16, 0)), (16, (16, 0)), (27, (8, 0)), (52, (8, 0)), (56.6, (10, 10)), (58.4, (14, 0)), (99, (6, 0))]; juca.inclina = [(0, 4), (12, -9), (56, 6), (99, 6)]
-VS = boneca(SA, U(sk / 'voce/skin.png', 'shed', False, '#f8d2b8', cabelo=None), 'shed3', '#f4cbb0', '#4a4258', semente=44); shed = brilho(ep, 'shed', VS, luz=14); shed.voz = 'eu'
+VS = boneca(SA, U(sk / 'voce/skin.png', 'shed', False, '#f8d2b8', cabelo='shed'), 'shed3', '#f4cbb0', '#4a4258', semente=44); shed = brilho(ep, 'shed', VS, luz=14); shed.voz = 'eu'
 shed.onde = [(t, (p[0], p[1] + 60, p[2])) for t, p in lugar((0, H(.5, 0, 0)), (T['cor'], [(24.2, c_(.55, 0, .3)), (25.7, c_(.55, 0, 2.9))]), (T['sala'], s1(.9, 0, 4.5)), (T['nina'], s1(1.6, 0, -1.6)), (T['dia2'], s2(1.6, 0, -1.6)))]
 shed.giro = [(0, 0), (6.6, 0), (7.1, 335), (16, 335), (24.19, 335), (24.2, 360), (27.04, 360), (27.05, 540), (31.1, 540), (31.11, 360), (40.6, 360), (40.61, 520), (42.7, 520), (52, 520), (52.01, 390), (60, 390), (99, 390)]
 shed.vivo = [(T['tres'], T['dois']), (T['cor'], T['porta']), (T['sala'], T['nina']), (T['vale'], T['quebra']), (T['perfil'], T['luna']), (T['dia2'], T['vazia']), (T['juca2'], T['lapis'])]
 shed.gestos = [(3, 4.6, 'cabeca1'), (4.65, 6.4, 'deboche'), (6.5, 9.6, 'caidos'), (24.2, 25.7, 'caidos'), (27, 28.6, 'caidos'), (28.65, 31, 'cabeca1'), (34.7, 36.1, 'empresta'), (40.6, 42.7, 'larga_'), (52, 53, 'mesa_'), (56.6, 60.3, 'mesa_')]
 GESTOS.update(cabeca1=lambda t: ([-158, 0, -14 - 7 * S(t * 7)], [-4, 0, -26]), larga_=lambda t: ([-34, 0, 40], [-34, 0, -40])); shed.cor = [(0, .4), (28, .8), (31, .4), (99, .4)]; shed.olha = [(0, (0, 0)), (34.8, (-8, 0)), (36.1, (-8, 0)), (40.6, (0, 14)), (42.7, (0, 14)), (56.6, (6, 0)), (58, (4, 24)), (60, (4, 24)), (99, (0, 0))]
 shed.extra = senta(T['nina'], 999)
-NV = boneca(SA, U(NS / 'nina.png', 'nina', True, '#fdeeee', cabelo='bege'), 'nina', '#fdf0f0', '#5a4a48', semente=49); nina = brilho(ep, 'nina', NV, luz=14)
+NV = boneca(SA, U(NS / 'nina.png', 'nina', True, '#fdeeee', cabelo='bege', desce=('bracos',)), 'nina', '#fdf0f0', '#5a4a48', semente=49); nina = brilho(ep, 'nina', NV, luz=14)
 nina.onde = [(t, (p[0], p[1] + 60, p[2])) for t, p in lugar((0, s1(-1.6, 0, -1.6)), (T['nina'], [(31.1, s1(-.2, 0, .15)), (31.5, s1(1.4, 0, .15))]))]
 nina.giro = [(0, 0), (31.09, 0), (31.1, 270), (31.4, 270), (31.65, 180), (99, 180)]; nina.vivo = [(T['sala'], T['quebra'])]; nina.gestos = [(26, 31.1, 'mesa_'), (31.5, 32.45, 'festa'), (32.5, 34.0, 'empresta'), (34.05, 37, 'vergonha')]; nina.feliz = [(31.6, 32.4), (33.9, 34.6)]; nina.inclina = [(0, 0), (31.4, -7), (33, 8), (36, -5)]; nina.cor = [(0, .4), (99, .5)]; nina.pulos = [(31.55, 32.2, .12, 2)]; nina.extra = senta(0, T['nina'])
 LV = boneca(SA, U(NS / 'luna.png', 'luna', True, '#fbeaec', cabelo='preto_rosa', so_cima=True), 'luna', '#fdf4f5', '#2a1820', escola.luna_extras, 51); luna = brilho(ep, 'luna', LV, luz=14)
@@ -96,7 +96,7 @@ prof.onde = [(t, (p[0], p[1] + 60, p[2])) for t, p in lugar((0, s1(-.75, 0, 4.7)
 TURMA = [('azul', True, '#f6ead8', 'azul'), ('kai', False, '#fdf1ea', None), ('noah', False, '#8f7268', None), ('leo', False, '#fde3da', None), ('tigre', False, '#f3e6e8', None), ('flora', True, '#fbe3d8', 'claro'),
          ('morgana', True, '#f3ecf2', 'escuro'), ('diaba', True, '#f4f2f2', 'branco'), ('gata', True, '#fbf7f8', 'branco'), ('coelha', True, '#fdf3ee', 'palido')]
 VT = {}
-for n, g, pe, cb in TURMA: u_ = U(NS / f'{n}.png', n, g, pe, cabelo=cb); VT[n] = bonecos.gente(SA, u_, n); escola.em_hd(SA, n, u_)
+for n, g, pe, cb in TURMA: u_ = U(NS / f'{n}.png', n, g, pe, cabelo=cb, desce=('bracos', 'pernas') if n == 'azul' else (), completa=n in ('flora', 'coelha', 'diaba')); VT[n] = bonecos.gente(SA, u_, n); escola.em_hd(SA, n, u_)
 LUG = dict(azul=(-4.8, 1.0), kai=(-1.6, 1.0), leo=(1.6, 1.0), noah=(4.8, -1.6), tigre=(-4.8, -1.6), flora=(-1.6, -4.2), morgana=(4.8, -4.2), diaba=(-4.8, -4.2))
 ANDA = dict(azul=((-2.3, 12), (3.2, 12), 9), kai=((1.8, 10), (1.8, 19), 8), noah=((3.1, 19), (3.1, 10.5), 9), leo=((-6.5, 11), (-9.5, 13), 12), flora=((-1.6, 19), (-1.6, 10), 8.5), tigre=((-2.6, 10), (-2.6, 19), 8.5), morgana=((9, 9.5), (6.5, 13), 10), diaba=((2.4, 14), (2.4, 21), 9), gata=((-.6, 21), (-.6, 14), 9), coelha=((7.5, 11), (10.5, 12.5), 11))
 COME = dict(azul=(4.65, .5, 270), noah=(4.65, 2.4, 270), leo=(6.75, 1.4, 90), tigre=(6.75, 3.3, 90), gata=(4.65, 4.3, 270), coelha=(6.75, 5.0, 90), kai=(6.75, -.3, 90))
