@@ -102,6 +102,10 @@ def olho_aberto(arq):
             c2 = {(3, 11): '#8f1048', (4, 11): '#ffffff', (3, 13): '#f2558f', (4, 13): '#ff7fb2', (3, 12): '#a8154f', (4, 12): '#c81e62'}.get((x, y), c) if lado else c       # o brilho fica do mesmo lado nos dois olhos
             b.putpixel((16 + X, 16 + y), hexa(c2)); o = b.getpixel((80 + X, 16 + y)); o[3] and (y >= 11 or sum(o[:3]) > 200) and b.putpixel((80 + X, 16 + y), (0, 0, 0, 0))
     for x in range(6, 10): b.putpixel((16 + x, 29), hexa(P)); b.getpixel((80 + x, 29))[3] and b.putpixel((80 + x, 29), (0, 0, 0, 0))
+    for x in range(64, 128):                    # tiara e fitas: gruda no cabelo, senão parecem tracinhos flutuando em volta da cabeça
+        for y in range(32):
+            c = b.getpixel((x, y))
+            if c[3] and min(c[:3]) > 185 and not (80 <= x < 96 and y >= 16): b.putpixel((x - 64, y), c); b.putpixel((x, y), (0, 0, 0, 0))
     b.save(arq); return arq
 def em_hd(p, nome, skin):
     """põe a skin em alta definição na textura do boneco (a textura inteira dobra de tamanho)"""
