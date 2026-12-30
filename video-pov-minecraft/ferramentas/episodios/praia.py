@@ -16,7 +16,7 @@ ep.plano(0, CORTE, [(0, OLHO), (3.1, OLHO), (4.2, H(X, 1.62, 3.4)), (MAO_, H(X, 
 B0 = U(0, 0, 0)
 ep.plano(CORTE, 99, [(CORTE, U(0, .7, -.3)), (16.9, B0), (22, B0), (FUGA, B0), (99, U(0, 0, .12))],
          [(CORTE, U(0, -.6, 3)), (16.6, U(0, -.30, 2.1)), (17.7, U(0, -.28, 2.1)), (18.15, U(3.2, .35, 4.6)), (18.9, U(2.2, .8, 6)), (19.55, U(-2.6, .5, 6)), (19.95, U(0, -.28, 2.2)), (22.2, U(0, -.26, 2.3)), (22.75, U(0, .52, 3.2)), (24.9, U(0, .52, 3.2)), (FUGA, U(0, .45, 3.4)), (27.0, U(.10, -.24, 1.7)), (99, U(.05, -.20, 1.7))],
-         [(CORTE, 96), (16.8, 74), (17.7, 72), (18.3, 82), (19.6, 82), (20, 72), (22, 70), (22.8, 88), (24.9, 86), (25.4, 92), (FUGA, 88), (27.1, 70), (30.4, 58), (99, 58)], .8)
+         [(CORTE, 96), (16.8, 74), (17.7, 72), (18.3, 82), (19.6, 82), (20, 72), (22, 70), (22.8, 88), (24.9, 86), (25.4, 92), (FUGA, 88), (27.1, 74), (30.4, 66), (99, 66)], .8)
 for q in ((3.72, 1.0, 7), (4.1, 1.1, 5), (PULA + .35, 2.2, 5), (CORTE, 2.0, 5), (22.0, .7, 2), (25.75, 1.6, 6)): ep.tremor(*q)
 # ---------------- a Mel
 GESTOS.update(cruza_=lambda t: ([-66, -31, 0], [-54, 33, 0]), abre_=lambda t: ([-14, 0, 78], [-14, 0, -78]), pavor=lambda t: ([-152 + 16 * S(t * 23), 0, -26], [-152 + 16 * S(t * 23 + 2), 0, 26]), junto=lambda t: ([-48, -30, 0], [-48, 30, 0]), da_mao=lambda t: ([-80 + 2 * S(t * 3), -10, 0], [-14, 0, -10]), boia=lambda t: ([-20 + 8 * S(t * 2.4), 0, 58 + 9 * S(t * 2.4)], [-20 + 8 * S(t * 2.4 + .6), 0, -58 - 9 * S(t * 2.4 + .6)]), uau=lambda t: ([-122, -20, 0], [-122, 20, 0]), viva_=lambda t: ([-158, 0, -26 + 5 * S(t * 8)], [-158, 0, 26 - 5 * S(t * 8)]), aponta_se=lambda t: ([-70, -52, 0], [-6, 0, 44]), rosto_=lambda t: ([-126, -30, 0], [-126, 30, 0]), mergulha=lambda t: ([-176, 0, -4], [-176, 0, 4]))
@@ -38,7 +38,7 @@ for q in (('veia', .5, 2.9), ('excl', 3.75, 4.6), ('gota', 7.6, 9.2), ('gota', 9
 vi = bonecos.item_solto(SA, 'aquario', 'minecraft:glass'); vi['apagado'] = True
 def aquario(t, k):
     if t < CORTE: return None
-    a = mel.quadro(ep, t, k); g = math.radians(a['giro']); tx, tz = math.radians(a['tomba'][0]), math.radians(a['tomba'][2]); h = 1.74; fr = h * math.sin(-tx) * -1; la = h * math.sin(tz)
+    a = mel.quadro(ep, t, k); g = math.radians(a['giro']); tx, tz = math.radians(a['tomba'][0]), math.radians(a['tomba'][2]); h = 1.74; fr = -h * math.sin(tx); la = h * math.sin(tz)
     return parado((a['p'][0] + math.sin(g) * fr * -1 + math.cos(g) * la, a['p'][1] + h * math.cos(tx), a['p'][2] + math.cos(g) * fr + math.sin(g) * la), 0, dict(g0=peca_em(0, 0, 0, 1.36, 1.36, 1.36, 0, a['giro'], 0)))
 ep.objeto('aquario', vi, aquario)
 # ---------------- o Cleber GIGANTE
@@ -55,42 +55,45 @@ SKN = RAIZ / 'cenas/elementos/skins'
 def figura(nome, sk, p, g, bra, per=(0, 0), cab=(0, 0, 0), mexe=lambda t: 0):
     v = bonecos.gente(SA, SKN / sk, nome); v['luz'] = 14; ep.objeto(nome, v, lambda t, k: None if t >= CORTE else dict(p=[p[0], -60 + p[1] + .03 * abs(S(t * 3 + p[0])), p[2]], giro=g, cabeca=[cab[0] + 4 * S(t * 1.3 + p[0]), cab[1] + 6 * S(t * .8 + p[2]), cab[2]], direito=[bra[0] + mexe(t), 0, bra[1]], esquerdo=[bra[0] - mexe(t), 0, -bra[1]], pernas=list(per), brilho=0, pecas={}, respira=ar(t / 3)))
 ROUPA = dict(rei_praia=(False, '#7a3fb0', '#f0b429', '#ffffff'), agente=(False, '#2a2a30', '#2f8fd8', '#ffffff'), teo=(False, '#f28a2a', '#2f9e6a', '#fff2b8'), juca_p=(False, '#f4f4f4', '#1f9a5a', '#d8ffe4', '#eac3ae'), deco=(False, '#e8463c', '#2b6cd4', '#ffffff'), soldado=(False, '#5b7a3a', '#c79a4a', '#fff2cf'), comandante=(True, '#2f7fd8', '#2563b0', '#ffffff'), nina=(True, '#19a974', '#12865b', '#ffe066'))
+# até onde vai a areia (z) em cada x; ninguém pisa além dela
+ZS = {-1: 6, -2: 11, -3: 18, -4: 20, -5: 22, -6: 23, -7: 24, 2: 10, 3: 12, 4: 19, 5: 21, 6: 23, 7: 24}
+def beira(x): return 5 if -1 < x < 2 else ZS[x] if x in ZS else min(62, round(24 + (abs(x) - 7) * 1.35 + 2 * math.sin(x * .7)))
 def turma(nome, sk, onde, g, bra=(-8, 5), per=(0, 0), cab=(0, 0, 0), mexe=lambda t: 0, anda=0):
     """gente de fundo com as skins do filme; onde e g podem mudar com o tempo"""
     v = bonecos.gente(SA, praiana(SKN / sk, SA / f'pr_{nome}.png', *ROUPA[nome]), nome); v['luz'] = 14; o = onde if callable(onde) else lambda t: onde; gi = g if callable(g) else lambda t: g; fz = len(nome) * 1.7
     def f(t, k):
         if t >= CORTE: return None
         x, y, z = o(t); ps = 30 * S(t * 6.5 + fz) * anda; return dict(p=[x, -60 + y + .03 * abs(S(t * 6.5 + fz)) * anda, z], giro=gi(t), cabeca=[cab[0] + 3 * S(t * 1.3 + fz), cab[1] + 9 * S(t * .8 + fz), cab[2] + 3 * S(t * 1.1 + fz)], direito=[bra[0] + mexe(t) - ps * .8, 0, bra[1]], esquerdo=[bra[0] - mexe(t) + ps * .8, 0, -bra[1]], pernas=[per[0] + ps, per[1] - ps], brilho=0, pecas={}, respira=ar(t / 3 + fz))
+    for q in range(int(CORTE * 10)):
+        x, y, z = o(q / 10); assert y < -1 or z <= beira(math.floor(x)) + .6, f'{nome} está em cima da água em {q / 10}s: x {x:.1f} z {z:.1f}'
     ep.objeto(nome, v, f)
 vai = lambda t, a, b, d, f0=0: a + (b - a) * abs(((t + f0) / d) % 2 - 1)      # vai e volta em linha reta
 volta_ = lambda t, d, f0=0: ((t + f0) / d) % 2 < 1
 # na areia, à direita: o Rei pegando sol, o Agente no castelinho e o Téo cavando
-turma('rei_praia', 'rei.png', (2.45, -.60, 8.55), 196, (-30, 16), (-86, -86), (-8, 0, 0)); turma('agente', 'agente.png', (4.9, 0, 18.1), 250, (-56, 0), (0, 0), (24, 0, 0), lambda t: 16 * S(t * 5)); turma('teo', 'explorador.png', (-1.95, 0, 9.0), 160, (-60, 4), (0, 0), (24, 0, 0), lambda t: 18 * S(t * 6))
+turma('rei_praia', 'rei.png', (2.45, -.60, 8.55), 196, (-30, 16), (-86, -86), (-8, 0, 0)); turma('agente', 'agente.png', (4.9, 0, 16.4), 250, (-56, 0), (0, 0), (24, 0, 0), lambda t: 16 * S(t * 5)); turma('teo', 'explorador.png', (-1.95, 0, 9.0), 160, (-60, 4), (0, 0), (24, 0, 0), lambda t: 18 * S(t * 6))
 # à esquerda: o Juca e o Deco jogando bola, o Comandante e o Soldado passeando juntos
-turma('juca_p', 'juca.png', (-3.7, 0, 18.4), 78, (-70, 4), (0, 0), (-6, 0, 0), lambda t: 26 * S(t * 3.14)); turma('deco', 'deco.png', (-6.9, 0, 18.4), 282, (-70, 4), (0, 0), (-6, 0, 0), lambda t: -26 * S(t * 3.14))
-turma('comandante', 'comandante.png', lambda t: (vai(t, -8.0, -3.6, 5), 0, 20.6), lambda t: 90 if volta_(t, 5) else 270, anda=1); turma('soldado', 'soldado.png', lambda t: (vai(t, -8.9, -4.5, 5), 0, 20.9), lambda t: 90 if volta_(t, 5) else 270, anda=1)
+turma('juca_p', 'juca.png', (-2.9, 0, 16.9), 80, (-70, 4), (0, 0), (-6, 0, 0), lambda t: 26 * S(t * 3.14)); turma('deco', 'deco.png', (-5.7, 0, 17.3), 278, (-70, 4), (0, 0), (-6, 0, 0), lambda t: -26 * S(t * 3.14))
+turma('comandante', 'comandante.png', lambda t: (vai(t, -6.8, -3.4, 5), 0, 19.3), lambda t: 90 if volta_(t, 5) else 270, anda=1); turma('soldado', 'soldado.png', lambda t: (vai(t, -7.6, -4.2, 5), 0, 19.8), lambda t: 90 if volta_(t, 5) else 270, anda=1)
 turma('nina', 'nina.png', (2.2, -1.35, 13.5), 170, (-150, -20), (0, 0), (-4, 0, 0), lambda t: 22 * S(t * 4))
 def bola(t, k):
     if t >= CORTE: return None
-    u = abs((t % 2) - 1); return parado((-6.4 + 2.2 * u, -58.6 + 1.5 * math.sin(math.pi * u), 18.4), 0, {'g0': peca_em(0, 0, 0, .7, .7, .7, t * 300, t * 200, 0)})
+    u = abs((t % 2) - 1); return parado((-5.2 + 1.8 * u, -58.6 + 1.5 * math.sin(math.pi * u), 17.2 - .3 * u), 0, {'g0': peca_em(0, 0, 0, .7, .7, .7, t * 300, t * 200, 0)})
 vb = bonecos.item_solto(SA, 'bola', 'minecraft:red_glazed_terracotta'); vb['apagado'] = True; ep.objeto('bola', vb, bola)
 # guarda-sóis fincados na areia, com toalha no chão
 fim_ = lambda t: t >= CORTE
 guarda_sol(ep, 'gsa', 2.85, 0, 9.3, ('red_wool', 'white_wool'), 12, 200, 1.0, (-.35, -.75, 14, 'red_wool', 'white_wool'), fim_); guarda_sol(ep, 'gsb', -2.45, 0, 10.6, ('yellow_wool', 'white_wool'), 12, -20, 1.0, (.55, -.35, -16, 'light_blue_wool', 'white_wool'), fim_)
-guarda_sol(ep, 'gsc', 5.9, 0, 18.3, ('magenta_wool', 'white_wool'), 9, 180, 1.15, (-.9, -.3, 8, 'magenta_wool', 'yellow_wool'), fim_); guarda_sol(ep, 'gsd', -5.4, 0, 17.4, ('light_blue_wool', 'white_wool'), 10, 0, 1.15, (.8, -.3, -8, 'orange_wool', 'white_wool'), fim_)
+guarda_sol(ep, 'gsc', 5.9, 0, 18.3, ('magenta_wool', 'white_wool'), 9, 180, 1.15, (-.9, -.3, 8, 'magenta_wool', 'yellow_wool'), fim_); guarda_sol(ep, 'gsd', -7.4, 0, 14.6, ('light_blue_wool', 'white_wool'), 10, 0, 1.15, (.8, -.3, -8, 'orange_wool', 'white_wool'), fim_)
 # pranchas de surfe fincadas na areia e bola de praia parada
 def prancha(nome, x, z, g, c1, c2):
     for n, (c, L) in enumerate(((c1, ((0, .95, .50, 1.5, 0), (0, 1.78, .36, .20, 0), (0, 1.92, .20, .12, 0))), (c2, ((0, .95, .10, 1.52, -.012), (0, .45, .50, .16, -.012))))):
         v = bonecos.item_solto(SA, f'{nome}{n}', 'minecraft:' + c); v['apagado'] = True; ep.objeto(f'{nome}{n}', v, lambda t, k, L=L, x=x, z=z, g=g: None if t >= CORTE else dict(parado((x, -60, z), g, {f'g{i}': peca_em(a, h, d, 2 * w, 2 * al, .14 if d == 0 else .17, 0, 0, 0) for i, (a, h, w, al, d) in enumerate(L)}), tomba=[-7, 0, 5, 0, 0, 0]))
-prancha('pra1', 4.9, 13.4, 200, 'light_blue_concrete', 'white_concrete'); prancha('pra2', 5.6, 13.7, 188, 'orange_concrete', 'yellow_concrete'); prancha('pra3', -4.5, 14.6, 165, 'pink_concrete', 'white_concrete')
+prancha('pra1', 4.9, 13.4, 200, 'light_blue_concrete', 'white_concrete'); prancha('pra2', 5.6, 13.7, 188, 'orange_concrete', 'yellow_concrete'); prancha('pra3', -4.4, 13.6, 165, 'pink_concrete', 'white_concrete')
 # ---------------- a praia
 m = Mundo(23, 4300); F, B_ = m.F, m.B; r = m.r
 for a in range(-104, 105, 52): F(a, -60, -14, min(104, a + 51), -45, 20, 'air'); F(a, -60, 21, min(104, a + 51), -45, 58, 'air')
 for a in range(-104, 105, 42):          # mar aberto até onde a vista alcança
     for b in range(5, 111, 42): F(a, -61, b, min(104, a + 41), -63, min(110, b + 41), 'water'); F(a, -64, b, min(104, a + 41), -64, min(110, b + 41), 'sand')
 F(-104, -61, -14, 104, -61, 4, 'sand'); F(-104, -64, -14, 104, -62, 4, 'sandstone')
-ZS = {-1: 6, -2: 11, -3: 13, -4: 15, -5: 18, -6: 21, -7: 24, 2: 10, 3: 12, 4: 13, 5: 16, 6: 20, 7: 23}
-def beira(x): return 5 if -1 < x < 2 else ZS[x] if x in ZS else min(62, round(24 + (abs(x) - 7) * 1.35 + 2 * math.sin(x * .7)))
 for x in range(-60, 61):               # a praia abraça a água dos dois lados e abre para o mar
     b = beira(x); F(x, -64, 5, x, -62, b + 2, 'sand'); F(x, -61, 5, x, -61, b, 'sand') if b > 5 else None; F(x, -61, b, x, -61, b + 2, 'granite_slab[type=bottom,waterlogged=true]'); F(x, -64, b + 3, x, -63 + (r.random() < .5), b + 4, 'sand')
 for x in range(-60, 61):               # dunas
@@ -123,7 +126,7 @@ def coqueiro(x, z, h, dx):
         for i in range(1, 5 if not a or not b else 4): B_(px + a * i, y + (0 if i < 3 else -1 if i < 4 else -2), z + b * i, 'jungle_leaves[persistent=true]')
     B_(px + 1, y - 1, z, 'cocoa[facing=west,age=2]'); B_(px, y + 1, z, 'jungle_leaves[persistent=true]')
 for a in ((9, 21, 8, -1), (-9, 20, 8, 1), (13, 30, 9, -1), (-13, 29, 9, 1), (18, 26, 8, -1), (-18, 24, 8, 1), (10, 14, 8, -1), (-10, 13, 8, 1), (24, 36, 9, -1), (-24, 38, 9, 1), (8, 80, 8, 1), (-13, 73, 7, -1), (24, 79, 8, -1), (36, 70, 8, 1), (-41, 84, 8, 1)): coqueiro(*a)
-for x, y, z, b in ((-2, 0, 9, 'sandstone_wall'), (-3, 0, 9, 'chiseled_sandstone'), (-3, 1, 9, 'sandstone_wall'), (4, 0, 19, 'sandstone_wall'), (4, 0, 18, 'chiseled_sandstone'), (4, 1, 18, 'sandstone_wall'), (-2, 0, 3, 'dead_brain_coral_fan'), (2, 0, 2, 'dead_fire_coral_fan'), (-3, 0, 4, 'turtle_egg[eggs=3]'), (6, 0, 4, 'dead_horn_coral_fan'), (-7, 0, 4, 'dead_tube_coral_fan')): B_(x, -60 + y, z, b)
+for x, y, z, b in ((-2, 0, 9, 'sandstone_wall'), (-3, 0, 9, 'chiseled_sandstone'), (-3, 1, 9, 'sandstone_wall'), (4, 0, 17, 'sandstone_wall'), (4, 0, 16, 'chiseled_sandstone'), (4, 1, 16, 'sandstone_wall'), (-2, 0, 3, 'dead_brain_coral_fan'), (2, 0, 2, 'dead_fire_coral_fan'), (-3, 0, 4, 'turtle_egg[eggs=3]'), (6, 0, 4, 'dead_horn_coral_fan'), (-7, 0, 4, 'dead_tube_coral_fan')): B_(x, -60 + y, z, b)
 for a in range(-104, 104, 28):
     for b in range(-14, 110, 28): m.P.append(f'fillbiome {a} -64 {b} {min(104, a + 27)} -40 {min(110, b + 27)} minecraft:warm_ocean')
 # ---------------- o fundo do mar (caixa cheia de água, com as bordas longe da vista)
@@ -151,7 +154,7 @@ for _ in range(260): x, z = r.randint(-26, 26), r.randint(fz - 4, fz + 30); m.P.
 for x in (-4, 5):         # arco em ruínas atrás dela
     F(x, y0, fz + 12, x, y0 + 8, fz + 12, 'prismarine_bricks'); B_(x, y0 + 5, fz + 12, 'sea_lantern')
 F(-4, y0 + 9, fz + 12, 2, y0 + 9, fz + 12, 'dark_prismarine'); B_(0, y0 + 9, fz + 12, 'sea_lantern')
-ep.cenario = m.fim()
+m.chao_firme(-104, -102, 104, 110); ep.cenario = m.fim()
 # ---------------- água que espirra, bolhas e luz
 def salpico(t, x, y, z, n=30, f=.22): ep.ev(t, *[f'particula splash {x + R.uniform(-.5, .5):.2f} {y:.2f} {z + R.uniform(-.5, .5):.2f} {R.uniform(-f, f):.2f} {R.uniform(.1, .4):.2f} {R.uniform(-f, f):.2f}' for _ in range(n)], *[f'particula cloud {x + R.uniform(-.4, .4):.2f} {y + .1:.2f} {z + R.uniform(-.4, .4):.2f} {R.uniform(-.06, .06):.2f} .04 {R.uniform(-.06, .06):.2f}' for _ in range(n // 22)])
 salpico(3.70, X, -60.05, 5.7, 60); [salpico(4.2 + i * .18, X, -60.05, 5.7, 14, .16) for i in range(16)]; salpico(PULA + .38, X, -60.05, 7.4, 90, .3); salpico(PULA + .46, X, -60.0, 6.6, 90, .3)

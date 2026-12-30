@@ -46,3 +46,17 @@ O motor é `ferramentas/brilhante.py`; o exemplo completo é `ferramentas/episod
 4. Grave quadros soltos de cada momento e olhe um por um antes de gravar tudo: `SHADER=1 ferramentas/filmar.sh <pasta> 5,40,100`.
 5. Grave inteiro, passe `ferramentas/blender/acabamento.py <pasta> bruto "linha 1" "*PALAVRA RESTO"` e `ferramentas/finalizar.py <pasta> <saida.mp4>`.
 6. Olhe o vídeo inteiro em folhas de quadros, conserte, faça capa e descrição, salve no repositório e entregue.
+
+## Erros que já aconteceram (não repetir)
+Antes de gravar tudo, confira esta lista nos quadros soltos:
+- **Lugar errado:** o cenário é exatamente o que o usuário pediu. Praia é praia (mar aberto até o horizonte, areia, coqueiro, ilha, barco), não uma vila com água na frente. Na dúvida, pergunte antes de construir.
+- **Gente flutuando:** todo pé encosta no chão, a toalha fica inteira na areia e quem nada fica com água no peito. Se mudar o desenho da areia, reposicione todo mundo. Areia sem apoio cai no vazio: chame `m.chao_firme(...)` por último.
+- **Roupa em camadas:** passe toda skin por `lisa(...)` ou `praiana(...)` e deixe o relevo do shader só no cenário.
+- **Rosto:** personagem sem boca, sem mancha na bochecha nem embaixo da boca.
+- **Monstro com cara mexida:** nunca; só balança a cabeça ao falar.
+- **Objeto fora do lugar:** capacete, símbolo e coisa na mão acompanham a cabeça e a mão em todos os quadros, sem o cabelo cortar o símbolo.
+- **Braço atravessando:** nem o próprio corpo, nem outra pessoa.
+- **Braço do Shed enchendo a tela:** pequeno, na borda.
+- **Só Minecraft:** nada de Blender.
+- **Disco cheio:** veja o espaço antes; cada minuto ocupa uns 8 GB até virar vídeo.
+- Mudou qualquer coisa depois do teste? Grave quadros soltos de novo antes da gravação completa.

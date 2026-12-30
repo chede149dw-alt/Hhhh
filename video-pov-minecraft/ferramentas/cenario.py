@@ -59,4 +59,8 @@ class Mundo:
         for _ in range(n // 7):
             a, c = r.randint(x, x2), r.randint(z, z2)
             if not livre(a, c): s.se_ar(a, -60, c, r.choice(['cobblestone', 'stone_brick_stairs[facing=west]', 'cobblestone_slab', 'dead_bush', 'cobblestone_wall', 'gravel', 'iron_bars', 'mossy_cobblestone_slab', 'dead_bush']))
+    def chao_firme(s, x0, z0, x1, z1, y=-64):
+        """última camada do mundo em pedra: areia e cascalho sem apoio caem no vazio e deixam gente flutuando na água. Chame por último, sempre que usar areia"""
+        for a in range(x0, x1 + 1, 128):
+            for b in range(z0, z1 + 1, 128): s.F(a, y, b, min(x1, a + 127), y, min(z1, b + 127), 'sandstone')
     def fim(s): return s.P + ['gamemode spectator @a', 'kill @e[type=item]']
