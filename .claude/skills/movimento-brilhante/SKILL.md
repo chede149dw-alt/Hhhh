@@ -28,6 +28,7 @@ O motor é `ferramentas/brilhante.py`; o exemplo completo é `ferramentas/episod
 - Beira da água: `espuma(...)` faz a linha branca em pixels que vai e volta. Fundo raso: degrau de granito com água.
 - Fundo do mar: caixa cheia de água longe da praia, bioma `warm_ocean`, recifes, algas, `bichos(...)` com peixes, golfinho e tartaruga do jogo.
 - `tons(...)` acerta a cor por trecho (no fundo do mar, mais claro e azul-água).
+- Gente de fundo com as skins do filme (`cenas/elementos/skins`), sempre fazendo algo; na praia, `praiana(...)` veste todos (menino de bermuda florida e camiseta, menina de maiô de surfista com manga e shortinho, sempre comportado) e `guarda_sol(...)` finca o guarda-sol com toalha.
 - Cenário cheio: três planos de profundidade, gente ou bicho se mexendo ao longe, nada plano.
 
 **Texto**

@@ -52,6 +52,47 @@ def lisa(skin, saida):
                 c = im.getpixel((u + x, v + y))
                 if c[3] and (sum(c[:3]) > 330 or u >= 40): o.putpixel((a + x, b + y), c); o.putpixel((u + x, v + y), (0, 0, 0, 0))
     o.save(saida); return saida
+def praiana(skin, saida, menina, cor, cor2, flor='#ffffff', pele=None):
+    """roupa de praia numa skin pronta: menino = camiseta e bermuda florida; menina = maiô de surfista (manguinha e shortinho). Rosto e cabelo ficam iguais"""
+    im = Image.open(skin).convert('RGBA'); q = im.resize((64, 64 * im.height // im.width), 0) if im.width != 64 else im; b = Image.new('RGBA', (64, 64)); b.paste(q, (0, 0)); r = random.Random(4)
+    if q.height == 32: b.paste(q.crop((0, 16, 16, 32)), (16, 48)); b.paste(q.crop((40, 16, 56, 32)), (32, 48))
+    h = bonecos.hexa; to = lambda c, a=.05: bonecos.tom(c, 1 + r.uniform(-a, a)); pl = h(pele) if pele else max((b.getpixel((x, y)) for x in range(9, 15) for y in range(13, 16)), key=lambda c: c[0] * 2 - c[2] - abs(c[0] - 215)); c1, c2, fl = h(cor), h(cor2), h(flor); cab = lambda c: c[3] and sum(c[:3]) < 330
+    B = b.copy(); fino = b.crop((54, 20, 56, 32)).getextrema()[3][1] == 0
+    for u, v in ((40, 16), (32, 48)):          # braços: manga curta, o resto é pele
+        w = 14 if fino else 16; mao = (3 if fino else 4)
+        for x in range(w):
+            for y in range(4, 16): b.putpixel((u + x, v + y), to(c1) if y < 8 else fl if y == 8 else to(pl, .03))
+        for x in range(4, 4 + 2 * mao):
+            for y in range(4): b.putpixel((u + x, v + y), to(c1) if x < 4 + mao else to(pl, .03))
+    for u, v in ((0, 16), (16, 48)):           # pernas: bermuda até o joelho (menino) ou shortinho (menina), chinelo no pé
+        n = 7 if menina else 10
+        for x in range(16):
+            for y in range(4, 16):
+                f = (x * 3 + y * 5) % 11 in (0, 5) and not menina; b.putpixel((u + x, v + y), (fl if f else to(c2)) if y < 4 + n - (y == 4 + n) else to(pl, .03) if y < 15 else to(c1))
+        for x in range(4, 12):
+            for y in range(4): b.putpixel((u + x, v + y), to(c2) if x < 8 else to(c1))
+    for x in range(24):                        # tronco: o cabelo que cai por cima continua
+        for y in range(4, 16):
+            c = B.getpixel((16 + x, 16 + y))
+            if menina and cab(c) and y < 13: continue
+            faixa = menina and y in (9, 10); b.putpixel((16 + x, 16 + y), to(c2) if (y > 13 and not menina) else fl if faixa or (y == 13 and not menina) else to(c1))
+    for u, v, w in ((40, 32, 16), (48, 48, 16), (0, 32, 16), (0, 48, 16)): b.paste((0, 0, 0, 0), (u, v, u + w, v + 16))
+    for x in range(24):
+        for y in range(16):
+            if not (menina and cab(b.getpixel((16 + x, 32 + y))) and 3 < y < 12): b.putpixel((16 + x, 32 + y), (0, 0, 0, 0))
+    b.save(saida); return saida
+def guarda_sol(ep, nome, x, y, z, cores, tomba=11, vira=0, raio=1.05, toalha=None, some=lambda t: False):
+    """guarda-sol fincado na areia, meio torto, listrado, com toalha no chão. cores = (lã 1, lã 2); toalha = (x, z, giro, cor 1, cor 2)"""
+    P = {c: {} for c in cores}; cabo = {}; a = math.radians(tomba); v = math.radians(vira); gx = lambda h: math.sin(a) * h * math.cos(v); gz = lambda h: math.sin(a) * h * math.sin(v); eixo = lambda h: (gx(h), math.cos(a) * h, gz(h))
+    cabo['g0'] = peca_em(*eixo(1.0), .13, 4.2, .13, math.degrees(a * math.sin(v)), 0, -math.degrees(a * math.cos(v)))
+    for cam_, (r_, h, e) in enumerate(((raio, 1.86, .10), (raio * .78, 1.96, .12), (raio * .50, 2.07, .12), (raio * .22, 2.17, .12))):
+        for i in range(8):
+            u0 = i * math.pi / 4; q = eixo(h); w = r_ * .84; d = r_ * .55; P[cores[i % 2]][f'g{cam_}_{i}'] = peca_em(q[0] + math.cos(u0) * d, q[1] - .05 * (cam_ == 0), q[2] + math.sin(u0) * d, 2 * r_ * .92, 2 * e, 2 * w * .98, 0, -math.degrees(u0), 0)
+    if toalha:
+        tx, tz, g, c1, c2 = toalha
+        for i in range(6): k = (i - 2.5) * .28; P.setdefault((c1, c2)[i % 2], {})[f'g9{i}'] = peca_em(tx + math.sin(math.radians(g)) * k, .02, tz + math.cos(math.radians(g)) * k, 2 * .92, .04, 2 * .28, 0, g, 0)
+    for c, pe in list(P.items()) + [('stripped_birch_log', cabo)]:
+        n = f'{nome}_{c}'; vi = bonecos.item_solto(ep.saida, n, 'minecraft:' + c); vi['apagado'] = True; ep.objeto(n, vi, lambda t, k, pe=pe: None if some(t) else parado((x, -60 + y, z), 0, pe))
 # ---------------- símbolos desenhados
 def desenha(p):
     N = 320; k = N / 64; L = lambda pts, d: [(x * k, y * k) for x, y in pts]
