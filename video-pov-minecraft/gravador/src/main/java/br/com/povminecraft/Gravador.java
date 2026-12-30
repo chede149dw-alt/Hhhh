@@ -182,14 +182,21 @@ public class Gravador implements ClientModInitializer {
         // antes de gravar, passa por onde cada corte cai: assim todos os lugares já estão montados na hora
         if (visitas == null) {
             visitas = new java.util.ArrayList<>();
-            var lugares = new java.util.HashSet<String>();      // cada lugar uma vez só (blocos de 12 e para que lado olha)
-            for (int i = 0; i < cena.quadros.size(); i++) if (cena.quadros.get(i).corte) {
+            var lugares = new java.util.HashSet<String>();      // cada lugar uma vez só, olhando para os quatro lados: a câmera pode virar no meio da cena
+            for (int i = 0; i < cena.quadros.size(); i++) if (i % 45 == 0 || cena.quadros.get(i).corte) {
                 var c = cena.quadros.get(i).cam;
-                if (lugares.add(Math.floorDiv((int) c[0], 12) + "," + Math.floorDiv((int) c[2], 12) + "," + Math.floorMod(Math.round(c[3] / 90.0), 4))) visitas.add(i);
+                if (lugares.add(Math.floorDiv((int) c[0], 16) + "," + Math.floorDiv((int) c[2], 16))) for (int g = 0; g < 4; g++) visitas.add(i * 4 + g);
             }
         }
         int v = espera > ESPERA ? imagensAntes / POR_VISITA : visitas.size();
-        aplicarCamera(mc, cena.quadros.get(v < visitas.size() ? visitas.get(v) : 0));
+        if (v < visitas.size()) {
+            var q = cena.quadros.get(visitas.get(v) / 4);
+            double[] era = q.cam;
+            q.cam = era.clone();
+            q.cam[3] = era[3] + 90 * (visitas.get(v) % 4);
+            aplicarCamera(mc, q);
+            q.cam = era;
+        } else aplicarCamera(mc, cena.quadros.get(0));
         if (espera == ESPERA) {
             mc.levelRenderer.allChanged();      // refaz o mundo inteiro: com shader algum pedaço podia ficar velho
             imagensAntes = 0;
