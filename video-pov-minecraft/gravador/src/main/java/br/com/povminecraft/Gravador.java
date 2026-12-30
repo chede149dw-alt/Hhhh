@@ -65,6 +65,7 @@ public class Gravador implements ClientModInitializer {
     private static int imagensAntes;
     private static final int POR_VISITA = 6;
     private static List<Integer> visitas;
+    private static double[] camGravada;
     private static final Path PASTA = Path.of(System.getProperty("pov.cena", "."));
     private static final Set<Integer> SO_ESTES = Arrays.stream(System.getProperty("pov.quadros", "").split(","))
             .filter(s -> !s.isBlank()).map(s -> Integer.valueOf(s.trim())).collect(Collectors.toSet());
@@ -379,6 +380,11 @@ public class Gravador implements ClientModInitializer {
         if (quadro < 0 || quadro >= cena.quadros.size()) return;
         // no corte, espera o lugar novo terminar de montar (parede que faltava aparecia furada)
         if (cena.quadros.get(quadro).corte && (repetidos++ < 7 || repetidos < 45 && !Minecraft.getInstance().levelRenderer.hasRenderedAllSections())) return;
+        // virada rápida: redesenha, senão a parede e a gente que acabaram de entrar na tela ainda não aparecem
+        double[] c = cena.quadros.get(quadro).cam;
+        if (camGravada != null && !cena.quadros.get(quadro).corte && repetidos++ < 4
+                && (Math.abs(((c[3] - camGravada[3]) % 360 + 540) % 360 - 180) > 4 || Math.hypot(c[0] - camGravada[0], c[2] - camGravada[2]) > .7)) return;
+        camGravada = c;
         repetidos = 0;
         int n = quadro++;
         var img = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget());
