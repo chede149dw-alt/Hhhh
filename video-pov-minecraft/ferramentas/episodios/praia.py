@@ -33,7 +33,7 @@ def mel_extra(t, k, r):
     elif PULA < t: r['tomba'] = [-60 * suave(t, PULA + .15, PULA + .45), 0, 0, 0, 0, 0]; r['pernas'] = [24, -24]
     elif 4.05 < t < 7.1: r['pernas'] = [26 * S(t * 19), -26 * S(t * 19)]
 mel.extra = mel_extra
-for q in (('veia', .5, 2.9), ('excl', 3.75, 4.6), ('gota', 7.6, 9.2), ('gota', 9.6, 11.6), ('cora', 14.0, 15.2, .31, 1.98, .28), ('excl', 25.35, 26.4), ('cora', 28.9, 30.6, .30, 2.02, .20)): icone(ep, 'mel', *q)
+for q in (('veia', .5, 2.9, .33, 2.08, .32), ('excl', 3.75, 4.6), ('gota', 7.6, 9.2), ('gota', 9.6, 11.6), ('cora', 14.0, 15.2, .31, 1.98, .28), ('excl', 25.35, 26.4), ('cora', 28.9, 30.6, .30, 2.02, .20)): icone(ep, 'mel', *q)
 # aquário na cabeça: capacete de mergulho
 vi = bonecos.item_solto(SA, 'aquario', 'minecraft:glass'); vi['apagado'] = True
 def aquario(t, k):
