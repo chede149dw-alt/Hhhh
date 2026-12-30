@@ -12,7 +12,8 @@ O motor é `ferramentas/brilhante.py`; o exemplo completo é `ferramentas/episod
 **Personagem**
 - Sem boca e sem sobrancelha. Só olhos, piscada (riscos), olho fechado de alegria e corado que toma o rosto na vergonha.
 - A cabeça marca cada palavra com um toque para baixo, mais forte em MAIÚSCULA, e troca o lado da inclinação. `Brilho` faz isso sozinho a partir das vozes.
-- A pose encaixa em uns 0,2 s, passa um pouquinho do ponto e **fica parada** 1 a 3 s. Nada de braço balançando enquanto fala.
+- **Braços (o que mais aparece):** abrem PARA OS LADOS (terceiro número da pose), quase nunca apontam para a câmera. Cada braço faz uma coisa (um sobe, o outro desce). A pose troca a cada pedaço da frase, uns 0,7 a 1,5 s, e vai direto de uma para a outra, sem cair no meio. O corpo inteiro inclina junto. `Brilho` faz o peso, o atraso entre os braços e a marcação das palavras.
+- Poses prontas: `larga`, `deboche`, `deboche_e`, `emburra`, `vergonha`, `caidos`, `cabeca`, `socorro`, `dedo`, `pede`, `festa`, `nina`.
 - Uma emoção por frase, com um símbolo: `veia` (raiva), `excl` (susto), `gota` (vergonha), `cora` (carinho). Use `icone(ep, quem, qual, de, até)`.
 - Monstros ficam com a cara original do jogo.
 - Roupa lisa: passe a skin por `lisa(...)`, para a segunda camada não virar faixa empilhada no braço.
@@ -63,3 +64,4 @@ Antes de gravar tudo, confira esta lista nos quadros soltos:
 - Mudou qualquer coisa depois do teste? Grave quadros soltos de novo antes da gravação completa.
 - **Símbolo ou título cortado.** O símbolo de brava fica ao lado da cabeça (`.38, 1.84, .26`), abaixo do título; conferir inteiro na tela nos 3 primeiros segundos. Linha de cima do título curta.
 - **Fundo do mar estourado.** A montagem ainda clareia por cima; usar o tom `.9, 1.35, 1.12, [1.5, .98, .92]` e olhar a cor no vídeo pronto, não só nos quadros de teste.
+- **Braço duro ou virado para a câmera:** vira um blocão branco na frente do corpo, com os dois fazendo a mesma coisa. Use as poses acima e compare com o vídeo de referência em quadros seguidos (10 por segundo).

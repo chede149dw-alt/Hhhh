@@ -11,6 +11,11 @@ SHADER = 'GENERATED_NORMALS=true\nENTITY_GN_AND_CT=false\nCOATED_TEXTURES=true\n
 CORES.update(mel=('#e03bd0', .80), eu=('#df3528', .70), juca=('#1fa35a', .80))
 def golpe(x, pico=.075): return 0 if x < 0 else x / pico * math.exp(1 - x / pico)           # sobe num instante, cai macio
 def encaixa(x, v=17., f=15.): return 0 if x <= 0 else 1 - math.exp(-x * v) * math.cos(x * f)          # chega rápido e passa um pouco do ponto
+# Poses do estilo. O braço abre PARA O LADO (terceiro número), quase nunca aponta para a câmera: apontado, ele vira um bloco que tampa o corpo. Cada braço faz uma coisa.
+GESTOS.update(larga=lambda t: ([-10, 0, 82], [-10, 0, -82]), deboche=lambda t: ([-10, 0, 118 + 5 * S(t * 5)], [-10, 0, -40]), deboche_e=lambda t: ([-10, 0, 40], [-10, 0, -118 - 5 * S(t * 5)]),
+    emburra=lambda t: ([-52, -46, -4], [-40, 48, 4]), vergonha=lambda t: ([-38, -42, -5], [-33, 42, 5]), caidos=lambda t: ([4, 0, 26 + 3 * S(t * 2.4)], [4, 0, -26 - 3 * S(t * 2.4)]),
+    cabeca=lambda t: ([-154 + 15 * S(t * 12), 0, -20 - 8 * S(t * 12)], [-154 - 15 * S(t * 12), 0, 20 - 8 * S(t * 12)]), socorro=lambda t: ([-12, 0, 128 + 24 * S(t * 15)], [-12, 0, -128 + 24 * S(t * 15)]),
+    dedo=lambda t: ([-10, 0, 38], [-14, 0, -140 + 13 * S(t * 10)]), pede=lambda t: ([-62 + 4 * S(t * 3), 10, 8], [-6, 0, -36]), festa=lambda t: ([-10, 0, 132 + 11 * S(t * 9)], [-10, 0, -132 + 11 * S(t * 9)]), nina=lambda t: ([-10, 0, 74 + 13 * S(t * 2.4)], [-10, 0, -74 + 13 * S(t * 2.4)]))
 class Brilho(Ator):
     """ator com o movimento brilhante; use brilho(ep, nome, visual)"""
     batidas = ()
@@ -23,24 +28,39 @@ class Brilho(Ator):
                 if de - .06 <= (x + y) / 2 < ate: s.batidas.append((t + x - de, 1.45 if w.strip('.,!?…').isupper() and len(w) > 2 else .85))
         s.batidas.sort(); r = random.Random(len(q) * 7 + 3); s.lados = []; l = 1
         for i, (t, f) in enumerate(s.batidas): l = -l if r.random() < .72 else l; s.lados.append(l * r.uniform(3.5, 8.5) * (1.2 if f > 1 else 1))
+        s.molas(ep)
     def pulso(s, t): return sum(f * golpe(t - a) for a, f in s.batidas if 0 <= t - a < .6)
     def lado(s, t):
         i = bisect.bisect_right([a for a, _ in s.batidas], t) - 1
         if i < 0: return 0
         a = s.batidas[i][0]; ant = s.lados[i - 1] if i and a - s.batidas[i - 1][0] < 1.2 else 0; x = ant + (s.lados[i] - ant) * encaixa(t - a, 13, 9); return x * (1 - suave(t, a + .55, a + 1.1))
+    def alvo(s, t, i):
+        """onde o braço i (0 = direito, 1 = esquerdo) quer estar. A pose vale até a próxima começar: o braço vai direto de uma para a outra, sem cair no meio"""
+        d = [-6, 0, 15] if i == 0 else [-6, 0, -15]
+        for j, (a, b, n) in enumerate(s.gestos):
+            if a <= t < (b if j + 1 == len(s.gestos) or s.gestos[j + 1][0] - b > .40 else s.gestos[j + 1][0]): d = list(GESTOS[n](t - a)[i])
+        p, l = s.pulso(t), s.lado(t); l *= .3 if abs(d[1]) > 25 else 1; mao = 1 if (l > 0) == (i == 0) else .3          # em cada palavra um braço marca mais que o outro
+        return [d[0] - 7 * p * mao + 2 * S(t * 1.9 + s.fase + i), d[1], d[2] + (9 * p * mao if i == 0 else -9 * p * mao) + l * .9 + 2.2 * S(t * 1.5 + s.fase + 2 * i)]
+    def molas(s, ep):
+        """cada braço é uma mola com peso: arranca rápido, passa do ponto, volta; o segundo braço sai um tiquinho depois do primeiro"""
+        s.mov = [[], []]; M = 8; h = 1 / (QPS * M); W, Z_ = 19., .52
+        for i in (0, 1):
+            x, v = s.alvo(0, i), [0., 0., 0.]
+            for k in range(ep.N + 2):
+                t = k / QPS
+                if any(abs(t - c) < .5 / QPS for c in ep.cortes): x, v = s.alvo(t, i), [0., 0., 0.]
+                s.mov[i].append(list(x))
+                for m in range(M):
+                    al = s.alvo(max(0, t + m * h - (.055 if i else 0)), i); v = [q + h * (W * W * (o - y) - 2 * Z_ * W * q) for q, o, y in zip(v, al, x)]; x = [y + h * q for y, q in zip(x, v)]
     def braco(s, t, fala):
-        d, e = [-6, 0, 7], [-6, 0, -7]; u = 1.6 * S(t * 1.9 + s.fase)
-        for a, b, n in s.gestos:
-            if not a <= t < b + .35: continue
-            w = encaixa(t - a) * (1 - suave(t, b - .02, b + .22)); p, q = GESTOS[n](t - a); d = [x + (y - x) * w for x, y in zip(d, p)]; e = [x + (y - x) * w for x, y in zip(e, q)]
-        p = s.pulso(t); return [d[0] - 5 * p + u, d[1], d[2] + 1.5 * p], [e[0] - 5 * p - u, e[1], e[2] - 1.5 * p]
+        k = min(len(s.mov[0]) - 1, max(0, round(t * QPS))); return list(s.mov[0][k]), list(s.mov[1][k])
     def quadro(s, ep, t, k):
         r = super().quadro(ep, t, k)
         if r is SUMIDO: return r
         p, l = s.pulso(t), s.lado(t); rx, ry = vetor(t, s.olha); f = s.fase * 3; pe = r['pecas']
         r['cabeca'] = [rx + 7.5 * p - 2 + ruido(t, f + 1) * 1.1, ry + ruido(t, f + 2) * 1.6 + l * .35, vetor(t, s.inclina) + l + 1.2 * S(t * .9 + f)]; r['p'][1] += .032 * p
         for n in ('boca', 'dentes', 'sobD', 'sobE', 'gota'): pe[n] = NADA
-        if 'tomba' not in r: r['tomba'] = [1.6 * p, 0, l * .22, 0, 0, 0]
+        if 'tomba' not in r: r['tomba'] = [1.6 * p, 0, l * .45, 0, 0, 0]          # o corpo inteiro deita junto com os braços
         return r
 def brilho(ep, nome, visual, **k): ep.atores[nome] = Brilho(nome, visual, **k); return ep.atores[nome]
 def lisa(skin, saida):
