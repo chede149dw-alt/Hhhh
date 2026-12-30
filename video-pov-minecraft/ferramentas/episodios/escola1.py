@@ -114,8 +114,8 @@ for i, (n, *_r) in enumerate(TURMA):
             o = s1 if t < T['dia2'] else s2; x, z = LUG[n]; sus = T['pula'] < t < T['juca2'] + 3.6; vz = 24 if T['turma'] <= t < T['nina'] else 0; return dict(base, p=list(o(x, -.30, z)), giro=0, cabeca=[cab[0] + (14 if sus else 0), cab[1], cab[2]], direito=br, esquerdo=be, pernas=[-84, -84])
         return None
     ep.objeto(n, VT[n], f)
-# cozinheiro do refeitório: o zumbi do jogo, com a cara de sempre
-ZV = bonecos.zumbi(SA); ZV['luz'] = 13; ep.objeto('cozinheiro', ZV, lambda t, k: dict(p=list(r_(-1.5, 0, 9.75)), giro=180 + 8 * S(t * .9), cabeca=[8, 14 * S(t * 1.1), 5 * S(t * 1.7)], direito=[-88 + 7 * S(t * 3), -26 + 14 * S(t * 3), 0], esquerdo=[-70, 10, 0], pernas=[0, 0], brilho=0, pecas={}, respira=ar(t / 3)) if T['ref'] <= t < T['cor'] else None)
+# cozinheiro do refeitório: gente, com chapéu (nada de mob do jogo na escola)
+ZV = boneca(SA, U(NS / 'noah2.png', 'coz', False, '#8f7268', casaco='#e8e8ec', baixo='#3b3f52', cabelo=None), 'coz', '#8f7268', '#1c1512', escola.cozinheiro_extras, 58); ZV['luz'] = 14; ep.objeto('cozinheiro', ZV, lambda t, k: dict(p=list(r_(-1.5, 0, 9.75)), giro=180 + 8 * S(t * .9), cabeca=[8, 14 * S(t * 1.1), 5 * S(t * 1.7)], direito=[-88 + 7 * S(t * 3), -26 + 14 * S(t * 3), 0], esquerdo=[-70, 10, 0], pernas=[0, 0], brilho=0, pecas={n: NADA for n in ('fechD', 'fechE', 'corF', 'corA', 'gota')}, respira=ar(t / 3)) if T['ref'] <= t < T['cor'] else None)
 def pecinhas(nome, bloco, pecas, f):
     v = bonecos.item_solto(SA, nome, 'minecraft:' + bloco); v['apagado'] = True
     def g(t, k):

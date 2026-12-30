@@ -91,11 +91,17 @@ def uniforme(skin, saida, menina, pele, casaco='#26345f', baixo=None, gravata='#
             c, v = b.getpixel((x, y)), b.getpixel((19, 30)); c[0] > c[1] + 40 and v[3] and v[0] > 150 and sum(c[:3]) < sum(v[:3]) - 60 and b.putpixel((x, y), v)
     b.save(saida); return saida
 def olho_aberto(arq):
-    """a skin da vilã tem o olho quase fechado; aqui a íris rosa fica maior e aparece de longe"""
-    b = Image.open(arq); L = {(2, 11): '#3a1626', (3, 11): '#3a1626', (4, 11): '#3a1626', (5, 11): '#3a1626', (2, 12): '#ffffff', (3, 12): '#ff4f95', (4, 12): '#d0145a', (5, 12): '#d0145a', (2, 13): '#ffffff', (3, 13): '#ff9cc6', (4, 13): '#ff4f95', (5, 13): '#ff4f95'}
+    """redesenha o olho da vilã (na skin ele é quase fechado): cílio, branco dos lados e íris rosa alta com brilho, igual ao das outras personagens"""
+    b = Image.open(arq); P = '#fdf3f5'; C = '#2c1222'; L = {}
+    for y in range(9, 15):
+        for x in range(1, 7): L[x, y] = P
+    for x in (2, 3, 4, 5): L[x, 10] = C
+    L[1, 10] = L[1, 11] = C; L.update({(2, 11): '#f0dfe6', (3, 11): '#ffffff', (4, 11): '#8f1048', (5, 11): '#f0dfe6', (2, 12): '#ffffff', (3, 12): '#c81e62', (4, 12): '#a8154f', (5, 12): '#ffffff', (2, 13): '#ffffff', (3, 13): '#ff7fb2', (4, 13): '#f2558f', (5, 13): '#ffffff', (3, 14): '#f9ccd9', (4, 14): '#f9ccd9'})
     for (x, y), c in L.items():
-        for X in (x, 15 - x):
-            b.putpixel((16 + X, 16 + y), hexa(c)); b.getpixel((80 + X, 16 + y))[3] and b.putpixel((80 + X, 16 + y), (0, 0, 0, 0))
+        for lado, X in ((0, x), (1, 15 - x)):
+            c2 = {(3, 11): '#8f1048', (4, 11): '#ffffff', (3, 13): '#f2558f', (4, 13): '#ff7fb2', (3, 12): '#a8154f', (4, 12): '#c81e62'}.get((x, y), c) if lado else c       # o brilho fica do mesmo lado nos dois olhos
+            b.putpixel((16 + X, 16 + y), hexa(c2)); o = b.getpixel((80 + X, 16 + y)); o[3] and (y >= 11 or sum(o[:3]) > 200) and b.putpixel((80 + X, 16 + y), (0, 0, 0, 0))
+    for x in range(6, 10): b.putpixel((16 + x, 29), hexa(P)); b.getpixel((80 + x, 29))[3] and b.putpixel((80 + x, 29), (0, 0, 0, 0))
     b.save(arq); return arq
 def em_hd(p, nome, skin):
     """põe a skin em alta definição na textura do boneco (a textura inteira dobra de tamanho)"""
@@ -124,8 +130,11 @@ def boneca(p, skin, nome, pele='#b9a494', risco='#281812', extras=None, semente=
     b = dobro(skin); v = t.salvar(p, nome); em_hd(p, nome, skin); v['fino'] = b.crop((108, 40, 112, 64)).getextrema()[3][1] == 0; corado(p, 'corado.png'); corado(p, 'corado_a.png', 1.0, 1); gota_desenhada(p, 'gota.png')
     colar(v, 'corF', 'corado.png', -3.4, -2.3, 6.8, 2.3, -4.1); colar(v, 'corA', 'corado_a.png', -3.4, -1.5, 6.8, 1.5, -4.1); colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
 def luna_extras(t):
-    """o olho vazio de quando ela 'desliga'"""
-    for n, x in (('vazD', -3), ('vazE', 1)): t.peca(n, 'cabeca', '#1a0209', (0, 0, -.03), (2, 2, 1), (x, -3.1, -4), infla=.02); t.peca(n + 'l', n, '#ff1744', (.5, .55, -.32), (1, 1, 1), infla=-.24, brilha=True)
+    """quando ela 'desliga', a íris perde o brilho e fica vermelho-escura; o resto do olho continua igual"""
+    for n, x in (('vazD', -2.5), ('vazE', 1.5)): t.peca(n, 'cabeca', '#6d0a20', (0, 0, -.03), (1, 1.5, 1), (x, -2.5, -4), infla=.01); t.peca(n + 'l', n, '#35030f', (.0, .0, -.02), (1, .6, 1), infla=.004)
+def cozinheiro_extras(t):
+    """chapéu de cozinheiro e avental"""
+    t.peca('aba', 'cabeca', '#f4f4f6', (-4, -2, -4), (8, 2, 8), (0, -7.6, 0), infla=.35); t.peca('copa', 'cabeca', '#ffffff', (-4, -5, -4), (8, 5, 8), (0, -9.6, 0), infla=.75); t.peca('avental', 'corpo', '#ffffff', (-3.5, 2, -2.6), (7, 10, 1), infla=-.1); t.peca('bolso', 'avental', '#d9574a', (-2, 6, -2.9), (4, 3, 1), infla=-.2)
 def prof_extras(t):
     """coque e óculos"""
     t.peca('coque', 'cabeca', '#6b625c', (-2, -2, -1), (4, 4, 3), (0, -7.4, 4), infla=.1)

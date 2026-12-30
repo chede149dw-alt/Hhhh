@@ -66,3 +66,7 @@ Antes de gravar tudo, confira esta lista nos quadros soltos:
 - **Fundo do mar estourado.** A montagem ainda clareia por cima; usar o tom `.9, 1.35, 1.12, [1.5, .98, .92]` e olhar a cor no vídeo pronto, não só nos quadros de teste.
 - **Braço duro ou virado para a câmera:** vira um blocão branco na frente do corpo, com os dois fazendo a mesma coisa. Use as poses acima e compare com o vídeo de referência em quadros seguidos (10 por segundo).
 - **Rei Cinza (`rei.png`), o vilão do filme: PROIBIDO.** O usuário não quer mais essa skin em vídeo nenhum, nem de fundo.
+- **Série da escola: nenhum mob do Minecraft** (zumbi, creeper, villager...), nem de fundo. Só gente, com as skins do usuário.
+- **Olho da vilã:** nada de buraco preto. Olho aberto com brilho; quando ela 'desliga', a íris só fica vermelho-escura (`olho_aberto` e `luna_extras` em `escola.py`).
+- **Uniforme:** nunca cortar cabelo comprido, de menina ou de menino. Conferir com `ferramentas/comparar_uniforme.py`.
+- **Interior:** parede lisa (concreto branco), claridade geral invisível e tom mais claro; pedra com relevo fica escura e feia.
