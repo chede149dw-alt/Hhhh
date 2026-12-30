@@ -21,7 +21,8 @@ def texto(t, cor, k):
 k2 = next(k for k in range(15, 5, -1) if texto(L2.replace('*', ''), (0, 0, 0), k).width <= 980)       # nunca passa da borda; "*PALAVRA" sai em rosa
 PS = [texto(w.strip('*') + ('' if i == len(L2.split(' ')) - 1 else ' '), (224, 60, 208) if w.startswith('*') else (255, 240, 40) if '*' in L2 else (255, 214, 40), k2) for i, w in enumerate(L2.split(' '))]; B = Image.new('RGBA', (sum(p.width for p in PS) - 4 * k2 * (len(PS) - 1), PS[0].height)); x_ = 0
 for p in PS: B.alpha_composite(p, (x_, 0)); x_ += p.width - 4 * k2
-A = texto(L1, (255, 255, 255), 8); TT = Image.new('RGBA', (1080, A.height + B.height - 40)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 50), B)
+A = texto(L1, (255, 255, 255), next(k for k in range(8, 3, -1) if texto(L1, (0, 0, 0), k).width <= 980));       # a linha de cima também nunca passa da borda
+TT = Image.new('RGBA', (1080, A.height + B.height - 40)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 50), B)
 YY, XX = np.mgrid[0:1920, 0:1080]; CURV = ((XX - 540) / 540.) ** 2 * 170
 def fecha(t):
     for (a, x), (b, y) in zip(PAL, PAL[1:]):

@@ -61,3 +61,5 @@ Antes de gravar tudo, confira esta lista nos quadros soltos:
 - **Só Minecraft:** nada de Blender.
 - **Disco cheio:** veja o espaço antes; cada minuto ocupa uns 8 GB até virar vídeo.
 - Mudou qualquer coisa depois do teste? Grave quadros soltos de novo antes da gravação completa.
+- **Símbolo ou título cortado.** O símbolo de brava fica ao lado da cabeça (`.38, 1.84, .26`), abaixo do título; conferir inteiro na tela nos 3 primeiros segundos. Linha de cima do título curta.
+- **Fundo do mar estourado.** A montagem ainda clareia por cima; usar o tom `.9, 1.35, 1.12, [1.5, .98, .92]` e olhar a cor no vídeo pronto, não só nos quadros de teste.
