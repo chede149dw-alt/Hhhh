@@ -6,7 +6,7 @@ Título na tela: "Primeiro dia de aula" / "ELA SÓ ME DEU OI"
 - MEL: Você é o novato? Achei que era o FAXINEIRO.
 - SHED: o Juca falou que aqui era legal
 - JUCA (chega correndo): Você VEIO! Eu mudei de escola e ele veio atrás!
-- MEL: Que lindo. Dois inúteis pelo preço de um. (olha pro Juca e fica vermelha; coração)
+- MEL: Que lindo. Dois inúteis pelo preço de um. (o Shed olha pra ela, ela fica vermelha e vira o rosto; coração) Tá olhando O QUÊ?
 
 **2. Tour rápido (12 a 30 s).** Câmera vira a cada lugar. Em todos, a Luna está lá no fundo, parada, olhando. Ninguém comenta.
 - MEL: Biblioteca. Você não vai usar. (Luna entre as estantes)

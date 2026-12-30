@@ -4,7 +4,7 @@ O público vê o perigo; o Shed não vê. Visto pelos olhos do Shed.
 
 - **Shed:** troca de escola porque o Juca, melhor amigo dele, mudou e pediu para ele ir junto. Tapado, acha tudo coincidência.
 - **Juca:** melhor amigo. **Nesta história NÃO é irmão da Mel.** Primeiro a desconfiar; ninguém acredita.
-- **Mel:** apresenta o colégio. Xinga os dois. Gosta do Juca em segredo e, com os episódios, passa a gostar do Shed também. O Shed se apaixona por ela.
+- **Mel:** apresenta o colégio. Xinga os dois. **Gosta do Shed em segredo** (não do Juca) e xinga para disfarçar. O Shed se apaixona por ela aos poucos.
 - **Luna** (nome provisório): obcecada pelo Shed, estilo psicopata: voz calma, sorriso, zero raiva aparente. Um "oi" de qualquer garota já vira interrogatório ("Quem é ela? O que ela queria?"). Skin e voz novas.
 
 Regras: sem sangue e sem mostrar (a luz pisca, sobra um objeto, "ela mudou de escola"). Romance só fofo. Nada copiado do Yandere Simulator nem do Yandere High School. 1:10 a 1:40, movimento brilhante, termina no susto.
