@@ -414,10 +414,11 @@ def moca(p, skin):
 
 def voce_novo(p, skin):
     """a skin nova de quem filma, com o rosto do estilo novo (cenas/voce/skin.png)"""
-    t = Tela(44); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); hum = t.im.getpixel((14, 13))[:3] == (255, 255, 255); PELE, SOB, BOCA, OY = ('#f4cbb0', '#6d6680', '#7a2f38', -4) if hum else ('#d9d2dc', '#241f2b', '#3a1a24', -5)      # skin humana: olho uma linha mais baixo
+    t = Tela(44); t.im.paste(Image.open(skin).convert('RGBA'), (0, 0)); hum = t.im.getpixel((14, 13))[:3] == (255, 255, 255); PELE, SOB, BOCA, OY = ('#f4cbb0', '#6d6680', '#7a2f38', -4) if hum else ('#d9d2dc', '#241f2b', '#3a1a24', -5)      # skin humana: olho uma linha mais baixo e boca na última linha; a boca pintada sai, porque a do boneco mexe
+    if hum: [t.im.putpixel((x, 15), t.im.getpixel((10, 15))) for x in (11, 12)]
     for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', PELE, (0, 0, -.02), (2, 2, 1), (x, OY, -4), infla=.012); t.peca('lin' + n[-1], n, '#241f2b' if not hum else '#4a4258', (0, 1, -.05), (2, 1, 1), infla=.014)
     for n, x in (('sobD', -3), ('sobE', 1)): t.peca(n, 'cabeca', SOB, (0, -.5, -.55), (2, 1, 1), (x, OY - .6, -4), infla=-.2)
-    t.peca('boca', 'cabeca', BOCA, (-1, 0, -.06), (2, 1, 1), (0, -2, -4), infla=-.02)
+    t.peca('boca', 'cabeca', BOCA, (-1, 0, -.06), (2, 1, 1), (0, -1.45 if hum else -2, -4), infla=-.02)
     v = t.salvar(p, 'voce'); corado(p, 'corado_v.png'); gota_desenhada(p, 'gota.png')
     for n in ('corF', 'corA'): colar(v, n, 'corado_v.png', -2.6, -3, 5.2, 2.2, -4.1)
     colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v
