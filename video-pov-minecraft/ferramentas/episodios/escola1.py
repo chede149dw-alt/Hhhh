@@ -15,6 +15,8 @@ H = lambda x, y, z: (x, y - 60, z)
 BI, RE, CO, S1, S2 = (60, 0), (60, 40), (-60, -10), (-60, 40), (-60, 72)
 G = lambda o: (lambda x, y, z: (o[0] + x, y - 60, o[1] + z)); b_, r_, c_, s1, s2 = map(G, (BI, RE, CO, S1, S2))
 T = dict(tres=3.45, juca=6.15, dois=9.65, cora=13.35, bib=16.0, ref=19.85, cor=24.2, porta=25.75, sala=27.05, turma=29.0, nina=31.1, vale=34.8, quebra=36.05, vira=37.25, perfil=40.62, luna=42.75, dia2=52.0, vazia=53.0, pula=54.78, juca2=56.65, lapis=60.3, mel=64.45, fim=67.45, preto=70.3)
+GAP, REC = 50.5, 27.5                           # aqui entra o recreio, com 27,5 s
+zt = lambda t: t + REC if t >= GAP - 1e-6 else t
 # ---------------------------------------------------------------- câmeras (POV = olhos do Shed)
 P = ep.plano; ASS = 1.34
 P(0, T['tres'], H(.5, 1.62, 0), H(.5, 1.36, 2.15), [(0, 74), (3.2, 66)], .7)
@@ -33,7 +35,8 @@ P(T['vale'], T['quebra'], [(34.8, s1(-.7, 1.62, -.2)), (36.1, s1(-.6, 1.60, -.25
 P(T['quebra'], T['vira'], [(36.05, s1(2.25, 1.22, -2.55)), (37.3, s1(2.15, 1.16, -2.7))], s1(1.55, .80, -3.45), [(36.05, 50), (37.3, 42)], .3)
 P(T['vira'], T['perfil'], s1(1.6, ASS, -1.62), [(37.25, s1(1.6, 1.3, 1.5)), (37.6, s1(1.2, 1.3, 1.4)), (38.15, s1(-1.5, 1.32, -1.9)), (38.72, s1(1.5, 1.34, -4.1)), (40.6, s1(1.58, 1.33, -4.1))], [(37.25, 72), (38.7, 62), (40.6, 52)], .8)
 P(T['perfil'], T['luna'], [(40.62, s1(4.15, 1.42, -2.95)), (42.8, s1(3.9, 1.38, -2.9))], s1(1.6, 1.12, -2.85), 72, .3)
-P(T['luna'], T['dia2'], s1(1.6, ASS, -1.62), [(42.75, s1(1.58, 1.33, -4.1)), (52, s1(1.58, 1.35, -4.0))], [(42.75, 52), (44.2, 48), (45.9, 50), (47.6, 36), (49, 40), (50.3, 30), (52, 28)], .7)
+P(T['luna'], GAP, s1(1.6, ASS, -1.62), [(42.75, s1(1.58, 1.33, -4.1)), (52, s1(1.58, 1.35, -4.0))], [(42.75, 52), (44.2, 48), (45.9, 50), (47.6, 36), (49, 40), (50.3, 30), (52, 28)], .7)
+P(GAP, T['dia2'], s2(-.35, .42, -.35), s2(-1.45, .28, -1.75), 58, .3)
 P(T['dia2'], T['vazia'], [(52, s2(-.35, .42, -.35)), (53.05, s2(-.25, .55, -.25))], s2(-1.45, .28, -1.75), 58, .3)
 P(T['vazia'], T['juca2'], s2(1.6, ASS, -1.62), [(53, s2(-1.6, .85, -1.3)), (54.5, s2(-1.6, .75, -1.4)), (T['pula'], s2(-1.6, .75, -1.4)), (T['pula'] + .24, s2(3.4, 1.44, -.6)), (56.65, s2(3.3, 1.45, -.6))], [(53, 66), (54.7, 60), (55.0, 74), (56.6, 60)], .8)
 P(T['juca2'], T['lapis'], [(56.65, s2(1.0, 1.42, 1.15)), (60.3, s2(1.05, 1.42, .75))], s2(1.0, 1.22, -1.8), [(56.65, 60), (60.3, 54)], .3)
@@ -107,7 +110,7 @@ for i, (n, *_r) in enumerate(TURMA):
         if t < T['bib']:
             (x0, z0), (x1, z1), d = ANDA[n]; u = ((t + fz * 2) / d) % 2; vai = u < 1; w = u if vai else 2 - u; g = (math.degrees(math.atan2(-(x1 - x0), z1 - z0)) + (0 if vai else 180)) % 360; p = 32 * S(t * 7 + fz); return dict(base, p=[x0 + (x1 - x0) * w, -60 + .04 * abs(S(t * 7 + fz)), z0 + (z1 - z0) * w], giro=g, cabeca=[0, cab[1], 0], direito=[-p * .8, 0, 6], esquerdo=[p * .8, 0, -6], pernas=[p, -p])
         if T['ref'] <= t < T['cor'] and n in COME: x, z, g = COME[n]; q = r_(x, -.30, z); return dict(base, p=list(q), giro=g, cabeca=cab, direito=[-70 + 22 * S(t * 4 + fz), -14, 0], esquerdo=be, pernas=[-84, -84])
-        if T['sala'] <= t < T['preto'] and n in LUG:
+        if T['sala'] <= t < T['preto'] and n in LUG and not (n == 'azul' and t >= T['dia2']):
             o = s1 if t < T['dia2'] else s2; x, z = LUG[n]; sus = T['pula'] < t < T['juca2'] + 3.6; vz = 24 if T['turma'] <= t < T['nina'] else 0; return dict(base, p=list(o(x, -.30, z)), giro=0, cabeca=[cab[0] + (14 if sus else 0), cab[1], cab[2]], direito=br, esquerdo=be, pernas=[-84, -84])
         return None
     ep.objeto(n, VT[n], f)
@@ -139,25 +142,18 @@ def caixa_(t):                                  # 40 lápis
 r7 = random.Random(9); LP = [(-.17 + .05 * (i % 8) + r7.uniform(-.01, .01), .16 + r7.uniform(0, .07), -.09 + .045 * (i // 8), .030, .26, .030, r7.uniform(-9, 9), 0, r7.uniform(-9, 9)) for i in range(40)]
 pecinhas('cx', 'red_concrete', [(0, 0, 0, .48, .20, .30)], caixa_); pecinhas('cxl', 'white_concrete', [(0, .03, 0, .49, .05, .31)], caixa_)
 for n, c in (('y', 'yellow'), ('p', 'pink'), ('b', 'light_blue'), ('l', 'lime')): i0 = 'ypbl'.index(n); pecinhas('cxp' + n, c + '_concrete', [q for i, q in enumerate(LP) if i % 4 == i0], caixa_)
-for q in (('mel', 'veia', .6, 3.0, .40, 1.92, .28), ('mel', 'cora', 13.75, 14.3, .34, 2.02, .24), ('mel', 'veia', 14.45, 15.8, .34, 2.02, .24), ('shed', 'gota', 28.4, 30.9, .42, 1.95, .34), ('nina', 'cora', 32.5, 34.4, .40, 1.98, .28), ('shed', 'excl', 40.8, 42.4, .40, 1.72, .34), ('juca', 'gota', 57.1, 60.1, .38, 1.96, .28)): icone(ep, *q)
-# ---------------------------------------------------------------- quem filma
-BR = dict(pega=lambda t: ([-66 + 2 * S(t * 3), -22, 0], [-20, 0, -6]), dois=lambda t: ([-70 + 4 * S(t * 7), 4, 10], [-70 + 4 * S(t * 7 + 1), -4, -10]), mesa=lambda t: ([-44, -16, 0], [-44, 16, 0]))
-dvv = lambda g: abs((g + 180) % 360 - 180)
-def some(t): return not pov(t) or t >= T['fim'] or T['vira'] <= t < T['dia2'] or T['pula'] < t < T['juca2'] or T['mel'] < t
-def pernas_(t):
-    if t < T['cor'] and T['bib'] <= t: v = 24 * S(t * 7) * (1 - suave(t, 18, 18.5) if t < T['ref'] else 1 - suave(t, 21.2, 21.7)); return v, -v, 0
-    return (-78, -78, .2) if t >= T['nina'] else (3 * S(t * 1.2), -3 * S(t * 1.2), 0)
-quem_filma(ep, SA / 'u_shed.png', BR, [(33.4, 34.75, 'pega'), (61.0, 62.6, 'dois')], pernas_, some)
 # ---------------------------------------------------------------- cenário
 m = Mundo(12, 2600); mo = escola.Movel(m); escola.patio(m, mo); escola.biblioteca(m, mo, *BI); escola.refeitorio(m, mo, *RE); escola.corredor(m, mo, *CO); escola.sala_de_aula(m, mo, *S1, 1); escola.sala_de_aula(m, mo, *S2, 2)
-longe = lambda x, z: (abs(x) < 24 and -14 < z < 38) or (48 < x < 72 and -8 < z < 56) or (-72 < x < -44 and -18 < z < 84) or (-44 < x < -36)
+LI = (-20, -52)
+X, Z = LI; mo.cubo(X, .6, Z + .1, 2.3, 3.1, .10, 'pink_concrete', luz=14); mo.cubo(X, .7, Z + .03, 2.05, 2.9, .06, 'white_concrete', luz=15); m.F(X - 6, -60, Z + 2, X + 6, -52, Z + 2, 'pink_wool'); [mo.cubo(X, 1.0 + i * .42, Z - .005, 1.9, .012, .01, 'light_blue_concrete', luz=15) for i in range(6)]
+for i, (a, b) in enumerate((('GAROTAS QUE DERAM OI', '#c2185b'), ('1. Nina', '#2b2b33'), ('2. Íris', '#2b2b33'), ('3. a PROFESSORA (?)', '#2b2b33'), ('4. ...', '#8a8a92'))): mo.texto(X, 3.06 - i * .42, Z - .03, a, .82 if i == 0 else 1.0, b, negrito=True)
+mo.cubo(X + .1, 2.78, Z - .035, .95, .035, .01, 'red_concrete', luz=15)
+longe = lambda x, z: (-28 < x < -12 and -60 < z < -46) or (abs(x) < 24 and -14 < z < 38) or (48 < x < 72 and -8 < z < 56) or (-72 < x < -44 and -18 < z < 84) or (-44 < x < -36)
 m.floresta(longe, 150, 20, 96, 0, 26, ('cherry', 'oak', 'birch', 'cherry')); ep.cenario = m.fim(); print('móveis', mo.n)
 # ---------------------------------------------------------------- efeitos
 for i in range(20): a = 20.0 + i * .21; p = r_(.5 + R.uniform(-.3, .3), 1.75, 8.5 + R.uniform(-.3, .3)); ep.ev(a, f'particula happy_villager {p[0]:.2f} {p[1]:.2f} {p[2]:.2f} 0 .05 0', f'particula poof {p[0]:.2f} {p[1] + .1:.2f} {p[2]:.2f} 0 .04 0')
 for i in range(70): a = i * .23; ep.ev(a, *[f'particula cherry_leaves {R.uniform(-8, 9):.2f} {-60 + R.uniform(3, 7):.2f} {R.uniform(1, 14):.2f} 0 0 0' for _ in range(3)])
 p = s1(1.6, 1.0, -3.5); ep.ev(T['quebra'] + .30, *[f'particula crit {p[0] + R.uniform(-.1, .1):.2f} {p[1]:.2f} {p[2]:.2f} {R.uniform(-.2, .2):.2f} {R.uniform(.05, .3):.2f} {R.uniform(-.2, .2):.2f}' for _ in range(14)])
-ep.camadas = dict(cor='eq=gamma=1.03:saturation=1.08:contrast=1.03', brilho=.30, linhas=[[36.35, 36.85], [T['pula'] + .12, T['pula'] + .7]],
-                  pretos=[[47.95, 48.05, .03, .05], [48.3, 48.42, .03, .04], [48.62, 48.68, .02, .05], [50.55, T['dia2'], .06, .25], [T['preto'], 99, .04, .1]])
 # ---------------------------------------------------------------- som
 n_ = som.g.normal(0, 1, len(som.n)); som.seco += passa(n_, 'band', [200, 900]) * .0035
 [j('ambient/cave/cave13', 99, .0) for _ in ()]; alegre(som, .0, 13.2, .05, .22, 294, .16); [som.sino(13.8 + i * .1, (nota(q + 24),), .04, 4) for i, q in enumerate((0, 4, 7, 12))]; alegre(som, 14.4, 18.3, .045, .22, 330, .12)
@@ -171,8 +167,71 @@ j('random/door_close', 50.62, .22); som.batida(50.6, .9, 40, 1.4); [j('step/ston
 alegre(som, 64.6, 67.4, .055, .2, 330, .16); som.corda(67.5, 2.9, [nota(q - 24) for q in (0, 1, 6, 7)], .17, 1.6, 900); [som.tambor(67.6 + i * .5, .28, 42) for i in range(6)]; som.batida(T['preto'], 1.0, 38, 1.8); som.sino(T['preto'] + .3, (740, 784), .05, 2.5, 2)
 for t in (T['tres'], T['juca'], T['bib'], 18.4, T['ref'], 22.8, T['cor'], T['porta'], T['sala'], T['pula'], T['mel']): vupt(som, t, .028, 500, 2600, .22)
 [j('step/stone' + str(1 + i % 4), 16.05 + i * .30, .08) for i in range(8)]; [j('step/stone' + str(1 + i % 4), 24.25 + i * .28, .08) for i in range(6)]; [j('step/stone' + str(1 + i % 4), 6.2 + i * .16, .09) for i in range(5)]; [j('random/fizz', a, .03) for a in (20.4, 21.9)]
-tons(ep, [[0, 16, .92, 1.20, 1.05, [1.03, 1.02, 1.04]], [16, 50.5, .90, 1.16, 1.05, [1.03, 1.02, 1.02]], [50.5, 67.45, .92, 1.10, 1.07, [1.0, 1.01, 1.04]], [67.45, 99, 1.04, 1.02, 1.12, [1.10, .93, .97]]])
+# ---------------------------------------------------------------- RECREIO: cada garota que dá oi, a Luna pergunta quem é
+ep.abre(GAP, REC); luna.sem_piscar = [(zt(a), zt(b)) for a, b in luna.sem_piscar]; g_ = lambda x, y, z: (.5 + x, y - 60, 9.2 + z); W = lambda t: GAP + t; LI = (-20, -52)
+for f in (('juca', W(.3), 'juca2', 0, 1.85), ('eu', W(2.35), 'eu2', 0, 2.2), ('iris', W(5.45), 'iris', 0, 1.5), ('luna', W(7.35), 'luna2', 0, .85), ('eu', W(8.55), 'eu2', 3.02, 5.0), ('prof', W(10.95), 'prof2', 0, 3.2), ('luna', W(13.65), 'luna2', 2.3, 3.72), ('eu', W(15.1), 'eu2', 6.0, 7.5), ('luna', W(16.95), 'luna2', 4.3, 7.1), ('juca', W(21.75), 'juca2', 2.75, 5.3)): ep.fala(*f, .13, .12)
+CORES.update(iris=('#2f7fe0', .80))
+Q = lambda a, b, *r, **k: ep.plano(W(a), W(b), *[[(W(t), v) for t, v in x] if isinstance(x, list) else x for x in r], **k)
+Q(0, 4.75, [(0, g_(.2, 1.5, -1.5)), (4.75, g_(-.2, 1.5, -1.15))], [(0, g_(0, 1.25, 1.2)), (4.75, g_(0, 1.27, 1.2))], [(0, 66), (4.75, 58)], .5)
+Q(4.75, 8.4, g_(0, 1.62, 0), [(4.75, g_(0, 1.34, 2.2)), (6.95, g_(0, 1.36, 2.2)), (7.2, g_(1.55, 1.44, .75)), (8.4, g_(1.5, 1.46, .72))], [(4.75, 74), (6.9, 68), (7.25, 78), (8.4, 56)], .8)
+Q(8.4, 10.65, [(8.4, g_(.55, 1.55, -2.0)), (10.65, g_(.5, 1.5, -1.7))], g_(.65, 1.22, .5), [(8.4, 66), (10.65, 58)], .3)
+Q(10.65, 15.0, g_(0, 1.62, 0), [(10.65, g_(-.5, 1.4, 2.8)), (13.1, g_(.3, 1.4, 2.7)), (13.4, g_(-1.2, 1.45, .75)), (15, g_(-1.15, 1.47, .72))], [(10.65, 74), (13.2, 66), (13.5, 74), (15, 46)], .8)
+Q(15.0, 16.75, [(15, g_(-.4, 1.35, -1.9)), (16.75, g_(-.4, 1.35, -1.6))], g_(-.45, 1.25, .5), 62, .4)
+Q(16.75, 19.75, [(16.75, g_(-.25, 1.72, -.35)), (19.75, g_(-.45, 1.66, -.15))], g_(-1.0, 1.28, .75), [(16.75, 60), (19.75, 46)], .4)
+Q(19.75, 21.6, [(19.75, (LI[0], -57.6, LI[1] - 3.5)), (21.6, (LI[0] - .1, -57.9, LI[1] - 2.8))], [(19.75, (LI[0], -57.9, LI[1])), (21.6, (LI[0], -58.25, LI[1]))], 56, .4)
+Q(21.6, 24.75, [(21.6, g_(.1, 1.5, -1.2)), (24.75, g_(0, 1.52, -1.35))], [(21.6, g_(0, 1.32, 1.2)), (24.75, g_(0, 1.36, 1.4))], [(21.6, 56), (23.6, 54), (24.75, 62)], .5)
+Q(24.75, REC, [(24.75, g_(-.7, 1.45, -1.1)), (REC, g_(-.3, 1.5, -.35))], [(24.75, g_(.2, 1.35, 1.4)), (REC, g_(.05, 1.46, 1.4))], [(24.75, 62), (REC, 44)], .4)
+ep.planos.sort(key=lambda p: p[0]); ep.hora = [(0, 2600), (W(24.74), 2600), (W(24.75), 12250), (W(REC) - .01, 12350), (W(REC), 2600), (999, 2600)]; [ep.tremor(W(a), .7, 7) for a in (7.25, 13.45)]
+cz_ = lambda *l: [(W(t), (p[0], p[1] + 60, p[2])) for t, p in lugar(*l)]; vz = lambda a, *w: a.__setattr__('vivo', [(W(x), W(y)) for x, y in w]); gs = lambda a, *w: a.__setattr__('gestos', [(W(x), W(y), n) for x, y, n in w]); ch = lambda *l: [(W(t), v) for t, v in l]
+sh = brilho(ep, 'shed_r', VS, luz=14); sh.voz = 'eu'; sh.onde = cz_((0, g_(.55, 0, 1.2)), (4.75, g_(0, 0, 0)), (15.0, g_(0, 0, .3)), (21.6, g_(.55, 0, 1.2))); vz(sh, (0, 4.75), (8.4, 10.65), (15, 16.75), (21.6, 24.75))
+sh.giro = ch((0, 192), (4.7, 192), (8.39, 300), (8.4, 300), (10.6, 300), (14.9, 62), (15, 62), (16.75, 62), (21.5, 180), (21.6, 180)); sh.olha = ch((0, (0, 0)), (8.4, (0, 0)), (22, (0, 0)), (23.8, (0, 0)), (24.2, (0, 26))); sh.inclina = ch((0, -4), (3, 7), (9, 8), (15, -6), (22, 4)); sh.cor = ch((0, .4), (24, .3))
+gs(sh, (0, 2.2, 'caidos'), (2.25, 3.4, 'festa'), (3.4, 4.8, 'deboche'), (8.4, 9.2, 'caidos'), (9.2, 10.7, 'larga_'), (15, 16.8, 'larga'), (21.5, 23.6, 'caidos'), (23.65, 25, 'cabeca')); sh.feliz = [(W(2.4), W(4.2))]; sh.pulos = [(W(2.4), W(3.2), .10, 2), (W(24.0), W(24.5), .14, 1)]
+jr = brilho(ep, 'juca_r', JV, luz=14); jr.voz = 'juca'; jr.onde = cz_((0, g_(-.6, 0, 1.2)), (21.6, g_(-.5, 0, 1.2))); vz(jr, (0, 4.75), (21.6, 24.75)); jr.giro = ch((0, 162), (4.7, 162), (21.5, 214), (23.6, 214), (24.0, 180)); jr.olha = ch((0, (0, 0)), (21.6, (4, 10)), (23.6, (4, 10)), (24.2, (0, -28))); jr.inclina = ch((0, 6), (2, -5), (21.6, 9), (24, 0))
+gs(jr, (0, 1.9, 'festa'), (1.95, 4.8, 'deboche_e'), (21.6, 22.7, 'vergonha'), (22.75, 23.8, 'dedo'), (23.85, 25, 'cabeca')); jr.feliz = [(W(.4), W(1.6))]; jr.pulos = [(W(.3), W(1.1), .12, 2), (W(24.0), W(24.5), .14, 1)]
+AZ = boneca(SA, SA / 'u_azul.png', 'iris', '#f6ead8', '#1c2a5a', semente=57); ir = brilho(ep, 'iris', AZ, luz=14); ir.onde = cz_((0, [(4.7, g_(-2.6, 0, 6.5)), (5.4, g_(0, 0, 2.2)), (6.9, g_(0, 0, 2.2)), (8.6, g_(1.4, 0, 5.4))]), (24.75, [(24.75, g_(1.5, 0, 6)), (27.5, g_(1.5, 0, 9.5))])); ir.giro = ch((0, 200), (5.4, 200), (5.6, 180), (7.1, 180), (7.4, 340), (24.7, 340), (24.75, 0)); vz(ir, (4.7, 10.65), (24.75, REC))
+gs(ir, (4.7, 5.4, 'corre_'), (5.45, 7.0, 'oi_'), (7.05, 10.7, 'caidos'), (24.75, 27.5, 'caidos')); ir.feliz = [(W(5.6), W(6.6))]; ir.pulos = [(W(5.5), W(6.6), .13, 3)]; ir.inclina = ch((0, 0), (5.6, -9), (6.6, 6)); ir.cor = ch((0, .4), (9, .4))
+pr = brilho(ep, 'prof_r', PV, luz=14); pr.voz = 'prof'; pr.onde = cz_((0, [(10.6, g_(-2.9, 0, 3.0)), (11.5, g_(-.7, 0, 2.7)), (12.6, g_(0, 0, 2.7)), (14.2, g_(3.4, 0, 3.2))])); vz(pr, (10.6, 16.7)); pr.giro = ch((0, 270), (11.2, 265), (11.6, 196), (12.7, 190), (13.0, 272)); gs(pr, (11.0, 12.0, 'oi_'), (12.05, 13.0, 'dedo'), (13, 17, 'caidos')); pr.inclina = ch((0, 0), (11.5, 5), (13, 0))
+lu = brilho(ep, 'luna_r', LV, luz=14); lu.voz = 'luna'
+lu.onde = cz_((0, g_(2.35, 0, 5.4)), (4.75, g_(1.62, 0, .78)), (10.65, g_(-1.25, 0, .8)), (15, g_(-1.0, 0, .8)), (21.6, [(23.7, g_(.02, -1.9, 2.0)), (23.95, g_(.02, .10, 2.0))]), (24.75, g_(0, 0, 1.4))); vz(lu, (0, 4.75), (7.0, 10.65), (13.25, 19.75), (23.7, REC))
+lu.giro = ch((0, 170), (4.7, 170), (4.75, 118), (10.6, 118), (10.65, 238), (16.7, 238), (16.75, 215), (21.5, 215), (21.6, 180)); lu.olha = ch((0, (4, 0)), (16.7, (0, 0)), (17.0, (30, 0)), (18.9, (30, 0)), (19.4, (-6, 14)), (21, (0, 0)), (24.8, (0, -30)), (26.2, (0, -30)), (26.8, (4, 0)))
+lu.inclina = ch((0, 0), (3.5, 16), (7, 0), (8.2, 17), (10.6, 12), (13.4, 0), (14.6, -20), (16.8, 5), (19.4, 14), (23.7, -10), (24.7, 14), (25, 0), (27.3, 18)); lu.cor = ch((0, 0), (18.8, 0), (19.2, .8), (21, .8), (22, 0)); lu.feliz = [(W(18.9), W(19.75)), (W(23.9), W(24.75))]; lu.sem_piscar = [(W(0), W(18.8)), (W(24.75), W(REC))]
+gs(lu, (0, 4.7, 'costas'), (4.75, 10.6, 'costas'), (10.65, 16.7, 'queixo'), (16.75, 19.75, 'anota_'), (23.6, 24.75, 'deboche'), (24.75, 27.5, 'costas')); GESTOS.update(anota_=lambda t: ([-70 + 4 * S(t * 19), -26 + 7 * S(t * 13), 0], [-64, 22, 0]))
+def lu_x(t, k, r): v = any(W(a) <= t < W(b) for a, b in ((2.6, 4.75), (7.9, 10.65), (13.9, 18.8), (24.75, REC))); r['pecas']['vazD'] = r['pecas']['vazE'] = E(1) if v else NADA
+lu.extra = lu_x
+caderno_ = lambda t: (g_(-.78, 1.16, .42), 215, [62, 0, 0, 0, 0, 0]) if W(16.75) <= t < W(19.75) else None
+pecinhas('cad_a', 'pink_concrete', [(0, 0, 0, .19, .25, .022)], caderno_); pecinhas('cad_b', 'white_concrete', [(0, .01, .018, .165, .225, .012)], caderno_); pecinhas('cad_c', 'red_concrete', [(-.12 + .0, .05, .10, .014, .014, .12)], caderno_)
+ANDR = dict(kai=((3.2, 13), (3.2, 20), 9), noah=((-4.2, 12), (-4.2, 20), 9), leo=((-6.5, 11), (-9.5, 13), 12), flora=((5.2, 19), (5.2, 11), 9), tigre=((-2.4, 17), (-2.4, 21.5), 7), morgana=((9, 9.5), (6.8, 13), 10), diaba=((4.2, 16), (-3.2, 17.6), 11), gata=((-6, 14.6), (-8.4, 16), 11), coelha=((7.5, 11), (10.5, 12.5), 11))
+for i, n in enumerate(ANDR):
+    def fr(t, k, n=n, fz=i * 1.9):
+        if not W(0) <= t < W(REC) or t >= W(24.75) and n not in ('morgana',): return None
+        (x0, z0), (x1, z1), d = ANDR[n]; u = ((t + fz * 2) / d) % 2; vai = u < 1; w = u if vai else 2 - u; g = (math.degrees(math.atan2(-(x1 - x0), z1 - z0)) + (0 if vai else 180)) % 360; p = 32 * S(t * 7 + fz); return dict(brilho=0, pecas={}, respira=ar(t / 3 + fz), p=[x0 + (x1 - x0) * w, -60 + .04 * abs(S(t * 7 + fz)), z0 + (z1 - z0) * w], giro=g, cabeca=[0, 12 * S(t * .6 + fz), 0], direito=[-p * .8, 0, 6], esquerdo=[p * .8, 0, -6], pernas=[p, -p])
+    ep.objeto(n + '_r', VT[n], fr)
+for i in range(70): ep.ev(W(i * .38), *[f'particula cherry_leaves {R.uniform(-7, 8):.2f} {-60 + R.uniform(3, 7):.2f} {R.uniform(9.5, 19):.2f} 0 0 0' for _ in range(3)])
+ep.evs.sort(key=lambda e: e[0])
+for q in (('shed_r', 'gota', 8.7, 10.6, .40, 1.98, .34), ('iris', 'cora', 5.9, 6.9, .40, 2.0, .28), ('luna_r', 'veia', 7.6, 8.4, .36, 1.98, .24), ('luna_r', 'veia', 14.0, 15.0, .34, 1.98, .24), ('shed_r', 'excl', 15.2, 16.6, .42, 1.98, .34), ('luna_r', 'cora', 19.0, 19.7, .30, 1.98, .22), ('juca_r', 'gota', 21.9, 23.7, .42, 1.96, .30)): icone(ep, q[0], q[1], W(q[2]), W(q[3]), *q[4:])
+[som.sino(W(.02) + i * .16, (1318, 1760), .045, 5, .5) for i in range(4)]; alegre(som, W(.3), W(7.0), .05, .22, 330, .14); alegre(som, W(10.7), W(13.2), .05, .22, 330, .14)
+for a in (7.2, 13.4): vupt(som, W(a), .05, 500, 3000, .22); som.batida(W(a) + .1, .75, 50, 1.0); som.sino(W(a) + .1, (1480, 1568), .045, 5); som.corda(W(a) + .1, 3.0, [nota(q - 24) for q in (0, 1, 6)], .11, .8, 620)
+som.corda(W(16.7), 8.0, [nota(q - 24) for q in (0, 1, 7)], .10, 1.6, 560); [som.pizz(W(17 + i * .45), f, .035) for i, f in enumerate((784, 740, 784, 622, 784, 740, 659, 622, 587, 554, 523))]; [j('item/book/open_flip' + str(1 + i % 3), W(17.1 + i * .5), .06) for i in range(5)]; som.batida(W(19.75), .7, 46, 1.3)
+j('entity/player/levelup' if False else 'random/pop', W(23.75), .16); som.batida(W(23.8), .6, 54, .8); som.corda(W(24.75), 2.8, [nota(q - 24) for q in (0, 1, 6, 7)], .16, 1.2, 800); [som.tambor(W(24.9 + i * .55), .26, 42) for i in range(5)]
+for a in (0, 4.75, 8.4, 10.65, 15, 19.75, 21.6, 24.75): vupt(som, W(a), .028, 500, 2600, .22)
+for q in (('mel', 'veia', .6, 3.0, .40, 1.92, .28), ('mel', 'cora', 13.75, 14.3, .34, 2.02, .24), ('mel', 'veia', 14.45, 15.8, .34, 2.02, .24), ('shed', 'gota', 28.4, 30.9, .42, 1.95, .34), ('nina', 'cora', 32.5, 34.4, .40, 1.98, .28), ('shed', 'excl', 40.8, 42.4, .40, 1.72, .34), ('juca', 'gota', 57.1, 60.1, .38, 1.96, .28)): icone(ep, q[0], q[1], zt(q[2]), zt(q[3]), *q[4:])
+# ---------------------------------------------------------------- quem filma
+BR = dict(pega=lambda t: ([-66 + 2 * S(t * 3), -22, 0], [-20, 0, -6]), dois=lambda t: ([-70 + 4 * S(t * 7), 4, 10], [-70 + 4 * S(t * 7 + 1), -4, -10]), mesa=lambda t: ([-44, -16, 0], [-44, 16, 0]))
+dvv = lambda g: abs((g + 180) % 360 - 180)
+inv = lambda t: t if t < GAP else t - REC if t >= GAP + REC else None
+def some(t):
+    if inv(t) is None: return not (W(4.75) <= t < W(7.0) or W(10.65) <= t < W(13.2))
+    t = inv(t); return not pov(t) or t >= T['fim'] or T['vira'] <= t < T['dia2'] or T['pula'] < t < T['juca2'] or T['mel'] < t
+def pernas_(t):
+    if inv(t) is None: return 3 * S(t * 1.2), -3 * S(t * 1.2), 0
+    t = inv(t)
+    if t < T['cor'] and T['bib'] <= t: v = 24 * S(t * 7) * (1 - suave(t, 18, 18.5) if t < T['ref'] else 1 - suave(t, 21.2, 21.7)); return v, -v, 0
+    return (-78, -78, .2) if t >= T['nina'] else (3 * S(t * 1.2), -3 * S(t * 1.2), 0)
+quem_filma(ep, SA / 'u_shed.png', BR, [(33.4, 34.75, 'pega'), (61.0 + REC, 62.6 + REC, 'dois')], pernas_, some)
+ep.camadas = dict(cor='eq=gamma=1.03:saturation=1.08:contrast=1.03', brilho=.30, linhas=[[36.35, 36.85], [W(7.3), W(7.8)], [W(13.5), W(14.0)], [T['pula'] + REC + .12, T['pula'] + REC + .7]],
+                  pretos=[[47.95, 48.05, .03, .05], [48.3, 48.42, .03, .04], [48.62, 48.68, .02, .05], [GAP + REC - .02, T['dia2'] + REC, .10, .25], [T['preto'] + REC, 999, .04, .1]])
+tons(ep, [[0, 16, .92, 1.20, 1.05, [1.03, 1.02, 1.04]], [16, GAP, .90, 1.16, 1.05, [1.03, 1.02, 1.02]], [GAP, W(24.75), .92, 1.20, 1.05, [1.03, 1.02, 1.04]], [W(24.75), GAP + REC, 1.0, 1.25, 1.10, [1.12, .97, .92]], [GAP + REC, T['fim'] + REC, .92, 1.10, 1.07, [1.0, 1.01, 1.04]], [T['fim'] + REC, 999, 1.04, 1.02, 1.12, [1.10, .93, .97]]])
 legendas(ep)
 def ltr(a, b, t, k, y, c): return f'Dialogue: 2,{legenda.tempo(a)},{legenda.tempo(b)},luna,{{\\pos(540,{y})\\fs{k}\\1c{legenda.cor(c)}\\fad(180,200)}}{t}'
-arq = SA / 'legenda.ass'; arq.write_text(arq.read_text() + '\n'.join((ltr(50.9, 51.95, 'no dia seguinte...', 92, 960, '#ffffff'), ltr(70.6, 72.75, 'PARTE 2', 190, 860, '#ffffff'), ltr(70.9, 72.75, 'a Mel deu oi', 110, 1060, '#ff5c86'))) + '\n')
+arq = SA / 'legenda.ass'; arq.write_text(arq.read_text() + '\n'.join((ltr(50.8 + REC, 51.95 + REC, 'no dia seguinte...', 92, 960, '#ffffff'), ltr(70.6 + REC, 72.75 + REC, 'PARTE 2', 190, 860, '#ffffff'), ltr(70.9 + REC, 72.75 + REC, 'a Mel deu oi', 110, 1060, '#ff5c86'))) + '\n')
 ep.grava(SHADER + 'RAIN_PUDDLES=3\nREFLECTION_RES=1.0\nBLOCK_REFLECT_QUALITY=3\nCOLORED_LIGHTING=128\nSSAO_I=120\nLIGHTSHAFT_QUALI_DEFINE=3\nTM_EXPOSURE=1.0\n', eco=.22)

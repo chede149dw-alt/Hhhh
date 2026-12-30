@@ -172,7 +172,7 @@ def sala_de_aula(m, mo, cx, cz, dia=1):
     if dia == 1:
         tx(cx, 2.65, g, 'BEM-VINDO, NOVATO!', 2.0, '#fffbe8', negrito=True); tx(cx + 2.2, 1.95, g, 'Português', 1.15, '#ffe27a'); tx(cx + 2.2, 1.55, g, '"nós vai" = ERRADO', .85, '#f4f4f4'); tx(cx - 2.2, 1.95, g, '2 + 2 = 4', 1.15, '#a8e6ff'); tx(cx - 2.2, 1.55, g, '(confere)', .85, '#f4f4f4')
     else:
-        tx(cx, 2.65, g, 'ALUNOS QUE MUDARAM DE ESCOLA', 1.35, '#fffbe8', negrito=True); tx(cx, 2.05, g, 'Nina', 1.7, '#ff9db0'); tx(cx, 1.45, g, '(foi tão de repente...)', .95, '#f4f4f4')
+        tx(cx, 2.65, g, 'ALUNOS QUE MUDARAM DE ESCOLA', 1.35, '#fffbe8', negrito=True); tx(cx, 2.05, g, 'Nina e Íris', 1.7, '#ff9db0'); tx(cx, 1.45, g, '(no mesmo dia, que coincidência)', .95, '#f4f4f4')
     tx(cx - 5.7, 3.0, zq - .06, 'SILÊNCIO', .9, '#2b3560', negrito=True); cu(cx - 5.7, 2.9, zq, 1.7, .5, .06, 'yellow_concrete')
     # relógio de parede e caixa de som
     cu(cx, 3.95, zq, .72, .72, .08, 'dark_oak_planks'); cu(cx, 4.01, zq - .05, .60, .60, .06, 'white_concrete', luz=13); cu(cx, 4.30, zq - .10, .05, .24, .03, 'black_concrete'); cu(cx - .09, 4.29, zq - .10, .20, .05, .03, 'black_concrete'); cu(cx + 3.4, 3.95, zq, .6, .5, .2, 'gray_concrete')
