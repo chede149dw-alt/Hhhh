@@ -306,7 +306,7 @@ def casa_da_luna(m, mo, cx, cz):
     """a sala da Luna: rosa, fofa e arrumada demais. Mural de desenhos na parede do fundo (z menor), bancada com o bolo, mesa da lição e abajur"""
     r = random.Random(82); F, B, cu, tx = m.F, m.B, mo.cubo, mo.texto; x0, x1, z0, z1 = cx - 4, cx + 4, cz - 4, cz + 5
     caixa(m, x0, x1, z0, z1, 4, 'cherry_planks', 'stripped_cherry_log[axis=x]', ('stripped_dark_oak_wood', 'dark_oak_planks'), 'cherry_planks', claro=False)
-    for x, y, z in ((cx - 3, 3, cz - 3), (cx + 3, 3, cz + 3), (cx, 3, cz - 1)): B(x, -60 + y, z, 'light[level=9]')
+    for x, y, z in ((cx - 3, 3, cz - 3), (cx + 3, 3, cz + 3), (cx, 3, cz - 1), (cx + 2, 3, cz - 3), (cx - 3, 3, cz + 3)): B(x, -60 + y, z, 'light[level=13]')
     F(cx - 2, -60, cz - 1, cx + 2, -60, cz + 2, 'pink_carpet'); F(x0 - 1, -59, cz + 1, x0 - 1, -58, cz + 2, 'glass'); [cu(x0 + .1, .9, cz + v, .10, 2.1, .5, 'pink_wool') for v in (.75, 3.25)]
     # bancada da cozinha encostada na parede do fundo, à esquerda de quem entra
     for i in range(3): F(cx + 1 + i, -60, z0, cx + 1 + i, -60, z0, 'smooth_quartz')
