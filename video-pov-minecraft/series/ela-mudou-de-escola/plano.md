@@ -1,5 +1,7 @@
 # ELA MUDOU DE ESCOLA (minissérie de shorts; nome sugerido, falta o ok final)
 
+**Episódio 1 pronto** (entregas/escola1.mp4). Créditos de voz: uns 3.400 sobraram.
+
 O público vê o perigo; o Shed não vê. Visto pelos olhos do Shed.
 
 - **Shed:** troca de escola porque o Juca, melhor amigo dele, mudou e pediu para ele ir junto. Tapado, acha tudo coincidência.
