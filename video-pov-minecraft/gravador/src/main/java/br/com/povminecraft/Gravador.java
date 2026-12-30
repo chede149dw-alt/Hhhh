@@ -63,7 +63,7 @@ public class Gravador implements ClientModInitializer {
     private static final int QPS = 30, ESPERA = 160, IMAGENS_ANTES = 24;
     /** Imagens desenhadas depois do cenário pronto: com shader elas são lentas, e o mundo só se atualiza entre uma e outra. */
     private static int imagensAntes;
-    private static final int POR_VISITA = 10;
+    private static final int POR_VISITA = 6;
     private static List<Integer> visitas;
     private static final Path PASTA = Path.of(System.getProperty("pov.cena", "."));
     private static final Set<Integer> SO_ESTES = Arrays.stream(System.getProperty("pov.quadros", "").split(","))
@@ -182,7 +182,11 @@ public class Gravador implements ClientModInitializer {
         // antes de gravar, passa por onde cada corte cai: assim todos os lugares já estão montados na hora
         if (visitas == null) {
             visitas = new java.util.ArrayList<>();
-            for (int i = 0; i < cena.quadros.size(); i++) if (cena.quadros.get(i).corte) visitas.add(i);
+            var lugares = new java.util.HashSet<String>();      // cada lugar uma vez só (blocos de 12 e para que lado olha)
+            for (int i = 0; i < cena.quadros.size(); i++) if (cena.quadros.get(i).corte) {
+                var c = cena.quadros.get(i).cam;
+                if (lugares.add(Math.floorDiv((int) c[0], 12) + "," + Math.floorDiv((int) c[2], 12) + "," + Math.floorMod(Math.round(c[3] / 90.0), 4))) visitas.add(i);
+            }
         }
         int v = espera > ESPERA ? imagensAntes / POR_VISITA : visitas.size();
         aplicarCamera(mc, cena.quadros.get(v < visitas.size() ? visitas.get(v) : 0));
