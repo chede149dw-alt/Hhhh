@@ -36,7 +36,7 @@ for n, pele, cab, mecha, roupa in V:
         for y in range(11, 16): p(x, y, s(.86 if 10 <= x <= 13 and y > 12 else .66))
     for x in (9, 10, 13, 14): p(x, 11, rampa(cab, .12) if cab is not BRANCO else hx('#6d6680'))
     for y, am, az in ((12, '#ffd83a', '#58a4ff'), (13, '#f2a71c', '#2f6fe0')): p(9, y, '#ffffff'); p(14, y, '#ffffff'); p(10, y, am); p(13, y, az)
-    m = tuple(int(a * .82 + b * .18) for a, b in zip(s(.5)[:3], (255, 60, 80))); p(9, 14, m); p(14, 14, m); b = tuple(int(a * .74 + c_ * .26) for a, c_ in zip(s(.35)[:3], (190, 50, 70))); p(11, 14, b); p(12, 14, b); p(11, 15, s(.95)); p(12, 15, s(.95))
+    f_ = {'5': .02, '2': .07, '4': .07}.get(n, .16); m = tuple(int(a * (1 - f_) + b * f_) for a, b in zip(s(.5)[:3], (255, 60, 80))); p(9, 14, m); p(14, 14, m); b = tuple(int(a * .86 + c_ * .14) for a, c_ in zip(s(.05 if n in '245' else .25)[:3], (170, 50, 70))); p(11, 14, b); p(12, 14, b); p(11, 15, s(.95)); p(12, 15, s(.95))
     # cabelo mais comprido: duas mechas na frente e as costas cobertas
     for x0, pts in ((18, ((18, 36, 42), (19, 36, 44), (20, 36, 45), (21, 36, 41))), (0, ((26, 36, 41), (27, 36, 45), (28, 36, 44), (29, 36, 42))), (0, tuple((x, 36, 45 + (x * 5) % 3) for x in range(32, 40)))):
         for x, a, z in pts:
