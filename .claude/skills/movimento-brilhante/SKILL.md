@@ -71,5 +71,13 @@ Antes de gravar tudo, confira esta lista nos quadros soltos:
 - **Uniforme:** nunca cortar cabelo comprido, de menina ou de menino. Conferir com `ferramentas/comparar_uniforme.py`.
 - **Interior:** parede lisa (concreto branco), claridade geral invisível e tom mais claro; pedra com relevo fica escura e feia.
 
-## Ritmo (pedido do usuário depois da escola 1)
-O episódio 1 ficou corrido. Nos próximos: **poucos movimentos, mais devagar e mais suaves**. Ponha `Brilho.calma = 1` no começo do episódio; uma pose por frase (2 a 4 s), viradas de câmera de 0,6 a 1 s, menos tremor, pausas entre as falas e zoom lento. Vídeo de referência do ritmo: o que o usuário mandar.
+## Ritmo CALMO (padrão novo, pedido do usuário depois da escola 1)
+Referência analisada: vídeo de 2 min num corredor de escola, com duas garotas e o Shed. Medido contra a escola 1: metade do movimento na tela, 37% do tempo quase parado (nosso: 10%) e nenhum corte (nosso: 80 trancos fortes, meta: menos de 15).
+- `Brilho.calma = 1` no começo do episódio.
+- **Uma tomada só, num lugar só.** A câmera são os olhos do Shed, na altura dele, e quase não sai do lugar; só vira quando alguém chama ou algo acontece. Trocar de cena só se a história exigir.
+- **Pose parada enquanto fala:** encaixa em meio segundo e fica 3 a 6 s. Só a cabeça inclina de leve. Repetir a mesma pose na mesma fala é bom.
+- **Um movimento de cada vez:** quando uma age, a outra fica quieta olhando.
+- **Um objeto de disputa** (ovo, caderno, bicho) guia a cena: passa de mão em mão, as duas seguram ao mesmo tempo.
+- Lente aberta (75 a 85), personagem de corpo inteiro no centro, corredor com linhas até o fundo e gente pequena lá longe.
+- Símbolo na cabeça só 3 ou 4 vezes no vídeo. Braço do Shed só quando entrega ou pega algo.
+- Humor pela conversa: frases curtas, uma emendando na outra, repetindo a palavra da piada.
