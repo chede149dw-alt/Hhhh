@@ -126,7 +126,7 @@ def coqueiro(x, z, h, dx):
         for i in range(1, 5 if not a or not b else 4): B_(px + a * i, y + (0 if i < 3 else -1 if i < 4 else -2), z + b * i, 'jungle_leaves[persistent=true]')
     B_(px + 1, y - 1, z, 'cocoa[facing=west,age=2]'); B_(px, y + 1, z, 'jungle_leaves[persistent=true]')
 for a in ((9, 21, 8, -1), (-9, 20, 8, 1), (13, 30, 9, -1), (-13, 29, 9, 1), (18, 26, 8, -1), (-18, 24, 8, 1), (10, 14, 8, -1), (-10, 13, 8, 1), (24, 36, 9, -1), (-24, 38, 9, 1), (8, 80, 8, 1), (-13, 73, 7, -1), (24, 79, 8, -1), (36, 70, 8, 1), (-41, 84, 8, 1)): coqueiro(*a)
-for x, y, z, b in ((-2, 0, 9, 'sandstone_wall'), (-3, 0, 9, 'chiseled_sandstone'), (-3, 1, 9, 'sandstone_wall'), (4, 0, 17, 'sandstone_wall'), (4, 0, 16, 'chiseled_sandstone'), (4, 1, 16, 'sandstone_wall'), (-2, 0, 3, 'dead_brain_coral_fan'), (2, 0, 2, 'dead_fire_coral_fan'), (-3, 0, 4, 'turtle_egg[eggs=3]'), (6, 0, 4, 'dead_horn_coral_fan'), (-7, 0, 4, 'dead_tube_coral_fan')): B_(x, -60 + y, z, b)
+for x, y, z, b in ((-2, 0, 9, 'sandstone_wall'), (-3, 0, 9, 'chiseled_sandstone'), (-3, 1, 9, 'sandstone_wall'), (4, 0, 17, 'sandstone_wall'), (4, 0, 16, 'chiseled_sandstone'), (4, 1, 16, 'sandstone_wall'), (-2, 0, 3, 'dead_brain_coral_fan[waterlogged=false]'), (2, 0, 2, 'dead_fire_coral_fan[waterlogged=false]'), (-3, 0, 4, 'turtle_egg[eggs=3]'), (6, 0, 4, 'dead_horn_coral_fan[waterlogged=false]'), (-7, 0, 4, 'dead_tube_coral_fan[waterlogged=false]')): B_(x, -60 + y, z, b)
 for a in range(-104, 104, 28):
     for b in range(-14, 110, 28): m.P.append(f'fillbiome {a} -64 {b} {min(104, a + 27)} -40 {min(110, b + 27)} minecraft:warm_ocean')
 # ---------------- o fundo do mar (caixa cheia de água, com as bordas longe da vista)

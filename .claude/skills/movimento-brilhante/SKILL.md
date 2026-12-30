@@ -51,6 +51,7 @@ O motor é `ferramentas/brilhante.py`; o exemplo completo é `ferramentas/episod
 Antes de gravar tudo, confira esta lista nos quadros soltos:
 - **Lugar errado:** o cenário é exatamente o que o usuário pediu. Praia é praia (mar aberto até o horizonte, areia, coqueiro, ilha, barco), não uma vila com água na frente. Na dúvida, pergunte antes de construir.
 - **Gente flutuando:** todo pé encosta no chão, a toalha fica inteira na areia e quem nada fica com água no peito. Se mudar o desenho da areia, reposicione todo mundo. Areia sem apoio cai no vazio: chame `m.chao_firme(...)` por último.
+- **Areia alagada:** coral, leque e pepino-do-mar fora d'água precisam de `[waterlogged=false]`, senão vazam e cobrem a praia.
 - **Roupa em camadas:** passe toda skin por `lisa(...)` ou `praiana(...)` e deixe o relevo do shader só no cenário.
 - **Rosto:** personagem sem boca, sem mancha na bochecha nem embaixo da boca.
 - **Monstro com cara mexida:** nunca; só balança a cabeça ao falar.
