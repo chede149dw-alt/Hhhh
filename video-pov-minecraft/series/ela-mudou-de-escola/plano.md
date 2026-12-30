@@ -1,18 +1,10 @@
-# ELA MUDOU DE ESCOLA (minissérie de shorts, nome sugerido, ainda sem o ok final)
+# ELA MUDOU DE ESCOLA (minissérie de shorts; nome sugerido, falta o ok final)
 
-O público vê o perigo; o Shed não vê.
+O público vê o perigo; o Shed não vê. Visto pelos olhos do Shed.
 
-- **Shed:** novato tapado, acha tudo coincidência.
-- **Mel:** apresenta o colégio para ele no primeiro dia (pedido do usuário). Xinga ele o tempo todo e gosta dele de verdade; ele se apaixona por ela aos poucos.
-- **Luna** (nome provisório): a obcecada. Fofa na frente dele; elimina quem chega perto. Personagem nova, precisa de skin e voz.
-- **Juca:** melhor amigo, o único que percebe; ninguém acredita.
+- **Shed:** troca de escola porque o Juca, melhor amigo dele, mudou e pediu para ele ir junto. Tapado, acha tudo coincidência.
+- **Juca:** melhor amigo. **Nesta história NÃO é irmão da Mel.** Primeiro a desconfiar; ninguém acredita.
+- **Mel:** apresenta o colégio. Xinga os dois. Gosta do Juca em segredo e, com os episódios, passa a gostar do Shed também. O Shed se apaixona por ela.
+- **Luna** (nome provisório): obcecada pelo Shed, estilo psicopata: voz calma, sorriso, zero raiva aparente. Um "oi" de qualquer garota já vira interrogatório ("Quem é ela? O que ela queria?"). Skin e voz novas.
 
-Regras: sem sangue e sem mostrar (a luz pisca, sobra o sapato, "ela mudou de escola"). Romance só fofo. Nada copiado do Yandere Simulator. 1:10 a 1:40, movimento brilhante, termina no susto.
-
-1. O novato: a Mel mostra a escola, a Luna olha de longe; uma menina empresta um lápis e some.
-2. O armário cheio de fotos.
-3. A lista: o próximo nome é o Juca.
-4. Dupla de trabalho: Shed e Mel; o professor some.
-5. A Mel não tem medo: xinga a Luna de volta.
-
-Segredo do final: Shed e Luna se conheciam quando crianças e ele esqueceu.
+Regras: sem sangue e sem mostrar (a luz pisca, sobra um objeto, "ela mudou de escola"). Romance só fofo. Nada copiado do Yandere Simulator nem do Yandere High School. 1:10 a 1:40, movimento brilhante, termina no susto.
