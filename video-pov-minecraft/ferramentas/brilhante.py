@@ -113,7 +113,7 @@ def icone(ep, quem, qual, de, ate, lado=.46, alt=2.08, tam=.36, som_=True):
     def f(t, k):
         if not de <= t < ate: return None
         a = ep.atores[quem]; x, y, z = vetor(t, a.onde); c = ep.camera(t, k)[0]; g = math.radians(c[3]); u = max(.02, encaixa(t - de, 15, 17) * (1 - suave(t, ate - .12, ate))); bate = 1 + .07 * S(t * 9)
-        r = parado((x - math.cos(g) * lado + math.sin(g) * .28, -60 + y + alt + .025 * S(t * 4), z - math.sin(g) * lado - math.cos(g) * .28), c[3] + 180, dict(eixo=E(u * bate, sx=u * bate, rz=6 * S(t * 5)), fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])); return r
+        r = parado((x - math.cos(g) * lado + math.sin(g) * .46, -60 + y + alt + .025 * S(t * 4), z - math.sin(g) * lado - math.cos(g) * .46), c[3] + 180, dict(eixo=E(u * bate, sx=u * bate, rz=6 * S(t * 5)), fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])); return r
     ep.objeto(n, v, f)
 def tons(ep, lista): (ep.saida / 'tons.json').write_text(json.dumps(lista))       # [[de, até, gama, saturação, contraste, [r, g, b]]]: acerto de cor por trecho, no acabamento
 # ---------------- o corpo de quem filma

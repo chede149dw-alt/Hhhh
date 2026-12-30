@@ -78,33 +78,43 @@ vb = bonecos.item_solto(SA, 'bola', 'minecraft:red_glazed_terracotta'); vb['apag
 fim_ = lambda t: t >= CORTE
 guarda_sol(ep, 'gsa', 2.85, 0, 9.3, ('red_wool', 'white_wool'), 12, 200, 1.0, (-.35, -.75, 14, 'red_wool', 'white_wool'), fim_); guarda_sol(ep, 'gsb', -2.45, 0, 10.6, ('yellow_wool', 'white_wool'), 12, -20, 1.0, (.55, -.35, -16, 'light_blue_wool', 'white_wool'), fim_)
 guarda_sol(ep, 'gsc', 5.9, 0, 18.3, ('magenta_wool', 'white_wool'), 9, 180, 1.15, (-.9, -.3, 8, 'magenta_wool', 'yellow_wool'), fim_); guarda_sol(ep, 'gsd', -5.4, 0, 17.4, ('light_blue_wool', 'white_wool'), 10, 0, 1.15, (.8, -.3, -8, 'orange_wool', 'white_wool'), fim_)
-# moradores da vilinha
-for i, (prof, x0_, x1_, z_, d) in enumerate((('farmer', -7, -2, 26.6, 7), ('librarian', 2.5, 7.5, 27.2, 6), ('fisherman', -3.5, -3.5, 25.2, 9), ('butcher', 5, 9, 26.2, 8))):
-    v = bonecos.aldeao(SA, f'morador{i}', prof); v['luz'] = 14
-    def f(t, k, x0_=x0_, x1_=x1_, z_=z_, d=d, i=i):
-        if t >= CORTE: return None
-        par = x0_ == x1_; a = 0 if par else 26 * S(t * 6 + i); return parado((vai(t, x0_, x1_, d, i), -60, z_), 180 if par else 90 if volta_(t, d, i) else 270, dict(pD=E(1, rx=a), pE=E(1, rx=-a), cara=E(1, ry=14 * S(t * .9 + i)), nariz=E(1), chapeu=E(1), tronco=E(1), roupa=E(1), bracos=E(1), bracoe=E(1), maos=E(1)))
-    ep.objeto(f'morador{i}', v, f)
+# pranchas de surfe fincadas na areia e bola de praia parada
+def prancha(nome, x, z, g, c1, c2):
+    for n, (c, L) in enumerate(((c1, ((0, .95, .50, 1.5, 0), (0, 1.78, .36, .20, 0), (0, 1.92, .20, .12, 0))), (c2, ((0, .95, .10, 1.52, -.012), (0, .45, .50, .16, -.012))))):
+        v = bonecos.item_solto(SA, f'{nome}{n}', 'minecraft:' + c); v['apagado'] = True; ep.objeto(f'{nome}{n}', v, lambda t, k, L=L, x=x, z=z, g=g: None if t >= CORTE else dict(parado((x, -60, z), g, {f'g{i}': peca_em(a, h, d, 2 * w, 2 * al, .14 if d == 0 else .17, 0, 0, 0) for i, (a, h, w, al, d) in enumerate(L)}), tomba=[-7, 0, 5, 0, 0, 0]))
+prancha('pra1', 4.9, 13.4, 200, 'light_blue_concrete', 'white_concrete'); prancha('pra2', 5.6, 13.7, 188, 'orange_concrete', 'yellow_concrete'); prancha('pra3', -4.5, 14.6, 165, 'pink_concrete', 'white_concrete')
 # ---------------- a praia
-m = Mundo(23, 4300); F, B_ = m.F, m.B; r = m.r; F(-40, -60, -14, 40, -40, 64, 'air')
-F(-40, -61, -14, 40, -61, 4, 'sand'); F(-40, -62, -14, 40, -64, 4, 'sandstone'); F(-40, -64, 5, 40, -64, 60, 'sand')
-F(-40, -61, 5, 40, -61, 60, 'water'); F(-40, -62, 5, 40, -63, 60, 'water'); ZS = {-1: 6, -2: 10, -3: 12, -4: 14, -5: 17, 2: 6, 3: 10, 4: 12, 5: 14, 6: 17}; beira = lambda x: 5 if -1 < x < 2 else ZS.get(x, 20)
-for x in range(-40, 41):          # enseada: a praia abraça a água dos dois lados
+m = Mundo(23, 4300); F, B_ = m.F, m.B; r = m.r
+for a in range(-104, 105, 52): F(a, -60, -14, min(104, a + 51), -45, 20, 'air'); F(a, -60, 21, min(104, a + 51), -45, 58, 'air')
+for a in range(-104, 105, 42):          # mar aberto até onde a vista alcança
+    for b in range(5, 111, 42): F(a, -61, b, min(104, a + 41), -63, min(110, b + 41), 'water'); F(a, -64, b, min(104, a + 41), -64, min(110, b + 41), 'sand')
+F(-104, -61, -14, 104, -61, 4, 'sand'); F(-104, -64, -14, 104, -62, 4, 'sandstone')
+ZS = {-1: 6, -2: 11, -3: 13, -4: 15, -5: 18, -6: 21, -7: 24, 2: 10, 3: 12, 4: 13, 5: 16, 6: 20, 7: 23}
+def beira(x): return 5 if -1 < x < 2 else ZS[x] if x in ZS else min(62, round(24 + (abs(x) - 7) * 1.35 + 2 * math.sin(x * .7)))
+for x in range(-60, 61):               # a praia abraça a água dos dois lados e abre para o mar
     b = beira(x); F(x, -64, 5, x, -62, b + 2, 'sand'); F(x, -61, 5, x, -61, b, 'sand') if b > 5 else None; F(x, -61, b, x, -61, b + 2, 'granite_slab[type=bottom,waterlogged=true]'); F(x, -64, b + 3, x, -63 + (r.random() < .5), b + 4, 'sand')
-for x in range(-40, 41):          # beira irregular: a areia entra e sai da água
-    w = round(1.6 * math.sin(x * .55) + 1.2 * math.sin(x * .23 + 1)) if abs(x) > 1 else 0
-    if w > 0: F(x, -61, 5, x, -61, 4 + w, 'sand')
-    elif w < 0: F(x, -61, 5 + w, x, -61, 4, 'granite_slab[type=bottom,waterlogged=true]')
-    for z0, q in ((8, -62), (9, -62), (10, -63), (11, -63), (12, -63)): F(x, -64, z0, x, q - (r.random() < .2), z0, 'sand')
-for a, b in ((-16, -3), (4, 17)): F(a, -64, 17, b, -61, 21, 'sand'); F(a, -61, 16, b, -61, 16, 'granite_slab[type=bottom,waterlogged=true]'); F(a, -64, 16, b, -62, 16, 'sand')
+for x in range(-60, 61):               # dunas
+    for z in range(6, 60):
+        if abs(x) > 9 and z < beira(x) - 6:
+            h = round(1.6 * max(0, math.sin(x * .21 + 2) * math.sin(z * .17 + x * .05)) * min(1, (abs(x) - 9) / 6) * 1.6)
+            if h > 0: F(x, -60, z, x, -61 + h, z, 'sand')
 for _ in range(60): B_(r.randint(-2, 3), -63, r.randint(12, 24), 'seagrass')
-def guarda_sol(x, z, cor):
-    F(x, -60, z, x, -58, z, 'oak_fence')
-    for a in range(-2, 3):
-        for b in range(-2, 3):
-            if abs(a) + abs(b) < 4: B_(x + a, -57, z + b, cor if (a + 2) % 2 == 0 else 'white_wool')
-    [B_(x + a, -56, z + b, cor) for a in (-1, 0, 1) for b in (-1, 0, 1)]; [B_(x + a, -60, z - 1 + b, ('white_carpet' if (a + b) % 2 else cor.replace('wool', 'carpet'))) for a in (-1, 0, 1) for b in (0, 1)]
-for a in ((-8, 14, 'orange_wool'), (12, 17, 'yellow_wool'), (-12, 17, 'magenta_wool'), (6, 3, 'light_blue_wool'), (-6, 4, 'lime_wool')): guarda_sol(*a)
+def ilha(cx_, cz, ra, al):
+    m.morro(cx_, cz, ra, al, 9., 9.)
+    for x in range(-ra - 3, ra + 4):
+        for z in range(-ra - 3, ra + 4):
+            if math.hypot(x, z) < ra + 2.5: m.P.append(f'execute if block {cx_ + x} -61 {cz + z} water run setblock {cx_ + x} -61 {cz + z} sand')
+ilha(-20, 78, 8, 6); ilha(17, 88, 12, 11); ilha(44, 74, 9, 7); ilha(-52, 92, 14, 13)
+# barquinho a vela
+bx, bz = 7, 52
+for q in range(-4, 5): F(bx + q, -61, bz - (1 if abs(q) < 4 else 0), bx + q, -61 if abs(q) < 3 else -60, bz + (1 if abs(q) < 4 else 0), 'spruce_planks')
+F(bx - 3, -60, bz - 1, bx + 3, -60, bz + 1, 'oak_slab'); F(bx, -60, bz, bx, -49, bz, 'stripped_spruce_log')
+for h in range(9): F(bx + 1, -58 + h, bz, bx + 1 + max(0, 4 - h // 2), -58 + h, bz, 'white_wool' if h % 4 < 2 else 'red_wool')
+for h in range(6): F(bx - 1 - max(0, 3 - h // 2), -57 + h, bz, bx - 1, -57 + h, bz, 'white_wool')
+# quiosque de palha e cadeira do salva-vidas
+F(9, -60, 24, 13, -60, 27, 'spruce_planks hollow'); F(9, -59, 24, 13, -59, 24, 'spruce_slab'); F(10, -60, 25, 12, -58, 26, 'air'); [F(x, -60, z, x, -58, z, 'stripped_jungle_log') for x in (9, 13) for z in (24, 27)]
+F(8, -57, 23, 14, -57, 28, 'hay_block'); F(9, -56, 24, 13, -56, 27, 'hay_block'); F(10, -55, 25, 12, -55, 26, 'hay_block'); B_(11, -58, 24, 'lantern[hanging=true]'); B_(10, -59, 24, 'cake'); B_(12, -59, 24, 'potted_orange_tulip')
+[F(x, -60, z, x, -59, z, 'white_concrete') for x in (-11, -9) for z in (24, 26)]; F(-11, -58, 24, -9, -58, 26, 'red_concrete'); F(-11, -57, 26, -9, -56, 26, 'white_concrete'); B_(-10, -57, 25, 'red_carpet'); F(-11, -55, 24, -9, -55, 26, 'red_wool')
 def coqueiro(x, z, h, dx):
     px = x
     for i in range(h): px = x + round(dx * (i / h) ** 2 * 2.2); B_(px, -60 + i, z, 'stripped_jungle_wood')
@@ -112,17 +122,10 @@ def coqueiro(x, z, h, dx):
     for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
         for i in range(1, 5 if not a or not b else 4): B_(px + a * i, y + (0 if i < 3 else -1 if i < 4 else -2), z + b * i, 'jungle_leaves[persistent=true]')
     B_(px + 1, y - 1, z, 'cocoa[facing=west,age=2]'); B_(px, y + 1, z, 'jungle_leaves[persistent=true]')
-for a in ((-10, 10, 8, 1), (10, 9, 8, -1), (-9, 18, 9, 1), (10, 19, 8, -1), (15, 14, 9, -1), (-15, 13, 8, 1), (17, 20, 8, 1), (-17, 19, 8, -1)): coqueiro(*a)
+for a in ((9, 21, 8, -1), (-9, 20, 8, 1), (13, 30, 9, -1), (-13, 29, 9, 1), (18, 26, 8, -1), (-18, 24, 8, 1), (10, 14, 8, -1), (-10, 13, 8, 1), (24, 36, 9, -1), (-24, 38, 9, 1), (8, 80, 8, 1), (-13, 73, 7, -1), (24, 79, 8, -1), (36, 70, 8, 1), (-41, 84, 8, 1)): coqueiro(*a)
 for x, y, z, b in ((-2, 0, 9, 'sandstone_wall'), (-3, 0, 9, 'chiseled_sandstone'), (-3, 1, 9, 'sandstone_wall'), (4, 0, 19, 'sandstone_wall'), (4, 0, 18, 'chiseled_sandstone'), (4, 1, 18, 'sandstone_wall'), (-2, 0, 3, 'dead_brain_coral_fan'), (2, 0, 2, 'dead_fire_coral_fan'), (-3, 0, 4, 'turtle_egg[eggs=3]'), (6, 0, 4, 'dead_horn_coral_fan'), (-7, 0, 4, 'dead_tube_coral_fan')): B_(x, -60 + y, z, b)
-F(-40, -64, 24, 40, -62, 64, 'sand'); F(-40, -61, 24, 40, -61, 26, 'sand'); F(-40, -61, 27, 40, -61, 64, 'grass_block')
-# a vilinha do outro lado da água, com deque e lampiões
-for a in ((-10, 29, 6, 5, 3, 'white_terracotta', 'orange_terracotta', 'stripped_oak_log'), (-1, 31, 6, 5, 4, 'birch_planks', 'light_blue_wool', 'stripped_birch_log'), (8, 29, 6, 5, 3, 'pink_terracotta', 'red_terracotta', 'stripped_oak_log'), (-19, 30, 6, 5, 4, 'yellow_terracotta', 'spruce_planks', 'oak_log'), (17, 30, 6, 5, 4, 'light_blue_terracotta', 'dark_oak_planks', 'oak_log')): m.casa(*a)
-F(-3, -61, 21, -2, -61, 25, 'oak_planks'); F(2, -61, 21, 3, -61, 25, 'oak_planks'); [m.lampiao(x, 27) for x in (-12, -4, 6, 14)]
-F(-20, -61, 27, 20, -61, 27, 'dirt_path')
-for cx_, cz, ra, al in ((-22, 58, 12, 9), (4, 60, 16, 13), (26, 57, 12, 10), (-36, 46, 9, 10), (37, 46, 9, 10)): m.morro(cx_, cz, ra, al)
-for _ in range(120): x, z = r.randint(-40, 40), r.randint(38, 64); m.P.append(f'execute positioned {x} 0 {z} positioned over motion_blocking if block ~ ~-1 ~ grass_block run place feature minecraft:{r.choice(["oak", "oak", "fancy_oak", "jungle_tree_no_vine", "birch"])} ~ ~ ~')
-for a in range(-40, 40, 28):
-    for b in range(-14, 64, 28): m.P.append(f'fillbiome {a} -64 {b} {min(40, a + 27)} -40 {min(64, b + 27)} minecraft:warm_ocean')
+for a in range(-104, 104, 28):
+    for b in range(-14, 110, 28): m.P.append(f'fillbiome {a} -64 {b} {min(104, a + 27)} -40 {min(110, b + 27)} minecraft:warm_ocean')
 # ---------------- o fundo do mar (caixa cheia de água, com as bordas longe da vista)
 x0, x1, z0, z1, y0, y1 = -46, 47, -100, -18, -63, -45
 for a in range(x0, x1, 20):
@@ -150,7 +153,7 @@ for x in (-4, 5):         # arco em ruínas atrás dela
 F(-4, y0 + 9, fz + 12, 2, y0 + 9, fz + 12, 'dark_prismarine'); B_(0, y0 + 9, fz + 12, 'sea_lantern')
 ep.cenario = m.fim()
 # ---------------- água que espirra, bolhas e luz
-def salpico(t, x, y, z, n=30, f=.22): ep.ev(t, *[f'particula splash {x + R.uniform(-.5, .5):.2f} {y:.2f} {z + R.uniform(-.5, .5):.2f} {R.uniform(-f, f):.2f} {R.uniform(.1, .4):.2f} {R.uniform(-f, f):.2f}' for _ in range(n)], *[f'particula cloud {x + R.uniform(-.4, .4):.2f} {y + .1:.2f} {z + R.uniform(-.4, .4):.2f} {R.uniform(-.06, .06):.2f} .04 {R.uniform(-.06, .06):.2f}' for _ in range(n // 14)])
+def salpico(t, x, y, z, n=30, f=.22): ep.ev(t, *[f'particula splash {x + R.uniform(-.5, .5):.2f} {y:.2f} {z + R.uniform(-.5, .5):.2f} {R.uniform(-f, f):.2f} {R.uniform(.1, .4):.2f} {R.uniform(-f, f):.2f}' for _ in range(n)], *[f'particula cloud {x + R.uniform(-.4, .4):.2f} {y + .1:.2f} {z + R.uniform(-.4, .4):.2f} {R.uniform(-.06, .06):.2f} .04 {R.uniform(-.06, .06):.2f}' for _ in range(n // 22)])
 salpico(3.70, X, -60.05, 5.7, 60); [salpico(4.2 + i * .18, X, -60.05, 5.7, 14, .16) for i in range(16)]; salpico(PULA + .38, X, -60.05, 7.4, 90, .3); salpico(PULA + .46, X, -60.0, 6.6, 90, .3)
 def bolhas(t, x, y, z, n, esp=.4, v=.12): ep.ev(t, *[f'particula bubble {x + R.uniform(-esp, esp):.2f} {y + R.uniform(-esp, esp):.2f} {z + R.uniform(-esp, esp):.2f} {R.uniform(-.05, .05):.2f} {R.uniform(v * .5, v * 1.5):.2f} {R.uniform(-.05, .05):.2f}' for _ in range(n)])
 for i in range(16): bolhas(CORTE + i * .05, FX, FY - .5 + i * .03, FZ + 1.3, 26, .9, .3)
