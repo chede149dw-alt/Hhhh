@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 from PIL import Image
-R = Path(__file__).resolve().parent.parent; OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); B = Image.open(R / 'cenas/voce/skin.png').convert('RGBA')
+R = Path(__file__).resolve().parent.parent; OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); B = Image.open(R / 'cenas/voce/skin-antiga.png').convert('RGBA')
 hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)); lum = lambda c: (c[0] * .3 + c[1] * .59 + c[2] * .11) / 255
 def rampa(cs, u): u = min(.9999, max(0, u)) * (len(cs) - 1); i = int(u); a, b = hx(cs[i]), hx(cs[i + 1]); return tuple(round(x + (y - x) * (u - i)) for x, y in zip(a, b)) + (255,)
 BRANCO, PRETO, CAST = ['#8f88a6', '#c6c0d6', '#eeecf6', '#ffffff'], ['#0e0c13', '#1d1a26', '#2f2b3b', '#4a4558'], ['#2c170d', '#4d2b18', '#75452a', '#a06a44']

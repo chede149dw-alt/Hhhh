@@ -33,7 +33,7 @@ Vídeo vertical filmado dentro do jogo de verdade (1.21.1), quadro a quadro, sem
 - `ferramentas/episodios/<nome>.py <pasta>` monta a cena; o motor é `ferramentas/episodio.py`, o cenário `ferramentas/cenario.py` e as lutas `ferramentas/luta.py`.
 - Depois: `SHADER=1 ferramentas/filmar.sh <pasta>` grava e `ferramentas/finalizar.py <pasta> <saida.mp4> ""` monta. A montagem já compara o som do vídeo com o original (`conferir_som.py`) e avisa se faltar algum pedaço.
 - Prontos: cobra, bolo, biscoito, ciume, caderno, regras, casa, terraco, cleber, juros. A semana está completa. Aventuras soltas: amigo. Roteiros em `entregas/roteiros-semana.md`.
-- O personagem de quem filma se chama **Shed**.
+- O personagem de quem filma se chama **Shed**. A skin oficial dele agora é a versão humana (`cenas/voce/skin.png`); a antiga ficou em `skin-antiga.png`.
 
 ### Regra da abertura (vale para todo vídeo novo)
 Os primeiros 3 segundos precisam prender: começar já no meio da ação (susto, perigo, briga, algo absurdo), com movimento, som forte e a frase do título. Nada de abertura parada, vinheta ou "oi, gente". A explicação vem depois.
