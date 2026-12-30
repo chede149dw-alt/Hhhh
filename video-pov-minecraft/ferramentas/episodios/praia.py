@@ -168,7 +168,7 @@ fundo = ler(str(__import__('estudio').indice.parent.parent / 'objects' / (h_ := 
 [j('ambient/underwater/additions/bubbles' + str(1 + i % 6), 16.2 + i * 2.1, .09) for i in range(7)]; [som.sino(17.0 + i * .22, (nota(q + 24), nota(q + 31)), .035, 3, 1.6) for i, q in enumerate((0, 4, 7, 11, 14, 16, 19))]; doce(som, 17.0, 21.8, .036); j('mob/dolphin/idle1', 18.2, .10); alegre(som, 19.9, 22.0, .045, .2, 330, .12); vupt(som, GIRA, .06, 400, 2200, .6)
 som.corda(21.9, 3.9, [nota(q - 24) for q in (0, 1, 6)], .14, 1.4, 700); j('ambient/underwater/additions/bass_whale1', 21.9, .16); [som.tambor(22.6 + i * .8, .26, 46) for i in range(3)]; som.sino(25.35, (1500, 1580), .04, 6); som.batida(25.75, .9, 50, .9); [som.pizz(25.8 + i * .09, 560 + 60 * (i % 4), .05) for i in range(8)]; doce(som, 27.2, 30.4, .036); som.sino(28.95, (1046, 1568), .045, 4)
 for t in (3.2, 7.2, 9.35, 18.0, 19.3, 22.6, 26.7): vupt(som, t, .025, 500, 2600, .22)
-espuma(ep, 'esp', lambda x: 5, -2.2, 4.0, some=lambda t: t >= CORTE); tons(ep, [[0, CORTE, .92, 1.22, 1.05, [1.03, 1.03, 1.05]], [CORTE, 99, .60, 1.20, 1.08, [1.08, 1.06, 1.05]]])
+espuma(ep, 'esp', lambda x: 5, -2.2, 4.0, some=lambda t: t >= CORTE); tons(ep, [[0, CORTE, .92, 1.22, 1.05, [1.03, 1.03, 1.05]], [CORTE, 99, .66, 1.32, 1.18, [1.66, 1.08, 1.0]]])
 legendas(ep); ep.grava(SHADER + 'XLIGHT_R=1.05\nXLIGHT_G=1.05\nXLIGHT_B=1.08\nTM_EXPOSURE=0.95\n', eco=.15)
 # ---------------- peixes, golfinho e tartaruga de verdade
 def nada(cx_, y, cz, ra, v, f0, some=0):
