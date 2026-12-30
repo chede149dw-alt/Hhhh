@@ -40,6 +40,7 @@ def faz(k):
     if f > .002: a = np.array(im, 'f'); cima = f * 1100 - CURV * (1 - f) - YY; baixo = YY - (1920 - f * 1000 + CURV * (1 - f)); s = np.clip(np.maximum(cima, baixo) / 60 + .5, 0, 1)[..., None]; im = Image.fromarray((a * (1 - s) + np.array((14, 7, 10)) * s).astype('uint8'))
     if t < 3.0: e = min(1 + .35 * math.exp(-t * 9) * math.cos(t * 22), 1050 / max(A.width, B.width)); al = min(1, (3.0 - t) / .25); w = TT.resize((int(1080 * e), int(TT.height * e)), 0); w.putalpha(w.getchannel('A').point(lambda v: int(v * al))); im.paste(w, (540 - w.width // 2, 300 - w.height // 2 + 60), w)
     im.save(P / 'quadros' / f'{k:05d}.png', compress_level=1)
+    if __import__('os').environ.get('APAGA'): (CRU / f'{k:05d}.png').unlink()          # vídeo comprido: não cabe guardar os dois
 if __name__ == '__main__':
     n = len(list(CRU.glob('*.png')))
     with ProcessPoolExecutor(4) as ex: list(ex.map(faz, range(n), chunksize=16))
