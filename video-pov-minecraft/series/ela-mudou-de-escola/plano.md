@@ -10,3 +10,5 @@ O público vê o perigo; o Shed não vê. Visto pelos olhos do Shed.
 - **Luna** (nome provisório): obcecada pelo Shed, estilo psicopata: voz calma, sorriso, zero raiva aparente. Um "oi" de qualquer garota já vira interrogatório ("Quem é ela? O que ela queria?"). Skin e voz novas.
 
 Regras: sem sangue e sem mostrar (a luz pisca, sobra um objeto, "ela mudou de escola"). Romance só fofo. Nada copiado do Yandere Simulator nem do Yandere High School. 1:10 a 1:40, movimento brilhante, termina no susto.
+
+**Plot twist da série:** o Juca "some" no episódio 2, mas está vivo e reaparece mais para a frente. Nunca mostrar a Luna matando ninguém: o público só supõe.

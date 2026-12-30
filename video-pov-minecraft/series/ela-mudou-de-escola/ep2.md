@@ -33,4 +33,5 @@ Ritmo calmo. Duas tomadas longas: corredor (olhos do Shed) e casa da Luna (terce
 
 "PARTE 3: a Mel descobriu"
 
-Regra: o golpe não aparece acertando, sem sangue. Sombra, corte para o escuro e som. O destino do Juca fica em aberto (pode voltar).
+Regra (pedido do usuário): NÃO mostrar ela matando. Sombra, tela preta e som, sem golpe acertando e sem sangue.
+**PLOT TWIST guardado:** o Juca está vivo e volta mais para a frente. Pista escondida para quem prestar atenção: na cena da tela preta, depois do som, ouve-se bem baixinho alguém mastigando bolo; e no dia seguinte falta uma mordida na fatia.
