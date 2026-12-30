@@ -29,6 +29,10 @@ if 'brilho' in cam:
 if 'clarao' in cam:
     e = '+'.join(f'{f}*min(1,max(0,(t-{a})/{s}))*max(0,1-max(0,t-{a + s})/{d})' for a, s, d, f in cam['clarao'])
     filtro += f"[{base}]eq=brightness='min(1,{e})':eval=frame[c];"; base = 'c'
+# "pretos": [[começo, fim, escurece em, clareia em], ...] = apagão e luz piscando, por baixo da legenda
+if 'pretos' in cam:
+    e = '+'.join(f"min(1,max(0,(t-{a})/{max(s, .01)}))*min(1,max(0,1-(t-{b})/{max(d, .01)}))" for a, b, s, d in cam['pretos'])
+    filtro += f"[{base}]eq=brightness='-min(1,{e})':contrast='1-.9*min(1,{e})':saturation='1-min(1,{e})':eval=frame[pt];"; base = 'pt'
 if 'visor' in cam:
     extra = ['-loop', '1', '-framerate', '30', '-i', pasta / 'visor.png']
     filtro += f"[3]fps=30[vis];[{base}][vis]overlay=x=0:y='14*sin(t*2.1)':shortest=1:enable='gte(t,{cam['visor']})'[q];"; base = 'q'
