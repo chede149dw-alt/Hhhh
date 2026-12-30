@@ -305,8 +305,8 @@ def corredor_janelas(m, mo, cx, cz, n=44):
 def casa_da_luna(m, mo, cx, cz):
     """a sala da Luna: rosa, fofa e arrumada demais. Mural de desenhos na parede do fundo (z menor), bancada com o bolo, mesa da lição e abajur"""
     r = random.Random(82); F, B, cu, tx = m.F, m.B, mo.cubo, mo.texto; x0, x1, z0, z1 = cx - 4, cx + 4, cz - 4, cz + 5
-    caixa(m, x0, x1, z0, z1, 4, 'cherry_planks', 'stripped_cherry_log[axis=x]', ('stripped_dark_oak_wood', 'dark_oak_planks'), 'cherry_planks', claro=False)
-    for x, y, z in ((cx - 3, 3, cz - 3), (cx + 3, 3, cz + 3), (cx, 3, cz - 1), (cx + 2, 3, cz - 3), (cx - 3, 3, cz + 3)): B(x, -60 + y, z, 'light[level=13]')
+    caixa(m, x0, x1, z0, z1, 4, 'pink_concrete', 'stripped_cherry_log[axis=x]', ('stripped_dark_oak_wood', 'dark_oak_planks'), 'cherry_planks', claro=False)
+    for x, y, z in ((cx - 3, 3, cz - 3), (cx + 3, 3, cz + 3), (cx, 3, cz - 1), (cx + 2, 3, cz - 3), (cx - 3, 3, cz + 3), (cx + 3, 2, cz), (cx - 3, 2, cz), (cx, 2, cz - 3), (cx, 2, cz + 4)): B(x, -60 + y, z, 'light[level=15]')
     F(cx - 2, -60, cz - 1, cx + 2, -60, cz + 2, 'pink_carpet'); F(x0 - 1, -59, cz + 1, x0 - 1, -58, cz + 2, 'glass'); [cu(x0 + .1, .9, cz + v, .10, 2.1, .5, 'pink_wool') for v in (.75, 3.25)]
     # bancada da cozinha encostada na parede do fundo, à esquerda de quem entra
     for i in range(3): F(cx + 1 + i, -60, z0, cx + 1 + i, -60, z0, 'smooth_quartz')
@@ -358,8 +358,8 @@ def sombra(p):
     R_(205, 50, 495, 350); d.polygon([(175, 120), (525, 120), (560, 640), (520, 600), (500, 690), (460, 610), (240, 610), (200, 690), (180, 600), (140, 640)], fill=C)          # cabeça e cabelo comprido com pontas
     R_(215, 340, 485, 720); R_(105, 372, 205, 740); d.polygon([(215, 690), (485, 690), (530, 890), (170, 890)], fill=C); R_(228, 880, 335, 1100); R_(365, 880, 472, 1100)
     a.filter(ImageFilter.GaussianBlur(4)).save(p / 'somb_c.png'); b = Image.new('RGBA', (400, 1100)); d = ImageDraw.Draw(b); d.rectangle([150, 560, 252, 1040], fill=C); d.rectangle([160, 470, 242, 570], fill=C); d.rectangle([176, 400, 226, 480], fill=C); d.polygon([(168, 400), (240, 400), (240, 130), (168, 30)], fill=C); b.filter(ImageFilter.GaussianBlur(4)).save(p / 'somb_b.png')
-    t = Tela(96); t.peca('tab', 'corpo', '#000000', (-1, -1, -.1), (1, 1, 1), (0, 24, 0), infla=-.49); t.peca('braco', 'tab', '#000000', (0, 0, 0), (1, 1, 1), (4.1, -10.5, 0), infla=-.49); v = t.salvar(p, 'sombrab')
-    colar(v, 'sc', 'somb_c.png', -14, -33, 21, 33, -.2, 'tab'); colar(v, 'sb', 'somb_b.png', -6, -31.2, 12, 33, -.25, 'braco'); return v
+    t = Tela(96); t.peca('tab', 'corpo', '#000000', (-1, -1, -.1), (1, 1, 1), (0, 24, 0), infla=-.49); t.peca('braco', 'tab', '#000000', (0, 0, 0), (1, 1, 1), (.3, 2.8, 0), infla=-.49); v = t.salvar(p, 'sombrab')
+    colar(v, 'sc', 'somb_c.png', -14, -33, 21, 33, -.2, 'tab'); colar(v, 'sb', 'somb_b.png', -4.7, -24.3, 9.4, 25.7, -.25, 'braco'); return v
 # ---------------------------------------------------------------- atalhos dos episódios da série
 def lugar(*l):
     """[(instante, (x, y, z))]: pula de um para o outro sem deslizar; o segundo item pode ser uma lista de chaves (t, p). Já devolve na altura do chão"""
