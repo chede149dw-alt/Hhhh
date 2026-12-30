@@ -18,14 +18,22 @@ def texto(t, cor, k):
         else: n = ord(c); g = np.pad(FT[n // 16 * 8:n // 16 * 8 + 8, n % 16 * 8:n % 16 * 8 + 8], ((3, 1), (0, 0)))
         w = np.nonzero(g.any(0))[0].max() + 1; ls.append(np.pad(g[:, :w], ((0, 0), (0, 1))))
     m = np.concatenate(ls, 1); m = np.pad(m, 2); a = Image.fromarray((m * 255).astype('uint8')).resize((m.shape[1] * k, m.shape[0] * k), 0); o = Image.new('RGBA', a.size); s = Image.new('L', a.size); s.paste(a, (k // 2 + 1, k // 2 + 1)); bo = a.filter(ImageFilter.MaxFilter(2 * (k // 3) + 1)); o.paste((20, 14, 30, 255), (0, 0), bo); o.paste((20, 14, 30, 255), (0, 0), s); o.paste((*cor, 255), (0, 0), a); return o
-A, B = texto(L1, (255, 255, 255), 8), texto(L2, (255, 214, 40), 15); TT = Image.new('RGBA', (1080, A.height + B.height - 40)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 50), B)
+k2 = next(k for k in range(15, 5, -1) if texto(L2.replace('*', ''), (0, 0, 0), k).width <= 980)       # nunca passa da borda; "*PALAVRA" sai em rosa
+PS = [texto(w.strip('*') + ('' if i == len(L2.split(' ')) - 1 else ' '), (224, 60, 208) if w.startswith('*') else (255, 240, 40) if '*' in L2 else (255, 214, 40), k2) for i, w in enumerate(L2.split(' '))]; B = Image.new('RGBA', (sum(p.width for p in PS) - 4 * k2 * (len(PS) - 1), PS[0].height)); x_ = 0
+for p in PS: B.alpha_composite(p, (x_, 0)); x_ += p.width - 4 * k2
+A = texto(L1, (255, 255, 255), 8); TT = Image.new('RGBA', (1080, A.height + B.height - 40)); TT.paste(A, ((1080 - A.width) // 2, 0), A); TT.paste(B, ((1080 - B.width) // 2, A.height - 50), B)
 YY, XX = np.mgrid[0:1920, 0:1080]; CURV = ((XX - 540) / 540.) ** 2 * 170
 def fecha(t):
     for (a, x), (b, y) in zip(PAL, PAL[1:]):
         if a <= t < b: u = (t - a) / (b - a); u = u * u * (3 - 2 * u); return x + (y - x) * u
     return 0
+TON = json.loads((P / 'tons.json').read_text()) if (P / 'tons.json').exists() else []
+def tom(im, t):
+    q = next((x for x in TON if x[0] <= t < x[1]), None)
+    if not q: return im
+    a = np.asarray(im, 'f') / 255; a = a * np.array(q[5], 'f'); a = np.clip(a, 0, 1) ** q[2]; l = (a @ np.array([.3, .59, .11], 'f'))[..., None]; a = l + (a - l) * q[3]; a = (a - .5) * q[4] + .5; return Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8'))
 def faz(k):
-    t = k / 30; im = Image.open(CRU / f'{k:05d}.png').convert('RGB')
+    t = k / 30; im = tom(Image.open(CRU / f'{k:05d}.png').convert('RGB'), t)
     if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
     f = fecha(t)
     if f > .002: a = np.array(im, 'f'); cima = f * 1100 - CURV * (1 - f) - YY; baixo = YY - (1920 - f * 1000 + CURV * (1 - f)); s = np.clip(np.maximum(cima, baixo) / 60 + .5, 0, 1)[..., None]; im = Image.fromarray((a * (1 - s) + np.array((14, 7, 10)) * s).astype('uint8'))

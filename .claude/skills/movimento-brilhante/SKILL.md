@@ -1,0 +1,46 @@
+---
+name: movimento-brilhante
+description: Estilo "Movimento Brilhante" do canal, gravado dentro do Minecraft com shader - personagem sem boca, cabeça que marca cada palavra, poses que encaixam rápido, símbolos desenhados, câmera nos olhos do Shed com viradas rápidas, texturas com relevo, água clara com espuma em pixels e fundo do mar colorido. Use quando o usuário digitar /movimento-brilhante, pedir "movimento brilhante", "nesse estilo aí" ou um vídeo curto novo do canal.
+---
+
+# Movimento Brilhante
+
+Responda em português simples, sem jargão. Tudo é gravado **dentro do Minecraft** (nunca no Blender), na pasta `video-pov-minecraft`.
+O motor é `ferramentas/brilhante.py`; o exemplo completo é `ferramentas/episodios/praia.py` (copie dele).
+
+## A receita
+**Personagem**
+- Sem boca e sem sobrancelha. Só olhos, piscada (riscos), olho fechado de alegria e corado que toma o rosto na vergonha.
+- A cabeça marca cada palavra com um toque para baixo, mais forte em MAIÚSCULA, e troca o lado da inclinação. `Brilho` faz isso sozinho a partir das vozes.
+- A pose encaixa em uns 0,2 s, passa um pouquinho do ponto e **fica parada** 1 a 3 s. Nada de braço balançando enquanto fala.
+- Uma emoção por frase, com um símbolo: `veia` (raiva), `excl` (susto), `gota` (vergonha), `cora` (carinho). Use `icone(ep, quem, qual, de, até)`.
+- Monstros ficam com a cara original do jogo.
+
+**Câmera**
+- Olhos do Shed, uma tomada só. Se mudar de lugar, esconda o corte (bolhas, fumaça, respingo).
+- Personagem a 1,7–2,1 m, tomando uns 60% da altura; lente entre 56 e 76, abrindo até 90 no susto.
+- Viradas rápidas (0,2 a 0,4 s) para mostrar o que ele olha, com `vupt` no som.
+- Braços e pernas do Shed aparecem na borda, pequenos: `quem_filma(...)`. Braço que aponta: giro de uns -25 graus para dentro.
+
+**Imagem**
+- Use as opções de shader em `SHADER` (relevo, cor viva, água clara). Não modifique nem redistribua o pacote do shader: a licença não deixa.
+- Beira da água: `espuma(...)` faz a linha branca em pixels que vai e volta. Fundo raso: degrau de granito com água.
+- Fundo do mar: caixa cheia de água longe da praia, bioma `warm_ocean`, recifes, algas, `bichos(...)` com peixes, golfinho e tartaruga do jogo.
+- `tons(...)` acerta a cor por trecho (no fundo do mar, mais claro e azul-água).
+- Cenário cheio: três planos de profundidade, gente ou bicho se mexendo ao longe, nada plano.
+
+**Texto**
+- Título com a letra do Minecraft nos 3 primeiros segundos: linha 1 branca, linha 2 amarela com uma palavra em rosa (`*ELA NÃO SABE NADAR`).
+- Legenda dela: palavra por palavra, contorno rosa. Legenda do Shed: a frase, em minúscula, contorno vermelho, mais alta. `legendas(ep)` faz as duas.
+
+**História**
+- Começa no meio do problema, cada cena muda o lugar ou traz algo absurdo, e termina com um momento fofo e uma pergunta.
+- Shed e Mel são amigos; ela gosta dele em segredo. Shed e Juca são só amigos. Nada estranho nem sensual.
+
+## Passo a passo
+1. Escreva o roteiro e mostre ao usuário (a não ser que ele já tenha pedido para gravar direto).
+2. Gere as vozes (ElevenLabs, `eleven_v4`, 1 geração) e baixe com `ferramentas/baixar_voz.py`.
+3. Monte `ferramentas/episodios/<nome>.py`, rode e passe em `ferramentas/conferir_cena.py`.
+4. Grave quadros soltos de cada momento e olhe um por um antes de gravar tudo: `SHADER=1 ferramentas/filmar.sh <pasta> 5,40,100`.
+5. Grave inteiro, passe `ferramentas/blender/acabamento.py <pasta> bruto "linha 1" "*PALAVRA RESTO"` e `ferramentas/finalizar.py <pasta> <saida.mp4>`.
+6. Olhe o vídeo inteiro em folhas de quadros, conserte, faça capa e descrição, salve no repositório e entregue.

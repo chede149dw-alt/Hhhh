@@ -1,0 +1,112 @@
+"""MOVIMENTO BRILHANTE: o jeito de animar dos vídeos de referência, dentro do Minecraft.
+
+Receita: rosto sem boca nem sobrancelha (só olhos, piscada e corado); a cabeça marca cada palavra e troca o lado da inclinação; a pose encaixa rápido, passa um
+pouquinho do ponto e fica parada; símbolos desenhados (raiva, susto, gota, coração); câmera nos olhos de quem filma, com viradas rápidas e braços pequenos na
+borda; cor viva, relevo nas texturas, água clara com espuma branca na beira e fundo do mar azul-claro."""
+import sys; sys.path.insert(0, __file__.rsplit('/', 1)[0])
+import episodio
+from episodio import *
+from PIL import Image, ImageDraw, ImageFilter
+SHADER = 'GENERATED_NORMALS=true\nCOATED_TEXTURES=true\nGENERATED_NORMAL_MULT=130\nWATER_STYLE_DEFINE=1\nWATER_CAUSTIC_STYLE_DEFINE=1\nWATER_FOAM_I=0\nWATER_ALPHA_MULT=60\nWATER_FOG_MULT=170\nUNDERWATERCOLOR_R=85\nUNDERWATERCOLOR_G=130\nUNDERWATERCOLOR_B=130\nT_SATURATION=1.20\nT_VIBRANCE=1.30\nTM_CONTRAST=1.05\n'
+CORES.update(mel=('#e03bd0', .80), eu=('#df3528', .70), juca=('#1fa35a', .80))
+def golpe(x, pico=.075): return 0 if x < 0 else x / pico * math.exp(1 - x / pico)           # sobe num instante, cai macio
+def encaixa(x, v=17., f=15.): return 0 if x <= 0 else 1 - math.exp(-x * v) * math.cos(x * f)          # chega rápido e passa um pouco do ponto
+class Brilho(Ator):
+    """ator com o movimento brilhante; use brilho(ep, nome, visual)"""
+    batidas = ()
+    def prepara(s, ep):
+        super().prepara(ep); s.batidas = []; q = s.voz or s.nome; P = {}
+        for quem, t, a, de, ate in ep.falas:
+            if quem != q: continue
+            P[a] = P.get(a) or json.loads((ep.V / f'{a}.json').read_text())
+            for w, x, y in P[a]:
+                if de - .06 <= (x + y) / 2 < ate: s.batidas.append((t + x - de, 1.45 if w.strip('.,!?…').isupper() and len(w) > 2 else .85))
+        s.batidas.sort(); r = random.Random(len(q) * 7 + 3); s.lados = []; l = 1
+        for i, (t, f) in enumerate(s.batidas): l = -l if r.random() < .72 else l; s.lados.append(l * r.uniform(3.5, 8.5) * (1.2 if f > 1 else 1))
+    def pulso(s, t): return sum(f * golpe(t - a) for a, f in s.batidas if 0 <= t - a < .6)
+    def lado(s, t):
+        i = bisect.bisect_right([a for a, _ in s.batidas], t) - 1
+        if i < 0: return 0
+        a = s.batidas[i][0]; ant = s.lados[i - 1] if i and a - s.batidas[i - 1][0] < 1.2 else 0; x = ant + (s.lados[i] - ant) * encaixa(t - a, 13, 9); return x * (1 - suave(t, a + .55, a + 1.1))
+    def braco(s, t, fala):
+        d, e = [-6, 0, 7], [-6, 0, -7]; u = 1.6 * S(t * 1.9 + s.fase)
+        for a, b, n in s.gestos:
+            if not a <= t < b + .35: continue
+            w = encaixa(t - a) * (1 - suave(t, b - .02, b + .22)); p, q = GESTOS[n](t - a); d = [x + (y - x) * w for x, y in zip(d, p)]; e = [x + (y - x) * w for x, y in zip(e, q)]
+        p = s.pulso(t); return [d[0] - 5 * p + u, d[1], d[2] + 1.5 * p], [e[0] - 5 * p - u, e[1], e[2] - 1.5 * p]
+    def quadro(s, ep, t, k):
+        r = super().quadro(ep, t, k)
+        if r is SUMIDO: return r
+        p, l = s.pulso(t), s.lado(t); rx, ry = vetor(t, s.olha); f = s.fase * 3; pe = r['pecas']
+        r['cabeca'] = [rx + 7.5 * p - 2 + ruido(t, f + 1) * 1.1, ry + ruido(t, f + 2) * 1.6 + l * .35, vetor(t, s.inclina) + l + 1.2 * S(t * .9 + f)]; r['p'][1] += .032 * p
+        for n in ('boca', 'dentes', 'sobD', 'sobE', 'gota'): pe[n] = NADA
+        if 'tomba' not in r: r['tomba'] = [1.6 * p, 0, l * .22, 0, 0, 0]
+        return r
+def brilho(ep, nome, visual, **k): ep.atores[nome] = Brilho(nome, visual, **k); return ep.atores[nome]
+# ---------------- símbolos desenhados
+def desenha(p):
+    N = 320; k = N / 64; L = lambda pts, d: [(x * k, y * k) for x, y in pts]
+    def salva(im, n): im.resize((160, 160), Image.LANCZOS).save(p / f'ic_{n}.png')
+    im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im); x = [(t := i / 60 * 6.2832, (32 + 1.62 * 16 * math.sin(t) ** 3, 31 - 1.62 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))))[1] for i in range(60)]; P = L(x, d); d.polygon(P, fill='#8e1534'); d.line(P + P[:2], fill='#8e1534', width=int(5 * k), joint='curve'); d.polygon(P, fill='#ff5c86'); d.ellipse([15 * k, 14 * k, 25 * k, 22 * k], fill='#ffd3df'); salva(im, 'cora')
+    im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im); g = lambda e: L([(32 + (20 + e) * math.sin(t) * (.5 - .5 * math.cos(t)) ** .72, 34 - (26 + e) * math.cos(t)) for t in [i / 60 * 6.2832 for i in range(60)]], d); d.polygon(g(4), fill='#16507e'); d.polygon(g(0), fill='#59bdf5'); d.ellipse([20 * k, 36 * k, 28 * k, 50 * k], fill='#c9ecff'); salva(im, 'gota')
+    im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im)
+    for c, e in (('#8a3d00', 4), ('#ffc21a', 0)): d.polygon(L([(24 - e, 5 - e), (42 + e, 5 - e), (37 + e, 42 + e), (27 - e, 42 + e)], d), fill=c); d.ellipse([(25 - e) * k, (47 - e) * k, (39 + e) * k, (61 + e) * k], fill=c)
+    salva(im.rotate(-10, Image.BICUBIC), 'excl')
+    im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im)
+    for c, w in (('#5e0610', 13), ('#ee2435', 7)):
+        for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)): q = L([(32 + sx * 6, 32 + sy * 25), (32 + sx * 8, 32 + sy * 14), (32 + sx * 14, 32 + sy * 8), (32 + sx * 25, 32 + sy * 6)], d); d.line(q, fill=c, width=int(w * k), joint='curve'); [d.ellipse([a - w * k / 2, b - w * k / 2, a + w * k / 2, b + w * k / 2], fill=c) for a, b in (q[0], q[-1])]
+    salva(im, 'veia')
+def icone(ep, quem, qual, de, ate, lado=.46, alt=2.08, tam=.36, som_=True):
+    """símbolo ao lado da cabeça de quem fala, sempre virado para a câmera"""
+    if not hasattr(ep, 'ics'): ep.ics = 0; desenha(ep.saida)
+    ep.ics += 1; n = f'ic{ep.ics}'; t_ = bonecos.Tela(80); t_.peca('eixo', 'corpo', '#000000', (-.5, -.5, -.5), (1, 1, 1), (0, 24, 0), infla=-.499); v = t_.salvar(ep.saida, n); v['luz'] = 15; T = 16 * tam; bonecos.colar(v, 'fig', f'ic_{qual}.png', -T / 2, -T / 2, T, T, -.6, 'eixo'); som_ and ep.som.do_jogo('random/pop', de, .12)
+    def f(t, k):
+        if not de <= t < ate: return None
+        a = ep.atores[quem]; x, y, z = vetor(t, a.onde); c = ep.camera(t, k)[0]; g = math.radians(c[3]); u = max(.02, encaixa(t - de, 15, 17) * (1 - suave(t, ate - .12, ate))); bate = 1 + .07 * S(t * 9)
+        r = parado((x - math.cos(g) * lado + math.sin(g) * .28, -60 + y + alt + .025 * S(t * 4), z - math.sin(g) * lado - math.cos(g) * .28), c[3] + 180, dict(eixo=E(u * bate, sx=u * bate, rz=6 * S(t * 5)), fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])); return r
+    ep.objeto(n, v, f)
+def tons(ep, lista): (ep.saida / 'tons.json').write_text(json.dumps(lista))       # [[de, até, gama, saturação, contraste, [r, g, b]]]: acerto de cor por trecho, no acabamento
+# ---------------- o corpo de quem filma
+def quem_filma(ep, skin, BR, BG, pernas=None, some=lambda t: False, desce=1.79):
+    """braços e pernas do Shed na borda da tela. BR = poses, BG = [(de, até, pose)], pernas(t) -> (giro da direita, da esquerda, z a mais)"""
+    def parte(nome, cortes):
+        t = bonecos.Tela(47); im = Image.open(skin).convert('RGBA'); [t.im.paste(im.crop(c), c[:2]) for c in cortes]; v = t.salvar(ep.saida, nome); v['luz'] = -1; return v
+    C_ = parte('eu_corpo', ((16, 16, 40, 32), (16, 32, 40, 48), (40, 16, 56, 32), (40, 32, 56, 48), (32, 48, 48, 64), (48, 48, 64, 64))); P_ = parte('eu_pernas', ((0, 16, 16, 32), (0, 32, 16, 48), (16, 48, 32, 64), (0, 48, 16, 64))); dv = lambda g: (g + 180) % 360 - 180
+    def br(t):
+        d, e = [-26, 0, 5], [-26, 0, -5]
+        for a, b, n in BG:
+            if a <= t < b + .3: w = encaixa(t - a, 14, 11) * (1 - suave(t, b - .02, b + .25)); p, q = BR[n](t - a); d = [x + (y - x) * w for x, y in zip(d, p)]; e = [x + (y - x) * w for x, y in zip(e, q)]
+        return d, e
+    def corpo(t, k):
+        if some(t): return None
+        c = ep.camera(t, k)[0]; g = .72 * dv(c[3]); d, e = br(t); a = math.radians(g); return dict(p=[c[0] + math.sin(a) * .16, c[1] + 1.62 - desce, c[2] - math.cos(a) * .16], giro=g, cabeca=Z9, direito=d, esquerdo=e, pernas=[0, 0], brilho=0, pecas={}, respira=ar(t / 3.4))
+    ep.objeto('eu_corpo', C_, corpo)
+    if pernas: ep.objeto('eu_pernas', P_, lambda t, k: None if some(t) else (lambda c, q: dict(parado((c[0], c[1] + 1.62 - desce, c[2] - .10 + q[2]), .6 * dv(c[3])), pernas=[q[0], q[1]]))(ep.camera(t, k)[0], pernas(t)))
+# ---------------- bichos do próprio jogo (peixe, golfinho, tartaruga) e legendas
+def espuma(ep, nome, beira, x0, x1, y=.905, some=lambda t: False, item='white_concrete', px=.125):
+    """linha de espuma em pixels que vai e volta com a onda; beira(x) = z da areia. Solta umas pedrinhas brancas para trás"""
+    n = int((x1 - x0) / px); L = [[] for _ in range(3)]; r = random.Random(5); solta = [(r.uniform(x0, x1), r.uniform(.15, .9), r.uniform(0, 6)) for _ in range(46)]
+    def z(x, t): o = .5 + .5 * S(t * 1.25 + x * .10); return beira(x) + .12 + .95 * (1 - o) + .16 * S(x * 2.3 + t * .5) + .09 * S(x * 5.1 - t * .8)
+    def f(t, k, m):
+        if some(t): return None
+        pe = {}; q = lambda v: round(v / px) * px; tq = int(t * 12) / 12
+        for i in range(m, n, 3):
+            x = x0 + (i + .5) * px; a = q(z(x, tq)); b_ = q(z(x + px, tq)); h = max(px, abs(b_ - a) + px); pe[f'g{i}'] = peca_em(x, y - 1 + .012, (a + b_) / 2, 2 * px * 1.02, .02, 2 * h, 0, 0, 0)
+        for i, (x, d, fz) in enumerate(solta):
+            if i % 3 == m: v = .5 + .5 * S(t * 1.25 + fz); pe[f'g{n + i}'] = peca_em(q(x), y - 1 + .010, q(z(x, tq) + d + .2 * v), 2 * px * (1 + (i % 2)), .02, 2 * px, 0, 0, 0) if v > .3 else NADA
+        return parado((0, -60, 0), 0, pe)
+    for m in range(3): v = bonecos.item_solto(ep.saida, f'{nome}{m}', 'minecraft:' + item); v['apagado'] = True; ep.objeto(f'{nome}{m}', v, lambda t, k, m=m: f(t, k, m))
+def bichos(ep, lista):
+    """depois do ep.grava: lista = [(nome, 'minecraft:cod', f(t) -> (x, y, z, giro) ou None)]"""
+    a = ep.saida / 'cena.json'; c = json.loads(a.read_text())
+    for n, tipo, f in lista:
+        c['atores'][n] = dict(tipo=tipo)
+        for k, q in enumerate(c['quadros']): v = f(k / QPS) or (0, -300, 0, 0); q['atores'][n] = limpa(dict(p=v[:3], giro=v[3], cabeca=Z9, direito=Z9, esquerdo=Z9, pernas=[0, 0], brilho=0, pecas={}))
+    a.write_text(json.dumps(c))
+def legendas(ep, inteira=('eu',)):
+    P_, pal = {}, []
+    for q, t, a, de, ate in ep.falas:
+        P_[a] = P_.get(a) or json.loads((ep.V / f'{a}.json').read_text()); ws = [[w, t + x - de, t + min(y, ate) - de] for w, x, y in P_[a] if de - .06 <= (x + y) / 2 < ate]
+        if q in inteira: pal += [(q, x, y, f.rstrip('.').lower()) for x, y, f in legenda.pedacos(ws, 22)]; continue
+        for i, (w, x, y) in enumerate(ws): w = w.strip('.,!?…'); pal.append((q, max(0, x), ws[i + 1][1] if i + 1 < len(ws) and ws[i + 1][1] - y < .5 else y + .2, w if w.isupper() and len(w) > 1 else w.lower()))
+    legenda.escrever(ep.saida, pal, {q: CORES[q] for q in {f[0] for f in ep.falas}}, 112)
