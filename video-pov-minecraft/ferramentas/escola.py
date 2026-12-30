@@ -351,6 +351,15 @@ def desenhos(p, faces, larg=100, alt=36):
     folha(3 * 246 + 60, 10, 270, s, txt='NÓS 2', cor='#ffe4ee', cora=6)
     for i, q in enumerate(('nina', 'azul', 'juca')): folha(1262 + i * 240, 372, 205, faces[q], q != 'juca', dict(nina='Nina', azul='Íris', juca='Juca?')[q], '#f0f0f0')
     im.save(p / 'mural.png'); t = Tela(95); t.peca('tab', 'corpo', '#8a5a4a', (-4, -4, -.4), (8, 8, .8), (0, 24, 0), infla=-.39); v = t.salvar(p, 'muralb'); colar(v, 'mur', 'mural.png', -larg / 2, -alt / 2, larg, alt, -.75, 'tab'); return v
+def bilhete(p, nome, linhas, larg=7.4, alt=8.6):
+    """papel rosa escrito à mão, com um coração no lugar da assinatura; mostra o lado escrito para onde o objeto está virado"""
+    from PIL import ImageDraw, ImageFont
+    from pathlib import Path
+    im = Image.new('RGBA', (740, 860)); d = ImageDraw.Draw(im); d.rectangle([0, 0, 739, 859], fill='#ffd3e2'); [d.line([40, 150 + i * 140, 700, 150 + i * 140], fill='#f3a9c4', width=4) for i in range(5)]; d.line([0, 430, 740, 430], fill='#f0b6cb', width=6)
+    f = ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), 128)
+    for i, l in enumerate(linhas): d.text((370, 130 + i * 175), l, font=f, anchor='mm', fill='#7a1238')
+    x, y = 370, 720; d.ellipse([x - 70, y - 60, x + 4, y + 14], fill='#d9184f'); d.ellipse([x - 4, y - 60, x + 70, y + 14], fill='#d9184f'); d.polygon([(x - 66, y - 6), (x + 66, y - 6), (x, y + 72)], fill='#d9184f'); im.save(p / f'{nome}.png')
+    t = Tela(97); t.peca('tab', 'corpo', '#ffd3e2', (-.5, -.5, -.5), (1, 1, 1), (0, 24, 0), infla=-.49); v = t.salvar(p, nome + 'v'); v['luz'] = 14; colar(v, 'fig', f'{nome}.png', -larg / 2, -alt / 2, larg, alt, -.3, 'tab'); return v
 def sombra(p):
     """a sombra dela na parede: corpo e cabelo, e o braço com a faca que levanta (peça 'braco')"""
     from PIL import ImageDraw, ImageFilter
