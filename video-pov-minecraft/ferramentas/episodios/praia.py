@@ -54,7 +54,7 @@ quem_filma(ep, praiana(RAIZ / 'cenas/voce/skin.png', SA / 'shed_praia.png', Fals
 SKN = RAIZ / 'cenas/elementos/skins'
 def figura(nome, sk, p, g, bra, per=(0, 0), cab=(0, 0, 0), mexe=lambda t: 0):
     v = bonecos.gente(SA, SKN / sk, nome); v['luz'] = 14; ep.objeto(nome, v, lambda t, k: None if t >= CORTE else dict(p=[p[0], -60 + p[1] + .03 * abs(S(t * 3 + p[0])), p[2]], giro=g, cabeca=[cab[0] + 4 * S(t * 1.3 + p[0]), cab[1] + 6 * S(t * .8 + p[2]), cab[2]], direito=[bra[0] + mexe(t), 0, bra[1]], esquerdo=[bra[0] - mexe(t), 0, -bra[1]], pernas=list(per), brilho=0, pecas={}, respira=ar(t / 3)))
-ROUPA = dict(rei_praia=(False, '#7a3fb0', '#f0b429', '#ffffff'), agente=(False, '#2a2a30', '#2f8fd8', '#ffffff'), teo=(False, '#f28a2a', '#2f9e6a', '#fff2b8'), juca_p=(False, '#f4f4f4', '#1f9a5a', '#d8ffe4', '#eac3ae'), deco=(False, '#e8463c', '#2b6cd4', '#ffffff'), soldado=(False, '#5b7a3a', '#c79a4a', '#fff2cf'), comandante=(True, '#2f7fd8', '#2563b0', '#ffffff'), nina=(True, '#19a974', '#12865b', '#ffe066'))
+ROUPA = dict(agente=(False, '#2a2a30', '#2f8fd8', '#ffffff'), teo=(False, '#f28a2a', '#2f9e6a', '#fff2b8'), juca_p=(False, '#f4f4f4', '#1f9a5a', '#d8ffe4', '#eac3ae'), deco=(False, '#e8463c', '#2b6cd4', '#ffffff'), soldado=(False, '#5b7a3a', '#c79a4a', '#fff2cf'), comandante=(True, '#2f7fd8', '#2563b0', '#ffffff'), nina=(True, '#19a974', '#12865b', '#ffe066'))
 # até onde vai a areia (z) em cada x; ninguém pisa além dela
 ZS = {-1: 6, -2: 11, -3: 18, -4: 20, -5: 22, -6: 23, -7: 24, 2: 10, 3: 12, 4: 19, 5: 21, 6: 23, 7: 24}
 def beira(x): return 5 if -1 < x < 2 else ZS[x] if x in ZS else min(62, round(24 + (abs(x) - 7) * 1.35 + 2 * math.sin(x * .7)))
@@ -69,8 +69,8 @@ def turma(nome, sk, onde, g, bra=(-8, 5), per=(0, 0), cab=(0, 0, 0), mexe=lambda
     ep.objeto(nome, v, f)
 vai = lambda t, a, b, d, f0=0: a + (b - a) * abs(((t + f0) / d) % 2 - 1)      # vai e volta em linha reta
 volta_ = lambda t, d, f0=0: ((t + f0) / d) % 2 < 1
-# na areia, à direita: o Rei pegando sol, o Agente no castelinho e o Téo cavando
-turma('rei_praia', 'rei.png', (2.45, -.60, 8.55), 196, (-30, 16), (-86, -86), (-8, 0, 0)); turma('agente', 'agente.png', (4.9, 0, 16.4), 250, (-56, 0), (0, 0), (24, 0, 0), lambda t: 16 * S(t * 5)); turma('teo', 'explorador.png', (-1.95, 0, 9.0), 160, (-60, 4), (0, 0), (24, 0, 0), lambda t: 18 * S(t * 6))
+# na areia, à direita: o Agente no castelinho e o Téo cavando
+turma('agente', 'agente.png', (4.9, 0, 16.4), 250, (-56, 0), (0, 0), (24, 0, 0), lambda t: 16 * S(t * 5)); turma('teo', 'explorador.png', (-1.95, 0, 9.0), 160, (-60, 4), (0, 0), (24, 0, 0), lambda t: 18 * S(t * 6))
 # à esquerda: o Juca e o Deco jogando bola, o Comandante e o Soldado passeando juntos
 turma('juca_p', 'juca.png', (-2.9, 0, 16.9), 80, (-70, 4), (0, 0), (-6, 0, 0), lambda t: 26 * S(t * 3.14)); turma('deco', 'deco.png', (-5.7, 0, 17.3), 278, (-70, 4), (0, 0), (-6, 0, 0), lambda t: -26 * S(t * 3.14))
 turma('comandante', 'comandante.png', lambda t: (vai(t, -6.8, -3.4, 5), 0, 19.3), lambda t: 90 if volta_(t, 5) else 270, anda=1); turma('soldado', 'soldado.png', lambda t: (vai(t, -7.6, -4.2, 5), 0, 19.8), lambda t: 90 if volta_(t, 5) else 270, anda=1)

@@ -65,3 +65,4 @@ Antes de gravar tudo, confira esta lista nos quadros soltos:
 - **Símbolo ou título cortado.** O símbolo de brava fica ao lado da cabeça (`.38, 1.84, .26`), abaixo do título; conferir inteiro na tela nos 3 primeiros segundos. Linha de cima do título curta.
 - **Fundo do mar estourado.** A montagem ainda clareia por cima; usar o tom `.9, 1.35, 1.12, [1.5, .98, .92]` e olhar a cor no vídeo pronto, não só nos quadros de teste.
 - **Braço duro ou virado para a câmera:** vira um blocão branco na frente do corpo, com os dois fazendo a mesma coisa. Use as poses acima e compare com o vídeo de referência em quadros seguidos (10 por segundo).
+- **Rei Cinza (`rei.png`), o vilão do filme: PROIBIDO.** O usuário não quer mais essa skin em vídeo nenhum, nem de fundo.
