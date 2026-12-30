@@ -15,6 +15,7 @@ O motor é `ferramentas/brilhante.py`; o exemplo completo é `ferramentas/episod
 - A pose encaixa em uns 0,2 s, passa um pouquinho do ponto e **fica parada** 1 a 3 s. Nada de braço balançando enquanto fala.
 - Uma emoção por frase, com um símbolo: `veia` (raiva), `excl` (susto), `gota` (vergonha), `cora` (carinho). Use `icone(ep, quem, qual, de, até)`.
 - Monstros ficam com a cara original do jogo.
+- Roupa lisa: passe a skin por `lisa(...)`, para a segunda camada não virar faixa empilhada no braço.
 
 **Câmera**
 - Olhos do Shed, uma tomada só. Se mudar de lugar, esconda o corte (bolhas, fumaça, respingo).

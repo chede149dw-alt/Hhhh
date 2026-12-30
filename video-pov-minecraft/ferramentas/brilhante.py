@@ -7,7 +7,7 @@ import sys; sys.path.insert(0, __file__.rsplit('/', 1)[0])
 import episodio
 from episodio import *
 from PIL import Image, ImageDraw, ImageFilter
-SHADER = 'GENERATED_NORMALS=true\nCOATED_TEXTURES=true\nGENERATED_NORMAL_MULT=130\nWATER_STYLE_DEFINE=1\nWATER_CAUSTIC_STYLE_DEFINE=1\nWATER_FOAM_I=0\nWATER_ALPHA_MULT=60\nWATER_FOG_MULT=170\nUNDERWATERCOLOR_R=85\nUNDERWATERCOLOR_G=130\nUNDERWATERCOLOR_B=130\nT_SATURATION=1.20\nT_VIBRANCE=1.30\nTM_CONTRAST=1.05\n'
+SHADER = 'GENERATED_NORMALS=true\nENTITY_GN_AND_CT=false\nCOATED_TEXTURES=true\nGENERATED_NORMAL_MULT=130\nWATER_STYLE_DEFINE=1\nWATER_CAUSTIC_STYLE_DEFINE=1\nWATER_FOAM_I=0\nWATER_ALPHA_MULT=60\nWATER_FOG_MULT=170\nUNDERWATERCOLOR_R=85\nUNDERWATERCOLOR_G=130\nUNDERWATERCOLOR_B=130\nT_SATURATION=1.20\nT_VIBRANCE=1.30\nTM_CONTRAST=1.05\n'
 CORES.update(mel=('#e03bd0', .80), eu=('#df3528', .70), juca=('#1fa35a', .80))
 def golpe(x, pico=.075): return 0 if x < 0 else x / pico * math.exp(1 - x / pico)           # sobe num instante, cai macio
 def encaixa(x, v=17., f=15.): return 0 if x <= 0 else 1 - math.exp(-x * v) * math.cos(x * f)          # chega rápido e passa um pouco do ponto
@@ -43,6 +43,15 @@ class Brilho(Ator):
         if 'tomba' not in r: r['tomba'] = [1.6 * p, 0, l * .22, 0, 0, 0]
         return r
 def brilho(ep, nome, visual, **k): ep.atores[nome] = Brilho(nome, visual, **k); return ep.atores[nome]
+def lisa(skin, saida):
+    """roupa lisa: a segunda camada da skin (faixas de pano por cima da manga e do peito) é pintada na camada de baixo; o cabelo, escuro, continua por cima"""
+    im = Image.open(skin).convert('RGBA'); o = im.copy()
+    for (u, v), (a, b), w in (((16, 32), (16, 16), 24), ((40, 32), (40, 16), 16), ((48, 48), (32, 48), 16), ((0, 32), (0, 16), 16), ((0, 48), (16, 48), 16)):
+        for x in range(w):
+            for y in range(16):
+                c = im.getpixel((u + x, v + y))
+                if c[3] and (sum(c[:3]) > 330 or u >= 40): o.putpixel((a + x, b + y), c); o.putpixel((u + x, v + y), (0, 0, 0, 0))
+    o.save(saida); return saida
 # ---------------- símbolos desenhados
 def desenha(p):
     N = 320; k = N / 64; L = lambda pts, d: [(x * k, y * k) for x, y in pts]
