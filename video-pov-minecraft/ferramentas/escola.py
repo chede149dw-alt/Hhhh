@@ -354,9 +354,11 @@ def desenhos(p, faces, larg=100, alt=36):
 def sombra(p):
     """a sombra dela na parede: corpo e cabelo, e o braço com a faca que levanta (peça 'braco')"""
     from PIL import ImageDraw, ImageFilter
-    C = (18, 4, 14, 205); a = Image.new('RGBA', (700, 1100)); d = ImageDraw.Draw(a); d.rectangle([200, 60, 500, 360], fill=C); d.rectangle([170, 230, 260, 720], fill=C); d.rectangle([440, 230, 530, 720], fill=C); d.rectangle([215, 350, 485, 800], fill=C); d.rectangle([225, 790, 475, 1100], fill=C); d.rectangle([110, 380, 215, 760], fill=C)
-    a.filter(ImageFilter.GaussianBlur(5)).save(p / 'somb_c.png'); b = Image.new('RGBA', (400, 1100)); d = ImageDraw.Draw(b); d.rectangle([150, 560, 255, 1040], fill=C); d.rectangle([165, 470, 240, 570], fill=C); d.polygon([(172, 470), (232, 470), (232, 150), (172, 60)], fill=C); b.filter(ImageFilter.GaussianBlur(5)).save(p / 'somb_b.png')
-    t = Tela(96); t.peca('tab', 'corpo', '#000000', (-1, -1, -.1), (1, 1, 1), (0, 24, 0), infla=-.49); t.peca('braco', 'tab', '#000000', (0, 0, 0), (1, 1, 1), (8.2, -21, 0), infla=-.49); v = t.salvar(p, 'sombrab')
+    C = (20, 4, 14, 225); a = Image.new('RGBA', (700, 1100)); d = ImageDraw.Draw(a); R_ = lambda *q: d.rectangle(q, fill=C)
+    R_(205, 50, 495, 350); d.polygon([(175, 120), (525, 120), (560, 640), (520, 600), (500, 690), (460, 610), (240, 610), (200, 690), (180, 600), (140, 640)], fill=C)          # cabeça e cabelo comprido com pontas
+    R_(215, 340, 485, 720); R_(105, 372, 205, 740); d.polygon([(215, 690), (485, 690), (530, 890), (170, 890)], fill=C); R_(228, 880, 335, 1100); R_(365, 880, 472, 1100)
+    a.filter(ImageFilter.GaussianBlur(4)).save(p / 'somb_c.png'); b = Image.new('RGBA', (400, 1100)); d = ImageDraw.Draw(b); d.rectangle([150, 560, 252, 1040], fill=C); d.rectangle([160, 470, 242, 570], fill=C); d.rectangle([176, 400, 226, 480], fill=C); d.polygon([(168, 400), (240, 400), (240, 130), (168, 30)], fill=C); b.filter(ImageFilter.GaussianBlur(4)).save(p / 'somb_b.png')
+    t = Tela(96); t.peca('tab', 'corpo', '#000000', (-1, -1, -.1), (1, 1, 1), (0, 24, 0), infla=-.49); t.peca('braco', 'tab', '#000000', (0, 0, 0), (1, 1, 1), (4.1, -10.5, 0), infla=-.49); v = t.salvar(p, 'sombrab')
     colar(v, 'sc', 'somb_c.png', -14, -33, 21, 33, -.2, 'tab'); colar(v, 'sb', 'somb_b.png', -6, -31.2, 12, 33, -.25, 'braco'); return v
 # ---------------------------------------------------------------- atalhos dos episódios da série
 def lugar(*l):
