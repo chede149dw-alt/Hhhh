@@ -5,7 +5,7 @@ from cenario import Mundo
 import escola
 from escola import uniforme, recolore, boneca, lugar, senta
 Brilho.calma = 1
-CORES.update(mel=('#e03bd0', .80), eu=('#df3528', .72), juca=('#1fa35a', .80), luna=('#8a0f3c', .80))
+CORES.update(mel=('#e03bd0', .80), eu=('#df3528', .90), juca=('#1fa35a', .80), luna=('#8a0f3c', .80))
 DUR = 109.0; ep = Episodio('escola2', sys.argv[1], DUR, 88); som = ep.som; SA = ep.saida; j = som.do_jogo; R = ep.r
 FALAS = [('mel', .5, 'mel', 0, 1.98), ('eu', 3.1, 'eu', 0, 1.95), ('mel', 5.7, 'mel', 3.45, 6.45), ('eu', 9.9, 'eu2', 0, 2.52), ('mel', 12.8, 'mel3', 0, 1.6), ('eu', 14.7, 'eu2', 3.36, 4.45), ('mel', 16.8, 'mel3', 2.62, 5.8), ('eu', 20.5, 'eu2', 5.22, 6.7), ('mel', 24.0, 'mel3', 6.45, 9.95),
          ('juca', 30.6, 'juca3', 0, 2.65), ('eu', 33.6, 'eu2', 7.02, 7.6), ('juca', 36.0, 'juca3', 3.36, 4.8), ('juca', 39.2, 'juca3', 5.35, 8.5), ('eu', 42.8, 'eu2', 8.14, 10.0), ('juca', 45.1, 'juca3', 8.94, 10.95),
@@ -50,12 +50,12 @@ mel.vivo = [(0, T['sussurro']), (T['mel'], 999)]; mel.cor = [(0, .15), (5.5, .15
 LV = boneca(SA, escola.olho_aberto(U(NS / 'luna.png', 'luna', True, '#fbeaec', cabelo='preto_rosa', so_cima=True)), 'luna', '#fdf4f5', '#2a1820', escola.luna_extras, 51); luna = brilho(ep, 'luna', LV, luz=14)
 # ela quase não aparece: sempre no canto, atrás de alguma coisa, ou só um pedaço
 luna.onde = lugar((0, k_(-2.60, 0, 14.7)), (T['arm'], k_(4.9, 0, 2.55)), (T['tranca'], [(23.5, k_(-2.60, 0, 6.5)), (27.3, k_(-2.60, 0, 6.5)), (28.3, k_(-3.2, 0, 6.5))]), (T['sussurro'], k_(-.13, 0, 4.72)), (T['fora'], [(47.9, f_(6.5, 0, 1.1)), (49.3, f_(6.5, 0, 1.1)), (50.2, f_(7.6, 0, 1.1))]),
-                  (T['entra'], a_(3.85, 0, -1.2)), (T['mural'], a_(.92, 0, -1.7)), (T['senta'], [(63.0, a_(1.75, 0, -2.45)), (71.89, a_(1.75, 0, -2.45)), (71.9, a_(1.9, 0, -.95)), (73.5, a_(1.9, 0, -.95)), (76.4, a_(.98, 0, -.8))]), (T['dia'], s_(.42, 0, -2.3)), (T['fim'], s_(5.55, 0, 5.4)))
-luna.giro = [(0, 180), (9.29, 180), (9.3, 90), (23.49, 90), (23.5, 200), (29.49, 200), (29.5, 190), (47.89, 190), (47.9, 180), (50.79, 180), (50.8, 405), (57.29, 405), (57.3, 500), (62.99, 500), (63.0, 540), (71.89, 540), (71.9, 460), (74.5, 440), (76.4, 380), (84.99, 380), (85, 345), (101.9, 345), (102, 520), (999, 520)]
+                  (T['entra'], a_(3.85, 0, -1.2)), (T['mural'], a_(.92, 0, -1.7)), (T['senta'], [(63.0, a_(1.75, 0, -2.45)), (71.89, a_(1.75, 0, -2.45)), (71.9, a_(1.9, 0, -.95)), (73.5, a_(1.9, 0, -.95)), (76.4, a_(1.24, 0, -.8))]), (T['dia'], s_(.42, 0, -2.3)), (T['fim'], s_(7.3, 0, 3.85)))
+luna.giro = [(0, 180), (9.29, 180), (9.3, 90), (23.49, 90), (23.5, 200), (29.49, 200), (29.5, 190), (47.89, 190), (47.9, 180), (50.79, 180), (50.8, 405), (57.29, 405), (57.3, 500), (62.99, 500), (63.0, 540), (71.89, 540), (71.9, 460), (74.5, 440), (76.4, 380), (84.99, 380), (85, 345), (101.9, 345), (102, 490), (999, 490)]
 luna.olha = [(0, (2, 0)), (999, (2, 0))]
 luna.inclina = [(0, 0), (9.3, 0), (9.31, 9), (23.5, 9), (23.51, -10), (29.5, 0), (47.9, 0), (50.8, 9), (63, 0), (75, 0), (76.6, 11), (90.2, 6), (102, 13), (999, 13)]
 luna.gestos = [(-1, 62.9, 'atras_'), (63.0, 69.2, 'mexe'), (69.3, 71.85, 'pega_f'), (71.9, 80, 'esconde'), (85, 999, 'atras_')]
-luna.cor = [(0, 0), (999, 0)]; luna.feliz = []; luna.vivo = [(2.6, 8.6), (11.0, T['abre']), (T['tranca'], T['convite']), (T['fora'], 81.2), (T['ele'], T['mel']), (104.62, 105.5)]; luna.sem_piscar = [(0, 999)]
+luna.cor = [(0, 0), (999, 0)]; luna.feliz = []; luna.vivo = [(2.6, 8.6), (11.0, T['abre']), (T['tranca'], T['convite']), (T['fora'], 81.2), (T['ele'], T['mel']), (104.66, 105.5)]; luna.sem_piscar = [(0, 999)]
 VAZIO = ((0, 999),)
 def luna_x(t, k, r):
     v = any(a <= t < b for a, b in VAZIO)
@@ -124,7 +124,7 @@ def faca_somb(t):
 pecinhas('somb_f', 'black_concrete', [(0, -.02, 0, .055, .22, .05), (0, -.13, 0, .17, .04, .06), (.01, -.36, 0, .12, .42, .03), (.03, -.60, 0, .08, .08, .03), (.045, -.66, 0, .045, .06, .03)], faca_somb, 0)
 BA = escola.bilhete(SA, 'bil1', ('lição lá', 'em casa?', 'tem BOLO')); BB = escola.bilhete(SA, 'bil2', ('Mel...', 'quer um', 'pedaço?'))
 ep.objeto('bil1', BA, lambda t, k: parado([a + b for a, b in zip(frente(juca, t, .66, 1.16), (0, 0, .28))], 262, dict(fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])) if T['convite'] <= t < T['fora'] else None)
-ep.objeto('bil2', BB, lambda t, k: dict(parado(s_(4.78, 1.10, 1.98), 162, dict(fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])), tomba=[-26, 0, 0, 0, 0, 0]) if t >= 98.3 else None)
+ep.objeto('bil2', BB, lambda t, k: dict(parado(s_(4.78, 1.10, 1.98), 162, dict(fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])), tomba=[-26, 0, 0, 0, 0, 0]) if t >= T['bilhete'] else None)
 for q in (('mel', 'cora', 6.4, 8.4, .30, 2.0, .26), ('juca', 'excl', 39.3, 40.6, .34, 1.98, .28)): icone(ep, *q)
 BR = dict(pega=lambda t: ([-62, -20, 0], [-20, 0, -6])); quem_filma(ep, SA / 'u_shed.png', BR, [(3.2, 5.2, 'pega')], lambda t: (-78, -78, .2) if t >= T['dia'] else (0, 0, 0), lambda t: not pov(t) or t >= T['ele'])
 # ---------------------------------------------------------------- cenário
