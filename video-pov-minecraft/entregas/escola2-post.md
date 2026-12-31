@@ -1,9 +1,9 @@
 🎂🔪 ELA ME CHAMOU PRA CASA DELA | PARTE 2
 
-A garota mais quieta da sala copiou a minha lição do ano inteiro. Aí ela chamou o meu melhor amigo pra fazer a dele lá na casa dela. E falou que tinha bolo.
+Apareceu um caderno no meu armário com a lição do ano inteiro feita. Sem nome. E o armário tava trancado.
 
-No dia seguinte a carteira dele tava vazia. Só tinha uma fatia em cima, com uma mordida faltando. 😳
+Meu melhor amigo viu quem deixou e disse que me contava depois da aula. Aí chamaram ele pra comer bolo. 😳
 
-🔥 Você ia nessa casa se tivesse bolo?
+🔥 Você ia se o bilhete não tivesse nome?
 
 #minecraft #animação #animation #MinecraftBrasil #yandere

@@ -154,6 +154,24 @@ public class Gravador implements ClientModInitializer {
         });
     }
 
+    private static void reacender(net.minecraft.world.level.Level mundo) {
+        var vistos = new java.util.HashSet<Long>();
+        int n = 0;
+        for (int i = 0; i < cena.quadros.size(); i += 10) {
+            var c = cena.quadros.get(i).cam;
+            int cx = Math.floorDiv((int) c[0], 16), cz = Math.floorDiv((int) c[2], 16);
+            for (int x = cx - 2; x <= cx + 2; x++) for (int z = cz - 2; z <= cz + 2; z++) {
+                if (!vistos.add(net.minecraft.world.level.ChunkPos.asLong(x, z)) || !mundo.hasChunk(x, z)) continue;
+                var pedaco = mundo.getChunk(x, z);
+                for (int y = -64; y < -20; y++) for (int a = 0; a < 16; a++) for (int b = 0; b < 16; b++) {
+                    var pos = new net.minecraft.core.BlockPos(x * 16 + a, y, z * 16 + b);
+                    if (pedaco.getBlockState(pos).getLightEmission() > 0) { mundo.getLightEngine().checkBlock(pos); n++; }
+                }
+            }
+        }
+        System.out.println("[pov] luzes reacesas: " + n);
+    }
+
     private static void preparar(Minecraft mc) {
         if (!criando && mc.screen instanceof TitleScreen && mc.getOverlay() == null) {
             criando = true;
@@ -198,6 +216,9 @@ public class Gravador implements ClientModInitializer {
             aplicarCamera(mc, q);
             q.cam = era;
         } else aplicarCamera(mc, cena.quadros.get(0));
+        // a luz às vezes chegava pela metade (casa escura ou manchada, diferente a cada gravação): acende tudo de novo, no servidor e na tela
+        if (espera == 70 || espera == 110) { var s = mc.getSingleplayerServer(); s.execute(() -> reacender(s.overworld())); }
+        if (espera == 145) reacender(mc.level);
         if (espera == ESPERA) {
             mc.levelRenderer.allChanged();      // refaz o mundo inteiro: com shader algum pedaço podia ficar velho
             imagensAntes = 0;

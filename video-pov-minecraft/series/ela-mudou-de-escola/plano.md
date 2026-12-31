@@ -12,3 +12,5 @@ O público vê o perigo; o Shed não vê. Visto pelos olhos do Shed.
 Regras: sem sangue e sem mostrar (a luz pisca, sobra um objeto, "ela mudou de escola"). Romance só fofo. Nada copiado do Yandere Simulator nem do Yandere High School. 1:10 a 1:40, movimento brilhante, termina no susto.
 
 **Plot twist da série:** o Juca "some" no episódio 2, mas está vivo e reaparece mais para a frente. Nunca mostrar a Luna matando ninguém: o público só supõe.
+
+**A partir do episódio 2 (pedido do usuário, por causa dos comentários):** a Luna fica ESCONDIDA. Só aparece de canto: meio rosto na borda, atrás do armário, vulto na janela, mão, sombra, bilhete. Nada de close dela nem de cena com ela de frente. E menos explicação: ninguém diz o que ela faz nem por quê; o público descobre sozinho.

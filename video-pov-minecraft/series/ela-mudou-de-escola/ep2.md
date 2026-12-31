@@ -1,37 +1,13 @@
-# Episódio 2: ELA ME CHAMOU PRA CASA DELA (uns 2:00)
+# Episódio 2: ELA ME CHAMOU PRA CASA DELA (1:49)
 
-Título na tela: "Ela chamou meu amigo" / "PRA CASA DELA"
-Ritmo calmo. Duas tomadas longas: corredor (olhos do Shed) e casa da Luna (terceira pessoa), mais o final na sala.
+Título na tela: "Ela chamou meu amigo" / "PRA CASA DELA". Ritmo calmo. A Luna nunca aparece inteira.
 
-**1. O caderno (corredor).**
-- MEL: Ei, novato. Toma. / SHED: você copiou a lição pra mim? / MEL: Copiei ERRADO. De propósito. (corada)
-- A Luna já estava parada atrás dela. LUNA: Oi, Mel. / MEL: Tu tá aí desde quando? / LUNA: Desde terça.
-- As duas seguram o caderno. LUNA: Eu já fiz a lição dele. Do ano INTEIRO. / MEL: Larga, esquisita. / LUNA: Larga você. / MEL: Isso foi uma ameaça? / LUNA: Foi um carinho.
+**1. O caderno.** MEL: Ei, novato. Toma. / SHED: Você copiou a lição pra mim? / MEL: Copiei ERRADO. De propósito. (corada; lá no fundo, meio corpo atrás do armário)
+**2. Dentro do armário.** SHED: Ué... tem outro caderno aqui dentro. / MEL: De quem é isso? / SHED: Não tem nome. (alguém parada do lado de fora da janela) / MEL: Fizeram a tua lição do ano INTEIRO? / SHED: Que gente boa! / MEL: Novato... esse armário tava TRANCADO.
+**3. O cochicho.** JUCA: Shed... eu vi quem deixou isso aí. / SHED: Quem? / (toca o sinal; na borda da tela, um ombro e cabelo preto) / JUCA: Te conto depois da aula.
+**4. O bilhete.** JUCA: Ó! Me chamaram pra fazer lição! E tem BOLO! / SHED: Mas quem te chamou? / JUCA: Não assinou. Mas tem BOLO!
+**5. A casa.** Vulto na janela. JUCA: Nossa, que casa bonita! Oi? Tem alguém aí? / VOZ: Fica à vontade. / JUCA: Ah, tá. / Ele escreve; uma mão pega a faca do bolo. / JUCA: E esse bolo aí, é de quê? / Só a sombra na parede. VOZ: É... surpresa. / Tela preta.
+**6. Dia seguinte.** Carteira do Juca vazia, com uma fatia. SHED: Ué, cadê o Juca? / VOZ: Ele mudou de escola. / MEL: Esse bolo é de onde? / Debaixo do prato, um bilhete: "Mel... quer um pedaço?" / A luz pisca e tem alguém atrás dela. PARTE 3.
 
-**2. O convite.** O Juca chega; a Mel sai xingando.
-- JUCA (baixinho): Shed, eu vou contar pra diretora da LISTA dela.
-- A Luna, atrás dos dois, ouviu. Sorri.
-- LUNA: Juca... quer fazer a lição lá em casa?
-- JUCA: Eu?
-- LUNA: Tem bolo.
-- JUCA: Opa.
-- SHED: viu? ela é legal
-
-**3. A casa da Luna.** Noite, abajur, bolo na mesa. O Juca de costas, escrevendo. Atrás dele, a parede cheia de desenhos do Shed, que ele não viu.
-- JUCA: Sabe que eu te julguei mal? Eu achava que tu era PERIGOSA!
-- LUNA (atrás dele, calma): Que bobagem.
-- Ela pega a faca do bolo. O público acha que é para cortar o bolo.
-- JUCA: E esse bolo aí, é de quê?
-- Ela para atrás dele. O olho perde o brilho. A sombra dela, com a faca levantada, cresce na parede.
-- LUNA: De DESPEDIDA.
-- A faca desce e a tela apaga no meio do golpe. Som seco. Um lápis rola no chão.
-
-**4. Dia seguinte (sala).** A carteira do Juca vazia, com uma fatia de bolo em cima.
-- SHED: cadê o Juca?
-- LUNA: Ele mudou de escola.
-- A Mel olha a fatia de bolo, olha a Luna. Pela primeira vez, não xinga ninguém.
-
-"PARTE 3: a Mel descobriu"
-
-Regra (pedido do usuário): NÃO mostrar ela matando. Sombra, tela preta e som, sem golpe acertando e sem sangue.
-**PLOT TWIST guardado:** o Juca está vivo e volta mais para a frente. Pista escondida para quem prestar atenção: na cena da tela preta, depois do som, ouve-se bem baixinho alguém mastigando bolo; e no dia seguinte falta uma mordida na fatia.
+Regra: NÃO mostrar ela matando. Sem sangue.
+**PLOT TWIST guardado:** o Juca está vivo e volta. Pista: na tela preta, alguém mastiga bem baixinho; no dia seguinte falta uma mordida na fatia.
