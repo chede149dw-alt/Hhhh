@@ -39,7 +39,9 @@ if 'visor' in cam:
 # legenda.ass (opcional): palavra por palavra, feita por legenda.py
 if (pasta / 'legenda.ass').exists(): filtro += f"[{base}]ass={pasta / 'legenda.ass'}:fontsdir={Path(__file__).resolve().parent / 'fontes'}[l];"; base = 'l'
 # o som é tratado à parte: dentro do mesmo filtro, quando um quadro mudava de formato o ffmpeg recomeçava tudo e perdia segundos de áudio
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pasta / 'som.wav', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,pan=stereo|c0=c0|c1=c0', pasta / 'som_pronto.wav'], check=True)
+if (pasta / 'musica.wav').exists():          # trilha em estéreo (trilha.py), já baixinha por baixo das falas
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pasta / 'som.wav', '-i', pasta / 'musica.wav', '-filter_complex', '[0]pan=stereo|c0=c0|c1=c0[a];[a][1]amix=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', pasta / 'som_pronto.wav'], check=True)
+else: subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pasta / 'som.wav', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,pan=stereo|c0=c0|c1=c0', pasta / 'som_pronto.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30', '-i', assar(pasta, cam) / '%05d.png', '-i', pasta / 'titulo.png', '-i', pasta / 'som_pronto.wav', *extra,
     '-filter_complex', filtro + f'[{base}][1]overlay=format=auto,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
     '-map', '[v]', '-map', '2:a', *(['-force_key_frames', os.environ['CORTES']] if os.environ.get('CORTES') else []), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',

@@ -383,12 +383,12 @@ def cartaz(p, nome, skin, quem, velho=False):
     im = Image.new('RGBA', (800, 1060), '#e9dcb4' if velho else '#fffef8'); d = ImageDraw.Draw(im); d.rectangle([0, 0, 799, 190], fill='#a8574a' if velho else '#d8202c'); d.text((400, 98), 'DESAPARECIDO' if quem[-1] != 'a' or quem == 'Juca' else 'DESAPARECIDA', font=fonte_(90), anchor='mm', fill='#ffffff')
     b = dobro(skin); a = b.crop((16, 16, 32, 32)); a.alpha_composite(b.crop((80, 16, 96, 32))); d.rectangle([150, 230, 650, 730], fill='#bcd6e6'); im.alpha_composite(a.resize((440, 440), 0), (180, 270)); d.rectangle([150, 230, 650, 730], outline='#2b2b33', width=8)
     d.text((400, 815), quem.upper(), font=fonte_(130), anchor='mm', fill='#1f1f28'); d.text((400, 930), 'visto pela última vez' if quem == 'Juca' else 'vista pela última vez', font=fonte_(44), anchor='mm', fill='#55555f'); d.text((400, 985), 'indo comer bolo' if quem == 'Juca' else 'emprestando um lápis', font=fonte_(44), anchor='mm', fill='#55555f'); return papel(p, nome, im, 9.4, 12.4)
-def escrito(p, nome, linhas, larg, alt, fundo='#fffdf5', letra='#7a1238', cora=False, tam=112, pauta='#bcd0ea'):
+def escrito(p, nome, linhas, larg, alt, fundo='#fffdf5', letra='#7a1238', cora=False, tam=112, pauta='#bcd0ea', deitado=False):
     from PIL import ImageDraw
     im = Image.new('RGBA', (740, int(740 * alt / larg)), fundo); d = ImageDraw.Draw(im); n = len(linhas); H = im.height; [d.line([30, y, 710, y], fill=pauta, width=4) for y in range(90, H - 20, 110)]
     for i, l in enumerate(linhas): d.text((370, H * (i + .75) / (n + (.9 if cora else .5))), l, font=fonte_(tam), anchor='mm', fill=letra)
     if cora: x, y = 370, H - 105; d.ellipse([x - 70, y - 60, x + 4, y + 14], fill='#d9184f'); d.ellipse([x - 4, y - 60, x + 70, y + 14], fill='#d9184f'); d.polygon([(x - 66, y - 6), (x + 66, y - 6), (x, y + 72)], fill='#d9184f')
-    return papel(p, nome, im, larg, alt)
+    return papel(p, nome, im.rotate(180) if deitado else im, larg, alt)          # deitado na mesa, o papel sai de cabeça para baixo: vira o desenho
 def sombra(p):
     """a sombra dela na parede: corpo e cabelo, e o braço com a faca que levanta (peça 'braco')"""
     from PIL import ImageDraw, ImageFilter

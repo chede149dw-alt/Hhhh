@@ -400,10 +400,13 @@ public class Gravador implements ClientModInitializer {
         if (quadro < 0 && espera > 10) imagensAntes++;
         if (quadro < 0 || quadro >= cena.quadros.size()) return;
         // no corte, espera o lugar novo terminar de montar (parede que faltava aparecia furada)
-        if (cena.quadros.get(quadro).corte && (repetidos++ < 7 || repetidos < 45 && !Minecraft.getInstance().levelRenderer.hasRenderedAllSections())) return;
-        // virada rápida: redesenha, senão a parede e a gente que acabaram de entrar na tela ainda não aparecem
         double[] c = cena.quadros.get(quadro).cam;
-        if (camGravada != null && !cena.quadros.get(quadro).corte && repetidos++ < 4
+        boolean longe = camGravada == null || Math.hypot(c[0] - camGravada[0], c[2] - camGravada[2]) > 12;      // mudou de lugar: o mundo de lá ainda está chegando
+        var nivel = Minecraft.getInstance().level;
+        boolean chegou = nivel != null && nivel.hasChunk(Math.floorDiv((int) c[0], 16), Math.floorDiv((int) c[2], 16));
+        if ((cena.quadros.get(quadro).corte || longe) && (repetidos++ < (longe ? 30 : 7) || repetidos < 110 && !(chegou && Minecraft.getInstance().levelRenderer.hasRenderedAllSections()))) return;
+        // virada rápida: redesenha, senão a parede e a gente que acabaram de entrar na tela ainda não aparecem
+        if (camGravada != null && !longe && !cena.quadros.get(quadro).corte && repetidos++ < 4
                 && (Math.abs(((c[3] - camGravada[3]) % 360 + 540) % 360 - 180) > 4 || Math.hypot(c[0] - camGravada[0], c[2] - camGravada[2]) > .7)) return;
         camGravada = c;
         repetidos = 0;
