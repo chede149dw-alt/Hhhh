@@ -22,3 +22,5 @@ Regras: sem sangue e sem mostrar (a luz pisca, sobra um objeto, "ela mudou de es
 **Rumo da história (ideia do usuário, a confirmar os detalhes):** o público passa a achar que a culpada é a MEL; a Luna arma tudo para ela ser presa.
 Parte 3: pistas contra a Mel. Parte 4: a polícia leva a Mel. Parte 5: com a Mel presa, some MAIS uma pessoa e o Shed percebe que errou. Parte 6: o Juca volta e conta quem foi, com o Shed sozinho com a Luna.
 Cuidado: as partes 1 e 2 já mostram o rosto da Luna.
+
+**Combinado em 31/12:** parte 2 postada em 31/12; parte 3 sai em 01/01. Na virada de sábado para domingo (02 para 03/01) produzir os vídeos da semana: aventuras de Juca, Mel e Shed (fora da série) e a parte 4. O público gostou mais da parte 1: esperar o retorno da parte 3 e, se preciso, voltar ao estilo dela (olhos do Shed, ritmo rápido, Luna falando com ele). Personagens sem balançar e braço reto em tudo.
