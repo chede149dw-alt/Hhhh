@@ -16,3 +16,7 @@ Regras: sem sangue e sem mostrar (a luz pisca, sobra um objeto, "ela mudou de es
 **Plot twist da série:** o Juca "some" no episódio 2, mas está vivo e reaparece mais para a frente. Nunca mostrar a Luna matando ninguém: o público só supõe.
 
 **A partir do episódio 2 (pedido do usuário, por causa dos comentários):** a Luna fica ESCONDIDA. Só aparece de canto: meio rosto na borda, atrás do armário, vulto na janela, mão, sombra, bilhete. Nada de close dela nem de cena com ela de frente. E menos explicação: ninguém diz o que ela faz nem por quê; o público descobre sozinho.
+
+**Rumo da história (ideia do usuário, a confirmar os detalhes):** o público passa a achar que a culpada é a MEL; a Luna arma tudo para ela ser presa.
+Parte 3: pistas contra a Mel. Parte 4: a polícia leva a Mel. Parte 5: com a Mel presa, some MAIS uma pessoa e o Shed percebe que errou. Parte 6: o Juca volta e conta quem foi, com o Shed sozinho com a Luna.
+Cuidado: as partes 1 e 2 já mostram o rosto da Luna.
