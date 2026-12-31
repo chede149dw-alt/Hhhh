@@ -136,6 +136,11 @@ def boneca(p, skin, nome, pele='#b9a494', risco='#281812', extras=None, semente=
 def luna_extras(t):
     """quando ela 'desliga', a íris perde o brilho e fica vermelho-escura; o resto do olho continua igual"""
     for n, x in (('vazD', -2.5), ('vazE', 1.5)): t.peca(n, 'cabeca', '#6d0a20', (0, 0, -.03), (1, 1.5, 1), (x, -2.5, -4), infla=.01); t.peca(n + 'l', n, '#35030f', (.0, .0, -.02), (1, .6, 1), infla=.004)
+def vulto(p, skin, nome='vulto'):
+    """a personagem inteira em preto: serve de sombra na parede, com o corpo, o cabelo e o braço de verdade"""
+    im = dobro(skin).convert('RGBA'); a = im.split()[3]; o = Image.new('RGBA', im.size, (5, 1, 5, 255)); o.putalpha(a.point(lambda q: 255 if q > 20 else 0)); q = p / f'{nome}_skin.png'; o.save(q)
+    def extras(t): t.peca('saia', 'corpo', '#050105', (-5, 9, -3.4), (10, 5.5, 6.8), infla=0); t.peca('saia2', 'corpo', '#050105', (-4.5, 7, -2.8), (9, 3, 5.6), infla=0); t.peca('cabelo', 'cabeca', '#050105', (-4.4, -7, 2.4), (8.8, 13, 2.4), infla=0); t.peca('cabelo2', 'cabeca', '#050105', (-3.9, 5.5, 2.6), (7.8, 7.5, 2.0), infla=0)
+    v = boneca(p, q, nome, '#050105', '#050105', extras, 77); v['luz'] = 0; v['apagado'] = True; return v
 def cozinheiro_extras(t):
     """chapéu de cozinheiro e avental"""
     t.peca('aba', 'cabeca', '#f4f4f6', (-4, -2, -4), (8, 2, 8), (0, -7.6, 0), infla=.35); t.peca('copa', 'cabeca', '#ffffff', (-4, -5, -4), (8, 5, 8), (0, -9.6, 0), infla=.75); t.peca('avental', 'corpo', '#ffffff', (-3.5, 2, -2.6), (7, 10, 1), infla=-.1); t.peca('bolso', 'avental', '#d9574a', (-2, 6, -2.9), (4, 3, 1), infla=-.2)
