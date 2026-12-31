@@ -200,6 +200,8 @@ def sala_de_aula(m, mo, cx, cz, dia=1):
     cu(cx - 2.6, 1.08, zq - .18, .30, .10, .14, 'black_wool'); g = zq - .10
     if dia == 1:
         tx(cx, 2.65, g, 'BEM-VINDO, NOVATO!', 2.0, '#fffbe8', negrito=True); tx(cx + 2.2, 1.95, g, 'Português', 1.15, '#ffe27a'); tx(cx + 2.2, 1.55, g, '"nós vai" = ERRADO', .85, '#f4f4f4'); tx(cx - 2.2, 1.95, g, '2 + 2 = 4', 1.15, '#a8e6ff'); tx(cx - 2.2, 1.55, g, '(confere)', .85, '#f4f4f4')
+    elif dia == 4:
+        tx(cx, 2.65, g, 'NINGUÉM ANDA SOZINHO', 1.7, '#fffbe8', negrito=True); tx(cx, 1.95, g, 'Juca: faltou 2 dias', 1.2, '#ff9db0')
     elif dia == 3:
         tx(cx, 2.65, g, 'PROVA SURPRESA', 1.9, '#fffbe8', negrito=True); tx(cx + 2.1, 1.95, g, 'tema: ecologia', 1.1, '#ffe27a'); tx(cx - 2.1, 1.95, g, 'faltou: Juca', 1.1, '#ff9db0')
     else:
@@ -368,6 +370,25 @@ def bilhete(p, nome, linhas, larg=7.4, alt=8.6):
     for i, l in enumerate(linhas): d.text((370, 130 + i * 175), l, font=f, anchor='mm', fill='#7a1238')
     x, y = 370, 720; d.ellipse([x - 70, y - 60, x + 4, y + 14], fill='#d9184f'); d.ellipse([x - 4, y - 60, x + 70, y + 14], fill='#d9184f'); d.polygon([(x - 66, y - 6), (x + 66, y - 6), (x, y + 72)], fill='#d9184f'); im.save(p / f'{nome}.png')
     t = Tela(97); t.peca('tab', 'corpo', '#ffd3e2', (-.5, -.5, -.5), (1, 1, 1), (0, 24, 0), infla=-.49); v = t.salvar(p, nome + 'v'); v['luz'] = 14; colar(v, 'fig', f'{nome}.png', -larg / 2, -alt / 2, larg, alt, -.3, 'tab'); return v
+def papel(p, nome, im, larg, alt, cor='#fffdf5'):
+    """qualquer desenho num papel colado; larg e alt em pixels do jogo (16 = um bloco)"""
+    im.save(p / f'{nome}.png'); t = Tela(98); t.peca('tab', 'corpo', cor, (-.5, -.5, -.5), (1, 1, 1), (0, 24, 0), infla=-.49); v = t.salvar(p, nome + 'v'); v['luz'] = 13; colar(v, 'fig', f'{nome}.png', -larg / 2, -alt / 2, larg, alt, -.3, 'tab'); return v
+def fonte_(k):
+    from PIL import ImageFont
+    from pathlib import Path
+    return ImageFont.truetype(str(Path(__file__).parent / 'fontes/Poppins-ExtraBold.ttf'), k)
+def cartaz(p, nome, skin, quem, velho=False):
+    """cartaz de DESAPARECIDO com a foto do aluno"""
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (800, 1060), '#e9dcb4' if velho else '#fffef8'); d = ImageDraw.Draw(im); d.rectangle([0, 0, 799, 190], fill='#a8574a' if velho else '#d8202c'); d.text((400, 98), 'DESAPARECIDO' if quem[-1] != 'a' or quem == 'Juca' else 'DESAPARECIDA', font=fonte_(90), anchor='mm', fill='#ffffff')
+    b = dobro(skin); a = b.crop((16, 16, 32, 32)); a.alpha_composite(b.crop((80, 16, 96, 32))); d.rectangle([150, 230, 650, 730], fill='#bcd6e6'); im.alpha_composite(a.resize((440, 440), 0), (180, 270)); d.rectangle([150, 230, 650, 730], outline='#2b2b33', width=8)
+    d.text((400, 815), quem.upper(), font=fonte_(130), anchor='mm', fill='#1f1f28'); d.text((400, 930), 'visto pela última vez' if quem == 'Juca' else 'vista pela última vez', font=fonte_(44), anchor='mm', fill='#55555f'); d.text((400, 985), 'indo comer bolo' if quem == 'Juca' else 'emprestando um lápis', font=fonte_(44), anchor='mm', fill='#55555f'); return papel(p, nome, im, 9.4, 12.4)
+def escrito(p, nome, linhas, larg, alt, fundo='#fffdf5', letra='#7a1238', cora=False, tam=112, pauta='#bcd0ea'):
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (740, int(740 * alt / larg)), fundo); d = ImageDraw.Draw(im); n = len(linhas); H = im.height; [d.line([30, y, 710, y], fill=pauta, width=4) for y in range(90, H - 20, 110)]
+    for i, l in enumerate(linhas): d.text((370, H * (i + .75) / (n + (.9 if cora else .5))), l, font=fonte_(tam), anchor='mm', fill=letra)
+    if cora: x, y = 370, H - 105; d.ellipse([x - 70, y - 60, x + 4, y + 14], fill='#d9184f'); d.ellipse([x - 4, y - 60, x + 70, y + 14], fill='#d9184f'); d.polygon([(x - 66, y - 6), (x + 66, y - 6), (x, y + 72)], fill='#d9184f')
+    return papel(p, nome, im, larg, alt)
 def sombra(p):
     """a sombra dela na parede: corpo e cabelo, e o braço com a faca que levanta (peça 'braco')"""
     from PIL import ImageDraw, ImageFilter
