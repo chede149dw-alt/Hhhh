@@ -1,5 +1,7 @@
 # ELA MUDOU DE ESCOLA (minissérie de shorts; nome sugerido, falta o ok final)
 
+**Episódio 2 pronto** (entregas/escola2.mp4, 1:49).
+
 **Episódio 1 pronto** (entregas/escola1.mp4). Créditos de voz: uns 3.400 sobraram.
 
 O público vê o perigo; o Shed não vê. Visto pelos olhos do Shed.
