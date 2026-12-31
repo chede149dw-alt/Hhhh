@@ -60,7 +60,7 @@ shed.gestos = [(-1, 9.8, 'solta'), (9.9, 16.9, 'nuca'), (17, 20.35, 'garfo'), (2
 shed.vivo = [(T['geral'], T['cora']), (T['cara'], T['seg']), (T['mao'], T['noite']), (T['manha'], T['dire']), (T['quieto'], 999)]; shed.cor = [(0, .3), (999, .3)]; shed.sem_piscar = [(98.9, 100.6)]
 # ---- Diretora
 PV = boneca(SA, U(recolore(sk / 'moca/skin.png', SA / 'p0.png', '#8b817a', '#4c4540', None, None, '#e3bfa6'), 'prof', True, '#e3bfa6', casaco='#a98a63', baixo='#5a4636', gravata='#f4f4f8', prof=True), 'prof', '#e3bfa6', '#3a332f', escola.prof_extras, 53); PV['tamanho'] = 1.06; prof = brilho(ep, 'prof', PV, luz=14)
-prof.onde = lugar((0, k_(0, 0, 6.4)), (T['leva'], [(101.6, k_(.25, 0, 5.6)), (104.9, k_(.35, 0, 8.6))])); prof.giro = [(0, 180), (101.59, 180), (101.6, 180), (102.4, 358), (999, 358)]; prof.gestos = [(80, 92.1, 'cruzado'), (92.2, 95, 'pede'), (101.6, 999, 'anda_')]; prof.vivo = [(T['dire'], T['chora']), (T['leva'], 999)]; prof.olha = [(0, (-2, 0)), (999, (-2, 0))]; prof.inclina = [(0, 0), (999, 0)]
+prof.onde = lugar((0, k_(0, 0, 6.4)), (T['leva'], [(101.6, k_(.25, 0, 5.6)), (104.9, k_(.35, 0, 8.6))])); prof.giro = [(0, 180), (101.59, 180), (101.6, 180), (102.4, 358), (999, 358)]; prof.gestos = [(80, 92.1, 'solta'), (92.2, 95, 'seg_e'), (101.6, 999, 'anda_')]; prof.vivo = [(T['dire'], T['chora']), (T['leva'], 999)]; prof.olha = [(0, (-2, 0)), (999, (-2, 0))]; prof.inclina = [(0, 0), (999, 0)]
 # ---- alguém sem rosto: todo de preto, de capuz e luva; nada nele diz quem é
 QV = escola.vulto(SA, sk / 'poderes/juca-skin.png', 'alguem'); QV['luz'] = 3
 def alguem(t, k):
@@ -112,7 +112,7 @@ colado('bilh', escola.escrito(SA, 'bilh', ('lição lá', 'em casa?', 'tem BOLO'
 colado('bilh2', escola.escrito(SA, 'bilh2', ('lição lá', 'em casa?', 'tem BOLO'), 7.0, 8.2, '#ffd3e2', cora=True, pauta='#f3a9c4', deitado=True), lambda t: (s_(5.09, .815, 1.68), 180, [-90, 0, 0, 0, 0, 0]) if T['letra'] <= t < T['cara'] else None)
 colado('pagina', escola.escrito(SA, 'pagina', ('lição da', 'Mel: não', 'copia!'), 7.0, 8.2, cora=True, deitado=True), lambda t: (s_(4.63, .825, 1.68), 180, [-90, 0, 0, 0, 0, 0]) if T['letra'] <= t < T['cara'] else None)
 pecinhas('capa_c', 'light_blue_concrete', [(0, 0, 0, .50, .02, .58)], lambda t: (s_(4.63, .775, 1.68), 0, None) if T['letra'] <= t < T['cara'] else None)
-pecinhas('dedos', 'pink_concrete', [(.0, -.07, .0, .17, .05, .19), (.045, -.02, .075, .07, .07, .05), (-.05, -.11, .02, .05, .06, .06)], lambda t: (lambda q: (q[0], q[1] + 180, None))(na_mao(mel, t, 'direito', .64)) if T['perg'] <= t < T['noite'] else None)
+pecinhas('dedos', 'pink_concrete', [(.0, -.02, .0, .17, .05, .19), (.045, .03, .075, .07, .07, .05), (-.05, -.06, .02, .05, .06, .06)], lambda t: (lambda q: (q[0], q[1] + 180, None))(na_mao(mel, t, 'direito', .64)) if T['perg'] <= t < T['noite'] else None)
 # armário da Mel: porta, fundo escuro e a mochila
 def abre(t): return 0 if t < 67.6 else 100 * suave(t, 67.6, 69.0) if t < T['dentro'] else 0 if t < 78.6 else 104 * suave(t, 78.6, 79.3) - 6 * math.exp(-max(0, t - 79.3) * 3) * S(max(0, t - 79.3) * 14)
 def porta(t, meio=.47, fora=0.):
@@ -132,7 +132,7 @@ def mochila(t):
 pecinhas('moc_a', 'lime_concrete', [(0, 0, 0, .40, .50, .22), (0, .27, -.01, .36, .08, .20)], mochila); pecinhas('moc_b', 'green_concrete', [(0, -.09, .13, .32, .24, .07), (0, .15, .115, .41, .13, .03), (-.12, .02, -.13, .06, .44, .03), (.12, .02, -.13, .06, .44, .03)], mochila); pecinhas('moc_c', 'yellow_concrete', [(0, .10, .135, .06, .06, .02)], mochila)
 def nome_juca():
     from PIL import ImageDraw
-    im = Image.new('RGBA', (560, 260), '#fffef6'); d = ImageDraw.Draw(im); d.text((280, 132), 'JUCA', font=escola.fonte_(180), anchor='mm', fill='#1c6b35'); return escola.papel(SA, 'etiq', im.rotate(180), 4.4, 2.0)
+    im = Image.new('RGBA', (560, 260), '#fffef6'); d = ImageDraw.Draw(im); d.text((280, 132), 'JUCA', font=escola.fonte_(180), anchor='mm', fill='#1c6b35'); return escola.papel(SA, 'etiq', im.transpose(Image.FLIP_TOP_BOTTOM), 4.4, 2.0)
 colado('etiq', nome_juca(), lambda t: (k_(-1.76, .395, 3.46), 294, [-82, 0, 0, 0, 0, 0]) if t >= 79.6 else None)
 pecinhas('armario', 'cyan_concrete', [(0, .0, -.44, .60, 2.2, .06), (0, .0, .44, .60, 2.2, .06), (0, -.62, 0, .60, .05, .88)], lambda t: (k_(-2.05, 1.18, 3.5), 0, None) if T['dentro'] <= t < T['manha'] else None)
 def tampa(t):
