@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Juca, Mel e Shed</title>
+<meta name="claude:search" content="Página de links para colocar na bio das redes sociais de um canal de animação em Minecraft. Mostra a foto dos personagens e botões grandes para TikTok, Instagram e YouTube. Também conhecida como link na bio ou árvore de links.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#d81b60;color:#fff;color-scheme:light;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:auto;padding-bottom:40px}
+.capa{position:relative;overflow:hidden}
+.capa img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.capa::after{content:"";position:absolute;inset:auto 0 -1px;height:24px;background:linear-gradient(90deg,#d81b60 50%,#0000 0) 0 0/48px 12px repeat-x,linear-gradient(#d81b60,#d81b60) 0 12px/100% 12px no-repeat}
+h1{font:700 clamp(36px,11vw,52px)/1 "Pixelify Sans",monospace;margin:14px 20px 6px;text-align:center}
+p{margin:0 24px 22px;text-align:center;font-size:17px}
+nav{display:grid;gap:14px;padding:0 20px}
+nav a{display:grid;grid-template-columns:48px 1fr 24px;align-items:center;gap:14px;min-height:72px;padding:10px 16px;background:#fff;color:#1d0a14;text-decoration:none;box-shadow:0 6px 0 #7d0c35;transition:transform .12s,box-shadow .12s}
+nav a:hover,nav a:focus-visible{transform:translateY(3px);box-shadow:0 3px 0 #7d0c35}
+a:focus-visible{outline:3px solid #ffe14d;outline-offset:3px}
+nav svg{width:44px;height:44px}
+nav b{display:block;font-size:18px;font-weight:600;line-height:1.2}
+nav span{font-size:15px;color:#6d3a50}
+i{width:12px;height:12px;border:solid #d81b60;border-width:4px 4px 0 0;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
+</style></head><body><main>
+<div class="capa"><img src="foto.jpg" alt="Juca, Mel e Shed em Minecraft, com o Cleber na frente e um portal rosa atrás" width="720" height="720"></div>
+<h1>Juca, Mel e Shed</h1>
+<p>Histórias animadas em Minecraft. Vem ver o próximo episódio.</p>
+<nav id="n"></nav>
+</main>
+<script>{
+// troque aqui o @ e o endereço de cada rede
+const L=[
+ ['Seguir no TikTok','@seu_usuario','https://www.tiktok.com/','<rect width="44" height="44" fill="#111"/><path d="M24 9v19a5 5 0 1 1-5-5" fill="none" stroke="#25f4ee" stroke-width="5" transform="translate(-1.5 -1)"/><path d="M24 9v19a5 5 0 1 1-5-5M24 10c1 5 4 7 8 7" fill="none" stroke="#fe2c55" stroke-width="5" transform="translate(1.5 1)"/><path d="M24 9v19a5 5 0 1 1-5-5M24 10c1 5 4 7 8 7" fill="none" stroke="#fff" stroke-width="4.4"/>'],
+ ['Seguir no Instagram','@seu_usuario','https://www.instagram.com/','<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb13b"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="44" height="44" fill="url(#g)"/><rect x="10" y="10" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="22" cy="22" r="6" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="29.500" cy="14.500" r="1.900" fill="#fff"/>'],
+ ['Se inscrever no YouTube','@seu_canal','https://www.youtube.com/','<rect width="44" height="44" fill="#f00"/><path d="M17 13l15 9-15 9z" fill="#fff"/>']
+];
+document.getElementById('n').innerHTML=L.map(([t,a,u,s])=>`<a href="${u}"><svg viewBox="0 0 44 44" aria-hidden="true">${s}</svg><div><b>${t}</b><span>${a}</span></div><i></i></a>`).join('');
+}</script></body></html>

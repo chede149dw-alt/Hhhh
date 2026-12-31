@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Estúdio Shed</title>
+<meta name="claude:search" content="Página de venda, em rascunho, de um motor de animação em Minecraft para usar com o Claude. Mostra cenas em vídeo, deixa a pessoa escolher o clima da história e ver um exemplo, explica o que vem no pacote, o que é preciso ter e tira dúvidas. Também conhecida como landing page de produto digital.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1d0a14;color-scheme:light;font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.b{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,18px)}
+.w{max-width:1180px;margin:auto}
+h1,h2{font-family:"Pixelify Sans",monospace;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:20px;line-height:1.25;margin:0 0 4px}
+p{margin:0;max-width:62ch}video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#2a0817}
+.rosa{background:#d81b60;color:#fff}.noite{background:#2a0817;color:#fff}.ciano{background:#c9f3f5}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,18px);background:#d81b60;color:#fff}
+header b{font:700 24px "Pixelify Sans",monospace}
+header a{color:#fff;font-weight:500;padding:12px 0}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}
+.topo p{margin:18px 0 26px;font-size:19px}
+.tiras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+.tiras video{box-shadow:0 8px 0 #7d0c35}.tiras video:nth-child(2){transform:translateY(-22px)}
+.bt{display:inline-block;background:#ffe14d;color:#1d0a14;font:600 18px Rubik,sans-serif;padding:15px 24px;border:0;text-decoration:none;box-shadow:0 6px 0 #8d6d00}
+.rosa .bt{box-shadow:0 6px 0 #7d0c35}
+.bt:hover{transform:translateY(2px);box-shadow:0 4px 0 #7d0c35}:focus-visible{outline:3px solid #0aa;outline-offset:3px}.rosa :focus-visible{outline-color:#ffe14d}
+.molde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(24px,5vw,64px);align-items:center}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;padding:0 0 8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button{min-height:46px;padding:8px 16px;border:2px solid #fff;background:none;color:#fff;font:500 16px Rubik,sans-serif;cursor:pointer}
+.op button[aria-pressed=true]{background:#fff;color:#2a0817}
+#fala{background:#4a1530;padding:16px 18px;margin-top:6px;font-size:18px}
+figure{margin:0}figcaption{font-size:15px;padding-top:10px;opacity:.85}
+.faz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:32px}
+.faz video{aspect-ratio:4/5;margin-bottom:14px}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:26px}
+ul{margin:12px 0 0;padding:0;list-style:none}li{padding:11px 0;border-top:1px solid #0003}
+ol{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+ol li{border:0;padding:0}ol h3::before{content:"";display:block;width:36px;height:36px;margin-bottom:12px;background:conic-gradient(#ffe14d 25%,#fff 0 50%,#ffe14d 0 75%,#fff 0)}
+details{border-top:1px solid #0003;padding:4px 0}summary{cursor:pointer;font-weight:600;padding:13px 0}details p{padding-bottom:16px}
+footer{font-size:14px}footer p{max-width:90ch;opacity:.85}
+@media(max-width:820px){.topo,.molde,.duas,ol{grid-template-columns:minmax(0,1fr)}.faz{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.molde figure{max-width:300px;margin:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt:hover{transform:none}}
+</style></head><body>
+<header><b>Estúdio Shed</b><a href="#duvidas">Dúvidas</a></header>
+<section class="b rosa" style="padding-top:20px"><div class="w topo">
+<div><h1>Sua história vira animação de Minecraft, com os seus personagens</h1>
+<p>Um motor de animação para usar com o Claude. Você escreve a ideia em português, manda as suas skins e aprova o roteiro. Ele monta o cenário, move a câmera, anima e entrega o vídeo pronto.</p>
+<a class="bt" href="#lancamento">Ver o lançamento</a></div>
+<div class="tiras"><video data-v="corrida"></video><video data-v="fogos"></video><video data-v="sombra"></video></div>
+</div></section>
+<section class="b noite"><div class="w"><div class="molde"><div><h2>Molde do seu jeito</h2><p style="margin:12px 0 28px">O motor aprende o estilo do seu canal. Escolha um clima e veja uma cena que saiu dele.</p>
+<fieldset><legend>Clima da história</legend><div class="op" id="clima"></div></fieldset>
+<p style="font-weight:600">Você escreveria assim:</p><p id="fala"></p>
+<p style="margin-top:18px">Não gostou de um movimento, de uma cor ou do ritmo? Fala, e ele guarda como regra para os próximos vídeos.</p></div>
+<figure><video id="cena"></video><figcaption id="leg"></figcaption></figure></div></div></section>
+<section class="b"><div class="w"><h2>O que ele já sabe fazer</h2><div class="faz" id="faz"></div></div></section>
+<section class="b ciano"><div class="w"><h2>Da ideia ao vídeo</h2><ol>
+<li><h3>Conte a ideia</h3><p>Do jeito que você fala. Ele devolve o roteiro com as falas e as cenas.</p></li>
+<li><h3>Veja as prévias</h3><p>Imagens das cenas chegam antes da gravação. Você corrige o que quiser.</p></li>
+<li><h3>Receba o vídeo</h3><p>Vertical, com voz, trilha, legenda, capa e texto do post. Um vídeo de 1 a 2 minutos leva algumas horas para gravar.</p></li></ol></div></section>
+<section class="b"><div class="w duas"><div><h2>Vem no pacote</h2><ul>
+<li>O motor de animação e as instruções para o Claude</li><li>Modelos de cenário prontos: escola, praia, lago à noite, casa e corredor</li><li>Biblioteca de poses, câmeras e efeitos</li><li>Trilha feita com instrumentos gravados</li><li>Guia de instalação passo a passo</li></ul></div>
+<div><h2>Você precisa ter</h2><ul>
+<li>Conta paga do Claude, com o Claude Code</li><li>Minecraft: Java Edition original</li><li>Conta no ElevenLabs para as vozes</li><li>As skins dos seus personagens</li></ul>
+<p style="margin-top:18px">Os personagens dos exemplos (Shed, Mel, Juca e Luna) são do nosso canal e não vão no pacote. Os seus vídeos saem com os seus.</p></div></div></section>
+<section class="b rosa" id="lancamento"><div class="w"><h2>Lançamento em breve</h2><p style="margin:14px 0 0;font-size:19px">Antes de abrir a venda, o motor vai ser testado por outras pessoas, em outros canais. O preço e o link de compra vão aparecer aqui.</p></div></section>
+<section class="b" id="duvidas"><div class="w"><h2 style="margin-bottom:22px">Dúvidas</h2>
+<details open><summary>Preciso saber programar ou editar?</summary><p>Não. Você conversa em português e aprova cada etapa. A instalação tem um guia passo a passo.</p></details>
+<details><summary>Dá para criar um estilo só meu?</summary><p>Dá. Ritmo, câmera, cores, jeito de falar e movimento viram regras suas, que ficam guardadas.</p></details>
+<details><summary>Quanto custa fazer cada vídeo?</summary><p>Você usa as suas contas do Claude e do ElevenLabs. O gasto depende do tamanho do vídeo e da quantidade de falas.</p></details>
+<details><summary>Quanto tempo demora?</summary><p>O vídeo é gravado quadro por quadro, 30 por segundo. Um curto de 1 a 2 minutos leva algumas horas, e você não precisa ficar olhando.</p></details></div></section>
+<footer class="b noite" style="padding-block:32px"><div class="w"><p>Não é um produto oficial do Minecraft. Não foi aprovado pela Mojang nem pela Microsoft e não tem ligação com elas. Claude é marca da Anthropic e ElevenLabs é marca da ElevenLabs.</p></div></footer>
+<script>{
+const liga=v=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster=v.dataset.v+'.jpg';v.src=v.dataset.v+'.mp4'};
+const F=[['noite','Cenário completo','Corredor, sala, casa, praia, vila. De dia, de noite, com reflexo e luz de verdade.'],['mochila','Câmera que conta a história','Close no objeto certo, olhos do personagem, visão de fora e corte na hora do susto.'],['garfo','Movimento limpo','Cada fala tem uma pose. O corpo fica firme e a cabeça mexe de leve.'],['fogos','Efeitos','Fogos, partículas, fumaça, água e letreiros feitos de blocos.'],['mar','Mundos diferentes','Do fundo do mar à torre do relógio, no mesmo padrão de imagem.'],['foguete','Final que prende','Virada, gancho para o próximo episódio e capa pronta.']];
+document.getElementById('faz').innerHTML=F.map(([v,t,d])=>`<div><video data-v="${v}" aria-label="${t}"></video><h3>${t}</h3><p>${d}</p></div>`).join('');
+const C={Suspense:['sombra','Meu amigo foi fazer lição na casa dela. Mostra só a sombra na parede, sem susto forçado.','Sombra da série "Ela mudou de escola"'],'Comédia':['garfo','Ele vai comer um bolo de dois dias e a amiga grita na hora.','Cena da parte 3 da mesma série'],Festa:['fogos','Faltam três segundos para o ano novo e ele solta todos os fogos antes.','Vídeo de Ano Novo do canal'],Aventura:['mar','Ela disse que não sabe nadar. Leva ela para o fundo do mar.','Vídeo "Ela não sabe nadar"']};
+const cl=document.getElementById('clima'),ce=document.getElementById('cena'),fa=document.getElementById('fala'),le=document.getElementById('leg');
+cl.innerHTML=Object.keys(C).map((k,i)=>`<button type="button" id="c${i}">${k}</button>`).join('');
+const vai=k=>{const[v,f,l]=C[k];ce.dataset.v=v;liga(ce);fa.textContent=f;le.textContent=l;for(const b of cl.children)b.setAttribute('aria-pressed',b.textContent===k);ce.play().catch(()=>{})};
+cl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)vai(b.textContent)});
+document.querySelectorAll('video[data-v]').forEach(liga);vai('Suspense');
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(calmo){e.target.controls=true;return}e.isIntersecting?e.target.play().catch(()=>{e.target.controls=true}):e.target.pause()}),{threshold:.2});
+document.querySelectorAll('video').forEach(v=>io.observe(v));
+}</script></body></html>
