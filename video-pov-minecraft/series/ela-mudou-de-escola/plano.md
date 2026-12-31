@@ -1,5 +1,7 @@
 # ELA MUDOU DE ESCOLA (minissérie de shorts; nome sugerido, falta o ok final)
 
+**Episódio 3 pronto** (entregas/escola3.mp4, 1:48). Decisão do usuário: o público sabe quem é; só o Shed fica perdido. A Luna some por uns episódios; aparece só alguém sem rosto sabotando a Mel.
+
 **Episódio 2 pronto** (entregas/escola2.mp4, 1:49).
 
 **Episódio 1 pronto** (entregas/escola1.mp4). Créditos de voz: uns 3.400 sobraram.

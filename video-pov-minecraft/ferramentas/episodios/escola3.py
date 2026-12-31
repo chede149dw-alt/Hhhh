@@ -156,5 +156,5 @@ from episodios.escola3_musica import compoe; compoe(SA / 'musica.wav', [(f[1], f
 tons(ep, [[0, T['perg'], .60, 1.20, 1.08, [1.09, 1.02, .95]], [T['perg'], T['noite'], .74, 1.22, 1.04, [1.08, 1.0, .94]], [T['noite'], T['manha'], 1.7, 1.30, .80, [.86, .92, 1.10]], [T['manha'], T['dire'], .66, 1.20, 1.05, [1.06, 1.02, .97]], [T['dire'], 999, .82, 1.22, .98, [1.02, 1.0, 1.02]]])
 legendas(ep)
 def ltr(a, b, t, k, y, c): return f'Dialogue: 2,{legenda.tempo(a)},{legenda.tempo(b)},mel,{{\\pos(540,{y})\\fs{k}\\1c{legenda.cor(c)}\\fad(180,200)}}{t}'
-arq = SA / 'legenda.ass'; arq.write_text(arq.read_text() + '\n'.join((ltr(.05, 3.2, '2 dias depois...', 110, 1400, '#ffffff'), ltr(66.9, 69.0, 'naquela noite...', 92, 1500, '#ffffff'), ltr(105.1, 107.9, 'PARTE 4', 190, 860, '#ffffff'), ltr(105.5, 107.9, 'a polícia chegou', 100, 1060, '#ff5c86'))) + '\n')
+arq = SA / 'legenda.ass'; arq.write_text(arq.read_text() + '\n'.join((ltr(.05, 3.2, '2 dias depois...', 110, 1400, '#ffffff'), ltr(66.9, 69.0, 'naquela noite...', 92, 1500, '#ffffff'), ltr(105.1, 107.9, 'PARTE 4', 190, 860, '#ffffff'), ltr(105.5, 107.9, 'a polícia chegou', 100, 1060, '#ffe27a'))) + '\n')
 ep.grava(SHADER + 'RAIN_PUDDLES=0\nREFLECTION_RES=1.0\nBLOCK_REFLECT_QUALITY=3\nCOLORED_LIGHTING=128\nSSAO_I=120\nLIGHTSHAFT_QUALI_DEFINE=3\nTM_EXPOSURE=1.0\nXLIGHT_R=0.90\nXLIGHT_G=1.00\nXLIGHT_B=1.30\n', eco=.22)

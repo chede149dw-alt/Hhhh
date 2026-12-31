@@ -1,4 +1,4 @@
-# Episódio 3: FOI A MEL? (uns 1:50) · RASCUNHO 2, falta o ok do usuário
+# Episódio 3: FOI A MEL? (uns 1:50) · GRAVADO
 
 Ideia do usuário: todo mundo (o público também) começa a achar que é a MEL que some com as pessoas. A verdadeira culpada arma tudo para a Mel ser presa.
 Título na tela: "Foi a minha amiga" / "QUE FEZ ISSO?". Ritmo calmo. A Luna não fala; no máximo uma mão.
