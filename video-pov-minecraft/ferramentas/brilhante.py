@@ -31,6 +31,7 @@ def mao_de(r, lado='direito', d=9.2, tam=1.):
 class Brilho(Ator):
     """ator com o movimento brilhante; use brilho(ep, nome, visual)"""
     batidas = ()
+    firme = 1          # 1 = ninguém balança de um lado para o outro ao falar (o usuário reclamou: "tomba pro lado, tomba pro outro"). Corpo parado; a cabeça só acena de leve
     mola = None; quieto = 0          # mola = (velocidade, amortecimento) do braço; quieto = 1 deixa o braço parado depois que chega
     calma = 0          # 0 = agitado (praia, escola 1); 1 = devagar e suave: pouca marcação na cabeça, braço que chega sem balançar, corpo quase parado
     def prepara(s, ep):
@@ -40,11 +41,21 @@ class Brilho(Ator):
             P[a] = P.get(a) or json.loads((ep.V / f'{a}.json').read_text())
             for w, x, y in P[a]:
                 if de - .06 <= (x + y) / 2 < ate: s.batidas.append((t + x - de, 1.45 if w.strip('.,!?…').isupper() and len(w) > 2 else .85))
-        s.batidas.sort(); r = random.Random(len(q) * 7 + 3); s.lados = []; l = 1
+        s.batidas.sort(); s.frases = []
+        for a, _ in s.batidas:
+            if s.frases and a - s.frases[-1][1] < .7: s.frases[-1][1] = a
+            else: s.frases.append([a, a])
+        r = random.Random(len(q) * 7 + 3); s.lados = []; l = 1
         for i, (t, f) in enumerate(s.batidas): l = -l if r.random() < .72 else l; s.lados.append(l * r.uniform(3.5, 8.5) * (1.2 if f > 1 else 1))
         s.molas(ep)
+    def aceno(s, t):
+        """a frase inteira vira um movimento só: entra e sai devagar, sem marcar palavra por palavra"""
+        x = 0
+        for a, b in s.frases: x = max(x, suave(t, a - .15, a + .45) * (1 - suave(t, b, b + .7)))
+        return x
     def pulso(s, t): return (1 - .72 * s.calma) * sum(f * golpe(t - a, .075 + .13 * s.calma) for a, f in s.batidas if 0 <= t - a < .6 + .6 * s.calma)
     def lado(s, t):
+        if s.firme: return 0
         i = bisect.bisect_right([a for a, _ in s.batidas], t) - 1
         if i < 0: return 0
         a = s.batidas[i][0]; ant = s.lados[i - 1] if i and a - s.batidas[i - 1][0] < 1.2 else 0; x = ant + (s.lados[i] - ant) * (suave(t, a, a + .55) if s.calma else encaixa(t - a, 13, 9)); return (1 - .60 * s.calma) * x * (1 - suave(t, a + .55, a + 1.1 + .6 * s.calma))
@@ -53,6 +64,7 @@ class Brilho(Ator):
         d = [-6, 0, 15] if i == 0 else [-6, 0, -15]
         for j, (a, b, n) in enumerate(s.gestos):
             if a <= t < (b if j + 1 == len(s.gestos) or s.gestos[j + 1][0] - b > .40 else s.gestos[j + 1][0]): d = list(GESTOS[n](t - a)[i])
+        if s.firme: return [d[0] + .5 * S(t * 1.1 + s.fase + i), d[1], d[2] + .5 * S(t * .9 + s.fase + 2 * i)]
         p, l = s.pulso(t), s.lado(t); l *= .3 if abs(d[1]) > 25 else 1; mao = 1 if (l > 0) == (i == 0) else .3          # em cada palavra um braço marca mais que o outro
         if s.quieto: return [d[0] - 5 * p * mao + .5 * S(t * 1.9 + s.fase + i), d[1], d[2] + (3 if i == 0 else -3) * p * mao + .5 * S(t * 1.5 + s.fase + 2 * i)]
         return [d[0] - 7 * p * mao + 2 * S(t * 1.9 + s.fase + i), d[1], d[2] + (9 * p * mao if i == 0 else -9 * p * mao) + l * .9 + 2.2 * S(t * 1.5 + s.fase + 2 * i)]
@@ -72,10 +84,12 @@ class Brilho(Ator):
     def quadro(s, ep, t, k):
         r = super().quadro(ep, t, k)
         if r is SUMIDO: return r
-        p, l = s.pulso(t), s.lado(t); rx, ry = vetor(t, s.olha); f = s.fase * 3; pe = r['pecas']
+        r0 = r['p'][1]; p, l = s.pulso(t), s.lado(t); rx, ry = vetor(t, s.olha); f = s.fase * 3; pe = r['pecas']
         r['cabeca'] = [rx + 7.5 * p - 2 + ruido(t, f + 1) * 1.1, ry + ruido(t, f + 2) * 1.6 + l * .35, vetor(t, s.inclina) + l + 1.2 * S(t * .9 + f)]; r['p'][1] += .032 * p
+        if s.firme:
+            w = s.aceno(t); r['cabeca'] = [rx - 2 + 1.6 * w + w * .9 * S(t * 2.6 + f) + .35 * S(t * .7 + f), ry + .4 * S(t * .5 + f), vetor(t, s.inclina) * .45]; r['p'][1] = r0; r.setdefault('tomba', [0, 0, 0, 0, 0, 0])
         for n in ('boca', 'dentes', 'sobD', 'sobE', 'gota'): pe[n] = NADA
-        if 'tomba' not in r: r['tomba'] = [1.6 * p, 0, l * .45, 0, 0, 0]          # o corpo inteiro deita junto com os braços
+        if 'tomba' not in r: r['tomba'] = [0 if s.firme else 1.6 * p, 0, l * .45, 0, 0, 0]          # o corpo inteiro deita junto com os braços
         return r
 def brilho(ep, nome, visual, **k): ep.atores[nome] = Brilho(nome, visual, **k); return ep.atores[nome]
 def lisa(skin, saida):
