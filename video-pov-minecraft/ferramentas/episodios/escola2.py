@@ -141,7 +141,7 @@ som.batida(T['preto'], 1.0, 40, 1.6); j('random/wood_click', T['preto'] + .02, .
 for a in (103.4, 104.55, 105.45): j('random/click', a, .09)
 som.corda(102.0, 4.3, [nota(q - 24) for q in (0, 1, 6, 7)], .16, 1.8, 860); [som.tambor(102.4 + i * .6, .24, 42) for i in range(6)]; som.batida(T['fecha'], 1.0, 38, 1.8); j('item/book/open_flip1', 98.9, .14)
 [j('step/stone' + str(1 + i % 4), 29.6 + i * .26, .05) for i in range(4)]
-tons(ep, [[0, T['fora'], .60, 1.20, 1.08, [1.09, 1.02, .95]], [T['fora'], T['entra'], .72, 1.25, 1.08, [1.0, 1.0, 1.15]], [T['entra'], T['faca'], .50, 1.20, .92, [1.0, 1.0, 1.0]], [T['faca'], T['somb'], .42, 1.24, .92, [1.0, .98, 1.02]], [T['somb'], T['dia'], .36, 1.28, .95, [1.04, .92, 1.05]], [T['dia'], T['fim'], .74, 1.16, 1.06, [1.06, 1.02, 1.0]], [T['fim'], 999, .92, 1.08, 1.10, [1.06, .97, .99]]])
+tons(ep, [[0, T['fora'], .60, 1.20, 1.08, [1.09, 1.02, .95]], [T['fora'], T['entra'], .72, 1.25, 1.08, [1.0, 1.0, 1.15]], [T['entra'], T['faca'], 1.0, 1.20, .92, [.96, .94, 1.0]], [T['faca'], T['somb'], 1.25, 1.24, .90, [.94, .90, 1.0]], [T['somb'], T['dia'], 1.5, 1.28, .95, [1.0, .86, 1.0]], [T['dia'], T['fim'], .74, 1.16, 1.06, [1.06, 1.02, 1.0]], [T['fim'], 999, .92, 1.08, 1.10, [1.06, .97, .99]]])
 legendas(ep)
 def ltr(a, b, t, k, y, c): return f'Dialogue: 2,{legenda.tempo(a)},{legenda.tempo(b)},luna,{{\\pos(540,{y})\\fs{k}\\1c{legenda.cor(c)}\\fad(180,200)}}{t}'
 arq = SA / 'legenda.ass'; arq.write_text(arq.read_text() + '\n'.join((ltr(37.9, 39.0, 'depois da aula...', 92, 960, '#ffffff'), ltr(83.2, 84.9, 'no dia seguinte...', 92, 960, '#ffffff'), ltr(106.7, 108.9, 'PARTE 3', 190, 860, '#ffffff'), ltr(107.0, 108.9, 'não come o bolo', 100, 1060, '#ff5c86'))) + '\n')
