@@ -110,10 +110,6 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
         esq.addOrReplaceChild("manga", CubeListBuilder.create().texOffs(48, 48).addBox(-1, -2, -2, v.fino ? 3 : 4, 12, 4, fora), PartPose.ZERO);
         pdir.addOrReplaceChild("calca", CubeListBuilder.create().texOffs(0, 32).addBox(-2, 0, -2, 4, 12, 4, fora), PartPose.ZERO);
         pesq.addOrReplaceChild("calca", CubeListBuilder.create().texOffs(0, 48).addBox(-2, 0, -2, 4, 12, 4, fora), PartPose.ZERO);
-        dobravel(dir, "", 40, 16, 32, v.fino ? -2 : -3, v.fino ? 3 : 4, -2);
-        dobravel(esq, "", 32, 48, -1, -1, v.fino ? 3 : 4, -2);
-        dobravel(pdir, "", 0, 16, 32, -2, 4, 0);
-        dobravel(pesq, "", 16, 48, -2, -2, 4, 0);
         Map<String, PartDefinition> pais = new HashMap<>(Map.of("cabeca", cabeca, "corpo", corpo, "direito", dir, "esquerdo", esq, "pdireita", pdir, "pesquerda", pesq));
         if (v.pecas != null) for (Peca p : v.pecas) {
             float[] g = p.giro == null ? new float[3] : p.giro;
@@ -122,29 +118,6 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
                     PartPose.offsetAndRotation(p.eixo[0], p.eixo[1], p.eixo[2], rad(g[0]), rad(g[1]), rad(g[2]))));
         }
         return LayerDefinition.create(m, 128, 256).bakeRoot();
-    }
-
-    /** Quantas fatias de 1 pixel dobram no meio do braço ou da perna, e onde a dobra começa (a partir do ombro). */
-    static final int FATIAS = 4, DOBRA = 4;
-
-    /** Braço (ou perna) feito de pedaços, um preso no outro: em cima reto, no meio fatias de 1 pixel que giram um pouco cada, embaixo reto. Dobra em curva, sem quina. */
-    private static void dobravel(PartDefinition pai, String nome, int u, int v, int v2, int x, int larg, int topo) {
-        int u2 = u, vv = v2 > 0 ? v2 : 48;
-        if (v2 == -1) u2 = 48;
-        if (v2 == -2) u2 = 0;
-        PartDefinition p = pai.addOrReplaceChild("d0", pedaco(u, v, u2, vv, x, larg, topo, 0, DOBRA, 0), PartPose.ZERO);
-        for (int i = 0; i < FATIAS; i++)
-            p = p.addOrReplaceChild("d" + (i + 1), pedaco(u, v, u2, vv, x, larg, 0, DOBRA + i, 1, .004F * (i + 1)), PartPose.offset(0, i == 0 ? topo + DOBRA : 1, 0));
-        int resto = 12 - DOBRA - FATIAS;
-        PartDefinition mao = p.addOrReplaceChild("d" + (FATIAS + 1), pedaco(u, v, u2, vv, x, larg, 0, DOBRA + FATIAS, resto, .002F), PartPose.offset(0, 1, 0));
-        // a palma (ou a sola), que nas fatias pegaria a cor errada
-        mao.addOrReplaceChild("fim", CubeListBuilder.create().texOffs(u, v).addBox(x, resto - .02F, -2, larg, .03F, 4).texOffs(u2, vv).addBox(x, resto + .02F, -2, larg, .02F, 4, new CubeDeformation(.25F, .22F, .25F)), PartPose.ZERO);
-    }
-
-    private static CubeListBuilder pedaco(int u, int v, int u2, int v2, int x, int larg, int y, int linha, int alto, float folga) {
-        float sobra = alto == 1 ? .30F : 0;
-        return CubeListBuilder.create().texOffs(u, v + linha).addBox(x, y, -2, larg, alto, 4, new CubeDeformation(folga, sobra, folga))
-                .texOffs(u2, v2 + linha).addBox(x, y, -2, larg, alto, 4, new CubeDeformation(.25F + folga, sobra, .25F + folga));
     }
 
     static float rad(float g) {
@@ -202,10 +175,6 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
             girar(leftArm, m.esquerdo);
             rightLeg.xRot = rad(m.pernas[0]);
             leftLeg.xRot = rad(m.pernas[1]);
-            dobrar(rightArm, m.dobra, 0, 1);
-            dobrar(leftArm, m.dobra, 2, 1);
-            dobrar(rightLeg, m.joelho, 0, 0);
-            dobrar(leftLeg, m.joelho, 1, 0);
             float r = m.respira;
             head.y = body.y = -0.55F * r;
             rightArm.y = leftArm.y = 2 - 0.55F * r;
@@ -224,22 +193,6 @@ public class Boneco extends HumanoidMobRenderer<Zombie, Boneco.Modelo> {
                 p.xScale = v[6]; p.yScale = v[7]; p.zScale = v[8];
                 p.visible = v[7] > 0.01F;
             });
-        }
-
-        /** g[i] = quanto dobra para a frente; g[i + 1] = para o lado (só no braço) */
-        private static void dobrar(ModelPart p, float[] g, int i, int lado) {
-            ModelPart d = p.getChild("d0");
-            float a = g == null ? 0 : g[i], b = g == null || lado == 0 ? 0 : g[i + 1];
-            boolean dobra = Math.abs(a) + Math.abs(b) > .8F;
-            p.skipDraw = dobra;
-            for (String n : new String[]{"manga", "calca"}) if (p.hasChild(n)) p.getChild(n).visible = !dobra;
-            d.visible = dobra;
-            if (!dobra) return;
-            for (int k = 1; k <= FATIAS + 1; k++) {
-                d = d.getChild("d" + k);
-                d.xRot = rad(a) / (FATIAS + 1);
-                d.zRot = rad(b) / (FATIAS + 1);
-            }
         }
 
         private static void girar(ModelPart p, float[] g) {

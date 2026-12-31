@@ -82,10 +82,9 @@ Referência analisada: vídeo de 2 min num corredor de escola, com duas garotas 
 - Símbolo na cabeça só 3 ou 4 vezes no vídeo. Braço do Shed só quando entrega ou pega algo.
 - Humor pela conversa: frases curtas, uma emendando na outra, repetindo a palavra da piada.
 
-## Braço com COTOVELO (referência de 31/12, pedido do usuário: "quero essa movimentação")
-- O boneco dobra no cotovelo e no joelho (`dobra` e `joelho` na cena; `Boneco.dobravel`). Ligar com `Brilho.calma = 1; Brilho.mola = (13., 1.0); Brilho.quieto = 1` e usar as poses de `COT` (`ponta_d`, `ponta_e`, `solto_2`, `oferta_d`, `maozinhas`, `no_peito`, `abertos`, `festa_2`, `cintura_2`, `carrega`, `le_2`, `abraco_2`, `cabeca_2`).
-- UM braço faz o gesto; o outro fica solto e aberto (uns 30 graus). O braço chega em menos de meio segundo, sem balançar, e fica PARADO até a frase acabar.
-- Só a cabeça marca as palavras (inclina 3 a 7 graus). Vergonha = `maozinhas` na frente da boca. Alegria = `festa_2`.
-- Objeto na mão: `mao_de(quadro, lado)` já conta ombro e cotovelo.
+## Braço: NUNCA dobrar (pedido do usuário em 31/12)
+- Cotovelo e joelho dobrando foram testados e VETADOS: "parece coisa de creepypasta, não faz mais". Braço e perna sempre retos, bloco inteiro. Nunca usar `dobra` nem `joelho` na cena.
+- Do vídeo de referência fica só o ritmo: `Brilho.calma = 1; Brilho.mola = (13., 1.0); Brilho.quieto = 1`. UM braço faz o gesto, o outro solto e aberto; chega em menos de meio segundo e fica PARADO até a frase acabar. Só a cabeça marca as palavras.
+- Poses retas: `ponta_d`, `ponta_e`, `solto_2`, `oferta_d`, `maozinhas`, `no_peito`, `abertos`, `festa_2`, `cintura_2`, `carrega`, `le_2`, `abraco_2`, `cabeca_2`. Objeto na mão: `mao_de(quadro, lado)`.
 - Trilha: `trilha.py` (instrumentos gravados, partitura própria ou domínio público); grava `musica.wav` e o `finalizar.py` mistura sozinho.
 - Luz de tocha e lanterna deixa roupa branca laranja: XLIGHT_R .72, XLIGHT_B 1.42 e tons [.82, .99, 1.30].

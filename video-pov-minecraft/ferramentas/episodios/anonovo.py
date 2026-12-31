@@ -1,4 +1,4 @@
-"""AVENTURAS DE JUCA, MEL E SHED · Ano Novo: O JUCA SOLTOU TUDO ANTES. Movimento novo: cotovelo, um braço por vez, parado."""
+"""AVENTURAS DE JUCA, MEL E SHED · Ano Novo: O JUCA SOLTOU TUDO ANTES. Um braço por vez, reto e parado."""
 import sys; sys.path.insert(0, __file__.rsplit('/', 2)[0])
 from brilhante import *
 from cenario import Mundo
@@ -47,7 +47,7 @@ juca.inclina = [(0, 0), (7, 5), (12.3, -6), (15.4, 7), (19.9, 5), (22, -5), (27.
 juca.gestos = [(4.5, 7.9, 'carrega'), (7.95, 9.4, 'cintura_2'), (9.5, 12.2, 'solto_2'), (12.25, 15.2, 'ponta_e'), (15.3, 17.2, 'abertos'), (19.6, 24.5, 'le_2'), (24.6, 27.2, 'abertos'), (27.25, 28.1, 'no_peito'), (31.3, 32.4, 'cabeca_2'), (36.05, 38.4, 'cabeca_2'), (38.5, 44.2, 'festa_2'), (44.3, 47.8, 'solto_2'), (47.85, 50.8, 'festa_2'), (50.9, 52.9, 'solto_2'), (52.95, 56.1, 'abraco_2'), (62.3, 63.0, 'cintura_2'), (63.05, 67, 'festa_2')]
 juca.vivo = [(4.6, T['pilha']), (T['papel'], T['cai']), (T['ih'], T['conta']), (T['fogos'], T['pedido']), (T['foguete'], T['fim'])]; juca.cor = [(0, .15), (999, .25)]; juca.feliz = [(8.2, 9.3), (16.4, 17.2), (27.3, 28.1), (49.2, 50.6), (54.0, 56.1)]
 def senta_f(t, k, r):
-    if T['foguete'] <= t < T['fim']: r['pernas'] = [-66, -66]; r['joelho'] = [58, 58]; u = max(0, t - 63.05); r['tomba'] = [0, 9 * S(u * 7) * min(1, u), 10 * S(u * 9) * min(1, u * 2), 0, 0, 0]; r['p'][1] -= .55
+    if T['foguete'] <= t < T['fim']: r['pernas'] = [-70, -70]; u = max(0, t - 63.05); r['tomba'] = [0, 9 * S(u * 7) * min(1, u), 10 * S(u * 9) * min(1, u * 2), 0, 0, 0]; r['p'][1] -= .55
 juca.extra = senta_f; juca.andar = True
 # ---- Shed
 VS = boneca(SA, U(sk / 'voce/skin.png', 'shed', False, '#f8d2b8', cabelo='shed', baixo='#d8d2c4'), 'shed3', '#f4cbb0', '#4a4258', semente=44); shed = brilho(ep, 'shed', VS, luz=13); shed.voz = 'eu'

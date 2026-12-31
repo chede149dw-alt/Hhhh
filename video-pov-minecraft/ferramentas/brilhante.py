@@ -16,13 +16,12 @@ GESTOS.update(larga=lambda t: ([-10, 0, 82], [-10, 0, -82]), deboche=lambda t: (
     emburra=lambda t: ([-52, -46, -4], [-40, 48, 4]), vergonha=lambda t: ([-38, -42, -5], [-33, 42, 5]), caidos=lambda t: ([4, 0, 26 + 3 * S(t * 2.4)], [4, 0, -26 - 3 * S(t * 2.4)]),
     cabeca=lambda t: ([-154 + 15 * S(t * 12), 0, -20 - 8 * S(t * 12)], [-154 - 15 * S(t * 12), 0, 20 - 8 * S(t * 12)]), socorro=lambda t: ([-12, 0, 128 + 24 * S(t * 15)], [-12, 0, -128 + 24 * S(t * 15)]),
     dedo=lambda t: ([-10, 0, 38], [-14, 0, -140 + 13 * S(t * 10)]), pede=lambda t: ([-62 + 4 * S(t * 3), 10, 8], [-6, 0, -36]), festa=lambda t: ([-10, 0, 132 + 11 * S(t * 9)], [-10, 0, -132 + 11 * S(t * 9)]), nina=lambda t: ([-10, 0, 74 + 13 * S(t * 2.4)], [-10, 0, -74 + 13 * S(t * 2.4)]))
-# COTOVELO (vídeo de referência de 31/12): pose -> (direito p/ frente, direito p/ o lado, esquerdo p/ frente, esquerdo p/ o lado). Sem entrada aqui, o braço fica reto.
-# Regra do estilo: UM braço faz o gesto, o outro fica solto e aberto; chega em menos de meio segundo e fica PARADO até a frase acabar. Só a cabeça marca as palavras.
-COT = {}
-def pose(nome, d, e, cot): GESTOS[nome] = lambda t: (list(d), list(e)); COT[nome] = cot
-S_D, S_E = [2, 0, 30], [2, 0, -30]          # braço solto, aberto e com o cotovelo quase reto
-pose('ponta_d', [-14, 0, 62], S_E, (-34, 74, -10, 0)); pose('ponta_e', S_D, [-14, 0, -62], (-10, 0, -34, -74)); pose('solto_2', [2, 0, 26], [2, 0, -26], (-12, 0, -12, 0)); pose('oferta_d', [-26, 0, 40], S_E, (-62, 0, -10, 0)); pose('oferta_e', S_D, [-26, 0, -40], (-10, 0, -62, 0))
-pose('maozinhas', [-46, -34, 0], [-46, 34, 0], (-96, 0, -96, 0)); pose('no_peito', [-20, -38, 6], [-20, 38, -6], (-92, 0, -92, 0)); pose('abertos', [-12, 0, 58], [-12, 0, -58], (-30, 18, -30, -18)); pose('festa_2', [-8, 0, 128], [-8, 0, -128], (-10, 26, -10, -26)); pose('cintura_2', [22, 0, 50], [22, 0, -50], (-20, -92, -20, 92)); pose('carrega', [-34, -4, 4], [-34, 4, -4], (-58, 0, -58, 0)); pose('le_2', [-30, -16, 0], [-30, 16, 0], (-76, 0, -76, 0)); pose('abraco_2', [-52, 0, 44], [-52, 0, -44], (-34, -62, -34, 62)); pose('cabeca_2', [-20, 0, 104], [-20, 0, -104], (-40, 92, -40, -92)); pose('corre_2', [0, 0, 10], [0, 0, -10], (-78, 0, -78, 0))
+# Poses do vídeo de referência de 31/12, com o braço RETO. O usuário vetou cotovelo e joelho dobrando ("parece creepypasta"): nunca mais usar.
+# Regra: UM braço faz o gesto, o outro fica solto e aberto; chega em menos de meio segundo e fica PARADO até a frase acabar. Só a cabeça marca as palavras.
+def pose(nome, d, e): GESTOS[nome] = lambda t: (list(d), list(e))
+S_D, S_E = [2, 0, 30], [2, 0, -30]
+pose('ponta_d', [-12, 0, 122], S_E); pose('ponta_e', S_D, [-12, 0, -122]); pose('solto_2', [2, 0, 24], [2, 0, -24]); pose('oferta_d', [-50, 0, 26], S_E); pose('oferta_e', S_D, [-50, 0, -26])
+pose('maozinhas', [-46, -42, -5], [-40, 43, 5]); pose('no_peito', [-38, -42, -5], [-33, 42, 5]); pose('abertos', [-12, 0, 62], [-12, 0, -62]); pose('festa_2', [-8, 0, 132], [-8, 0, -132]); pose('cintura_2', [-6, 0, 40], [-6, 0, -40]); pose('carrega', [-62, -8, 2], [-62, 8, -2]); pose('le_2', [-60, -14, 0], [-60, 14, 0]); pose('abraco_2', [-34, 0, 62], [-34, 0, -62]); pose('cabeca_2', [-150, 0, -18], [-150, 0, 18])
 def mao_de(r, lado='direito', d=9.2, tam=1.):
     """onde está a mão, já com ombro e cotovelo: serve para prender o que ela segura"""
     def rot(v, x, y, z):          # mesma ordem do jogo: x, depois y, depois z
@@ -49,11 +48,6 @@ class Brilho(Ator):
         i = bisect.bisect_right([a for a, _ in s.batidas], t) - 1
         if i < 0: return 0
         a = s.batidas[i][0]; ant = s.lados[i - 1] if i and a - s.batidas[i - 1][0] < 1.2 else 0; x = ant + (s.lados[i] - ant) * (suave(t, a, a + .55) if s.calma else encaixa(t - a, 13, 9)); return (1 - .60 * s.calma) * x * (1 - suave(t, a + .55, a + 1.1 + .6 * s.calma))
-    def cotovelo(s, t):
-        d = (-8, 0, -8, 0)
-        for j, (a, b, n) in enumerate(s.gestos):
-            if a <= t < (b if j + 1 == len(s.gestos) or s.gestos[j + 1][0] - b > .40 else s.gestos[j + 1][0]): d = COT.get(n, (0, 0, 0, 0))
-        return list(d)
     def alvo(s, t, i):
         """onde o braço i (0 = direito, 1 = esquerdo) quer estar. A pose vale até a próxima começar: o braço vai direto de uma para a outra, sem cair no meio"""
         d = [-6, 0, 15] if i == 0 else [-6, 0, -15]
@@ -73,14 +67,6 @@ class Brilho(Ator):
                 s.mov[i].append(list(x))
                 for m in range(M):
                     al = s.alvo(max(0, t + m * h - (.055 if i else 0)), i); v = [q + h * (W * W * (o - y) - 2 * Z_ * W * q) for q, o, y in zip(v, al, x)]; x = [y + h * q for y, q in zip(x, v)]
-        s.dob = []
-        if COT and s.mola:
-            x, v = s.cotovelo(0), [0.] * 4
-            for k in range(ep.N + 2):
-                t = k / QPS
-                if any(abs(t - c) < .5 / QPS for c in ep.cortes): x, v = s.cotovelo(t), [0.] * 4
-                s.dob.append(list(x))
-                for m in range(M): al = s.cotovelo(max(0, t + m * h - .03)); v = [q + h * (W * W * (o - y) - 2 * Z_ * W * q) for q, o, y in zip(v, al, x)]; x = [y + h * q for y, q in zip(x, v)]
     def braco(s, t, fala):
         k = min(len(s.mov[0]) - 1, max(0, round(t * QPS))); return list(s.mov[0][k]), list(s.mov[1][k])
     def quadro(s, ep, t, k):
@@ -88,9 +74,6 @@ class Brilho(Ator):
         if r is SUMIDO: return r
         p, l = s.pulso(t), s.lado(t); rx, ry = vetor(t, s.olha); f = s.fase * 3; pe = r['pecas']
         r['cabeca'] = [rx + 7.5 * p - 2 + ruido(t, f + 1) * 1.1, ry + ruido(t, f + 2) * 1.6 + l * .35, vetor(t, s.inclina) + l + 1.2 * S(t * .9 + f)]; r['p'][1] += .032 * p
-        if s.dob:
-            r['dobra'] = list(s.dob[min(len(s.dob) - 1, k)]); v = s.vel[min(k, len(s.vel) - 1)]
-            if v > .3: fo, ps = suave(v, .3, 2.5), s.passo[min(k, len(s.passo) - 1)]; r['joelho'] = [62 * fo * max(0, S(ps - 1.9)), 62 * fo * max(0, S(ps - 1.9 + math.pi))]          # joelho dobra quando a perna volta
         for n in ('boca', 'dentes', 'sobD', 'sobE', 'gota'): pe[n] = NADA
         if 'tomba' not in r: r['tomba'] = [1.6 * p, 0, l * .45, 0, 0, 0]          # o corpo inteiro deita junto com os braços
         return r

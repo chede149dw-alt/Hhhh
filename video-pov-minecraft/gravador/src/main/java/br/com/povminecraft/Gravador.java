@@ -109,8 +109,6 @@ public class Gravador implements ClientModInitializer {
         double[] p;
         float giro;
         float[] cabeca, direito, esquerdo, pernas;
-        /** Cotovelos: direito para a frente e para o lado, esquerdo para a frente e para o lado. Joelhos: direito, esquerdo. */
-        float[] dobra, joelho;
         /** Deitar ou cair: giros em graus e deslocamento, a partir dos pés. */
         float[] tomba;
         /** Força dos olhos e luzes, de 0 a 1. */
