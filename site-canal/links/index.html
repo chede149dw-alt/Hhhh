@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Juca, Mel e Shed</title>
-<meta name="claude:search" content="Página de links para colocar na bio das redes sociais de um canal de animação em Minecraft. Mostra a foto dos personagens e botões grandes para TikTok, Instagram e YouTube. Também conhecida como link na bio ou árvore de links.">
+<meta name="claude:search" content="Página de links para colocar na bio das redes sociais de um canal de animação em Minecraft. Mostra a foto dos personagens e um botão grande para o TikTok. Também conhecida como link na bio ou árvore de links.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -28,11 +28,11 @@ i{width:12px;height:12px;border:solid #d81b60;border-width:4px 4px 0 0;transform
 <nav id="n"></nav>
 </main>
 <script>{
-// troque aqui o @ e o endereço de cada rede
+// o @ e o endereço de cada rede; quem está sem endereço não aparece
 const L=[
- ['Seguir no TikTok','@seu_usuario','https://www.tiktok.com/','<rect width="44" height="44" fill="#111"/><path d="M24 9v19a5 5 0 1 1-5-5" fill="none" stroke="#25f4ee" stroke-width="5" transform="translate(-1.5 -1)"/><path d="M24 9v19a5 5 0 1 1-5-5M24 10c1 5 4 7 8 7" fill="none" stroke="#fe2c55" stroke-width="5" transform="translate(1.5 1)"/><path d="M24 9v19a5 5 0 1 1-5-5M24 10c1 5 4 7 8 7" fill="none" stroke="#fff" stroke-width="4.4"/>'],
- ['Seguir no Instagram','@seu_usuario','https://www.instagram.com/','<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb13b"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="44" height="44" fill="url(#g)"/><rect x="10" y="10" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="22" cy="22" r="6" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="29.500" cy="14.500" r="1.900" fill="#fff"/>'],
- ['Se inscrever no YouTube','@seu_canal','https://www.youtube.com/','<rect width="44" height="44" fill="#f00"/><path d="M17 13l15 9-15 9z" fill="#fff"/>']
+ ['Seguir no TikTok','@sr._cheddar','https://www.tiktok.com/@sr._cheddar','<rect width="44" height="44" fill="#111"/><path d="M24 9v19a5 5 0 1 1-5-5" fill="none" stroke="#25f4ee" stroke-width="5" transform="translate(-1.5 -1)"/><path d="M24 9v19a5 5 0 1 1-5-5M24 10c1 5 4 7 8 7" fill="none" stroke="#fe2c55" stroke-width="5" transform="translate(1.5 1)"/><path d="M24 9v19a5 5 0 1 1-5-5M24 10c1 5 4 7 8 7" fill="none" stroke="#fff" stroke-width="4.4"/>'],
+ ['Seguir no Instagram','','','<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb13b"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="44" height="44" fill="url(#g)"/><rect x="10" y="10" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="22" cy="22" r="6" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="29.500" cy="14.500" r="1.900" fill="#fff"/>'],
+ ['Se inscrever no YouTube','','','<rect width="44" height="44" fill="#f00"/><path d="M17 13l15 9-15 9z" fill="#fff"/>']
 ];
-document.getElementById('n').innerHTML=L.map(([t,a,u,s])=>`<a href="${u}"><svg viewBox="0 0 44 44" aria-hidden="true">${s}</svg><div><b>${t}</b><span>${a}</span></div><i></i></a>`).join('');
+document.getElementById('n').innerHTML=L.filter(l=>l[2]).map(([t,a,u,s])=>`<a href="${u}"><svg viewBox="0 0 44 44" aria-hidden="true">${s}</svg><div><b>${t}</b><span>${a}</span></div><i></i></a>`).join('');
 }</script></body></html>
