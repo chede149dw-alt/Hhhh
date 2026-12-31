@@ -139,7 +139,10 @@ def luna_extras(t):
 def vulto(p, skin, nome='vulto'):
     """a personagem inteira em preto: serve de sombra na parede, com o corpo, o cabelo e o braço de verdade"""
     im = dobro(skin).convert('RGBA'); a = im.split()[3]; o = Image.new('RGBA', im.size, (5, 1, 5, 255)); o.putalpha(a.point(lambda q: 255 if q > 20 else 0)); q = p / f'{nome}_skin.png'; o.save(q)
-    def extras(t): t.peca('saia', 'corpo', '#050105', (-5, 9, -3.4), (10, 5.5, 6.8), infla=0); t.peca('saia2', 'corpo', '#050105', (-4.5, 7, -2.8), (9, 3, 5.6), infla=0); t.peca('cabelo', 'cabeca', '#050105', (-4.4, -7, 2.4), (8.8, 13, 2.4), infla=0); t.peca('cabelo2', 'cabeca', '#050105', (-3.9, 5.5, 2.6), (7.8, 7.5, 2.0), infla=0)
+    def extras(t):
+        t.peca('saia', 'corpo', '#050105', (-5.6, 10.5, -3), (11.2, 4, 6), infla=0); t.peca('saia2', 'corpo', '#050105', (-4.7, 8, -2.6), (9.4, 3, 5.2), infla=0)
+        for n, x in (('D', -5.2), ('E', 3.6)): t.peca('mecha' + n, 'cabeca', '#050105', (x, -6, -1), (1.6, 10, 2), infla=0)          # cabelo comprido dos dois lados do rosto
+        for n, x in (('F', -4.7), ('G', 3.5)): t.peca('mecha' + n, 'cabeca', '#050105', (x, 3.5, -1), (1.2, 3, 2), infla=0)
     v = boneca(p, q, nome, '#050105', '#050105', extras, 77); v['luz'] = 0; v['apagado'] = True; return v
 def cozinheiro_extras(t):
     """chapéu de cozinheiro e avental"""

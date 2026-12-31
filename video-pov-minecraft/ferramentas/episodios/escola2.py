@@ -28,7 +28,7 @@ P(T['mural'], T['senta'], [(57.3, a_(-.2, 1.55, 1.7)), (63.0, a_(-.3, 1.55, 1.35
 P(T['senta'], T['faca'], [(63.0, a_(-.5, 1.42, 4.3)), (68.5, a_(-.45, 1.42, 3.8))], [(63.0, a_(.05, 1.12, -.5)), (68.5, a_(.05, 1.15, -.6))], [(63.0, 60), (68.5, 54)], .2)
 P(T['faca'], T['volta'], [(68.5, a_(3.75, 1.95, -2.55)), (71.9, a_(3.65, 1.92, -2.6))], a_(2.15, 1.02, -3.12), [(68.5, 40), (71.9, 36)], .1)
 P(T['volta'], T['somb'], [(71.9, a_(-.55, 1.30, 3.3)), (77.0, a_(-.5, 1.30, 2.9))], [(71.9, a_(.15, 1.10, 0)), (77.0, a_(.12, 1.14, 0))], [(71.9, 52), (77.0, 48)], .2)
-P(T['somb'], T['dia'], [(77.0, a_(.25, 1.78, .55)), (81.3, a_(.75, 1.76, .5))], [(77.0, a_(4.4, 1.28, .22)), (81.3, a_(4.4, 1.38, .22))], [(77.0, 50), (81.3, 47)], .2)
+P(T['somb'], T['dia'], [(77.0, a_(.25, 1.78, .55)), (81.3, a_(.70, 1.70, .3))], [(77.0, a_(4.4, 1.32, .18)), (81.3, a_(4.4, 1.48, .20))], [(77.0, 54), (81.3, 50)], .2)
 P(T['dia'], T['ele'], [(85.0, s_(3.55, 1.35, .15)), (90.2, s_(3.70, 1.30, .45))], [(85.0, s_(4.85, .75, 1.75)), (90.2, s_(4.85, .78, 1.75))], [(85.0, 56), (90.2, 48)], M)
 P(T['ele'], T['mel'], [(90.2, s_(2.4, 1.36, .75)), (94.2, s_(2.35, 1.35, .55))], [(90.2, s_(1.52, 1.10, -1.7)), (94.2, s_(1.50, 1.12, -1.7))], [(90.2, 58), (94.2, 54)], M)
 P(T['mel'], T['bilhete'], [(94.2, s_(2.75, 1.58, .35)), (99.0, s_(2.95, 1.55, .6))], [(94.2, s_(4.75, 1.15, 2.3)), (99.0, s_(4.7, 1.20, 2.3))], [(94.2, 62), (99.0, 56)], M)
@@ -113,15 +113,15 @@ for n, f, m_ in (('pr', prato, 0), ('ft', fatia, 1)):
     z, c = (0, .27) if not m_ else (.045, .18); pecinhas(n + 'a', 'white_concrete', [(0, 0, 0, .40, .018, .40)], f); pecinhas(n + 'b', 'pink_concrete', [(0, .055, z, .17, .085, c), (0, .165, z, .17, .085, c)] + ([(.05, .03, -.12, .05, .035, .05), (-.04, .03, -.15, .03, .03, .03)] if m_ else []), f); pecinhas(n + 'c', 'white_wool', [(0, .11, z, .175, .03, c + .005), (0, .222, z, .18, .035, c + .01)], f); pecinhas(n + 'd', 'red_concrete', [(0, .265, z + .05, .055, .055, .055)], f)
 MU = escola.desenhos(SA, dict(shed=sk / 'voce/skin.png', nina=NS / 'nina.png', azul=NS / 'azul.png', juca=sk / 'poderes/juca-skin.png'), 88, 32); MU['luz'] = 13; ep.objeto('mural', MU, lambda t, k: parado(a_(-1.62, 1.78, -3.96), 0, dict(mur=[0, 0, 0, 0, 0, 0, 1, 1, 1])) if T['entra'] <= t < T['dia'] else None)
 SB = escola.vulto(SA, SA / 'u_luna.png')
-def braco_somb(t): u = suave(t, 77.5, 80.0); return -28 - 142 * u + 3 * S(t * 2.4) + 95 * min(1, max(0, (t - 81.02) / .16))
-def sombra_(t, k):          # de lado, encostada na parede: o corpo dela de verdade, todo preto
+def braco_somb(t): u = suave(t, 77.4, 80.2); return 14 + 138 * u + 3 * S(t * 2.4) - 90 * min(1, max(0, (t - 81.02) / .16))
+def sombra_(t, k):          # de frente, encostada na parede: o corpo dela de verdade, todo preto
     if not T['somb'] <= t < T['dia']: return None
-    u = suave(t, 77.5, 80.2); r = luna.quadro(ep, t, k); return dict(r, p=list(a_(4.45, 0, .05)), giro=14, cabeca=[6 - 8 * u, 0, 3 * u], direito=[braco_somb(t), 0, 4], esquerdo=[8 - 6 * u, 0, -5], pernas=[-7, 9], tomba=[2 - 5 * u, 0, 0, 0, 0, 0], pecas={n: E(1) for n in ('saia', 'saia2', 'cabelo', 'cabelo2')})
+    u = suave(t, 77.4, 80.2); r = luna.quadro(ep, t, k); return dict(r, p=list(a_(4.5, 0, .32)), giro=90, cabeca=[4, 0, -10 * u], direito=[0, 0, braco_somb(t)], esquerdo=[0, 0, -13], pernas=[0, 0], tomba=[0, 0, 0, 0, 0, 0], pecas={n: E(1) for n in ('saia', 'saia2', 'mechaD', 'mechaE', 'mechaF', 'mechaG')})
 ep.objeto('sombra', SB, sombra_)
 def faca_somb(t):
     if not T['somb'] <= t < T['dia']: return None
-    d = braco_somb(t); q = math.radians(d); g = math.radians(14); fr = .66 * math.sin(-q); lx, lz = -math.cos(g) * .34, -math.sin(g) * .34; p = a_(4.45, 1.38 - .66 * math.cos(q), .05); return [p[0] + lx - math.sin(g) * fr, p[1], p[2] + lz + math.cos(g) * fr], 14, [d + 58, 0, 0, 0, 0, 0]
-pecinhas('somb_f', 'black_concrete', [(0, -.40, 0, .03, .52, .13), (0, -.70, .025, .03, .12, .08), (0, -.02, 0, .05, .24, .08), (0, -.14, 0, .05, .04, .17)], faca_somb, 0)
+    d = braco_somb(t); q = math.radians(d); return a_(4.5, 1.38 - .62 * math.cos(q), .32 - .32 - .62 * math.sin(q)), 90, [0, 0, d + 14 * suave(t, 77.4, 80.2), 0, 0, 0]
+pecinhas('somb_f', 'black_concrete', [(0, -.02, 0, .055, .22, .05), (0, -.13, 0, .17, .04, .06), (.01, -.36, 0, .12, .42, .03), (.03, -.60, 0, .08, .08, .03), (.045, -.66, 0, .045, .06, .03)], faca_somb, 0)
 BA = escola.bilhete(SA, 'bil1', ('lição lá', 'em casa?', 'tem BOLO')); BB = escola.bilhete(SA, 'bil2', ('Mel...', 'quer um', 'pedaço?'))
 ep.objeto('bil1', BA, lambda t, k: parado([a + b for a, b in zip(frente(juca, t, .66, 1.16), (0, 0, .28))], 262, dict(fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])) if T['convite'] <= t < T['fora'] else None)
 ep.objeto('bil2', BB, lambda t, k: dict(parado(s_(4.78, 1.10, 1.98), 162, dict(fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])), tomba=[-26, 0, 0, 0, 0, 0]) if t >= 98.3 else None)
