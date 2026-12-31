@@ -88,3 +88,7 @@ Referência analisada: vídeo de 2 min num corredor de escola, com duas garotas 
 - Poses retas: `ponta_d`, `ponta_e`, `solto_2`, `oferta_d`, `maozinhas`, `no_peito`, `abertos`, `festa_2`, `cintura_2`, `carrega`, `le_2`, `abraco_2`, `cabeca_2`. Objeto na mão: `mao_de(quadro, lado)`.
 - Trilha: `trilha.py` (instrumentos gravados, partitura própria ou domínio público); grava `musica.wav` e o `finalizar.py` mistura sozinho.
 - Luz de tocha e lanterna deixa roupa branca laranja: XLIGHT_R .72, XLIGHT_B 1.42 e tons [.82, .99, 1.30].
+
+## Cabeça e corpo ao falar (medido no vídeo de referência, pedido do usuário)
+- `Brilho.firme = 1` (padrão). NUNCA balançar cabeça ou corpo de um lado para o outro a cada palavra: ele reclamou que "tomba pro lado, tomba pro outro" e parece tremedeira.
+- Falando: um "sim" pequeno e contínuo com a cabeça (2 graus, 2,7 por segundo). Calada: cabeça parada. Inclinar para o lado só devagar e ficar. Corpo sempre parado, só respira.

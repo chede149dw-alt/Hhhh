@@ -49,9 +49,9 @@ class Brilho(Ator):
         for i, (t, f) in enumerate(s.batidas): l = -l if r.random() < .72 else l; s.lados.append(l * r.uniform(3.5, 8.5) * (1.2 if f > 1 else 1))
         s.molas(ep)
     def aceno(s, t):
-        """a frase inteira vira um movimento só: entra e sai devagar, sem marcar palavra por palavra"""
+        """1 enquanto a pessoa fala, 0 calada; entra e sai macio"""
         x = 0
-        for a, b in s.frases: x = max(x, suave(t, a - .15, a + .45) * (1 - suave(t, b, b + .7)))
+        for a, b in s.frases: x = max(x, suave(t, a - .10, a + .25) * (1 - suave(t, b + .10, b + .55)))
         return x
     def pulso(s, t): return (1 - .72 * s.calma) * sum(f * golpe(t - a, .075 + .13 * s.calma) for a, f in s.batidas if 0 <= t - a < .6 + .6 * s.calma)
     def lado(s, t):
@@ -87,7 +87,7 @@ class Brilho(Ator):
         r0 = r['p'][1]; p, l = s.pulso(t), s.lado(t); rx, ry = vetor(t, s.olha); f = s.fase * 3; pe = r['pecas']
         r['cabeca'] = [rx + 7.5 * p - 2 + ruido(t, f + 1) * 1.1, ry + ruido(t, f + 2) * 1.6 + l * .35, vetor(t, s.inclina) + l + 1.2 * S(t * .9 + f)]; r['p'][1] += .032 * p
         if s.firme:
-            w = s.aceno(t); r['cabeca'] = [rx - 2 + 1.6 * w + w * .9 * S(t * 2.6 + f) + .35 * S(t * .7 + f), ry + .4 * S(t * .5 + f), vetor(t, s.inclina) * .45]; r['p'][1] = r0; r.setdefault('tomba', [0, 0, 0, 0, 0, 0])
+            w = s.aceno(t); r['cabeca'] = [rx - 2 + 2.2 * w * S(t * 2 * math.pi * 2.7 + f), ry + .5 * S(t * .5 + f), vetor(t, s.inclina) * .5 + .8 * S(t * .45 + f)]          # medido na referência: falando, um "sim" de 2 graus, 2,7 vezes por segundo; para o lado quase nada; corpo parado; r['p'][1] = r0; r.setdefault('tomba', [0, 0, 0, 0, 0, 0])
         for n in ('boca', 'dentes', 'sobD', 'sobE', 'gota'): pe[n] = NADA
         if 'tomba' not in r: r['tomba'] = [0 if s.firme else 1.6 * p, 0, l * .45, 0, 0, 0]          # o corpo inteiro deita junto com os braços
         return r
