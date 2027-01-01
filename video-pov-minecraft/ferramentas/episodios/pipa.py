@@ -254,11 +254,11 @@ if JOGO:                                  # a pétala do jogo ignora o impulso: 
         for i, (t0, x, y, z, vx, vy, vz, h) in enumerate(PET):
             vida = 3 * (.7 + .6 * (h % 100) / 100); u = t - t0
             if not 0 <= u < vida: continue
-            n = u * 20; f = (1 - .86 ** n) / .14; g = .13 * (.8 + .4 * (h // 100 % 100) / 100) * 1.25 * min(1, 3 * (1 - u / vida)); yy = y + vy * f - .02 * n
+            n = u * 20; f = (1 - .86 ** n) / .14; g = .13 * (.8 + .4 * (h // 100 % 100) / 100) * .80 * min(1, 3 * (1 - u / vida)); yy = y + vy * f - .02 * n
             if yy < .05: continue
-            pe[f'g{i}'] = peca_em(x + vx * f - PX, yy, z + vz * f - PZ, 2 * g, 2 * g, .03, (h % 360) + 70 * u, (h // 360 % 360) + 90 * u, (h // 7 % 360) + 50 * u)
+            pe[f'g{i}'] = peca_em(x + vx * f - PX, yy, z + vz * f - PZ, 2 * g, 2 * g, .012, (h % 360) + 70 * u, (h // 360 % 360) + 90 * u, (h // 7 % 360) + 50 * u)
         return parado((PX, -60, PZ), 0, pe) if pe else None
-    ep.objeto('petalas', bonecos.item_solto(SA, 'petalas', 'minecraft:pink_concrete_powder'), petalas)
+    ep.objeto('petalas', bonecos.item_solto(SA, 'petalas', 'minecraft:pink_wool'), petalas)
 # ---------------------------------------------------------------- som
 n_ = som.g.normal(0, 1, len(som.n)); som.seco += passa(n_, 'band', [260, 1100]) * som.curva((0, .003), (VENTO, .004), (9.6, .05), (12, .034), (20, .026), (30, .014), (CAI, .018), (CAI + .8, .07), (BATE, .085), (BATE + .1, .003), (DUR, .003)) * (.75 + .25 * np.sin(som.n * 2.1))
 j('random/pop', .1, .1); [vupt(som, t, .05, 400, 2600, .5) for t in (VENTO, 9.5)]; vupt(som, SOBE, .09, 300, 3000, .6); vupt(som, OLHA, .05, 200, 1800, .5); som.batida(SOBE + .05, .35, 60, .8); [j('block/azalea_leaves/break' + str(1 + i % 5), 12.5 + i * .16, .10) for i in range(7)]
@@ -289,8 +289,9 @@ ep.grava(SHADER + 'TM_EXPOSURE=1.45\nSUN_ANGLE=40\nATM_MORNING_I=1.20\nATM_NOON_
 if JOGO:
     cj = json.loads((SA / 'cena.json').read_text()); cj['mar'] = True
     for n, a in cj['atores'].items():
-        if a['visual'].get('item') and not n.startswith(('pipa', 'nuvem', 'arco')): a['visual']['apagado'] = True          # sem brilho próprio: quem ilumina é o sol do shader
+        if a['visual'].get('item') and not n.startswith(('pipa', 'nuvem', 'arco', 'petalas')): a['visual']['apagado'] = True          # sem brilho próprio: quem ilumina é o sol do shader
     (SA / 'cena.json').write_text(json.dumps(cj))
+    (SA / 'tons.json').write_text(json.dumps([[BATE, DUR + 1, .80, 1.0, 1.0, [1.05, 1.03, 1.0]]]))          # a queda é na sombra da árvore: clareia
     import zipfile; pk_ = SA / 'pacote/assets/minecraft/textures/block'; pk_.mkdir(parents=True, exist_ok=True); (SA / 'pacote/pack.mcmeta').write_text('{"pack": {"pack_format": 34, "description": "cores da cena"}}')          # cerejeira mais rosa, igual à do Blender
     with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z_, z_.open('assets/minecraft/textures/block/cherry_leaves.png') as f_: a_ = np.array(Image.open(f_).convert('RGBA'), float)
     a_[..., :3] *= (.97, .66, .86); Image.fromarray(a_.clip(0, 255).astype('uint8')).save(pk_ / 'cherry_leaves.png')
