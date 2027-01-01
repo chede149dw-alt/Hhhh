@@ -7,7 +7,7 @@ from escola import boneca, lugar
 import trilha
 Brilho.calma = 1; Brilho.mola = (14., 1.0); Brilho.quieto = 1
 CORES.update(mel=('#b23be0', .665), eu=('#e0314a', .60), juca=('#2aa35c', .665))
-import os; JOGO = bool(os.environ.get('JOGO'))         # JOGO=1: a mesma cena, bloco por bloco, para gravar dentro do Minecraft com shader
+import os, zlib; JOGO = bool(os.environ.get('JOGO'))         # JOGO=1: a mesma cena, bloco por bloco, para gravar dentro do Minecraft com shader
 DUR = 58.0; ep = Episodio('pipa', sys.argv[1], DUR, 12); som = ep.som; SA = ep.saida; j = som.do_jogo; R = ep.r
 FALAS = [('mel', .4, 'mel', .18, 1.88), ('eu', 2.7, 'eu', 0, 2.15), ('mel', 5.5, 'mel', 2.5, 5.3), ('eu', 14.2, 'eu', 3.25, 3.9), ('eu', 15.4, 'eu', 3.92, 4.75), ('mel', 16.8, 'mel', 5.72, 7.5), ('mel', 24.0, 'mel', 8.1, 10.8), ('eu', 27.6, 'eu', 5.25, 8.02), ('mel', 31.2, 'mel', 11.0, 13.27), ('eu', 36.9, 'eu', 8.53, 9.15), ('juca', 38.5, 'juca', .05, 2.5), ('eu', 45.1, 'eu', 9.9, 11.8), ('mel', 54.0, 'mel', 13.7, 14.95)]
 for f in FALAS: ep.fala(*f, .13, .08)
@@ -240,13 +240,25 @@ if JOGO:                                  # copia o mundo pronto, bloco por bloc
     ep.hora = [(0, int(os.environ.get('HORA', 3000)))]
 (SA / 'colorido.json').write_text(json.dumps(dict(shader=dict(onda=.30, sombra=(.53, .59, .74)), claro=1.14, raio=120, mar=-61.35, nuvem=-60 + 39, nevoa=[90, 260], nuvem_de=[40, 90], sem_sombra=['eu_e', 'eu_d'], item=dict(pipa_red=1.7, pipa=1.42, rab0=1.5, rab=1.25, flor=1.3, nuvem=1.18, arco=1.2, linha=1.2))))
 # ---------------------------------------------------------------- pétalas no vento e a explosão da queda
-def petala(t, x, y, z, vx, vy, vz): ep.ev(t, f'particula cherry_leaves {x:.2f} {y - 60:.2f} {z:.2f} {vx:.3f} {vy:.3f} {vz:.3f}')
+PET = []
+def petala(t, x, y, z, vx, vy, vz): PET.append((t, x, y, z, vx, vy, vz, zlib.crc32(f'{t}{x}'.encode()))) if JOGO and t >= BATE else ep.ev(t, f'particula cherry_leaves {x:.2f} {y - 60:.2f} {z:.2f} {vx:.3f} {vy:.3f} {vz:.3f}')
 for i in range(150): t = i * .07; petala(t, R.uniform(-4, 5), R.uniform(1.5, 5), R.uniform(1.5, 10), -.02 - .10 * (t > VENTO), -.02, 0)
 for i in range(70): t = VENTO + i * .025; petala(t, R.uniform(2, 6), R.uniform(.2, 3), R.uniform(1, 6), -R.uniform(.25, .5), R.uniform(.0, .10), 0)
 for i in range(60): t = 12.4 + i * .03; x, h, z = caminho(t); petala(t, x + R.uniform(-3, 3), h + R.uniform(1, 5), R.uniform(1, 5), R.uniform(-.1, .1), .02, 0)
 for i in range(200): t = BATE + R.uniform(0, .35); a = R.uniform(0, 6.28); f_ = i < 50; petala(t, PX + (R.choice((-1, 1)) * R.uniform(.75, 1.5) if f_ else R.uniform(-1.6, 1.6)), R.uniform(.3, 1.6), PZ + (R.uniform(1.1, 2.4) if f_ else R.uniform(2.6, 5)), (1 if f_ else 1) * math.cos(a) * R.uniform(.02, .22), R.uniform(.05, .34), math.sin(a) * R.uniform(.02, .2))
 for i in range(60): t = BATE + .6 + i * .1; petala(t, PX + R.uniform(-3, 3), R.uniform(2.5, 4.5), PZ + R.uniform(2.9, 6), 0, -.02, 0)
 for i in range(70): a = R.uniform(0, 6.28); petala(53.1 + R.uniform(0, .12), PX + .1, 1.0, PZ + 2.7, math.cos(a) * R.uniform(.05, .2), R.uniform(.1, .3), abs(math.sin(a)) * .15)
+if JOGO:                                  # a pétala do jogo ignora o impulso: na queda elas são objetos, com a mesma conta do Blender
+    def petalas(t, k):
+        pe = {}
+        for i, (t0, x, y, z, vx, vy, vz, h) in enumerate(PET):
+            vida = 3 * (.7 + .6 * (h % 100) / 100); u = t - t0
+            if not 0 <= u < vida: continue
+            n = u * 20; f = (1 - .86 ** n) / .14; g = .13 * (.8 + .4 * (h // 100 % 100) / 100) * 1.25 * min(1, 3 * (1 - u / vida)); yy = y + vy * f - .02 * n
+            if yy < .05: continue
+            pe[f'g{i}'] = peca_em(x + vx * f - PX, yy, z + vz * f - PZ, 2 * g, 2 * g, .03, (h % 360) + 70 * u, (h // 360 % 360) + 90 * u, (h // 7 % 360) + 50 * u)
+        return parado((PX, -60, PZ), 0, pe) if pe else None
+    ep.objeto('petalas', bonecos.item_solto(SA, 'petalas', 'minecraft:pink_concrete_powder'), petalas)
 # ---------------------------------------------------------------- som
 n_ = som.g.normal(0, 1, len(som.n)); som.seco += passa(n_, 'band', [260, 1100]) * som.curva((0, .003), (VENTO, .004), (9.6, .05), (12, .034), (20, .026), (30, .014), (CAI, .018), (CAI + .8, .07), (BATE, .085), (BATE + .1, .003), (DUR, .003)) * (.75 + .25 * np.sin(som.n * 2.1))
 j('random/pop', .1, .1); [vupt(som, t, .05, 400, 2600, .5) for t in (VENTO, 9.5)]; vupt(som, SOBE, .09, 300, 3000, .6); vupt(som, OLHA, .05, 200, 1800, .5); som.batida(SOBE + .05, .35, 60, .8); [j('block/azalea_leaves/break' + str(1 + i % 5), 12.5 + i * .16, .10) for i in range(7)]
