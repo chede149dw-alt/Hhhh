@@ -13,40 +13,45 @@ for f in FALAS: ep.fala(*f, .13, .14)
 CAI, ABRE, ENTRA, CHEGA, CLIQUE, LUZ_, ESPIA, FLASH = 1.75, 2.55, 4.0, 18.3, 27.8, 29.2, 43.0, 52.4
 V = lambda x, y, z: (x, y - 60, z); TS = [round(i * .1, 3) for i in range(int(DUR * 10) + 2)]
 # ---------------------------------------------------------------- câmera: seus olhos
-def camz(t): return ch(t, (0, 2.6), (3.2, 3.0), (ENTRA, 3.2), (7.6, 12.6), (CHEGA, 36.4), (21.0, 39.3), (24, 39.4), (26.4, 38.2), (30, 38.0), (32.6, 36.8), (37.6, 35.6), (40.6, 29.4), (43.6, 29.0), (49.0, 38.6), (999, 39.4))
-def camx(t): return ch(t, (0, .5), (CHEGA, .5), (21.0, 2.45), (24, 2.6), (26.4, 1.0), (32, .7), (38, .5), (999, .5))
-def giro_cam(t): return ch(t, (0, 4), (3.0, 4), (ENTRA, 0), (8.0, 0), (9.0, 24), (10.2, 0), (10.9, -24), (12.0, 0), (CHEGA, 0), (20.6, 8), (24.4, 9), (25.6, 9), (26.7, -59), (29.3, -59), (30.7, -180), (31.6, -180), (32.8, -131), (34.9, -129), (36.0, -235), (38.0, -235), (39.0, -222), (40.0, -231), (41.0, -231), (41.9, -126), (43.5, -126), (44.5, 0), (999, 0))
+def camz(t): return ch(t, (0, 2.6), (3.2, 3.0), (ENTRA, 3.2), (7.6, 12.6), (CHEGA, 36.4), (21.0, 38.4), (24, 38.7), (26.4, 38.2), (30, 38.0), (32.6, 36.8), (37.6, 35.6), (40.6, 29.4), (43.6, 29.0), (49.0, 37.3), (999, 37.6))
+def camx(t): return ch(t, (0, .5), (CHEGA, .5), (21.0, 1.95), (24, 2.05), (26.4, 1.0), (32, .7), (38, .5), (999, .5))
+def giro_cam(t): return ch(t, (0, 4), (3.0, 4), (ENTRA, 0), (8.0, 0), (9.0, 24), (10.2, 0), (10.9, -24), (12.0, 0), (CHEGA, 0), (20.6, 2), (24.4, 3), (25.6, 2), (26.7, -59), (29.3, -59), (30.7, -180), (31.6, -180), (32.8, -131), (34.9, -129), (36.0, -235), (38.0, -235), (39.0, -222), (40.0, -231), (41.0, -231), (41.9, -126), (43.5, -126), (44.5, 0), (999, 0))
 def inc_cam(t): return ch(t, (0, 8), (3.0, 8), (3.6, 1), (CHEGA, 1), (20.6, -1), (26, -2), (30.7, 4), (32.8, 1), (43.5, 0), (44.5, 3), (999, 3))
 def olhos(t):
-    if t >= FLASH + .9: u = suave(t, 53.3, 59.5); return V(2.75, 1.55, 39.75 - .85 * u), V(2.92, 1.58, 42), 54
+    if t >= FLASH + .9: u, w = suave(t, 53.3, 56.4), suave(t, 56.0, 57.6); return V(2.75 - .17 * w, 1.55, 39.75 - .35 * u - 1.1 * w), V(2.92 - .33 * w, 1.58 - .12 * w, 42), 54 + 18 * w
     passo = .035 * suave(t, ENTRA, ENTRA + .6) * (1 - suave(t, CHEGA - 1, CHEGA)); c = V(camx(t), 1.62 + passo * S(t * 8.4), camz(t)); g, i = math.radians(giro_cam(t)), math.radians(inc_cam(t)); s = .55 * math.exp(-max(0, t - LUZ_) * 3) * (t > LUZ_) * S(t * 40) / 30
-    return c, (c[0] + 5 * math.sin(g + s), c[1] + 5 * math.tan(i), c[2] + 5 * math.cos(g + s)), ch(t, (0, 76), (ENTRA, 76), (7.6, 82), (CHEGA, 78), (20.8, 62), (25.5, 60), (26.7, 70), (30.7, 86), (32.8, 84), (41.9, 80), (44.5, 76), (49.4, 66), (999, 62))
+    return c, (c[0] + 5 * math.sin(g + s), c[1] + 5 * math.tan(i), c[2] + 5 * math.cos(g + s)), ch(t, (0, 76), (ENTRA, 76), (7.6, 82), (CHEGA, 78), (20.8, 72), (25.5, 69), (26.7, 70), (30.7, 86), (32.8, 84), (41.9, 80), (44.5, 76), (49.4, 66), (999, 62))
 CORTE = FLASH + .9; K = [(t, olhos(t)) for t in TS]
 for L, a, b in (([q for q in K if q[0] < CORTE], 0, CORTE), ([q for q in K if q[0] >= CORTE], CORTE, 999)): ep.plano(a, b, *[[(t, q[i]) for t, q in L] for i in range(3)], .30)
 ep.tremor(CAI + .28, 1.6, 4); ep.tremor(ABRE + .2, .5, 3); ep.tremor(LUZ_, 1.0, 2.2); ep.tremor(ESPIA + 1.2, 1.0, 1.4)
 # ---------------------------------------------------------------- Mel e Juca
-mel = brilho(ep, 'mel', boneca(SA, lisa(sk / 'moca/skin.png', SA / 's_mel.png'), 'mel'), luz=12); juca = brilho(ep, 'juca', boneca(SA, lisa(sk / 'poderes/juca-skin.png', SA / 's_juca.png'), 'juca', '#d2b6ae', '#1c1a18', semente=48), luz=12)
+mel = vivo(ep, 'mel', boneca(SA, lisa(sk / 'moca/skin.png', SA / 's_mel.png'), 'mel'), luz=12); juca = vivo(ep, 'juca', boneca(SA, lisa(sk / 'poderes/juca-skin.png', SA / 's_juca.png'), 'juca', '#d2b6ae', '#1c1a18', semente=48), luz=12)
 for n, d, e in (('chama', [-10, 0, 112], [2, 0, -18]), ('susto', [-18, 0, 58], [-18, 0, -58]), ('peito', [-62, -36, 0], [-62, 36, 0]), ('baixo', [2, 0, 9], [2, 0, -9]), ('pao', [-78, -8, 0], [2, 0, -12]), ('encosta', [-78, -8, 0], [-16, 0, -74]), ('mostra_', [-24, 0, 78], [2, 0, -12]), ('tchau', [2, 0, 12], [-10, 0, -140])): pose(n, d, e)
 # o caminho de cada um, andando de verdade do começo ao corte: nunca mudar de lugar "escondido" quando a câmera vira (o usuário percebe)
 def rota(*ks): return lambda t: (ch(t, *[(a, x) for a, x, _ in ks], (999, ks[-1][1])), 0, ch(t, *[(a, z) for a, _, z in ks], (999, ks[-1][2])))
-MEL = rota((0, .16, 5.0), (3.3, .16, 5.0), (5.7, -.15, 12.3), (8.0, -.25, 17.2), (17.0, -.25, 38.0), (19.6, .75, 40.55), (29.5, .75, 40.55), (30.5, -.9, 39.0), (33.2, -1.25, 32.0), (36.0, -1.25, 32.0), (39.8, 1.95, 24.6), (42.45, 1.95, 24.6), (45.2, 1.9, 34.6), (49.0, 1.8, 41.0))
-JUCA = rota((0, 2.55, 9.3), (6.9, 2.55, 9.3), (8.3, 1.3, 12.6), (9.6, 1.9, 15.0), (15.6, 1.95, 34.6), (17.3, 1.9, 38.2), (18.9, .5, 39.7), (20.6, -1.65, 39.75), (29.7, -1.65, 39.75), (30.8, .6, 40.5), (31.8, 2.3, 38.8), (33.8, 2.25, 33.4), (36.4, 2.25, 33.4), (40.0, -.9, 25.6), (42.55, -.9, 25.6), (45.4, -.75, 34.8), (49.0, -.75, 40.8))
-def vira(f, *ks):
+MEL_ = rota((0, .30, 5.05), (1.0, .24, 4.75), (2.0, .20, 4.9), (3.3, .1, 5.2), (5.7, -.15, 12.3), (8.0, -.25, 17.2), (17.0, -.25, 37.6), (19.6, 1.10, 41.0), (20.8, 1.32, 41.0), (29.2, 1.32, 41.0), (30.25, -.35, 38.4), (31.1, .0, 35.5), (33.2, -2.1, 33.3), (36.0, -2.1, 33.3), (39.0, 2.5, 26.9), (42.85, 2.5, 26.9), (45.5, 2.0, 35.0), (49.0, 1.28, 41.35))
+def MEL(t):
+    """no corredor ela vai a uns 2,5 m da câmera, um pouco para cá, um pouco para lá, conversando"""
+    x, y, z = MEL_(t)
+    if not 5.7 <= t < 18.6: return x, y, z
+    u = suave(t, 5.7, 7.6) * (1 - suave(t, 17.2, 18.6)); D_ = ch(t, (5.7, 4.0), (8.6, 2.45), (11.2, 2.9), (13.6, 2.25), (15.4, 2.7), (18.6, 3.4)); X_ = ch(t, (5.7, -.15), (9.0, -.22), (10.2, .10), (11.6, -.45), (13.6, -.10), (15.2, -.40), (18.6, .3)); return x + (X_ - x) * u, y, z + (camz(t) + D_ - z) * u
+JUCA = rota((0, 2.55, 9.3), (6.9, 2.55, 9.3), (8.3, 1.3, 12.6), (9.6, 1.9, 15.0), (15.6, 1.95, 34.6), (17.3, 1.9, 38.2), (18.9, .5, 39.7), (20.6, -1.65, 39.75), (29.6, -1.65, 39.75), (30.5, .8, 40.2), (31.3, 1.45, 37.6), (32.1, 1.2, 35.0), (33.8, 2.25, 33.4), (36.8, 2.25, 33.4), (40.0, -1.3, 27.3), (42.95, -1.3, 27.3), (45.7, -1.0, 35.2), (49.0, -1.42, 41.35))
+def vira(f, *ks, encara=()):
     """quem anda olha para onde vai; parado, olha para onde as chaves mandam"""
     o, ant = [], ks[0][1]
     for t in [q for q in TS if q < CORTE]:
-        a, b = f(t - .1), f(t + .15); v = math.hypot(b[0] - a[0], b[2] - a[2]) / .25; g = math.degrees(math.atan2(-(b[0] - a[0]), b[2] - a[2])) if v > .7 else vetor(t, list(ks)); ant += ((g - ant + 180) % 360 - 180) * (1 if t == 0 else .34); o.append((t, ant))
+        a, b = f(t - .1), f(t + .15); v = math.hypot(b[0] - a[0], b[2] - a[2]) / .25; g = math.degrees(math.atan2(-(b[0] - a[0]), b[2] - a[2])) if v > .7 and not any(a <= t < b for a, b in encara) else vetor(t, list(ks)); ant += ((g - ant + 180) % 360 - 180) * (1 if t == 0 else .34); o.append((t, ant))
     return o
-def anda(f, fim): return [(t, (lambda p: (p[0], p[1] + 60, p[2]))(V(*(f(t) if t < CORTE else fim)))) for t in TS]
-mel.onde = anda(MEL, (1.05, 0, 41.0)); juca.onde = anda(JUCA, (3.8, 0, 39.3))
-mel.giro = vira(MEL, (0, 186), (CAI + .1, 186), (CAI + .5, 24), (3.3, 10), (19.5, 318), (29.4, 318), (33.1, 118), (35.9, 118), (39.9, 290), (41.2, 290), (41.6, 118), (42.4, 118), (48.9, 0), (999, 0)) + [(CORTE, 305), (999, 300)]
-juca.giro = vira(JUCA, (0, 150), (CAI + .1, 150), (CAI + .6, 60), (3.6, 40), (6.8, 20), (20.5, 236), (29.6, 236), (33.9, 262), (36.3, 262), (40.1, 250), (41.2, 250), (41.7, 95), (42.5, 95), (49, 0), (999, 0)) + [(CORTE, 40), (999, 40)]
+def anda(f, fim): return [(t, (lambda p: (p[0], p[1] + 60, p[2]))(V(*(f(t) if t < CORTE else fim(t))))) for t in TS]
+mel.onde = anda(MEL, lambda t: (ch(t, (CORTE, 1.0), (55.8, 1.0), (57.0, 1.62), (999, 1.62)), 0, 40.95)); juca.onde = anda(JUCA, lambda t: (ch(t, (CORTE, 3.72), (55.7, 3.72), (56.9, 3.52), (999, 3.52)), 0, ch(t, (CORTE, 38.2), (55.5, 38.2), (56.9, 40.98), (999, 40.98))))
+mel.giro = vira(MEL, (0, 186), (CAI + .1, 186), (CAI + .5, 24), (3.3, 10), (9.0, 176), (11.2, 192), (13.6, 184), (15.4, 172), (20.0, 325), (21.6, 322), (22.0, 205), (23.6, 196), (24.0, 318), (25.2, 200), (25.6, 262), (29.3, 262), (33.1, 90), (34.0, 90), (34.4, 330), (35.9, 322), (39.1, 282), (40.2, 282), (40.6, 330), (41.5, 330), (41.9, 110), (42.4, 110), (46.3, 176), (48.0, 190), (48.6, 0), (999, 0), encara=((9.0, 11.3), (13.6, 15.5), (46.3, 48.1))) + [(CORTE, 290), (56.9, 300), (57.3, 306), (57.7, 198), (999, 202)]
+juca.giro = vira(JUCA, (0, 150), (CAI + .1, 150), (CAI + .6, 60), (3.6, 40), (6.8, 20), (20.5, 236), (29.6, 236), (33.9, 262), (35.6, 268), (36.0, 30), (36.7, 40), (40.1, 300), (41.4, 300), (41.8, 62), (42.5, 62), (49, 0), (999, 0)) + [(CORTE, 10), (56.8, 12), (57.7, 20), (58.15, 168), (999, 164)]
 mel.olha = [(0, (0, 0)), (1.6, (0, 0)), (2.2, (-22, 0)), (3.4, (0, 0)), (8.4, (0, 30)), (10.4, (0, -30)), (12.5, (0, 0)), (20, (-4, 0)), (24.6, (-4, 0)), (25.4, (20, 0)), (29.7, (18, 0)), (29.8, (-14, 0)), (34, (-6, 0)), (44, (0, 0)), (CORTE, (-4, 0)), (999, (-4, 0))]
-mel.inclina = [(0, -7), (1.6, 5), (2.4, 0), (20, 6), (26, 8), (30, 0), (46.4, -6), (49, 0), (CORTE, 9), (999, 9)]; mel.cor = [(0, .2), (46, .4), (CORTE, 1), (999, 1)]; mel.feliz = [(56.6, 59.4)]; mel.sem_piscar = [(1.7, 3.2), (30, 32)]
-mel.gestos = [(-1, 1.7, 'chama'), (1.75, 3.1, 'susto'), (3.15, 19.4, 'baixo'), (19.5, 29.4, 'peito'), (29.5, 33.0, 'baixo'), (33.1, 35.8, 'abertos'), (35.9, 42.2, 'baixo'), (42.25, 45.2, 'susto'), (45.25, 46.2, 'baixo'), (46.3, 48.2, 'mostra_'), (48.3, CORTE, 'baixo'), (CORTE, 999, 'peito')]; mel.vivo = [(0, 999)]
-juca.olha = [(0, (4, 0)), (1.8, (4, 0)), (2.2, (-20, 0)), (3.6, (0, 0)), (24, (6, 0)), (CLIQUE, (6, 0)), (CLIQUE + .5, (-10, 24)), (29.6, (-16, 0)), (30.5, (0, 0)), (999, (0, 0))]; juca.inclina = [(0, 5), (27, -6), (28.3, 8), (32, 0), (999, 0)]
-juca.gestos = [(-1, CLIQUE - .5, 'pao'), (CLIQUE - .45, 29.6, 'encosta'), (29.7, 42.3, 'pao'), (42.35, 45.2, 'susto'), (45.3, 48.8, 'pao'), (48.9, CORTE, 'baixo'), (CORTE, 999, 'baixo')]; juca.vivo = [(0, 999)]; juca.cor = [(0, .15), (999, .15)]; juca.sem_piscar = [(CLIQUE, 30)]
-for q in (('mel', 'excl', CAI + .1, 3.0, .36, 2.02, .24), ('juca', 'excl', CLIQUE + .15, 29.6, .36, 2.02, .24), ('mel', 'gota', 41.9, 43.4, .34, 2.02, .22), ('mel', 'cora', 55.6, 58.6, .36, 2.02, .24)): icone(ep, *q)
+mel.inclina = [(0, 0), (999, 0)]; mel.cor = [(0, .2), (46, .4), (CORTE, 1), (999, 1)]; mel.feliz = [(58.3, 59.9)]; mel.sem_piscar = [(1.7, 3.2), (30, 32)]
+mel.atua = [(0, .95, 'chama_e', 1), (.95, 1.72, 'aponta_d', 1), (1.75, 2.35, 'pula', 1), (2.35, 3.4, 'medo', .8), (3.4, 9, 'curioso', 1.1), (9, 11.3, 'animado', .75), (11.3, 13.6, 'curioso', 1.1), (13.6, 15.5, 'fala', .8), (15.5, 19.6, 'curioso', 1.2), (19.6, 22.6, 'curioso', .9), (22.6, 25.4, 'triste', 1.0), (25.4, 29.2, 'triste', 1.2), (29.2, 30.4, 'medo', .6), (30.4, 33, 'solta_d', 1), (33, 36, 'animado', .7), (36, 39, 'solta_e', 1), (39, 41.7, 'curioso', .8), (41.7, 42.5, 'medo', .5), (42.5, 45.3, 'medo', 9), (45.3, 46.3, 'curioso', .8), (46.3, 47.4, 'aponta_e', 1), (47.4, 48.3, 'punhos', 1), (48.3, 49.6, 'encolhe', 1), (49.6, CORTE, 'acena_d', .3), (CORTE, 57.3, 'encolhe', 1.4), (57.3, 58.0, 'solta_e', 1), (58.0, 999, 'animado', .6)]; mel.vivo = [(0, 999)]
+juca.olha = [(0, (4, 0)), (1.8, (4, 0)), (2.2, (-20, 0)), (3.6, (0, 0)), (24, (6, 0)), (CLIQUE, (6, 0)), (CLIQUE + .5, (-10, 24)), (29.6, (-16, 0)), (30.5, (0, 0)), (999, (0, 0))]; juca.inclina = [(0, 0), (999, 0)]
+juca.atua = [(0, 1.8, 'come', .8), (1.8, 3.2, 'medo', .7), (3.2, 20.8, 'come', 1.3), (20.8, CLIQUE - .45, 'come', .9), (CLIQUE - .45, CLIQUE + .35, 'aponta_e', 1), (CLIQUE + .35, 29.0, 'coca', 1), (29.0, 29.7, 'medo', 1), (29.7, 33.8, 'come', 1.2), (33.8, 35.8, 'come', .7), (35.8, 36.9, 'abre', .6), (36.9, 41.6, 'come', 1), (41.6, 42.5, 'medo', .5), (42.5, 45.5, 'medo', 9), (45.5, 48.8, 'come', .9), (48.8, 49.7, 'solta_d', 1), (49.7, CORTE, 'acena_e', .34), (CORTE, 56.7, 'come', 1), (56.7, 57.75, 'chama_d', 2), (57.75, 59.0, 'coca', 2), (59.0, 999, 'solta_d', 2)]; juca.vivo = [(0, 999)]; juca.cor = [(0, .15), (999, .15)]; juca.sem_piscar = [(CLIQUE, 30)]
+for q in (('mel', 'excl', CAI + .1, 3.0, .36, 2.02, .24), ('juca', 'excl', CLIQUE + .15, 29.6, .36, 2.02, .24), ('mel', 'gota', 41.9, 43.4, .34, 2.02, .22), ('mel', 'cora', 58.0, 59.8, .36, 2.02, .24)): icone(ep, *q)
 # ---------------------------------------------------------------- peças soltas
 def item(nome, bloco, f, brilha=False): v = bonecos.item_solto(SA, nome, 'minecraft:' + bloco); v['apagado'] = not brilha; ep.objeto(nome, v, f)
 FIG = dict(fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])
@@ -54,8 +59,7 @@ def colado(nome, v, f): ep.objeto(nome, v, lambda t, k: (lambda q: None if q is 
 def pao(t, k):
     r = juca.quadro(ep, t, k)
     if r is SUMIDO or r['p'][1] < -90: return None
-    if CORTE <= t < 57.0: return None
-    if t >= 57.0: u = min(1, (t - 57.0) / .28); q = .06 * S((t - 57.28) * 30) * math.exp(-(t - 57.28) * 7) * (t > 57.28); return parado(V(2.97 + 1.1 * (1 - u), .98 + .5 * u * (1 - u) + q, 41.84 - .9 * (1 - u)), 180, dict(g0=peca_em(0, 0, 0, .55, .55, .55, 0, 0, 25)))
+    if t >= 57.2: q = .05 * S((t - 57.2) * 30) * math.exp(-(t - 57.2) * 7); return parado(V(2.97, .98 + q, 41.84), 180, dict(g0=peca_em(0, 0, 0, .55, .55, .55, 0, 0, 25)))
     if 48.9 <= t < CORTE: u = t - 48.9; return parado(V(-.95, max(.06, 1.15 - 5 * u * u), 41.2), 180, dict(g0=peca_em(0, 0, 0, .5, .5, .5, 84, 0, 20)))
     m = mao_de(r, 'direito'); return parado([m[0], m[1] + .10, m[2]], r['giro'], dict(g0=peca_em(0, 0, -.08, .5, .5, .5, 0, 0, 20)))
 item('pao', 'bread', pao)
@@ -93,11 +97,11 @@ BE = parte('eu_e', ((32, 48, 48, 64), (48, 48, 64, 64))); BE['luz'] = 13; BD2 = 
 PASSO = ((7.6, 17.6), (43.9, 47.6)); balan = lambda t, f: (.05 * S(t * 8.4 / 2 + f), .05 * S(t * 8.4 / 2 + f))
 def maos(t, d):
     """(quanto aparece, alvo) do braço direito (d = 1) ou esquerdo (d = -1)"""
-    L = dict([(1, [(5.0, 7.3, lambda: (.27, -.20 + .05 * S(t * 3), .72)), (21.0, 25.3, lambda: (.13 + .03 * S(t * 1.3), -.15 + .05 * S(t * 1.7), .74)), (33.0, 34.9, lambda: (.15, -.08, .76)), (41.95, 43.7, lambda: (.20, -.16 + .02 * S(t * 30), .60)), (49.5, 52.9, lambda: (.20 + .055 * S(t * 9), .0, .68))]), (-1, [(1.95, 3.5, lambda: (-.19, -.05, .74)), (29.25, 30.5, lambda: (-.10, .10, .50)), (36.5, 38.2, lambda: (-.16, -.08, .76)), (42.0, 43.7, lambda: (-.20, -.17 + .02 * S(t * 30), .60))])])[d]
+    L = dict([(1, [(5.0, 7.3, lambda: (.36, -.34 + .05 * S(t * 3), 1.10)), (21.2, 23.0, lambda: (-.02 + .04 * S(t * 1.3), -.42 + .06 * S(t * 1.7), 1.14)), (23.9, 25.6, lambda: (.30, -.50 + .04 * S(t * 2), 1.08)), (33.0, 34.9, lambda: (.28, -.36, 1.16)), (41.95, 43.7, lambda: (.33, -.38 + .02 * S(t * 30), 1.02)), (49.5, 52.9, lambda: (.27 + .075 * S(t * 9), -.27, 1.10))]), (-1, [(1.95, 3.5, lambda: (-.33, -.20, 1.12)), (29.25, 30.5, lambda: (-.16, .10, .92)), (36.5, 38.2, lambda: (-.28, -.36, 1.16)), (42.0, 43.7, lambda: (-.33, -.38 + .02 * S(t * 30), 1.02))])])[d]
     for a, b, f in L:
         if a - .01 <= t < b + .35: return suave(t, a, a + .35) * (1 - suave(t, b, b + .35)), f()
     for a, b in PASSO:
-        if a <= t < b + .4: q = balan(t, 0 if d > 0 else math.pi); return suave(t, a, a + .5) * (1 - suave(t, b, b + .4)), (.215 * d, -.37 + q[0], .58 + q[1])
+        if a <= t < b + .4: q = balan(t, 0 if d > 0 else math.pi); return suave(t, a, a + .5) * (1 - suave(t, b, b + .4)), (.36 * d, -.66 + q[0], .98 + q[1])
     return 0, (0, 0, 0)
 def meu_braco(d):
     def f(t, k):
@@ -105,7 +109,7 @@ def meu_braco(d):
         u, m_ = maos(t, d)
         if u < .02: return None
         q = ep.camera(t, k)[0]; c = [q[0], q[1] + 1.62, q[2]]; g, i = math.radians(q[3]), math.radians(q[4]); fr = (-math.sin(g) * math.cos(i), -math.sin(i), math.cos(g) * math.cos(i)); di = (-math.cos(g), 0, -math.sin(g)); ci = (-math.sin(g) * math.sin(i), math.cos(i), math.cos(g) * math.sin(i))
-        mundo_ = lambda v: [c[n] + di[n] * v[0] + ci[n] * v[1] + fr[n] * v[2] for n in range(3)]; fora = (.45 * d, -.95, .30); return estica(mundo_((.40 * d, -.50, .02)), mundo_([a + (b - a) * u for a, b in zip(fora, m_)]), -1 if d > 0 else 1)
+        mundo_ = lambda v: [c[n] + di[n] * v[0] + ci[n] * v[1] + fr[n] * v[2] for n in range(3)]; fora = (.50 * d, -1.25, .60); return estica(mundo_((.50 * d, -.72, .42)), mundo_([a + (b - a) * u for a, b in zip(fora, m_)]), -1 if d > 0 else 1)
     return f
 ep.objeto('eu_d2', BD2, meu_braco(1)); ep.objeto('eu_e', BE, meu_braco(-1))
 # ---------------------------------------------------------------- as duas silhuetas (sem rosto e sem fala: são pessoas de verdade)
@@ -235,7 +239,7 @@ vupt(som, CAI, .09, 300, 2500, .3); som.batida(CAI + .28, .9, 60, 1.0); j('block
 j('random/eat1', 22.3, .06); j('random/eat2', 23.0, .06); j('random/wood_click', CLIQUE, .25); j('block/beacon/activate', LUZ_, .16); som.batida(LUZ_, .8, 48, 1.6); [(j('random/wood_click', T_L(z), .10), som.tambor(T_L(z), .25, 70)) for z in range(14, 42, 3)]
 j('random/fuse', 35.2, .05); j('fireworks/blast_far1', 37.0, .07); vupt(som, 33.3, .06, 300, 2600, .7); j('ambient/cave/cave11', HA - .5, .10); som.batida(HA, .9, 38, 1.5); [j('random/wood_click', HA + .18 * i, .08) for i in range(5)]
 som.batida(ESPIA + 1.2, .8, 40, 2); j('tile/piston/out', ESPIA + 1.3, .16); j('tile/piston/out', ESPIA + 1.6, .14); j('block/beacon/power1', ESPIA + 1.9, .08); j('random/pop', 49.2, .06)
-vupt(som, FLASH - .2, .07, 400, 3200, 1.1); som.sino(FLASH + .5, (1046, 1318, 1568), .05, 1.5, 3); j('random/pop', COLA, .16); j('random/pop', 57.05, .2); j('random/eat3', 57.15, .05)
+vupt(som, FLASH - .2, .07, 400, 3200, 1.1); som.sino(FLASH + .5, (1046, 1318, 1568), .05, 1.5, 3); j('random/pop', COLA, .16); j('random/pop', 57.2, .2); j('random/eat3', 57.35, .05)
 def musica():
     """original: caixinha de música e piano lembram; quando a luz volta, as cordas abrem"""
     tr = trilha.Trilha(DUR, 12); nt = trilha.nt; A = dict(F=('A3', 'C4', 'F4'), C=('G3', 'C4', 'E4'), D=('A3', 'D4', 'F4'), B=('A#3', 'D4', 'F4'), A=('A3', 'C4', 'E4'), G=('A#3', 'D4', 'G4')); bx = dict(F='F2', C='C3', D='D3', B='A#2', A='A2', G='G2')

@@ -54,3 +54,13 @@ Peças prontas em `cenario.py`: `casa_bonita`, `portal`, `balao`, `ilha_voadora`
 - Em `laboratorio.py`, `rota(...)` + `vira(...)` fazem isso: caminho por chaves e o corpo olhando para onde anda. Conferir a maior velocidade por quadro antes de gravar.
 - Os braços de quem filma aparecem ao longo do vídeo todo (andar, apontar, tocar, susto, tchau), nunca só numa cena: `maos(t, d)` e `meu_braco(d)`.
 
+## MOVIMENTO VIVO: o padrão agora (o usuário: "essa movimentação é o que faz subir")
+Medido quadro a quadro em dois vídeos de referência. Substitui o "ritmo calmo" de ficar parado na pose. Use `vivo(ep, nome, visual)` (classe `Vivo` em `brilhante.py`) e `ator.atua = [(de, até, clima ou pose, segundos por pose)]`.
+- **Proibido o "NPC invocado":** braços simétricos abertos com as pernas juntas. Cada braço faz uma coisa (um fala na frente, o outro fica atrás) e sempre há um pé na frente.
+- Pose nova a cada pedaço da frase (0,5 a 1,2 s), encaixando em uns 0,2 s, com um passinho na troca.
+- Cabeça deitada de 8 a 14 graus, trocando de lado; o corpo inclina junto.
+- Climas prontos: fala, curioso, medo, animado, triste, espera, come, acena_d, acena_e. Poses soltas em `ATOS`.
+- Conversam virados para o Shed, a uns 2,5 m, e andam conversando (até de costas). Chegam perto, viram, voltam. Sempre alguém na tela: nada de parede ou corredor vazio.
+- Braços do Shed nos dois cantos de baixo o tempo todo.
+- Braço e perna continuam RETOS (sem cotovelo nem joelho).
+- **Prévia rápida do movimento antes do Minecraft:** `colorido.py <cena> 0,3,6... 270 480 1 pv` em 4 processos: 100 quadros em 1 minuto. Olhar a folha a 10 quadros por segundo e só depois gravar.
