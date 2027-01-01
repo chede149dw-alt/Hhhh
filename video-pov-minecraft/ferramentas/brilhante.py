@@ -107,6 +107,7 @@ ATOS = dict(
     nega_d=([-118, 8, 4], [-26, 10, -8], (3, -3), (2, 4), (2, 6, 9)), nega_d2=([-114, -16, 4], [-26, 10, -8], (3, -3), (2, 2), (2, -6, 5)),
     ouve_d=([-14, -8, 8], [-24, 14, -6], (3, -4), (1, 2), (2, 2, 8)), ouve_e=([-24, -14, 6], [-14, 8, -8], (-4, 3), (1, -2), (2, -2, -8)), junta=([-38, -32, 0], [-34, 32, 0], (2, -2), (2, 2), (4, 0, 10)),
     encolhe=([-64, -38, 0], [-56, 38, 0], (4, -5), (5, 2), (10, 0, -9)), susto=([-72, 6, 24], [-64, -6, -28], (10, -8), (-7, 2), (-8, 0, 6)), triste=([-22, -20, 4], [-18, 18, -4], (3, -3), (5, -2), (18, 5, 9)),
+    mostra_e=([-20, -8, 8], [-10, 0, -92], (-3, 4), (1, -5), (-2, -10, 7)), mostra_d=([-10, 0, 92], [-20, 8, -8], (4, -3), (1, 5), (-2, 10, -7)), come_apoia=([-84, -16, 0], [-12, 0, -82], (-3, 3), (1, -5), (3, 0, -6)), come_coca=([-60, -12, 0], [-148, 14, 0], (3, -3), (1, -2), (8, -6, -9)),
     come=([-84, -16, 0], [-20, 10, -8], (-3, 3), (2, 2), (4, 0, 7)), coca=([-148, -14, 0], [-20, 10, -8], (-3, 4), (0, 4), (6, 8, 11)),
     aponta_d=([-60, 42, 30], [-20, 8, -10], (-5, 5), (3, 4), (-2, 14, -7)), aponta_e=([-20, -8, 10], [-60, -42, -30], (5, -5), (3, -4), (-2, -14, 7)),
     tchau_d=([-20, 0, 160], [-18, 8, -10], (-3, 3), (0, 3), (-3, 0, -9)), tchau_e=([-18, -8, 10], [-20, 0, -160], (3, -3), (0, -3), (-3, 0, 9)))
@@ -150,10 +151,10 @@ class Vivo(Brilho):
         r = super().quadro(ep, t, k)
         if r is SUMIDO: return r
         C = s.corpo[min(k, len(s.corpo) - 1)]; v = s.vel[min(k, len(s.vel) - 1)]; w = suave(v, .25, 1.3); cor = suave(v, 2.6, 5); g = (vetor(t + .05, s.giro) - vetor(t - .05, s.giro) + 540) % 360 - 180; roda = min(1, abs(g) / 14) * (1 - w); ps = s.passo[k]
-        per = (32 + 20 * cor) * S(ps) * w + 20 * roda * S(t * 16); r['pernas'] = [C[0] * (1 - w) + per, C[1] * (1 - w) - per]; fala = s.aceno(t); solto = w * (1 - .85 * fala) * (0 if any(a <= t < b and c in ('come', 'medo', 'pede_d', 'pede_e') for a, b, c, _ in s.atua) else 1)
+        per = (32 + 20 * cor) * S(ps) * w + 11 * roda * S(t * 9); r['pernas'] = [C[0] * (1 - w) + per, C[1] * (1 - w) - per]; fala = s.aceno(t); solto = w * (1 - .85 * fala) * (0 if any(a <= t < b and c in ('come', 'medo', 'pede_d', 'pede_e') for a, b, c, _ in s.atua) else 1)
         d, e = r['direito'], r['esquerdo']; r['direito'] = [d[0] * (1 - .6 * solto) - .9 * per * solto, d[1] * (1 - .8 * solto), d[2]]; r['esquerdo'] = [e[0] * (1 - .6 * solto) + .9 * per * solto, e[1] * (1 - .8 * solto), e[2]]
         c = r['cabeca']; r['cabeca'] = [c[0] + C[4], c[1] + C[5] + 2.2 * S(t * .9 + s.fase), c[2] + C[6] + 1.6 * S(t * 1.3 + s.fase)]; tb = list(r.get('tomba') or [0] * 6); r['tomba'] = [tb[0] + C[2] + (4 + 7 * cor) * w, tb[1], tb[2] * .5 + C[3] * .9 + 2.4 * S(ps) * w, *tb[3:6]]
-        r['p'][1] += (.04 + .05 * cor) * abs(math.cos(ps)) * w; return r
+        r['p'][1] = vetor(t, s.onde)[1] - 60 + (.018 + .03 * cor) * .5 * (1 - math.cos(2 * ps)) * w; return r          # o corpo NÃO pula: pulinho a cada palavra ou passo vira tremedeira
 for n_, A_ in ATOS.items(): GESTOS['_v_' + n_] = lambda t, A_=A_: (list(A_[0]), list(A_[1]))
 def vivo(ep, nome, visual, **k): ep.atores[nome] = Vivo(nome, visual, **k); return ep.atores[nome]
 def meus_bracos(ep, skin, maos, some=lambda t: False, luz=13):

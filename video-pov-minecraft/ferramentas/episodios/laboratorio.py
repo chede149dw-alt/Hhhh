@@ -7,10 +7,13 @@ from escola import boneca, lugar
 from PIL import ImageDraw
 Brilho.calma = 1; Brilho.mola = (14., 1.0); Brilho.quieto = 1
 CORES.update(mel=('#b23be0', .665), eu=('#e0314a', .69), juca=('#2aa35c', .665))
+import os; TESTE = os.environ.get('TESTE')
 DUR = 60.0; ep = Episodio('laboratorio', sys.argv[1], DUR, 33); som = ep.som; SA = ep.saida; R = ep.r; sk = RAIZ / 'cenas'
 FALAS = [('mel', .25, 'mel', .18, 2.2), ('eu', 24.0, 'eu', 0, 2.1), ('juca', 28.3, 'juca', 0, 1.0), ('mel', 46.4, 'mel', 2.45, 3.7)]
+if TESTE: FALAS = [('mel', .30, 'mel', .18, 2.2), ('eu', 3.15, 'eu', 0, 2.1), ('juca', 6.55, 'juca', 0, 1.0), ('mel', 8.75, 'mel', 2.45, 3.7)]
 for f in FALAS: ep.fala(*f, .13, .14)
 CAI, ABRE, ENTRA, CHEGA, CLIQUE, LUZ_, ESPIA, FLASH = 1.75, 2.55, 4.0, 18.3, 27.8, 29.2, 43.0, 52.4
+if TESTE: CAI, ABRE, ENTRA, CHEGA, CLIQUE, LUZ_, ESPIA, FLASH = 51, 51.5, 52, 53, 6.35, 6.65, 6.75, 56
 V = lambda x, y, z: (x, y - 60, z); TS = [round(i * .1, 3) for i in range(int(DUR * 10) + 2)]
 # ---------------------------------------------------------------- câmera: seus olhos
 def camz(t): return ch(t, (0, 2.6), (3.2, 3.0), (ENTRA, 3.2), (7.6, 12.6), (CHEGA, 36.4), (21.0, 38.4), (24, 38.7), (26.4, 38.2), (30, 38.0), (32.6, 36.8), (37.6, 35.6), (40.6, 29.4), (43.6, 29.0), (49.0, 37.3), (999, 37.6))
@@ -166,7 +169,7 @@ for _ in range(9): m.se_ar(r.choice((-3, 3)), -58, r.choice((14, 15, 18, 22, 29,
 for _ in range(20): m.se_ar(r.choice((-3, 3)), -60, r.randint(13, 40), r.choice(('moss_carpet', 'moss_carpet', 'gravel', 'fern', 'dead_bush', 'cobblestone_slab')))
 def acende(t, x, y, z, on='sea_lantern', off='gray_concrete'): B(x, y - 60, z, off); ep.ev(t, f'bloco {x} {y - 60} {z} {on}')
 T_L = lambda z: LUZ_ + .25 + (41 - z) * .052
-for z in range(14, 42, 3): [acende(T_L(z), x, 4, z) for x in (-1, 0, 1)]; B(0, -58, z, 'light[level=5]'); ep.ev(T_L(z), f'bloco 0 -58 {z} light[level=14]')
+for z in range(14, 42, 3): [acende(T_L(z), x, 4, z) for x in (-1, 0, 1)]; B(0, -58, z, f'light[level={11 if TESTE and z > 34 else 5}]'); ep.ev(T_L(z), f'bloco 0 -58 {z} light[level=14]')
 # EP 1 a 4: portas abertas com um quartinho escuro
 for i, (x, z) in enumerate(((4, 17), (-4, 17), (4, 20), (-4, 20))):
     s = 1 if x > 0 else -1; F(x, -60, z, x, -58, z, 'air'); F(min(x + s, x + 4 * s), -60, z - 1, max(x + s, x + 4 * s), -58, z + 1, 'air'); F(min(x + s, x + 4 * s), -61, z - 1, max(x + s, x + 4 * s), -61, z + 1, 'polished_andesite'); F(x + 5 * s, -60, z - 1, x + 5 * s, -58, z + 1, 'cyan_concrete')
@@ -257,7 +260,8 @@ def musica():
     for i, c in enumerate('BCDAF'): p.toca('cordas', 4 * i * 1., A[c], 4.05, 64); p.toca('coro', 4 * i, A[c][1:], 4, 46) if 0 < i < 4 else None; p.toca('contrabaixo', 4 * i, bx[c], 3.9, 62); [p.toca('piano', 4 * i + q * .5, nt(A[c][(0, 1, 2, 1)[q % 4]]) + 12 * (q > 3), 1, 46) for q in range(8)]
     p.linha('violino', 0, [('D5', 1), ('F5', 1), ('A#5', 2), ('G5', 1.5), ('F5', .5), ('E5', 2), ('F5', 1), ('A5', 1), ('D6', 2), ('C6', 2)], 84, 1.03); p.linha('caixinha', 11.2, [('C5', .5), ('F5', .5), ('E5', .5), ('F5', .5), ('G5', 1), ('E5', 1), ('F5', 3)], 62)
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .45)
+if TESTE: exec(open(__file__.replace('laboratorio.py', 'teste_laboratorio.py')).read())
 musica(); ep.camadas = dict(cor='eq=gamma=1.04:saturation=1.06:contrast=1.02', clarao=[[FLASH - .6, 1.3, 1.1, 1.1]], brilho=.2, pretos=[[HA - .24, HA, .03, .05], [HA + .5, HA + .6, .03, .05], [HB - .1, HB + .14, .03, .08]]); legendas(ep)
-tons(ep, [[ENTRA + 1.2, LUZ_ + .1, .74, 1.05, 1.0, [1.02, 1.0, 1.04]], [LUZ_ + .1, FLASH, .92, 1.05, 1.0, [1.03, 1.0, .98]], [CORTE, 99, .86, 1.05, 1.0, [1.05, 1.02, .98]]])
+TESTE or tons(ep, [[ENTRA + 1.2, LUZ_ + .1, .74, 1.05, 1.0, [1.02, 1.0, 1.04]], [LUZ_ + .1, FLASH, .92, 1.05, 1.0, [1.03, 1.0, .98]], [CORTE, 99, .86, 1.05, 1.0, [1.05, 1.02, .98]]])
 L_ = SA / 'legenda.ass'; L_.write_text(L_.read_text().replace('pos(540,1152)', 'pos(540,1420)'))
 ep.grava(SHADER + 'TM_EXPOSURE=1.40\nSUN_ANGLE=40\nATM_MORNING_I=1.20\nT_SATURATION=1.25\nT_VIBRANCE=1.35\nTM_DARK_DESATURATION=0.00\nCAVE_LIGHTING=160\nAMBIENT_MULT=120\nATM_FOG_DISTANCE=200\n', eco=.12)
