@@ -81,6 +81,8 @@ public class Gravador implements ClientModInitializer {
         List<Letreiros.Imagem> imagens;
         /** Quanto a mão vai para dentro da tela; sem isto, a posição feita para o graveto. */
         float[] mao;
+        /** Mundo de água até o horizonte, em vez do gramado. */
+        boolean mar;
     }
 
     private static class Ator {
@@ -182,7 +184,17 @@ public class Gravador implements ClientModInitializer {
             mc.createWorldOpenFlows().createFreshLevel("pov-" + System.currentTimeMillis(),
                     new LevelSettings("pov", GameType.SURVIVAL, false, Difficulty.PEACEFUL, true, regras, WorldDataConfiguration.DEFAULT),
                     new WorldOptions(1, false, false),
-                    r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
+                    r -> {
+                        var d = r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions();
+                        if (!cena.mar) return d;
+                        // "mar": true na cena = mundo de água até o horizonte, com a cor do bosque de cerejeiras
+                        var f = new net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings(java.util.Optional.empty(),
+                                r.lookupOrThrow(Registries.BIOME).getOrThrow(net.minecraft.world.level.biome.Biomes.CHERRY_GROVE), List.of());
+                        f.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1, net.minecraft.world.level.block.Blocks.LIGHT_BLUE_CONCRETE));
+                        f.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(3, net.minecraft.world.level.block.Blocks.WATER));
+                        f.updateLayers();
+                        return d.replaceOverworldGenerator(r, new net.minecraft.world.level.levelgen.FlatLevelSource(f));
+                    }, mc.screen);
         }
         if (quadro >= 0 || mc.player == null || mc.level == null || mc.screen != null) return;
         if (++espera == 5) {

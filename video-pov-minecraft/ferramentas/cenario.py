@@ -119,7 +119,7 @@ class Mundo:
                     if math.hypot(dx, dz) < w * (1 + .16 * math.sin(3 * math.atan2(dz, dx) + f0)): s.B(x + dx, y - k, z + dz, 'grass_block' if k == 0 else 'dirt' if k < 3 else r.choice(['stone', 'stone', 'andesite', 'mossy_cobblestone']))
         for i in range(arv): a = f0 + i * 6.28 / max(1, arv); s.P.append(f'place feature minecraft:cherry {x + int(math.cos(a) * R * .45)} {y + 1} {z + int(math.sin(a) * R * .45)}')
         for _ in range(R * 9): a, c = x + r.randint(-R, R), z + r.randint(-R, R); s.P.append(f'execute if block {a} {y} {c} grass_block if block {a} {y + 1} {c} air run setblock {a} {y + 1} {c} ' + r.choice(['short_grass', 'pink_petals[flower_amount=4]', 'allium', 'dandelion', 'oxeye_daisy']))
-        for dx in (0, 1): s.F(x + dx, y, z - int(R * .8), x + dx, y, z - int(R * .2), 'water'); s.F(x + dx, y - 17, z - int(R * .8) - 2, x + dx, y, z - int(R * .8) - 2, 'water'); s.B(x + dx, y, z - int(R * .8) - 1, 'water')
+        for dx in () if getattr(s, 'jogo', 0) else (0, 1): s.F(x + dx, y, z - int(R * .8), x + dx, y, z - int(R * .2), 'water'); s.B(x + dx, y, z - int(R * .8) - 1, 'water'); s.F(x + dx, y - 17, z - int(R * .8) - 2, x + dx, y, z - int(R * .8) - 2, 'water')       # no jogo a água desceria até o mar e viraria uma coluna
     def farol(s, x, z, h=20, y=-60):
         for k in range(h):
             w = 3 if k < 4 else 2

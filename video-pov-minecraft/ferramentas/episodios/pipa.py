@@ -7,6 +7,7 @@ from escola import boneca, lugar
 import trilha
 Brilho.calma = 1; Brilho.mola = (14., 1.0); Brilho.quieto = 1
 CORES.update(mel=('#b23be0', .665), eu=('#e0314a', .60), juca=('#2aa35c', .665))
+import os; JOGO = bool(os.environ.get('JOGO'))         # JOGO=1: a mesma cena, bloco por bloco, para gravar dentro do Minecraft com shader
 DUR = 58.0; ep = Episodio('pipa', sys.argv[1], DUR, 12); som = ep.som; SA = ep.saida; j = som.do_jogo; R = ep.r
 FALAS = [('mel', .4, 'mel', .18, 1.88), ('eu', 2.7, 'eu', 0, 2.15), ('mel', 5.5, 'mel', 2.5, 5.3), ('eu', 14.2, 'eu', 3.25, 3.9), ('eu', 15.4, 'eu', 3.92, 4.75), ('mel', 16.8, 'mel', 5.72, 7.5), ('mel', 24.0, 'mel', 8.1, 10.8), ('eu', 27.6, 'eu', 5.25, 8.02), ('mel', 31.2, 'mel', 11.0, 13.27), ('eu', 36.9, 'eu', 8.53, 9.15), ('juca', 38.5, 'juca', .05, 2.5), ('eu', 45.1, 'eu', 9.9, 11.8), ('mel', 54.0, 'mel', 13.7, 14.95)]
 for f in FALAS: ep.fala(*f, .13, .08)
@@ -146,15 +147,15 @@ def riscos_(t, k):
     return parado([c[0], c[1] + 1.62, c[2]], 0, pe)
 ep.objeto('riscos', vr, riscos_)
 for i, c in enumerate(('red', 'orange', 'yellow', 'lime', 'light_blue', 'blue', 'purple')):
-    v = bonecos.item_solto(SA, 'arco' + c, f'minecraft:{c}_concrete'); ra = 74 - i * 1.9; pe = {f'g{k}': peca_em(math.cos(a) * ra, math.sin(a) * ra, 0, 2 * 1.9, 2 * ra * math.pi / 30 * 1.04, 1.0, 0, 0, -math.degrees(a)) for k, a in enumerate([(k + .5) * math.pi / 30 for k in range(30)])}
-    ep.objeto('arco' + c, v, lambda t, k, pe=pe: parado((46, -66, 190), 0, pe) if 20 < t < BATE else None)
+    v = bonecos.item_solto(SA, 'arco' + c, f'minecraft:{c}_concrete'); ra = 74 - i * 1.9; q_ = .6 if JOGO else 1.; pe = {f'g{k}': peca_em(math.cos(a) * ra * q_, math.sin(a) * ra * q_, 0, 2 * 1.9 * q_, 2 * ra * math.pi / 30 * 1.04 * q_, 1.0, 0, 0, -math.degrees(a)) for k, a in enumerate([(k + .5) * math.pi / 30 for k in range(30)])}
+    ep.objeto('arco' + c, v, lambda t, k, pe=pe: parado((35.6, -43.6, 114) if JOGO else (46, -66, 190), 0, pe) if 20 < t < BATE else None)
 vf = bonecos.item_solto(SA, 'flor', 'minecraft:pink_concrete')
 def flor(t, k):
     if t < 53.1: return None
     p = mel_p(t); return parado([p[0], p[1] + 1.93, p[2]], 180, {f'g{i}': peca_em(x, y, z, .16, .05, .16, 0, a, 12) for i, (x, y, z, a) in enumerate(((-.14, 0, -.05, 20), (.1, .01, .06, 50), (.0, .03, -.12, 75), (.2, -.02, -.16, 10), (-.2, 0, .14, 30)))})
 ep.objeto('flor', vf, flor)
 # ---------------------------------------------------------------- a ilha
-m = Mundo(31, 3000); r = m.r; F, B = m.F, m.B
+m = Mundo(31, 3000); m.jogo = JOGO; r = m.r; F, B = m.F, m.B
 def raio_ilha(a): return 84 + 9 * math.sin(a * 3 + 1) + 6 * math.sin(a * 5 + 2) + 3 * math.sin(a * 11)
 for z in range(-120, 121):          # fora da ilha é mar; beira de areia
     for x0, x1, d in ((-120, 0, 1), (120, 0, -1)):
@@ -226,7 +227,18 @@ for dx, dz in ((-7, 7), (7, 8), (0, 12), (-8, -2), (9, 0)): m.P.append(f'place f
 for _ in range(2600):
     x, z = r.randint(-24, 46), r.randint(-10, 62)
     if not (-5 < x < 4 and z < 15 and -3 < x < 2) and not (abs(x - PX) < 2 and -2 < z - PZ < 2): m.P.append(f'execute if block {x} -61 {z} grass_block if block {x} -60 {z} air run setblock {x} -60 {z} ' + r.choice(['short_grass'] * 6 + [f'pink_petals[flower_amount=4,facing={q}]' for q in ('north', 'south', 'east', 'west')] * 2 + ['allium', 'oxeye_daisy', 'pink_tulip', 'lily_of_the_valley', 'poppy', 'dandelion', 'cornflower']))
-ep.cenario = m.fim(); (SA / 'colorido.json').write_text(json.dumps(dict(shader=dict(onda=.30, sombra=(.53, .59, .74)), claro=1.14, raio=120, mar=-61.35, nuvem=-60 + 39, nevoa=[90, 260], nuvem_de=[40, 90], sem_sombra=['eu_e', 'eu_d'], item=dict(pipa_red=1.7, pipa=1.42, rab0=1.5, rab=1.25, flor=1.3, nuvem=1.18, arco=1.2, linha=1.2))))
+ep.cenario = m.fim()
+if JOGO:                                  # copia o mundo pronto, bloco por bloco: árvore, casa e flor caem no mesmo lugar
+    sys.path.insert(0, str(RAIZ / 'ferramentas/blender')); import mundo as MB_
+    MB_.X0 = MB_.Z0 = -120; MB_.NX = MB_.NZ = 241; W3 = MB_.Mundo(ep.cenario); C3 = [f'{n}[' + ','.join('='.join(q) for q in p) + ']' if p else n for n, p in W3.nomes]; P3 = ['carregar 15', f"time set {os.environ.get('HORA', 3000)}", 'weather clear', 'kill @e[type=!player]']
+    for y in range(W3.g.shape[1]):
+        for z in range(241):
+            l = W3.g[:, y, z]; c_ = [0] + [i for i in range(1, 241) if l[i] != l[i - 1]] + [241]
+            for a, b in zip(c_, c_[1:]):
+                if l[a] and not (y < 3 and C3[l[a]] == 'bedrock'): P3.append(f'fill {a - 120} {y - 64} {z - 120} {b - 121} {y - 64} {z - 120} {C3[l[a]]}' if b - a > 1 else f'setblock {a - 120} {y - 64} {z - 120} {C3[l[a]]}')
+    ep.cenario = P3 + ['gamemode spectator @a', 'kill @e[type=item]']; print(len(P3), 'comandos de bloco')
+    ep.hora = [(0, int(os.environ.get('HORA', 3000)))]
+(SA / 'colorido.json').write_text(json.dumps(dict(shader=dict(onda=.30, sombra=(.53, .59, .74)), claro=1.14, raio=120, mar=-61.35, nuvem=-60 + 39, nevoa=[90, 260], nuvem_de=[40, 90], sem_sombra=['eu_e', 'eu_d'], item=dict(pipa_red=1.7, pipa=1.42, rab0=1.5, rab=1.25, flor=1.3, nuvem=1.18, arco=1.2, linha=1.2))))
 # ---------------------------------------------------------------- pétalas no vento e a explosão da queda
 def petala(t, x, y, z, vx, vy, vz): ep.ev(t, f'particula cherry_leaves {x:.2f} {y - 60:.2f} {z:.2f} {vx:.3f} {vy:.3f} {vz:.3f}')
 for i in range(150): t = i * .07; petala(t, R.uniform(-4, 5), R.uniform(1.5, 5), R.uniform(1.5, 10), -.02 - .10 * (t > VENTO), -.02, 0)
@@ -261,4 +273,12 @@ def arruma(l):
     return c.replace('pos(540,1152)', 'pos(540,%d)' % (1610 if cedo else 1420)) + '}' + t
 import re
 L_ = SA / 'legenda.ass'; L_.write_text('\n'.join(map(arruma, L_.read_text().splitlines())) + '\n')
-ep.grava('', eco=.10)
+ep.grava(SHADER + 'TM_EXPOSURE=1.45\nSUN_ANGLE=40\nATM_MORNING_I=1.20\nATM_NOON_I=1.20\nT_SATURATION=1.30\nT_VIBRANCE=1.40\nTM_DARK_DESATURATION=0.00\nATM_FOG_DISTANCE=180\nAMBIENT_MULT=120\nWATERCOLOR_G=110\nWATERCOLOR_B=120\nWATER_FOG_MULT=100\n' + os.environ.get('SH_EXTRA', '').replace(',', '\n') if JOGO else '', eco=.10)
+if JOGO:
+    cj = json.loads((SA / 'cena.json').read_text()); cj['mar'] = True
+    for n, a in cj['atores'].items():
+        if a['visual'].get('item') and not n.startswith(('pipa', 'nuvem', 'arco')): a['visual']['apagado'] = True          # sem brilho próprio: quem ilumina é o sol do shader
+    (SA / 'cena.json').write_text(json.dumps(cj))
+    import zipfile; pk_ = SA / 'pacote/assets/minecraft/textures/block'; pk_.mkdir(parents=True, exist_ok=True); (SA / 'pacote/pack.mcmeta').write_text('{"pack": {"pack_format": 34, "description": "cores da cena"}}')          # cerejeira mais rosa, igual à do Blender
+    with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z_, z_.open('assets/minecraft/textures/block/cherry_leaves.png') as f_: a_ = np.array(Image.open(f_).convert('RGBA'), float)
+    a_[..., :3] *= (.97, .66, .86); Image.fromarray(a_.clip(0, 255).astype('uint8')).save(pk_ / 'cherry_leaves.png')
