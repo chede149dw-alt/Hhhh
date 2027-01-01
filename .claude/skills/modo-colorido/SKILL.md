@@ -35,3 +35,11 @@ Peças prontas em `cenario.py`: `casa_bonita`, `portal`, `balao`, `ilha_voadora`
 - Final: o objeto que cai em cima da câmera cai de frente, com a carinha aparecendo, nunca deitado.
 - Vários processos não podem gravar o mesmo arquivo de textura (a cor mudava no meio do vídeo); `colorido.py` já usa pasta própria.
 - Braços e pernas sempre retos; sem balançar de um lado para o outro ao falar.
+
+## A mesma cena dentro do Minecraft (o usuário adorou: "Ctrl C, Ctrl V")
+- `JOGO=1 python3 ferramentas/episodios/pipa.py <pasta>` gera a cena para o jogo: mesma movimentação, mundo copiado bloco por bloco, `"mar": true` (água até o horizonte) e pacote de texturas só da cena (`pacote/`).
+- Gravar: `LONGE=12 SHADER=1 ferramentas/filmar.sh <pasta> [quadros]`. Com dois jogos ao mesmo tempo, 58 s levam uns 40 minutos: bem mais rápido que o shader do Blender.
+- Ajustes de shader que ficaram bons estão no fim do `pipa.py` (exposição 1.45, sol a 40 graus, névoa 180, nuvem de bloco; a nuvem realista fica granulada).
+- Pipa, nuvem, arco-íris e pétalas com brilho próprio; o resto é iluminado pelo sol.
+- Pétala do jogo ignora impulso. Explosão = objetos com o desenho da pétala de verdade (nunca quadradinho rosa).
+- Cachoeira alta vira coluna até o mar: não usar.
