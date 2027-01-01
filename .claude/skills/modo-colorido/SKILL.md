@@ -48,3 +48,9 @@ Peças prontas em `cenario.py`: `casa_bonita`, `portal`, `balao`, `ilha_voadora`
 - **Aventuras da turma** (pipa, praia, guarda-chuva...): a Mel chama ele de **Shed**. Nunca "novato". Aqui a **Mel e o Juca são irmãos** e o Shed é amigo dos dois.
 - **Série da escola** ("Ela mudou de escola"): a Mel chama ele de **novato**. Uniforme, Luna e sumiço do Juca só existem aqui. Nesta a Mel e o Juca **não** são irmãos.
 - Antes de gerar voz, conferir em qual série o roteiro está e reler as falas procurando nome, apelido ou fato da outra.
+
+## Personagem não teleporta e o braço do Shed sempre aparece (o usuário reclamou dos dois)
+- Dentro da mesma tomada, ninguém muda de lugar "escondido" quando a câmera vira: fica na frente num segundo e atrás no outro, e dá para perceber. Cada um anda o caminho inteiro, em velocidade de gente (até uns 3 blocos por segundo; correndo, uns 6). Só pode pular de lugar dentro de um corte de verdade (clarão, apagão).
+- Em `laboratorio.py`, `rota(...)` + `vira(...)` fazem isso: caminho por chaves e o corpo olhando para onde anda. Conferir a maior velocidade por quadro antes de gravar.
+- Os braços de quem filma aparecem ao longo do vídeo todo (andar, apontar, tocar, susto, tchau), nunca só numa cena: `maos(t, d)` e `meu_braco(d)`.
+

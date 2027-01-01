@@ -27,18 +27,25 @@ ep.tremor(CAI + .28, 1.6, 4); ep.tremor(ABRE + .2, .5, 3); ep.tremor(LUZ_, 1.0, 
 # ---------------------------------------------------------------- Mel e Juca
 mel = brilho(ep, 'mel', boneca(SA, lisa(sk / 'moca/skin.png', SA / 's_mel.png'), 'mel'), luz=12); juca = brilho(ep, 'juca', boneca(SA, lisa(sk / 'poderes/juca-skin.png', SA / 's_juca.png'), 'juca', '#d2b6ae', '#1c1a18', semente=48), luz=12)
 for n, d, e in (('chama', [-10, 0, 112], [2, 0, -18]), ('susto', [-18, 0, 58], [-18, 0, -58]), ('peito', [-62, -36, 0], [-62, 36, 0]), ('baixo', [2, 0, 9], [2, 0, -9]), ('pao', [-78, -8, 0], [2, 0, -12]), ('encosta', [-78, -8, 0], [-16, 0, -74]), ('mostra_', [-24, 0, 78], [2, 0, -12]), ('tchau', [2, 0, 12], [-10, 0, -140])): pose(n, d, e)
-def no_caminho(t, a): z = camz(min(t + .55, CHEGA)) + a; return z
-mel.onde = [(t, (lambda p: (p[0] + .5, p[1] + 60, p[2]))(V(*(
-    (ch(t, (0, -.34), (3.3, -.34), (4.4, -1.9), (6.4, -1.7), (7.8, -.75), (17.5, -.75), (19.6, .25), (999, .25)), 0, ch(t, (0, 5.0), (3.3, 5.0), (4.8, 9.6), (6.4, 10.9), (7.9, 15.4), (17.0, 37.6), (19.6, 40.55), (999, 40.55))) if t < 29.8 else
-    (ch(t, (29.8, -1.75), (36, -1.75), (40, 1.45), (999, 1.45)), 0, ch(t, (29.8, 32.2), (36, 32.2), (39.8, 24.6), (999, 24.6))) if t < 42.6 else
-    (1.30, 0, ch(t, (42.6, 31.6), (45.0, 34.0), (49.0, 41.0), (999, 41.0))) if t < CORTE else (.55, 0, 41.0))))) for t in TS]
-mel.giro = [(0, 186), (CAI + .1, 186), (CAI + .55, 30), (3.3, 24), (4.0, 20), (6.4, 330), (7.8, 0), (18.6, 0), (19.8, 318), (29.79, 318), (29.8, 176), (31.4, 150), (32.6, 118), (35, 118), (36.4, 180), (39.6, 180), (40.4, 300), (41.4, 120), (42.59, 120), (42.6, 0), (45.9, 0), (46.4, 150), (47.9, 150), (48.6, 0), (CORTE - .01, 0), (CORTE, 305), (999, 300)]
+# o caminho de cada um, andando de verdade do começo ao corte: nunca mudar de lugar "escondido" quando a câmera vira (o usuário percebe)
+def rota(*ks): return lambda t: (ch(t, *[(a, x) for a, x, _ in ks], (999, ks[-1][1])), 0, ch(t, *[(a, z) for a, _, z in ks], (999, ks[-1][2])))
+MEL = rota((0, .16, 5.0), (3.3, .16, 5.0), (5.7, -.15, 12.3), (8.0, -.25, 17.2), (17.0, -.25, 38.0), (19.6, .75, 40.55), (29.5, .75, 40.55), (30.5, -.9, 39.0), (33.2, -1.25, 32.0), (36.0, -1.25, 32.0), (39.8, 1.95, 24.6), (42.45, 1.95, 24.6), (45.2, 1.9, 34.6), (49.0, 1.8, 41.0))
+JUCA = rota((0, 2.55, 9.3), (6.9, 2.55, 9.3), (8.3, 1.3, 12.6), (9.6, 1.9, 15.0), (15.6, 1.95, 34.6), (17.3, 1.9, 38.2), (18.9, .5, 39.7), (20.6, -1.65, 39.75), (29.7, -1.65, 39.75), (30.8, .6, 40.5), (31.8, 2.3, 38.8), (33.8, 2.25, 33.4), (36.4, 2.25, 33.4), (40.0, -.9, 25.6), (42.55, -.9, 25.6), (45.4, -.75, 34.8), (49.0, -.75, 40.8))
+def vira(f, *ks):
+    """quem anda olha para onde vai; parado, olha para onde as chaves mandam"""
+    o, ant = [], ks[0][1]
+    for t in [q for q in TS if q < CORTE]:
+        a, b = f(t - .1), f(t + .15); v = math.hypot(b[0] - a[0], b[2] - a[2]) / .25; g = math.degrees(math.atan2(-(b[0] - a[0]), b[2] - a[2])) if v > .7 else vetor(t, list(ks)); ant += ((g - ant + 180) % 360 - 180) * (1 if t == 0 else .34); o.append((t, ant))
+    return o
+def anda(f, fim): return [(t, (lambda p: (p[0], p[1] + 60, p[2]))(V(*(f(t) if t < CORTE else fim)))) for t in TS]
+mel.onde = anda(MEL, (1.05, 0, 41.0)); juca.onde = anda(JUCA, (3.8, 0, 39.3))
+mel.giro = vira(MEL, (0, 186), (CAI + .1, 186), (CAI + .5, 24), (3.3, 10), (19.5, 318), (29.4, 318), (33.1, 118), (35.9, 118), (39.9, 290), (41.2, 290), (41.6, 118), (42.4, 118), (48.9, 0), (999, 0)) + [(CORTE, 305), (999, 300)]
+juca.giro = vira(JUCA, (0, 150), (CAI + .1, 150), (CAI + .6, 60), (3.6, 40), (6.8, 20), (20.5, 236), (29.6, 236), (33.9, 262), (36.3, 262), (40.1, 250), (41.2, 250), (41.7, 95), (42.5, 95), (49, 0), (999, 0)) + [(CORTE, 40), (999, 40)]
 mel.olha = [(0, (0, 0)), (1.6, (0, 0)), (2.2, (-22, 0)), (3.4, (0, 0)), (8.4, (0, 30)), (10.4, (0, -30)), (12.5, (0, 0)), (20, (-4, 0)), (24.6, (-4, 0)), (25.4, (20, 0)), (29.7, (18, 0)), (29.8, (-14, 0)), (34, (-6, 0)), (44, (0, 0)), (CORTE, (-4, 0)), (999, (-4, 0))]
 mel.inclina = [(0, -7), (1.6, 5), (2.4, 0), (20, 6), (26, 8), (30, 0), (46.4, -6), (49, 0), (CORTE, 9), (999, 9)]; mel.cor = [(0, .2), (46, .4), (CORTE, 1), (999, 1)]; mel.feliz = [(56.6, 59.4)]; mel.sem_piscar = [(1.7, 3.2), (30, 32)]
-mel.gestos = [(-1, 1.7, 'chama'), (1.75, 3.1, 'susto'), (3.15, 19.4, 'baixo'), (19.5, 29.7, 'peito'), (29.8, 32.4, 'abertos'), (32.5, 40.2, 'baixo'), (40.3, 46.2, 'susto'), (46.3, 48.2, 'mostra_'), (48.3, CORTE, 'baixo'), (CORTE, 999, 'peito')]; mel.vivo = [(0, 999)]
-juca.onde = [(t, (lambda p: (p[0] + .5, p[1] + 60, p[2]))(V(*((1.55 if t < 16.5 else ch(t, (16.5, 1.55), (20.5, -2.15), (999, -2.15)), 0, ch(t, (11.5, 17.5), (20.5, 39.75), (999, 39.75))) if t < 30.0 else (1.75, 0, ch(t, (30, 33.4), (36.6, 33.4), (40, 25.8), (999, 25.8))) if t < 42.6 else (-1.25, 0, ch(t, (42.6, 31.9), (45, 34.2), (49.0, 40.8), (999, 40.8))) if t < CORTE else (3.3, 0, 39.3))))) for t in TS]
-juca.giro = [(0, 0), (19.6, 20), (20.8, 236), (29.99, 236), (30, 180), (35.6, 180), (40, 180), (42.59, 180), (42.6, 0), (CORTE - .01, 0), (CORTE, 40), (999, 40)]; juca.olha = [(0, (4, 0)), (24, (6, 0)), (CLIQUE, (6, 0)), (CLIQUE + .5, (-10, 24)), (29.9, (-16, 0)), (30, (-12, 0)), (42.6, (0, 0)), (999, (0, 0))]; juca.inclina = [(0, 5), (27, -6), (28.3, 8), (32, 0), (999, 0)]
-juca.gestos = [(-1, CLIQUE - .5, 'pao'), (CLIQUE - .45, 29.9, 'encosta'), (30, 48.8, 'pao'), (48.9, CORTE, 'baixo'), (CORTE, 999, 'baixo')]; juca.vivo = [(11.6, 999)]; juca.cor = [(0, .15), (999, .15)]; juca.sem_piscar = [(CLIQUE, 30)]
+mel.gestos = [(-1, 1.7, 'chama'), (1.75, 3.1, 'susto'), (3.15, 19.4, 'baixo'), (19.5, 29.4, 'peito'), (29.5, 33.0, 'baixo'), (33.1, 35.8, 'abertos'), (35.9, 42.2, 'baixo'), (42.25, 45.2, 'susto'), (45.25, 46.2, 'baixo'), (46.3, 48.2, 'mostra_'), (48.3, CORTE, 'baixo'), (CORTE, 999, 'peito')]; mel.vivo = [(0, 999)]
+juca.olha = [(0, (4, 0)), (1.8, (4, 0)), (2.2, (-20, 0)), (3.6, (0, 0)), (24, (6, 0)), (CLIQUE, (6, 0)), (CLIQUE + .5, (-10, 24)), (29.6, (-16, 0)), (30.5, (0, 0)), (999, (0, 0))]; juca.inclina = [(0, 5), (27, -6), (28.3, 8), (32, 0), (999, 0)]
+juca.gestos = [(-1, CLIQUE - .5, 'pao'), (CLIQUE - .45, 29.6, 'encosta'), (29.7, 42.3, 'pao'), (42.35, 45.2, 'susto'), (45.3, 48.8, 'pao'), (48.9, CORTE, 'baixo'), (CORTE, 999, 'baixo')]; juca.vivo = [(0, 999)]; juca.cor = [(0, .15), (999, .15)]; juca.sem_piscar = [(CLIQUE, 30)]
 for q in (('mel', 'excl', CAI + .1, 3.0, .36, 2.02, .24), ('juca', 'excl', CLIQUE + .15, 29.6, .36, 2.02, .24), ('mel', 'gota', 41.9, 43.4, .34, 2.02, .22), ('mel', 'cora', 55.6, 58.6, .36, 2.02, .24)): icone(ep, *q)
 # ---------------------------------------------------------------- peças soltas
 def item(nome, bloco, f, brilha=False): v = bonecos.item_solto(SA, nome, 'minecraft:' + bloco); v['apagado'] = not brilha; ep.objeto(nome, v, f)
@@ -49,7 +56,7 @@ def pao(t, k):
     if r is SUMIDO or r['p'][1] < -90: return None
     if CORTE <= t < 57.0: return None
     if t >= 57.0: u = min(1, (t - 57.0) / .28); q = .06 * S((t - 57.28) * 30) * math.exp(-(t - 57.28) * 7) * (t > 57.28); return parado(V(2.97 + 1.1 * (1 - u), .98 + .5 * u * (1 - u) + q, 41.84 - .9 * (1 - u)), 180, dict(g0=peca_em(0, 0, 0, .55, .55, .55, 0, 0, 25)))
-    if 48.9 <= t < CORTE: u = t - 48.9; return parado(V(-.55, max(.06, 1.15 - 5 * u * u), 41.2), 180, dict(g0=peca_em(0, 0, 0, .5, .5, .5, 84, 0, 20)))
+    if 48.9 <= t < CORTE: u = t - 48.9; return parado(V(-.95, max(.06, 1.15 - 5 * u * u), 41.2), 180, dict(g0=peca_em(0, 0, 0, .5, .5, .5, 84, 0, 20)))
     m = mao_de(r, 'direito'); return parado([m[0], m[1] + .10, m[2]], r['giro'], dict(g0=peca_em(0, 0, -.08, .5, .5, .5, 0, 0, 20)))
 item('pao', 'bread', pao)
 # placa da entrada: cai de um lado e fica balançando
@@ -81,6 +88,26 @@ def braco(t, k):
     if not CORTE <= t < 56.2: return None
     o = [c[0] - .5, c[1] - .75, c[2] + .05]; q = nota_final(min(t, COLA))[0]; s = suave(t, COLA + .5, 56.1); alvo = [q[0] - .42, q[1] - .42 - .9 * s, q[2] - .10 - .8 * s]; return estica(o, alvo, -1)
 ep.objeto('eu_d', BD, braco)
+# os braços de quem filma na cena inteira: mão em (direita, cima, frente) da câmera
+BE = parte('eu_e', ((32, 48, 48, 64), (48, 48, 64, 64))); BE['luz'] = 13; BD2 = dict(parte('eu_d2', ((40, 16, 56, 32), (40, 32, 56, 48))), luz=13)
+PASSO = ((7.6, 17.6), (43.9, 47.6)); balan = lambda t, f: (.05 * S(t * 8.4 / 2 + f), .05 * S(t * 8.4 / 2 + f))
+def maos(t, d):
+    """(quanto aparece, alvo) do braço direito (d = 1) ou esquerdo (d = -1)"""
+    L = dict([(1, [(5.0, 7.3, lambda: (.27, -.20 + .05 * S(t * 3), .72)), (21.0, 25.3, lambda: (.13 + .03 * S(t * 1.3), -.15 + .05 * S(t * 1.7), .74)), (33.0, 34.9, lambda: (.15, -.08, .76)), (41.95, 43.7, lambda: (.20, -.16 + .02 * S(t * 30), .60)), (49.5, 52.9, lambda: (.20 + .055 * S(t * 9), .0, .68))]), (-1, [(1.95, 3.5, lambda: (-.19, -.05, .74)), (29.25, 30.5, lambda: (-.10, .10, .50)), (36.5, 38.2, lambda: (-.16, -.08, .76)), (42.0, 43.7, lambda: (-.20, -.17 + .02 * S(t * 30), .60))])])[d]
+    for a, b, f in L:
+        if a - .01 <= t < b + .35: return suave(t, a, a + .35) * (1 - suave(t, b, b + .35)), f()
+    for a, b in PASSO:
+        if a <= t < b + .4: q = balan(t, 0 if d > 0 else math.pi); return suave(t, a, a + .5) * (1 - suave(t, b, b + .4)), (.215 * d, -.37 + q[0], .58 + q[1])
+    return 0, (0, 0, 0)
+def meu_braco(d):
+    def f(t, k):
+        if t >= CORTE - .05: return None
+        u, m_ = maos(t, d)
+        if u < .02: return None
+        q = ep.camera(t, k)[0]; c = [q[0], q[1] + 1.62, q[2]]; g, i = math.radians(q[3]), math.radians(q[4]); fr = (-math.sin(g) * math.cos(i), -math.sin(i), math.cos(g) * math.cos(i)); di = (-math.cos(g), 0, -math.sin(g)); ci = (-math.sin(g) * math.sin(i), math.cos(i), math.cos(g) * math.sin(i))
+        mundo_ = lambda v: [c[n] + di[n] * v[0] + ci[n] * v[1] + fr[n] * v[2] for n in range(3)]; fora = (.45 * d, -.95, .30); return estica(mundo_((.40 * d, -.50, .02)), mundo_([a + (b - a) * u for a, b in zip(fora, m_)]), -1 if d > 0 else 1)
+    return f
+ep.objeto('eu_d2', BD2, meu_braco(1)); ep.objeto('eu_e', BE, meu_braco(-1))
 # ---------------------------------------------------------------- as duas silhuetas (sem rosto e sem fala: são pessoas de verdade)
 for i, (n, arq, x, c) in enumerate((('vul1', 'voce/skin.png', .78, 1), ('vul2', 'poderes/juca-skin.png', -.78, -1))):
     q = escola.dobro(sk / arq); a = q.split()[3]; o = Image.new('RGBA', q.size, (6, 8, 14, 255)); o.putalpha(a.point(lambda w: 255 if w > 20 else 0)); o.save(SA / f'{n}_s.png'); v = boneca(SA, SA / f'{n}_s.png', n, '#06080e', '#06080e', semente=70 + i); v['luz'] = 0; v['apagado'] = True
