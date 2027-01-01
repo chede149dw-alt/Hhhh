@@ -20,10 +20,28 @@ CEU_AMB = np.array((.58, .54, .55)) * dia + np.array((.10, .13, .24)) * (1 - dia
 AN = max(-1.1, min(1.1, (6000 - h) / 12000 * math.pi if h < 13000 else 0)); DIR = (math.sin(AN), math.cos(AN) * math.cos(math.radians(24)), math.sin(math.radians(24)))      # para onde fica o sol, nos eixos do jogo
 def luz_amb(bl, ceu, sol=0): b, s = (bl / (4 - 3 * bl))[..., None], ((ceu / (4 - 3 * ceu)) ** 1.6)[..., None]; return .035 + s * CEU_AMB + b * BLOCO * (1.25 - .6 * s * dia) + ((sol / (4 - 3 * sol))[..., None] * np.array((1.0, .80, .52)) * .42 * dia if np.ndim(sol) else 0)
 
+# ---------- shader: sol de verdade (sombra projetada, folha que deixa passar luz) e água que reflete. Liga com "shader": {...} no colorido.json
+SH = CF.get('shader'); AGUAS = []
+if SH: SH = {**dict(sol=(.45, .75, -.50), forca=1.12, cor_sol=(1.0, .89, .68), sombra=(.47, .54, .70), pele=(.66, .65, .70), onda=.30), **SH}
 # ---------- materiais
+def soma_sol(n, l, em, cor, fica=None, folha=False):
+    """cor chapada vira luz ambiente azulada e recebe o sol por cima; fica = quanto sobra depois da névoa"""
+    def mult(a, b): x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; l.new(a, x.inputs[6]); (l.new(b, x.inputs[7]) if hasattr(b, 'links') else setattr(x.inputs[7], 'default_value', (*b, 1))); return x.outputs[2]
+    if fica is not None: cor = mult(cor, fica)
+    d = n.new('ShaderNodeBsdfDiffuse'); l.new(cor, d.inputs[0]); ad = n.new('ShaderNodeAddShader'); l.new(em, ad.inputs[0]); l.new(d.outputs[0], ad.inputs[1])
+    if folha: tl = n.new('ShaderNodeBsdfTranslucent'); l.new(mult(cor, (.65, .65, .65)), tl.inputs[0]); a2 = n.new('ShaderNodeAddShader'); l.new(ad.outputs[0], a2.inputs[0]); l.new(tl.outputs[0], a2.inputs[1]); ad = a2
+    return ad.outputs[0]
+def espelho(n, l, em, forca=1.):
+    """reflexo na água: mais forte quanto mais deitado o olhar; ondas que andam com o tempo"""
+    ge = n.new('ShaderNodeNewGeometry'); no = n.new('ShaderNodeTexNoise'); no.noise_dimensions = '4D'; no.inputs['Scale'].default_value = .55; no.inputs['Detail'].default_value = 1.5; l.new(ge.outputs['Position'], no.inputs['Vector']); AGUAS.append(no.inputs['W'])
+    cd_ = n.new('ShaderNodeCameraData'); mr = n.new('ShaderNodeMapRange'); mr.inputs[1].default_value, mr.inputs[2].default_value, mr.inputs[3].default_value, mr.inputs[4].default_value = 8, 220, SH['onda'], .03; l.new(cd_.outputs['View Distance'], mr.inputs[0])
+    bu = n.new('ShaderNodeBump'); l.new(mr.outputs[0], bu.inputs['Strength']); l.new(no.outputs[0], bu.inputs['Height']); bu.inputs['Distance'].default_value = 1
+    fr = n.new('ShaderNodeFresnel'); fr.inputs[0].default_value = 1.45; l.new(bu.outputs[0], fr.inputs['Normal']); f2 = n.new('ShaderNodeMath'); f2.operation = 'MULTIPLY_ADD'; f2.inputs[1].default_value = .85 * forca; f2.inputs[2].default_value = .10 * forca; f2.use_clamp = True; l.new(fr.outputs[0], f2.inputs[0])
+    gl = n.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0; l.new(bu.outputs[0], gl.inputs['Normal']); l.new(f2.outputs[0], gl.inputs[0]); tr = n.new('ShaderNodeMixShader'); pr = n.new('ShaderNodeEmission'); pr.inputs[1].default_value = 0; l.new(f2.outputs[0], tr.inputs[0]); l.new(em, tr.inputs[1]); l.new(pr.outputs[0], tr.inputs[2])
+    ad = n.new('ShaderNodeAddShader'); l.new(tr.outputs[0], ad.inputs[0]); l.new(gl.outputs[0], ad.inputs[1]); return ad.outputs[0]
 SPR = dict(poof='generic_5', cloud='generic_6', smoke='generic_4', large_smoke='generic_6', campfire_cosy_smoke='big_smoke_3', white_ash='generic_0', ash='generic_0', heart='heart', angry_villager='angry', happy_villager='glint', crit='critical_hit', enchanted_hit='enchanted_hit', flame='flame', soul_fire_flame='soul_fire_flame', note='note', end_rod='glitter_4', glow='glow', cherry_leaves='cherry_3', splash='splash_1', bubble='bubble', totem_of_undying='glitter_5', firework='spark_4', explosion='explosion_5', lava='lava', snowflake='generic_1', item_snowball='generic_2', wax_on='glow', electric_spark='glow', dust_plume='generic_4')
 def liga(m): m.use_nodes = True; n = m.node_tree.nodes; n.clear(); return n, m.node_tree.links
-def material(nome, img, recorte, boneco=False, img2=None, cor_obj=True):
+def material(nome, img, recorte, boneco=False, img2=None, cor_obj=True, agua=False):
     m = bpy.data.materials.new(nome); n, l = liga(m); s = n.new('ShaderNodeOutputMaterial'); t = n.new('ShaderNodeTexImage'); t.image = img; t.interpolation = 'Closest'
     em, di, ad = n.new('ShaderNodeEmission'), n.new('ShaderNodeBsdfDiffuse'), n.new('ShaderNodeAddShader')
     def vezes(a, b): x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; l.new(a, x.inputs[6]); l.new(b, x.inputs[7]); return x.outputs[2]
@@ -46,6 +64,14 @@ def material(nome, img, recorte, boneco=False, img2=None, cor_obj=True):
         nv = n.new('ShaderNodeMix'); nv.data_type = 'RGBA'; l.new(mr.outputs[0], nv.inputs[0]); l.new(vezes(t.outputs[0], v.outputs[0]), nv.inputs[6]); nv.inputs[7].default_value = (*lin(np.array(CF['horizonte']) / 255), 1); l.new(nv.outputs[2], em.inputs[0])
     f = em.outputs[0]
     if boneco and img2: f = a2.outputs[0]
+    if SH and not LUZ:
+        if boneco:
+            k_ = n.new('ShaderNodeMix'); k_.data_type = 'RGBA'; k_.blend_type = 'MULTIPLY'; k_.inputs[0].default_value = 1; c0 = vezes(t.outputs[0], o.outputs['Color']); l.new(c0, k_.inputs[6]); k_.inputs[7].default_value = (*SH['pele'], 1); l.new(k_.outputs[2], (n.new if 0 else lambda _: [x for x in n if x.type == 'EMISSION' and x.inputs[1].links and x.inputs[1].links[0].from_node == r][0])(0).inputs[0])
+            e_ = n.new('ShaderNodeMix'); e_.data_type = 'RGBA'; e_.blend_type = 'MULTIPLY'; e_.inputs[0].default_value = 1; l.new(c0, e_.inputs[6]); e_.inputs[7].default_value = (.58, .60, .68, 1); f = soma_sol(n, l, f, e_.outputs[2], None, recorte in (1, 3) and nome != 'boneco')
+        else:
+            k_ = n.new('ShaderNodeMix'); k_.data_type = 'RGBA'; k_.blend_type = 'MULTIPLY'; k_.inputs[0].default_value = 1; l.new(vezes(t.outputs[0], v.outputs[0]), k_.inputs[6]); k_.inputs[7].default_value = (*SH['sombra'], 1); l.new(k_.outputs[2], nv.inputs[6])
+            v2 = n.new('ShaderNodeVertexColor'); v2.layer_name = 'tinta'; fi = n.new('ShaderNodeMath'); fi.operation = 'SUBTRACT'; fi.inputs[0].default_value = 1; l.new(mr.outputs[0], fi.inputs[1]); f = soma_sol(n, l, f, vezes(t.outputs[0], v2.outputs[0]), fi.outputs[0], recorte == 1)
+            if agua: f = espelho(n, l, f)
     if recorte:
         x, tr = n.new('ShaderNodeMixShader'), n.new('ShaderNodeBsdfTransparent'); al = t.outputs['Alpha']
         if recorte == 1: k = n.new('ShaderNodeMath'); k.operation = 'GREATER_THAN'; k.inputs[1].default_value = .1; l.new(al, k.inputs[0]); al = k.outputs[0]
@@ -56,7 +82,7 @@ def material(nome, img, recorte, boneco=False, img2=None, cor_obj=True):
 def imagem(arq): return bpy.data.images.load(str(arq))
 
 # ---------- cenário
-mundo.X0, mundo.Z0 = [-CF.get('raio', 72)] * 2; mundo.NX, mundo.NZ = [CF.get('raio', 72) * 2 + 1] * 2; mundo.TINTA.update(grama=(.76, 1.0, .40), folha=(.56, .86, .28)); mundo.PINTA = dict(cherry_leaves=(1.02, .80, .97), packed_mud=(1.40, 1.30, 1.06), dirt_path=(1.28, 1.12, 1.15), cherry_log=(1.5, 1.35, 1.5), **CF.get('pinta', {})); M = mundo.Mundo(c['preparo']); mod = mundo.Modelos(); muda = {}                          # blocos que trocam durante a cena: (x, y, z) -> [(quadro, estado)]
+mundo.X0, mundo.Z0 = [-CF.get('raio', 72)] * 2; mundo.NX, mundo.NZ = [CF.get('raio', 72) * 2 + 1] * 2; mundo.TINTA.update(grama=(.76, 1.0, .40), folha=(.56, .86, .28)); mundo.PINTA = dict(cherry_leaves=(1.02, .80, .97), packed_mud=(1.40, 1.30, 1.06), dirt_path=(1.28, 1.12, 1.15), cherry_log=(1.5, 1.35, 1.5), **CF.get('pinta', {})); mundo.VARIA = CF.get('varia', .13); M = mundo.Mundo(c['preparo']); mod = mundo.Modelos(); muda = {}                          # blocos que trocam durante a cena: (x, y, z) -> [(quadro, estado)]
 for k, q in enumerate(Q):
     for e in q.get('eventos') or []:
         p = e.split()
@@ -71,8 +97,9 @@ for pos, l_ in muda.items():
         if M.nomes[i][0] in mundo.VAZIO: continue
         M.g[g] = i; quando = [(a, est[j + 1][0] if j + 1 < len(est) else 10 ** 9) for j, (a, e) in enumerate(est) if e == i]; partes.append((mundo.malha(M, mod, so=[pos], sol=DIR), quando))
     M.g[g] = orig
-at = mod.atlas(); TMP = Path(tempfile.mkdtemp()); atexit.register(shutil.rmtree, TMP, True); at.save(TMP / '_atlas.png'); IM = imagem(TMP / '_atlas.png'); MB = [material('bloco', IM, 0), material('recorte', IM, 1), material('vidro', IM, 2)]
+at = mod.atlas(); TMP = Path(tempfile.mkdtemp()); atexit.register(shutil.rmtree, TMP, True); at.save(TMP / '_atlas.png'); IM = imagem(TMP / '_atlas.png'); MB = [material('bloco', IM, 0), material('recorte', IM, 1), material('vidro', IM, 2)] + ([material('agua', IM, 0, agua=True)] if SH else [])
 tipo = np.array([0 if mod.opaca(i) else 2 if mod.translucida(i) else 1 for i in range(len(mod.fila))])
+if SH and 'block/water_still' in mod.tex: tipo[mod.tex['block/water_still']] = 3
 def faz_malha(nome, V, UV, C, T, claro=None):
     n = len(V); me = bpy.data.meshes.new(nome); v = np.empty((n * 4, 3), 'f'); s = V.reshape(-1, 3); v[:, 0], v[:, 1], v[:, 2] = s[:, 0], -s[:, 2], s[:, 1]
     me.vertices.add(n * 4); me.vertices.foreach_set('co', v.ravel()); me.loops.add(n * 4); me.loops.foreach_set('vertex_index', np.arange(n * 4, dtype='i')); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, n * 4, 4, dtype='i'))
@@ -290,13 +317,16 @@ for i in range(-RA, RA):
         if not viz(0, 1): F.append((((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)), .97))
         for f, c_ in F: n0 = len(NV); NV += [(x0 + a * LA, -(z0 + b * LA), y0 + h_ * AL) for a, h_, b in f]; NF.append((n0, n0 + 1, n0 + 2, n0 + 3)); d_ = math.hypot(x0, z0); u_ = min(1, max(0, (d_ - 130) / 110)); NC += [tuple(lin(np.array((.985, .99, 1.)) * c_) * (1 - u_) + (HO * .5 + CE * .5) * u_) + (1,)] * 4
 if NV:
-    me = bpy.data.meshes.new('nuvens'); me.from_pydata(NV, [], NF); me.color_attributes.new('amb', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.array(NC, 'f').ravel()); me.materials.append(chapado('nuvens')); NU = bpy.data.objects.new('nuvens', me); COL.objects.link(NU)
+    me = bpy.data.meshes.new('nuvens'); me.from_pydata(NV, [], NF); me.color_attributes.new('amb', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.array(NC, 'f').ravel()); me.materials.append(chapado('nuvens')); NU = bpy.data.objects.new('nuvens', me); COL.objects.link(NU); NU.visible_shadow = False
+if SH:
+    sl_ = bpy.data.lights.new('sol', 'SUN'); sl_.energy = SH['forca'] * math.pi; sl_.color = SH['cor_sol']; sl_.angle = .006; so_ = bpy.data.objects.new('sol', sl_); COL.objects.link(so_); d_ = SH['sol']; so_.rotation_mode = 'QUATERNION'; from mathutils import Vector; so_.rotation_quaternion = Vector((d_[0], -d_[2], d_[1])).to_track_quat('Z', 'Y')
 # sombra redonda
 ms = bpy.data.materials.new('sombra'); n_, l_ = liga(ms); o_ = n_.new('ShaderNodeOutputMaterial'); mx = n_.new('ShaderNodeMixShader'); oi = n_.new('ShaderNodeObjectInfo'); l_.new(oi.outputs['Alpha'], mx.inputs[0]); l_.new(n_.new('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[1]); e2 = n_.new('ShaderNodeEmission'); e2.inputs[0].default_value = (.012, .012, .02, 1); l_.new(e2.outputs[0], mx.inputs[2]); l_.new(mx.outputs[0], o_.inputs[0]); ms.surface_render_method = 'BLENDED'
 md = bpy.data.meshes.new('disco'); md.from_pydata([(math.cos(a / 40 * 6.28319), math.sin(a / 40 * 6.28319), 0) for a in range(40)], [], [tuple(range(40))]); md.materials.append(ms); DIS = {}
 ALT = {i: max((f[0][:, 1].max() for f in mod.faces(*nm)), default=0) for i, nm in enumerate(M.nomes) if nm[0] not in mundo.VAZIO}
 def sombras():
     for o in DIS.values(): o.hide_render = True
+    if SH: return                                       # com sol a sombra já é projetada
     for nome, p, k in SOMB:
         if nome.startswith('ic') or nome in CF.get('sem_sombra', ()): continue
         if nome not in DIS: DIS[nome] = bpy.data.objects.new('disco', md); COL.objects.link(DIS[nome])
@@ -314,7 +344,7 @@ if CF.get('mar') is not None:          # mar em volta da ilha, até sumir na né
     for a_ in range(64):
         for r0, r1 in zip((0, 60, 110, 160, 230, 320, 450), (60, 110, 160, 230, 320, 450, R2)):
             n0 = len(mv); q_ = [(r0, a_), (r1, a_), (r1, a_ + 1), (r0, a_ + 1)]; mv += [(r_ * math.cos(k_ * math.pi / 32), r_ * math.sin(k_ * math.pi / 32), CF['mar']) for r_, k_ in q_]; mf_.append((n0, n0 + 1, n0 + 2, n0 + 3)); mc_ += [tuple(az * (1 - u_) + HO * u_) + (1,) for u_ in (min(.97, max(0, (r_ - 90) / 320)) for r_, _ in q_)]
-    me = bpy.data.meshes.new('mar'); me.from_pydata(mv, [], mf_); me.color_attributes.new('amb', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.array(mc_, 'f').ravel()); me.materials.append(chapado('mar')); COL.objects.link(bpy.data.objects.new('mar', me))
+    me = bpy.data.meshes.new('mar'); me.from_pydata(mv, [], mf_); me.color_attributes.new('amb', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', np.array(mc_, 'f').ravel()); mm_ = chapado('mar'); SH and (lambda n, l, o_: l.new(espelho(n, l, o_.inputs[0].links[0].from_socket), o_.inputs[0]))(mm_.node_tree.nodes, mm_.node_tree.links, next(x for x in mm_.node_tree.nodes if x.type == 'OUTPUT_MATERIAL')); me.materials.append(mm_); COL.objects.link(bpy.data.objects.new('mar', me))
 cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); COL.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.clip_start = .03; cd.clip_end = 900
 def camera(q):
     x, y, z, g, i = q['cam'][:5]; m = np.eye(4); g, i = math.radians(g), math.radians(i); f = np.array((-math.sin(g) * math.cos(i), -math.sin(i), math.cos(g) * math.cos(i))); d = np.cross(f, (0, 1, 0)); d /= np.linalg.norm(d); u = np.cross(d, f); m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = d, u, -f, (x, y + 1.62, z); cam.matrix_world = Matrix((B @ m).tolist()); cd.angle = math.radians(q.get('fov') or 70)
@@ -347,6 +377,7 @@ def particulas(i, q):
 import os
 r = sc.render; EV = os.environ.get('MOTOR') == 'eevee'; r.engine = 'BLENDER_EEVEE' if EV else 'CYCLES'; k = sc.cycles; k.device = 'CPU'; k.samples = AM; k.use_adaptive_sampling = False; k.use_denoising = False; k.max_bounces = 0; k.diffuse_bounces = k.glossy_bounces = k.transmission_bounces = 0; k.transparent_max_bounces = 12; k.pixel_filter_type = 'BLACKMAN_HARRIS'; k.caustics_reflective = k.caustics_refractive = False
 if EV: sc.eevee.taa_render_samples = AM; sc.eevee.use_raytracing = False; sc.eevee.shadow_ray_count = 1; sc.eevee.shadow_step_count = 2; sc.eevee.shadow_resolution_scale = .5
+if SH: k.max_bounces = k.glossy_bounces = 1; k.transparent_max_bounces = 16; [setattr(m_.cycles, 'emission_sampling', 'NONE') for m_ in bpy.data.materials]      # só o sol é lâmpada: sem isto cada bloco vira uma e a imagem fica granulada e lenta
 r.resolution_x, r.resolution_y, r.resolution_percentage = L, A, 100; r.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = .55 if LUZ else 0; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 10
 print(f'cena montada em {time.time() - T0:.1f}s', flush=True)
 for i in range(int(QS.split('-')[0]), int(QS.split('-')[1]) + 1) if '-' in QS else map(int, QS.split(',')):
@@ -357,6 +388,11 @@ for i in range(int(QS.split('-')[0]), int(QS.split('-')[1]) + 1) if '-' in QS el
         luz_da_sala(i / 30); FEI.inputs[1].default_value = .0062 * sl.energy; NUVE.inputs[1].default_value = min(1, .12 + sl.energy / 4.2)
         for o, jn in RAIO: o.hide_render = not any(a <= i / 30 < b for a, b in jn)
     bonecos(q); itens(q); particulas(i, q); sombras()
+    if SH:                                              # luz rebatida vem de sorteio e deixa granulado: fica só o sol e o espelho da água
+        w.cycles_visibility.diffuse = w.cycles_visibility.transmission = False
+        for o in COL.objects:
+            if o.visible_diffuse and o.type != 'LIGHT': o.visible_diffuse = o.visible_transmission = False
+    for a_ in AGUAS: a_.default_value = i / 30 * .55
     for o, qd in trocas:
         some = not any(a <= i < b for a, b in qd)
         if o.hide_render != some: o.hide_render = some

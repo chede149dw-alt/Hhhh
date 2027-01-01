@@ -18,6 +18,15 @@ Responda em português simples. Exemplo completo e comentado: `video-pov-minecra
 - Personagem de 1,7 a 2,2 m da câmera, lente entre 78 e 90.
 - `colorido.json`: `claro` (1.14 ficou bom), `raio`, `mar`, `nuvem`, `nevoa`, `pele`, `item` (brilho por objeto), `sem_sombra`.
 
+## Shader (ligado no `colorido.json` com `shader: {"onda": 0.3}`; vazio = desligado)
+- Sol de verdade com sombra projetada, folha que deixa passar luz, água que reflete e ondula. Ajustes: `sol` (direção), `forca`, `cor_sol`, `sombra`, `pele`, `onda`.
+- O sol fica atrás de quem filma e de lado, para iluminar o rosto. Nada de árvore entre o sol e a cena do começo.
+- `ep.camadas` com `brilho=.30` dá o brilho suave no fim.
+- Só o sol pode ser lâmpada e não existe luz rebatida: é isso que evita granulado.
+
+## Cenário caprichado (o usuário pediu mundo bem detalhado)
+Peças prontas em `cenario.py`: `casa_bonita`, `portal`, `balao`, `ilha_voadora`, `farol`, `barco`, `moinho`, `barraca`, `horta`. Encher perto (canteiros, lampiões, piquenique), no meio (vila, riacho) e longe (céu e mar).
+
 ## Erros que já aconteceram
 - Objeto importante (pipa) grande e perto demais: só metade aparece. Ele tem que caber INTEIRO com o rosto dela.
 - Linha, corda ou braço não pode cruzar o rosto de ninguém.

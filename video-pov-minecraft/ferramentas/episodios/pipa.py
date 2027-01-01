@@ -166,18 +166,54 @@ for z in range(-60, 84):
     c = round(2.2 * math.sin(z / 9) * min(1, max(0, (abs(z - 4) - 14) / 10)))
     for x in range(-2, 2): B(x + c, -61, z, 'packed_mud' if r.random() < .25 else 'dirt_path')
 for z in range(-8, 62, 6):
-    for s in (-1, 1): m.P.append(f'place feature minecraft:cherry {s * (8 + r.randint(0, 2))} -60 {z + r.randint(-1, 1)}'); m.P.append(f'place feature minecraft:cherry {s * (15 + r.randint(0, 3))} -60 {z + r.randint(-2, 2)}')
-# vilinha, rua de pedra e lago
-F(14, -61, 30, 62, -61, 32, 'stone_bricks'); F(38, -61, -6, 40, -61, 62, 'stone_bricks') if False else None; F(48, -61, 33, 50, -61, 60, 'stone_bricks')
-for x, z, l, p, h, pa, te, fr in ((18, 20, 8, 7, 4, 'white_terracotta', 'dark_oak_planks', 1), (29, 19, 9, 8, 5, 'birch_planks', 'red_terracotta', 1), (53, 19, 8, 7, 4, 'white_terracotta', 'spruce_planks', 1), (20, 35, 9, 7, 5, 'spruce_planks', 'red_terracotta', -1), (33, 36, 8, 8, 4, 'white_terracotta', 'dark_oak_planks', -1), (54, 37, 9, 7, 5, 'birch_planks', 'dark_oak_planks', -1), (37, 50, 9, 7, 4, 'white_terracotta', 'red_terracotta', -1), (54, 50, 8, 8, 5, 'spruce_planks', 'spruce_planks', -1)): m.casa(x, z, l, p, h, pa, te, frente=fr)
+    for s in ((-1, 1) if z > 3 else (-1,)): m.P.append(f'place feature minecraft:cherry {s * (8 + r.randint(0, 2))} -60 {z + r.randint(-1, 1)}'); m.P.append(f'place feature minecraft:cherry {s * (15 + r.randint(0, 3))} -60 {z + r.randint(-2, 2)}')
+# ---- o caminho: canteiros, lampiões, portal, piquenique, riacho com ponte
+for z in range(-9, 64):
+    c = round(2.2 * math.sin(z / 9) * min(1, max(0, (abs(z - 4) - 14) / 10)))
+    for x in (-3, 2): B(x + c, -61, z, r.choice(['moss_block', 'mossy_cobblestone', 'grass_block', 'coarse_dirt']))
+    if z % 7 == 3 and not 22 < z < 30:
+        for x in (-4, 3): F(x + c, -60, z, x + c, -59, z, 'cherry_fence'); B(x + c, -58, z, 'lantern')
+    for x in (-6, -5, 4, 5):
+        if z > 2 and not 22 < z < 30: B(x + c, -60, z, r.choice(['pink_petals[flower_amount=4]', 'pink_petals[flower_amount=3]', 'pink_tulip', 'allium', 'peony', 'lily_of_the_valley', 'flowering_azalea', 'oxeye_daisy', 'short_grass', 'cornflower']))
+m.portal(15)
+for x in range(-24, 25):                                # riacho
+    w = round(1.5 * math.sin(x / 5.)); F(x, -61, 25 + w, x, -61, 28 + w, 'water'); [r.random() < .5 and B(x, -61, q + w, r.choice(['moss_block', 'mossy_cobblestone', 'clay'])) for q in (24, 29)]; r.random() < .18 and B(x, -60, 26 + w, 'lily_pad')
+F(-4, -60, 22, 3, -60, 31, 'air'); [F(-3, -60 + y, z, 2, -60 + y, z, b) for z, y, b in ((23, 0, 'cherry_stairs[facing=south]'), (24, 0, 'cherry_slab[type=top]'), (25, 1, 'cherry_slab'), (26, 1, 'cherry_slab'), (27, 1, 'cherry_slab'), (28, 1, 'cherry_slab'), (29, 0, 'cherry_slab[type=top]'), (30, 0, 'cherry_stairs[facing=north]'))]
+for x in (-4, 3): F(x, -60, 24, x, -60, 29, 'cherry_planks'); F(x, -59, 24, x, -59, 29, 'cherry_fence'); [B(x, -58, z, 'lantern') for z in (24, 29)]
+for x in range(-10, -6):                                # piquenique
+    for z in range(7, 11): B(x, -60, z, ('white' if (x + z) % 2 else 'pink') + '_carpet')
+B(-9, -60, 8, 'cake'); B(-8, -60, 9, 'barrel[facing=up]'); B(-8, -59, 9, 'potted_pink_tulip'); B(-10, -60, 10, 'melon'); B(7, -60, 9, 'cherry_stairs[facing=east]'); B(7, -60, 10, 'cherry_stairs[facing=east]'); B(7, -60, 8, 'barrel[facing=up]'); B(7, -59, 8, 'lantern'); F(8, -60, 12, 10, -60, 12, 'cherry_log[axis=x]'); B(9, -59, 12, 'red_mushroom')
+# ---- a vila: ruas de pedra misturada, praça com fonte, feira, horta, moinho
+def rua(x0, z0, x1, z1):
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1): B(x, -61, z, r.choice(['stone_bricks'] * 3 + ['mossy_stone_bricks', 'andesite', 'polished_andesite', 'cobblestone', 'gravel']))
+rua(14, 30, 66, 32); rua(47, 33, 50, 64); rua(40, 29, 57, 29)
+for x, z, l, p, h, pa, md, te, fr in ((17, 20, 8, 7, 4, 'white_terracotta', 'dark_oak', 'dark_prismarine', 1), (29, 19, 9, 8, 5, 'birch_planks', 'spruce', 'mangrove', 1), (53, 19, 8, 7, 4, 'white_terracotta', 'dark_oak', 'crimson', 1), (18, 35, 9, 7, 5, 'calcite', 'dark_oak', 'mangrove', -1), (33, 36, 8, 8, 4, 'white_terracotta', 'spruce', 'dark_prismarine', -1), (54, 37, 9, 7, 5, 'birch_planks', 'dark_oak', 'mangrove', -1), (36, 50, 8, 7, 4, 'calcite', 'spruce', 'crimson', -1), (54, 50, 8, 8, 5, 'white_terracotta', 'dark_oak', 'dark_prismarine', -1)): m.casa_bonita(x, z, l, p, h, pa, md, te, frente=fr)
+for x, z in ((15, 29), (27, 33), (44, 29), (52, 33), (64, 29), (46, 40), (51, 47), (46, 56)): m.lampiao(x, z, 3)
+F(42, -60, 20, 48, -60, 26, 'stone_brick_slab'); F(43, -61, 21, 47, -61, 25, 'stone_bricks'); F(43, -60, 21, 47, -60, 25, 'quartz_block'); F(44, -60, 22, 46, -60, 24, 'water'); F(45, -60, 23, 45, -58, 23, 'quartz_pillar'); B(45, -57, 23, 'water')   # fonte
+m.barraca(42, 34, 'red'); m.barraca(42, 39, 'light_blue'); m.barraca(42, 44, 'yellow'); m.horta(66, 34, 14, 9); m.horta(66, 46, 14, 7); m.moinho(72, 24, 13)
+for _ in range(14): B(r.randint(66, 80), -60, r.randint(28, 31), 'hay_block')
 for z in range(44, 78):
     for x in range(8, 34):
-        if ((x - 20) / 12) ** 2 + ((z - 61) / 14) ** 2 < 1: B(x, -61, z, 'water')
+        if ((x - 20) / 12) ** 2 + ((z - 61) / 14) ** 2 < 1: B(x, -61, z, 'water'); r.random() < .05 and B(x, -60, z, 'lily_pad')
+F(20, -60, 46, 21, -60, 58, 'spruce_slab'); F(18, -60, 58, 23, -60, 62, 'spruce_slab'); [F(x, -60, z, x, -59, z, 'spruce_fence') or B(x, -58, z, 'lantern') for x in (18, 23) for z in (58, 62)]
+# ---- no céu e no mar: ilhas voadoras, balões, farol, veleiros, ilhotas
+m.ilha_voadora(-16, -16, 66, 9, 2); m.ilha_voadora(60, -4, 92, 10, 3); m.ilha_voadora(20, 4, 112, 7, 1); m.ilha_voadora(-44, 0, 96, 8, 2)
+m.balao(-2, 0, 58, 'red', 'yellow'); m.balao(52, 4, 62, 'light_blue', 'white'); m.balao(16, -18, 84, 'magenta', 'pink', 4); m.balao(82, -8, 84, 'orange', 'white', 4); m.balao(-36, -22, 46, 'lime', 'white', 4)
+m.farol(40, 100, 20)
+for x, z, v in ((0, 113, 'red'), (72, 114, 'light_blue'), (98, 92, 'yellow'), (-52, 82, 'pink')): m.barco(x, z, v)
+for cx, cz, q in ((-22, 112, 6), (92, 112, 7), (-70, 74, 7), (112, 62, 6)):
+    for x in range(cx - q, cx + q + 1):
+        for z in range(cz - q, cz + q + 1):
+            d = math.hypot(x - cx, z - cz)
+            if d < q and abs(z) < 120: F(x, -64, z, x, -61, z, 'sand' if d > q - 2 else 'grass_block')
+    m.P.append(f'place feature minecraft:cherry {cx} -60 {cz}')
 m.morro(74, 64, 17, 26, .55, .80); m.morro(-44, 52, 20, 24, .6, .85); m.morro(-46, -30, 16, 15, .8, 2.); m.morro(84, 10, 12, 14, .8, 2.)
-livre = lambda x, z: abs(x) < 21 and -12 < z < 64 or 12 < x < 66 and 16 < z < 60 or ((x - 20) / 14) ** 2 + ((z - 61) / 16) ** 2 < 1 or abs(x - PX) < 8 and -8 < z - PZ < 12 or math.hypot(x - 18, z - 14) > raio_ilha(math.atan2(z - 14, x - 18)) - 6
+livre = lambda x, z: abs(x) < 21 and -12 < z < 64 or 12 < x < 84 and 16 < z < 64 or math.hypot(x - 40, z - 100) < 6 or ((x - 20) / 14) ** 2 + ((z - 61) / 16) ** 2 < 1 or abs(x - PX) < 8 and -8 < z - PZ < 12 or math.hypot(x - 18, z - 14) > raio_ilha(math.atan2(z - 14, x - 18)) - 6
 for _ in range(430):
     x, z = r.randint(-76, 110), r.randint(-80, 108)
     if not livre(x, z): m.P.append(f'execute positioned {x} 0 {z} positioned over motion_blocking if block ~ ~-1 ~ grass_block run place feature minecraft:' + r.choice(('cherry', 'cherry', 'oak', 'birch', 'oak', 'cherry', 'spruce')) + ' ~ ~ ~')
+F(PX - 2, -60, PZ - 3, PX + 1, -58, PZ + 1, 'air')
 # o monte de pétalas onde eles caem, embaixo de uma cerejeira
 for x in range(PX - 5, PX + 6):
     for z in range(PZ - 3, PZ + 9):
@@ -190,15 +226,15 @@ for dx, dz in ((-7, 7), (7, 8), (0, 12), (-8, -2), (9, 0)): m.P.append(f'place f
 for _ in range(2600):
     x, z = r.randint(-24, 46), r.randint(-10, 62)
     if not (-5 < x < 4 and z < 15 and -3 < x < 2) and not (abs(x - PX) < 2 and -2 < z - PZ < 2): m.P.append(f'execute if block {x} -61 {z} grass_block if block {x} -60 {z} air run setblock {x} -60 {z} ' + r.choice(['short_grass'] * 6 + [f'pink_petals[flower_amount=4,facing={q}]' for q in ('north', 'south', 'east', 'west')] * 2 + ['allium', 'oxeye_daisy', 'pink_tulip', 'lily_of_the_valley', 'poppy', 'dandelion', 'cornflower']))
-ep.cenario = m.fim(); (SA / 'colorido.json').write_text(json.dumps(dict(claro=1.14, raio=120, mar=-61.35, nuvem=-60 + 39, nevoa=[90, 260], nuvem_de=[40, 90], sem_sombra=['eu_e', 'eu_d'], item=dict(pipa_red=1.55, pipa=1.25, rab0=1.5, rab=1.25, flor=1.3, nuvem=1.18, arco=1.2, linha=1.2))))
+ep.cenario = m.fim(); (SA / 'colorido.json').write_text(json.dumps(dict(shader=dict(onda=.30, sombra=(.53, .59, .74)), claro=1.14, raio=120, mar=-61.35, nuvem=-60 + 39, nevoa=[90, 260], nuvem_de=[40, 90], sem_sombra=['eu_e', 'eu_d'], item=dict(pipa_red=1.7, pipa=1.42, rab0=1.5, rab=1.25, flor=1.3, nuvem=1.18, arco=1.2, linha=1.2))))
 # ---------------------------------------------------------------- pétalas no vento e a explosão da queda
 def petala(t, x, y, z, vx, vy, vz): ep.ev(t, f'particula cherry_leaves {x:.2f} {y - 60:.2f} {z:.2f} {vx:.3f} {vy:.3f} {vz:.3f}')
 for i in range(150): t = i * .07; petala(t, R.uniform(-4, 5), R.uniform(1.5, 5), R.uniform(1.5, 10), -.02 - .10 * (t > VENTO), -.02, 0)
 for i in range(70): t = VENTO + i * .025; petala(t, R.uniform(2, 6), R.uniform(.2, 3), R.uniform(1, 6), -R.uniform(.25, .5), R.uniform(.0, .10), 0)
 for i in range(60): t = 12.4 + i * .03; x, h, z = caminho(t); petala(t, x + R.uniform(-3, 3), h + R.uniform(1, 5), R.uniform(1, 5), R.uniform(-.1, .1), .02, 0)
-for i in range(330): t = BATE + R.uniform(0, .35); a = R.uniform(0, 6.28); petala(t, PX + R.uniform(-1.2, 1.2), R.uniform(.3, 1.6), PZ + R.uniform(.9, 3.6), math.cos(a) * R.uniform(.02, .22), R.uniform(.05, .34), math.sin(a) * R.uniform(.02, .2))
-for i in range(60): t = BATE + .6 + i * .1; petala(t, PX + R.uniform(-3, 3), R.uniform(2.5, 4.5), PZ + R.uniform(1, 5), 0, -.02, 0)
-for i in range(70): a = R.uniform(0, 6.28); petala(53.1 + R.uniform(0, .12), PX + .1, 1.0, PZ + 2.1, math.cos(a) * R.uniform(.05, .2), R.uniform(.1, .3), math.sin(a) * .15)
+for i in range(200): t = BATE + R.uniform(0, .35); a = R.uniform(0, 6.28); f_ = i < 50; petala(t, PX + (R.choice((-1, 1)) * R.uniform(.75, 1.5) if f_ else R.uniform(-1.6, 1.6)), R.uniform(.3, 1.6), PZ + (R.uniform(1.1, 2.4) if f_ else R.uniform(2.6, 5)), (1 if f_ else 1) * math.cos(a) * R.uniform(.02, .22), R.uniform(.05, .34), math.sin(a) * R.uniform(.02, .2))
+for i in range(60): t = BATE + .6 + i * .1; petala(t, PX + R.uniform(-3, 3), R.uniform(2.5, 4.5), PZ + R.uniform(2.9, 6), 0, -.02, 0)
+for i in range(70): a = R.uniform(0, 6.28); petala(53.1 + R.uniform(0, .12), PX + .1, 1.0, PZ + 2.7, math.cos(a) * R.uniform(.05, .2), R.uniform(.1, .3), abs(math.sin(a)) * .15)
 # ---------------------------------------------------------------- som
 n_ = som.g.normal(0, 1, len(som.n)); som.seco += passa(n_, 'band', [260, 1100]) * som.curva((0, .003), (VENTO, .004), (9.6, .05), (12, .034), (20, .026), (30, .014), (CAI, .018), (CAI + .8, .07), (BATE, .085), (BATE + .1, .003), (DUR, .003)) * (.75 + .25 * np.sin(som.n * 2.1))
 j('random/pop', .1, .1); [vupt(som, t, .05, 400, 2600, .5) for t in (VENTO, 9.5)]; vupt(som, SOBE, .09, 300, 3000, .6); vupt(som, OLHA, .05, 200, 1800, .5); som.batida(SOBE + .05, .35, 60, .8); [j('block/azalea_leaves/break' + str(1 + i % 5), 12.5 + i * .16, .10) for i in range(7)]
@@ -216,5 +252,5 @@ def musica():
     p = tr.parte(CAI, BATE, 176, .10, True); p.linha('xilofone', 0, [(nt('C6') - q, .25) for q in range(40)], 70, .8); p.toca('tremolo', 0, ('C4', 'F#4', 'A4'), 9, 84)
     p = tr.parte(53.1, DUR, 126, .09); [p.toca('pizz', q, n, .4, 84) for q, n in enumerate(('C3', 'E4', 'G3', 'E4', 'C3', 'G4', 'C3'))]; p.linha('clarinete', 0, [('G4', .5), ('C5', .5), ('E5', .5), ('G5', 1), ('E5', .5), ('G5', 1.5), ('C5', 2)], 78)
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .5)
-musica(); ep.camadas = dict(cor='eq=gamma=1.0:saturation=1.06:contrast=1.02'); legendas(ep)
+musica(); ep.camadas = dict(brilho=.30, cor='eq=gamma=1.0:saturation=1.06:contrast=1.02'); legendas(ep)
 ep.grava('', eco=.10)
