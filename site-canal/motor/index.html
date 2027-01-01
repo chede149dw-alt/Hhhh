@@ -73,7 +73,7 @@ footer{font-size:14px}footer p{max-width:90ch;opacity:.85}
 <section class="b rosa" id="preco"><div class="w preco"><div><h2>Um pagamento só, sem mensalidade</h2>
 <p style="margin-top:14px;font-size:19px">Você compra uma vez e usa em quantos vídeos quiser, com os seus personagens e o seu estilo.</p>
 <p style="margin-top:14px">Garantia de 7 dias: não gostou, pede o dinheiro de volta pela Cakto.</p></div>
-<div class="etiq"><span>Estúdio Bloco, pacote completo</span><strong>R$ 60</strong><span>pagamento único, no Pix ou no cartão</span><a class="bt" id="comprar" aria-disabled="true">Vendas abrem em breve</a></div></div></section>
+<div class="etiq"><span>Estúdio Bloco, pacote completo</span><strong>R$ 60</strong><span>pagamento único, no Pix ou no cartão</span><a class="bt" id="comprar" href="https://pay.cakto.com.br/9dr9pob">Comprar por R$ 60</a></div></div></section>
 <section class="b" id="duvidas"><div class="w"><h2 style="margin-bottom:22px">Dúvidas</h2>
 <details open><summary>Preciso saber programar ou editar?</summary><p>Não. Você conversa em português e aprova cada etapa. A instalação tem um guia passo a passo.</p></details>
 <details><summary>Os personagens da página vêm junto?</summary><p>A Bia, o Leo e o bolo vêm como exemplo para você testar. Nos seus vídeos você usa as suas skins.</p></details>
@@ -86,8 +86,8 @@ footer{font-size:14px}footer p{max-width:90ch;opacity:.85}
 <canvas id="mini" aria-hidden="true"></canvas>
 <script src="three.min.js"></script><script src="bonecos.js"></script>
 <script>{
-// quando a venda abrir, coloque aqui o link do checkout da Cakto
-const CHECKOUT='';
+// link de pagamento da Cakto
+const CHECKOUT='https://pay.cakto.com.br/9dr9pob';
 if(CHECKOUT){const c=document.getElementById('comprar');c.href=CHECKOUT;c.removeAttribute('aria-disabled');c.textContent='Comprar por R$ 60'}
 const liga=v=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster=v.dataset.v+'.jpg';v.src=v.dataset.v+'.mp4'};
 const F=[['sala','Cenário completo','Sala de aula, corredor, biblioteca, quintal, vila. Com móvel, luz e sombra de verdade.'],['bolo','Objetos com vida','Um bolo com olho e perna, um livro, uma placa: tudo montado com blocos.'],['caras','Emoção sem exagero','Cada fala tem uma pose. O corpo fica firme e o rosto pisca, cora e comemora.'],['corrida','Câmera que acompanha','De frente, de perto, de lado na corrida, ou pelos olhos do personagem.'],['corredor','Gente que anda','Os personagens andam, viram, correm e reagem uns aos outros.'],['fogos','Noite e efeitos','Fogos, lanternas, reflexo na água, fumaça e partículas.']];
