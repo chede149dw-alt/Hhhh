@@ -92,3 +92,8 @@ Referência analisada: vídeo de 2 min num corredor de escola, com duas garotas 
 ## Cabeça e corpo ao falar (medido no vídeo de referência, pedido do usuário)
 - `Brilho.firme = 1` (padrão). NUNCA balançar cabeça ou corpo de um lado para o outro a cada palavra: ele reclamou que "tomba pro lado, tomba pro outro" e parece tremedeira.
 - Falando: um "sim" pequeno e contínuo com a cabeça (2 graus, 2,7 por segundo). Calada: cabeça parada. Inclinar para o lado só devagar e ficar. Corpo sempre parado, só respira.
+
+## São DUAS séries: não misturar (o usuário já corrigiu isto)
+- **Aventuras da turma** (pipa, praia, guarda-chuva...): a Mel chama ele de **Shed**. Nunca "novato".
+- **Série da escola** ("Ela mudou de escola"): a Mel chama ele de **novato**. Uniforme, Luna e sumiço do Juca só existem aqui.
+- Antes de gerar voz, conferir em qual série o roteiro está e reler as falas procurando nome, apelido ou fato da outra.

@@ -43,3 +43,8 @@ Peças prontas em `cenario.py`: `casa_bonita`, `portal`, `balao`, `ilha_voadora`
 - Pipa, nuvem, arco-íris e pétalas com brilho próprio; o resto é iluminado pelo sol.
 - Pétala do jogo ignora impulso. Explosão = objetos com o desenho da pétala de verdade (nunca quadradinho rosa).
 - Cachoeira alta vira coluna até o mar: não usar.
+
+## São DUAS séries: não misturar (o usuário já corrigiu isto)
+- **Aventuras da turma** (pipa, praia, guarda-chuva...): a Mel chama ele de **Shed**. Nunca "novato".
+- **Série da escola** ("Ela mudou de escola"): a Mel chama ele de **novato**. Uniforme, Luna e sumiço do Juca só existem aqui.
+- Antes de gerar voz, conferir em qual série o roteiro está e reler as falas procurando nome, apelido ou fato da outra.
