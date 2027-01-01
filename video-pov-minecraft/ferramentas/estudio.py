@@ -38,7 +38,7 @@ class Som:
     def pizz(s, t, f, v=.08): d = D(.32); s.por((np.sin(2 * np.pi * f * d) + .5 * np.sin(4 * np.pi * f * d) * np.exp(-d * 12)) * np.exp(-d * 13) * v, t, 1, .45)
     def fecha(s, saida, eco=.36, sala=.24, dur_sala=1.1, abaixa=.5):
         imp = s.g.normal(0, 1, int(dur_sala * SR)) * np.exp(-np.arange(int(dur_sala * SR)) / (sala * SR)); imp /= np.sqrt((imp ** 2).sum())
-        mix = s.seco + passa(fftconvolve(s.sala, imp)[:len(s.seco)], 'low', 4200) * eco; voz = sum(s.trilhas.values()); dentro = np.sqrt(np.convolve(voz ** 2, np.ones(4800) / 4800, 'same'))
+        mix = s.seco + passa(fftconvolve(s.sala, imp)[:len(s.seco)], 'low', 4200) * eco; voz = sum(s.trilhas.values(), np.zeros_like(s.seco)); dentro = np.sqrt(np.convolve(voz ** 2, np.ones(4800) / 4800, 'same'))
         mix = ((mix - voz) * (1 - abaixa * np.clip(dentro / .06, 0, 1)) + voz * 1.2)[:int(s.dur * SR)]; mix = np.tanh(pontas(mix, .03) * 1.45) * .85; assert np.isfinite(mix).all(), 'som com defeito'
         with wave.open(str(saida), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 

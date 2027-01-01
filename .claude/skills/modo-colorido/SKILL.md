@@ -1,0 +1,28 @@
+---
+name: modo-colorido
+description: Estilo "Modo Colorido" do canal, gravado no Blender - mundo do Minecraft com luz chapada, céu azul vivo, cerejeiras, mar, nuvens de bloco, câmera nos olhos do Shed com os braços aparecendo. Use quando o usuário digitar /modo-colorido, pedir vídeo "no Blender", "colorido", "igual aos vídeos de referência" ou aventura no céu/paisagem aberta.
+---
+Responda em português simples. Exemplo completo e comentado: `video-pov-minecraft/ferramentas/episodios/pipa.py`. As regras de personagem e de história são as mesmas da skill `movimento-brilhante` (leia também); só muda quem grava: aqui é o Blender.
+
+## Passo a passo
+1. Instalar se faltar: `python3.13 -m pip install -q "bpy==5.2.6" --root-user-action=ignore`.
+2. Escrever `ferramentas/episodios/<nome>.py` e rodar com a pasta de saída: gera `cena.json`, `colorido.json`, som, música e legenda.
+3. Amostra rápida (um quadro a cada 12, 360x640, 3 processos): `python3 ferramentas/blender/colorido.py <pasta> 0,12,24... 360 640 2 r`. Montar folha e olhar TUDO antes de gravar.
+4. Gravar: `colorido.py <pasta> a-b 1080 1920 5 bruto`, em 3 faixas ao mesmo tempo. Faixa `a-b` pula o que já existe, então pode retomar.
+5. `ferramentas/blender/acabamento.py <pasta> bruto "linha 1" "*PALAVRA resto"` e `ferramentas/finalizar.py <pasta> <saida.mp4>`.
+
+## O visual (medido nas referências)
+- Luz chapada: cada lado do bloco tem um tom fixo, canto escurecido, sombra redonda no pé. Nada de lâmpada.
+- Céu perto de #79C1FB clareando até o horizonte; nuvens de bloco; mar em degradê.
+- Chão cheio: grama, flores, pétalas. Chão verde liso na frente da câmera parece inacabado.
+- Personagem de 1,7 a 2,2 m da câmera, lente entre 78 e 90.
+- `colorido.json`: `claro` (1.14 ficou bom), `raio`, `mar`, `nuvem`, `nevoa`, `pele`, `item` (brilho por objeto), `sem_sombra`.
+
+## Erros que já aconteceram
+- Objeto importante (pipa) grande e perto demais: só metade aparece. Ele tem que caber INTEIRO com o rosto dela.
+- Linha, corda ou braço não pode cruzar o rosto de ninguém.
+- Braço de quem filma nunca tapa o rosto, nem na queda.
+- Personagem saindo de um monte: mostrar da cintura para cima.
+- Final: o objeto que cai em cima da câmera cai de frente, com a carinha aparecendo, nunca deitado.
+- Vários processos não podem gravar o mesmo arquivo de textura (a cor mudava no meio do vídeo); `colorido.py` já usa pasta própria.
+- Braços e pernas sempre retos; sem balançar de um lado para o outro ao falar.

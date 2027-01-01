@@ -18,7 +18,7 @@ def estado(txt):
 class Mundo:
     def __init__(s, cmds):
         s.nomes = [('air', ())]; s.num = {s.nomes[0]: 0}; s.g = np.zeros((NX, NY, NZ), np.int32); s.r = random.Random(1)
-        s.poe(-72, -64, -72, 72, -64, 72, 'bedrock'); s.poe(-72, -63, -72, 72, -62, 72, 'dirt'); s.poe(-72, -61, -72, 72, -61, 72, 'grass_block')
+        X1, Z1 = X0 + NX - 1, Z0 + NZ - 1; s.poe(X0, -64, Z0, X1, -64, Z1, 'bedrock'); s.poe(X0, -63, Z0, X1, -62, Z1, 'dirt'); s.poe(X0, -61, Z0, X1, -61, Z1, 'grass_block')
         for c in cmds: s.comando(c)
     def id(s, txt):
         e = estado(txt) if isinstance(txt, str) else txt
@@ -38,6 +38,13 @@ class Mundo:
         if p[0] == 'fill': n = list(map(int, p[1:7])); s.poe(*n, p[7], p[8] if len(p) > 8 else '', p[9] if len(p) > 9 else None)
         elif p[0] == 'setblock': x, y, z = map(int, p[1:4]); s.poe(x, y, z, x, y, z, p[4])
         elif p[0] == 'place' and p[1] == 'feature': s.arvore(p[2], *map(int, p[3:6]))
+        elif p[:3] == ['execute', 'if', 'block'] and 'setblock' in p:          # execute if block x y z A [if block ...] run setblock ...
+            i = 1
+            while p[i] == 'if':
+                v = tuple(int(a) - o for a, o in zip(p[i + 2:i + 5], (X0, Y0, Z0)))
+                if not (0 <= v[0] < NX and 0 <= v[1] < NY and 0 <= v[2] < NZ) or s.nomes[s.g[v]][0] != p[i + 5].split('[')[0]: return
+                i += 6
+            s.comando(' '.join(p[i + 1:]))
         elif p[0] == 'execute' and 'over motion_blocking' in c and 'feature' in p:
             x, z = int(p[2]), int(p[4]); col = s.g[x - X0, :, z - Z0]; k = np.nonzero(col)[0]
             if len(k) and s.nomes[col[k[-1]]][0] == 'grass_block': s.arvore(p[p.index('feature') + 1], x, k[-1] + Y0 + 1, z)
@@ -120,6 +127,7 @@ class Modelos:
         s.cache[ch] = out; return out
 
 LUZES = dict(lantern=15, torch=14, wall_torch=14, light=15, glowstone=15, campfire=15, sea_lantern=15, shroomlight=15, soul_lantern=10, soul_torch=10, jack_o_lantern=15, lava=15, ochre_froglight=15, pearlescent_froglight=15, verdant_froglight=15, end_rod=14, redstone_lamp=0, fire=15, candle=6, crying_obsidian=10, magma_block=3)
+PINTA = {}
 TINTA = dict(folha=(.47, .67, .28), grama=(.57, .74, .35), birch=(.50, .65, .33), spruce=(.38, .60, .38), agua=(.25, .46, .89))
 def espalha(l, livre):
     for _ in range(15):
@@ -175,6 +183,7 @@ def malha(M, mod, raio=70, so=None, tira=(), sol=None):
             col = (1, 1, 1)
             if tinta: col = TINTA['birch' if 'birch' in nome else 'spruce' if 'spruce' in nome else 'folha' if 'leaves' in nome or 'vine' in nome else 'agua' if 'water' in nome else 'grama']
             if nome == 'grass_block' and tinta: col = TINTA['grama']
+            if nome in PINTA: col = PINTA[nome]          # cor própria de um bloco (usado pelo modo colorido)
             ax = int(np.argmax(np.abs(n))); reto = abs(n[ax]) > .99; sg = 1 if n[ax] > 0 else -1; cs = []
             for c in q:
                 if reto and inteiro or (cu and reto):

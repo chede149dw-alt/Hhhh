@@ -56,3 +56,25 @@ class Trilha:
         for a, b in falas: g = np.minimum(g, 1 - abaixa * np.clip(np.minimum((t - a + .18) / .18, (b + .35 - t) / .35), 0, 1))
         o = np.tanh(o * g[:, None] * 1.1)[:int(s.dur * SR)]; o[-2400:] *= np.linspace(1, 0, 2400)[:, None]
         with wave.open(str(arq), 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o * 32767).astype('<i2').tobytes())
+# ---------------------------------------------------------------- músicas prontas
+def _acordes(p, n, ac, inst, forca, comp=4):
+    for i in range(n): p.toca(inst, i * comp, ac[i % len(ac)], comp * .98, forca)
+def pronta(arq, dur, trechos, falas=()):
+    """trechos = [(começo, fim, clima)]; climas: alegre, doce, suspense, correria. Música original, pode usar em vídeo monetizado"""
+    tr = Trilha(dur); I, IV, V_, VI = ['C4', 'E4', 'G4'], ['C4', 'F4', 'A4'], ['B3', 'D4', 'G4'], ['C4', 'E4', 'A4']; BX = dict(zip(map(tuple, (I, IV, V_, VI)), ('C3', 'F2', 'G2', 'A2')))
+    for a, b, clima in trechos:
+        b = min(b, dur); bpm = dict(alegre=112, doce=76, suspense=84, correria=152)[clima]; p = tr.parte(a, b, bpm, .075, clima != 'doce'); n = int((b - a) * bpm / 240) + 1
+        if clima in ('alegre', 'correria'):
+            ac = [I, VI, IV, V_]; mel = [('G4', 1), ('E4', .5), ('G4', .5), ('A4', 1), ('G4', 1), ('E4', 1), ('C4', .5), ('D4', .5), ('E4', 2), ('F4', 1), ('A4', .5), ('G4', .5), ('F4', 1), ('E4', 1), ('D4', 1), ('G4', .5), ('F4', .5), ('D4', 2)]
+            for i in range(n):
+                c = ac[i % 4]
+                for q in range(4): p.toca('contrabaixo' if clima == 'correria' else 'pizz', 4 * i + q, BX[tuple(c)] if q % 2 == 0 else c[0], .4, 78); p.toca('pizz' if clima == 'alegre' else 'madeira', 4 * i + q + .5, c, .3, 52)
+            for r in range(n // 4 + 1): p.linha('xilofone' if clima == 'correria' else 'clarinete', 16 * r, mel, 74)
+            if clima == 'correria': _acordes(p, n, [c[:] for c in ac], 'cordas', 46)
+        elif clima == 'doce':
+            ac = [I, VI, IV, V_]; _acordes(p, n, ac, 'cordas_l', 44)
+            for i in range(n): c = ac[i % 4]; [p.toca('caixinha', 4 * i + q * .5, nt(c[(0, 1, 2, 1, 0, 2, 1, 2)[q]]) + 12, .9, 60) for q in range(8)]; p.toca('piano', 4 * i, BX[tuple(c)], 3.8, 50)
+        else:
+            _acordes(p, n, [['A3', 'C4', 'E4'], ['G#3', 'B3', 'E4'], ['A3', 'C4', 'F4'], ['G#3', 'B3', 'D4']], 'tremolo', 50)
+            for i in range(n * 2): p.toca('pizz', 2 * i, 'A2', .4, 70); p.toca('pizz', 2 * i + 1.5, ('E3', 'F3')[i % 2], .3, 52)
+    tr.grava(arq, falas)

@@ -59,7 +59,7 @@ Antes de gravar tudo, confira esta lista nos quadros soltos:
 - **Objeto fora do lugar:** capacete, símbolo e coisa na mão acompanham a cabeça e a mão em todos os quadros, sem o cabelo cortar o símbolo.
 - **Braço atravessando:** nem o próprio corpo, nem outra pessoa.
 - **Braço do Shed enchendo a tela:** pequeno, na borda.
-- **Só Minecraft:** nada de Blender.
+- **Só Minecraft** neste estilo. Vídeo no Blender é a skill `modo-colorido`.
 - **Disco cheio:** veja o espaço antes; cada minuto ocupa uns 8 GB até virar vídeo.
 - Mudou qualquer coisa depois do teste? Grave quadros soltos de novo antes da gravação completa.
 - **Símbolo ou título cortado.** O símbolo de brava fica ao lado da cabeça (`.38, 1.84, .26`), abaixo do título; conferir inteiro na tela nos 3 primeiros segundos. Linha de cima do título curta.
