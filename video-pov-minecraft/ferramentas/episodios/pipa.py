@@ -249,16 +249,19 @@ for i in range(200): t = BATE + R.uniform(0, .35); a = R.uniform(0, 6.28); f_ = 
 for i in range(60): t = BATE + .6 + i * .1; petala(t, PX + R.uniform(-3, 3), R.uniform(2.5, 4.5), PZ + R.uniform(2.9, 6), 0, -.02, 0)
 for i in range(70): a = R.uniform(0, 6.28); petala(53.1 + R.uniform(0, .12), PX + .1, 1.0, PZ + 2.7, math.cos(a) * R.uniform(.05, .2), R.uniform(.1, .3), abs(math.sin(a)) * .15)
 if JOGO:                                  # a pétala do jogo ignora o impulso: na queda elas são objetos, com a mesma conta do Blender
-    def petalas(t, k):
+    def petalas(t, k, m_):
         pe = {}
-        for i, (t0, x, y, z, vx, vy, vz, h) in enumerate(PET):
+        for i, (t0, x, y, z, vx, vy, vz, h) in enumerate(PET2):
+            if i % 6 != m_: continue
             vida = 3 * (.7 + .6 * (h % 100) / 100); u = t - t0
             if not 0 <= u < vida: continue
-            n = u * 20; f = (1 - .86 ** n) / .14; g = .13 * (.8 + .4 * (h // 100 % 100) / 100) * .80 * min(1, 3 * (1 - u / vida)); yy = y + vy * f - .02 * n
+            n = u * 20; f = (1 - .86 ** n) / .14; g = .17 * (.8 + .5 * (h // 100 % 100) / 100) * min(1, 3 * (1 - u / vida)); yy = y + vy * f - .02 * n
             if yy < .05: continue
-            pe[f'g{i}'] = peca_em(x + vx * f - PX, yy, z + vz * f - PZ, 2 * g, 2 * g, .012, (h % 360) + 70 * u, (h // 360 % 360) + 90 * u, (h // 7 % 360) + 50 * u)
+            pe[f'g{i}'] = peca_em(x + vx * f - PX + .05 * S(u * 5 + h % 7), yy, z + vz * f - PZ, g, g, .15, 50 * S(u * 3 + h % 9), 60 * S(u * 2.3 + h % 11), (h // 7 % 360) + 90 * u)
         return parado((PX, -60, PZ), 0, pe) if pe else None
-    ep.objeto('petalas', bonecos.item_solto(SA, 'petalas', 'minecraft:pink_wool'), petalas)
+    PET2 = PET + [(t_, x_ + R.uniform(-.5, .5), y_, z_ + R.uniform(0, .4), vx_ * R.uniform(.7, 1.5), vy_ * R.uniform(.7, 1.4), vz_, zlib.crc32(f'{i_}b'.encode())) for i_, (t_, x_, y_, z_, vx_, vy_, vz_, _) in enumerate(PET)]
+    PETALA = dict(pink_dye=0, magenta_dye=1, red_dye=2, white_dye=3, purple_dye=6, orange_dye=10)          # o pacote da cena troca o desenho destes itens pela pétala da cerejeira do jogo
+    for m_, it_ in enumerate(PETALA): ep.objeto(f'petalas{m_}', bonecos.item_solto(SA, f'petalas{m_}', 'minecraft:' + it_), lambda t, k, m_=m_: petalas(t, k, m_))
 # ---------------------------------------------------------------- som
 n_ = som.g.normal(0, 1, len(som.n)); som.seco += passa(n_, 'band', [260, 1100]) * som.curva((0, .003), (VENTO, .004), (9.6, .05), (12, .034), (20, .026), (30, .014), (CAI, .018), (CAI + .8, .07), (BATE, .085), (BATE + .1, .003), (DUR, .003)) * (.75 + .25 * np.sin(som.n * 2.1))
 j('random/pop', .1, .1); [vupt(som, t, .05, 400, 2600, .5) for t in (VENTO, 9.5)]; vupt(som, SOBE, .09, 300, 3000, .6); vupt(som, OLHA, .05, 200, 1800, .5); som.batida(SOBE + .05, .35, 60, .8); [j('block/azalea_leaves/break' + str(1 + i % 5), 12.5 + i * .16, .10) for i in range(7)]
@@ -293,5 +296,8 @@ if JOGO:
     (SA / 'cena.json').write_text(json.dumps(cj))
     (SA / 'tons.json').write_text(json.dumps([[BATE, DUR + 1, .80, 1.0, 1.0, [1.05, 1.03, 1.0]]]))          # a queda é na sombra da árvore: clareia
     import zipfile; pk_ = SA / 'pacote/assets/minecraft/textures/block'; pk_.mkdir(parents=True, exist_ok=True); (SA / 'pacote/pack.mcmeta').write_text('{"pack": {"pack_format": 34, "description": "cores da cena"}}')          # cerejeira mais rosa, igual à do Blender
+    with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z_:
+        pi_ = SA / 'pacote/assets/minecraft/textures/item'; pi_.mkdir(parents=True, exist_ok=True)
+        for it_, n_p in PETALA.items(): q_i = Image.new('RGBA', (16, 16)); q_i.paste(Image.open(z_.open(f'assets/minecraft/textures/particle/cherry_{n_p}.png')).convert('RGBA').resize((15, 15), 0), (0, 0)); q_i.save(pi_ / f'{it_}.png')
     with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z_, z_.open('assets/minecraft/textures/block/cherry_leaves.png') as f_: a_ = np.array(Image.open(f_).convert('RGBA'), float)
     a_[..., :3] *= (.97, .66, .86); Image.fromarray(a_.clip(0, 255).astype('uint8')).save(pk_ / 'cherry_leaves.png')
