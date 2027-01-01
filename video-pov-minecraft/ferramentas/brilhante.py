@@ -184,12 +184,23 @@ def meus_bracos(ep, skin, maos, some=lambda t: False, luz=13, asas=lambda t: Fal
             u, m = alvo(t, d)
             if u < .02 or some(t) or bool(asas(t)) != asa: return None
             M = eixos(t); o, a = M((.50 * d, -.74, .40)), M(m); D_ = [q - p for p, q in zip(o, a)]; n = math.sqrt(sum(q * q for q in D_)) + 1e-6; D_ = [q / n for q in D_]; sx = -math.sqrt(max(1e-6, 1 - D_[1] ** 2)); x = math.degrees(math.atan2(sx, -D_[1])); y = math.degrees(math.atan2(D_[0] / sx, -D_[2] / sx)); p = [q - w * .60 for q, w in zip(a, D_)]; l = -d
-            return dict(p=[p[0] - .31 * l, p[1] - 1.376, p[2]], giro=0, cabeca=Z9, direito=[x, y, 0] if d > 0 else Z9, esquerdo=[x, y, 0] if d < 0 else Z9, pernas=[0, 0], brilho=0, pecas={})
+            return dict(p=[p[0] - .31 * l, p[1] - 1.376, p[2]], giro=0, cabeca=Z9, direito=[x, y, 0] if d > 0 else Z9, esquerdo=[x, y, 0] if d < 0 else Z9, pernas=[0, 0], brilho=0, pecas={'asa': [0, 0, 0, 0, 0, 0, .52, .66, .5]} if asa else {})
         return f
     def asa_(nome, lado):
-        t = bonecos.Tela(61); s_ = -1 if lado == 'direito' else 1          # leque de penas no lugar do braço
-        for i, (x, a, h) in enumerate(((-3.6, 26, 10), (-2.0, 14, 12), (0, 2, 13), (2.0, -12, 12), (3.4, -25, 10))): t.peca(f'pena{i}', lado, ('#ffffff', '#ded6c2')[i % 2], (-1, 0, 0), (3, h, 1), (x * .55 + s_ * .8, -1, (i % 2) * .7 - .3), (0, 0, a), infla=.05); t.peca(f'ponta{i}', f'pena{i}', '#c9b48a', (-1, h, 0), (2, 1, 1), (.3, 0, 0))
-        t.peca('ombro', lado, '#f6f3ea', (-2, -2, -2), (4, 6, 4), (s_ * 1, 0, 0), infla=-.2)
+        """asa de ave desenhada pixel por pixel numa chapa fina: penas compridas em leque com a ponta arredondada, e duas fileiras de penas curtas por cima"""
+        t = bonecos.Tela(61); s_ = -1 if lado == 'direito' else 1; W_, H_ = 20, 24; a = Image.new('RGBA', (W_, H_)); px = a.load()
+        for n, (x, h) in enumerate(((0, 13), (3, 17), (6, 20), (9, 22), (12, 23), (15, 22), (18, 19))):          # penas compridas: a mais longa do lado de fora
+            for y in range(5, h):
+                f = (y - 5) / 18; c = round(x * (.62 + .38 * f) + 3.6 * (1 - f)); q = h - y
+                for k in range(-1, 2):
+                    if 0 <= c + k < W_ and not (q <= 1 and k): px[c + k, y] = ((196, 200, 216) if k == 1 else (246, 245, 250) if k == 0 else (226, 227, 238)) + (255,) if q > 3 else ((150, 152, 176) if k == 1 else (182, 184, 206)) + (255,)
+        for y0, y1, w0 in ((6, 12, 3), (2, 8, 4), (0, 4, 5)):          # penas curtas, em escama
+            for x in range(w0 - 1, W_ - w0 + 2):
+                e = (x + y0) % 4
+                for y in range(y0, y1 - (e == 0) * 2 - (e in (1, 3)) * (0 if e == 1 else 1)): px[x, y] = ((214, 216, 230) if e == 0 or y == y1 - 1 else (255, 255, 255)) + (255,)
+        if s_ < 0: a = a.transpose(Image.FLIP_LEFT_RIGHT)
+        u, v0 = 0, 208; t.im.paste(a, (u + 1, v0 + 1)); t.im.paste(a.transpose(Image.FLIP_LEFT_RIGHT), (u + 2 + W_, v0 + 1))
+        t.pecas.append(dict(nome='asa', pai=lado, uv=[u, v0], eixo=[s_ * 1.0, -2, 0], de=[-W_ / 2, 0, -.5], tam=[W_, H_, 1], infla=0, giro=[0, 0, -s_ * 4]))
         v = t.salvar(ep.saida, nome); v['luz'] = luz; return v
     if asas(1e6) or asas(0): pass
     ep.objeto('asa_d', asa_('asa_d', 'direito'), braco(1, True)); ep.objeto('asa_e', asa_('asa_e', 'esquerdo'), braco(-1, True))
