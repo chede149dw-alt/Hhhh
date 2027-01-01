@@ -88,7 +88,7 @@ class Modelos:
     def variantes(s, nome, props):
         try: b = le(f'blockstates/{nome}')
         except KeyError: return []
-        p = {**PADRAO, **dict(props)}; bate = lambda c: all(p.get(k, 'false') in str(v).split('|') for k, v in c.items()); r = []
+        p = {**PADRAO, **(dict.fromkeys(('north', 'south', 'east', 'west', 'up', 'down'), 'true') if nome in ('red_mushroom_block', 'brown_mushroom_block', 'mushroom_stem') else {}), **dict(props)}; bate = lambda c: all(p.get(k, 'false') in str(v).split('|') for k, v in c.items()); r = []
         if 'variants' in b:
             for k, v in b['variants'].items():
                 if bate(dict(q.split('=') for q in k.split(',') if '=' in q)): r.append(v[0] if isinstance(v, list) else v); break
