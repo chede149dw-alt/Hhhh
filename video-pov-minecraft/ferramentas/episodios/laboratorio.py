@@ -95,20 +95,18 @@ st.save(SA / 'hero_s.png'); HV = bonecos.gente(SA, SA / 'hero_s.png', 'hero'); H
 hero = lambda t, k: dict(p=list(V(-6.55, 0, 25.6)), giro=300, cabeca=[4, 0, 0], direito=[0, 0, 4], esquerdo=[0, 0, -4], pernas=[0, 0], brilho=0, pecas={}) if HA <= t < HB else None
 ep.objeto('hero', HV, hero); g_ = math.radians(300)
 item('olhos', 'white_concrete', lambda t, k: parado(V(-6.55 - math.sin(g_) * .262, 1.64, 25.6 + math.cos(g_) * .262), 300, {f'g{i}': peca_em(x, 0, 0, .25, .125, .02) for i, x in enumerate((-.125, .125))}) if HA <= t < HB else None, True)
-# ---------------------------------------------------------------- nave e TNT pulando
-NAVE = dict(white_concrete=[(0, 0, 0, .34, .30, 1.9), (0, .02, -1.05, .22, .20, .5), (0, -.02, .75, .55, .42, .5)], gray_concrete=[(0, 0, -1.42, .10, .10, .4)] + [(sx * 1.25, sy * .62, -.35, .10, .10, 1.5) for sx in (-1, 1) for sy in (-1, 1)], light_gray_concrete=[(sx * .72, sy * .34, .5, 1.25, .05, .62, 0, 0, sx * sy * 27) for sx in (-1, 1) for sy in (-1, 1)], red_concrete=[(sx * 1.02, sy * .50, .5, .28, .07, .64, 0, 0, sx * sy * 27) for sx in (-1, 1) for sy in (-1, 1)], light_blue_concrete=[(0, .20, -.25, .24, .16, .55)])
-def nave(pc):
-    def f(t, k):
-        if not LUZ_ < t < 46: return None
-        return dict(parado(V(-7.2, 1.75 + .14 * S(t * 1.7), 32.5), 52 + 5 * S(t * .8), {f'g{i}': peca_em(x, y, z, 2 * a, 2 * b, 2 * c, *(r or (0, 0, 0))) for i, (x, y, z, a, b, c, *r) in enumerate(pc)}), tomba=[8, 0, 9 * S(t * 1.1), 0, 0, 0])
-    return f
-for b, pc in NAVE.items(): item('nave_' + b, b, nave(pc))
-item('motor', 'orange_concrete', lambda t, k: dict(parado(V(-7.2, 1.75 + .14 * S(t * 1.7), 32.5), 52 + 5 * S(t * .8), {f'g{i}': peca_em(x, 0, 1.05, .3, .3, .24 + .1 * S(t * 30 + i)) for i, x in enumerate((-.14, .14))}), tomba=[8, 0, 9 * S(t * 1.1), 0, 0, 0]) if LUZ_ < t < 46 else None, True)
+# ---------------------------------------------------------------- engrenagens (Minecraft: A Revolução) e tiros de TNT (TNT Wars)
+def engrenagem(nome, bloco, x, y, z, raio, vel, dentes=8, fase=0):
+    pe = {'g0': peca_em(0, 0, 0, 2 * raio * 1.1, 2 * raio * 1.1, .34), 'g1': peca_em(0, 0, 0, 2 * raio * 1.1, 2 * raio * 1.1, .34, 0, 0, 45)}
+    for i in range(dentes): a = i * 2 * math.pi / dentes; pe[f'g{i + 2}'] = peca_em(math.cos(a) * raio, math.sin(a) * raio, 0, 2 * raio * .42, 2 * raio * .34, .30, 0, 0, -math.degrees(a))
+    item(nome, bloco, lambda t, k: dict(parado(V(x, y, z), 90, pe), tomba=[0, 0, fase + vel * max(0, t - LUZ_ - .4) * min(1, max(0, t - LUZ_ - .4) / 1.5), 0, 0, 0]) if LUZ_ < t < 46 else None)
+engrenagem('eng1', 'copper_block', -9.3, 2.5, 31.9, 1.05, 46); engrenagem('eng2', 'gold_block', -9.2, 1.55, 33.75, .78, -62, 8, 22); engrenagem('eng3', 'iron_block', -9.4, 3.35, 34.1, .62, 78, 6, 10)
+item('esteira', 'raw_gold_block', lambda t, k: parado(V(-6.5, 1.28, 33), 0, {f'g{i}': peca_em(0, .05 * abs(S(t * 9 + i)), ((t * .9 + i * 1.15) % 5.75) - 2.9, .55, .55, .55, 0, 40 * i, 0) for i in range(5)}) if LUZ_ < t < 46 else None)
 def tnts(t, k):
     if not LUZ_ < t < 46: return None
     pe = {}
-    for i in range(7): u = (t * .62 + i / 7) % 1; pe[f'g{i}'] = peca_em(-(i - 3) * .28 * (1 + u), 1.1 + 2.5 * math.sin(math.pi * u), -1.9 + 3.3 * u - .0, .62, .62, .62, 300 * u + 40 * i, 200 * u, 0)
-    return parado(V(7.7, 0, 32.5), 270, pe)
+    for i in range(6): u = (t * .55 + i / 6) % 1; s_ = 1 if i % 2 else -1; pe[f'g{i}'] = peca_em((i - 2.5) * .55, 1.3 + 2.1 * math.sin(math.pi * u), s_ * (-2.3 + 4.6 * u), .62, .62, .62, 260 * u + 40 * i, 120 * u, 0)
+    return parado(V(7.9, 0, 33), 0, pe)
 item('tnts', 'tnt', tnts)
 # ---------------------------------------------------------------- o mundo
 m = Mundo(8, 3000); r = m.r; F, B = m.F, m.B; mo = escola.Movel(m)
@@ -146,16 +144,26 @@ for i, (x, z) in enumerate(((4, 17), (-4, 17), (4, 20), (-4, 20))):
 def salinha(s, z0, fundo, piso, frente='glass'):
     a, b = (5, 11) if s > 0 else (-11, -5); F(a - 1, -60, z0 - 1, b + 1, -55, z0 + 6, fundo); F(a, -60, z0, b, -56, z0 + 5, 'air'); F(a, -61, z0, b, -61, z0 + 5, piso); F(4 * s, -60, z0, 4 * s, -57, z0 + 5, frente)
     for z in (z0 + 1, z0 + 4): acende(T_L(z0) + .1, 8 * s, 5, z, 'sea_lantern', fundo); B(7 * s, -57, z, 'light[level=3]'); ep.ev(T_L(z0) + .1, f'bloco {7 * s} -57 {z} light[level=13]')
-def rotulo(s, z0, t): mo.cubo(3.94 if s > 0 else -2.94, 2.98, z0 + 3, .08, .5, 5.2, 'black_concrete'); mo.texto(3.88 if s > 0 else -2.88, 3.05, z0 + 3, t, 1.45, '#ffe27a', 90 if s > 0 else 270, True)
-salinha(-1, 23, 'deepslate_bricks', 'podzol'); salinha(1, 23, 'cracked_stone_bricks', 'stone_bricks', 'iron_bars[north=true,south=true]'); salinha(-1, 30, 'black_concrete', 'black_concrete'); salinha(1, 30, 'sandstone', 'sand')
-rotulo(-1, 23, 'HEROBRINE: A LENDA'); rotulo(1, 23, 'FUGA IMPOSSÍVEL'); rotulo(-1, 30, 'GUERRA NAS ESTRELAS'); rotulo(1, 30, 'TNT!')
+def rotulo(s, z0, t, k=1.45): mo.cubo(3.94 if s > 0 else -2.94, 2.98, z0 + 3, .08, .5, 5.2, 'black_concrete'); mo.texto(3.88 if s > 0 else -2.88, 3.05, z0 + 3, t, k, '#ffe27a', 90 if s > 0 else 270, True)
+salinha(-1, 23, 'deepslate_bricks', 'podzol'); salinha(1, 23, 'cracked_stone_bricks', 'stone_bricks', 'iron_bars[north=true,south=true]'); salinha(-1, 30, 'bricks', 'polished_andesite'); salinha(1, 30, 'light_blue_concrete', 'grass_block')
+rotulo(-1, 23, 'HEROBRINE: A LENDA'); rotulo(1, 23, 'FUGA IMPOSSÍVEL'); rotulo(-1, 30, 'MINECRAFT: A REVOLUÇÃO', 1.28); rotulo(1, 30, 'TNT WARS', 1.7)
 for x, z in ((-7, 24), (-9, 26), (-7, 28), (-10, 24), (-10, 28)): B(x, -60, z, 'mossy_stone_brick_wall'); B(x, -59, z, 'mossy_stone_brick_slab')
 B(-9, -60, 26, 'chiseled_stone_bricks'); B(-9, -59, 26, 'chiseled_stone_bricks'); B(-9, -58, 26, 'stone_brick_slab'); mo.texto(-7.95, .95, 26.5, 'HEROBRINE', .62, '#e8e8e8', 270, True); B(-8, -60, 24, 'dead_bush'); B(-6, -60, 27, 'dead_bush'); B(-6, -60, 24, 'soul_lantern'); B(-8, -60, 28, 'soul_lantern'); B(-10, -57, 23, 'cobweb'); B(-11, -58, 27, 'cobweb'); B(-8, -61, 26, 'coarse_dirt'); B(-7, -61, 26, 'coarse_dirt')
 B(9, -60, 23, 'orange_bed[facing=east,part=foot]'); B(10, -60, 23, 'orange_bed[facing=east,part=head]'); F(12, -60, 26, 13, -59, 26, 'air'); B(13, -60, 26, 'coarse_dirt'); B(11, -60, 26, 'dirt'); B(11, -60, 27, 'coarse_dirt'); B(10, -60, 27, 'cobblestone_slab'); B(10, -60, 28, 'cauldron'); B(8, -60, 28, 'barrel[facing=up]'); B(8, -59, 28, 'lantern'); [mo.texto(11.95, 2.55 - .28 * i, 24.4, 'IIII ' * 3, .9, '#f0f0f0', 90) for i in range(3)]
 mo.cubo(10.4, .02, 25.6, .07, .07, .75, 'stick' if 0 else 'oak_planks', 35); mo.cubo(10.62, .03, 25.3, .5, .07, .09, 'iron_block', 35)
-for _ in range(90): s_ = r.uniform(.03, .10); mo.cubo(-11.0 + .03 + s_ / 2 if r.random() < .7 else r.uniform(-10.8, -5.5), r.uniform(.3, 4.8), r.uniform(30.2, 35.8), s_, s_, s_, 'white_concrete', 0, 15)
-for x, y, z, q, c in ((-10.4, 3.2, 31.3, .8, 'orange_concrete'), (-10.2, 1.2, 34.7, .5, 'light_blue_concrete')): mo.cubo(x, y, z, q, q, q, c, 20, 15); mo.cubo(x, y + q * .42, z, q * 1.9, .05, q * 1.9, 'yellow_concrete', 20, 15) if q > .6 else None
-F(8, -60, 32, 10, -60, 33, 'obsidian'); F(8, -59, 31, 10, -59, 31, 'obsidian'); F(8, -59, 34, 10, -59, 34, 'obsidian'); B(11, -59, 32, 'dispenser[facing=west]'); B(11, -59, 33, 'dispenser[facing=west]'); B(6, -60, 30, 'tnt'); B(7, -60, 30, 'tnt'); B(6, -59, 30, 'tnt'); B(6, -60, 35, 'tnt'); B(11, -60, 35, 'cactus'); B(10, -58, 30, 'red_wool')
+# sala das máquinas: fornalhas, canos de cobre, esteira e botões
+for z in (30, 32, 34): B(-11, -60, z, 'blast_furnace[facing=east,lit=true]'); B(-11, -59, z, 'furnace[facing=east,lit=true]')
+for z in (31, 33, 35): F(-11, -60, z, -11, -56, z, 'copper_block' if z == 33 else 'oxidized_copper'); B(-10, -60, z, 'cut_copper_slab')
+F(-10, -56, 30, -10, -56, 35, 'lightning_rod[facing=south]'); F(-7, -60, 30, -7, -60, 35, 'smooth_stone'); F(-7, -59, 30, -7, -59, 35, 'black_concrete') if 0 else mo.cubo(-6.5, 1.0, 33, .9, .22, 6, 'black_concrete')
+B(-5, -60, 30, 'piston[facing=up]'); B(-9, -60, 30, 'redstone_block'); B(-9, -60, 35, 'crafting_table'); B(-8, -60, 30, 'anvil[facing=east]'); B(-6, -57, 30, 'chain'); B(-6, -57, 35, 'chain')
+# TNT Wars: base vermelha de um lado, azul do outro, parede no meio já esburacada
+for z, c, d_ in ((30, 'red', 'south'), (35, 'blue', 'north')):
+    F(6, -60, z, 11, -59, z, c + '_concrete'); [B(x, -58, z, c + '_wool') for x in (6, 8, 10)]; F(7, -59, z, 7, -59, z, f'dispenser[facing={d_}]'); F(9, -59, z, 9, -59, z, f'dispenser[facing={d_}]'); w = z + (1 if z == 30 else -1); B(6, -60, w, 'obsidian'); B(8, -60, w, 'obsidian'); B(10, -60, w, 'obsidian'); B(11, -58, z, c + '_wool'); F(11, -57, z, 11, -57, z, c + '_wool')
+for x in range(6, 12):
+    for y in range(0, 3):
+        for z in (32, 33):
+            if r.random() < (.85, .6, .25)[y]: B(x, y - 60, z, r.choice(('white_concrete', 'light_gray_concrete', 'cobblestone')))
+for x, z in ((6, 31), (9, 34), (7, 34)): B(x, -61, z, 'coarse_dirt')
 for i, x in enumerate((-3, 3)):           # tubos de ensaio gigantes
     for z, c in ((36, 'lime'), (38, 'light_blue')) if x > 0 else ((36, 'magenta'),): F(x, -60, z, x, -60, z, 'polished_deepslate'); F(x, -59, z, x, -58, z, f'{c}_stained_glass'); B(x, -57, z, 'polished_deepslate')
 item('clarao', 'white_concrete', lambda t, k: parado(V(.5, 2.5, 50.5), 0, dict(g0=peca_em(0, 0, 0, 27, 13, .1))) if ESPIA + 1 < t < FLASH + 2.4 else None, True)
