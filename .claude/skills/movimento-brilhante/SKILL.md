@@ -94,7 +94,7 @@ Referência analisada: vídeo de 2 min num corredor de escola, com duas garotas 
 - Falando: um "sim" pequeno e contínuo com a cabeça (2 graus, 2,7 por segundo). Calada: cabeça parada. Inclinar para o lado só devagar e ficar. Corpo sempre parado, só respira.
 
 ## São DUAS séries: não misturar (o usuário já corrigiu isto)
-- **Aventuras da turma** (pipa, praia, guarda-chuva...): a Mel chama ele de **Shed**. Nunca "novato". Aqui a **Mel e o Juca são irmãos** e o Shed é amigo dos dois.
+- **Aventuras da turma** (pipa, praia, guarda-chuva...): a Mel chama ele quase sempre de **bobão** (apelido carinhoso) e de vez em quando de **Shed**, mais quando é sério ou susto. Nunca "novato". Aqui a **Mel e o Juca são irmãos** e o Shed é amigo dos dois.
 - **Série da escola** ("Ela mudou de escola"): a Mel chama ele de **novato**. Uniforme, Luna e sumiço do Juca só existem aqui. Nesta a Mel e o Juca **não** são irmãos.
 - Antes de gerar voz, conferir em qual série o roteiro está e reler as falas procurando nome, apelido ou fato da outra.
 

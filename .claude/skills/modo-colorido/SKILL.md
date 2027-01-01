@@ -45,7 +45,7 @@ Peças prontas em `cenario.py`: `casa_bonita`, `portal`, `balao`, `ilha_voadora`
 - Cachoeira alta vira coluna até o mar: não usar.
 
 ## São DUAS séries: não misturar (o usuário já corrigiu isto)
-- **Aventuras da turma** (pipa, praia, guarda-chuva...): a Mel chama ele de **Shed**. Nunca "novato". Aqui a **Mel e o Juca são irmãos** e o Shed é amigo dos dois.
+- **Aventuras da turma** (pipa, praia, guarda-chuva...): a Mel chama ele quase sempre de **bobão** (apelido carinhoso) e de vez em quando de **Shed**, mais quando é sério ou susto. Nunca "novato". Aqui a **Mel e o Juca são irmãos** e o Shed é amigo dos dois.
 - **Série da escola** ("Ela mudou de escola"): a Mel chama ele de **novato**. Uniforme, Luna e sumiço do Juca só existem aqui. Nesta a Mel e o Juca **não** são irmãos.
 - Antes de gerar voz, conferir em qual série o roteiro está e reler as falas procurando nome, apelido ou fato da outra.
 
