@@ -113,3 +113,12 @@ A 1ª versão foi reprovada ("tremendo demais", "estranho"). Medido a 15 quadros
 - Ninguém teleporta; braço e perna retos.
 - Prévia rápida antes do Minecraft: `colorido.py <cena> 0,9,18... 270 480 1 pv` em 4 processos. A gravação final é SEMPRE com shader (avisar que a prévia é rascunho, senão o usuário acha que o shader foi tirado).
 - Mostrar 10 segundos ao usuário antes de gravar um vídeo inteiro com movimento novo.
+
+## Sem "escadinha" (descida rápida de cabeça ou corpo)
+- O usuário percebe na hora quando a personagem "desce e sobe rapidinho". `Vivo.pulso` é 0 e `Vivo.depois` suaviza a cabeça e o corpo no fim (`macio = 7` quadros).
+- Olhada para baixo em `olha` dura no mínimo 1,5 s, contando ida e volta. Nunca 0,3 s.
+- Antes de gravar inteiro: `python3 ferramentas/mergulho.py <cena>`. Mel, Juca e câmera parada têm que sair com a lista vazia.
+## Mesma cena no Blender e no Minecraft
+- Um episódio só: `JOGO=1 HORA=12200` gera a versão do Minecraft (`ferramentas/jogo.py` copia o mundo bloco por bloco). Exemplo: `episodios/bruxa.py`.
+- Pôr do sol (12200) dá céu lilás, mas deixa pele e roxo alaranjados: corrigir em `camadas['cor']` com `colorchannelmixer=rr=.93:gg=1.05:bb=1.22` e gama 1.10.
+- Asa de ave no lugar do braço do Shed: `meus_bracos(..., asas=lambda t: ...)`.
