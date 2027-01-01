@@ -95,52 +95,81 @@ class Brilho(Ator):
             if b > .10: pe['boca'] = E(min(.98, .35 + .75 * b), sx=.75 + .35 * min(1, b))
         if 'tomba' not in r: r['tomba'] = [0 if s.firme else 1.6 * p, 0, l * .45, 0, 0, 0]          # o corpo inteiro deita junto com os braços
         return r
-# ---------------------------------------------------------------- MOVIMENTO VIVO (medido quadro a quadro em dois vídeos de referência do usuário)
-# cada pose: braço direito, braço esquerdo, pernas (direita, esquerda), corpo (para a frente, de lado), cabeça (baixo, lado, deitada). NUNCA simétrica com as pernas juntas: isso é "NPC invocado"
+# ---------------------------------------------------------------- MOVIMENTO VIVO (2a versão: medida a 15 quadros por segundo contra as referências do usuário)
+# O que faz parecer vivo: 1) braço vem PARA A FRENTE do corpo (x negativo), compacto; para o lado vira graveto. 2) gesto só junto com a FALA, um por pedaço de frase, no começo da palavra.
+# 3) encaixa em 0,2 s e SEGURA; enquanto segura, só a cabeça anda. 4) calado, quase quieto, olhando. 5) perto, de frente e no meio da tela. 6) pega, entrega, encosta.
+# pose: braço direito, braço esquerdo, pernas, corpo (para a frente, de lado), cabeça (baixo, lado, deitada)
 ATOS = dict(
-    explica=([-62, -10, 16], [14, 0, -20], (-12, 9), (3, 4), (0, 4, -9)), explica_e=([12, 0, 20], [-64, 10, -14], (10, -12), (3, -4), (0, -4, 9)),
-    peito_d=([-74, -46, 0], [16, 0, -22], (8, -10), (-2, 5), (4, 6, 12)), peito_e=([14, 0, 22], [-74, 46, 0], (-10, 8), (-2, -5), (4, -6, -12)),
-    aponta_d=([-20, 0, 98], [12, 0, -18], (-10, 10), (0, 7), (-3, 20, -8)), aponta_e=([12, 0, 18], [-20, 0, -98], (10, -10), (0, -7), (-3, -20, 8)),
-    punhos=([-98, -34, 0], [-90, 36, 0], (-9, 7), (4, -3), (6, 0, 11)), encolhe=([-58, -42, 0], [-46, 40, 0], (6, -8), (5, 3), (12, 0, -10)),
-    abre=([-34, 0, 54], [-22, 0, -62], (-13, 10), (5, 3), (-6, 0, -7)), chama_d=([-84, 8, 10], [20, 0, -26], (-16, 12), (7, -4), (-2, 0, 10)), chama_e=([18, 0, 26], [-84, -8, -10], (12, -16), (7, 4), (-2, 0, -10)),
-    queixo=([-112, -40, 0], [-30, 30, 0], (8, -6), (-3, -5), (5, -14, -13)), coca=([-150, -16, 0], [10, 0, -24], (-7, 10), (-3, 6), (8, 10, 13)),
-    medo=([-106, -40, 0], [-72, 30, 0], (14, -10), (-9, 4), (-4, 0, -8)), pula=([-30, 0, 128], [-18, 0, -112], (-14, 16), (-4, 0), (-12, 0, 6)),
-    triste=([-26, -24, 4], [-14, 18, -6], (5, -6), (6, -3), (20, 8, 10)), espia=([10, 0, 16], [-44, 4, -34], (-8, 12), (8, -10), (4, -10, 14)),
-    solta_d=([-16, -8, 10], [14, 0, -14], (9, -8), (0, 4), (0, 8, -6)), solta_e=([12, 0, 14], [-18, 8, -10], (-8, 9), (0, -4), (0, -8, 6)),
-    tchau_d=([-10, 0, 164], [10, 0, -16], (-8, 8), (0, 6), (-4, 0, -10)), tchau_e=([10, 0, 16], [-10, 0, -164], (8, -8), (0, -6), (-4, 0, 10)), come=([-82, -14, 0], [12, 0, -18], (-8, 7), (3, 3), (4, 0, 7)))
-ATOS['tchau_d2'] = ([-10, 0, 134], *ATOS['tchau_d'][1:]); ATOS['tchau_e2'] = (ATOS['tchau_e'][0], [-10, 0, -134], *ATOS['tchau_e'][2:])
-CLIMAS = dict(acena_d=('tchau_d', 'tchau_d2'), acena_e=('tchau_e', 'tchau_e2'), fala=('explica', 'peito_e', 'abre', 'explica_e', 'punhos', 'peito_d', 'chama_d'), curioso=('solta_d', 'queixo', 'espia', 'solta_e', 'explica_e', 'coca'), medo=('medo', 'encolhe', 'solta_e', 'medo', 'peito_d'), animado=('pula', 'punhos', 'aponta_d', 'abre', 'chama_e', 'explica'), triste=('triste', 'encolhe', 'peito_d', 'triste', 'solta_d'), espera=('solta_d', 'solta_e', 'coca', 'solta_d', 'espia'), pao=('come', 'come'))
+    frente_d=([-58, 12, 18], [-18, 6, -14], (-4, 4), (3, 3), (3, 3, -9)), frente_e=([-18, -6, 14], [-58, -12, -18], (4, -4), (3, -3), (3, -3, 9)),
+    abre=([-44, 4, 44], [-44, -4, -44], (-3, 3), (4, 0), (-3, 0, 7)), ve=([-46, -35, 0], [-46, 35, 0], (3, -3), (4, 2), (7, 0, -11)),
+    queixo_d=([-98, -42, 0], [-28, 10, -6], (3, -4), (2, 4), (4, 4, 12)), queixo_e=([-28, -10, 6], [-98, 42, 0], (-4, 3), (2, -4), (4, -4, -12)),
+    punhos=([-78, -24, 0], [-76, 24, 0], (-5, 4), (6, 0), (5, 0, 8)), pede_d=([-80, -2, 6], [-24, 8, -10], (-8, 6), (6, 2), (1, 3, -8)), pede_e=([-24, -8, 10], [-80, 2, -6], (6, -8), (6, -2), (1, -3, 8)),
+    nega_d=([-118, 8, 4], [-26, 10, -8], (3, -3), (2, 4), (2, 6, 9)), nega_d2=([-114, -16, 4], [-26, 10, -8], (3, -3), (2, 2), (2, -6, 5)),
+    ouve_d=([-14, -8, 8], [-24, 14, -6], (3, -4), (1, 2), (2, 2, 8)), ouve_e=([-24, -14, 6], [-14, 8, -8], (-4, 3), (1, -2), (2, -2, -8)), junta=([-38, -32, 0], [-34, 32, 0], (2, -2), (2, 2), (4, 0, 10)),
+    encolhe=([-64, -38, 0], [-56, 38, 0], (4, -5), (5, 2), (10, 0, -9)), susto=([-72, 6, 24], [-64, -6, -28], (10, -8), (-7, 2), (-8, 0, 6)), triste=([-22, -20, 4], [-18, 18, -4], (3, -3), (5, -2), (18, 5, 9)),
+    come=([-84, -16, 0], [-20, 10, -8], (-3, 3), (2, 2), (4, 0, 7)), coca=([-148, -14, 0], [-20, 10, -8], (-3, 4), (0, 4), (6, 8, 11)),
+    aponta_d=([-60, 42, 30], [-20, 8, -10], (-5, 5), (3, 4), (-2, 14, -7)), aponta_e=([-20, -8, 10], [-60, -42, -30], (5, -5), (3, -4), (-2, -14, 7)),
+    tchau_d=([-20, 0, 160], [-18, 8, -10], (-3, 3), (0, 3), (-3, 0, -9)), tchau_e=([-18, -8, 10], [-20, 0, -160], (3, -3), (0, -3), (-3, 0, 9)))
+ATOS['tchau_d2'] = ([-20, 0, 132], *ATOS['tchau_d'][1:]); ATOS['tchau_e2'] = (ATOS['tchau_e'][0], [-20, 0, -132], *ATOS['tchau_e'][2:])
+CLIMAS = dict(acena_d=('tchau_d', 'tchau_d2'), acena_e=('tchau_e', 'tchau_e2'), nega=('nega_d', 'nega_d2'), ouve=('ouve_d', 'ouve_e', 'junta'), medo=('encolhe', 'susto', 'encolhe'), curioso=('ouve_e', 'queixo_d', 'ouve_d'), pao=('come',))
+FALADAS = ('frente_d', 'queixo_e', 've', 'frente_e', 'abre', 'queixo_d', 'pede_e', 'punhos', 'pede_d')
 class Vivo(Brilho):
-    """personagem que atua o tempo todo. Uso: v.atua = [(de, até, clima ou pose, segundos por pose)]. Andando, perna e braço fazem a passada; parado, muda de pose com um passinho"""
-    calma = .45; mola = (15., .74); quieto = 1; passo_forte = 1.
+    """personagem que conversa. Sozinho: gesto novo em cada pedaço da fala e quase quieto quando ouve. v.atua = [(de, até, clima ou pose, segundos por pose)] manda em cima disso; 'fala' e 'ouve' são automáticos"""
+    calma = .5; mola = (21., .92); quieto = 1; atua = ()
     def prepara(s, ep):
-        r = random.Random(len(s.nome) * 31 + 7); s.atos = []; s.gestos = []
-        for a, b, clima, ritmo in s.atua:
-            L = CLIMAS.get(clima, (clima,)); t = a; i = r.randrange(len(L)) if clima in CLIMAS else 0; lado = 1
-            while t < b - .05:
-                d = ritmo * r.uniform(.72, 1.35); f = t + d if t + d < b - ritmo * .5 else b; s.atos.append((t, L[i % len(L)], r.uniform(.8, 1.15), lado)); s.gestos.append((t, f, '_v_' + L[i % len(L)])); t = f; i += 1; lado = -lado
-        super().prepara(ep)
+        super().prepara(ep); r = random.Random(len(s.nome) * 31 + 7); at = []; i = r.randrange(len(FALADAS)); ult = None
+        for a, b in s.frases:                       # cada pedaço de frase ganha um gesto, na hora da palavra
+            tr = -9
+            for t, f in [q for q in s.batidas if a - .01 <= q[0] <= b + .01]:
+                if t - tr >= (.42 if f > 1 else .58):
+                    n = 'punhos' if f > 1 and ult != 'punhos' and r.random() < .5 else 'abre' if f > 1 and ult != 'abre' else FALADAS[i % len(FALADAS)]; i += 1
+                    if n == ult: n = FALADAS[i % len(FALADAS)]; i += 1
+                    at.append((max(0, t - .10), n)); tr = t; ult = n
+            at.append((b + .55, 'ouve_d' if i % 2 else 'ouve_e'))
+        fim = at[-1][0] if at else 0; q = [x for x, _ in at] + [ep.dur]; t = 0.; L = CLIMAS['ouve']; j = 0; extra = []
+        for x, y in zip([0.] + [a for a, n in at if n.startswith('ouve')], [next((b - .2 for b, _ in s.frases if b > z), ep.dur) for z in [0.] + [a for a, n in at if n.startswith('ouve')]]):
+            t = x
+            while t < y - 1.0: extra.append((t, L[j % 3])); j += 1; t += r.uniform(1.7, 2.6)
+        at = sorted(at + extra)
+        for a, b, clima, ritmo in s.atua:           # o que o episódio mandou passa por cima
+            if clima in ('fala', 'ouve_auto'): continue
+            at = [q for q in at if not a - .05 <= q[0] < b]; L = CLIMAS.get(clima, (clima,)); t = a; n = 0
+            while t < b - .05: at.append((t, L[n % len(L)])); n += 1; t += ritmo
+            volta = [q for q in at if q[0] < a]; at.sort()
+        s.atos = at or [(0., 'ouve_d')]; s.gestos = [(a, (s.atos[k + 1][0] if k + 1 < len(s.atos) else 1e9), '_v_' + n) for k, (a, n) in enumerate(s.atos)]; s.molas(ep)
     def molas(s, ep):
-        super().molas(ep); M = 6; h = 1 / (QPS * M); W, Z_ = 13., .78; x, v = [0.] * 7, [0.] * 7; s.corpo = []
+        super().molas(ep); M = 6; h = 1 / (QPS * M); x, v = [0.] * 7, [0.] * 7; s.corpo = []; W = [12., 12., 9., 9., 11., 9., 8.]
+        if not getattr(s, 'atos', None): return
+        T_ = [q[0] for q in s.atos]
         for k in range(ep.N + 2):
-            t = k / QPS; i = bisect.bisect_right([q[0] for q in s.atos], t) - 1
-            if i >= 0: _, n, f, l = s.atos[i]; A = ATOS[n]; al = [A[2][0], A[2][1], A[3][0] * f, A[3][1] * f * (l if n in ('come', 'triste', 'medo') else 1), A[4][0], A[4][1], A[4][2] * f * (l if n in ('come', 'triste', 'medo') else 1)]
-            else: al = [0.] * 7
-            if any(abs(t - c) < .5 / QPS for c in ep.cortes): x, v = list(al), [0.] * 7
+            t = k / QPS; i = bisect.bisect_right(T_, t) - 1; A = ATOS[s.atos[max(0, i)][1]]; al = [*A[2], *A[3], *A[4]]
+            if any(abs(t - c) < .5 / QPS for c in ep.cortes) or k == 0: x, v = list(al), [0.] * 7
             s.corpo.append(list(x))
-            for _ in range(M): v = [q + h * (W * W * (o - y) - 2 * Z_ * W * q) for q, o, y in zip(v, al, x)]; x = [y + h * q for y, q in zip(x, v)]
+            for _ in range(M): v = [q + h * (w * w * (o - y) - 1.9 * w * q) for q, o, y, w in zip(v, al, x, W)]; x = [y + h * q for y, q in zip(x, v)]
     def quadro(s, ep, t, k):
         r = super().quadro(ep, t, k)
         if r is SUMIDO: return r
-        C = s.corpo[min(k, len(s.corpo) - 1)]; v = s.vel[min(k, len(s.vel) - 1)]; w = suave(v, .25, 1.4); cor = suave(v, 2.6, 5); g = (vetor(t + .05, s.giro) - vetor(t - .05, s.giro) + 540) % 360 - 180; roda = min(1, abs(g) / 14) * (1 - w)
-        troca = max([math.exp(-(t - a) * 6) * math.sin(min(1, (t - a) / .28) * math.pi) for a, *_ in s.atos if 0 <= t - a < .28] or [0]); ps = s.passo[k]; am = (34 + 20 * cor) * s.passo_forte
-        per = am * S(ps) * w + 24 * roda * S(t * 17); r['pernas'] = [C[0] * (1 - w) + per + 10 * troca, C[1] * (1 - w) - per - 10 * troca]
-        solto = w * (.95 if s.de_maos_livres(t) else .30); d, e = r['direito'], r['esquerdo']; r['direito'] = [d[0] * (1 - .5 * solto) - per * solto, d[1] * (1 - .6 * solto), d[2] * (1 - .35 * solto) + 2.0 * S(t * 2.1 + s.fase)]; r['esquerdo'] = [e[0] * (1 - .5 * solto) + per * solto, e[1] * (1 - .6 * solto), e[2] * (1 - .35 * solto) - 2.0 * S(t * 1.8 + s.fase + 1)]
-        c = r['cabeca']; r['cabeca'] = [c[0] + C[4] * (1 - .6 * w), c[1] + C[5] * (1 - .6 * w), c[2] + C[6]]; tb = list(r.get('tomba') or [0] * 6); r['tomba'] = [tb[0] + C[2] * (1 - w) + (6 + 7 * cor) * w, tb[1], tb[2] + C[3] + 3.2 * S(ps) * w, *tb[3:6]]
-        r['p'][1] += .045 * troca + (.045 + .05 * cor) * abs(math.cos(ps)) * w; return r
-    def de_maos_livres(s, t): return not any(a <= t < b and n in ('pao', 'come', 'medo', 'pula', 'chama_d', 'chama_e') for a, b, n, _ in s.atua)
+        C = s.corpo[min(k, len(s.corpo) - 1)]; v = s.vel[min(k, len(s.vel) - 1)]; w = suave(v, .25, 1.3); cor = suave(v, 2.6, 5); g = (vetor(t + .05, s.giro) - vetor(t - .05, s.giro) + 540) % 360 - 180; roda = min(1, abs(g) / 14) * (1 - w); ps = s.passo[k]
+        per = (32 + 20 * cor) * S(ps) * w + 20 * roda * S(t * 16); r['pernas'] = [C[0] * (1 - w) + per, C[1] * (1 - w) - per]; fala = s.aceno(t); solto = w * (1 - .85 * fala) * (0 if any(a <= t < b and c in ('come', 'medo', 'pede_d', 'pede_e') for a, b, c, _ in s.atua) else 1)
+        d, e = r['direito'], r['esquerdo']; r['direito'] = [d[0] * (1 - .6 * solto) - .9 * per * solto, d[1] * (1 - .8 * solto), d[2]]; r['esquerdo'] = [e[0] * (1 - .6 * solto) + .9 * per * solto, e[1] * (1 - .8 * solto), e[2]]
+        c = r['cabeca']; r['cabeca'] = [c[0] + C[4], c[1] + C[5] + 2.2 * S(t * .9 + s.fase), c[2] + C[6] + 1.6 * S(t * 1.3 + s.fase)]; tb = list(r.get('tomba') or [0] * 6); r['tomba'] = [tb[0] + C[2] + (4 + 7 * cor) * w, tb[1], tb[2] * .5 + C[3] * .9 + 2.4 * S(ps) * w, *tb[3:6]]
+        r['p'][1] += (.04 + .05 * cor) * abs(math.cos(ps)) * w; return r
 for n_, A_ in ATOS.items(): GESTOS['_v_' + n_] = lambda t, A_=A_: (list(A_[0]), list(A_[1]))
 def vivo(ep, nome, visual, **k): ep.atores[nome] = Vivo(nome, visual, **k); return ep.atores[nome]
+def meus_bracos(ep, skin, maos, some=lambda t: False, luz=13):
+    """os dois braços de quem filma. maos(t, lado) -> (quanto aparece de 0 a 1, (direita, cima, frente) da mão em relação à câmera); lado 1 = direito, -1 = esquerdo. Devolve mao(t, lado) no mundo, para prender objeto"""
+    def parte(nome, cortes): t = bonecos.Tela(47); q = Image.open(skin).convert('RGBA'); [t.im.paste(q.crop(c), c[:2]) for c in cortes]; v = t.salvar(ep.saida, nome); v['luz'] = luz; return v
+    def eixos(t):
+        q = ep.camera(t, round(t * QPS))[0]; c = [q[0], q[1] + 1.62, q[2]]; g, i = math.radians(q[3]), math.radians(q[4]); fr = (-math.sin(g) * math.cos(i), -math.sin(i), math.cos(g) * math.cos(i)); di = (-math.cos(g), 0, -math.sin(g)); ci = (-math.sin(g) * math.sin(i), math.cos(i), math.cos(g) * math.sin(i)); return lambda v: [c[n] + di[n] * v[0] + ci[n] * v[1] + fr[n] * v[2] for n in range(3)]
+    def alvo(t, d): u, m = maos(t, d); return u, [a + (b - a) * u for a, b in zip((.50 * d, -1.25, .60), m)]
+    def braco(d):
+        def f(t, k):
+            u, m = alvo(t, d)
+            if u < .02 or some(t): return None
+            M = eixos(t); o, a = M((.50 * d, -.74, .40)), M(m); D_ = [q - p for p, q in zip(o, a)]; n = math.sqrt(sum(q * q for q in D_)) + 1e-6; D_ = [q / n for q in D_]; sx = -math.sqrt(max(1e-6, 1 - D_[1] ** 2)); x = math.degrees(math.atan2(sx, -D_[1])); y = math.degrees(math.atan2(D_[0] / sx, -D_[2] / sx)); p = [q - w * .60 for q, w in zip(a, D_)]; l = -d
+            return dict(p=[p[0] - .31 * l, p[1] - 1.376, p[2]], giro=0, cabeca=Z9, direito=[x, y, 0] if d > 0 else Z9, esquerdo=[x, y, 0] if d < 0 else Z9, pernas=[0, 0], brilho=0, pecas={})
+        return f
+    ep.objeto('meu_d', parte('meu_d', ((40, 16, 56, 32), (40, 32, 56, 48))), braco(1)); ep.objeto('meu_e', parte('meu_e', ((32, 48, 48, 64), (48, 48, 64, 64))), braco(-1)); return lambda t, d: eixos(t)(alvo(t, d)[1])
 def brilho(ep, nome, visual, **k): ep.atores[nome] = Brilho(nome, visual, **k); return ep.atores[nome]
 def lisa(skin, saida):
     """roupa lisa: a segunda camada da skin (faixas de pano por cima da manga e do peito) é pintada na camada de baixo; o cabelo, escuro, continua por cima"""

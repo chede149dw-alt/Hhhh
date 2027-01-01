@@ -279,6 +279,7 @@ def musica():
     p = tr.parte(CAI, BATE, 176, .10, True); p.linha('xilofone', 0, [(nt('C6') - q, .25) for q in range(40)], 70, .8); p.toca('tremolo', 0, ('C4', 'F#4', 'A4'), 9, 84)
     p = tr.parte(53.1, DUR, 126, .09); [p.toca('pizz', q, n, .4, 84) for q, n in enumerate(('C3', 'E4', 'G3', 'E4', 'C3', 'G4', 'C3'))]; p.linha('clarinete', 0, [('G4', .5), ('C5', .5), ('E5', .5), ('G5', 1), ('E5', .5), ('G5', 1.5), ('C5', 2)], 78)
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .5)
+if os.environ.get('TESTE'): exec(open(__file__.replace('pipa.py', 'teste_movimento.py')).read())          # os 10 primeiros segundos com outro movimento
 musica(); ep.camadas = dict(brilho=.30, cor='eq=gamma=1.0:saturation=1.06:contrast=1.02'); legendas(ep)
 def arruma(l):
     """fala do Shed: abaixo do rosto dela; frase comprida vira duas linhas com letra grande"""
