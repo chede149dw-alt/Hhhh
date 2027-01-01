@@ -120,6 +120,14 @@ class Mundo:
         for i in range(arv): a = f0 + i * 6.28 / max(1, arv); s.P.append(f'place feature minecraft:cherry {x + int(math.cos(a) * R * .45)} {y + 1} {z + int(math.sin(a) * R * .45)}')
         for _ in range(R * 9): a, c = x + r.randint(-R, R), z + r.randint(-R, R); s.P.append(f'execute if block {a} {y} {c} grass_block if block {a} {y + 1} {c} air run setblock {a} {y + 1} {c} ' + r.choice(['short_grass', 'pink_petals[flower_amount=4]', 'allium', 'dandelion', 'oxeye_daisy']))
         for dx in () if getattr(s, 'jogo', 0) else (0, 1): s.F(x + dx, y, z - int(R * .8), x + dx, y, z - int(R * .2), 'water'); s.B(x + dx, y, z - int(R * .8) - 1, 'water'); s.F(x + dx, y - 17, z - int(R * .8) - 2, x + dx, y, z - int(R * .8) - 2, 'water')       # no jogo a água desceria até o mar e viraria uma coluna
+    def cogumelo(s, x, z, h, R, cor='red', y=-60):
+        """cogumelo gigante com pintas"""
+        s.F(x, y, z, x, y + h, z, 'mushroom_stem'); t = y + h; b = 'red_mushroom_block' if cor == 'red' else 'brown_mushroom_block' if cor == 'brown' else f'{cor}_wool'
+        for k, w in enumerate((R, R, R - 1, max(1, R - 2))):
+            for dx in range(-w, w + 1):
+                for dz in range(-w, w + 1):
+                    d = math.hypot(dx, dz)
+                    if d < w + .4 and (k > 1 or d > w - 1.2): s.B(x + dx, t - 1 + k, z + dz, 'white_wool' if s.r.random() < .16 else b)
     def farol(s, x, z, h=20, y=-60):
         for k in range(h):
             w = 3 if k < 4 else 2

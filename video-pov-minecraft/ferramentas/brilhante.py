@@ -117,6 +117,7 @@ FALADAS = ('frente_d', 'queixo_e', 've', 'frente_e', 'abre', 'queixo_d', 'pede_e
 class Vivo(Brilho):
     """personagem que conversa. Sozinho: gesto novo em cada pedaço da fala e quase quieto quando ouve. v.atua = [(de, até, clima ou pose, segundos por pose)] manda em cima disso; 'fala' e 'ouve' são automáticos"""
     calma = .5; mola = (21., .92); quieto = 1; atua = ()
+    def pulso(s, t): return 0          # sem o toque de cabeça em cada palavra: o usuário vê como uma descidinha rápida estranha
     def prepara(s, ep):
         super().prepara(ep); r = random.Random(len(s.nome) * 31 + 7); at = []; i = r.randrange(len(FALADAS)); ult = None
         for a, b in s.frases:                       # cada pedaço de frase ganha um gesto, na hora da palavra
@@ -157,19 +158,26 @@ class Vivo(Brilho):
         r['p'][1] = vetor(t, s.onde)[1] - 60 + (.018 + .03 * cor) * .5 * (1 - math.cos(2 * ps)) * w; return r          # o corpo NÃO pula: pulinho a cada palavra ou passo vira tremedeira
 for n_, A_ in ATOS.items(): GESTOS['_v_' + n_] = lambda t, A_=A_: (list(A_[0]), list(A_[1]))
 def vivo(ep, nome, visual, **k): ep.atores[nome] = Vivo(nome, visual, **k); return ep.atores[nome]
-def meus_bracos(ep, skin, maos, some=lambda t: False, luz=13):
+def meus_bracos(ep, skin, maos, some=lambda t: False, luz=13, asas=lambda t: False):
     """os dois braços de quem filma. maos(t, lado) -> (quanto aparece de 0 a 1, (direita, cima, frente) da mão em relação à câmera); lado 1 = direito, -1 = esquerdo. Devolve mao(t, lado) no mundo, para prender objeto"""
     def parte(nome, cortes): t = bonecos.Tela(47); q = Image.open(skin).convert('RGBA'); [t.im.paste(q.crop(c), c[:2]) for c in cortes]; v = t.salvar(ep.saida, nome); v['luz'] = luz; return v
     def eixos(t):
         q = ep.camera(t, round(t * QPS))[0]; c = [q[0], q[1] + 1.62, q[2]]; g, i = math.radians(q[3]), math.radians(q[4]); fr = (-math.sin(g) * math.cos(i), -math.sin(i), math.cos(g) * math.cos(i)); di = (-math.cos(g), 0, -math.sin(g)); ci = (-math.sin(g) * math.sin(i), math.cos(i), math.cos(g) * math.sin(i)); return lambda v: [c[n] + di[n] * v[0] + ci[n] * v[1] + fr[n] * v[2] for n in range(3)]
     def alvo(t, d): u, m = maos(t, d); return u, [a + (b - a) * u for a, b in zip((.50 * d, -1.25, .60), m)]
-    def braco(d):
+    def braco(d, asa=False):
         def f(t, k):
             u, m = alvo(t, d)
-            if u < .02 or some(t): return None
+            if u < .02 or some(t) or bool(asas(t)) != asa: return None
             M = eixos(t); o, a = M((.50 * d, -.74, .40)), M(m); D_ = [q - p for p, q in zip(o, a)]; n = math.sqrt(sum(q * q for q in D_)) + 1e-6; D_ = [q / n for q in D_]; sx = -math.sqrt(max(1e-6, 1 - D_[1] ** 2)); x = math.degrees(math.atan2(sx, -D_[1])); y = math.degrees(math.atan2(D_[0] / sx, -D_[2] / sx)); p = [q - w * .60 for q, w in zip(a, D_)]; l = -d
             return dict(p=[p[0] - .31 * l, p[1] - 1.376, p[2]], giro=0, cabeca=Z9, direito=[x, y, 0] if d > 0 else Z9, esquerdo=[x, y, 0] if d < 0 else Z9, pernas=[0, 0], brilho=0, pecas={})
         return f
+    def asa_(nome, lado):
+        t = bonecos.Tela(61); s_ = -1 if lado == 'direito' else 1          # leque de penas no lugar do braço
+        for i, (x, a, h) in enumerate(((-3.6, 26, 10), (-2.0, 14, 12), (0, 2, 13), (2.0, -12, 12), (3.4, -25, 10))): t.peca(f'pena{i}', lado, ('#ffffff', '#ded6c2')[i % 2], (-1, 0, 0), (3, h, 1), (x * .55 + s_ * .8, -1, (i % 2) * .7 - .3), (0, 0, a), infla=.05); t.peca(f'ponta{i}', f'pena{i}', '#c9b48a', (-1, h, 0), (2, 1, 1), (.3, 0, 0))
+        t.peca('ombro', lado, '#f6f3ea', (-2, -2, -2), (4, 6, 4), (s_ * 1, 0, 0), infla=-.2)
+        v = t.salvar(ep.saida, nome); v['luz'] = luz; return v
+    if asas(1e6) or asas(0): pass
+    ep.objeto('asa_d', asa_('asa_d', 'direito'), braco(1, True)); ep.objeto('asa_e', asa_('asa_e', 'esquerdo'), braco(-1, True))
     ep.objeto('meu_d', parte('meu_d', ((40, 16, 56, 32), (40, 32, 56, 48))), braco(1)); ep.objeto('meu_e', parte('meu_e', ((32, 48, 48, 64), (48, 48, 64, 64))), braco(-1)); return lambda t, d: eixos(t)(alvo(t, d)[1])
 def brilho(ep, nome, visual, **k): ep.atores[nome] = Brilho(nome, visual, **k); return ep.atores[nome]
 def lisa(skin, saida):
