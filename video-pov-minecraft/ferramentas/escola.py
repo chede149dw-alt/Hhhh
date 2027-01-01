@@ -126,10 +126,11 @@ def recolore(skin, saida, claro, escuro, ponta=None, olho=None, pele=None):
     if olho:
         for x, y, c in ((9, 13, '#ffffff'), (10, 13, olho[1]), (13, 13, olho[1]), (14, 13, '#ffffff'), (9, 14, '#ffffff'), (10, 14, olho[0]), (13, 14, olho[0]), (14, 14, '#ffffff')): b.putpixel((x, y), hexa(c)); b.putpixel((x + 32, y), (0, 0, 0, 0))
     b.save(saida); return saida
-def boneca(p, skin, nome, pele='#b9a494', risco='#281812', extras=None, semente=43):
+def boneca(p, skin, nome, pele='#b9a494', risco='#281812', extras=None, semente=43, olho=3, boca=None):
     """personagem do estilo brilhante, sem boca: piscada, corado e gota. extras(t) põe peças a mais (maria-chiquinha, óculos...)"""
     t = Tela(semente); t.im.paste(dobro(skin).resize((64, 64), 0), (0, 0))
-    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', pele, (0, 0, -.02), (2, 3, 1), (x, -4, -4), infla=.012); t.peca('lin' + n[-1], n, risco, (0, 1, -.05), (2, 1, 1), infla=.014); t.peca('pon' + n[-1], n, risco, (-.35 if x < 0 else 1.35, 1.6, -.05), (1, 1, 1), infla=-.16)
+    for n, x in (('fechD', -3), ('fechE', 1)): t.peca(n, 'cabeca', pele, (0, 0, -.02), (2, olho, 1), (x, -4, -4), infla=.012); t.peca('lin' + n[-1], n, risco, (0, (olho - 1) / 2, -.05), (2, 1, 1), infla=.014); t.peca('pon' + n[-1], n, risco, (-.35 if x < 0 else 1.35, (olho - 1) / 2 + .6, -.05), (1, 1, 1), infla=-.16)
+    if boca: t.peca('boca', 'cabeca', boca, (-1, 0, -.05), (2, 1, 1), (0, -1, -4), infla=-.02)
     if extras: extras(t)
     b = dobro(skin); v = t.salvar(p, nome); em_hd(p, nome, skin); v['fino'] = b.crop((108, 40, 112, 64)).getextrema()[3][1] == 0; corado(p, 'corado.png'); corado(p, 'corado_a.png', 1.0, 1); gota_desenhada(p, 'gota.png')
     colar(v, 'corF', 'corado.png', -3.4, -2.3, 6.8, 2.3, -4.1); colar(v, 'corA', 'corado_a.png', -3.4, -1.5, 6.8, 1.5, -4.1); colar(v, 'gota', 'gota.png', 2.3, -7.2, 1.35, 1.95, -4.62); return v

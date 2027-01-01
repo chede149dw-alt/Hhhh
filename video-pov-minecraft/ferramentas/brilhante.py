@@ -32,6 +32,7 @@ class Brilho(Ator):
     """ator com o movimento brilhante; use brilho(ep, nome, visual)"""
     batidas = ()
     firme = 1          # 1 = ninguém balança de um lado para o outro ao falar (o usuário reclamou: "tomba pro lado, tomba pro outro"). Corpo parado; a cabeça só acena de leve
+    boca = 0          # 1 = boca de volta, mexendo com a voz (boneca(..., boca=cor)); o padrão do canal é sem boca
     mola = None; quieto = 0          # mola = (velocidade, amortecimento) do braço; quieto = 1 deixa o braço parado depois que chega
     calma = 0          # 0 = agitado (praia, escola 1); 1 = devagar e suave: pouca marcação na cabeça, braço que chega sem balançar, corpo quase parado
     def prepara(s, ep):
@@ -89,6 +90,9 @@ class Brilho(Ator):
         if s.firme:
             w = s.aceno(t); r['cabeca'] = [rx - 2 + 2.2 * w * S(t * 2 * math.pi * 2.7 + f), ry + .5 * S(t * .5 + f), vetor(t, s.inclina) * .5 + .8 * S(t * .45 + f)]          # medido na referência: falando, um "sim" de 2 graus, 2,7 vezes por segundo; para o lado quase nada; corpo parado; r['p'][1] = r0; r.setdefault('tomba', [0, 0, 0, 0, 0, 0])
         for n in ('boca', 'dentes', 'sobD', 'sobE', 'gota'): pe[n] = NADA
+        if s.boca:
+            b = ep.env[s.voz or s.nome][k] if (s.voz or s.nome) in ep.env else 0
+            if b > .10: pe['boca'] = E(min(.98, .35 + .75 * b), sx=.75 + .35 * min(1, b))
         if 'tomba' not in r: r['tomba'] = [0 if s.firme else 1.6 * p, 0, l * .45, 0, 0, 0]          # o corpo inteiro deita junto com os braços
         return r
 def brilho(ep, nome, visual, **k): ep.atores[nome] = Brilho(nome, visual, **k); return ep.atores[nome]
