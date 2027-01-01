@@ -142,6 +142,7 @@ class Episodio:
                 r = f(t, k) or SUMIDO; r = dict(r); tb = r.pop('tomba', None); at[n] = limpa(r)
                 if tb: at[n]['tomba'] = tb
             qs.append(dict(cam=r4(cam), fov=fov, corte=k > 0 and pl != ant, atores=at, eventos=ev, hora=int(vetor(t, s.hora)))); ant = pl
+        [a.depois(qs, n) for n, a in s.atores.items() if hasattr(a, 'depois')]
         vis = {n: a.visual for n, a in s.atores.items()}; vis.update({n: v for n, (v, _) in s.objetos.items()})
         for q in {x[0] for x in s.simb}: vis['s_' + q] = dict(bonecos.simbolos(s.saida))
         if s.maos: vis['bracos'] = bonecos.so_bracos(s.saida, RAIZ / 'cenas/voce/skin.png'); vis['bracos']['luz'] = 12

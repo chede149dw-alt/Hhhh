@@ -156,6 +156,21 @@ class Vivo(Brilho):
         d, e = r['direito'], r['esquerdo']; r['direito'] = [d[0] * (1 - .6 * solto) - .9 * per * solto, d[1] * (1 - .8 * solto), d[2]]; r['esquerdo'] = [e[0] * (1 - .6 * solto) + .9 * per * solto, e[1] * (1 - .8 * solto), e[2]]
         c = r['cabeca']; r['cabeca'] = [c[0] + C[4], c[1] + C[5] + 2.2 * S(t * .9 + s.fase), c[2] + C[6] + 1.6 * S(t * 1.3 + s.fase)]; tb = list(r.get('tomba') or [0] * 6); r['tomba'] = [tb[0] + C[2] + (4 + 7 * cor) * w, tb[1], tb[2] * .5 + C[3] * .9 + 2.4 * S(ps) * w, *tb[3:6]]
         r['p'][1] = vetor(t, s.onde)[1] - 60 + (.018 + .03 * cor) * .5 * (1 - math.cos(2 * ps)) * w; return r          # o corpo NÃO pula: pulinho a cada palavra ou passo vira tremedeira
+    macio = 7          # quadros: some com a cabeça ou o corpo que desce e volta rapidinho ("escadinha"); 0 desliga
+    def depois(s, qs, n):
+        if not s.macio: return
+        i = 0; W = [math.exp(-.5 * (d / s.macio) ** 2) for d in range(3 * s.macio + 1)]
+        vivo_ = lambda k: qs[k]['atores'][n] and qs[k]['atores'][n]['p'][1] > -90
+        while i < len(qs):
+            if not vivo_(i): i += 1; continue
+            j = i + 1
+            while j < len(qs) and vivo_(j) and not qs[j]['corte']: j += 1
+            for campo in ('cabeca', 'tomba'):
+                if any(campo not in qs[k]['atores'][n] for k in range(i, j)): continue
+                x = [qs[k]['atores'][n][campo][0] for k in range(i, j)]; m = j - i
+                for k in range(m):
+                    ps = [(W[abs(d)], x[min(m - 1, max(0, k + d))]) for d in range(-3 * s.macio, 3 * s.macio + 1)]; l = list(qs[i + k]['atores'][n][campo]); l[0] = round(sum(a * b for a, b in ps) / sum(a for a, _ in ps), 4); qs[i + k]['atores'][n][campo] = l
+            i = j
 for n_, A_ in ATOS.items(): GESTOS['_v_' + n_] = lambda t, A_=A_: (list(A_[0]), list(A_[1]))
 def vivo(ep, nome, visual, **k): ep.atores[nome] = Vivo(nome, visual, **k); return ep.atores[nome]
 def meus_bracos(ep, skin, maos, some=lambda t: False, luz=13, asas=lambda t: False):
