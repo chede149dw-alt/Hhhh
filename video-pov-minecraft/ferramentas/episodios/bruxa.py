@@ -228,6 +228,6 @@ def musica():
     bloco(AGARRA, 30.9, 116, .07, 'aEaE', 'clarinete'); p = tr.parte(30.9, VIRA + .2, 120, .08, True); p.toca('tremolo', 0, ('D4', 'F4', 'G#4'), 6, 78); p.linha('xilofone', 0, [(nt('E4') + q, .25) for q in range(16)], 62)
     bloco(34.6, 40.8, 92, .06, 'aE', 'fagote'); bloco(42.3, 45.9, 100, .062, 'da', 'clarinete'); p = tr.parte(45.9, 49.8, 80, .075); p.toca('tremolo', 0, ('A3', 'C4', 'E4'), 3, 52); [p.toca('harpa', 2.2 + i * .25, nt('A3') + x, 1.5, 60) for i, x in enumerate((0, 3, 7, 12, 15, 19, 24))]; bloco(49.9, FOGE, 108, .068, 'aE', 'fagote'); p = bloco(FOGE, DUR, 176, .09, 'adEa', 'xilofone')
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .45)
-musica(); ep.camadas = dict(cor='colorchannelmixer=rr=.93:gg=1.05:bb=1.22,eq=brightness=.02:gamma=1.10:saturation=.97' if JOGO else 'eq=gamma=1.02:saturation=1.07:contrast=1.02', brilho=.26, pretos=[[DUR - .25, DUR + 1, .2, .1]]); legendas(ep)
+musica(); ep.camadas = dict(cor='colorchannelmixer=rr=.93:gg=1.05:bb=1.22,eq=brightness=.02:gamma=1.10:saturation=.97' if JOGO else 'eq=gamma=1.02:saturation=1.07:contrast=1.02', brilho=.26, pretos=[[DUR - .25, DUR + 1, .2, .1]]); legendas(ep, ())
 L_ = SA / 'legenda.ass'; L_.write_text(L_.read_text().replace('pos(540,1152)', 'pos(540,1420)'))
 ep.grava(SHADER + 'TM_EXPOSURE=1.35\nSUN_ANGLE=40\nT_SATURATION=1.25\nT_VIBRANCE=1.35\nTM_DARK_DESATURATION=0.00\nAMBIENT_MULT=120\nATM_FOG_DISTANCE=200\n', eco=.10)
