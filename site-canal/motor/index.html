@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Estúdio Shed</title>
-<meta name="claude:search" content="Página de venda, em rascunho, de um motor de animação em Minecraft para usar com o Claude. Mostra três personagens em 3D que reagem ao toque, cenas em vídeo e o preço, deixa a pessoa escolher o clima da história e ver um exemplo, explica o que vem no pacote, o que é preciso ter e tira dúvidas. Também conhecida como landing page de produto digital.">
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Estúdio Bloco</title>
+<meta name="claude:search" content="Página de venda de um motor de animação em Minecraft para usar com o Claude. Mostra dois personagens e um bolo com pernas em 3D que reagem ao toque, cenas em vídeo, o preço e o botão de compra. Explica o que vem no pacote, o que é preciso ter e tira dúvidas. Também conhecida como landing page de produto digital.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,16 +45,16 @@ footer{font-size:14px}footer p{max-width:90ch;opacity:.85}
 @media(max-width:820px){.topo,.molde,.duas,.preco,ol{grid-template-columns:minmax(0,1fr)}.faz{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.molde figure{max-width:300px;margin:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt:hover{transform:none}}
 </style></head><body>
-<header><b>Estúdio Shed</b><a href="#duvidas">Dúvidas</a></header>
+<header><b>Estúdio Bloco</b><a href="#duvidas">Dúvidas</a></header>
 <section class="b rosa" style="padding-top:20px"><div class="w topo">
 <div><h1>Sua história vira animação de Minecraft, com os seus personagens</h1>
 <p>Um motor de animação para usar com o Claude. Você escreve a ideia em português, manda as suas skins e aprova o roteiro. Ele monta o cenário, move a câmera, anima e entrega o vídeo pronto.</p>
 <a class="bt" href="#preco">Quero o motor por R$ 60</a></div>
-<div class="cena3"><canvas id="palco" role="img" aria-label="Shed, Mel e Juca em 3D. Eles olham para o cursor e reagem ao toque."></canvas><div id="balao" hidden></div>
-<img id="reserva" src="fogos.jpg" alt="Shed, Mel e Juca olhando os fogos" hidden>
-<div class="op toca"><button type="button" id="b1" data-cutuca="mel">Cutucar a Mel</button><button type="button" id="b2" data-cutuca="shed">Cutucar o Shed</button><button type="button" id="b3" data-cutuca="juca">Cutucar o Juca</button></div></div>
+<div class="cena3"><canvas id="palco" role="img" aria-label="Bia, Leo e um bolo com pernas em 3D. Eles olham para o cursor e reagem ao toque."></canvas><div id="balao" hidden></div>
+<img id="reserva" src="bolo.jpg" alt="O bolo com pernas encarando a câmera" hidden>
+<div class="op toca"><button type="button" id="b1" data-cutuca="bia">Cutucar a Bia</button><button type="button" id="b2" data-cutuca="leo">Cutucar o Leo</button><button type="button" id="b3" data-cutuca="bolo">Cutucar o bolo</button></div></div>
 </div></section>
-<section class="b noite"><div class="w"><div class="molde"><div><h2>Molde do seu jeito</h2><p style="margin:12px 0 28px">O motor aprende o estilo do seu canal. Escolha um clima e veja uma cena que saiu dele.</p>
+<section class="b noite"><div class="w"><div class="molde"><div><h2>Molde do seu jeito</h2><p style="margin:12px 0 28px">O estilo é seu: cores, legenda, câmera e jeito de mexer. Escolha um clima e veja uma cena gravada com ele.</p>
 <fieldset><legend>Clima da história</legend><div class="op" id="clima"></div></fieldset>
 <p style="font-weight:600">Você escreveria assim:</p><p id="fala"></p>
 <p style="margin-top:18px">Não gostou de um movimento, de uma cor ou do ritmo? Fala, e ele guarda como regra para os próximos vídeos.</p></div>
@@ -63,22 +63,25 @@ footer{font-size:14px}footer p{max-width:90ch;opacity:.85}
 <section class="b ciano"><div class="w"><h2>Da ideia ao vídeo</h2><ol>
 <li><h3>Conte a ideia</h3><p>Do jeito que você fala. Ele devolve o roteiro com as falas e as cenas.</p></li>
 <li><h3>Veja as prévias</h3><p>Imagens das cenas chegam antes da gravação. Você corrige o que quiser.</p></li>
-<li><h3>Receba o vídeo</h3><p>Vertical, com voz, trilha, legenda, capa e texto do post. Um vídeo de 1 a 2 minutos leva algumas horas para gravar.</p></li></ol></div></section>
+<li><h3>Receba o vídeo</h3><p>Vertical, com legenda, trilha e capa. Cada minuto de vídeo leva uns 40 minutos para gravar, e você não precisa ficar olhando.</p></li></ol></div></section>
 <section class="b"><div class="w duas"><div><h2>Vem no pacote</h2><ul>
-<li>O motor de animação e as instruções para o Claude</li><li>Modelos de cenário prontos: escola, praia, lago à noite, casa e corredor</li><li>Biblioteca de poses, câmeras e efeitos</li><li>Trilha feita com instrumentos gravados</li><li>Guia de instalação passo a passo</li></ul></div>
+<li>O motor de animação e as instruções que ensinam o Claude a usar</li><li>Cenários prontos: sala de aula, corredor, biblioteca, refeitório, casas, floresta e lago</li><li>Poses, emoções, câmeras, objetos e efeitos</li><li>Músicas em quatro climas e uma vozinha de teste grátis</li><li>Duas histórias de exemplo com personagens, para copiar e mudar</li><li>Guia de instalação em português</li></ul>
+<p style="margin-top:18px">O gravador que roda dentro do jogo é gratuito. Você paga pelo motor, pelos modelos e pelo guia.</p></div>
 <div><h2>Você precisa ter</h2><ul>
-<li>Conta paga do Claude, com o Claude Code</li><li>Minecraft: Java Edition original</li><li>Conta no ElevenLabs para as vozes</li><li>As skins dos seus personagens</li></ul>
-<p style="margin-top:18px">Os personagens dos exemplos (Shed, Mel, Juca e Luna) são do nosso canal e não vão no pacote. Os seus vídeos saem com os seus.</p></div></div></section>
+<li>Conta paga do Claude, com o Claude Code</li><li>Minecraft: Java Edition original</li><li>As skins dos seus personagens</li><li>Para as vozes: a sua própria voz gravada ou uma conta no ElevenLabs (opcional)</li></ul>
+<p style="margin-top:18px">Roda na nuvem do Claude, direto do navegador, ou num computador com Linux ou com Windows e WSL. Não funciona no Mac. Esses itens não estão inclusos no preço.</p></div></div></section>
 <section class="b rosa" id="preco"><div class="w preco"><div><h2>Um pagamento só, sem mensalidade</h2>
 <p style="margin-top:14px;font-size:19px">Você compra uma vez e usa em quantos vídeos quiser, com os seus personagens e o seu estilo.</p>
 <p style="margin-top:14px">Garantia de 7 dias: não gostou, pede o dinheiro de volta pela Cakto.</p></div>
-<div class="etiq"><span>Motor de animação completo</span><strong>R$ 60</strong><span>pagamento único, no Pix ou no cartão</span><a class="bt" id="comprar" aria-disabled="true">Vendas abrem em breve</a></div></div></section>
+<div class="etiq"><span>Estúdio Bloco, pacote completo</span><strong>R$ 60</strong><span>pagamento único, no Pix ou no cartão</span><a class="bt" id="comprar" aria-disabled="true">Vendas abrem em breve</a></div></div></section>
 <section class="b" id="duvidas"><div class="w"><h2 style="margin-bottom:22px">Dúvidas</h2>
 <details open><summary>Preciso saber programar ou editar?</summary><p>Não. Você conversa em português e aprova cada etapa. A instalação tem um guia passo a passo.</p></details>
+<details><summary>Os personagens da página vêm junto?</summary><p>A Bia, o Leo e o bolo vêm como exemplo para você testar. Nos seus vídeos você usa as suas skins.</p></details>
+<details><summary>Posso ganhar dinheiro com os vídeos?</summary><p>Os vídeos são seus. Siga as regras de uso do Minecraft e as da rede onde vai postar. Só não pode revender o pacote.</p></details>
 <details><summary>Dá para criar um estilo só meu?</summary><p>Dá. Ritmo, câmera, cores, jeito de falar e movimento viram regras suas, que ficam guardadas.</p></details>
-<details><summary>Quanto custa fazer cada vídeo?</summary><p>Você usa as suas contas do Claude e do ElevenLabs. O gasto depende do tamanho do vídeo e da quantidade de falas.</p></details>
-<details><summary>Como eu recebo?</summary><p>O pagamento é feito pela Cakto e o acesso chega no seu e-mail.</p></details>
-<details><summary>Quanto tempo demora?</summary><p>O vídeo é gravado quadro por quadro, 30 por segundo. Um curto de 1 a 2 minutos leva algumas horas, e você não precisa ficar olhando.</p></details></div></section>
+<details><summary>Quanto custa fazer cada vídeo?</summary><p>O motor não cobra por vídeo. Você usa a sua conta do Claude e, se quiser vozes do ElevenLabs, a sua conta de lá.</p></details>
+<details><summary>Como eu recebo?</summary><p>O pagamento é feito pela Cakto. Com ele aprovado, o link para baixar o pacote chega no seu e-mail.</p></details>
+<details><summary>Quanto tempo demora?</summary><p>O vídeo é gravado quadro por quadro, 30 por segundo. Conte uns 20 minutos para cada 30 segundos de vídeo, mais a instalação na primeira vez. Ele mostra uma prévia antes.</p></details></div></section>
 <footer class="b noite" style="padding-block:32px"><div class="w"><p>Não é um produto oficial do Minecraft. Não foi aprovado pela Mojang nem pela Microsoft e não tem ligação com elas. Claude é marca da Anthropic e ElevenLabs é marca da ElevenLabs.</p></div></footer>
 <canvas id="mini" aria-hidden="true"></canvas>
 <script src="three.min.js"></script><script src="bonecos.js"></script>
@@ -87,14 +90,14 @@ footer{font-size:14px}footer p{max-width:90ch;opacity:.85}
 const CHECKOUT='';
 if(CHECKOUT){const c=document.getElementById('comprar');c.href=CHECKOUT;c.removeAttribute('aria-disabled');c.textContent='Comprar por R$ 60'}
 const liga=v=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster=v.dataset.v+'.jpg';v.src=v.dataset.v+'.mp4'};
-const F=[['noite','Cenário completo','Corredor, sala, casa, praia, vila. De dia, de noite, com reflexo e luz de verdade.'],['mochila','Câmera que conta a história','Close no objeto certo, olhos do personagem, visão de fora e corte na hora do susto.'],['garfo','Movimento limpo','Cada fala tem uma pose. O corpo fica firme e a cabeça mexe de leve.'],['fogos','Efeitos','Fogos, partículas, fumaça, água e letreiros feitos de blocos.'],['mar','Mundos diferentes','Do fundo do mar à torre do relógio, no mesmo padrão de imagem.'],['foguete','Final que prende','Virada, gancho para o próximo episódio e capa pronta.']];
+const F=[['sala','Cenário completo','Sala de aula, corredor, biblioteca, quintal, vila. Com móvel, luz e sombra de verdade.'],['bolo','Objetos com vida','Um bolo com olho e perna, um livro, uma placa: tudo montado com blocos.'],['caras','Emoção sem exagero','Cada fala tem uma pose. O corpo fica firme e o rosto pisca, cora e comemora.'],['corrida','Câmera que acompanha','De frente, de perto, de lado na corrida, ou pelos olhos do personagem.'],['corredor','Gente que anda','Os personagens andam, viram, correm e reagem uns aos outros.'],['fogos','Noite e efeitos','Fogos, lanternas, reflexo na água, fumaça e partículas.']];
 document.getElementById('faz').innerHTML=F.map(([v,t,d])=>`<div><video data-v="${v}" aria-label="${t}"></video><h3>${t}</h3><p>${d}</p></div>`).join('');
-const C={Suspense:['sombra','Meu amigo foi fazer lição na casa dela. Mostra só a sombra na parede, sem susto forçado.','Sombra da série "Ela mudou de escola"'],'Comédia':['garfo','Ele vai comer um bolo de dois dias e a amiga grita na hora.','Cena da parte 3 da mesma série'],Festa:['fogos','Faltam três segundos para o ano novo e ele solta todos os fogos antes.','Vídeo de Ano Novo do canal'],Aventura:['mar','Ela disse que não sabe nadar. Leva ela para o fundo do mar.','Vídeo "Ela não sabe nadar"']};
+const C={'Comédia':['bolo','Ela acha que o amigo comeu o bolo, mas o bolo criou perna e fugiu.','Cena da história de exemplo que vem no pacote'],Escola:['sala','Eles chegam na sala e descobrem que hoje tem prova surpresa.','Cenário pronto: sala de aula'],Fofo:['livros','Ele está lendo na biblioteca e ela fica toda vermelha olhando.','Cenário pronto: biblioteca'],Festa:['fogos','Os dois comemoram na beira do lago com o céu cheio de fogos.','Cenário pronto: lago à noite']};
 const cl=document.getElementById('clima'),ce=document.getElementById('cena'),fa=document.getElementById('fala'),le=document.getElementById('leg');
 cl.innerHTML=Object.keys(C).map((k,i)=>`<button type="button" id="c${i}">${k}</button>`).join('');
 const vai=k=>{const[v,f,l]=C[k];ce.dataset.v=v;liga(ce);fa.textContent=f;le.textContent=l;for(const b of cl.children)b.setAttribute('aria-pressed',b.textContent===k);ce.play().catch(()=>{})};
 cl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)vai(b.textContent)});
-document.querySelectorAll('video[data-v]').forEach(liga);vai('Suspense');
+document.querySelectorAll('video[data-v]').forEach(liga);vai('Comédia');
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(calmo){e.target.controls=true;return}e.isIntersecting?e.target.play().catch(()=>{e.target.controls=true}):e.target.pause()}),{threshold:.2});
 document.querySelectorAll('video').forEach(v=>io.observe(v));
