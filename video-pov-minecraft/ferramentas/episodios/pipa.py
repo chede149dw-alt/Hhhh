@@ -253,5 +253,14 @@ def musica():
     p = tr.parte(53.1, DUR, 126, .09); [p.toca('pizz', q, n, .4, 84) for q, n in enumerate(('C3', 'E4', 'G3', 'E4', 'C3', 'G4', 'C3'))]; p.linha('clarinete', 0, [('G4', .5), ('C5', .5), ('E5', .5), ('G5', 1), ('E5', .5), ('G5', 1.5), ('C5', 2)], 78)
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .5)
 musica(); ep.camadas = dict(brilho=.30, cor='eq=gamma=1.0:saturation=1.06:contrast=1.02'); legendas(ep)
-L_ = SA / 'legenda.ass'; L_.write_text(L_.read_text().replace('pos(540,1152)', 'pos(540,1400)'))          # a fala do Shed fica abaixo do rosto dela
+def arruma(l):
+    """fala do Shed: abaixo do rosto dela; frase comprida vira duas linhas com letra grande"""
+    if 'pos(540,1152)' not in l: return l
+    c, t = l.rsplit('}', 1); cedo = '0:00:02' in l[:24] or '0:00:04' in l[:24]; w = t.split(' ')
+    if len(t) > 14: m = min(range(1, len(w)), key=lambda q: abs(len(' '.join(w[:q])) - len(t) / 2)); t = ' '.join(w[:m]) + chr(92) + 'N' + ' '.join(w[m:]); v = iter((70, 70, 104, 104, 96, 96)); c = re.sub(r'(fsc[xy])[0-9]+', lambda q: q[1] + str(next(v)), c)
+    return c.replace('pos(540,1152)', 'pos(540,%d)' % (1610 if cedo else 1420)) + '}' + t
+import re
+L_ = SA / 'legenda.ass'; L_.write_text('
+'.join(map(arruma, L_.read_text().split('
+'))))
 ep.grava('', eco=.10)
