@@ -86,7 +86,7 @@ for i, (n, arq, x, c) in enumerate((('vul1', 'voce/skin.png', .78, 1), ('vul2', 
     q = escola.dobro(sk / arq); a = q.split()[3]; o = Image.new('RGBA', q.size, (6, 8, 14, 255)); o.putalpha(a.point(lambda w: 255 if w > 20 else 0)); o.save(SA / f'{n}_s.png'); v = boneca(SA, SA / f'{n}_s.png', n, '#06080e', '#06080e', semente=70 + i); v['luz'] = 0; v['apagado'] = True
     def f(t, k, x=x, c=c):
         if not ESPIA + .5 < t < FLASH + .6: return None
-        w = suave(t, 48.9 + .25 * (c < 0), 49.6 + .25 * (c < 0)); m = [-8, 0, (142 + 15 * S(t * 7)) * w + 10 * (1 - w)]; n_ = [0, 0, -9]; d_, e_ = (m, n_) if c < 0 else ([0, 0, 9], [m[0], 0, -m[2]])
+        w = suave(t, 48.9 + .25 * (c < 0), 49.6 + .25 * (c < 0)); m = [-8, 0, (104 + 17 * S(t * 7)) * w + 10 * (1 - w)]; n_ = [0, 0, -9]; d_, e_ = (m, n_) if c < 0 else ([0, 0, 9], [m[0], 0, -m[2]])
         return dict(p=list(V(x + .5, 0, 45.9)), giro=0 + 34 * c * w * .5, cabeca=[0, 30 * c * w, 0], direito=d_, esquerdo=e_, pernas=[0, 0], brilho=0, pecas={n: NADA for n in ('fechD', 'fechE', 'corF', 'corA', 'gota')}, respira=ar(t / 3.4 + i))
     ep.objeto(n, v, f)
 # ---------------------------------------------------------------- Herobrine: só aparece na piscada da luz
@@ -175,6 +175,8 @@ for x in (-1, 0, 1):
     for y in (0, 1, 2): b = 'yellow_concrete' if (x + y) % 2 == 0 else 'black_concrete'; B(x, y - 60, 42, b); ep.ev(ESPIA + 1.3 + .28 * y + .05 * abs(x), f'bloco {x} {y - 60} 42 air')
 mo.cubo(.5, 3.02, 41.96, 2.2, .78, .08, 'black_concrete'); mo.texto(.5, 3.12, 41.90, 'EP 5', 2.6, '#ff6b6b', 180, True)
 B(-3, -59, 40, 'lever[face=wall,facing=east,powered=false]'); ep.ev(CLIQUE, 'bloco -3 -59 40 lever[face=wall,facing=east,powered=true]')
+for a, on in ((HA - .30, 0), (HA, 1), (HA + .5, 0), (HA + .62, 1), (HB - .12, 0), (HB + .16, 1)):          # a luz da sala dele pisca: ele aparece e some no escuro
+    for z in (24, 27): ep.ev(a, f"bloco -8 -55 {z} {'sea_lantern' if on else 'deepslate_bricks'}", f"bloco -7 -57 {z} light[level={13 if on else 0}]")
 # porta da frente, que abre sozinha
 for x in (-1, 0, 1):
     for y in (0, 1, 2): B(x, y - 60, 12, 'iron_block'); ep.ev(ABRE + .08 * y + .10 * abs(x), f'bloco {x} {y - 60} 12 air')
@@ -188,7 +190,7 @@ for x, z in ((-4, 7), (4, 5), (4, 9), (-4, 3)): B(x, -60, z, r.choice(('red_mush
 B(3, -60, 10, 'barrel[facing=up]'); B(4, -60, 10, 'barrel[facing=east]'); B(-4, -60, 10, 'cauldron'); m.lampiao(-3, 8, 2); m.lampiao(3, 8, 2)
 ep.cenario = m.fim()
 # ---------------------------------------------------------------- partículas
-def pt(t, n, x, y, z, e, vx=0, vy=0, vz=0, q='white_ash'): ep.ev(t, *[f'particula {q} {x + R.uniform(-e, e):.2f} {y - 60 + R.uniform(-e, e):.2f} {z + R.uniform(-e, e):.2f} {vx + R.uniform(-.02, .02):.3f} {vy + R.uniform(-.01, .02):.3f} {vz + R.uniform(-.02, .02):.3f}' for _ in range(n)])
+def pt(t, n, x, y, z, e, vx=0, vy=0, vz=0, q='white_ash'): l_ = [f'particula {q} {x + R.uniform(-e, e):.2f} {y - 60 + R.uniform(-e, e):.2f} {z + R.uniform(-e, e):.2f} {vx + R.uniform(-.02, .02):.3f} {vy + R.uniform(-.01, .02):.3f} {vz + R.uniform(-.02, .02):.3f}' for _ in range(n)]; (q == 'end_rod' and t < ESPIA) or ep.ev(t, *l_)          # brilho perto da câmera vira um borrão que tampa a tela
 for i in range(9): pt(CAI + .05 + i * .05, 3, 3 - i * .7, 5 - .3 * i, 11, .3, 0, .05, -.05, 'electric_spark' if i % 2 else 'poof')
 pt(ABRE + .1, 14, 0, 1, 11.4, .9, 0, .01, -.10, 'cloud')
 for i in range(int((CHEGA - 5) * 5)): t = 5 + i / 5; pt(t, 1, R.uniform(-2, 2), R.uniform(.8, 2.6), camz(t) + R.uniform(1.5, 6), .3)
