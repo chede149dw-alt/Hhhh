@@ -1,5 +1,5 @@
 """A MEL VIROU BRUXA (aventura): o feitiço transformou o Juca em galinha. Sai igual no Blender e no Minecraft (JOGO=1).
-As falas ainda são de mentira (silêncio do tamanho certo): quando houver voz, trocar os arquivos de cenas/bruxa/vozes e rodar de novo."""
+As falas são de verdade quando existe cenas/bruxa/vozes/reais; sem ele, a cena usa silêncio do tamanho certo."""
 import sys, os; sys.path.insert(0, __file__.rsplit('/', 2)[0])
 from brilhante import *
 from cenario import Mundo
@@ -8,7 +8,7 @@ from escola import boneca
 from PIL import ImageDraw
 JOGO = bool(os.environ.get('JOGO')); Brilho.quieto = 1; CORES.update(mel=('#b23be0', .665), eu=('#e0314a', .69), juca=('#2aa35c', .665))
 DUR = 56.0; ep = Episodio('bruxa', sys.argv[1], DUR, 51); som = ep.som; SA = ep.saida; R = ep.r; sk = RAIZ / 'cenas'; VZ = ep.V
-TEXTO = [('mel', 1.3, 'Bobão... não surta.'), ('eu', 3.5, 'Cadê o Juca?'), ('mel', 6.3, 'Era pra ele parar de comer o meu PÃO!'), ('eu', 9.4, 'Ele continua comendo.'), ('eu', 13.0, 'Mel... tá de cabeça pra baixo.'), ('mel', 15.9, 'Eu achei que era língua de bruxa, bobão!'), ('eu', 22.0, 'Poção do a...'),
+TEXTO = [('mel', 1.3, 'Bobão... não surta.'), ('eu', 3.7, 'Cadê o Juca?'), ('mel', 6.3, 'Era pra ele parar de comer o meu PÃO!'), ('eu', 9.4, 'Ele continua comendo.'), ('eu', 13.0, 'Mel... tá de cabeça pra baixo.'), ('mel', 15.9, 'Eu achei que era língua de bruxa, bobão!'), ('eu', 21.85, 'Poção do a...'),
          ('mel', 23.3, 'É poção do AMENDOIM! Larga isso, bobão!'), ('mel', 28.6, 'Pronto! Agora vai dar CERTO!'), ('eu', 34.7, 'MEL!'), ('mel', 36.0, 'Shed... não olha pra baixo.'), ('juca', 42.5, 'Gente... eu botei um OVO.'), ('mel', 50.0, 'E aí, bobão... quer testar a PRÓXIMA?')]
 def falas_de_mentira():
     """silêncio com o tempo de cada palavra estimado; some sozinho quando existir o arquivo de voz de verdade"""
@@ -20,7 +20,11 @@ def falas_de_mentira():
             a = t
             for w in tx.split(' '): d = .10 + .058 * len(w.strip('.,!?')); pal.append([w, round(t, 3), round(t + d, 3)]); t += d + .05 + (.42 if '...' in w else .16 if w[-1] in ',!' else 0)
             F.append((q, ini, q, a - .05, t + .12)); t += .8
-        if not (VZ / 'reais').exists(): (VZ / f'{q}.json').write_text(json.dumps(pal, ensure_ascii=False)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', str(t + .5), '-b:a', '32k', str(VZ / f'{q}.mp3')], check=True)
+        if (VZ / 'reais').exists(): continue
+        if 1: (VZ / f'{q}.json').write_text(json.dumps(pal, ensure_ascii=False)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', str(t + .5), '-b:a', '32k', str(VZ / f'{q}.mp3')], check=True)
+    if (VZ / 'reais').exists():
+        R_ = dict(mel=[(0, 2.11), (3.43, 5.74), (6.86, 9.29), (10.34, 13.08), (14.00, 16.18), (16.91, 19.27), (20.16, 23.02)], eu=[(.08, 1.15), (2.61, 4.07), (5.04, 7.30), (8.13, 9.45), (9.94, 10.80)], juca=[(0, 2.70)])
+        F = [(q, next_[0], q, *x) for q in R_ for next_, x in zip([(i,) for w, i, _ in TEXTO if w == q], R_[q])]
     return sorted(F, key=lambda f: f[1])
 VZ.mkdir(parents=True, exist_ok=True); FALAS = falas_de_mentira()
 for f in FALAS: ep.fala(*f, .13, .10)
