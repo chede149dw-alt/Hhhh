@@ -215,7 +215,7 @@ for x in (-1, 0, 1):
 for z in range(-14, 12):
     for x in range(-3, 4):
         if r.random() < 1.0 - .22 * abs(x): B(x, -61, z, r.choice(('dirt_path', 'dirt_path', 'dirt_path', 'coarse_dirt')))
-livre = lambda x, z: -7 < x < 34 and z < 12 or -15 < x < 15 and 9 < z < 57
+livre = lambda x, z: -18 < x < 34 and z < 14 or -20 < x < 20 and 4 < z < 62          # nenhuma copa na frente da placa
 m.floresta(livre, 200, 7, 46, 0, 8, ('oak', 'birch', 'fancy_oak', 'cherry', 'oak', 'dark_oak')); m.flores(lambda x, z: abs(x) < 2 or -14 < x < 14 and z > 10, 1300, 24, 0, 2)
 for x, z in ((-4, 7), (4, 5), (4, 9), (-4, 3)): B(x, -60, z, r.choice(('red_mushroom', 'flowering_azalea', 'large_fern', 'brown_mushroom')))
 B(3, -60, 10, 'barrel[facing=up]'); B(4, -60, 10, 'barrel[facing=east]'); B(-4, -60, 10, 'cauldron'); m.lampiao(-3, 8, 2); m.lampiao(3, 8, 2)
