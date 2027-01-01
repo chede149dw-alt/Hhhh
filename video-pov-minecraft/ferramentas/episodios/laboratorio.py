@@ -226,7 +226,7 @@ def musica():
     for i, c in enumerate('BCDAF'): p.toca('cordas', 4 * i * 1., A[c], 4.05, 64); p.toca('coro', 4 * i, A[c][1:], 4, 46) if 0 < i < 4 else None; p.toca('contrabaixo', 4 * i, bx[c], 3.9, 62); [p.toca('piano', 4 * i + q * .5, nt(A[c][(0, 1, 2, 1)[q % 4]]) + 12 * (q > 3), 1, 46) for q in range(8)]
     p.linha('violino', 0, [('D5', 1), ('F5', 1), ('A#5', 2), ('G5', 1.5), ('F5', .5), ('E5', 2), ('F5', 1), ('A5', 1), ('D6', 2), ('C6', 2)], 84, 1.03); p.linha('caixinha', 11.2, [('C5', .5), ('F5', .5), ('E5', .5), ('F5', .5), ('G5', 1), ('E5', 1), ('F5', 3)], 62)
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .45)
-musica(); ep.camadas = dict(cor='eq=gamma=1.04:saturation=1.06:contrast=1.02', clarao=[[FLASH - .6, 1.3, 1.1, 1.1]], brilho=.2); legendas(ep)
+musica(); ep.camadas = dict(cor='eq=gamma=1.04:saturation=1.06:contrast=1.02', clarao=[[FLASH - .6, 1.3, 1.1, 1.1]], brilho=.2, pretos=[[HA - .24, HA, .03, .05], [HA + .5, HA + .6, .03, .05], [HB - .1, HB + .14, .03, .08]]); legendas(ep)
 tons(ep, [[ENTRA + 1.2, LUZ_ + .1, .74, 1.05, 1.0, [1.02, 1.0, 1.04]], [LUZ_ + .1, FLASH, .92, 1.05, 1.0, [1.03, 1.0, .98]], [CORTE, 99, .86, 1.05, 1.0, [1.05, 1.02, .98]]])
 L_ = SA / 'legenda.ass'; L_.write_text(L_.read_text().replace('pos(540,1152)', 'pos(540,1420)'))
 ep.grava(SHADER + 'TM_EXPOSURE=1.40\nSUN_ANGLE=40\nATM_MORNING_I=1.20\nT_SATURATION=1.25\nT_VIBRANCE=1.35\nTM_DARK_DESATURATION=0.00\nCAVE_LIGHTING=160\nAMBIENT_MULT=120\nATM_FOG_DISTANCE=200\n', eco=.12)
