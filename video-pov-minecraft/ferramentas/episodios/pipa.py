@@ -260,7 +260,5 @@ def arruma(l):
     if len(t) > 14: m = min(range(1, len(w)), key=lambda q: abs(len(' '.join(w[:q])) - len(t) / 2)); t = ' '.join(w[:m]) + chr(92) + 'N' + ' '.join(w[m:]); v = iter((70, 70, 104, 104, 96, 96)); c = re.sub(r'(fsc[xy])[0-9]+', lambda q: q[1] + str(next(v)), c)
     return c.replace('pos(540,1152)', 'pos(540,%d)' % (1610 if cedo else 1420)) + '}' + t
 import re
-L_ = SA / 'legenda.ass'; L_.write_text('
-'.join(map(arruma, L_.read_text().split('
-'))))
+L_ = SA / 'legenda.ass'; L_.write_text('\n'.join(map(arruma, L_.read_text().splitlines())) + '\n')
 ep.grava('', eco=.10)
