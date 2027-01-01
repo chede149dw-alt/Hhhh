@@ -13,12 +13,12 @@ for f in FALAS: ep.fala(*f, .13, .14)
 CAI, ABRE, ENTRA, CHEGA, CLIQUE, LUZ_, ESPIA, FLASH = 1.75, 2.55, 4.0, 18.3, 27.8, 29.2, 43.0, 52.4
 V = lambda x, y, z: (x, y - 60, z); TS = [round(i * .1, 3) for i in range(int(DUR * 10) + 2)]
 # ---------------------------------------------------------------- câmera: seus olhos
-def camz(t): return ch(t, (0, 2.6), (3.2, 3.0), (ENTRA, 3.2), (7.6, 12.6), (CHEGA, 36.4), (21.0, 39.3), (24, 39.4), (26.4, 38.2), (30, 38.0), (32.6, 36.8), (37.6, 35.6), (40.6, 29.4), (43.6, 29.0), (49.4, 36.0), (999, 36.4))
-def camx(t): return ch(t, (0, 0), (CHEGA, 0), (21.0, 1.75), (24, 1.95), (26.4, .6), (32, .2), (38, 0), (999, 0))
-def giro_cam(t): return ch(t, (0, 4), (3.0, 4), (ENTRA, 0), (8.0, 0), (9.0, 24), (10.2, 0), (10.9, -24), (12.0, 0), (CHEGA, 0), (20.6, 15), (24.4, 17), (25.6, 17), (26.7, -59), (29.3, -59), (30.7, -180), (31.6, -180), (32.8, -123), (34.9, -123), (36.0, -239), (38.0, -239), (39.0, -222), (40.0, -231), (41.0, -231), (41.9, -119), (43.5, -119), (44.5, 0), (999, 0))
-def inc_cam(t): return ch(t, (0, 8), (3.0, 8), (3.6, 1), (CHEGA, 1), (20.6, -1), (26, -2), (30.7, 4), (32.8, 1), (43.5, 0), (44.5, 3), (999, 2))
+def camz(t): return ch(t, (0, 2.6), (3.2, 3.0), (ENTRA, 3.2), (7.6, 12.6), (CHEGA, 36.4), (21.0, 39.3), (24, 39.4), (26.4, 38.2), (30, 38.0), (32.6, 36.8), (37.6, 35.6), (40.6, 29.4), (43.6, 29.0), (49.0, 38.6), (999, 39.4))
+def camx(t): return ch(t, (0, .5), (CHEGA, .5), (21.0, 2.45), (24, 2.6), (26.4, 1.0), (32, .7), (38, .5), (999, .5))
+def giro_cam(t): return ch(t, (0, 4), (3.0, 4), (ENTRA, 0), (8.0, 0), (9.0, 24), (10.2, 0), (10.9, -24), (12.0, 0), (CHEGA, 0), (20.6, 8), (24.4, 9), (25.6, 9), (26.7, -59), (29.3, -59), (30.7, -180), (31.6, -180), (32.8, -123), (34.9, -123), (36.0, -239), (38.0, -239), (39.0, -222), (40.0, -231), (41.0, -231), (41.9, -119), (43.5, -119), (44.5, 0), (999, 0))
+def inc_cam(t): return ch(t, (0, 8), (3.0, 8), (3.6, 1), (CHEGA, 1), (20.6, -1), (26, -2), (30.7, 4), (32.8, 1), (43.5, 0), (44.5, 3), (999, 3))
 def olhos(t):
-    if t >= FLASH + .9: u = suave(t, 53.3, 59.5); return V(2.0 - .1 * u, 1.55, 39.95 - .55 * u), V(2.25, 1.60, 42), 52
+    if t >= FLASH + .9: u = suave(t, 53.3, 59.5); return V(2.75, 1.55, 39.75 - .85 * u), V(2.92, 1.58, 42), 54
     passo = .035 * suave(t, ENTRA, ENTRA + .6) * (1 - suave(t, CHEGA - 1, CHEGA)); c = V(camx(t), 1.62 + passo * S(t * 8.4), camz(t)); g, i = math.radians(giro_cam(t)), math.radians(inc_cam(t)); s = .55 * math.exp(-max(0, t - LUZ_) * 3) * (t > LUZ_) * S(t * 40) / 30
     return c, (c[0] + 5 * math.sin(g + s), c[1] + 5 * math.tan(i), c[2] + 5 * math.cos(g + s)), ch(t, (0, 76), (ENTRA, 76), (7.6, 82), (CHEGA, 78), (20.8, 62), (25.5, 60), (26.7, 70), (30.7, 84), (32.8, 76), (41.9, 74), (44.5, 76), (49.4, 66), (999, 62))
 CORTE = FLASH + .9; K = [(t, olhos(t)) for t in TS]
@@ -28,15 +28,15 @@ ep.tremor(CAI + .28, 1.6, 4); ep.tremor(ABRE + .2, .5, 3); ep.tremor(LUZ_, 1.0, 
 mel = brilho(ep, 'mel', boneca(SA, lisa(sk / 'moca/skin.png', SA / 's_mel.png'), 'mel'), luz=12); juca = brilho(ep, 'juca', boneca(SA, lisa(sk / 'poderes/juca-skin.png', SA / 's_juca.png'), 'juca', '#d2b6ae', '#1c1a18', semente=48), luz=12)
 for n, d, e in (('chama', [-10, 0, 112], [2, 0, -18]), ('susto', [-42, 0, 42], [-42, 0, -42]), ('peito', [-62, -36, 0], [-62, 36, 0]), ('baixo', [2, 0, 9], [2, 0, -9]), ('pao', [-78, -8, 0], [2, 0, -12]), ('encosta', [-78, -8, 0], [-16, 0, -74]), ('mostra_', [-24, 0, 78], [2, 0, -12]), ('tchau', [2, 0, 12], [-10, 0, -140])): pose(n, d, e)
 def no_caminho(t, a): z = camz(min(t + .55, CHEGA)) + a; return z
-mel.onde = [(t, (lambda p: (p[0], p[1] + 60, p[2]))(V(*(
-    (ch(t, (0, -.62), (3.3, -.62), (4.4, -1.9), (6.4, -1.7), (7.8, -.75), (17.5, -.75), (19.6, .25), (999, .25)), 0, ch(t, (0, 4.75), (3.3, 4.75), (4.8, 9.6), (6.4, 10.9), (7.9, 15.4), (17.0, 37.6), (19.6, 40.55), (999, 40.55))) if t < 29.8 else
+mel.onde = [(t, (lambda p: (p[0] + .5, p[1] + 60, p[2]))(V(*(
+    (ch(t, (0, -.34), (3.3, -.34), (4.4, -1.9), (6.4, -1.7), (7.8, -.75), (17.5, -.75), (19.6, .25), (999, .25)), 0, ch(t, (0, 5.0), (3.3, 5.0), (4.8, 9.6), (6.4, 10.9), (7.9, 15.4), (17.0, 37.6), (19.6, 40.55), (999, 40.55))) if t < 29.8 else
     (ch(t, (29.8, -1.75), (36, -1.75), (40, 1.45), (999, 1.45)), 0, ch(t, (29.8, 32.2), (36, 32.2), (39.8, 24.6), (999, 24.6))) if t < 42.6 else
-    (1.15, 0, ch(t, (42.6, 31.6), (45.0, 33.0), (49.2, 38.3), (999, 38.3))) if t < CORTE else (.35, 0, 41.0))))) for t in TS]
+    (1.30, 0, ch(t, (42.6, 31.6), (45.0, 34.0), (49.0, 41.0), (999, 41.0))) if t < CORTE else (.55, 0, 41.0))))) for t in TS]
 mel.giro = [(0, 186), (CAI + .1, 186), (CAI + .55, 30), (3.3, 24), (4.0, 20), (6.4, 330), (7.8, 0), (18.6, 0), (19.8, 318), (29.79, 318), (29.8, 176), (31.4, 150), (32.6, 118), (35, 118), (36.4, 180), (39.6, 180), (40.4, 300), (41.4, 120), (42.59, 120), (42.6, 0), (45.9, 0), (46.4, 150), (47.9, 150), (48.6, 0), (CORTE - .01, 0), (CORTE, 305), (999, 300)]
 mel.olha = [(0, (0, 0)), (1.6, (0, 0)), (2.2, (-22, 0)), (3.4, (0, 0)), (8.4, (0, 30)), (10.4, (0, -30)), (12.5, (0, 0)), (20, (-4, 0)), (24.6, (-4, 0)), (25.4, (20, 0)), (29.7, (18, 0)), (29.8, (-14, 0)), (34, (-6, 0)), (44, (0, 0)), (CORTE, (-4, 0)), (999, (-4, 0))]
 mel.inclina = [(0, -7), (1.6, 5), (2.4, 0), (20, 6), (26, 8), (30, 0), (46.4, -6), (49, 0), (CORTE, 9), (999, 9)]; mel.cor = [(0, .2), (46, .4), (CORTE, 1), (999, 1)]; mel.feliz = [(56.6, 59.4)]; mel.sem_piscar = [(1.7, 3.2), (30, 32)]
 mel.gestos = [(-1, 1.7, 'chama'), (1.75, 3.1, 'susto'), (3.15, 19.4, 'baixo'), (19.5, 29.7, 'peito'), (29.8, 32.4, 'abertos'), (32.5, 40.2, 'baixo'), (40.3, 46.2, 'susto'), (46.3, 48.2, 'mostra_'), (48.3, CORTE, 'baixo'), (CORTE, 999, 'peito')]; mel.vivo = [(0, 999)]
-juca.onde = [(t, (lambda p: (p[0], p[1] + 60, p[2]))(V(*((1.55 if t < 16.5 else ch(t, (16.5, 1.55), (20.5, -2.15), (999, -2.15)), 0, ch(t, (11.5, 17.5), (20.5, 39.75), (999, 39.75))) if t < 30.0 else (1.75, 0, ch(t, (30, 33.4), (36.6, 33.4), (40, 25.8), (999, 25.8))) if t < 42.6 else (-1.25, 0, ch(t, (42.6, 31.9), (45, 33.2), (49.2, 38.1), (999, 38.1))) if t < CORTE else (3.62, 0, 40.75))))) for t in TS]
+juca.onde = [(t, (lambda p: (p[0] + .5, p[1] + 60, p[2]))(V(*((1.55 if t < 16.5 else ch(t, (16.5, 1.55), (20.5, -2.15), (999, -2.15)), 0, ch(t, (11.5, 17.5), (20.5, 39.75), (999, 39.75))) if t < 30.0 else (1.75, 0, ch(t, (30, 33.4), (36.6, 33.4), (40, 25.8), (999, 25.8))) if t < 42.6 else (-1.25, 0, ch(t, (42.6, 31.9), (45, 34.2), (49.0, 40.8), (999, 40.8))) if t < CORTE else (3.12, 0, 40.55))))) for t in TS]
 juca.giro = [(0, 0), (19.6, 20), (20.8, 236), (29.99, 236), (30, 180), (35.6, 180), (40, 180), (42.59, 180), (42.6, 0), (CORTE - .01, 0), (CORTE, 40), (999, 40)]; juca.olha = [(0, (4, 0)), (24, (6, 0)), (CLIQUE, (6, 0)), (CLIQUE + .5, (-10, 24)), (29.9, (-16, 0)), (30, (-12, 0)), (42.6, (0, 0)), (999, (0, 0))]; juca.inclina = [(0, 5), (27, -6), (28.3, 8), (32, 0), (999, 0)]
 juca.gestos = [(-1, CLIQUE - .5, 'pao'), (CLIQUE - .45, 29.9, 'encosta'), (30, 48.8, 'pao'), (48.9, CORTE, 'baixo'), (CORTE, 56.9, 'pao'), (57, 999, 'mostra_')]; juca.vivo = [(11.6, 999)]; juca.cor = [(0, .15), (999, .15)]; juca.sem_piscar = [(CLIQUE, 30)]
 for q in (('mel', 'excl', CAI + .1, 3.0, .36, 2.02, .24), ('juca', 'excl', CLIQUE + .15, 29.6, .36, 2.02, .24), ('mel', 'gota', 41.9, 43.4, .34, 2.02, .22), ('mel', 'cora', 55.6, 58.6, .36, 2.02, .24)): icone(ep, *q)
@@ -47,18 +47,18 @@ def colado(nome, v, f): ep.objeto(nome, v, lambda t, k: (lambda q: None if q is 
 def pao(t, k):
     r = juca.quadro(ep, t, k)
     if r is SUMIDO or r['p'][1] < -90: return None
-    if t >= 57.0: u = encaixa(t - 57.0, 12, 9); return parado(V(3.02, 1.22, 41.80 - .25 * (1 - min(1, u))), 180, dict(g0=peca_em(0, 0, 0, .55, .55, .55, 0, 0, 25)))
-    if 48.9 <= t < CORTE: u = t - 48.9; return parado(V(-1.0, max(.06, 1.15 - 5 * u * u), 38.5), 180, dict(g0=peca_em(0, 0, 0, .5, .5, .5, 84, 0, 20)))
+    if t >= 57.0: u = encaixa(t - 57.0, 12, 9); return parado(V(3.74, 1.12, 41.80 - .25 * (1 - min(1, u))), 180, dict(g0=peca_em(0, 0, 0, .55, .55, .55, 0, 0, 25)))
+    if 48.9 <= t < CORTE: u = t - 48.9; return parado(V(-.55, max(.06, 1.15 - 5 * u * u), 41.2), 180, dict(g0=peca_em(0, 0, 0, .5, .5, .5, 84, 0, 20)))
     m = mao_de(r, 'direito'); return parado([m[0], m[1] + .10, m[2]], r['giro'], dict(g0=peca_em(0, 0, -.08, .5, .5, .5, 0, 0, 20)))
 item('pao', 'bread', pao)
 # placa da entrada: cai de um lado e fica balançando
 im = Image.new('RGBA', (1500, 330), '#d9dde2'); d = ImageDraw.Draw(im); rr = random.Random(3); [d.rectangle([x, y, x + w, y + h], fill=c) for x, y, w, h, c in [(rr.randint(0, 1480), rr.randint(0, 320), rr.randint(6, 60), rr.randint(6, 40), rr.choice(('#c3a487', '#b9bfc6', '#a8765a', '#cdd2d8', '#9aa98c'))) for _ in range(150)]]; d.rectangle([0, 0, 1499, 329], outline='#4b5560', width=18); d.text((750, 168), 'CHUME LABS', font=escola.fonte_(200), anchor='mm', fill='#1e7f9c', stroke_width=5, stroke_fill='#123f50')
 PL = escola.papel(SA, 'placa', im, 104, 22.9, '#d9dde2'); PL['luz'] = 14
 def placa(t):
-    u = max(0, t - CAI); q = 0 if u == 0 else 19 * (1 - math.exp(-u * 3.2) * math.cos(u * 9.5)); a = math.radians(q); w = 3.1; return V(w - w * math.cos(a), 5.35 - w * math.sin(a), 11.45), 180, [0, 0, q, 0, 0, 0]
+    u = max(0, t - CAI); q = 0 if u == 0 else 19 * (1 - math.exp(-u * 3.2) * math.cos(u * 9.5)); a = math.radians(q); w = 3.1; return V(.5 + w - w * math.cos(a), 5.35 - w * math.sin(a), 11.45), 180, [0, 0, q, 0, 0, 0]
 colado('placa', PL, lambda t: placa(t) if t < 9 else None)
 # bilhetes na parede da porta 5
-NOTAS = [(['VOLTA', 'LOGO!'], 2.05, 2.55, '#ffe08a', 4), (['EU CRESCI', 'VENDO', 'VOCÊS'], 2.92, 2.62, '#bfe6ff', -5), (['AINDA TÔ', 'ESPERANDO'], 3.55, 2.05, '#ffd0de', 6), (['QUE', 'SAUDADE'], 1.72, 1.98, '#d6f5c2', -7), (['CADÊ O', 'EP 5?'], 3.60, 2.78, '#ffd7a8', -4), (['MELHOR', 'SÉRIE'], 1.66, 1.30, '#e6d4ff', 5), (['FALTOU', 'O FINAL'], 3.58, 1.42, '#fff3b8', -6), (['6 ANOS', 'DEPOIS...'], 1.78, .75, '#ffcfc4', 3), (['SINTO', 'FALTA'], 3.30, .78, '#cdeff0', 6)]
+NOTAS = [(['VOLTA', 'LOGO!'], 2.50, 2.66, '#ffe08a', 4), (['EU CRESCI', 'VENDO', 'VOCÊS'], 3.42, 2.72, '#bfe6ff', -5), (['CADÊ O', 'EP 5?'], 2.52, .70, '#ffd7a8', -6), (['FALTOU', 'O FINAL'], 3.40, .62, '#fff3b8', 5), (['AINDA TÔ', 'ESPERANDO'], -1.45, 2.62, '#ffd0de', 5), (['QUE', 'SAUDADE'], -2.35, 2.45, '#d6f5c2', -7), (['MELHOR', 'SÉRIE'], -1.42, 1.70, '#e6d4ff', -4), (['6 ANOS', 'DEPOIS...'], -2.38, 1.55, '#ffcfc4', 6), (['SINTO', 'FALTA'], -1.55, .78, '#cdeff0', 3)]
 for i, (l, x, y, c, g) in enumerate(NOTAS): colado(f'nota{i}', escola.escrito(SA, f'n{i}', l, 9.2, 7.4 + 1.2 * (len(l) > 2), fundo=c, letra='#3a2b4a', tam=128 if max(map(len, l)) < 9 else 104, pauta=c), lambda t, x=x, y=y, g=g: (V(x, y, 41.93), 180, [0, 0, g, 0, 0, 0]) if t > 15 else None)
 im = Image.new('RGBA', (1400, 1060), '#fffdf5'); d = ImageDraw.Draw(im); [d.line([40, y, 1360, y], fill='#cfe0f2', width=5) for y in range(150, 1000, 150)]; d.rectangle([0, 0, 1399, 1059], outline='#e9c45c', width=22)
 for i, (l, c, q) in enumerate((('OBRIGADO POR FAZEREM', '#3a2b4a', 104), ('PARTE DA NOSSA', '#3a2b4a', 126), ('INFÂNCIA', '#d9184f', 196), ('PAC E MIKE', '#1e7f9c', 176))): d.text((700, (130, 280, 470, 690)[i]), l, font=escola.fonte_(q), anchor='mm', fill=c)
@@ -66,7 +66,7 @@ for x, c in ((590, '#22a35a'), (810, '#2f7fe0')): y = 880; d.ellipse([x - 80, y 
 FIM = escola.papel(SA, 'final', im, 19.5, 14.8); FIM['luz'] = 14; COLA = 54.3
 def nota_final(t):
     if t < CORTE: return None
-    u = suave(t, CORTE, COLA); return V(2.20 + .30 * (1 - u), 1.62 - .55 * (1 - u), 41.90 - .95 * (1 - u)), 180, [0, 0, 2 - 9 * (1 - u), 0, 0, 0]
+    u = suave(t, CORTE, COLA); return V(2.95 + .10 * (1 - u), 1.66 - .55 * (1 - u), 41.90 - .95 * (1 - u)), 180, [0, 0, 2 - 9 * (1 - u), 0, 0, 0]
 colado('final', FIM, nota_final)
 # sua mão colando o bilhete
 def parte(nome, cortes):
@@ -86,7 +86,7 @@ for i, (n, arq, x, c) in enumerate((('vul1', 'voce/skin.png', .78, 1), ('vul2', 
     def f(t, k, x=x, c=c):
         if not ESPIA + .5 < t < FLASH + .6: return None
         w = suave(t, 48.9 + .25 * (c < 0), 49.6 + .25 * (c < 0)); m = [-8, 0, (142 + 15 * S(t * 7)) * w + 10 * (1 - w)]; n_ = [0, 0, -9]; d_, e_ = (m, n_) if c < 0 else ([0, 0, 9], [m[0], 0, -m[2]])
-        return dict(p=list(V(x, 0, 47.6)), giro=0 + 34 * c * w * .5, cabeca=[0, 30 * c * w, 0], direito=d_, esquerdo=e_, pernas=[0, 0], brilho=0, pecas={n: NADA for n in ('fechD', 'fechE', 'corF', 'corA', 'gota')}, respira=ar(t / 3.4 + i))
+        return dict(p=list(V(x + .5, 0, 45.9)), giro=0 + 34 * c * w * .5, cabeca=[0, 30 * c * w, 0], direito=d_, esquerdo=e_, pernas=[0, 0], brilho=0, pecas={n: NADA for n in ('fechD', 'fechE', 'corF', 'corA', 'gota')}, respira=ar(t / 3.4 + i))
     ep.objeto(n, v, f)
 # ---------------------------------------------------------------- Herobrine: só aparece na piscada da luz
 with zipfile.ZipFile(Path.home() / '.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar') as z, z.open('assets/minecraft/textures/entity/player/wide/steve.png') as f: st = Image.open(f).convert('RGBA')
@@ -111,14 +111,14 @@ def tnts(t, k):
     return parado(V(7.7, 0, 32.5), 270, pe)
 item('tnts', 'tnt', tnts)
 # ---------------------------------------------------------------- o mundo
-m = Mundo(8, 1800); r = m.r; F, B = m.F, m.B; mo = escola.Movel(m)
-ep.hora = [(0, 1800), (999, 1800)]
-def parede(x0, y0, z0, x1, y1, z1, t=(('light_gray_concrete', 5), ('white_concrete', 7), ('mossy_stone_bricks', 1), ('andesite', 1))):
+m = Mundo(8, 3000); r = m.r; F, B = m.F, m.B; mo = escola.Movel(m)
+ep.hora = [(0, 3000), (999, 3000)]
+def parede(x0, y0, z0, x1, y1, z1, t=(('light_gray_concrete', 3), ('white_concrete', 24), ('mossy_cobblestone', 1))):
     L = [b for b, n in t for _ in range(n)]
     for x in range(x0, x1 + 1):
         for y in range(y0, y1 + 1):
             for z in range(z0, z1 + 1): B(x, y - 60, z, r.choice(L))
-F(-13, -60, 12, 13, -51, 54, 'gray_concrete'); F(-11, -60, 13, 11, -52, 53, 'gray_concrete')
+F(-13, -60, 12, 13, -51, 54, 'gray_concrete'); F(-13, -61, 12, 13, -61, 54, 'gray_concrete'); F(-11, -60, 13, 11, -52, 53, 'gray_concrete')
 parede(-9, 0, 12, 9, 8, 12); F(-9, -53, 11, 9, -53, 11, 'stone_brick_slab'); F(-9, -56, 12, 9, -56, 12, 'cyan_concrete')
 for x in (-9, -5, 5, 9): F(x, -60, 11, x, -54, 11, 'polished_andesite')
 for x in (-7, 7): F(x - 1, -58, 12, x + 1, -57, 12, 'black_stained_glass')
@@ -132,7 +132,7 @@ for x in range(-3, 4):
 parede(-4, 0, 13, -4, 3, 41); parede(4, 0, 13, 4, 3, 41)
 for x in (-4, 4): F(x, -59, 13, x, -59, 41, 'cyan_concrete'); F(x, -60, 13, x, -60, 41, 'gray_concrete')
 for x in (-3, 3): F(x, -57, 13, x, -57, 41, 'cut_copper_slab[type=top]') if x < 0 else F(x, -57, 13, x, -57, 41, 'oxidized_cut_copper_slab[type=top]')
-for _ in range(16): m.se_ar(r.choice((-3, 3)), -58, r.randint(14, 39), 'cobweb')
+for _ in range(9): m.se_ar(r.choice((-3, 3)), -58, r.choice((14, 15, 18, 22, 29, 37, 39)), 'cobweb')
 for _ in range(20): m.se_ar(r.choice((-3, 3)), -60, r.randint(13, 40), r.choice(('moss_carpet', 'moss_carpet', 'gravel', 'fern', 'dead_bush', 'cobblestone_slab')))
 def acende(t, x, y, z, on='sea_lantern', off='gray_concrete'): B(x, y - 60, z, off); ep.ev(t, f'bloco {x} {y - 60} {z} {on}')
 T_L = lambda z: LUZ_ + .25 + (41 - z) * .052
@@ -141,12 +141,12 @@ for z in range(14, 42, 3): [acende(T_L(z), x, 4, z) for x in (-1, 0, 1)]; B(0, -
 for i, (x, z) in enumerate(((4, 17), (-4, 17), (4, 20), (-4, 20))):
     s = 1 if x > 0 else -1; F(x, -60, z, x, -58, z, 'air'); F(min(x + s, x + 4 * s), -60, z - 1, max(x + s, x + 4 * s), -58, z + 1, 'air'); F(min(x + s, x + 4 * s), -61, z - 1, max(x + s, x + 4 * s), -61, z + 1, 'polished_andesite'); F(x + 5 * s, -60, z - 1, x + 5 * s, -58, z + 1, 'cyan_concrete')
     B(x + 3 * s, -60, z, 'brewing_stand'); B(x + 4 * s, -60, z, ('lime', 'light_blue', 'magenta', 'yellow')[i] + '_stained_glass'); B(x + 4 * s, -59, z, ('lime', 'light_blue', 'magenta', 'yellow')[i] + '_stained_glass'); B(x + 2 * s, -58, z, 'light[level=8]')
-    mo.cubo(x - .56 * s, 3.02, z + .5 - (0 if 1 else 0), .06, .62, 1.5, 'black_concrete'); mo.texto(x - .0 * s + (.0 if s > 0 else 1.0) - .10 * s, 3.08, z + .5, f'EP {i + 1}', 2.0, '#7dffb0', 90 if s > 0 else 270, True)
+    mo.cubo(3.94 if s > 0 else -2.94, 2.98, z + .5, .08, .50, 1.5, 'black_concrete'); mo.texto(3.88 if s > 0 else -2.88, 3.02, z + .5, f'EP {i + 1}', 1.9, '#7dffb0', 90 if s > 0 else 270, True)
 # quatro salas de lembrança
 def salinha(s, z0, fundo, piso, frente='glass'):
     a, b = (5, 11) if s > 0 else (-11, -5); F(a - 1, -60, z0 - 1, b + 1, -55, z0 + 6, fundo); F(a, -60, z0, b, -56, z0 + 5, 'air'); F(a, -61, z0, b, -61, z0 + 5, piso); F(4 * s, -60, z0, 4 * s, -57, z0 + 5, frente)
     for z in (z0 + 1, z0 + 4): acende(T_L(z0) + .1, 8 * s, 5, z, 'sea_lantern', fundo); B(7 * s, -57, z, 'light[level=3]'); ep.ev(T_L(z0) + .1, f'bloco {7 * s} -57 {z} light[level=13]')
-def rotulo(s, z0, t): mo.cubo(3.44 * s + .5 * (s < 0) + .5 * (s > 0) * 0 + (.5 if s > 0 else 0), 3.05, z0 + 3, .08, .5, 4.6, 'black_concrete'); mo.texto(3.90 if s > 0 else -2.90, 3.12, z0 + 3, t, 1.5, '#ffe27a', 90 if s > 0 else 270, True)
+def rotulo(s, z0, t): mo.cubo(3.94 if s > 0 else -2.94, 2.98, z0 + 3, .08, .5, 5.2, 'black_concrete'); mo.texto(3.88 if s > 0 else -2.88, 3.05, z0 + 3, t, 1.45, '#ffe27a', 90 if s > 0 else 270, True)
 salinha(-1, 23, 'deepslate_bricks', 'podzol'); salinha(1, 23, 'cracked_stone_bricks', 'stone_bricks', 'iron_bars[north=true,south=true]'); salinha(-1, 30, 'black_concrete', 'black_concrete'); salinha(1, 30, 'sandstone', 'sand')
 rotulo(-1, 23, 'HEROBRINE: A LENDA'); rotulo(1, 23, 'FUGA IMPOSSÍVEL'); rotulo(-1, 30, 'GUERRA NAS ESTRELAS'); rotulo(1, 30, 'TNT!')
 for x, z in ((-7, 24), (-9, 26), (-7, 28), (-10, 24), (-10, 28)): B(x, -60, z, 'mossy_stone_brick_wall'); B(x, -59, z, 'mossy_stone_brick_slab')
@@ -155,9 +155,10 @@ B(9, -60, 23, 'orange_bed[facing=east,part=foot]'); B(10, -60, 23, 'orange_bed[f
 mo.cubo(10.4, .02, 25.6, .07, .07, .75, 'stick' if 0 else 'oak_planks', 35); mo.cubo(10.62, .03, 25.3, .5, .07, .09, 'iron_block', 35)
 for _ in range(90): s_ = r.uniform(.03, .10); mo.cubo(-11.0 + .03 + s_ / 2 if r.random() < .7 else r.uniform(-10.8, -5.5), r.uniform(.3, 4.8), r.uniform(30.2, 35.8), s_, s_, s_, 'white_concrete', 0, 15)
 for x, y, z, q, c in ((-10.4, 3.2, 31.3, .8, 'orange_concrete'), (-10.2, 1.2, 34.7, .5, 'light_blue_concrete')): mo.cubo(x, y, z, q, q, q, c, 20, 15); mo.cubo(x, y + q * .42, z, q * 1.9, .05, q * 1.9, 'yellow_concrete', 20, 15) if q > .6 else None
-F(8, -60, 32, 10, -60, 33, 'obsidian'); F(8, -59, 31, 10, -59, 31, 'obsidian'); F(8, -59, 34, 10, -59, 34, 'obsidian'); B(11, -59, 32, 'dispenser[facing=west]'); B(11, -59, 33, 'dispenser[facing=west]'); B(6, -60, 30, 'tnt'); B(7, -60, 30, 'tnt'); B(6, -59, 30, 'tnt'); B(6, -60, 35, 'tnt'); B(9, -60, 30, 'redstone_block'); B(7, -60, 35, 'redstone_torch'); B(11, -60, 35, 'cactus'); B(10, -58, 30, 'red_wool')
+F(8, -60, 32, 10, -60, 33, 'obsidian'); F(8, -59, 31, 10, -59, 31, 'obsidian'); F(8, -59, 34, 10, -59, 34, 'obsidian'); B(11, -59, 32, 'dispenser[facing=west]'); B(11, -59, 33, 'dispenser[facing=west]'); B(6, -60, 30, 'tnt'); B(7, -60, 30, 'tnt'); B(6, -59, 30, 'tnt'); B(6, -60, 35, 'tnt'); B(11, -60, 35, 'cactus'); B(10, -58, 30, 'red_wool')
 for i, x in enumerate((-3, 3)):           # tubos de ensaio gigantes
     for z, c in ((36, 'lime'), (38, 'light_blue')) if x > 0 else ((36, 'magenta'),): F(x, -60, z, x, -60, z, 'polished_deepslate'); F(x, -59, z, x, -58, z, f'{c}_stained_glass'); B(x, -57, z, 'polished_deepslate')
+item('clarao', 'white_concrete', lambda t, k: parado(V(.5, 2.5, 50.5), 0, dict(g0=peca_em(0, 0, 0, 27, 13, .1))) if ESPIA + 1 < t < FLASH + 2.4 else None, True)
 # porta 5, sala da luz e alavanca
 F(-4, -60, 42, 4, -56, 42, 'white_concrete'); F(1, -60, 42, 4, -57, 42, 'light_gray_concrete'); F(-2, -57, 42, 2, -57, 42, 'polished_deepslate'); F(-2, -60, 42, -2, -58, 42, 'polished_deepslate'); F(1, -60, 42, 1, -58, 42, 'polished_deepslate') if 0 else None
 F(-7, -60, 43, 7, -54, 53, 'sea_lantern'); F(-6, -60, 43, 6, -55, 52, 'air'); F(-6, -61, 43, 6, -61, 52, 'smooth_quartz'); F(-4, -60, 43, -4, -55, 43, 'quartz_block'); [B(x, -58, z, 'light[level=15]') for x in (-3, 0, 3) for z in (45, 49)]
@@ -171,8 +172,8 @@ for x in (-1, 0, 1):
 # floresta
 for z in range(-14, 12):
     for x in range(-3, 4):
-        if r.random() < .75 - .14 * abs(x): B(x, -61, z, r.choice(('coarse_dirt', 'dirt_path', 'podzol', 'moss_block', 'gravel')))
-livre = lambda x, z: abs(x) < 5 and z < 12 or -15 < x < 15 and 9 < z < 57
+        if r.random() < 1.0 - .22 * abs(x): B(x, -61, z, r.choice(('dirt_path', 'dirt_path', 'dirt_path', 'coarse_dirt')))
+livre = lambda x, z: -7 < x < 34 and z < 12 or -15 < x < 15 and 9 < z < 57
 m.floresta(livre, 200, 7, 46, 0, 8, ('oak', 'birch', 'fancy_oak', 'cherry', 'oak', 'dark_oak')); m.flores(lambda x, z: abs(x) < 2 or -14 < x < 14 and z > 10, 1300, 24, 0, 2)
 for x, z in ((-4, 7), (4, 5), (4, 9), (-4, 3)): B(x, -60, z, r.choice(('red_mushroom', 'flowering_azalea', 'large_fern', 'brown_mushroom')))
 B(3, -60, 10, 'barrel[facing=up]'); B(4, -60, 10, 'barrel[facing=east]'); B(-4, -60, 10, 'cauldron'); m.lampiao(-3, 8, 2); m.lampiao(3, 8, 2)
@@ -184,7 +185,7 @@ pt(ABRE + .1, 14, 0, 1, 11.4, .9, 0, .01, -.10, 'cloud')
 for i in range(int((CHEGA - 5) * 5)): t = 5 + i / 5; pt(t, 1, R.uniform(-2, 2), R.uniform(.8, 2.6), camz(t) + R.uniform(1.5, 6), .3)
 for i in range(70): t = LUZ_ + .3 + i * .2; pt(t, 1, R.uniform(-2.4, 2.4), R.uniform(1, 3), camz(t) + R.uniform(-6, 4), .4, 0, .01, 0, 'end_rod' if i % 3 == 0 else 'white_ash')
 pt(LUZ_ + .1, 10, -2.6, 1.6, 40, .2, .05, .05, 0, 'electric_spark'); pt(ESPIA + 1.4, 18, 0, .4, 41.5, 1.0, 0, .02, -.08, 'cloud')
-for i in range(40): pt(ESPIA + 2 + i * .18, 1, R.uniform(-1.3, 1.3), R.uniform(.3, 2.6), 41 + R.uniform(-2, 5), .2, 0, .015, -.02, 'end_rod')
+for i in range(16): pt(ESPIA + 2 + i * .45, 1, R.choice((-1, 1)) * R.uniform(1.6, 2.6) + .5, R.uniform(.3, 2.6), 39 + R.uniform(-3, 2), .2, 0, .015, -.02, 'end_rod')
 for i in range(6): pt(HA - .3 + i * .1, 2, -6.5, .4, 25.6, .5, 0, .02, 0, 'smoke')
 # ---------------------------------------------------------------- som
 def j(n, t, v=.1):
@@ -215,5 +216,6 @@ def musica():
     p.linha('violino', 0, [('D5', 1), ('F5', 1), ('A#5', 2), ('G5', 1.5), ('F5', .5), ('E5', 2), ('F5', 1), ('A5', 1), ('D6', 2), ('C6', 2)], 84, 1.03); p.linha('caixinha', 11.2, [('C5', .5), ('F5', .5), ('E5', .5), ('F5', .5), ('G5', 1), ('E5', 1), ('F5', 3)], 62)
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .45)
 musica(); ep.camadas = dict(cor='eq=gamma=1.04:saturation=1.06:contrast=1.02', clarao=[[FLASH - .6, 1.3, 1.1, 1.1]], brilho=.2); legendas(ep)
+tons(ep, [[ENTRA + 1.2, LUZ_ + .1, .74, 1.05, 1.0, [1.02, 1.0, 1.04]], [LUZ_ + .1, FLASH, .92, 1.05, 1.0, [1.03, 1.0, .98]], [CORTE, 99, .86, 1.05, 1.0, [1.05, 1.02, .98]]])
 L_ = SA / 'legenda.ass'; L_.write_text(L_.read_text().replace('pos(540,1152)', 'pos(540,1420)'))
 ep.grava(SHADER + 'TM_EXPOSURE=1.40\nSUN_ANGLE=40\nATM_MORNING_I=1.20\nT_SATURATION=1.25\nT_VIBRANCE=1.35\nTM_DARK_DESATURATION=0.00\nCAVE_LIGHTING=160\nAMBIENT_MULT=120\nATM_FOG_DISTANCE=200\n', eco=.12)
