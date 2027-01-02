@@ -27,7 +27,7 @@ def cartela(u):
     bloco(.02, 960, 500, 470, titulo); bloco(.22, 1000, 190, 840, frase); bloco(.42, 700, 300, 1120, preco); bloco(.65, 760, 160, int(1400 + 10 * math.sin(u * 6)), link); bloco(.30, 1040, 90, 1640, nota); return im
 if __name__ == '__main__':
     for x in C['trechos']: um(x)
-    k0 = round(C['cartela'] * 30)
+    k0 = N if __import__('os').environ.get('SEM_CARTELA') else round(C['cartela'] * 30)          # SEM_CARTELA=1: trocar só os trechos, sem pintar a cartela duas vezes
     for k in range(k0, N):
         f = CRU / f'{k:05d}.png'; u = (k - k0) / 30; im = Image.open(f).convert('RGB').resize((1080, 1920)); e = min(1, u / .25); im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(16 * e))).enhance(1 - .38 * e).convert('RGBA'); im.alpha_composite(cartela(u)); im.convert('RGB').save(f, compress_level=1)
     print('trechos e cartela prontos')

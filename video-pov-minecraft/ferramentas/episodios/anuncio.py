@@ -139,7 +139,7 @@ vupt(som, 0, .05, 400, 2600, .3); [j('step/stone' + str(1 + i % 6), 5.3 + .14 * 
 def quando(quem, palavra, n=0):
     l = [t + x - de for q, t, a, de, ate in FALAS if q == quem for w, x, y in json.loads((VZ / f'{a}.json').read_text()) if de - .05 <= x < ate and w.strip('.,!?…').lower() == palavra]; return l[n]
 g_, h_, i_ = quando('mel', 'ele') - .05, quando('mel', 'anima') - .03, quando('mel', 'grava') - .03; a_, d_, e_ = quando('juca', 'tem') - .05, quando('juca', 'tem', 1) - .05, quando('juca', 'tem', 2) - .05
-TRECHOS = [(g_, (g_ + h_) / 2, 'pipa', 21.9), ((g_ + h_) / 2, h_, 'pipa', 48.6), (h_, i_, 'bruxa', 41.1), (i_, 11.2, 'anonovo', 36.2), (a_, d_, 'pipa', 50.9), (d_, e_, 'escola', 47.7), (e_, e_ + .95, 'bruxa', 5.15), (e_ + .95, 22.2, 'bruxa', 40.8)]
+TRECHOS = [(g_, (g_ + h_) / 2, 'pipa', 21.9), ((g_ + h_) / 2, h_, 'pipa', 48.6), (h_, i_, 'bruxa', 41.1), (i_, 11.2, 'anonovo', 36.2), (a_, d_, 'pipa', 49.2), (d_, e_, 'escola', 50.1), (e_, e_ + .95, 'bruxa', 5.15), (e_ + .95, 22.2, 'bruxa', 40.8)]
 (SA / 'trechos.json').write_text(json.dumps(dict(trechos=TRECHOS, cartela=CARTELA))); TR = [q[0] for q in TRECHOS]
 [vupt(som, t - .05, .055, 500, 3200, .2) for t in TR + [11.15, 22.15]]; j('random/click', PUXA, .25); j('block/iron_trapdoor/open1', CAI, .3); vupt(som, CAI + .1, .07, 200, 2200, .8); som.batida(CAI + .9, 1.0, 50, 1.0); j('random/pop', 42.1, .05); som.sino(CARTELA, (784, 988, 1175, 1568), .06, 2.4, 3)
 def musica():
