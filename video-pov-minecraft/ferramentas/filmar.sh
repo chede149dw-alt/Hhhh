@@ -10,4 +10,6 @@ if [ -n "$SHADER" ]; then
   printf 'enableShaders=true\nshaderPack=ComplementaryReimagined.zip\nmaxShadowRenderDistance=32\ndisableUpdateMessage=true\n' > run/config/iris.properties
   cat shader_opcoes.txt "$1/shader_opcoes.txt" > run/shaderpacks/ComplementaryReimagined.zip.txt 2>/dev/null   # a cena pode ter as suas
 fi
+# a nuvem troca de processador: cache de shader feito em outro derruba o jogo (erro 132). Um cache para cada modelo.
+export MESA_SHADER_CACHE_DIR="$HOME/.cache/mesa_$(grep -m2 -E 'model name|^flags' /proc/cpuinfo | md5sum | cut -c1-8)"
 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 ${TELA}x24" gradle runFilmar -Pcena="$1" -Pquadros="$2" $EXTRA 2>&1 | grep -E "\[pov\]|ERROR|Exception|Caused|FAILED|BUILD|What went|Could not|at br\.com"

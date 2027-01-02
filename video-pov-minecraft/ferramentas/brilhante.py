@@ -323,3 +323,11 @@ def legendas(ep, inteira=('eu',)):
         if q in inteira: pal += [(q, x, y, f.rstrip('.').lower()) for x, y, f in legenda.pedacos(ws, 22)]; continue
         for i, (w, x, y) in enumerate(ws): w = w.strip('.,!?…'); pal.append((q, max(0, x), ws[i + 1][1] if i + 1 < len(ws) and ws[i + 1][1] - y < .5 else y + .2, w if w.isupper() and len(w) > 1 else w.lower()))
     legenda.escrever(ep.saida, pal, {q: CORES[q] for q in {f[0] for f in ep.falas}}, 112)
+
+def legenda_sem_encostar(ep):
+    """quem começa a falar corta a legenda de quem estava falando: nunca duas ao mesmo tempo"""
+    a = ep.saida / 'legenda.ass'; T = lambda x: sum(float(v) * m for v, m in zip(x.split(':'), (3600, 60, 1))); ls = a.read_text().split('\n'); D = sorted((T(l.split(',')[1]), i) for i, l in enumerate(ls) if l.startswith('Dialogue'))
+    for (t, i), (u, _) in zip(D, D[1:]):
+        c = ls[i].split(',')
+        if T(c[2]) > u > t: c[2] = f'{int(u // 3600)}:{int(u % 3600 // 60):02d}:{u % 60:05.2f}'; ls[i] = ','.join(c)
+    a.write_text('\n'.join(ls))

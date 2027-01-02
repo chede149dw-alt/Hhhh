@@ -7,8 +7,8 @@ import escola, trilha, jogo, zlib
 from escola import boneca
 JOGO = bool(os.environ.get('JOGO')); Brilho.quieto = 1; CORES.update(mel=('#b23be0', .74), eu=('#e0314a', .74), juca=('#2aa35c', .74))
 DUR = 47.0; ep = Episodio('anuncio', sys.argv[1], DUR, 52); som = ep.som; SA = ep.saida; sk = RAIZ / 'cenas'; VZ = ep.V
-TEXTO = [('mel', .35, 'Bobão... eles acham que a gente foi feito NA MÃO!'), ('eu', 3.85, 'Ué... e não foi?'), ('juca', 5.15, 'Foi feito CONVERSANDO!'), ('mel', 7.1, 'Você conta a ideia. Ele monta o cenário, anima e GRAVA!'), ('juca', 11.3, 'Com a SUA skin!'),
-         ('eu', 12.95, 'Mas precisa saber editar?'), ('mel', 14.75, 'Você não sabe nada, bobão. E olha a gente aqui!'), ('juca', 18.1, 'Tem aventura! Tem drama! Tem EU virando GALINHA!'), ('mel', 22.4, 'Essa parte não precisava.'), ('eu', 24.3, 'E quanto custa?'), ('juca', 25.6, 'Sessenta reais. Uma vez SÓ!'),
+TEXTO = [('mel', .35, 'Bobão... eles acham que a gente foi feito NA MÃO!'), ('eu', 3.8, 'Ué... e não foi?'), ('juca', 5.6, 'Foi feito CONVERSANDO!'), ('mel', 7.55, 'Você conta a ideia. Ele monta o cenário, anima e GRAVA!'), ('juca', 11.3, 'Com a SUA skin!'),
+         ('eu', 12.78, 'Mas precisa saber editar?'), ('mel', 14.75, 'Você não sabe nada, bobão. E olha a gente aqui!'), ('juca', 18.1, 'Tem aventura! Tem drama! Tem EU virando GALINHA!'), ('mel', 22.4, 'Essa parte não precisava.'), ('eu', 24.3, 'E quanto custa?'), ('juca', 25.6, 'Sessenta reais. Uma vez SÓ!'),
          ('mel', 28.1, 'Só precisa ter o Minecraft Java e o Claude pago.'), ('juca', 31.5, 'Estúdio Bloco! Toca no LINK!'), ('mel', 33.9, 'Corre lá, bobão! Antes que o Juca aperte a alavanca e fique mais CARO!'), ('juca', 38.1, 'Essa aqui?'), ('juca', 39.75, 'AAAAAH!'), ('mel', 42.0, 'O preço continua o mesmo.')]
 CAI, PUXA, CARTELA = 39.7, 39.25, 44.0
 def falas_de_mentira():
@@ -30,12 +30,12 @@ MX, MZ, HX, HZ, JX, JZ, AX, AZ = 0., 2.05, -1.15, 2.15, 1.5, 2.5, 2.42, 2.5     
 # ---------------------------------------------------------------- câmeras: cada fala com o seu ângulo
 def P(de, ate, c0, c1, a0, a1, f0, f1=None, mao=.25): n = ate - de; ep.plano(de, ate, [(de + n * i / 12, tuple((V(*[p + (q - p) * (i / 12) ** 1. for p, q in zip(c0, c1)])))) for i in range(13)], [(de + n * i / 12, V(*[p + (q - p) * i / 12 for p, q in zip(a0, a1)])) for i in range(13)], [(de, f0), (ate, f1 or f0)], mao)
 P(0, 3.75, (-2.35, 1.80, -.10), (-2.15, 1.74, .22), (-.30, 1.36, 2.1), (-.24, 1.40, 2.1), 50, 46)          # por cima do ombro do Shed
-P(3.75, 5.0, (.25, 1.58, .05), (.12, 1.58, .22), (-1.05, 1.42, 2.15), (-1.05, 1.44, 2.15), 48)          # cara do Shed, pelo lado da Mel
-P(5.0, 7.0, (.75, .55, -2.0), (1.0, .65, -1.45), (.75, 1.75, 2.6), (1.15, 1.65, 2.6), 62, 58)          # de baixo: Juca chega correndo
-P(7.0, 11.2, (.16, 1.50, -.45), (.10, 1.52, -.10), (.0, 1.36, 2.05), (.0, 1.40, 2.05), 50)          # Mel de frente
-P(11.2, 12.85, (2.75, 1.42, .10), (2.45, 1.46, .10), (1.5, 1.38, 2.5), (1.5, 1.42, 2.5), 50)          # Juca, pela esquerda
-P(12.85, 14.6, (-2.1, 1.25, -.05), (-1.95, 1.32, .05), (-1.05, 1.40, 2.15), (-1.05, 1.44, 2.15), 48)          # Shed, pela direita
-P(14.6, 18.0, (-.62, 1.30, -2.35), (-.60, 1.40, -1.75), (-.60, 1.34, 2.1), (-.60, 1.36, 2.1), 50)          # Mel e Shed
+P(3.75, 5.45, (.25, 1.58, .05), (.12, 1.58, .22), (-1.05, 1.42, 2.15), (-1.05, 1.44, 2.15), 48)          # cara do Shed, pelo lado da Mel
+P(5.45, 7.48, (.75, .55, -2.0), (1.0, .65, -1.45), (.75, 1.75, 2.6), (1.15, 1.65, 2.6), 62, 58)          # de baixo: Juca chega correndo
+P(7.48, 11.2, (.16, 1.50, -.45), (.10, 1.52, -.10), (.0, 1.36, 2.05), (.0, 1.40, 2.05), 50)          # Mel de frente
+P(11.2, 12.7, (2.75, 1.42, .10), (2.45, 1.46, .10), (1.5, 1.38, 2.5), (1.5, 1.42, 2.5), 50)          # Juca, pela esquerda
+P(12.7, 14.68, (-2.1, 1.25, -.05), (-1.95, 1.32, .05), (-1.05, 1.40, 2.15), (-1.05, 1.44, 2.15), 48)          # Shed, pela direita
+P(14.68, 18.0, (-.62, 1.30, -2.35), (-.60, 1.40, -1.75), (-.60, 1.34, 2.1), (-.60, 1.36, 2.1), 50)          # Mel e Shed
 P(18.0, 22.2, (1.5, 1.4, .6), (1.5, 1.4, .8), (1.5, 1.4, 2.5), (1.5, 1.4, 2.5), 52)          # coberto pelos trechos
 P(22.2, 24.15, (.0, 1.54, .22), (.0, 1.54, .42), (.0, 1.46, 2.05), (.0, 1.49, 2.05), 48)          # Mel, séria
 P(24.15, 25.45, (-.05, 1.46, .05), (-.15, 1.48, .18), (-1.08, 1.42, 2.15), (-1.08, 1.44, 2.15), 48)
@@ -50,21 +50,21 @@ P(41.3, DUR, (-.42, 1.25, -2.55), (-.42, 1.38, -1.95), (-.42, 1.34, 2.1), (-.42,
 def ato(n, *a): ATOS[n] = a; GESTOS['_v_' + n] = lambda t: (list(a[0]), list(a[1]))
 ato('puxa', [-78, -4, 2], [6, 0, -12], (-4, 4), (4, 0), (4, 0, 3)); ato('vitoria', [-160, 0, 16], [-20, 8, -14], (-5, 5), (-2, 2), (-6, 0, 6)); ato('segredo', [-96, 38, 0], [-20, 10, -8], (3, -3), (7, 0), (2, 0, 7)); ato('chapa', [-30, -4, 30], [-30, 4, -30], (3, -3), (0, 0), (0, 0, 8)); ato('link', [-52, 2, 12], [-52, -2, -12], (-4, 4), (4, 0), (4, 0, 5)); ato('despenca', [-168, 0, 24], [-168, 0, -24], (12, -12), (-4, 0), (-22, 0, 0)); ato('peito', [-58, -46, 0], [-20, 8, -10], (-3, 3), (-2, 2), (-3, 0, 6))
 mel = vivo(ep, 'mel', boneca(SA, lisa(sk / 'moca/skin.png', SA / 's_mel.png'), 'mel'), luz=14); mel.onde = [(0, V(MX, 60, MZ)), (41.25, V(MX, 60, MZ)), (41.3, V(MX + .12, 60, MZ)), (99, V(MX + .12, 60, MZ))]
-mel.giro = [(0, 106), (3.75, 106), (4.9, 106), (5.3, 285), (6.9, 285), (7.0, 178), (11.2, 178), (11.4, 285), (12.8, 285), (12.95, 110), (16.0, 118), (16.6, 176), (18.0, 176), (22.2, 180), (24.1, 180), (24.2, 110), (25.4, 110), (25.6, 285), (28.0, 285), (28.02, 190), (31.4, 190), (33.8, 180), (33.85, 168), (38.0, 168), (39.4, 290), (41.3, 305), (41.75, 305), (42.1, 180), (99, 180)]
+mel.giro = [(0, 106), (3.75, 106), (5.35, 106), (5.75, 285), (7.4, 285), (7.48, 178), (11.2, 178), (11.4, 285), (12.8, 285), (12.95, 110), (16.0, 118), (16.6, 176), (18.0, 176), (22.2, 180), (24.1, 180), (24.2, 110), (25.4, 110), (25.6, 285), (28.0, 285), (28.02, 190), (31.4, 190), (33.8, 180), (33.85, 168), (38.0, 168), (39.4, 290), (41.3, 305), (41.75, 305), (42.1, 180), (99, 180)]
 mel.olha = [(0, (0, 0)), (41.3, (24, 0)), (41.7, (24, 0)), (42.2, (0, 0)), (99, (0, 0))]; mel.inclina = [(0, 0), (99, 0)]; mel.cor = [(0, .2), (99, .2)]; mel.feliz = [(10.2, 11.1), (17.2, 17.9), (43.3, 43.9)]; mel.sem_piscar = [(22.2, 23.9)]
 mel.atua = [(0, .9, 'segredo', 9), (16.2, 17.9, 'chapa', 9), (22.2, 24.1, 've', 9), (39.6, 41.9, 'susto', 9)]
 def sem_boca(arq): im = Image.open(arq).convert('RGBA'); [im.putpixel((x, 15), im.getpixel((10, 15))) for x in (11, 12)]; im.save(arq); return arq
 shed = vivo(ep, 'shed', boneca(SA, sem_boca(lisa(sk / 'voce/skin.png', SA / 's_shed.png')), 'shed3', '#f4cbb0', '#4a4258', semente=44), luz=14); shed.voz = 'eu'; shed.onde = [(0, V(HX, 60, HZ)), (99, V(HX, 60, HZ))]
-shed.giro = [(0, 276), (3.72, 276), (3.76, 226), (4.9, 226), (5.0, 268), (11.2, 268), (12.8, 262), (12.85, 200), (14.5, 210), (14.6, 262), (16.3, 262), (16.8, 180), (18, 180), (24.1, 262), (24.15, 225), (25.4, 225), (25.5, 262), (31.3, 262), (31.4, 184), (33.7, 184), (33.8, 262), (41.3, 285), (42.2, 285), (42.9, 184), (99, 184)]
+shed.giro = [(0, 276), (3.72, 276), (3.76, 226), (5.4, 226), (5.45, 268), (11.2, 268), (12.8, 262), (12.85, 200), (14.5, 210), (14.6, 262), (16.3, 262), (16.8, 180), (18, 180), (24.1, 262), (24.15, 225), (25.4, 225), (25.5, 262), (31.3, 262), (31.4, 184), (33.7, 184), (33.8, 262), (41.3, 285), (42.2, 285), (42.9, 184), (99, 184)]
 shed.olha = [(0, (0, 0)), (41.3, (22, 0)), (42.2, (22, 0)), (42.9, (0, 0)), (99, (0, 0))]; shed.inclina = [(0, 0), (99, 0)]; shed.cor = [(0, .2), (99, .2)]; shed.sem_piscar = [(39.6, 42)]
-shed.atua = [(5.0, 6.9, 'susto', 9), (16.4, 17.9, 'encolhe', 9), (39.6, 42.3, 'susto', 9), (42.6, 99, 'encolhe', 9)]
+shed.atua = [(5.45, 7.4, 'susto', 9), (16.4, 17.9, 'encolhe', 9), (39.6, 42.3, 'susto', 9), (42.6, 99, 'encolhe', 9)]
 juca = vivo(ep, 'juca', boneca(SA, lisa(sk / 'poderes/juca-skin.png', SA / 's_juca.png'), 'juca', '#d2b6ae', '#1c1a18', semente=48), luz=14)
 def jy(t): u = max(0, t - CAI - .12); return -min(5.5, 9 * u * u)
-juca.onde = [(0, V(5.6, 60, 3.4)), (4.55, V(5.6, 60, 3.4)), (5.5, V(JX, 60, JZ)), (CAI + .11, V(JX, 60, JZ))] + [(CAI + .12 + i / 30, V(JX, 60 + jy(CAI + .12 + i / 30), JZ)) for i in range(25)] + [(99, V(JX, 54.5, JZ))]; juca.vivo = [(4.4, CAI + .95)]
-juca.giro = [(0, 108), (5.3, 108), (5.6, 172), (7, 172), (11.2, 196), (12.8, 196), (14, 120), (18, 176), (25.4, 176), (25.5, 172), (26.2, 150), (28, 172), (31.4, 180), (33.8, 180), (34.6, 180), (35.3, 262), (36.4, 262), (36.9, 200), (37.4, 262), (38.0, 262), (38.3, 196), (38.95, 196), (39.2, 262), (CAI + .05, 262), (CAI + .2, 190), (99, 190)]
+juca.onde = [(0, V(5.6, 60, 3.4)), (5.0, V(5.6, 60, 3.4)), (5.95, V(JX, 60, JZ)), (CAI + .11, V(JX, 60, JZ))] + [(CAI + .12 + i / 30, V(JX, 60 + jy(CAI + .12 + i / 30), JZ)) for i in range(25)] + [(99, V(JX, 54.5, JZ))]; juca.vivo = [(4.9, CAI + .95)]
+juca.giro = [(0, 108), (5.75, 108), (6.05, 172), (7, 172), (11.2, 196), (12.8, 196), (14, 120), (18, 176), (25.4, 176), (25.5, 172), (26.2, 150), (28, 172), (31.4, 180), (33.8, 180), (34.6, 180), (35.3, 262), (36.4, 262), (36.9, 200), (37.4, 262), (38.0, 262), (38.3, 196), (38.95, 196), (39.2, 262), (CAI + .05, 262), (CAI + .2, 190), (99, 190)]
 juca.olha = [(0, (0, 0)), (99, (0, 0))]; juca.inclina = [(0, 0), (99, 0)]; juca.cor = [(0, .6), (99, .6)]; juca.feliz = [(6.2, 6.9), (36.8, 37.4), (33.0, 33.7)]; juca.sem_piscar = [(CAI - .1, 42)]
-juca.atua = [(5.5, 6.95, 'vitoria', 9), (11.25, 12.8, 'peito', 9), (25.5, 26.4, 'vitoria', 9), (32.3, 33.8, 'link', 9), (35.2, 37.9, 'junta', 9), (PUXA - .25, CAI + .1, 'puxa', 9), (CAI + .1, 99, 'despenca', 9)]
-for q in (('shed', 'gota', 4.0, 4.95, .36, 2.05, .22), ('juca', 'excl', 5.8, 6.9, .38, 2.05, .24), ('mel', 'gota', 22.5, 24.0, .36, 2.05, .22), ('shed', 'excl', 40.0, 41.2, .38, 2.05, .24)): icone(ep, *q)
+juca.atua = [(5.95, 7.45, 'vitoria', 9), (11.25, 12.8, 'peito', 9), (25.5, 26.4, 'vitoria', 9), (32.3, 33.8, 'link', 9), (35.2, 37.9, 'junta', 9), (PUXA - .25, CAI + .1, 'puxa', 9), (CAI + .1, 99, 'despenca', 9)]
+for q in (('shed', 'gota', 4.0, 5.4, .36, 2.05, .22), ('juca', 'excl', 6.2, 7.4, .38, 2.05, .24), ('mel', 'gota', 22.5, 24.0, .36, 2.05, .22), ('shed', 'excl', 40.0, 41.2, .38, 2.05, .24)): icone(ep, *q)
 # ---------------------------------------------------------------- placa, preço, alavanca e alçapão
 def item(nome, bloco, f, brilha=False): v = bonecos.item_solto(SA, nome, 'minecraft:' + bloco); v['apagado'] = not brilha; ep.objeto(nome, v, f)
 FIG = dict(fig=[0, 0, 0, 0, 0, 0, 1, 1, 1])
@@ -98,29 +98,44 @@ def poeira(t, k):
     return parado(V(JX, 0, JZ), 0, pe)
 item('poeira', 'white_wool', poeira)
 # ---------------------------------------------------------------- pracinha
-m = Mundo(81, 3000); r = m.r; F, B = m.F, m.B
-for x in range(-8, 9):
-    for z in range(-12, 13):
-        if abs(x) <= 4 and -1 <= z <= 6 or abs(x) <= 1: B(x, -61, z, r.choice(['cut_sandstone'] * 3 + ['smooth_sandstone'] * 3 + ['sandstone'] if abs(x) <= 4 and z <= 6 and z >= -1 else ['dirt_path']))
-F(-5, -61, -2, 5, -61, -2, 'smooth_quartz'); F(-5, -61, 7, 5, -61, 7, 'smooth_quartz'); F(-5, -61, -2, -5, -61, 7, 'smooth_quartz'); F(5, -61, -2, 5, -61, 7, 'smooth_quartz')
-for x in (-3, 3): F(x, -60, 5, x, -54, 5, 'dark_oak_log')
-F(-3, -58, 5, 3, -54, 5, 'dark_oak_planks'); F(-4, -53, 5, 4, -53, 5, 'dark_oak_slab[type=bottom]'); [B(x, -58, 4, 'lantern') for x in ()]
-for x in (-4, 4): B(x, -60, 5, 'flowering_azalea'); B(x, -60, 4, 'pink_tulip'); B(x, -60, 6, 'flowering_azalea')
-for x in (-2, -1, 1, 2): B(x, -60, 6, 'flowering_azalea')
-m.casa_bonita(-13, 13, 8, 7, 4, 'white_terracotta', 'dark_oak', 'cherry', frente=-1); m.casa_bonita(6, 14, 8, 7, 4, 'birch_planks', 'spruce', 'warped', frente=-1, porta='warped'); m.barraca(-9, 5, 'red'); m.barraca(6, 5, 'light_blue')
-for x, z in ((-5, -3), (5, -3), (-6, 9), (6, 9), (2, -8), (-2, -8)): m.lampiao(x, z, 2)
-m.balao(-9, -34, 30, 'red', 'yellow', 4); m.balao(11, -30, 36, 'cyan', 'white', 4); m.moinho(-20, 30); m.cogumelo(9, 1, 4, 2, 'red') if False else None
-livre = lambda x, z: math.hypot(x, z - 2) < 9 or -15 < x < 16 and 3 < z < 23 or abs(x) < 4 and z < 2
-m.floresta(livre, 260, 10, 54, 0, 4, ('cherry', 'cherry', 'oak', 'birch', 'cherry', 'fancy_oak')); m.flores(lambda x, z: -6 < x < 6 and -4 < z < 8 or abs(x) < 2, 1300, 28, 0, 0)
+m = Mundo(81, 3000); m.jogo = JOGO; r = m.r; F, B = m.F, m.B
+for x in range(-9, 10):
+    for z in range(-16, 10):
+        d = math.hypot(x / 1.1, z - 2.2)
+        if d < 5.4 or abs(x) <= 1 and z < 2: B(x, -61, z, r.choice(['polished_andesite'] * 3 + ['stone_bricks'] * 3 + ['andesite'] + ['mossy_stone_bricks']) if d < 4.6 or abs(x) <= 1 and z < 2 else 'moss_block')
+# laguinho com vitória-régia, portal vermelho dentro d'água e veleiros
+for x in range(-19, 20):
+    for z in range(9, 42):
+        d = (x / 17) ** 2 + ((z - 25) / 15) ** 2
+        if d < 1: B(x, -61, z, 'water'); r.random() < .07 and d > .25 and B(x, -60, z, 'lily_pad')
+        elif d < 1.18: B(x, -61, z, r.choice(('sand', 'sand', 'moss_block', 'clay')) if r.random() < .8 else 'moss_block')
+m.portal(19, -4, 3, 9); m.barco(-9, 27, 'red'); m.barco(8, 31, 'yellow')
+# a placa: dois troncos de cerejeira, copa em cima e flores no pé
+for x in (-3, 3): F(x, -60, 5, x, -54, 5, 'cherry_log')
+F(-3, -57, 5, 3, -55, 5, 'stripped_cherry_wood'); F(-4, -54, 5, 4, -54, 5, 'cherry_leaves[persistent=true]'); F(-3, -53, 5, 3, -53, 5, 'cherry_leaves[persistent=true]')
+for x in (-4, -5, 4, 5): B(x, -60, 5, r.choice(('flowering_azalea', 'pink_tulip'))); B(x, -60, 6, 'flowering_azalea'); B(x, -60, 4, r.choice(('pink_tulip', 'allium', 'oxeye_daisy')))
+for x in (-2, -1, 1, 2): B(x, -61, 6, 'grass_block'); B(x, -60, 6, r.choice(('pink_tulip', 'white_tulip', 'allium')))
+for x, z in ((-8, 8), (8, 8), (-10, 1), (10, 0), (-9, -7), (9, -8)): B(x, -61, z, 'grass_block'); m.P.append(f'place feature minecraft:cherry {x} -60 {z}')
+m.casa_bonita(-27, 10, 8, 7, 4, 'white_terracotta', 'dark_oak', 'cherry', frente=-1); m.casa_bonita(20, 11, 8, 7, 4, 'birch_planks', 'spruce', 'warped', frente=-1, porta='warped'); m.barraca(-13, 3, 'red'); m.barraca(9, 4, 'light_blue')
+for x, z in ((-5, -3), (5, -3), (-6, 8), (6, 8), (2, -8), (-2, -8), (2, -14), (-2, -14)): m.lampiao(x, z, 2)
+m.ilha_voadora(-13, -36, 44, 7, 2); m.ilha_voadora(15, -30, 50, 8, 2); m.balao(-5, -30, 34, 'red', 'yellow', 4); m.balao(9, -36, 30, 'light_blue', 'white', 4); m.balao(-22, -28, 30, 'magenta', 'pink', 4)
+m.morro(-34, 54, 18, 30, .55, .80); m.morro(-6, 74, 14, 13, .8, 2.); m.morro(16, 76, 13, 17, .7, 2.); m.morro(38, 54, 18, 26, .55, .82); m.morro(-44, 6, 12, 14, .8, 2.); m.morro(46, 12, 12, 13, .8, 2.)
+livre = lambda x, z: math.hypot(x, z - 2) < 11 or (x / 21) ** 2 + ((z - 25) / 18) ** 2 < 1 or -30 < x < 31 and 1 < z < 20 or abs(x) < 4 and z < 2
+m.floresta(livre, 300, 12, 56, 0, 6, ('cherry', 'cherry', 'cherry', 'oak', 'birch', 'fancy_oak'))
+for _ in range(520):          # pétalas no chão
+    x, z = r.randint(-16, 16), r.randint(-14, 10)
+    if math.hypot(x / 1.1, z - 2.2) > 4.6 and abs(x) > 1: m.P.append(f'execute if block {x} -61 {z} #minecraft:dirt if block {x} -60 {z} air run setblock {x} -60 {z} pink_petals[flower_amount={r.randint(2, 4)}]')
+m.flores(lambda x, z: math.hypot(x / 1.1, z - 2.2) < 6 or abs(x) < 3 and z < 2, 900, 30, 0, 0)
+for t in np.arange(0, DUR, .5): x_ = r.uniform(-4, 4); ep.ev(float(t), f'particula cherry_leaves {x_:.2f} {-60 + r.uniform(2.6, 4.6):.2f} {r.uniform(.5, 5):.2f} 0 0 0')
 BX, BZ = int(math.floor(JX)), int(math.floor(JZ)); B(BX, -61, BZ, 'air'); ep.cenario = m.fim(); HORA = int(os.environ.get('HORA', 2400)); ep.hora = [(0, HORA)]
-if JOGO: q = jogo.igual(ep.cenario, 60, HORA, 6); ep.cenario = q[:-2] + [f'fill {BX} -63 {BZ} {BX} -61 {BZ} air', f'setblock {BX} -64 {BZ} black_concrete'] + [f'fill {a} -64 {b} {a} -61 {b} deepslate_bricks' for a, b in ()] + q[-2:]
-(SA / 'colorido.json').write_text(json.dumps(dict(shader=dict(sol=(.45, .75, -.50), forca=1.0, cor_sol=(1.0, .93, .80), sombra=(.52, .60, .80)), claro=1.12, raio=60, nuvem=-60 + 46, nevoa=[40, 95])))
+if JOGO: q = jogo.igual(ep.cenario, 90, HORA, 8); ep.cenario = q[:-2] + [f'fill {BX} -63 {BZ} {BX} -61 {BZ} air', f'setblock {BX} -64 {BZ} black_concrete'] + [f'fill {a} -64 {b} {a} -61 {b} deepslate_bricks' for a, b in ()] + q[-2:]
+(SA / 'colorido.json').write_text(json.dumps(dict(shader=dict(sol=(.45, .75, -.50), forca=1.0, cor_sol=(1.0, .93, .80), sombra=(.52, .60, .80)), claro=1.12, raio=80, nuvem=-60 + 46, nevoa=[55, 130])))
 # ---------------------------------------------------------------- som
 def j(n, t, v=.1):
     try: som.do_jogo(n, t, v)
     except KeyError: print('som que não existe:', n)
 som.seco += passa(som.g.normal(0, 1, len(som.n)), 'band', [300, 1500]) * .0025
-vupt(som, 0, .05, 400, 2600, .3); [j('step/stone' + str(1 + i % 6), 4.95 + .14 * i, .10) for i in range(6)]; som.sino(6.1, (784, 988, 1175), .04, 1.2, 2); vupt(som, PR, .07, 400, 2400, .25); som.batida(PR + .22, .6, 70, .5); som.sino(PR + .3, (1046, 1318, 1568), .05, 1.5, 3)
+vupt(som, 0, .05, 400, 2600, .3); [j('step/stone' + str(1 + i % 6), 5.3 + .14 * i, .10) for i in range(6)]; som.sino(6.5, (784, 988, 1175), .04, 1.2, 2); vupt(som, PR, .07, 400, 2400, .25); som.batida(PR + .22, .6, 70, .5); som.sino(PR + .3, (1046, 1318, 1568), .05, 1.5, 3)
 def quando(quem, palavra, n=0):
     l = [t + x - de for q, t, a, de, ate in FALAS if q == quem for w, x, y in json.loads((VZ / f'{a}.json').read_text()) if de - .05 <= x < ate and w.strip('.,!?…').lower() == palavra]; return l[n]
 g_, h_, i_ = quando('mel', 'ele') - .05, quando('mel', 'anima') - .03, quando('mel', 'grava') - .03; a_, d_, e_ = quando('juca', 'tem') - .05, quando('juca', 'tem', 1) - .05, quando('juca', 'tem', 2) - .05
@@ -139,6 +154,6 @@ def musica():
         return p
     bloco(0, 5.0, 116, .055, 'CG', 'celesta'); bloco(5.0, 22.2, 126, .075, 'CGaF', 'clarinete'); bloco(22.3, 25.4, 96, .045, 'a', 'fagote'); bloco(25.45, PUXA - .4, 126, .07, 'CGaF', 'clarinete'); p = tr.parte(PUXA - .3, CAI, 120, .07, True); p.toca('tremolo', 0, ('C4', 'D#4', 'F#4'), 2, 70); bloco(CARTELA - .05, DUR, 126, .09, 'CF', 'xilofone')
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .45)
-musica(); ep.camadas = dict(cor='null', brilho=.12, pretos=[[DUR - .2, DUR + 1, .2, .1]]); legendas(ep, ())
+musica(); ep.camadas = dict(cor='null', brilho=.12, pretos=[[DUR - .2, DUR + 1, .2, .1]]); legendas(ep, ()); legenda_sem_encostar(ep)
 L_ = SA / 'legenda.ass'; L_.write_text(L_.read_text().replace('pos(540,1152)', 'pos(540,1420)'))
-ep.grava(SHADER + 'TM_EXPOSURE=1.30\nSUN_ANGLE=40\nT_SATURATION=1.20\nT_VIBRANCE=1.30\nAMBIENT_MULT=115\nATM_FOG_DISTANCE=220\n', eco=.06)
+ep.grava(SHADER + 'TM_EXPOSURE=1.45\nSUN_ANGLE=' + os.environ.get('SOL', '-40') + '\nT_SATURATION=1.20\nT_VIBRANCE=1.30\nAMBIENT_MULT=115\nATM_FOG_DISTANCE=220\n', eco=.06)
