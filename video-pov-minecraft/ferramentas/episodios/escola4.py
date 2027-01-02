@@ -49,13 +49,13 @@ P(T['fim_a'], T['sala'], k_, (.5, 1.9, -1.6), (.5, 1.8, -1.0), (.4, 1.15, 5), (.
 P(T['sala'], T['luna'], s_, (-1.7, 2.05, 5.2), (-1.3, 1.90, 4.8), (1.9, .85, 1.0), (1.8, .90, 1.0), 56, 52)          # carteiras vazias
 P(T['luna'], T['mor'], s_, (3.25, 1.52, -.45), (3.10, 1.48, -.25), (1.72, 1.22, 2.3), (1.70, 1.24, 2.3), 56, 52)          # por trás do Shed: ela já está ali
 P(T['mor'], T['car'], s_, (.35, 1.28, 3.0), (.55, 1.28, 2.75), (1.62, 1.12, 1.0), (1.62, 1.14, 1.0), 52, 49)          # Shed
-P(T['car'], T['mim'], s_, (.15, 1.46, .55), (.35, 1.42, .75), (1.62, 1.22, 2.35), (1.62, 1.26, 2.35), 52, 49)          # o bolo e ela
+P(T['car'], T['mim'], s_, (-.15, 1.56, .35), (.05, 1.52, .55), (1.52, 1.12, 2.30), (1.50, 1.18, 2.30), 54, 50)          # o bolo e ela
 P(T['mim'], T['lado'], s_, (1.60, 1.30, .35), (1.60, 1.38, 1.05), (1.60, 1.38, 2.55), (1.60, 1.44, 2.55), 46, 42, .12)          # olho no olho
 P(T['lado'], T['arma'], s_, (-2.5, 1.20, 1.75), (-2.3, 1.20, 1.75), (1.6, 1.12, 1.75), (1.6, 1.12, 1.75), 52)          # de lado: os dois
 P(T['arma'], T['bil'], k_, (.75, 1.48, 1.55), (.45, 1.48, 1.85), (-1.75, 1.25, 3.45), (-1.8, 1.28, 3.45), 52, 47)          # o armário dele
 P(T['bil'], T['pag'], k_, (-1.15, 1.44, 3.50), (-1.28, 1.42, 3.50), (-2.4, 1.36, 3.5), (-2.4, 1.36, 3.5), 50, 46, .12)          # o bilhete da Mel
 P(T['pag'], T['porta'], k_, (-.92, 1.60, 3.50), (-.95, 1.14, 3.50), (-2.4, 1.54, 3.5), (-2.4, 1.14, 3.5), 50, 48, .10)          # a página, descendo
-P(T['porta'], T['dois'], k_, (-.35, 1.56, 5.75), (-.42, 1.54, 5.45), (-1.62, 1.28, 3.0), (-1.64, 1.30, 2.9), 50, 47)          # fecha a porta: ela
+P(T['porta'], T['dois'], k_, (.30, 1.52, 5.55), (.15, 1.50, 5.30), (-1.52, 1.25, 3.0), (-1.55, 1.28, 2.95), 50, 47)          # fecha a porta: ela
 P(T['dois'], T['baru'], k_, (2.70, 1.40, 3.05), (2.40, 1.40, 3.08), (-1.55, 1.22, 3.10), (-1.55, 1.24, 3.10), 54, 52)          # de lado, cara a cara
 P(T['baru'], T['coin'], k_, (-.15, 1.46, 2.15), (-.35, 1.46, 2.35), (-1.42, 1.40, 3.85), (-1.42, 1.42, 3.85), 50, 45)          # Shed escuta a parede
 P(T['coin'], 999, k_, (-1.05, 1.46, 4.0), (-1.25, 1.46, 3.6), (-1.88, 1.40, 2.32), (-1.88, 1.44, 2.32), 46, 40, .12)          # ela
@@ -89,7 +89,7 @@ pm.giro = [(0, gPM), (3.7, gPM), (10, 236), (13.4, 236), (13.7, gPS), (16.6, gPS
 pm.atua = [(0, 9.9, 'segura_m', 9), (10, 13.6, 'mostra_b', 9), (13.7, 30.2, 'parado', 9), (30.3, 999, 'parado', 9)]
 LV = boneca(SA, escola.olho_aberto(U(NS / 'luna.png', 'luna', True, '#fbeaec', cabelo='preto_rosa', so_cima=True)), 'luna', '#fdf4f5', '#2a1820', escola.luna_extras, 51); luna = vivo(ep, 'luna', LV, luz=14); LS, LK = (1.6, 0, 2.55), (-1.88, 0, 2.32)
 luna.onde = lugar((0, k_(.3, 0, 14)), (T['luna'], s_(*LS)), (T['arma'], k_(*LK))); luna.giro = [(0, 180), (57.39, 180), (57.4, giro(LK, SP)), (999, giro(LK, SP))]; luna.olha = [(0, (4, 0)), (999, (4, 0))]; luna.inclina = [(0, 0), (41.6, 5), (43.4, 12), (47.5, 8), (50.0, 4), (53.6, 22), (54.5, 16), (68, 9), (73.4, 9), (75.2, 20), (79.2, 6), (80.6, 22), (999, 22)]
-luna.cor = [(0, .4), (49.9, .4), (52, 1), (54.5, .8), (57.4, 0), (999, 0)]; luna.feliz = [(42.1, 43.3), (48.0, 49.2)]; luna.sem_piscar = [(49.9, 54.4), (68, 999)]; luna.vivo = [(T['luna'], T['mor']), (T['car'], T['arma']), (68.72, T['baru']), (T['coin'], 999)]
+luna.cor = [(0, .4), (49.9, .4), (52, 1), (54.5, .8), (57.4, 0), (999, 0)]; luna.feliz = [(42.1, 43.3), (48.0, 49.2)]; luna.sem_piscar = [(49.9, 54.4), (68, 999)]; luna.vivo = [(T['luna'], T['mor']), (T['car'], T['arma']), (68.9, T['baru']), (T['coin'], 999)]
 luna.atua = [(0, 47.4, 'costas', 9), (47.5, 54.4, 'apoia', 9), (54.5, 57.4, 'apoia', 9), (57.4, 999, 'costas', 9)]
 def luna_x(t, k, r): v = 51.9 <= t < 54.5 or t >= 73.0; r['pecas']['vazD'] = r['pecas']['vazE'] = E(1) if v else NADA
 luna.extra = luna_x
@@ -118,7 +118,7 @@ pecinhas('moc_a', 'lime_concrete', [(0, 0, 0, .40, .50, .22), (0, .27, -.01, .36
 BI = escola.escrito(SA, 'bilh', ('lição lá', 'em casa?', 'tem BOLO'), 8.4, 9.8, '#ffd3e2', cora=True, pauta='#f3a9c4')
 def bilh(t):
     if not T['letra'] <= t < T['garoto']: return None
-    p, g = na_mao(pm, t, 'esquerdo'); return [p[0] + .05, p[1] + .22, p[2] - .10], 205, [0, 0, 4 + 1.5 * S(t * 2), 0, 0, 0]
+    p, g = na_mao(pm, t, 'esquerdo'); return [p[0] + .10, p[1] + .33, p[2] - .20], 205, [0, 0, 4 + 1.5 * S(t * 2), 0, 0, 0]
 colado('bilh', BI, bilh)
 # fatia de bolo de morango que a Luna empurra pela mesa
 def fatia(t):
@@ -148,7 +148,7 @@ def treino():
             f = escola.fonte_(int(96 * (1 + q.uniform(-.34, .30) * e))); w = d.textlength(c, font=f); t_ = Image.new('RGBA', (200, 220)); ImageDraw.Draw(t_).text((100, 110), c, font=f, anchor='mm', fill='#7a1238'); im.alpha_composite(t_.rotate(q.uniform(-38, 38) * e, resample=Image.BICUBIC), (max(0, int(x + w / 2 - 100)), max(0, int(y - 110 + q.uniform(-26, 26) * e)))); x += w * (1 + .10 * e) + 2
     return escola.papel(SA, 'treino', im, 10.6, 18.0)
 colado('treino', treino(), lambda t: (k_(-2.38, 1.34, 3.5), 270) if T['pag'] <= t < T['porta'] else None)
-for q in (('shed', 'excl', 69.35, 71.2, .36, 2.05, .24), ('shed', 'gota', 55.0, 57.2, .34, 1.72, .20), ('mel', 'gota', 6.6, 8.4, .34, 2.02, .20)): icone(ep, *q)
+for q in (('shed', 'excl', 69.35, 71.2, -.40, 1.86, .22), ('shed', 'gota', 55.0, 57.2, .34, 1.72, .20), ('mel', 'gota', 6.6, 8.4, .34, 2.02, .20)): icone(ep, *q)
 # ---------------------------------------------------------------- cenário
 m = Mundo(13, 2300); mo = escola.Movel(m); escola.corredor_janelas(m, mo, *K0); escola.sala_de_aula(m, mo, *S0, 4)
 longe = lambda x, z: (50 < x < 84 and -74 < z < -12) or (-76 < x < -40 and 26 < z < 56)
