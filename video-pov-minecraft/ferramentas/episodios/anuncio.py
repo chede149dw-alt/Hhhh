@@ -115,19 +115,19 @@ for x in (-3, 3): F(x, -60, 5, x, -54, 5, 'cherry_log')
 F(-3, -57, 5, 3, -55, 5, 'stripped_cherry_wood'); F(-4, -54, 5, 4, -54, 5, 'cherry_leaves[persistent=true]'); F(-3, -53, 5, 3, -53, 5, 'cherry_leaves[persistent=true]')
 for x in (-4, -5, 4, 5): B(x, -60, 5, r.choice(('flowering_azalea', 'pink_tulip'))); B(x, -60, 6, 'flowering_azalea'); B(x, -60, 4, r.choice(('pink_tulip', 'allium', 'oxeye_daisy')))
 for x in (-2, -1, 1, 2): B(x, -61, 6, 'grass_block'); B(x, -60, 6, r.choice(('pink_tulip', 'white_tulip', 'allium')))
-for x, z in ((-8, 8), (8, 8), (-10, 1), (10, 0), (-9, -7), (9, -8)): B(x, -61, z, 'grass_block'); m.P.append(f'place feature minecraft:cherry {x} -60 {z}')
-m.casa_bonita(-27, 10, 8, 7, 4, 'white_terracotta', 'dark_oak', 'cherry', frente=-1); m.casa_bonita(20, 11, 8, 7, 4, 'birch_planks', 'spruce', 'warped', frente=-1, porta='warped'); m.barraca(-13, 3, 'red'); m.barraca(9, 4, 'light_blue')
+for x, z in ((-8, 9), (8, 9), (-14, 3), (14, 2)): B(x, -61, z, 'grass_block'); m.P.append(f'place feature minecraft:cherry {x} -60 {z}')
+m.casa_bonita(-27, 10, 8, 7, 4, 'white_terracotta', 'dark_oak', 'cherry', frente=-1); m.casa_bonita(20, 11, 8, 7, 4, 'birch_planks', 'spruce', 'warped', frente=-1, porta='warped'); m.barraca(-13, 5, 'red'); m.barraca(9, 6, 'light_blue')
 for x, z in ((-5, -3), (5, -3), (-6, 8), (6, 8), (2, -8), (-2, -8), (2, -14), (-2, -14)): m.lampiao(x, z, 2)
 m.ilha_voadora(-13, -36, 44, 7, 2); m.ilha_voadora(15, -30, 50, 8, 2); m.balao(-5, -30, 34, 'red', 'yellow', 4); m.balao(9, -36, 30, 'light_blue', 'white', 4); m.balao(-22, -28, 30, 'magenta', 'pink', 4)
 m.morro(-34, 54, 18, 30, .55, .80); m.morro(-6, 74, 14, 13, .8, 2.); m.morro(16, 76, 13, 17, .7, 2.); m.morro(38, 54, 18, 26, .55, .82); m.morro(-44, 6, 12, 14, .8, 2.); m.morro(46, 12, 12, 13, .8, 2.)
-livre = lambda x, z: math.hypot(x, z - 2) < 11 or (x / 21) ** 2 + ((z - 25) / 18) ** 2 < 1 or -30 < x < 31 and 1 < z < 20 or abs(x) < 4 and z < 2
+livre = lambda x, z: math.hypot(x, z - 2) < 11 or abs(x) < 16 and -30 < z < 3 or (x / 21) ** 2 + ((z - 25) / 18) ** 2 < 1 or -30 < x < 31 and 1 < z < 20 or abs(x) < 4 and z < 2
 m.floresta(livre, 300, 12, 56, 0, 6, ('cherry', 'cherry', 'cherry', 'oak', 'birch', 'fancy_oak'))
 for _ in range(520):          # pétalas no chão
     x, z = r.randint(-16, 16), r.randint(-14, 10)
     if math.hypot(x / 1.1, z - 2.2) > 4.6 and abs(x) > 1: m.P.append(f'execute if block {x} -61 {z} #minecraft:dirt if block {x} -60 {z} air run setblock {x} -60 {z} pink_petals[flower_amount={r.randint(2, 4)}]')
 m.flores(lambda x, z: math.hypot(x / 1.1, z - 2.2) < 6 or abs(x) < 3 and z < 2, 900, 30, 0, 0)
 for t in np.arange(0, DUR, .5): x_ = r.uniform(-4, 4); ep.ev(float(t), f'particula cherry_leaves {x_:.2f} {-60 + r.uniform(2.6, 4.6):.2f} {r.uniform(.5, 5):.2f} 0 0 0')
-BX, BZ = int(math.floor(JX)), int(math.floor(JZ)); B(BX, -61, BZ, 'air'); ep.cenario = m.fim(); HORA = int(os.environ.get('HORA', 2400)); ep.hora = [(0, HORA)]
+BX, BZ = int(math.floor(JX)), int(math.floor(JZ)); B(BX, -61, BZ, 'air'); ep.cenario = m.fim(); HORA = int(os.environ.get('HORA', 8200)); ep.hora = [(0, HORA)]
 if JOGO: q = jogo.igual(ep.cenario, 90, HORA, 8); ep.cenario = q[:-2] + [f'fill {BX} -63 {BZ} {BX} -61 {BZ} air', f'setblock {BX} -64 {BZ} black_concrete'] + [f'fill {a} -64 {b} {a} -61 {b} deepslate_bricks' for a, b in ()] + q[-2:]
 (SA / 'colorido.json').write_text(json.dumps(dict(shader=dict(sol=(.45, .75, -.50), forca=1.0, cor_sol=(1.0, .93, .80), sombra=(.52, .60, .80)), claro=1.12, raio=80, nuvem=-60 + 46, nevoa=[55, 130])))
 # ---------------------------------------------------------------- som
@@ -154,6 +154,6 @@ def musica():
         return p
     bloco(0, 5.0, 116, .055, 'CG', 'celesta'); bloco(5.0, 22.2, 126, .075, 'CGaF', 'clarinete'); bloco(22.3, 25.4, 96, .045, 'a', 'fagote'); bloco(25.45, PUXA - .4, 126, .07, 'CGaF', 'clarinete'); p = tr.parte(PUXA - .3, CAI, 120, .07, True); p.toca('tremolo', 0, ('C4', 'D#4', 'F#4'), 2, 70); bloco(CARTELA - .05, DUR, 126, .09, 'CF', 'xilofone')
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .45)
-musica(); ep.camadas = dict(cor='null', brilho=.12, pretos=[[DUR - .2, DUR + 1, .2, .1]]); legendas(ep, ()); legenda_sem_encostar(ep)
+musica(); ep.camadas = dict(cor='eq=gamma=1.08:saturation=1.06:contrast=1.02', brilho=.12, pretos=[[DUR - .2, DUR + 1, .2, .1]]); legendas(ep, ()); legenda_sem_encostar(ep)
 L_ = SA / 'legenda.ass'; L_.write_text(L_.read_text().replace('pos(540,1152)', 'pos(540,1420)'))
-ep.grava(SHADER + 'TM_EXPOSURE=1.45\nSUN_ANGLE=' + os.environ.get('SOL', '-40') + '\nT_SATURATION=1.20\nT_VIBRANCE=1.30\nAMBIENT_MULT=115\nATM_FOG_DISTANCE=220\n', eco=.06)
+ep.grava(SHADER + 'TM_EXPOSURE=1.45\nSUN_ANGLE=' + os.environ.get('SOL', '40') + '\nT_SATURATION=1.20\nT_VIBRANCE=1.30\nAMBIENT_MULT=115\nATM_FOG_DISTANCE=220\n', eco=.06)

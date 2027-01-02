@@ -122,3 +122,7 @@ A 1ª versão foi reprovada ("tremendo demais", "estranho"). Medido a 15 quadros
 - Um episódio só: `JOGO=1 HORA=12200` gera a versão do Minecraft (`ferramentas/jogo.py` copia o mundo bloco por bloco). Exemplo: `episodios/bruxa.py`.
 - Pôr do sol (12200) dá céu lilás, mas deixa pele e roxo alaranjados: corrigir em `camadas['cor']` com `colorchannelmixer=rr=.93:gg=1.05:bb=1.22` e gama 1.10.
 - Asa de ave no lugar do braço do Shed: `meus_bracos(..., asas=lambda t: ...)`.
+## Gravador: erro 132 e luz de frente
+- "non-zero exit value 132" = cache de shader de outro processador. `filmar.sh` já separa o cache por máquina; a primeira abertura depois da troca demora mais.
+- Jogo em segundo plano só com `run_in_background`: com `&` solto ele morre quando o comando acaba.
+- Terceira pessoa olhando para +z: `SUN_ANGLE=40` e hora 8200 põem sol no rosto. Árvore ao lado faz sombra na cara: deixar 14 blocos livres.
