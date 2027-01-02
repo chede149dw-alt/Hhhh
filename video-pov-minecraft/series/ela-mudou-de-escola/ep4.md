@@ -1,4 +1,4 @@
-# Episódio 4: LEVARAM A MEL (uns 1:40) · ROTEIRO, aguardando o sim do usuário
+# Episódio 4: LEVARAM A MEL (uns 1:40) · GRAVADO (1:24)
 
 Título na tela: "Levaram a minha amiga" / "*E FOI CULPA MINHA". Volta ao jeito da parte 1: olhos do Shed, ritmo rápido, a Luna falando com ele. Mel chama de "novato". Sem sangue, sem mob.
 
@@ -11,3 +11,5 @@ Título na tela: "Levaram a minha amiga" / "*E FOI CULPA MINHA". Volta ao jeito 
 **6. Fim.** Fecha a porta do armário: a Luna está atrás dela. LUNA: O que você achou aí? / SHED: ...Nada. / LUNA: Que bom. / De dentro da parede, alguém mastigando. SHED: Que barulho foi esse? / A luz apaga. PARTE 5.
 
 Liga com: o caderno sem nome (parte 2), a cobertura no dedo (parte 3), a mastigação do Juca (pista de que está vivo). Parte 5: some mais uma pessoa.
+
+**Como ficou:** terceira pessoa com movimento Vivo. A voz da Luna exige plano Creator na conta nova; as falas dela são gravações antigas dos episódios 1 e 2: "Oi, Shed." / "Foi um carinho." (sobre o morango) / "Agora você só precisa... de MIM." / "Hm... anotado." / "Coincidência." (sobre o barulho). Voz do policial: Leonardo, 4XmhZ74tBbUVCXIYNMMo.

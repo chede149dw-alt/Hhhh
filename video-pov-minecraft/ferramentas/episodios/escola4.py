@@ -154,7 +154,7 @@ m = Mundo(13, 2300); mo = escola.Movel(m); escola.corredor_janelas(m, mo, *K0); 
 longe = lambda x, z: (50 < x < 84 and -74 < z < -12) or (-76 < x < -40 and 26 < z < 56)
 m.P += m.luzes; m.floresta(longe, 110, 18, 90, 0, -20, ('cherry', 'oak', 'birch', 'cherry')); ep.cenario = m.fim()
 for i in range(140): ep.ev(i * .58, *[f'particula cherry_leaves {K0[0] + R.uniform(4, 12):.2f} {-60 + R.uniform(3, 7):.2f} {K0[1] + R.uniform(-2, 24):.2f} 0 0 0' for _ in range(3)])
-ep.camadas = dict(cor='eq=gamma=1.04:saturation=1.08:contrast=1.03', brilho=.28, pretos=[[37.4, 37.9, .30, .35], [57.15, 57.4, .2, .2], [T['preto'], 999, .05, .1]])
+ep.camadas = dict(cor='eq=gamma=1.04:saturation=1.08:contrast=1.03', brilho=.28, pretos=[[37.4, 38.5, .30, .30], [57.15, 57.4, .2, .2], [T['preto'], 999, .05, .1]])
 # ---------------------------------------------------------------- som
 n_ = som.g.normal(0, 1, len(som.n)); som.seco += passa(n_, 'band', [200, 900]) * .003
 def sirene(t0, dur, vol): f = 640 + 170 * np.sin(2 * np.pi * np.arange(int(SR * dur)) / SR / 1.3 - 1.2); som.por(pontas(passa(np.sin(2 * np.pi * np.cumsum(f) / SR), 'low', 1500), .5) * vol, t0, 1, .8)
@@ -180,9 +180,9 @@ def musica():
     tr.grava(SA / 'musica.wav', [(f[1], f[1] + f[4] - f[3]) for f in FALAS], .45)
 musica()
 # giroflex: a luz vai do vermelho para o azul devagar (sem piscar forte)
-GF = []
-for i in range(14): GF.append([i * .71, min(T['letra'], (i + 1) * .71), .74, 1.22, 1.03, [1.16, .95, .95] if i % 2 == 0 else [.94, .98, 1.18]]) if i * .71 < T['letra'] else None
-tons(ep, GF + [[T['letra'], T['doi'], .76, 1.18, 1.03, [1.05, 1.0, 1.0]], [T['doi'], T['sala'], .80, 1.05, 1.0, [.97, 1.0, 1.08]], [T['sala'], T['mim'], .66, 1.14, 1.05, [1.05, 1.02, .97]], [T['mim'], T['lado'], .78, 1.20, 1.10, [1.08, .95, .98]], [T['lado'], T['porta'], .72, 1.15, 1.04, [1.03, 1.0, 1.0]], [T['porta'], 999, .88, 1.10, 1.06, [.98, .97, 1.05]]])
+GF = []; B_ = (.66, 1.42, 1.20)          # base: o corredor sai azulado do shader; esquenta e dá contraste
+for i in range(14): GF.append([i * .71, min(T['letra'], (i + 1) * .71), *B_, [1.36, 1.00, .84] if i % 2 == 0 else [1.12, 1.05, 1.02]]) if i * .71 < T['letra'] else None
+tons(ep, GF + [[T['letra'], T['doi'], *B_, [1.26, 1.06, .87]], [T['doi'], T['sala'], .70, 1.30, 1.18, [1.20, 1.06, .92]], [T['sala'], T['mim'], *B_, [1.24, 1.06, .88]], [T['mim'], T['lado'], .72, 1.42, 1.24, [1.28, 1.02, .90]], [T['lado'], T['porta'], *B_, [1.24, 1.06, .88]], [T['porta'], 999, .74, 1.32, 1.24, [1.20, 1.05, .94]]])
 legendas(ep, ()); arq = SA / 'legenda.ass'; arq.write_text(arq.read_text().replace('pos(540,1152)', 'pos(540,1380)')); legenda_sem_encostar(ep)
 def ltr(a, b, t, k, y, c): return f'Dialogue: 2,{legenda.tempo(a)},{legenda.tempo(b)},mel,{{\\pos(540,{y})\\fs{k}\\1c{legenda.cor(c)}\\fad(180,200)}}{t}'
 arq.write_text(arq.read_text() + '\n' + '\n'.join((ltr(81.2, 84.4, 'PARTE 5', 190, 860, '#ffffff'), ltr(81.8, 84.4, 'ele está mais perto...', 92, 1060, '#ffe27a'))) + '\n')
